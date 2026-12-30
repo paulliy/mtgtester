@@ -110,7 +110,7 @@ const onBoard = (has: string[], lacks: string[] = []) => ({
   zone: { player: 'P1', zone: 'battlefield', has, lacks },
 });
 
-const REFUSED = ['Rain of Riches', 'Dwarven Mauler'];
+const REFUSED = ['Dwarven Mauler'];
 const MODELED = fixture.cards
   .map(({ card: pin }) => pin.name)
   .filter((name) => !REFUSED.includes(name));

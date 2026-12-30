@@ -1,0 +1,102 @@
+{
+  "schemaVersion": 1,
+  "card": "Retribution of the Ancients",
+  "supportCards": [
+    {
+      "name": "Scenario Bear",
+      "typeLine": "Creature — Bear",
+      "manaCost": "{1}",
+      "oracleText": "",
+      "power": "2",
+      "toughness": "2"
+    },
+    {
+      "name": "Scenario Giant",
+      "typeLine": "Creature — Giant",
+      "manaCost": "{2}{G}{G}",
+      "oracleText": "",
+      "power": "5",
+      "toughness": "5"
+    },
+    {
+      "name": "Scenario Knight",
+      "typeLine": "Creature — Knight",
+      "manaCost": "{1}",
+      "oracleText": "",
+      "power": "2",
+      "toughness": "2"
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "retribution-three-counters",
+      "title": "Retribution of the Ancients: counters into removal",
+      "clauses": [1],
+      "instructions": [
+        "Activate Retribution of the Ancients with X=3 on P2’s Scenario Giant, taking counters from Scenario Bear and Scenario Knight."
+      ],
+      "expectedOutcome": "Scenario Giant is 2/2.",
+      "seats": {
+        "P1": {
+          "battlefield": [
+            "Retribution of the Ancients",
+            "Swamp",
+            {
+              "card": "Scenario Bear",
+              "counters": {
+                "+1/+1": 2
+              }
+            },
+            {
+              "card": "Scenario Knight",
+              "counters": {
+                "+1/+1": 1
+              }
+            }
+          ]
+        },
+        "P2": {
+          "battlefield": ["Scenario Giant"]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/X=3/",
+          "targets": ["Scenario Giant"]
+        },
+        {
+          "player": "P1",
+          "choose": "/^Remove from Scenario Bear/"
+        },
+        {
+          "player": "P1",
+          "choose": "/^Remove from Scenario Bear/"
+        }
+      ],
+      "expect": [
+        {
+          "stats": {
+            "card": "Scenario Giant",
+            "power": 2,
+            "toughness": 2
+          }
+        },
+        {
+          "stats": {
+            "card": "Scenario Bear",
+            "power": 2,
+            "toughness": 2
+          }
+        },
+        {
+          "stats": {
+            "card": "Scenario Knight",
+            "power": 2,
+            "toughness": 2
+          }
+        }
+      ]
+    }
+  ]
+}

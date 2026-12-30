@@ -39,7 +39,7 @@ import { selectedPermanentDefinition } from '../cards/spell-faces';
 import { counterCount, KEYWORD_COUNTERS } from '../state/counters';
 import { boardConditionOf, compare, evaluateCondition } from '../cards/condition';
 import type { BoardCondition } from '../cards/condition';
-import { DECAYED_TRIGGER } from '../cards/ability';
+import { DECAYED_TRIGGER, FLANKING_TRIGGER } from '../cards/ability';
 import type { ActivatedAbility, ManaAbilitySpec, WardCost } from '../cards/ability';
 import type {
   ActivatedAbilitySource,
@@ -1280,6 +1280,8 @@ function applyOpTo(
       } else if ('removeKeywords' in op) {
         chars.keywords = chars.keywords.filter((keyword) => !op.removeKeywords.includes(keyword));
       } else if ('addKeyword' in op) {
+        // Each instance of flanking triggers separately (CR 702.25b).
+        if (op.addKeyword === 'flanking') chars.triggers.push(FLANKING_TRIGGER);
         if (!chars.keywords.includes(op.addKeyword)) {
           chars.keywords.push(op.addKeyword);
           if (op.addKeyword === 'decayed') chars.triggers.push(DECAYED_TRIGGER);

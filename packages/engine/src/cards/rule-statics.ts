@@ -12,7 +12,7 @@
 
 import type { Color } from '@mtg/shared';
 import type { ManaUnit, ParsedManaCost } from '../mana/cost';
-import type { AbilityCost, ActivatedAbility, Effect, TokenSpec } from './ability';
+import type { Ability, AbilityCost, ActivatedAbility, Effect, TokenSpec } from './ability';
 import type { Condition } from './condition';
 import type { Selector } from './selector';
 import type { Value } from './value';
@@ -27,6 +27,13 @@ export type PreventionFollowUp =
   | { do: 'removePlusOneCounters'; count: 1 | 'prevented' }
   /** "When damage is prevented this way, this creature deals that much damage to any other target." */
   | { do: 'triggerPreventedDamage' };
+
+/** A keyword ability a static gives to spells as they're cast (`spellsHaveKeyword`). */
+export type GrantedSpellKeyword =
+  | { ability: 'ripple'; cards: number }
+  | { ability: 'demonstrate' }
+  | { ability: 'casualty'; power: number }
+  | { ability: 'prowl'; cost: ParsedManaCost };
 
 /**
  * An event an extra-trigger static can name. `castsOrCopiesSpell` is its controller casting or
@@ -231,6 +238,8 @@ export type RuleStatic =
       from?: 'hand' | 'exile';
       /** "Once each turn" (As Foretold): one spell a turn for each object with this ability. */
       oncePerTurn?: true;
+      /** "Once during each of your turns" (Zaffai), with `oncePerTurn`. */
+      yourTurnOnly?: true;
       /** "with mana value X or less, where X is …" (As Foretold), read as the spell is cast. */
       maxManaValue?: Value;
       /** "Any player may cast …" (Aluren). */
@@ -495,6 +504,14 @@ export type RuleStatic =
        * only with `oncePerTurn`, whose use names the one permission the spell was cast under.
        */
       exileAfter?: true;
+      /** "with mana value less than or equal to the number of quest counters on ~" (Arcade Gannon). */
+      maxManaValue?: Value;
+      /**
+       * What the permanent played or cast this way gains: "When this permanent is put into a
+       * graveyard from the battlefield, …" (Serra Paragon), or that it's exiled instead of leaving
+       * the battlefield (The Eighth Doctor). Read only with `oncePerTurn`, as `exileAfter` is.
+       */
+      permanentGains?: { addTrigger: Ability } | { exileIfLeaves: true };
       /** "As long as an opponent controls more lands than you, …" (Verge Rangers). */
       condition?: Condition;
     }
@@ -556,13 +573,21 @@ export type RuleStatic =
       zone: 'hand' | 'graveyard';
       filter: Selector;
       yourTurnOnly?: true;
+      /** "Each Sliver card in each player's hand" (Homing Sliver), not only its controller's. */
+      everyPlayer?: true;
       grant:
         | { kind: 'activated'; activatedAbility: ActivatedAbility }
         // Priced by the card itself: its mana cost, or its mana value for encore {X}.
         | { kind: 'scavenge' }
         | { kind: 'encore' }
         | { kind: 'flashback' }
-        | { kind: 'retrace' };
+        | { kind: 'retrace' }
+        /** For its mana cost (Falkenrath Gorger). Read as the card is discarded (CR 702.35a). */
+        | { kind: 'madness' }
+        /** For `cost`, or for its mana cost reduced by `reducedBy` (CR 702.94a). */
+        | { kind: 'miracle'; cost: ParsedManaCost }
+        | { kind: 'miracle'; reducedBy: number }
+        | { kind: 'warp'; cost: ParsedManaCost };
     }
   /** Additional land plays available to the controller each turn. */
   | { kind: 'additionalLandDrops'; count: Value }
@@ -808,6 +833,14 @@ export type RuleStatic =
   | { kind: 'tapCreaturesDiscount' }
   /** "Spend only mana produced by creatures to cast this spell" (Myr Superion). */
   | { kind: 'onlyCreatureMana' }
+  /**
+   * "As long as this artifact is untapped, each spell that would cost less than three mana to cast
+   * costs three mana to cast" (Trinisphere), only while its source is untapped: applied last to
+   * the total cost (CR 601.2f), whatever made it cheap, "without paying its mana cost" included.
+   */
+  | { kind: 'spellsCostAtLeast'; minimumMana: number }
+  /** "If you would lose unspent mana, that mana becomes colorless instead" (Horizon Stone). */
+  | { kind: 'unspentManaBecomesColorless' }
   /** "Your opponents play with their hands revealed" (Telepathy). */
   | { kind: 'opponentsRevealHands' }
   /** "Instant and sorcery spells you control have lifelink" (Heartflame Duelist). */
@@ -836,7 +869,23 @@ export type RuleStatic =
       firstEachTurn?: true;
       /** "Cascade, cascade" (Zhulodok): how many times the spell has it. */
       times?: number;
+      /** "… that mana from a Treasure was spent to cast" (Rain of Riches). */
+      treasureManaSpent?: true;
+      /** "During your turn, …" (Abaddon). */
+      yourTurnOnly?: true;
+      /** "Spells with mana value X or less", X read as the spell is cast (Abaddon). */
+      maxManaValue?: Value;
+      /** "The next noncreature spell you cast this turn" (Dark Apostle), as `castAsThoughFlash`'s. */
+      nextMatchingSpell?: true;
+      afterSpells?: number;
     }
+  /**
+   * "Spells you cast have ripple 4" (Thrumming Stone, CR 702.60a), "creature spells you cast have
+   * demonstrate" (Silverquill Lecturer, CR 702.144a), "each instant and sorcery spell you cast has
+   * casualty 1" (Silverquill, the Disputant, CR 702.153a), "Dinosaur spells you cast have prowl
+   * {2}{R}" (Hunting Velociraptor, CR 702.76a): one instance for each such static.
+   */
+  | { kind: 'spellsHaveKeyword'; filter?: Selector; grants: GrantedSpellKeyword }
   /** "Instant and sorcery spells you control have split second" (Samut, CR 702.61a). */
   | { kind: 'spellsHaveSplitSecond'; filter?: Selector }
   /** "If you would flip a coin, instead flip two coins and ignore one" (Krark's Thumb). */

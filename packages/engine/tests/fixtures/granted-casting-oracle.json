@@ -1,0 +1,482 @@
+{
+  "schemaVersion": 1,
+  "source": "packages/server/fixtures/edhrec-pinned-oracle.json",
+  "pinnedAt": "2026-12-30",
+  "cards": [
+    {
+      "sha256": "eebab18d867a4871994e0ed7ce67ada849dccd82d0c8217002d7fd27fcb991b6",
+      "card": {
+        "oracleId": "bf45f5ee-4d5f-4920-b612-b5492c2f035d",
+        "scryfallId": "9f868023-6035-403d-ba91-7a4840c6c392",
+        "name": "Aminatou, Veil Piercer",
+        "manaCost": "{1}{W}{U}{B}",
+        "cmc": 4,
+        "colors": [
+          "B",
+          "U",
+          "W"
+        ],
+        "colorIdentity": [
+          "B",
+          "U",
+          "W"
+        ],
+        "typeLine": "Legendary Creature — Human Wizard",
+        "supertypes": [
+          "Legendary"
+        ],
+        "types": [
+          "Creature"
+        ],
+        "subtypes": [
+          "Human",
+          "Wizard"
+        ],
+        "oracleText": "At the beginning of your upkeep, surveil 2. (Look at the top two cards of your library, then put any number of them into your graveyard and the rest on top of your library in any order.)\nEach enchantment card in your hand has miracle. Its miracle cost is equal to its mana cost reduced by {4}. (You may cast a card for its miracle cost when you draw it if it's the first card you drew this turn.)",
+        "power": "2",
+        "toughness": "4",
+        "loyalty": null,
+        "defense": null,
+        "keywords": [
+          "Surveil"
+        ],
+        "layout": "normal",
+        "commanderLegality": "legal",
+        "isBasicLand": false
+      }
+    },
+    {
+      "sha256": "99b950ed0b5ae146137d11fb62c8b3b967e31735541a9df068dd409d1bda55c1",
+      "card": {
+        "oracleId": "e001d7e6-71c9-42fa-9d5c-9455da66e4ec",
+        "scryfallId": "36356522-15fc-41e2-bf14-a745e5a96a50",
+        "name": "Arcade Gannon",
+        "manaCost": "{2}{W}{U}",
+        "cmc": 4,
+        "colors": [
+          "U",
+          "W"
+        ],
+        "colorIdentity": [
+          "U",
+          "W"
+        ],
+        "typeLine": "Legendary Creature — Human Doctor",
+        "supertypes": [
+          "Legendary"
+        ],
+        "types": [
+          "Creature"
+        ],
+        "subtypes": [
+          "Human",
+          "Doctor"
+        ],
+        "oracleText": "{T}: Draw a card, then discard a card. Put a quest counter on Arcade Gannon.\nFor Auld Lang Syne — Once during each of your turns, you may cast an artifact or Human spell from your graveyard with mana value less than or equal to the number of quest counters on Arcade Gannon.",
+        "power": "2",
+        "toughness": "3",
+        "loyalty": null,
+        "defense": null,
+        "keywords": [
+          "For Auld Lang Syne"
+        ],
+        "layout": "normal",
+        "commanderLegality": "legal",
+        "isBasicLand": false
+      }
+    },
+    {
+      "sha256": "d215dcaec3c789b1ec806f112a5fbbbedd41808d728f066a1120bddc62e6e514",
+      "card": {
+        "oracleId": "26aba6fa-830f-4a7f-8618-488d8e00215a",
+        "scryfallId": "16c376f5-f69b-49d4-95f4-92bdd68c564c",
+        "name": "Falkenrath Gorger",
+        "manaCost": "{R}",
+        "cmc": 1,
+        "colors": [
+          "R"
+        ],
+        "colorIdentity": [
+          "R"
+        ],
+        "typeLine": "Creature — Vampire Berserker",
+        "supertypes": [],
+        "types": [
+          "Creature"
+        ],
+        "subtypes": [
+          "Vampire",
+          "Berserker"
+        ],
+        "oracleText": "Each Vampire creature card you own that isn't on the battlefield has madness. The madness cost is equal to its mana cost. (If you discard a card with madness, discard it into exile. When you do, cast it for its madness cost or put it into your graveyard.)",
+        "power": "2",
+        "toughness": "1",
+        "loyalty": null,
+        "defense": null,
+        "keywords": [],
+        "layout": "normal",
+        "commanderLegality": "legal",
+        "isBasicLand": false
+      }
+    },
+    {
+      "sha256": "efebc49922274f002b8b0ba052a09c5c3d4b2f48814d57c12255acd125173795",
+      "card": {
+        "oracleId": "34b4d137-780b-446c-8cdd-fd1673180971",
+        "scryfallId": "a7f2073b-bc1f-4611-9bdf-73cb86892886",
+        "name": "Homing Sliver",
+        "manaCost": "{2}{R}",
+        "cmc": 3,
+        "colors": [
+          "R"
+        ],
+        "colorIdentity": [
+          "R"
+        ],
+        "typeLine": "Creature — Sliver",
+        "supertypes": [],
+        "types": [
+          "Creature"
+        ],
+        "subtypes": [
+          "Sliver"
+        ],
+        "oracleText": "Each Sliver card in each player's hand has slivercycling {3}.\nSlivercycling {3} ({3}, Discard this card: Search your library for a Sliver card, reveal it, put it into your hand, then shuffle.)",
+        "power": "2",
+        "toughness": "2",
+        "loyalty": null,
+        "defense": null,
+        "keywords": [
+          "Typecycling",
+          "Cycling",
+          "Slivercycling"
+        ],
+        "layout": "normal",
+        "commanderLegality": "legal",
+        "isBasicLand": false
+      }
+    },
+    {
+      "sha256": "ed9092e443ce140dee8bf9498441e4ad094f3a0148d5eb8a036cb5c6f9645caa",
+      "card": {
+        "oracleId": "bca33fb6-cd37-4259-8c0b-7a4675754a00",
+        "scryfallId": "e2c5c161-49c5-404d-bd8e-86e634222232",
+        "name": "Hunting Velociraptor",
+        "manaCost": "{2}{R}",
+        "cmc": 3,
+        "colors": [
+          "R"
+        ],
+        "colorIdentity": [
+          "R"
+        ],
+        "typeLine": "Creature — Dinosaur",
+        "supertypes": [],
+        "types": [
+          "Creature"
+        ],
+        "subtypes": [
+          "Dinosaur"
+        ],
+        "oracleText": "First strike\nDinosaur spells you cast have prowl {2}{R}. (You may cast a spell for its prowl cost if you dealt combat damage to a player this turn with a creature with any of its creature types.)",
+        "power": "3",
+        "toughness": "2",
+        "loyalty": null,
+        "defense": null,
+        "keywords": [
+          "First strike"
+        ],
+        "layout": "normal",
+        "commanderLegality": "legal",
+        "isBasicLand": false
+      }
+    },
+    {
+      "sha256": "920bcf51f28c6a4cdd693993239fb1a22b2e80275df5b650f393242eb83d09bd",
+      "card": {
+        "oracleId": "ba944437-0b55-47cb-92dc-2477ce6726c3",
+        "scryfallId": "ee64d0dd-e3d8-4abc-b9d6-b19c505fbfa1",
+        "name": "Molecule Man",
+        "manaCost": "{6}",
+        "cmc": 6,
+        "colors": [],
+        "colorIdentity": [],
+        "typeLine": "Legendary Creature — Human Villain",
+        "supertypes": [
+          "Legendary"
+        ],
+        "types": [
+          "Creature"
+        ],
+        "subtypes": [
+          "Human",
+          "Villain"
+        ],
+        "oracleText": "Nonland cards in your hand have miracle {0}. (You may cast a card for its miracle cost when you draw it if it's the first card you drew this turn.)",
+        "power": "5",
+        "toughness": "5",
+        "loyalty": null,
+        "defense": null,
+        "keywords": [],
+        "layout": "normal",
+        "commanderLegality": "legal",
+        "isBasicLand": false
+      }
+    },
+    {
+      "sha256": "72adc4ef59e7a4742090a2cc99a6614a2d3e081728bda213dd4ed1ced2ef81e3",
+      "card": {
+        "oracleId": "ecd8d7f4-7b11-4097-afc0-ef3c81edd90c",
+        "scryfallId": "8e77a410-a053-4349-950c-d59e76b17923",
+        "name": "Serra Paragon",
+        "manaCost": "{2}{W}{W}",
+        "cmc": 4,
+        "colors": [
+          "W"
+        ],
+        "colorIdentity": [
+          "W"
+        ],
+        "typeLine": "Creature — Angel",
+        "supertypes": [],
+        "types": [
+          "Creature"
+        ],
+        "subtypes": [
+          "Angel"
+        ],
+        "oracleText": "Flying\nOnce during each of your turns, you may play a land from your graveyard or cast a permanent spell with mana value 3 or less from your graveyard. If you do, it gains \"When this permanent is put into a graveyard from the battlefield, exile it and you gain 2 life.\"",
+        "power": "3",
+        "toughness": "4",
+        "loyalty": null,
+        "defense": null,
+        "keywords": [
+          "Flying"
+        ],
+        "layout": "normal",
+        "commanderLegality": "legal",
+        "isBasicLand": false
+      }
+    },
+    {
+      "sha256": "56556fbed6e2df887cd6d887a5aec9739743874c130d7d75030fe7d8979e54a3",
+      "card": {
+        "oracleId": "ac230b68-f945-4a1a-bd89-33e6d62e3c36",
+        "scryfallId": "8a256374-7a0d-4ae2-9c9b-fb962a6d9fc4",
+        "name": "Silverquill Lecturer",
+        "manaCost": "{4}{W}",
+        "cmc": 5,
+        "colors": [
+          "W"
+        ],
+        "colorIdentity": [
+          "W"
+        ],
+        "typeLine": "Creature — Kor Wizard",
+        "supertypes": [],
+        "types": [
+          "Creature"
+        ],
+        "subtypes": [
+          "Kor",
+          "Wizard"
+        ],
+        "oracleText": "Creature spells you cast have demonstrate. (Whenever you cast a creature spell, you may copy it. If you do, choose an opponent to also copy it. Each copy becomes a token.)",
+        "power": "3",
+        "toughness": "3",
+        "loyalty": null,
+        "defense": null,
+        "keywords": [],
+        "layout": "normal",
+        "commanderLegality": "legal",
+        "isBasicLand": false
+      }
+    },
+    {
+      "sha256": "02420c22f6bd5f1418b525e802234cfec8759ced21e654e365d20f4e3c5e3064",
+      "card": {
+        "oracleId": "66deb3f3-0314-427e-9cb8-6befa365ae94",
+        "scryfallId": "1742c9cd-5ba0-4335-9999-acc7f9d4f73c",
+        "name": "Silverquill, the Disputant",
+        "manaCost": "{2}{W}{B}",
+        "cmc": 4,
+        "colors": [
+          "B",
+          "W"
+        ],
+        "colorIdentity": [
+          "B",
+          "W"
+        ],
+        "typeLine": "Legendary Creature — Elder Dragon",
+        "supertypes": [
+          "Legendary"
+        ],
+        "types": [
+          "Creature"
+        ],
+        "subtypes": [
+          "Elder",
+          "Dragon"
+        ],
+        "oracleText": "Flying, vigilance\nEach instant and sorcery spell you cast has casualty 1. (As you cast that spell, you may sacrifice a creature with power 1 or greater. When you do, copy the spell and you may choose new targets for the copy.)",
+        "power": "4",
+        "toughness": "4",
+        "loyalty": null,
+        "defense": null,
+        "keywords": [
+          "Flying",
+          "Vigilance"
+        ],
+        "layout": "normal",
+        "commanderLegality": "legal",
+        "isBasicLand": false
+      }
+    },
+    {
+      "sha256": "849bb4f4f1f0b7f86db832db056ffe8ed4e6d4a1b4a1db3dec056be016af521f",
+      "card": {
+        "oracleId": "b5ae8016-92ed-4ae8-83a8-65068defc616",
+        "scryfallId": "44607ed3-9523-40ac-9f61-0edd011cf762",
+        "name": "Tannuk, Steadfast Second",
+        "manaCost": "{2}{R}{R}",
+        "cmc": 4,
+        "colors": [
+          "R"
+        ],
+        "colorIdentity": [
+          "R"
+        ],
+        "typeLine": "Legendary Creature — Kavu Pilot",
+        "supertypes": [
+          "Legendary"
+        ],
+        "types": [
+          "Creature"
+        ],
+        "subtypes": [
+          "Kavu",
+          "Pilot"
+        ],
+        "oracleText": "Other creatures you control have haste.\nArtifact cards and red creature cards in your hand have warp {2}{R}. (You may cast a card from your hand for its warp cost. Exile that permanent at the beginning of the next end step, then you may cast it from exile on a later turn.)",
+        "power": "3",
+        "toughness": "5",
+        "loyalty": null,
+        "defense": null,
+        "keywords": [],
+        "layout": "normal",
+        "commanderLegality": "legal",
+        "isBasicLand": false
+      }
+    },
+    {
+      "sha256": "1b9582a95637cb89a32b81fea6e756605e89368e5f9f7445dd14e5d5a0d3ee11",
+      "card": {
+        "oracleId": "0956bc16-ff04-4e96-8059-ef62afa2405f",
+        "scryfallId": "a26bf6fd-ced3-4c37-8adb-9a75c6d6d5cc",
+        "name": "The Eighth Doctor",
+        "manaCost": "{4}{W}{U}",
+        "cmc": 6,
+        "colors": [
+          "U",
+          "W"
+        ],
+        "colorIdentity": [
+          "U",
+          "W"
+        ],
+        "typeLine": "Legendary Creature — Time Lord Doctor",
+        "supertypes": [
+          "Legendary"
+        ],
+        "types": [
+          "Creature"
+        ],
+        "subtypes": [
+          "Time",
+          "Lord",
+          "Doctor"
+        ],
+        "oracleText": "When The Eighth Doctor enters, mill three cards.\nOnce during each of your turns, you may play a historic land or cast a historic permanent spell from your graveyard. If you do, it gains \"If this permanent would leave the battlefield, exile it instead of putting it anywhere else.\"",
+        "power": "4",
+        "toughness": "4",
+        "loyalty": null,
+        "defense": null,
+        "keywords": [
+          "Mill"
+        ],
+        "layout": "normal",
+        "commanderLegality": "legal",
+        "isBasicLand": false
+      }
+    },
+    {
+      "sha256": "961270fd6c5b21fad9fadb20c074974fa17988e95b76448160677215feee07fa",
+      "card": {
+        "oracleId": "b2bd40a1-1857-4f4c-aed6-d4e224ac0ef7",
+        "scryfallId": "14adc0af-de61-4872-916c-3cf480dece46",
+        "name": "Thrumming Stone",
+        "manaCost": "{5}",
+        "cmc": 5,
+        "colors": [],
+        "colorIdentity": [],
+        "typeLine": "Legendary Artifact",
+        "supertypes": [
+          "Legendary"
+        ],
+        "types": [
+          "Artifact"
+        ],
+        "subtypes": [],
+        "oracleText": "Spells you cast have ripple 4. (Whenever you cast a spell, you may reveal the top four cards of your library. You may cast spells with the same name as that spell from among the revealed cards without paying their mana costs. Put the rest on the bottom of your library.)",
+        "power": null,
+        "toughness": null,
+        "loyalty": null,
+        "defense": null,
+        "keywords": [],
+        "layout": "normal",
+        "commanderLegality": "legal",
+        "isBasicLand": false
+      }
+    },
+    {
+      "sha256": "652c6e994ebcea17c80f37d433df1df4f8d4e4dd121ce2ff0e7859565d1811ad",
+      "card": {
+        "oracleId": "3f8a8650-0e38-4926-8f48-526351e6a863",
+        "scryfallId": "5bdbf507-6fd7-49f6-b437-8f2ce2d0eb0f",
+        "name": "Zaffai and the Tempests",
+        "manaCost": "{5}{U}{R}",
+        "cmc": 7,
+        "colors": [
+          "R",
+          "U"
+        ],
+        "colorIdentity": [
+          "R",
+          "U"
+        ],
+        "typeLine": "Legendary Creature — Human Bard Sorcerer",
+        "supertypes": [
+          "Legendary"
+        ],
+        "types": [
+          "Creature"
+        ],
+        "subtypes": [
+          "Human",
+          "Bard",
+          "Sorcerer"
+        ],
+        "oracleText": "Once during each of your turns, you may cast an instant or sorcery spell from your hand without paying its mana cost.",
+        "power": "5",
+        "toughness": "7",
+        "loyalty": null,
+        "defense": null,
+        "keywords": [],
+        "layout": "normal",
+        "commanderLegality": "legal",
+        "isBasicLand": false
+      }
+    }
+  ]
+}

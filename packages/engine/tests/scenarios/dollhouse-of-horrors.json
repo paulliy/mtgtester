@@ -1,0 +1,82 @@
+{
+  "schemaVersion": 1,
+  "card": "Dollhouse of Horrors",
+  "supportCards": [
+    {
+      "name": "Scenario Giant",
+      "typeLine": "Creature — Giant",
+      "manaCost": "{2}{G}{G}",
+      "oracleText": "",
+      "power": "5",
+      "toughness": "5"
+    },
+    {
+      "name": "Scenario Lancer",
+      "typeLine": "Creature — Knight",
+      "manaCost": "{2}",
+      "oracleText": "First strike",
+      "power": "3",
+      "toughness": "2"
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "dollhouse-of-horrors-lancer",
+      "title": "Dollhouse of Horrors: a toy that attacks at once",
+      "clauses": [1],
+      "instructions": [
+        "Activate Dollhouse of Horrors, exiling Scenario Lancer from your graveyard, then attack P2 with the token."
+      ],
+      "expectedOutcome": "The token is a 1/1 Construct with first strike and haste, and P2 is at 39 life.",
+      "seats": {
+        "P1": {
+          "battlefield": ["Dollhouse of Horrors", "Wastes"],
+          "graveyard": ["Scenario Lancer"]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/^Dollhouse of Horrors/"
+        },
+        {
+          "player": "P1",
+          "choose": "Declare attackers",
+          "targets": ["P2"]
+        }
+      ],
+      "expect": [
+        {
+          "stats": {
+            "card": "Scenario Lancer",
+            "power": 1,
+            "toughness": 1
+          }
+        },
+        {
+          "keywords": {
+            "card": "Scenario Lancer",
+            "has": ["first strike", "haste"]
+          }
+        },
+        {
+          "life": {
+            "player": "P2",
+            "equals": 39
+          }
+        },
+        {
+          "zone": {
+            "player": "P1",
+            "zone": "exile",
+            "has": ["Scenario Lancer"]
+          }
+        }
+      ],
+      "continue": {
+        "throughCombat": true,
+        "toPostcombatMain": true
+      }
+    }
+  ]
+}

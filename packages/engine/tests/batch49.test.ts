@@ -231,10 +231,10 @@ describe('batch 49', () => {
         name,
       ).toHaveLength(1);
     }
-    // Power-up is also once only, and cheaper on the turn its permanent entered: not modeled.
-    expect(probe('Power-up — {6}{R}: Put three +1/+1 counters on this creature.').modeled).toBe(
-      false,
-    );
+    // Power-up is also once only, but it isn't exhaust: it's cheaper on the turn it entered.
+    const powerUp = probe('Power-up — {6}{R}: Put three +1/+1 counters on this creature.');
+    expect(powerUp.activatedAbilities).toMatchObject([{ powerUp: true }]);
+    expect(powerUp.activatedAbilities[0]?.exhaust).toBeUndefined();
   });
 
   it('sudden-spoiling-locks-its-set — Sudden Spoiling: only the target player and only creatures there now', () => {

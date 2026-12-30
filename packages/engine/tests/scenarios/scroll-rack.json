@@ -1,0 +1,82 @@
+{
+  "schemaVersion": 1,
+  "card": "Scroll Rack",
+  "supportCards": [
+    {
+      "name": "Scenario Bear",
+      "typeLine": "Creature — Bear",
+      "manaCost": "{1}",
+      "oracleText": "",
+      "power": "2",
+      "toughness": "2"
+    },
+    {
+      "name": "Scenario Giant",
+      "typeLine": "Creature — Giant",
+      "manaCost": "{2}{G}{G}",
+      "oracleText": "",
+      "power": "5",
+      "toughness": "5"
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "scroll-rack-swap",
+      "title": "Scroll Rack: trade two cards",
+      "clauses": [1],
+      "instructions": [
+        "Activate Scroll Rack and exile Scenario Bear and Scenario Giant from your hand, keeping their order."
+      ],
+      "expectedOutcome": "You have Island and Swamp in hand, and the two creatures are on top of your library.",
+      "seats": {
+        "P1": {
+          "hand": ["Scenario Bear", "Scenario Giant"],
+          "battlefield": ["Scroll Rack", "Wastes"],
+          "libraryTop": ["Island", "Swamp"]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/^Scroll Rack/"
+        },
+        {
+          "player": "P1",
+          "choose": "/Exile Scenario Bear/"
+        },
+        {
+          "player": "P1",
+          "choose": "/Exile Scenario Giant/"
+        },
+        {
+          "player": "P1",
+          "choose": "/Keep the current/"
+        }
+      ],
+      "expect": [
+        {
+          "zone": {
+            "player": "P1",
+            "zone": "hand",
+            "has": ["Island", "Swamp"],
+            "lacks": ["Scenario Bear", "Scenario Giant"]
+          }
+        },
+        {
+          "zone": {
+            "player": "P1",
+            "zone": "exile",
+            "lacks": ["Scenario Bear"]
+          }
+        },
+        {
+          "zone": {
+            "player": "P1",
+            "zone": "library",
+            "has": ["Scenario Bear", "Scenario Giant"]
+          }
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,535 @@
+{
+  "schemaVersion": 1,
+  "source": "packages/server/fixtures/edhrec-pinned-oracle.json",
+  "pinnedAt": "2026-12-24",
+  "cards": [
+    {
+      "sha256": "116caf37d38d7ba9cbf1d01bb3f82248763c30ada0a2b00b9af38173afd67cda",
+      "card": {
+        "oracleId": "8dedb9a7-0afa-4dff-b124-2344c170f11a",
+        "scryfallId": "c9f1fc97-00c0-492b-a4a3-b179afc2f95d",
+        "name": "Abaddon the Despoiler",
+        "manaCost": "{2}{U}{B}{R}",
+        "cmc": 5,
+        "colors": [
+          "B",
+          "R",
+          "U"
+        ],
+        "colorIdentity": [
+          "B",
+          "R",
+          "U"
+        ],
+        "typeLine": "Legendary Creature — Astartes Warrior",
+        "supertypes": [
+          "Legendary"
+        ],
+        "types": [
+          "Creature"
+        ],
+        "subtypes": [
+          "Astartes",
+          "Warrior"
+        ],
+        "oracleText": "Trample\nMark of Chaos Ascendant — During your turn, spells you cast from your hand with mana value X or less have cascade, where X is the total amount of life your opponents have lost this turn.",
+        "power": "5",
+        "toughness": "5",
+        "loyalty": null,
+        "defense": null,
+        "keywords": [
+          "Mark of Chaos Ascendant",
+          "Trample"
+        ],
+        "layout": "normal",
+        "commanderLegality": "legal",
+        "isBasicLand": false
+      }
+    },
+    {
+      "sha256": "4975805c6ba8a61142bb4e780ee32b512f34c9f5acfc18d99340d1c4447b0195",
+      "card": {
+        "oracleId": "d6cd4aa1-ff3a-4453-8735-e5ace5cbe386",
+        "scryfallId": "2ef42c3f-f22e-4e99-adb0-9e8f8d442347",
+        "name": "Baba Lysaga, Night Witch",
+        "manaCost": "{1}{B}{G}",
+        "cmc": 3,
+        "colors": [
+          "B",
+          "G"
+        ],
+        "colorIdentity": [
+          "B",
+          "G"
+        ],
+        "typeLine": "Legendary Creature — Human Warlock",
+        "supertypes": [
+          "Legendary"
+        ],
+        "types": [
+          "Creature"
+        ],
+        "subtypes": [
+          "Human",
+          "Warlock"
+        ],
+        "oracleText": "{T}, Sacrifice up to three permanents: If there were three or more card types among the sacrificed permanents, each opponent loses 3 life, you gain 3 life, and you draw three cards.",
+        "power": "3",
+        "toughness": "3",
+        "loyalty": null,
+        "defense": null,
+        "keywords": [],
+        "layout": "normal",
+        "commanderLegality": "legal",
+        "isBasicLand": false
+      }
+    },
+    {
+      "sha256": "bb9d07c641188e015aae2265145ba74041fdb3afa23f887cf3f028f2a05bf5e6",
+      "card": {
+        "oracleId": "8a446307-d9ff-4854-90e6-9cdff5b77aa6",
+        "scryfallId": "6e346481-c01c-4a93-876e-1130c5edd970",
+        "name": "Dark Apostle",
+        "manaCost": "{3}{R}",
+        "cmc": 4,
+        "colors": [
+          "R"
+        ],
+        "colorIdentity": [
+          "R"
+        ],
+        "typeLine": "Creature — Astartes Warlock",
+        "supertypes": [],
+        "types": [
+          "Creature"
+        ],
+        "subtypes": [
+          "Astartes",
+          "Warlock"
+        ],
+        "oracleText": "Gift of Chaos — {3}, {T}: The next noncreature spell you cast this turn has cascade. (When you cast that spell, exile cards from the top of your library until you exile a nonland card that costs less. You may cast it without paying its mana cost. Put the exiled cards on the bottom in a random order.)",
+        "power": "3",
+        "toughness": "3",
+        "loyalty": null,
+        "defense": null,
+        "keywords": [
+          "Gift of Chaos"
+        ],
+        "layout": "normal",
+        "commanderLegality": "legal",
+        "isBasicLand": false
+      }
+    },
+    {
+      "sha256": "0fac3e226880fe8a8aeb34e6ca4be759210ed6f3b0e23d317528042ef9074e74",
+      "card": {
+        "oracleId": "73970475-f899-4e93-8498-286240181295",
+        "scryfallId": "396abc9e-a738-430d-85cc-448ace2548f9",
+        "name": "Dollhouse of Horrors",
+        "manaCost": "{5}",
+        "cmc": 5,
+        "colors": [],
+        "colorIdentity": [],
+        "typeLine": "Artifact",
+        "supertypes": [],
+        "types": [
+          "Artifact"
+        ],
+        "subtypes": [],
+        "oracleText": "{1}, {T}, Exile a creature card from your graveyard: Create a token that's a copy of the exiled card, except it's a 0/0 Construct artifact in addition to its other types and it has \"This token gets +1/+1 for each Construct you control.\" It gains haste until end of turn. Activate only as a sorcery.",
+        "power": null,
+        "toughness": null,
+        "loyalty": null,
+        "defense": null,
+        "keywords": [],
+        "layout": "normal",
+        "commanderLegality": "legal",
+        "isBasicLand": false
+      }
+    },
+    {
+      "sha256": "312716370578e505bbcb0aff6344a4ec359ce93c0bd8e207238cfaa21622a06b",
+      "card": {
+        "oracleId": "d3564614-4463-4683-83f0-07561ab3431c",
+        "scryfallId": "4acaf396-f950-42da-85ab-149ffb31fee6",
+        "name": "Forsworn Paladin",
+        "manaCost": "{B}",
+        "cmc": 1,
+        "colors": [
+          "B"
+        ],
+        "colorIdentity": [
+          "B"
+        ],
+        "typeLine": "Creature — Human Knight",
+        "supertypes": [],
+        "types": [
+          "Creature"
+        ],
+        "subtypes": [
+          "Human",
+          "Knight"
+        ],
+        "oracleText": "Menace\n{1}{B}, {T}, Pay 1 life: Create a Treasure token.\n{2}{B}: Target creature gets +2/+0 until end of turn. If mana from a Treasure was spent to activate this ability, that creature also gains deathtouch until end of turn.",
+        "power": "1",
+        "toughness": "1",
+        "loyalty": null,
+        "defense": null,
+        "keywords": [
+          "Treasure",
+          "Menace"
+        ],
+        "layout": "normal",
+        "commanderLegality": "legal",
+        "isBasicLand": false
+      }
+    },
+    {
+      "sha256": "fc12621b235bdceaf7a9e440ffe1c815d1a05676a125beaff56a3d59c68a2189",
+      "card": {
+        "oracleId": "add46292-470e-47fa-a261-4884d02e65fe",
+        "scryfallId": "6affd9c6-f7ab-488e-85fa-2a3a48383414",
+        "name": "Horizon Stone",
+        "manaCost": "{5}",
+        "cmc": 5,
+        "colors": [],
+        "colorIdentity": [],
+        "typeLine": "Artifact",
+        "supertypes": [],
+        "types": [
+          "Artifact"
+        ],
+        "subtypes": [],
+        "oracleText": "If you would lose unspent mana, that mana becomes colorless instead.",
+        "power": null,
+        "toughness": null,
+        "loyalty": null,
+        "defense": null,
+        "keywords": [],
+        "layout": "normal",
+        "commanderLegality": "legal",
+        "isBasicLand": false
+      }
+    },
+    {
+      "sha256": "0e27e7745ff6ff1ad97d745569c47e3b27d52c31cfdf07bea65fe96555f8b7d4",
+      "card": {
+        "oracleId": "5b6f2770-e774-4a77-801f-a3fda093c3dd",
+        "scryfallId": "8f8659f6-a793-4edc-8401-d9126840c1c2",
+        "name": "Human Torch, Johnny Storm",
+        "manaCost": "{2}{R}",
+        "cmc": 3,
+        "colors": [
+          "R"
+        ],
+        "colorIdentity": [
+          "R"
+        ],
+        "typeLine": "Legendary Creature — Human Hero",
+        "supertypes": [
+          "Legendary"
+        ],
+        "types": [
+          "Creature"
+        ],
+        "subtypes": [
+          "Human",
+          "Hero"
+        ],
+        "oracleText": "Flying\nWhenever you draw a card, if you control another Hero, Human Torch deals 1 damage to target opponent.\nPower-up — {6}{R}: Put three +1/+1 counters on Human Torch. (Activate each power-up ability only once. Reduce the cost by his mana cost if he entered this turn.)",
+        "power": "2",
+        "toughness": "2",
+        "loyalty": null,
+        "defense": null,
+        "keywords": [
+          "Flying",
+          "Power-up"
+        ],
+        "layout": "normal",
+        "commanderLegality": "legal",
+        "isBasicLand": false
+      }
+    },
+    {
+      "sha256": "c139e5665dfa83c3a130a17e0e014dcb3ed4ce96160df0b196274df7796d216e",
+      "card": {
+        "oracleId": "46ce3698-e4e6-44e9-8b99-2b12a703e91e",
+        "scryfallId": "8cf33d80-0704-4dc4-8e8d-1dcbcbc35add",
+        "name": "Keen-Eyed Curator",
+        "manaCost": "{G}{G}",
+        "cmc": 2,
+        "colors": [
+          "G"
+        ],
+        "colorIdentity": [
+          "G"
+        ],
+        "typeLine": "Creature — Raccoon Scout",
+        "supertypes": [],
+        "types": [
+          "Creature"
+        ],
+        "subtypes": [
+          "Raccoon",
+          "Scout"
+        ],
+        "oracleText": "As long as there are four or more card types among cards exiled with this creature, it gets +4/+4 and has trample.\n{1}: Exile target card from a graveyard.",
+        "power": "3",
+        "toughness": "3",
+        "loyalty": null,
+        "defense": null,
+        "keywords": [],
+        "layout": "normal",
+        "commanderLegality": "legal",
+        "isBasicLand": false
+      }
+    },
+    {
+      "sha256": "332559842888bf4e1ab7b1951363a7955d4a4b1403833eee2d7541c45a58c94f",
+      "card": {
+        "oracleId": "0d2fa39a-9cac-4a1f-bb1e-b6162e6d5169",
+        "scryfallId": "22bf056b-24bb-4f32-93af-088817f42ce8",
+        "name": "Lazotep Quarry",
+        "manaCost": null,
+        "cmc": 0,
+        "colors": [],
+        "colorIdentity": [],
+        "typeLine": "Land — Desert",
+        "supertypes": [],
+        "types": [
+          "Land"
+        ],
+        "subtypes": [
+          "Desert"
+        ],
+        "oracleText": "{T}: Add {C}.\n{T}, Sacrifice a creature: Add one mana of any color.\n{X}{2}, {T}, Sacrifice a Desert: Exile target creature card with mana value X from your graveyard. Create a token that's a copy of it, except it's a 4/4 black Zombie. Activate only as a sorcery.",
+        "power": null,
+        "toughness": null,
+        "loyalty": null,
+        "defense": null,
+        "keywords": [],
+        "layout": "normal",
+        "commanderLegality": "legal",
+        "isBasicLand": false
+      }
+    },
+    {
+      "sha256": "94254c3490eccc572cf291716a18e4e6b37c6dac602638107463cceaab63c92b",
+      "card": {
+        "oracleId": "add020f8-a6ae-4ce1-8d4e-f48f3fd14767",
+        "scryfallId": "5815fe6e-e26b-4918-a090-55d6442722c1",
+        "name": "Osgir, the Reconstructor",
+        "manaCost": "{2}{R}{W}",
+        "cmc": 4,
+        "colors": [
+          "R",
+          "W"
+        ],
+        "colorIdentity": [
+          "R",
+          "W"
+        ],
+        "typeLine": "Legendary Creature — Giant Artificer",
+        "supertypes": [
+          "Legendary"
+        ],
+        "types": [
+          "Creature"
+        ],
+        "subtypes": [
+          "Giant",
+          "Artificer"
+        ],
+        "oracleText": "Vigilance\n{1}, Sacrifice an artifact: Target creature you control gets +2/+0 until end of turn.\n{X}, {T}, Exile an artifact card with mana value X from your graveyard: Create two tokens that are copies of the exiled card. Activate only as a sorcery.",
+        "power": "4",
+        "toughness": "4",
+        "loyalty": null,
+        "defense": null,
+        "keywords": [
+          "Vigilance"
+        ],
+        "layout": "normal",
+        "commanderLegality": "legal",
+        "isBasicLand": false
+      }
+    },
+    {
+      "sha256": "0b772b329615d95b0319f31061406991da4efa08c3b1dcb34754bb8bb4389b87",
+      "card": {
+        "oracleId": "26005003-afcb-4c32-a760-be950246ff0f",
+        "scryfallId": "28603c1c-f9b4-4001-bc56-d1453d5cacf5",
+        "name": "Planar Nexus",
+        "manaCost": null,
+        "cmc": 0,
+        "colors": [],
+        "colorIdentity": [],
+        "typeLine": "Land",
+        "supertypes": [],
+        "types": [
+          "Land"
+        ],
+        "subtypes": [],
+        "oracleText": "This land is every nonbasic land type. (Nonbasic land types include Cave, Desert, Gate, Lair, Locus, Mine, Power-Plant, Sphere, Tower, and Urza's.)\n{T}: Add {C}.\n{1}, {T}: Add one mana of any color.",
+        "power": null,
+        "toughness": null,
+        "loyalty": null,
+        "defense": null,
+        "keywords": [],
+        "layout": "normal",
+        "commanderLegality": "legal",
+        "isBasicLand": false
+      }
+    },
+    {
+      "sha256": "2a95b08440b7111035a227430cf1538994a3f0f97cfd4e6d4abb882407fedd9e",
+      "card": {
+        "oracleId": "ef1e2d3d-e977-4729-9430-eba6242e5dfe",
+        "scryfallId": "d633a188-f533-4d28-b3f0-a19f4d78cc40",
+        "name": "Rain of Riches",
+        "manaCost": "{3}{R}{R}",
+        "cmc": 5,
+        "colors": [
+          "R"
+        ],
+        "colorIdentity": [
+          "R"
+        ],
+        "typeLine": "Enchantment",
+        "supertypes": [],
+        "types": [
+          "Enchantment"
+        ],
+        "subtypes": [],
+        "oracleText": "When this enchantment enters, create two Treasure tokens.\nThe first spell you cast each turn that mana from a Treasure was spent to cast has cascade. (When you cast the spell, exile cards from the top of your library until you exile a nonland card that costs less. You may cast it without paying its mana cost. Put the exiled cards on the bottom in a random order.)",
+        "power": null,
+        "toughness": null,
+        "loyalty": null,
+        "defense": null,
+        "keywords": [
+          "Treasure"
+        ],
+        "layout": "normal",
+        "commanderLegality": "legal",
+        "isBasicLand": false
+      }
+    },
+    {
+      "sha256": "cff2616afe6cb8544401b2ce9dcffd64086ee6e7672fc5ff4b0fccf789f6562f",
+      "card": {
+        "oracleId": "550b8bee-1773-427b-b300-aaceff243e11",
+        "scryfallId": "0d3ee29d-b374-471d-80c3-bcad7a4226e6",
+        "name": "Retribution of the Ancients",
+        "manaCost": "{B}",
+        "cmc": 1,
+        "colors": [
+          "B"
+        ],
+        "colorIdentity": [
+          "B"
+        ],
+        "typeLine": "Enchantment",
+        "supertypes": [],
+        "types": [
+          "Enchantment"
+        ],
+        "subtypes": [],
+        "oracleText": "{B}, Remove X +1/+1 counters from among creatures you control: Target creature gets -X/-X until end of turn.",
+        "power": null,
+        "toughness": null,
+        "loyalty": null,
+        "defense": null,
+        "keywords": [],
+        "layout": "normal",
+        "commanderLegality": "legal",
+        "isBasicLand": false
+      }
+    },
+    {
+      "sha256": "f6742c98fddbb61248132cf7b93f56d693c39c5ea7b8daa1799dbabb3ae6c7c6",
+      "card": {
+        "oracleId": "648bd03d-247e-4d6f-87a9-12a67688cbf5",
+        "scryfallId": "dfaaa58d-89bb-4cb3-96a6-b480e6f6954e",
+        "name": "Scroll Rack",
+        "manaCost": "{2}",
+        "cmc": 2,
+        "colors": [],
+        "colorIdentity": [],
+        "typeLine": "Artifact",
+        "supertypes": [],
+        "types": [
+          "Artifact"
+        ],
+        "subtypes": [],
+        "oracleText": "{1}, {T}: Exile any number of cards from your hand face down. Put that many cards from the top of your library into your hand. Then look at the exiled cards and put them on top of your library in any order.",
+        "power": null,
+        "toughness": null,
+        "loyalty": null,
+        "defense": null,
+        "keywords": [],
+        "layout": "normal",
+        "commanderLegality": "legal",
+        "isBasicLand": false
+      }
+    },
+    {
+      "sha256": "ecd540702f9e1d0241e90f61017b826c94a61eddd6078ba8779faa9dc147f201",
+      "card": {
+        "oracleId": "de8ccd32-f537-4a11-8dc4-e48836a0b139",
+        "scryfallId": "5616e0c7-1f1d-4716-95e5-773a8e3ae5e3",
+        "name": "Sidewinder Sliver",
+        "manaCost": "{W}",
+        "cmc": 1,
+        "colors": [
+          "W"
+        ],
+        "colorIdentity": [
+          "W"
+        ],
+        "typeLine": "Creature — Sliver",
+        "supertypes": [],
+        "types": [
+          "Creature"
+        ],
+        "subtypes": [
+          "Sliver"
+        ],
+        "oracleText": "All Sliver creatures have flanking. (Whenever a creature without flanking blocks a Sliver, the blocking creature gets -1/-1 until end of turn.)",
+        "power": "1",
+        "toughness": "1",
+        "loyalty": null,
+        "defense": null,
+        "keywords": [],
+        "layout": "normal",
+        "commanderLegality": "legal",
+        "isBasicLand": false
+      }
+    },
+    {
+      "sha256": "1b75c3a8c604693384357d7f5a0c2a497b96fe8b94a8c9cbf67d39117cd5f208",
+      "card": {
+        "oracleId": "69d994f2-b8f6-425f-9655-977c2144d40c",
+        "scryfallId": "316caa4e-a53a-460b-978c-5f0fba7bc549",
+        "name": "Trinisphere",
+        "manaCost": "{3}",
+        "cmc": 3,
+        "colors": [],
+        "colorIdentity": [],
+        "typeLine": "Artifact",
+        "supertypes": [],
+        "types": [
+          "Artifact"
+        ],
+        "subtypes": [],
+        "oracleText": "As long as this artifact is untapped, each spell that would cost less than three mana to cast costs three mana to cast. (Additional mana in the cost may be paid with any color of mana or colorless mana. For example, a spell that would cost {1}{B} to cast costs {2}{B} to cast instead.)",
+        "power": null,
+        "toughness": null,
+        "loyalty": null,
+        "defense": null,
+        "keywords": [],
+        "layout": "normal",
+        "commanderLegality": "legal",
+        "isBasicLand": false
+      }
+    }
+  ]
+}

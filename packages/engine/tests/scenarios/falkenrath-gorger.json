@@ -1,0 +1,68 @@
+{
+  "schemaVersion": 1,
+  "card": "Falkenrath Gorger",
+  "supportCards": [
+    {
+      "name": "Scenario Study",
+      "typeLine": "Sorcery",
+      "manaCost": "{U}",
+      "oracleText": "Draw a card, then discard a card."
+    },
+    {
+      "name": "Scenario Vampire",
+      "typeLine": "Creature — Vampire",
+      "manaCost": "{1}{B}",
+      "oracleText": "",
+      "power": "2",
+      "toughness": "2"
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "falkenrath-gorger-madness",
+      "title": "Falkenrath Gorger: a discarded Vampire returns",
+      "clauses": [1],
+      "instructions": [
+        "Cast Scenario Study, discard Scenario Vampire, and cast it for its madness cost."
+      ],
+      "expectedOutcome": "Scenario Vampire is on the battlefield.",
+      "seats": {
+        "P1": {
+          "hand": ["Scenario Study", "Scenario Vampire"],
+          "battlefield": ["Falkenrath Gorger", "Island", "Swamp", "Swamp"],
+          "libraryTop": ["Plains"]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/^Cast Scenario Study/"
+        },
+        {
+          "player": "P1",
+          "choose": "/Scenario Vampire/"
+        },
+        {
+          "player": "P1",
+          "choose": "/^Cast Scenario Vampire/"
+        }
+      ],
+      "expect": [
+        {
+          "zone": {
+            "player": "P1",
+            "zone": "battlefield",
+            "has": ["Scenario Vampire"]
+          }
+        },
+        {
+          "zone": {
+            "player": "P1",
+            "zone": "graveyard",
+            "lacks": ["Scenario Vampire"]
+          }
+        }
+      ]
+    }
+  ]
+}
