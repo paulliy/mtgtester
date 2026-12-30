@@ -5892,5 +5892,28 @@ button.selected,
   .decision .tray-hint {
     display: none;
   }
+  /* A plain priority stop needs two lines, not four: its title sits beside the answers and the
+     "Playable now" label beside its list. Stacked, they and the bars left the boards 87px. */
+  .decision:has(.prompt.dt-sr) {
+    flex-flow: row wrap;
+    align-items: center;
+    column-gap: 1rem;
+    max-height: 34vh;
+    padding-block: 0.4rem;
+  }
+  .decision:has(.prompt.dt-sr) .quick-actions {
+    margin: 0;
+    padding-block: 0;
+  }
+  .decision:has(.prompt.dt-sr) .playable-now {
+    flex: 1 1 100%;
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    margin: 0;
+  }
+  .decision:has(.prompt.dt-sr) .playable-now > strong {
+    flex: none;
+  }
 }
 </style>

@@ -562,6 +562,8 @@ export type RuleStatic =
       anyManaAbility?: true;
       add:
         | { kind: 'fixed'; units: ManaUnit[] }
+        /** "An additional {G} for each Elf on the battlefield" (Elvish Guidance). */
+        | { kind: 'forEach'; unit: ManaUnit; count: Value }
         | { kind: 'oneOfProducedTypes' }
         /** Caged Sun: one more mana of the source's chosen color, when that color is produced. */
         | { kind: 'chosenColorIfProduced' }

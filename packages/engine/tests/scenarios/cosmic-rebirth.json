@@ -1,0 +1,55 @@
+{
+  "schemaVersion": 1,
+  "card": "Cosmic Rebirth",
+  "supportCards": [
+    {
+      "name": "Scenario Bear",
+      "typeLine": "Creature — Bear",
+      "manaCost": "{1}",
+      "power": "2",
+      "toughness": "2"
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "cosmic-rebirth-onto-the-battlefield",
+      "title": "Cosmic Rebirth: onto the battlefield if it is cheap",
+      "clauses": [1, 2],
+      "instructions": ["Cast Cosmic Rebirth on Scenario Bear and put it onto the battlefield."],
+      "expectedOutcome": "Scenario Bear is on the battlefield, and P1 gains 3 life.",
+      "seats": {
+        "P1": {
+          "hand": ["Cosmic Rebirth"],
+          "battlefield": ["Forest", "Plains", "Plains"],
+          "graveyard": ["Scenario Bear"]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/^Cast Cosmic Rebirth/",
+          "targets": ["Scenario Bear"]
+        },
+        {
+          "player": "P1",
+          "choose": "/onto the battlefield/"
+        }
+      ],
+      "expect": [
+        {
+          "zone": {
+            "player": "P1",
+            "zone": "battlefield",
+            "has": ["Scenario Bear"]
+          }
+        },
+        {
+          "life": {
+            "player": "P1",
+            "equals": 43
+          }
+        }
+      ]
+    }
+  ]
+}

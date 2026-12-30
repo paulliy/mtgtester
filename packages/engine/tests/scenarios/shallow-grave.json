@@ -1,0 +1,67 @@
+{
+  "schemaVersion": 1,
+  "card": "Shallow Grave",
+  "supportCards": [
+    {
+      "name": "Scenario Bear",
+      "typeLine": "Creature — Bear",
+      "manaCost": "{1}",
+      "power": "2",
+      "toughness": "2"
+    },
+    {
+      "name": "Scenario Ogre",
+      "typeLine": "Creature — Ogre",
+      "manaCost": "{3}",
+      "power": "4",
+      "toughness": "4"
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "shallow-grave-top-creature",
+      "title": "Shallow Grave: the top creature card returns",
+      "clauses": [1],
+      "instructions": [
+        "Cast Shallow Grave with Scenario Bear under Scenario Ogre in your graveyard, then attack P2."
+      ],
+      "expectedOutcome": "Scenario Ogre returns with haste and deals 4 damage to P2.",
+      "continue": {
+        "throughCombat": true
+      },
+      "seats": {
+        "P1": {
+          "hand": ["Shallow Grave"],
+          "battlefield": ["Swamp", "Swamp"],
+          "graveyard": ["Scenario Bear", "Scenario Ogre"]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/^Cast Shallow Grave/"
+        },
+        {
+          "player": "P1",
+          "choose": "Declare attackers",
+          "targets": ["P2"]
+        }
+      ],
+      "expect": [
+        {
+          "life": {
+            "player": "P2",
+            "equals": 36
+          }
+        },
+        {
+          "zone": {
+            "player": "P1",
+            "zone": "graveyard",
+            "has": ["Scenario Bear"]
+          }
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,61 @@
+{
+  "schemaVersion": 1,
+  "card": "Here Comes a New Hero!",
+  "supportCards": [
+    {
+      "name": "Scenario Bear",
+      "typeLine": "Creature — Bear",
+      "manaCost": "{1}",
+      "power": "2",
+      "toughness": "2"
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "here-comes-a-new-hero-copy-up-to-x",
+      "title": "Here Comes a New Hero!: a copy of a small creature",
+      "clauses": [1],
+      "instructions": [
+        "Cast Here Comes a New Hero! with X = 1, drawing yourself and copying Scenario Bear."
+      ],
+      "expectedOutcome": "P1 draws Plains and creates a token copy of Scenario Bear.",
+      "seats": {
+        "P1": {
+          "hand": ["Here Comes a New Hero!"],
+          "battlefield": ["Island", "Island", "Island", "Island"],
+          "libraryTop": ["Plains"]
+        },
+        "P2": {
+          "battlefield": ["Scenario Bear"]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/Cast Here Comes a New Hero.*X ?= ?1\\b/",
+          "targets": ["P1"]
+        },
+        {
+          "player": "P1",
+          "choose": "/Scenario Bear/"
+        }
+      ],
+      "expect": [
+        {
+          "zone": {
+            "player": "P1",
+            "zone": "hand",
+            "has": ["Plains"]
+          }
+        },
+        {
+          "zone": {
+            "player": "P1",
+            "zone": "battlefield",
+            "has": ["Scenario Bear"]
+          }
+        }
+      ]
+    }
+  ]
+}

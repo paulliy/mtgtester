@@ -1,0 +1,52 @@
+{
+  "schemaVersion": 1,
+  "card": "Dark Depths",
+  "supportCards": [],
+  "scenarios": [
+    {
+      "id": "dark-depths-marit-lage",
+      "title": "Dark Depths: no ice counters left",
+      "clauses": [2, 3],
+      "instructions": ["Pay {3} to remove the last ice counter from Dark Depths."],
+      "expectedOutcome": "Dark Depths is sacrificed, and P1 creates Marit Lage, a 20/20.",
+      "seats": {
+        "P1": {
+          "battlefield": [
+            {
+              "card": "Dark Depths",
+              "counters": {
+                "ice": 1
+              }
+            },
+            "Island",
+            "Island",
+            "Island"
+          ]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/Dark Depths/"
+        }
+      ],
+      "expect": [
+        {
+          "stats": {
+            "card": "Marit Lage",
+            "power": 20,
+            "toughness": 20,
+            "player": "P1"
+          }
+        },
+        {
+          "zone": {
+            "player": "P1",
+            "zone": "graveyard",
+            "has": ["Dark Depths"]
+          }
+        }
+      ]
+    }
+  ]
+}

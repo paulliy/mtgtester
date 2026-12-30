@@ -63,7 +63,12 @@ export type SlotAllocator = (
   /** What else a stack target must be ("target activated or triggered ability"). */
   extra?: Pick<
     TargetSpec,
-    'stackKind' | 'orSpell' | 'spellTargets' | 'stackSource' | 'differentFromSlots'
+    | 'stackKind'
+    | 'orSpell'
+    | 'spellTargets'
+    | 'stackSource'
+    | 'differentFromSlots'
+    | 'manaValueAtMost'
   >,
 ) => number;
 

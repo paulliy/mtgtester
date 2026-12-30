@@ -314,6 +314,8 @@ export function parseEventFormHead(
 }
 
 export interface EventFormOptions extends PairedOptions {
+  /** The trigger is about the attackers one player declared (`attackGroupIds`). */
+  attackGroup?: boolean;
   thatMany?: Value;
   targetedTrigger?: boolean;
   departedSelf?: boolean;

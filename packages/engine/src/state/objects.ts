@@ -1968,6 +1968,8 @@ function entersExiledUncast(ctx: GameContext, obj: EngineObject, target: MoveDes
     return false;
   if (target.faceDown === true || target.addTypes?.includes('Creature') === true) return true;
   const printed = getDefByOracleId(ctx, obj.oracleId, obj.name);
+  // Entering transformed, it would be what its back face is (CR 614.12).
+  if (target.transformed === true) return enteringBackFace(printed).types.includes('Creature');
   const face = target.face ?? obj.face;
   if (face === 'back' && printed.alternativeCasts?.some((alt) => alt.landFace !== undefined))
     return false;
@@ -5423,6 +5425,7 @@ function queueObjectEventTriggers(
         }
         if ('forMana' in spec && spec.forMana === true && s.forMana !== true) return false;
         if ('noncombat' in spec && spec.noncombat === true && s.noncombat !== true) return false;
+        if ('combat' in spec && spec.combat === true && s.noncombat === true) return false;
         if ('opposingKeyword' in spec && spec.opposingKeyword !== undefined) {
           const other = ctx.state.battlefield.find((perm) => perm.id === s.blockedObjectId);
           if (
@@ -6078,6 +6081,11 @@ function queueSpellWatcherTriggers(
         if (ordinalMatches === null ? spec.orCopies !== true : !ordinalMatches(spec, from))
           continue;
         if (
+          spec.manaValueIsCounters !== undefined &&
+          (source.counters[spec.manaValueIsCounters] ?? 0) !== manaValue
+        )
+          continue;
+        if (
           spec.sharesCreatureType === true &&
           !computeCharacteristics(ctx, source).subtypes.some(
             (subtype) => CREATURE_TYPES.includes(subtype) && candidate.subtypes.includes(subtype),
@@ -6472,7 +6480,13 @@ function bindTriggeringStackObject(ability: Ability, stackObjectId: string | und
     effects: ability.effects.map((effect) =>
       effect.op === 'counterTriggeringObject'
         ? effect.unlessPays === undefined
-          ? { op: 'counterStackObject' as const, stackObjectId }
+          ? effect.unlessDiscards === true
+            ? {
+                op: 'counterUnlessPays' as const,
+                cost: { kind: 'discard' as const },
+                stackObjectId,
+              }
+            : { op: 'counterStackObject' as const, stackObjectId }
           : {
               op: 'counterUnlessPays' as const,
               cost: { kind: 'mana' as const, cost: effect.unlessPays },
@@ -7206,7 +7220,47 @@ export function* returnExiledUntilLeaves(ctx: GameContext, sourceCardId: CardId)
       entry.objectId === undefined ? c.cardId === entry.cardId : c.id === entry.objectId,
     );
     if (exiled === undefined || playerById(ctx, exiled.ownerId).hasLost) continue;
-    yield* moveObject(ctx, exiled, { zone: 'battlefield', controllerId: exiled.ownerId });
+    if (entry.returnTo === 'hand') yield* moveObject(ctx, exiled, { zone: 'hand' });
+    else yield* moveObject(ctx, exiled, { zone: 'battlefield', controllerId: exiled.ownerId });
+  }
+}
+
+/**
+ * State triggers (CR 603.8), checked whenever abilities are about to be put on the stack: one whose
+ * state is true triggers unless it is already waiting or on the stack.
+ */
+export function queueStateTriggers(ctx: GameContext): void {
+  for (const perm of ctx.state.battlefield) {
+    if (
+      !getDefByOracleId(ctx, perm.oracleId, perm.name).triggers.some(
+        (ability) => ability.trigger?.when === 'stateIs',
+      )
+    )
+      continue;
+    for (const ability of triggersOf(ctx, perm)) {
+      const spec = ability.trigger;
+      if (spec?.when !== 'stateIs') continue;
+      const already =
+        ctx.state.pendingTriggers.some(
+          (pending) =>
+            pending.sourceObjectId === perm.id && pending.ability.trigger?.when === 'stateIs',
+        ) ||
+        ctx.state.stack.some(
+          (entry) => entry.sourceId === perm.id && entry.ability?.trigger?.when === 'stateIs',
+        );
+      if (already) continue;
+      const source = { cardId: perm.cardId, objectId: perm.id, controllerId: perm.controllerId };
+      if (!evaluateCondition(ctx, spec.state, source)) continue;
+      ctx.state.pendingTriggers.push({
+        controllerId: perm.controllerId,
+        sourceCardId: perm.cardId,
+        sourceObjectId: perm.id,
+        sourceOracleId: perm.oracleId,
+        sourceName: perm.name,
+        ability,
+      });
+      debug(ctx, 'stack', `state trigger queued: ${perm.name}`);
+    }
   }
 }
 

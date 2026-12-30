@@ -382,6 +382,47 @@ function findCard(selector: Selector): SupportCardSpec | null {
   };
 }
 
+const MASS_TYPES = ['Creature', 'Artifact', 'Enchantment'] as const;
+
+/**
+ * Whether a mass removal takes P2's plain one-mana permanent of `type` (a creature is a green
+ * 1/1), or null when the selector asks about something the draft doesn't arrange.
+ */
+function takesFoe(selector: Selector, type: string): boolean | null {
+  switch (selector.kind) {
+    case 'type':
+      return selector.value === type;
+    case 'controller':
+      return selector.who === 'opponents' ? true : selector.who === 'you' ? false : null;
+    case 'hasAnyCounter':
+    case 'hasCounter':
+      return false;
+    case 'manaValueAtMost':
+      return selector.n >= 1;
+    case 'powerAtLeast':
+      return type === 'Creature' ? selector.n <= 1 : false;
+    case 'color':
+      return type === 'Creature' && selector.value === 'G';
+    case 'not': {
+      const taken = takesFoe(selector.of, type);
+      return taken === null ? null : !taken;
+    }
+    case 'anyOf':
+    case 'allOf': {
+      const each = selector.of.map((part) => takesFoe(part, type));
+      if (each.includes(null)) return null;
+      return selector.kind === 'anyOf' ? each.includes(true) : !each.includes(false);
+    }
+    default:
+      return null;
+  }
+}
+
+/** "… your opponents control": the card itself is never taken. */
+const sparesYours = (selector: Selector): boolean =>
+  (selector.kind === 'controller' && selector.who === 'opponents') ||
+  (selector.kind === 'allOf' && selector.of.some(sparesYours));
+
 /** Whether a plain sorcery card could match: such a filter would take the draft's other cards. */
 const acceptsSorcery = (selector: Selector): boolean => {
   switch (selector.kind) {
@@ -1311,32 +1352,48 @@ function addEffect(
       );
       return null;
     }
-    case 'destroyEach': {
-      // One P2 permanent of the selector's type, which the mass destroy must put into P2's
-      // graveyard; the card itself must be out of its reach.
-      const selector = e['selector'] as { kind: string; value?: string };
-      if (e['cantRegenerate'] !== undefined || selector.kind !== 'type')
-        return 'a mass destroy the draft cannot arrange';
-      const type = selector.value as string;
+    case 'destroyEach':
+    case 'returnToHandEach': {
+      // One P2 permanent of each type the selector takes, which all leave together; the card
+      // itself must be out of its reach.
+      const allowed = ['op', 'selector', 'cantRegenerate'];
+      if (Object.keys(e).some((key) => e[key] !== undefined && !allowed.includes(key)))
+        return 'a mass removal with a rider';
+      const selector = e['selector'] as Selector;
       const isSpell = draft.sourceTypes.some((t) => t === 'Instant' || t === 'Sorcery');
-      if (!isSpell && draft.sourceTypes.includes(type))
+      const taken = MASS_TYPES.filter((type) => takesFoe(selector, type) === true);
+      if (taken.length === 0 || MASS_TYPES.some((type) => takesFoe(selector, type) === null))
+        return 'a mass destroy the draft cannot arrange';
+      if (
+        !isSpell &&
+        !sparesYours(selector) &&
+        draft.sourceTypes.some((t) => takesFoe(selector, t) !== false)
+      )
         return 'a mass destroy that would take the card itself';
-      const spec: SupportCardSpec | null =
+      if (draft.destroyed !== undefined) return 'two mass destroys';
+      const specs = taken.map((type): SupportCardSpec =>
         type === 'Creature'
           ? creatureSpec(`${FOE} 1`, 1)
-          : type === 'Artifact' || type === 'Enchantment'
-            ? { name: `Scaffold ${type}`, typeLine: type, manaCost: '{1}' }
-            : null;
-      if (spec === null) return `a mass destroy of ${type}s`;
-      if (draft.destroyed !== undefined) return 'two mass destroys';
-      draft.support.set(spec.name, spec);
-      (draft.seats.P2.battlefield ??= []).push(spec.name);
-      draft.destroyed = { count: 1, creature: type === 'Creature' };
-      draft.expect.push(
-        { zone: { player: 'P2', zone: 'graveyard', has: [spec.name] } },
-        { zone: { player: 'P2', zone: 'battlefield', lacks: [spec.name] } },
+          : { name: `Scaffold ${type}`, typeLine: type, manaCost: '{1}' },
       );
-      draft.outcome.push(`P2's ${spec.name} is destroyed`);
+      for (const spec of specs) {
+        draft.support.set(spec.name, spec);
+        (draft.seats.P2.battlefield ??= []).push(spec.name);
+      }
+      const names = specs.map((spec) => spec.name);
+      const destroys = effect.op === 'destroyEach';
+      if (destroys)
+        draft.destroyed = {
+          count: names.length,
+          creature: taken.every((type) => type === 'Creature'),
+        };
+      draft.expect.push(
+        { zone: { player: 'P2', zone: destroys ? 'graveyard' : 'hand', has: names } },
+        { zone: { player: 'P2', zone: 'battlefield', lacks: names } },
+      );
+      draft.outcome.push(
+        `P2's ${names.join(' and ')} ${destroys ? (names.length === 1 ? 'is destroyed' : 'are destroyed') : "go to their owner's hand"}`,
+      );
       return null;
     }
     case 'createTokenCopyOf': {

@@ -27,6 +27,7 @@ const targetFields = {
   filter: 'unsupported',
   count: 'unsupported',
   xTargets: 'unsupported',
+  manaValueAtMost: 'unsupported',
   atMost: 'unsupported',
   totalManaValueAtMost: 'unsupported',
   totalPowerAtMost: 'unsupported',

@@ -1,0 +1,76 @@
+{
+  "schemaVersion": 1,
+  "card": "Dash Hopes",
+  "supportCards": [
+    {
+      "name": "Scenario Salve",
+      "typeLine": "Sorcery",
+      "manaCost": "{1}",
+      "oracleText": "You gain 3 life."
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "dash-hopes-pay-five-life",
+      "title": "Dash Hopes: any player may pay to counter it",
+      "clauses": [1, 2],
+      "instructions": ["P2 casts Scenario Salve. Answer with Dash Hopes, and P2 pays 5 life."],
+      "expectedOutcome": "Dash Hopes is countered. P2 pays 5 life, then gains 3 from Scenario Salve.",
+      "turn": {
+        "player": "P2"
+      },
+      "seats": {
+        "P1": {
+          "hand": ["Dash Hopes"],
+          "battlefield": ["Swamp", "Swamp"]
+        },
+        "P2": {
+          "hand": ["Scenario Salve"],
+          "battlefield": ["Swamp"]
+        }
+      },
+      "script": [
+        {
+          "player": "P2",
+          "choose": "/^Cast Scenario Salve/"
+        },
+        {
+          "player": "P1",
+          "choose": "/^Cast Dash Hopes/",
+          "targets": ["Scenario Salve"]
+        },
+        {
+          "player": "P2",
+          "choose": "/^Pay/"
+        },
+        {
+          "player": "P3",
+          "choose": "Don't pay"
+        },
+        {
+          "player": "P4",
+          "choose": "Don't pay"
+        },
+        {
+          "player": "P1",
+          "choose": "Don't pay"
+        }
+      ],
+      "expect": [
+        {
+          "life": {
+            "player": "P2",
+            "equals": 38
+          }
+        },
+        {
+          "zone": {
+            "player": "P1",
+            "zone": "graveyard",
+            "has": ["Dash Hopes"]
+          }
+        }
+      ]
+    }
+  ]
+}

@@ -194,7 +194,13 @@ describe('what the judge is shown', () => {
 
   it('matches a line that names the card, and leaves out reminders of other lines', async () => {
     const { reminderTextFor } = await import('../../../../scripts/card-compiler/prompts');
-    const minas = reminderTextFor(targetOf('Minas Morgul, Dark Fortress'));
+    // The lines are given here, since the interpreter reads the whole card itself.
+    const { card } = pinnedPool().find((row) => row.card.name === 'Minas Morgul, Dark Fortress')!;
+    const line = card.oracleText!.split('\n').find((text) => text.includes('shadow counter'))!;
+    const minas = reminderTextFor({
+      card,
+      lines: [line.replace(/ \([^()]*\)/, '').replaceAll('Minas Morgul', '~')],
+    });
     expect(minas).toHaveLength(1);
     expect(minas[0]).toContain('shadow');
     expect(reminderTextFor(targetOf('Trenzalore Clocktower'))).toEqual([]);

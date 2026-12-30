@@ -92,6 +92,8 @@ export type Condition =
       /** "At least two more lands than you" (Isolated Watchtower); one more when absent. */
       by?: number;
     }
+  /** "If an opponent has at least four more cards in hand than you" (Teachings of the Archaics). */
+  | { kind: 'opponentHasMoreCardsInHand'; by: number }
   /**
    * "you control three or more lands with the same name" (Endless Atlas, Sceptre of Eternal
    * Glory): some single name is shared by at least `n` lands you control.
@@ -532,6 +534,7 @@ export function isChoiceCondition(condition: Condition): boolean {
       return isChoiceCondition(condition.of);
     case 'countPermanents':
     case 'opponentControlsMore':
+    case 'opponentHasMoreCardsInHand':
     case 'opponentCount':
     case 'anyPlayerLifeAtMost':
     case 'anOpponentControls':
@@ -752,6 +755,13 @@ export function evaluateCondition(
         return true;
       });
       return compare(inScope.length, condition.cmp, condition.n);
+    }
+    case 'opponentHasMoreCardsInHand': {
+      const mine =
+        ctx.state.players.find((player) => player.id === source.controllerId)?.hand.length ?? 0;
+      return opponentsOf(ctx, source.controllerId).some(
+        (opponent) => opponent.hand.length >= mine + condition.by,
+      );
     }
     case 'opponentControlsMore': {
       // Counted per opponent and compared against yours, so "more lands than you" stays a

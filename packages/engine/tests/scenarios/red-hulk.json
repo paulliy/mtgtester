@@ -1,0 +1,55 @@
+{
+  "schemaVersion": 1,
+  "card": "Red Hulk",
+  "supportCards": [
+    {
+      "name": "Scenario Shock",
+      "typeLine": "Instant",
+      "manaCost": "{R}",
+      "oracleText": "Scenario Shock deals 2 damage to any target."
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "red-hulk-counter-then-damage",
+      "title": "Red Hulk: damage equal to its counters",
+      "clauses": [2],
+      "instructions": ["Cast Scenario Shock on Red Hulk and aim his ability at P2."],
+      "expectedOutcome": "Red Hulk gets a +1/+1 counter and deals 1 damage to P2.",
+      "seats": {
+        "P1": {
+          "hand": ["Scenario Shock"],
+          "battlefield": ["Red Hulk", "Mountain"]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/^Cast Scenario Shock/",
+          "targets": ["Red Hulk"]
+        },
+        {
+          "player": "P1",
+          "choose": "/^Targets for Red Hulk/",
+          "targets": ["P2"]
+        }
+      ],
+      "expect": [
+        {
+          "counters": {
+            "card": "Red Hulk",
+            "counter": "+1/+1",
+            "equals": 1,
+            "player": "P1"
+          }
+        },
+        {
+          "life": {
+            "player": "P2",
+            "equals": 39
+          }
+        }
+      ]
+    }
+  ]
+}

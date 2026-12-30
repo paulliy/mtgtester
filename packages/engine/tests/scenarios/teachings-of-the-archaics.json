@@ -1,0 +1,41 @@
+{
+  "schemaVersion": 1,
+  "card": "Teachings of the Archaics",
+  "supportCards": [],
+  "scenarios": [
+    {
+      "id": "teachings-of-the-archaics-four-more-cards",
+      "title": "Teachings of the Archaics: three cards if they have four more",
+      "clauses": [1],
+      "instructions": [
+        "Cast Teachings of the Archaics while P2 has four more cards in hand than you."
+      ],
+      "expectedOutcome": "P1 draws three cards.",
+      "seats": {
+        "P1": {
+          "hand": ["Teachings of the Archaics"],
+          "battlefield": ["Island", "Island", "Island"],
+          "libraryTop": ["Plains", "Swamp", "Forest"]
+        },
+        "P2": {
+          "hand": ["Island", "Island", "Island", "Island"]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/^Cast Teachings of the Archaics/"
+        }
+      ],
+      "expect": [
+        {
+          "zone": {
+            "player": "P1",
+            "zone": "hand",
+            "has": ["Plains", "Swamp", "Forest"]
+          }
+        }
+      ]
+    }
+  ]
+}

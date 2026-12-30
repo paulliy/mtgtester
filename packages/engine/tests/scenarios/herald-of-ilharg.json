@@ -1,0 +1,70 @@
+{
+  "schemaVersion": 1,
+  "card": "Herald of Ilharg",
+  "supportCards": [
+    {
+      "name": "Scenario Colossus",
+      "typeLine": "Creature — Giant",
+      "manaCost": "{5}{G}",
+      "power": "6",
+      "toughness": "6"
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "herald-of-ilharg-big-creature-spell",
+      "title": "Herald of Ilharg: damage equal to its counters",
+      "clauses": [2],
+      "instructions": ["Cast Scenario Colossus, mana value 6."],
+      "expectedOutcome": "Herald of Ilharg gets two +1/+1 counters and deals 2 damage to each opponent.",
+      "seats": {
+        "P1": {
+          "hand": ["Scenario Colossus"],
+          "battlefield": [
+            "Herald of Ilharg",
+            "Forest",
+            "Forest",
+            "Forest",
+            "Forest",
+            "Forest",
+            "Forest"
+          ]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/^Cast Scenario Colossus/"
+        }
+      ],
+      "expect": [
+        {
+          "stats": {
+            "card": "Herald of Ilharg",
+            "power": 5,
+            "toughness": 5,
+            "player": "P1"
+          }
+        },
+        {
+          "life": {
+            "player": "P2",
+            "equals": 38
+          }
+        },
+        {
+          "life": {
+            "player": "P3",
+            "equals": 38
+          }
+        },
+        {
+          "life": {
+            "player": "P4",
+            "equals": 38
+          }
+        }
+      ]
+    }
+  ]
+}

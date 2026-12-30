@@ -1,0 +1,55 @@
+{
+  "schemaVersion": 1,
+  "card": "Horrid Shadowspinner",
+  "supportCards": [],
+  "scenarios": [
+    {
+      "id": "horrid-shadowspinner-draw-then-discard",
+      "title": "Horrid Shadowspinner: draws its power, then discards that many",
+      "clauses": [2],
+      "instructions": [
+        "Attack P2 with Horrid Shadowspinner, draw two cards and discard Swamp and Plains."
+      ],
+      "expectedOutcome": "Swamp and Plains are in P1's graveyard.",
+      "continue": {
+        "throughCombat": true
+      },
+      "seats": {
+        "P1": {
+          "battlefield": ["Horrid Shadowspinner"],
+          "libraryTop": ["Swamp", "Plains"]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "Declare attackers",
+          "targets": ["P2"]
+        },
+        {
+          "player": "P1",
+          "choose": "/^(Yes|Use|Cast (?!no )|Pay|Copy|Exile|Put)/"
+        },
+        {
+          "player": "P1",
+          "choose": "Discard Swamp"
+        }
+      ],
+      "expect": [
+        {
+          "zone": {
+            "player": "P1",
+            "zone": "graveyard",
+            "has": ["Swamp", "Plains"]
+          }
+        },
+        {
+          "life": {
+            "player": "P2",
+            "equals": 38
+          }
+        }
+      ]
+    }
+  ]
+}

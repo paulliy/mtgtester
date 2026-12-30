@@ -87,6 +87,34 @@ describe('auto-pay leaves untapped what other costs still need', () => {
     expect(tapped(perms)).toEqual(['Forest', 'Forest', 'Forest']);
   });
 
+  it('taps rocks and mana creatures before it sacrifices anything', () => {
+    const { ctx, player, pay } = setup();
+    const artifact = (name: string, oracleText: string) =>
+      spawn(ctx, player.id, oracle({ name, typeLine: 'Artifact', manaCost: '{1}', oracleText }));
+    const land = spawn(ctx, player.id, forest());
+    // Both come before the Ring on the battlefield, so battlefield order alone would use them up.
+    artifact("Ashnod's Altar", 'Sacrifice a creature: Add {C}{C}.');
+    artifact('Lotus Petal', '{T}, Sacrifice this artifact: Add one mana of any color.');
+    const ring = artifact('Sol Ring', '{T}: Add {C}{C}.');
+    const creature = (name: string, oracleText: string) =>
+      spawn(
+        ctx,
+        player.id,
+        oracle({ name, typeLine: 'Creature — Elf', power: '1', toughness: '1', oracleText }),
+      );
+    creature('Test Fodder', '');
+    creature('Test Elf', '{T}: Add {G}.');
+    const names = () =>
+      ctx.state.battlefield.filter((p) => p.controllerId === player.id).map((p) => p.name);
+    const before = names();
+    pay('{3}');
+    expect(names()).toEqual(before);
+    expect([land.tapped, ring.tapped]).toEqual([true, true]);
+    // With those spent, the Petal goes before anything is sacrificed to the Altar.
+    pay('{1}');
+    expect(names()).toEqual(before.filter((name) => name !== 'Lotus Petal'));
+  });
+
   it('spends the color the hand wants least when it has to spend a needed one', () => {
     const { ctx, player, pay, tapped } = setup();
     const perms = [

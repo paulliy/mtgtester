@@ -6,20 +6,20 @@ Each of the 5917 cards in the [EDHREC ready list](edhrec-ready-list.md) that is 
 
 | Failing slot | Cards | Share of slots |
 | ------------ | ----: | -------------: |
-| line | 3497 | 18.19% |
-| subject | 1122 | 5.02% |
-| effect | 789 | 3.32% |
-| cost | 166 | 0.58% |
-| target | 115 | 0.43% |
-| trigger event | 78 | 0.28% |
+| line | 3558 | 18.32% |
+| subject | 1098 | 4.95% |
+| effect | 759 | 3.27% |
+| cost | 168 | 0.59% |
+| target | 112 | 0.43% |
+| trigger event | 80 | 0.29% |
 | condition | 74 | 0.23% |
-| amount | 60 | 0.19% |
-| card filter | 11 | 0.02% |
+| amount | 53 | 0.17% |
+| card filter | 10 | 0.02% |
 | spell filter | 5 | 0.02% |
 
 `line` means no slot recorded a failure inside the line: the line matched no sentence shape at all.
 
-## line (3497)
+## line (3558)
 
 - 11 × `modular n` (Arcbound Ravager, Arcbound Crusher, Scrapyard Recombiner)
 - 10 × `when this land enters, it deals n damage to target opponent` (Abraded Bluffs, Bristling Backwoods, Jagged Barrens)
@@ -37,11 +37,11 @@ Each of the 5917 cards in the [EDHREC ready list](edhrec-ready-list.md) that is 
 - 5 × `suspend n—{m}` (Search for Tomorrow, Sol Talisman, Ancestral Vision)
 - 5 × `prowess` (Stormcatch Mentor, Queen Brahne, Monastery Swiftspear)
 
-## subject (1122)
+## subject (1098)
 
 - 27 × `target creature you control` (Bridgeworks Battle, Tyvar's Stand, Sylvan Safekeeper)
 - 25 × `~` (Yahenni, Undying Partisan, Paradise Druid, Poison Dart Frog)
-- 22 × `target creature` (Basilisk Gate, Renegade Tactics, Timberwatch Elf)
+- 21 × `target creature` (Basilisk Gate, Renegade Tactics, Timberwatch Elf)
 - 11 × `opponent` (Fanatic of Mogis, Zhur-Taa Druid, Goblin Chainwhirler)
 - 10 × `cards in your hand` (Sea Gate Restoration, Castle Locthwain, Alandra, Sky Dreamer)
 - 10 × `this creature enters or` (Stitcher's Supplier, Patron of the Arts, Vinereap Mentor)
@@ -55,9 +55,9 @@ Each of the 5917 cards in the [EDHREC ready list](edhrec-ready-list.md) that is 
 - 6 × `enchanted creature gets +n/+n,` (Vow of Duty, Vow of Lightning, Vow of Malice)
 - 5 × `that creature` (Tragic Slip, Reyav, Master Smith, Ogre Battledriver)
 
-## effect (789)
+## effect (759)
 
-- 17 × `look at the top n cards of your library` (Experimental Augury, Lim-Dûl's Vault, Flow State)
+- 16 × `look at the top n cards of your library` (Experimental Augury, Lim-Dûl's Vault, Flow State)
 - 9 × `attacking` (Ilharg, the Raze-Boar, Doors of Durin, Olivia, Crimson Bride)
 - 7 × `exile the top n cards of your library` (Sword of Forge and Frontier, Ignite the Future, Commune with Lava)
 - 7 × `ninjutsu {m}{m}` (Ingenious Infiltrator, Ninja of the Deep Hours, Moonsnare Specialist)
@@ -73,7 +73,7 @@ Each of the 5917 cards in the [EDHREC ready list](edhrec-ready-list.md) that is 
 - 4 × `sacrifice it unless you pay {m}` (Gateway Plaza, Rupture Spire, Transguild Promenade)
 - 4 × `regenerate this creature` (Blight Mamba, Hunted Troll, Skeletal Changeling)
 
-## cost (166)
+## cost (168)
 
 - 5 × `enchanted land has "{m}` (Abundant Growth, Squirrel Nest, Gift of Paradise)
 - 4 × `all slivers have "{m}` (Gemhide Sliver, Crypt Sliver, Clot Sliver)
@@ -91,13 +91,12 @@ Each of the 5917 cards in the [EDHREC ready list](edhrec-ready-list.md) that is 
 - 1 × `whenever an enchantment you control enters and whenever you fully unlock a room, draw a card` (Entity Tracker)
 - 1 × `equipped creature has "{m}, {m}` (Umbral Mantle)
 
-## target (115)
+## target (112)
 
 - 13 × `creatures` (Protection Magic, Cauldron of Souls, Elrond, Master of Healing)
 - 5 × `creatures you control` (Eerie Interlude, Guardian of Faith, Verdurous Gearhulk)
 - 4 × `creature, then proliferate` (Grim Affliction, Courage in Crisis, Spread the Sickness)
 - 3 × `creature you own` (Sword of Hearth and Home, Slip On the Ring, Meneldor, Swift Savior)
-- 3 × `card from a graveyard` (Chrome Companion, Raven Eagle, Junktroller)
 - 2 × `artifacts and/or enchantments` (Angel of the Ruins, Force of Vigor)
 - 2 × `permanent you own` (Staff of Compleation, Despotic Scepter)
 - 2 × `spell or permanent` (Venser, Shaper Savant, Jeskai Revelation)
@@ -105,11 +104,12 @@ Each of the 5917 cards in the [EDHREC ready list](edhrec-ready-list.md) that is 
 - 2 × `lands` (Magus of the Candelabra, Candelabra of Tawnos)
 - 2 × `nonland permanent and all other permanents with the same name as that permanent` (Maelstrom Pulse, Echoing Truth)
 - 2 × `creature with mana value n` (Stolen by the Fae, Entrancing Melody)
+- 2 × `card from a graveyard` (Chrome Companion, Junktroller)
 - 1 × `noncreature artifact or noncreature enchantment` (Haywire Mite)
 - 1 × `artifact, target creature, target enchantment,` (Decimate)
 - 1 × `noncreature permanents` (Terastodon)
 
-## trigger event (78)
+## trigger event (80)
 
 - 4 × `whenever enchanted land is tapped for mana, its controller adds an additional n mana of any color` (Fertile Ground, Trace of Abundance, Buried in the Garden)
 - 2 × `whenever this equipment becomes unattached from a permanent, sacrifice that permanent` (Grafted Exoskeleton, Grafted Wargear)
@@ -145,13 +145,13 @@ Each of the 5917 cards in the [EDHREC ready list](edhrec-ready-list.md) that is 
 - 1 × `your devotion to green and white is less than n` (Karametra, God of Harvests)
 - 1 × `you waterbend {m}` (Waterbending Lesson)
 
-## amount (60)
+## amount (53)
 
-- 14 × `its power` (Threefold Thunderhulk, Itzquinth, Firstborn of Gishath, Too Greedily, Too Deep)
-- 5 × `that many` (Elder Brain, Illuminate History, Psychic Spiral)
-- 3 × `that creature's mana value` (Industrial Advancement, Radagast the Brown, Monkey Cage)
+- 12 × `its power` (Threefold Thunderhulk, Itzquinth, Firstborn of Gishath, Widespread Brutality)
+- 3 × `that many` (Elder Brain, Illuminate History, Whirlpool Rider)
 - 2 × `the difference` (Sovereign Okinec Ahau, Conformer Shuriken)
 - 2 × `the power of target creature you control` (Soul's Majesty, Wall of Reverence)
+- 2 × `that creature's mana value` (Industrial Advancement, Radagast the Brown)
 - 2 × `that much` (Foul-Tongue Shriek, Amazing Alliance)
 - 1 × `the result` (Ancient Brass Dragon)
 - 1 × `the amount of damage those creatures dealt to that player` (Quartzwood Crasher)
@@ -163,13 +163,12 @@ Each of the 5917 cards in the [EDHREC ready list](edhrec-ready-list.md) that is 
 - 1 × `that aura and with a different name than each aura you control` (Light-Paws, Emperor's Voice)
 - 1 × `n cards unless they discard a land` (Compulsive Research)
 
-## card filter (11)
+## card filter (10)
 
 - 2 × `creature card with mana value n` (Kinscaer Sentry, Paladin Elizabeth Taggerdy)
 - 1 × `spell` (Sunken Palace)
 - 1 × `island, pirate,` (Mary Read and Anne Bonny)
 - 1 × `number of zombie creature cards equal to the number of zombies sacrificed this way` (Empty the Laboratory)
-- 1 × `instant, sorcery,` (Scholar of the Lost Trove)
 - 1 × `nonbattle permanent` (Invasion of Tolvada)
 - 1 × `nonlegendary creature card with lesser mana value` (Kethek, Crucible Goliath)
 - 1 × `artifact, creature,` (Excava, the Risen Past)

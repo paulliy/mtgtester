@@ -111,3 +111,24 @@ export function orderByKeepValue(
       (values.get(a.cardId) ?? 0) - (values.get(b.cardId) ?? 0),
   );
 }
+
+/**
+ * `sources` (already ordered) with the ones that use a permanent up moved behind those that only
+ * tap: a Treasure after every land and rock, and a sacrifice of another permanent (Ashnod's Altar)
+ * after everything, creatures included. The solver reaches for sources in order, so an Altar ahead
+ * of a Sol Ring sacrificed a creature for a {3} spell the Ring and a land could pay. An artifact
+ * that sacrifices itself still goes before tapping a creature, which may want to attack.
+ */
+export function spentLast(
+  sources: readonly ManaSource[],
+  tierOf: (cardId: string) => number,
+): ManaSource[] {
+  const rank = (source: ManaSource): number => {
+    const tier = tierOf(source.cardId);
+    if (source.costs.some((cost) => cost.kind === 'sacrificeOther')) return 4;
+    if (source.costs.some((cost) => cost.kind === 'sacrificeSelf' || cost.kind === 'exileSelf'))
+      return tier === 2 ? 3 : 1.5;
+    return tier;
+  };
+  return [...sources].sort((a, b) => rank(a) - rank(b));
+}

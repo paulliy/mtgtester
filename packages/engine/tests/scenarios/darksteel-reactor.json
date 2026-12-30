@@ -1,0 +1,50 @@
+{
+  "schemaVersion": 1,
+  "card": "Darksteel Reactor",
+  "supportCards": [],
+  "scenarios": [
+    {
+      "id": "darksteel-reactor-twentieth-counter",
+      "title": "Darksteel Reactor: wins at twenty counters",
+      "clauses": [2, 3],
+      "instructions": [
+        "Start your turn with nineteen charge counters on Darksteel Reactor. Add one more."
+      ],
+      "expectedOutcome": "P1 wins the game.",
+      "turn": {
+        "player": "P4"
+      },
+      "continue": {
+        "throughPrecombatMains": 1
+      },
+      "end": "gameOver",
+      "seats": {
+        "P1": {
+          "battlefield": [
+            {
+              "card": "Darksteel Reactor",
+              "counters": {
+                "charge": 19
+              }
+            }
+          ],
+          "libraryTop": ["Island"]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/^(Yes|Use|Cast (?!no )|Pay|Copy|Exile|Put)/"
+        }
+      ],
+      "expect": [
+        {
+          "event": {
+            "type": "gameOver",
+            "count": 1
+          }
+        }
+      ]
+    }
+  ]
+}

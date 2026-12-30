@@ -1,0 +1,57 @@
+{
+  "schemaVersion": 1,
+  "card": "Curse of Vitality",
+  "supportCards": [
+    {
+      "name": "Scenario Bear",
+      "typeLine": "Creature — Bear",
+      "manaCost": "{G}",
+      "power": "2",
+      "toughness": "2"
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "curse-of-vitality-you-gain-life",
+      "title": "Curse of Vitality: attacking the cursed player",
+      "clauses": [2],
+      "instructions": ["Cast Curse of Vitality on P2, then attack P2 with Scenario Bear."],
+      "expectedOutcome": "P1 gains 2 life.",
+      "continue": {
+        "throughCombat": true
+      },
+      "seats": {
+        "P1": {
+          "hand": ["Curse of Vitality"],
+          "battlefield": ["Scenario Bear", "Plains", "Plains", "Plains"]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/^Cast Curse of Vitality/",
+          "targets": ["P2"]
+        },
+        {
+          "player": "P1",
+          "choose": "Declare attackers",
+          "targets": ["P2"]
+        }
+      ],
+      "expect": [
+        {
+          "life": {
+            "player": "P1",
+            "equals": 42
+          }
+        },
+        {
+          "life": {
+            "player": "P2",
+            "equals": 38
+          }
+        }
+      ]
+    }
+  ]
+}

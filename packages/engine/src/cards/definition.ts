@@ -251,6 +251,8 @@ export interface CardDefinition {
    * such a cast a minimal (zero-effect) stack `Ability` so `protectedFromCounter` can see it.
    */
   spellCantBeCountered?: boolean;
+  /** "X can't be 0" (Mind Grind): the least X that may be announced. */
+  minX?: number;
   /** Alternative casting costs/modes (e.g. Overload). */
   alternativeCasts?: import('./ability').AlternativeCast[];
   /**

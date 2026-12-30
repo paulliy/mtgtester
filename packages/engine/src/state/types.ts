@@ -1331,6 +1331,8 @@ export interface EngineState extends GameState {
   damageCantBePreventedTurn?: number;
   /** "Players can't gain life this turn" (Skullcrack): the turn it applies to (CR 119.7). */
   lifeGainProhibitedTurn?: number;
+  /** Players who can't gain life for the rest of the game (Screaming Nemesis). */
+  lifeGainProhibitedPlayers?: PlayerId[];
   /** The "legend rule" doesn't apply to this player's permanents until the turn ends. */
   legendRuleOffTurn?: Record<PlayerId, number>;
   /** Players who can't cast spells this turn, by the turn it applies to (Silence). */
@@ -1403,7 +1405,13 @@ export interface EngineState extends GameState {
    */
   exiledUntilLeaves: Record<
     CardId,
-    { cardId: CardId; controllerId: PlayerId; objectId?: ObjectId }[]
+    {
+      cardId: CardId;
+      controllerId: PlayerId;
+      objectId?: ObjectId;
+      /** Exiled from a hand, so it returns there (Deep-Cavern Bat); otherwise the battlefield. */
+      returnTo?: 'hand';
+    }[]
   >;
   /**
    * Which players were dealt COMBAT damage by each source THIS TURN, keyed by source card id

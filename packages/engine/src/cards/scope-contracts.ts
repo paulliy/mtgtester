@@ -189,6 +189,7 @@ export const TRIGGER_SCOPE_FIELDS: Record<TriggerWhen, readonly ScopeField[]> = 
   damagePreventedToPlayer: ['damageDealt'],
   playerDealtDamage: ['damageDealt'],
   attackDeclared: ['triggerCount'],
+  stateIs: [],
   upkeep: [],
   endStep: [],
   untapStep: [],

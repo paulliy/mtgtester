@@ -1,0 +1,57 @@
+{
+  "schemaVersion": 1,
+  "card": "Raven Eagle",
+  "supportCards": [
+    {
+      "name": "Scenario Bear",
+      "typeLine": "Creature — Bear",
+      "manaCost": "{G}",
+      "power": "2",
+      "toughness": "2"
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "raven-eagle-creature-card-clue",
+      "title": "Raven Eagle: a Clue for a creature card",
+      "clauses": [2],
+      "instructions": ["Cast Raven Eagle and exile Scenario Bear from P2's graveyard."],
+      "expectedOutcome": "Scenario Bear is exiled, and P1 creates a Clue.",
+      "seats": {
+        "P1": {
+          "hand": ["Raven Eagle"],
+          "battlefield": ["Swamp", "Swamp", "Swamp"]
+        },
+        "P2": {
+          "graveyard": ["Scenario Bear"]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/^Cast Raven Eagle/"
+        },
+        {
+          "player": "P1",
+          "choose": "/Scenario Bear/"
+        }
+      ],
+      "expect": [
+        {
+          "zone": {
+            "player": "P2",
+            "zone": "exile",
+            "has": ["Scenario Bear"]
+          }
+        },
+        {
+          "zone": {
+            "player": "P1",
+            "zone": "battlefield",
+            "has": ["Clue"]
+          }
+        }
+      ]
+    }
+  ]
+}

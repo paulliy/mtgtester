@@ -2627,6 +2627,13 @@
       "reason": "The interpreter now reads +X/+X and -X/-X target pumps (batch 34)."
     },
     {
+      "name": "Mage's Attendant",
+      "oracleId": "94b1e7ed-87f3-44e6-bf34-186dd9a1a0d1",
+      "patchSha256": "f7dddd5a65a5ed6e5bffdf82eddb68968cec2fe0e6841a78a07e42c06ef249e2",
+      "batch": "chunk-013",
+      "reason": "Batch 76's grammar reads this card"
+    },
+    {
       "name": "Mana Flare",
       "oracleId": "97159138-c34b-416e-b079-5c952383a243",
       "patchSha256": "48c045a9ffb7993ae59f65329ac4fa2e7b11df114a13a925004773e7adbc7eef",
@@ -2814,6 +2821,13 @@
       "patchSha256": "83949ebafbc85ee7a0d1846b896682a25952d4c656d5800e3f54159af1eef765",
       "batch": "chunk-012",
       "reason": "interpreter reads it (coverage batch 27)"
+    },
+    {
+      "name": "Mole Man, Moloid Master",
+      "oracleId": "34994475-b914-44f6-8ca1-c2747b6d5956",
+      "patchSha256": "d638b90562751400419fabcc631bf88bf2eac018eb4ea73d6a8b5d9d29719e64",
+      "batch": "chunk-005",
+      "reason": "Batch 76's grammar reads this card"
     },
     {
       "name": "Molten Duplication",
@@ -3558,6 +3572,13 @@
       "reason": "The interpreter now reads this card's own line (counters on creature tokens)."
     },
     {
+      "name": "Sanguine Sacrament",
+      "oracleId": "851be993-35d7-4566-96a0-3fe84d17979e",
+      "patchSha256": "1c2304ff7888ec22b08e27b83aeccf47d8465b17ceb044f587f34f04c4ebf7e0",
+      "batch": "chunk-016",
+      "reason": "The grammar reads the printed text (batch 77)."
+    },
+    {
       "name": "Sanitarium Skeleton",
       "oracleId": "d09b0648-e324-4a16-b78c-d1849177c04f",
       "patchSha256": "726d7b615c1fb268ae6d5b992aec70b3cd0d05a5529af514b970477151112c91",
@@ -4279,6 +4300,13 @@
       "reason": "The interpreter now reads 'put target … card from a graveyard onto the battlefield under your control' (batch 35)."
     },
     {
+      "name": "Terror Tide",
+      "oracleId": "12be58f4-1c12-4bca-8069-1f049cd8a90c",
+      "patchSha256": "97a35c19a352cfc0b7e85efe42cd0a1ccfc40bc7c2b1690a8d4ead2ee4821cc7",
+      "batch": "chunk-008",
+      "reason": "The grammar reads the printed text (batch 77)."
+    },
+    {
       "name": "Thalia, Heretic Cathar",
       "oracleId": "13be47e4-9da2-4f9e-baf0-db96f7777ccb",
       "patchSha256": "3496fb51f3f66b74bb8e9be19472dea6f752920a36b4993a2b92c2993a032bb2",
@@ -4746,6 +4774,13 @@
       "patchSha256": "69f53c45c8102edd3ffcd10968b7b44782572cc3d1fadb4d326ee14fc8aaeac5",
       "batch": "chunk-005",
       "reason": "The interpreter reads its trigger line since batch 57 (event heads)."
+    },
+    {
+      "name": "Wake the Dragon",
+      "oracleId": "cfa5b168-d112-4b92-ac42-8bba30f15d77",
+      "patchSha256": "da90ddb0c85366bbd4444bb3b6244b95653b03a15421c0fdd9d9988041964548",
+      "batch": "chunk-010",
+      "reason": "Batch 76's grammar reads this card"
     },
     {
       "name": "Wall of Tanglecord",

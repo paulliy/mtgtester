@@ -9,6 +9,7 @@
  * behavior is needed â€” a visible failure is more useful than a wrong game (brief Â§6.3),
  * and the reasons form the backlog of mechanics to implement next.
  */
+import { setTokenAbilityReader } from './grammar/token-abilities';
 import { assertNever } from '../utils/assert-never';
 import { KEYWORD_COUNTERS } from '../state/counters';
 import { persistAbility } from './grammar/activated-sentences';
@@ -258,6 +259,7 @@ const ABILITY_WORDS = [
   'domain',
   'eminence',
   'enrage',
+  'fathomless descent',
   'fateful hour',
   'ferocious',
   'formidable',
@@ -379,10 +381,13 @@ function parseSpreeSpellBlock(
   const alloc: SlotAllocator = (kind, filter, controller, graveyardOwnerScope, extra) => {
     targets.push(
       kind === 'cardInGraveyard'
-        ? graveyardCardTarget(
-            graveyardOwnerScope ?? 'controller',
-            filter === undefined ? {} : { filter },
-          )
+        ? {
+            ...graveyardCardTarget(
+              graveyardOwnerScope ?? 'controller',
+              filter === undefined ? {} : { filter },
+            ),
+            ...extra,
+          }
         : {
             kind,
             ...(filter !== undefined ? { filter } : {}),
@@ -772,10 +777,13 @@ function parseTargetThenUntapBlock(
   const alloc: SlotAllocator = (kind, filter, controller, graveyardOwnerScope, extra) => {
     targets.push(
       kind === 'cardInGraveyard'
-        ? graveyardCardTarget(
-            graveyardOwnerScope ?? 'controller',
-            filter === undefined ? {} : { filter },
-          )
+        ? {
+            ...graveyardCardTarget(
+              graveyardOwnerScope ?? 'controller',
+              filter === undefined ? {} : { filter },
+            ),
+            ...extra,
+          }
         : {
             kind,
             ...(filter === undefined ? {} : { filter }),
@@ -1930,10 +1938,13 @@ function parseActivatedLineForController(line: string, card: OracleCard): Activa
   const alloc: SlotAllocator = (kind, filter, controller, graveyardOwnerScope, extra) => {
     targets.push(
       kind === 'cardInGraveyard'
-        ? graveyardCardTarget(
-            graveyardOwnerScope ?? 'controller',
-            filter === undefined ? {} : { filter },
-          )
+        ? {
+            ...graveyardCardTarget(
+              graveyardOwnerScope ?? 'controller',
+              filter === undefined ? {} : { filter },
+            ),
+            ...extra,
+          }
         : {
             kind,
             ...(filter !== undefined ? { filter } : {}),
@@ -2367,6 +2378,22 @@ function parseQuotedStatic(quoted: string, card: OracleCard): ContinuousOp[] | n
   }
   return ops.length === 0 ? null : ops;
 }
+
+setTokenAbilityReader((text, card) => {
+  const activated = parseActivatedLine(text, card);
+  if (activated !== null) return { activatedAbilities: [activated] };
+  const rules = parseRuleStaticLine(text.toLowerCase(), card);
+  if (rules !== null) return { ruleStatics: rules };
+  const conditional = text.toLowerCase().match(/^(~ .+?) as long as (.+)$/);
+  const statics =
+    conditional === null
+      ? parseStaticLine(text.toLowerCase(), card)
+      : parseConditionalStaticLine(
+          `as long as ${conditional[2] as string}, ${conditional[1] as string}`,
+          card,
+        );
+  return statics === null || statics.length === 0 ? null : { staticEffects: statics };
+});
 
 function parseStaticLineShapes(lower: string, card: OracleCard): StaticEffect[] | null {
   const allActivated = parseHasAllActivatedAbilities(lower, card);
@@ -3077,6 +3104,12 @@ const SAME_TYPE_LAND_MANA_RIDER_RE =
 /** "Whenever you tap a Swamp for mana, add an additional {B}" (Nirkana Revenant, Crypt Ghast). */
 const TAPPED_LAND_FIXED_MANA_RIDER_RE =
   /^whenever you tap an? ([a-z]+) for mana, add (?:an additional )?((?:\{[wubrgc]\})+)$/;
+/** "Whenever a Forest is tapped for mana, its controller adds an additional {G}" (Vernal Bloom). */
+const ANY_LAND_FIXED_MANA_RIDER_RE =
+  /^whenever an? ([a-z]+) is tapped for mana, its controller adds an additional ((?:\{[wubrgc]\})+)$/;
+/** "… adds an additional {G} for each Elf on the battlefield" (Elvish Guidance). */
+const ENCHANTED_LAND_COUNTED_MANA_RE =
+  /^whenever enchanted land is tapped for mana, its controller adds an additional \{([wubrgc])\} for each ([a-z]+) on the battlefield$/;
 
 /**
  * "You may look at the top card of your library any time" (Korlessa, Realmwalker) - the
@@ -5309,15 +5342,36 @@ function parseRuleStaticLine(lower: string, card: OracleCard): RuleStatic[] | nu
     }
   }
   {
-    const m = lower.match(TAPPED_LAND_FIXED_MANA_RIDER_RE);
+    const m = lower.match(ENCHANTED_LAND_COUNTED_MANA_RE);
     if (m !== null) {
+      const counted = parseSubject(m[2] as string, card);
+      return counted === null
+        ? null
+        : [
+            {
+              kind: 'manaActivationRider',
+              source: { kind: 'attachedToSource' },
+              add: {
+                kind: 'forEach',
+                unit: manaSymbols(`{${m[1] as string}}`),
+                count: { kind: 'countPermanents', selector: counted, scope: 'all' },
+              },
+            },
+          ];
+    }
+  }
+  {
+    const m =
+      lower.match(TAPPED_LAND_FIXED_MANA_RIDER_RE) ?? lower.match(ANY_LAND_FIXED_MANA_RIDER_RE);
+    if (m !== null) {
+      const own = lower.startsWith('whenever you ') ? [YOURS] : [];
       const noun = m[1] as string;
       const subtype = noun === 'land' ? null : resolveSubtype(noun, card);
       if (noun !== 'land' && (subtype === null || !LAND_TYPES.includes(subtype))) return null;
       return [
         {
           kind: 'manaActivationRider',
-          source: allOf(ofType('Land'), YOURS, ...(subtype === null ? [] : [ofSubtype(subtype)])),
+          source: allOf(ofType('Land'), ...own, ...(subtype === null ? [] : [ofSubtype(subtype)])),
           add: { kind: 'fixed', units: manaSymbols(m[2] as string).map((symbol) => [symbol]) },
         },
       ];
@@ -6452,9 +6506,14 @@ function interpretOracleCard(card: OracleCard): CardDefinition {
     card.layout === 'modal_dfc' ? (card.name.split(' // ')[0] ?? card.name) : frontName;
   // Merged fragments with their printed wording, so an unread line is reported as printed.
   const printedFragments: [merged: string, printed: string][] = [];
+  // "X can't be 0." (Mind Grind) limits what may be announced, so it is no instruction.
+  const X_NOT_ZERO = / X can't be 0\.(?=\n|$)/;
+  const minX = isSpell && X_NOT_ZERO.test(card.oracleText) ? 1 : undefined;
   const text = mergeLinkedSentences(
     substituteSelfName(
-      stripReminderText(card.oracleText),
+      stripReminderText(
+        minX === undefined ? card.oracleText : card.oracleText.replace(X_NOT_ZERO, ''),
+      ),
       selfName,
       /\bLegendary\b/.test(card.typeLine),
     ),
@@ -8982,17 +9041,27 @@ function interpretOracleCard(card: OracleCard): CardDefinition {
       // it instead" (From the Catacombs).
       {
         const blockTargets: TargetSpec[] = [];
-        const blockAlloc: SlotAllocator = (kind, filter, controller, graveyardOwnerScope) => {
+        const blockAlloc: SlotAllocator = (
+          kind,
+          filter,
+          controller,
+          graveyardOwnerScope,
+          extra,
+        ) => {
           blockTargets.push(
             kind === 'cardInGraveyard'
-              ? graveyardCardTarget(
-                  graveyardOwnerScope ?? 'controller',
-                  filter === undefined ? {} : { filter },
-                )
+              ? {
+                  ...graveyardCardTarget(
+                    graveyardOwnerScope ?? 'controller',
+                    filter === undefined ? {} : { filter },
+                  ),
+                  ...extra,
+                }
               : {
                   kind,
                   ...(filter !== undefined ? { filter } : {}),
                   ...(controller !== undefined ? { controller } : {}),
+                  ...extra,
                 },
           );
           return spellTargets.length + blockTargets.length - 1;
@@ -9037,10 +9106,13 @@ function interpretOracleCard(card: OracleCard): CardDefinition {
       const lineAlloc: SlotAllocator = (kind, filter, controller, graveyardOwnerScope, extra) => {
         lineTargets.push(
           kind === 'cardInGraveyard'
-            ? graveyardCardTarget(
-                graveyardOwnerScope ?? 'controller',
-                filter === undefined ? {} : { filter },
-              )
+            ? {
+                ...graveyardCardTarget(
+                  graveyardOwnerScope ?? 'controller',
+                  filter === undefined ? {} : { filter },
+                ),
+                ...extra,
+              }
             : {
                 kind,
                 ...(filter !== undefined ? { filter } : {}),
@@ -9333,6 +9405,7 @@ function interpretOracleCard(card: OracleCard): CardDefinition {
             }
           : null,
       ...(spellCantBeCountered ? { spellCantBeCountered: true } : {}),
+      ...(minX === undefined ? {} : { minX }),
       ...(commanderFreeCast ? { commanderFreeCast: true } : {}),
       ...(spellAdditionalCosts.length > 0 ? { spellAdditionalCosts } : {}),
       ...(spellAdditionalCostChoices !== undefined ? { spellAdditionalCostChoices } : {}),

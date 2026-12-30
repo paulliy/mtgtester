@@ -1,0 +1,48 @@
+{
+  "schemaVersion": 1,
+  "card": "Eldrazi Mimic",
+  "supportCards": [
+    {
+      "name": "Scenario Construct",
+      "typeLine": "Artifact Creature — Construct",
+      "manaCost": "{4}",
+      "power": "5",
+      "toughness": "4"
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "eldrazi-mimic-same-size",
+      "title": "Eldrazi Mimic: copies the size of a colorless creature",
+      "clauses": [1],
+      "instructions": ["Cast Scenario Construct, a colorless 5/4."],
+      "expectedOutcome": "Eldrazi Mimic is 5/4 until end of turn.",
+      "seats": {
+        "P1": {
+          "hand": ["Scenario Construct"],
+          "battlefield": ["Eldrazi Mimic", "Island", "Island", "Island", "Island"]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/^Cast Scenario Construct/"
+        },
+        {
+          "player": "P1",
+          "choose": "/^(Yes|Use|Cast (?!no )|Pay|Copy|Exile|Put)/"
+        }
+      ],
+      "expect": [
+        {
+          "stats": {
+            "card": "Eldrazi Mimic",
+            "power": 5,
+            "toughness": 4,
+            "player": "P1"
+          }
+        }
+      ]
+    }
+  ]
+}
