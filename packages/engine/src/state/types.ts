@@ -1302,6 +1302,8 @@ export interface EngineState extends GameState {
   /** Combat-damage replacement shields used by Darkness-style effects this turn. */
   combatDamagePrevention: {
     all: boolean;
+    /** "That other creatures would deal" (Haze Frog): all of it but what this object deals. */
+    exceptSources?: ObjectId[];
     players: Record<PlayerId, boolean>;
     tokenSpecs?: Record<PlayerId, import('../cards/ability').TokenSpec>;
   };

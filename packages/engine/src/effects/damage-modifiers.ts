@@ -145,7 +145,9 @@ export function collectDamageModifiers(ctx: GameContext, event: DamageEvent): Da
   const shield = ctx.state.combatDamagePrevention;
   if (
     event.combat &&
-    (shield.all || (recipient.kind === 'player' && shield.players[recipient.player.id] === true))
+    (shield.all ||
+      shield.exceptSources?.some((id) => id !== event.source.id) === true ||
+      (recipient.kind === 'player' && shield.players[recipient.player.id] === true))
   ) {
     const tokenSpec =
       recipient.kind === 'player' ? shield.tokenSpecs?.[recipient.player.id] : undefined;

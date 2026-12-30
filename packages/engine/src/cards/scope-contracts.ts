@@ -77,6 +77,7 @@ export const VALUE_SCOPE_NEEDS: Record<Value['kind'], ScopeField | null> = {
   minusX: null,
   creaturesThatConvoked: null,
   mostOnePlayerControls: null,
+  mostSharingCreatureType: null,
   optionalCostCount: null,
   damageDealt: 'damageDealt',
   triggerCount: 'triggerCount',

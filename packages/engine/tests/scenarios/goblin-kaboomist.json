@@ -1,0 +1,35 @@
+{
+  "schemaVersion": 1,
+  "card": "Goblin Kaboomist",
+  "supportCards": [],
+  "scenarios": [
+    {
+      "id": "goblin-kaboomist-land-mine",
+      "title": "Goblin Kaboomist: a Land Mine each upkeep",
+      "clauses": [1],
+      "instructions": ["Start your turn with Goblin Kaboomist and flip a coin."],
+      "expectedOutcome": "P1 has a Land Mine token.",
+      "turn": {
+        "player": "P4"
+      },
+      "continue": {
+        "throughPrecombatMains": 1
+      },
+      "seats": {
+        "P1": {
+          "battlefield": ["Goblin Kaboomist"]
+        }
+      },
+      "script": [],
+      "expect": [
+        {
+          "zone": {
+            "player": "P1",
+            "zone": "battlefield",
+            "has": ["Land Mine"]
+          }
+        }
+      ]
+    }
+  ]
+}

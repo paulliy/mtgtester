@@ -1,0 +1,66 @@
+{
+  "schemaVersion": 1,
+  "card": "Pia's Revolution",
+  "supportCards": [
+    {
+      "name": "Scenario Trinket",
+      "typeLine": "Artifact",
+      "manaCost": "{1}",
+      "oracleText": "{T}: Add {C}."
+    },
+    {
+      "name": "Scenario Shatter",
+      "typeLine": "Instant",
+      "manaCost": "{1}",
+      "oracleText": "Destroy target artifact."
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "pias-revolution-returned-to-hand",
+      "title": "Pia's Revolution: back unless an opponent takes 3",
+      "clauses": [1],
+      "instructions": [
+        "Destroy your Scenario Trinket with Scenario Shatter and target P2, who takes no damage."
+      ],
+      "expectedOutcome": "Scenario Trinket returns to P1's hand.",
+      "seats": {
+        "P1": {
+          "hand": ["Scenario Shatter"],
+          "battlefield": ["Pia's Revolution", "Scenario Trinket", "Mountain"]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/^Cast Scenario Shatter/",
+          "targets": ["Scenario Trinket"]
+        },
+        {
+          "player": "P1",
+          "choose": "/^Targets for/",
+          "targets": ["P2"]
+        },
+        {
+          "player": "P2",
+          "choose": "Decline"
+        }
+      ],
+      "expect": [
+        {
+          "zone": {
+            "player": "P1",
+            "zone": "hand",
+            "has": ["Scenario Trinket"]
+          }
+        },
+        {
+          "life": {
+            "player": "P2",
+            "equals": 40
+          }
+        }
+      ]
+    }
+  ]
+}

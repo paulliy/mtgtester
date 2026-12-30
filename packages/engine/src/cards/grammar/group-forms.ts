@@ -435,11 +435,11 @@ function parseCreatures(
     ];
   }
   const choice = s.match(
-    /^target (creature you control|creature) gains your choice of ([a-z ]+) or ([a-z ]+) until end of turn$/,
+    /^target (creature you control|creature) gains your choice of ((?:[a-z ]+, )*[a-z ]+?),? or ([a-z ]+) until end of turn$/,
   );
   if (choice !== null) {
     const target = alloc('creature', undefined, choice[1] === 'creature' ? undefined : 'you');
-    const options = [choice[2] as string, choice[3] as string].map((keyword) => ({
+    const options = [...(choice[2] as string).split(', '), choice[3] as string].map((keyword) => ({
       effects: sentence(`that creature gains ${keyword} until end of turn`, { lastTarget: target }),
       description: `It gains ${keyword}`,
     }));
