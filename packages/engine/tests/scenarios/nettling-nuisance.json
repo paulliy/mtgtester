@@ -1,0 +1,45 @@
+{
+  "schemaVersion": 1,
+  "card": "Nettling Nuisance",
+  "supportCards": [],
+  "scenarios": [
+    {
+      "id": "nettling-nuisance-goaded-pirate",
+      "title": "Nettling Nuisance: gives them a goaded Pirate",
+      "clauses": [2],
+      "instructions": ["Attack P2 with Nettling Nuisance."],
+      "expectedOutcome": "P2 creates a 4/2 Pirate.",
+      "continue": {
+        "throughCombat": true
+      },
+      "seats": {
+        "P1": {
+          "battlefield": ["Nettling Nuisance"]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "Declare attackers",
+          "targets": ["P2"]
+        }
+      ],
+      "expect": [
+        {
+          "life": {
+            "player": "P2",
+            "equals": 37
+          }
+        },
+        {
+          "stats": {
+            "card": "Pirate",
+            "power": 4,
+            "toughness": 2,
+            "player": "P2"
+          }
+        }
+      ]
+    }
+  ]
+}

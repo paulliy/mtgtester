@@ -27,7 +27,7 @@ const TARGETED_BY_VALUES: ReadonlySet<string> = new Set([
 /** Every event belongs to an explicit dispatcher; new events require classification. */
 export function triggerEventFamily(
   when: TriggerHead['when'],
-): 'object' | 'cast' | 'step' | 'player' | 'attackDeclaration' | 'card' {
+): 'object' | 'cast' | 'step' | 'player' | 'attackDeclaration' | 'card' | 'state' {
   switch (when) {
     case 'discardsCard':
       return 'card';
@@ -97,6 +97,8 @@ export function triggerEventFamily(
       return 'player';
     case 'attackDeclared':
       return 'attackDeclaration';
+    case 'stateIs':
+      return 'state';
     default:
       return assertNever(when, 'trigger event dispatcher');
   }
@@ -185,6 +187,7 @@ export function triggerProvidesEventPlayer(when: TriggerHead['when']): boolean {
     case 'leavesBattlefield':
     case 'transformsInto':
     case 'countersPut':
+    case 'stateIs':
       return false;
     default:
       return assertNever(when, 'event player dispatcher');
@@ -218,6 +221,7 @@ export function validateTriggerHead(value: unknown, path: string, issues: Author
     head['when'] === 'putIntoGraveyardFromAnywhere'
       ? ['eventCondition']
       : []),
+    ...(family === 'state' ? ['state'] : []),
     ...(family === 'object'
       ? [
           'subject',
@@ -250,6 +254,7 @@ export function validateTriggerHead(value: unknown, path: string, issues: Author
           'byYou',
           'forMana',
           'noncombat',
+          'combat',
           'damagedBySourceThisTurn',
           'cardFrom',
           'oncePerTurn',
@@ -264,6 +269,7 @@ export function validateTriggerHead(value: unknown, path: string, issues: Author
             'castFrom',
             'orCopies',
             'sharesCreatureType',
+            'manaValueIsCounters',
           ]
         : family === 'attackDeclaration'
           ? ['attacker', 'attacking', 'perDefender', 'minAttackers', 'attackerFilter']
@@ -620,6 +626,8 @@ export function validateTriggerHead(value: unknown, path: string, issues: Author
         path: `${path}.minAttackers`,
         message: 'attacker count must be a positive integer',
       });
+  } else if (family === 'state') {
+    validateExpression('condition', head['state'], `${path}.state`, issues);
   } else if (family === 'card') {
     if (!['you', 'each', 'opponent'].includes(head['player'] as string))
       issues.push({

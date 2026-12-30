@@ -54872,6 +54872,1365 @@
         }
       ],
       "gameplayAiScenarioIds": []
+    },
+    "bc483bab-14fb-498d-9310-9c070766c7ae": {
+      "name": "Darksteel Reactor",
+      "oracleSha256": "81b2c687a3ccbdba2968fe56025c8225442df7fdd84f5c8bfe78c9ed34aebfa9",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "Indestructible (Effects that say \"destroy\" don't destroy this artifact.)",
+          "implementation": ["interpreter: other printed line"],
+          "engineTestIds": [],
+          "viewerScenarioIds": []
+        },
+        {
+          "oracleText": "At the beginning of your upkeep, you may put a charge counter on this artifact.",
+          "implementation": ["interpreter: wins at twenty counters (grammar/answer-forms.ts)"],
+          "engineTestIds": ["cards/darksteel-reactor.test.ts::darksteel-reactor-twentieth-counter"],
+          "viewerScenarioIds": ["darksteel-reactor-twentieth-counter"]
+        },
+        {
+          "oracleText": "When this artifact has twenty or more charge counters on it, you win the game.",
+          "implementation": ["interpreter: wins at twenty counters (grammar/answer-forms.ts)"],
+          "engineTestIds": ["cards/darksteel-reactor.test.ts::darksteel-reactor-twentieth-counter"],
+          "viewerScenarioIds": ["darksteel-reactor-twentieth-counter"]
+        }
+      ],
+      "gameplayAiScenarioIds": []
+    },
+    "c9b82110-7dfd-4617-9399-9510be449043": {
+      "name": "Dark Depths",
+      "oracleSha256": "fadbc9df30cf2e7982a7bd3fabaada91d30e3f2bae00283c10759f8b72745497",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "Dark Depths enters with ten ice counters on it.",
+          "implementation": ["interpreter: other printed line"],
+          "engineTestIds": [],
+          "viewerScenarioIds": []
+        },
+        {
+          "oracleText": "{3}: Remove an ice counter from Dark Depths.",
+          "implementation": ["interpreter: no ice counters left (grammar/answer-forms.ts)"],
+          "engineTestIds": [
+            "cards/dark-depths.test.ts::dark-depths-marit-lage",
+            "batch76.test.ts::dark-depths-counters-left"
+          ],
+          "viewerScenarioIds": ["dark-depths-marit-lage"]
+        },
+        {
+          "oracleText": "When Dark Depths has no ice counters on it, sacrifice it. If you do, create Marit Lage, a legendary 20/20 black Avatar creature token with flying and indestructible.",
+          "implementation": ["interpreter: no ice counters left (grammar/answer-forms.ts)"],
+          "engineTestIds": [
+            "cards/dark-depths.test.ts::dark-depths-marit-lage",
+            "batch76.test.ts::dark-depths-counters-left"
+          ],
+          "viewerScenarioIds": ["dark-depths-marit-lage"]
+        }
+      ],
+      "gameplayAiScenarioIds": []
+    },
+    "fea4cb32-0329-4199-9abe-bff0cc45882a": {
+      "name": "Standstill",
+      "oracleSha256": "7757ac39af3b54373518b554e79922ac040523fcc746ee183743ca9c5c7fd311",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "When a player casts a spell, sacrifice this enchantment. If you do, each of that player's opponents draws three cards.",
+          "implementation": ["interpreter: the caster’s opponents draw (grammar/answer-forms.ts)"],
+          "engineTestIds": [
+            "cards/standstill.test.ts::standstill-opponents-draw",
+            "batch76.test.ts::standstill-own-spell"
+          ],
+          "viewerScenarioIds": ["standstill-opponents-draw"]
+        }
+      ],
+      "gameplayAiScenarioIds": []
+    },
+    "fcb7c93c-46ab-49b5-a6e0-35d73f3be8f0": {
+      "name": "Screaming Nemesis",
+      "oracleSha256": "ee72f3c6755effd9ddb9147dbb66806b639c3b35e677b666a9d91204b09bfb4b",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "Haste",
+          "implementation": ["interpreter: other printed line"],
+          "engineTestIds": [],
+          "viewerScenarioIds": []
+        },
+        {
+          "oracleText": "Whenever this creature is dealt damage, it deals that much damage to any other target. If a player is dealt damage this way, they can't gain life for the rest of the game.",
+          "implementation": [
+            "interpreter: damaged players can’t gain life (grammar/answer-forms.ts)"
+          ],
+          "engineTestIds": [
+            "cards/screaming-nemesis.test.ts::screaming-nemesis-no-life-gain",
+            "batch76.test.ts::screaming-nemesis-creature"
+          ],
+          "viewerScenarioIds": ["screaming-nemesis-no-life-gain"]
+        }
+      ],
+      "gameplayAiScenarioIds": []
+    },
+    "6a4ace6b-ef3a-4d11-89d7-958f98dcc445": {
+      "name": "Dash Hopes",
+      "oracleSha256": "0b9656c3eedeb07c3154aef8de23d504d0a864e54d7b8c01ce1daeb77d59199a",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "When you cast this spell, any player may pay 5 life. If a player does, counter Dash Hopes.",
+          "implementation": [
+            "interpreter: any player may pay to counter it (grammar/answer-forms.ts)"
+          ],
+          "engineTestIds": [
+            "cards/dash-hopes.test.ts::dash-hopes-pay-five-life",
+            "batch76.test.ts::dash-hopes-nobody-pays"
+          ],
+          "viewerScenarioIds": ["dash-hopes-pay-five-life"]
+        },
+        {
+          "oracleText": "Counter target spell.",
+          "implementation": [
+            "interpreter: any player may pay to counter it (grammar/answer-forms.ts)"
+          ],
+          "engineTestIds": [
+            "cards/dash-hopes.test.ts::dash-hopes-pay-five-life",
+            "batch76.test.ts::dash-hopes-nobody-pays"
+          ],
+          "viewerScenarioIds": ["dash-hopes-pay-five-life"]
+        }
+      ],
+      "gameplayAiScenarioIds": []
+    },
+    "b582e485-c024-47f0-ad6f-b918d32288ba": {
+      "name": "Vexing Devil",
+      "oracleSha256": "df3e6521978799f358720de86a233557bbf89a453b8eab406e41d8f875254ac0",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "When this creature enters, any opponent may have it deal 4 damage to them. If a player does, sacrifice this creature.",
+          "implementation": ["interpreter: an opponent takes 4 damage (grammar/answer-forms.ts)"],
+          "engineTestIds": [
+            "cards/vexing-devil.test.ts::vexing-devil-takes-the-damage",
+            "batch76.test.ts::vexing-devil-nobody"
+          ],
+          "viewerScenarioIds": ["vexing-devil-takes-the-damage"]
+        }
+      ],
+      "gameplayAiScenarioIds": []
+    },
+    "244d4807-0802-41bc-9460-55ac38a28a72": {
+      "name": "Vendilion Clique",
+      "oracleSha256": "cb616da78c87d6437143501e584b548bffa15b87ec3795b0d6cbf9badc557937",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "Flash",
+          "implementation": ["interpreter: other printed line"],
+          "engineTestIds": [],
+          "viewerScenarioIds": []
+        },
+        {
+          "oracleText": "Flying",
+          "implementation": ["interpreter: other printed line"],
+          "engineTestIds": [],
+          "viewerScenarioIds": []
+        },
+        {
+          "oracleText": "When Vendilion Clique enters, look at target player's hand. You may choose a nonland card from it. If you do, that player reveals the chosen card, puts it on the bottom of their library, then draws a card.",
+          "implementation": [
+            "interpreter: a card from their hand to the bottom (grammar/answer-forms.ts)"
+          ],
+          "engineTestIds": ["cards/vendilion-clique.test.ts::vendilion-clique-bottom-then-draw"],
+          "viewerScenarioIds": ["vendilion-clique-bottom-then-draw"]
+        }
+      ],
+      "gameplayAiScenarioIds": []
+    },
+    "e46f6644-6bf1-47b1-817c-906bd3eca99f": {
+      "name": "Deep-Cavern Bat",
+      "oracleSha256": "8c2d8eec37a219b1c84878b055c189a11422a70688a5e0b37edc04250384f94b",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "Flying, lifelink",
+          "implementation": ["interpreter: other printed line"],
+          "engineTestIds": [],
+          "viewerScenarioIds": []
+        },
+        {
+          "oracleText": "When this creature enters, look at target opponent's hand. You may exile a nonland card from it until this creature leaves the battlefield.",
+          "implementation": [
+            "interpreter: exiles a card from their hand (grammar/answer-forms.ts)"
+          ],
+          "engineTestIds": [
+            "cards/deep-cavern-bat.test.ts::deep-cavern-bat-exile-from-hand",
+            "batch76.test.ts::deep-cavern-bat-gone"
+          ],
+          "viewerScenarioIds": ["deep-cavern-bat-exile-from-hand"]
+        }
+      ],
+      "gameplayAiScenarioIds": []
+    },
+    "018985f5-6a67-4f2f-855c-efa7254ad3f8": {
+      "name": "Mindclaw Shaman",
+      "oracleSha256": "59c117a02b44496474342c6d09999d9440f9fce9deded85a19534388f2992a85",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "When this creature enters, target opponent reveals their hand. You may cast an instant or sorcery spell from among those cards without paying its mana cost.",
+          "implementation": [
+            "interpreter: casts a spell from their hand (grammar/answer-forms.ts)"
+          ],
+          "engineTestIds": ["cards/mindclaw-shaman.test.ts::mindclaw-shaman-cast-from-their-hand"],
+          "viewerScenarioIds": ["mindclaw-shaman-cast-from-their-hand"]
+        }
+      ],
+      "gameplayAiScenarioIds": []
+    },
+    "aba60536-ffbd-480c-8e8f-9639bdc53d4b": {
+      "name": "Spectral Arcanist",
+      "oracleSha256": "84fcaade2166f784d94eeb8797a9eb2327af6d8dfb405644ca7469c24c9c4449",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "Flying",
+          "implementation": ["interpreter: other printed line"],
+          "engineTestIds": [],
+          "viewerScenarioIds": []
+        },
+        {
+          "oracleText": "When this creature enters, you may cast an instant or sorcery spell with mana value less than or equal to the number of Spirits you control from a graveyard without paying its mana cost. If that spell would be put into a graveyard, exile it instead.",
+          "implementation": [
+            "interpreter: a small spell from any graveyard (grammar/answer-forms.ts)"
+          ],
+          "engineTestIds": ["cards/spectral-arcanist.test.ts::spectral-arcanist-any-graveyard"],
+          "viewerScenarioIds": ["spectral-arcanist-any-graveyard"]
+        }
+      ],
+      "gameplayAiScenarioIds": []
+    },
+    "9662c579-f414-4c2d-b133-0f5f21d5c28a": {
+      "name": "Nettling Nuisance",
+      "oracleSha256": "41189109c9f6d795633135f14a06906e794d80b2c1d47c2dacb9e224f1544966",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "Flying",
+          "implementation": ["interpreter: other printed line"],
+          "engineTestIds": [],
+          "viewerScenarioIds": []
+        },
+        {
+          "oracleText": "Whenever one or more Faeries you control deal combat damage to a player, that player creates a 4/2 red Pirate creature token with \"This token can't block.\" The token is goaded for the rest of the game. (It attacks each combat if able and attacks a player other than you if able.)",
+          "implementation": ["interpreter: gives them a goaded Pirate (grammar/answer-forms.ts)"],
+          "engineTestIds": ["cards/nettling-nuisance.test.ts::nettling-nuisance-goaded-pirate"],
+          "viewerScenarioIds": ["nettling-nuisance-goaded-pirate"]
+        }
+      ],
+      "gameplayAiScenarioIds": []
+    },
+    "74027ba4-a6ba-4696-baf1-60ef0b27ee0a": {
+      "name": "Chalice of the Void",
+      "oracleSha256": "512d41b2b9a7316413e6f3e799091f50bc075813467de9656f75381c0bf76386",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "This artifact enters with X charge counters on it.",
+          "implementation": [
+            "interpreter: counters spells of that mana value (grammar/answer-forms.ts)"
+          ],
+          "engineTestIds": [
+            "cards/chalice-of-the-void.test.ts::chalice-of-the-void-counters-equal",
+            "batch76.test.ts::chalice-other-value"
+          ],
+          "viewerScenarioIds": ["chalice-of-the-void-counters-equal"]
+        },
+        {
+          "oracleText": "Whenever a player casts a spell with mana value equal to the number of charge counters on this artifact, counter that spell.",
+          "implementation": [
+            "interpreter: counters spells of that mana value (grammar/answer-forms.ts)"
+          ],
+          "engineTestIds": [
+            "cards/chalice-of-the-void.test.ts::chalice-of-the-void-counters-equal",
+            "batch76.test.ts::chalice-other-value"
+          ],
+          "viewerScenarioIds": ["chalice-of-the-void-counters-equal"]
+        }
+      ],
+      "gameplayAiScenarioIds": []
+    },
+    "d9f4af37-c85e-44ab-9fea-3c67e2f3cf27": {
+      "name": "Dovescape",
+      "oracleSha256": "1adfda1ddd935e4af85567c85a268b485460e03b3873cad89ce8686679b186bd",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "({W/U} can be paid with either {W} or {U}.)",
+          "implementation": ["interpreter: other printed line"],
+          "engineTestIds": [],
+          "viewerScenarioIds": []
+        },
+        {
+          "oracleText": "Whenever a player casts a noncreature spell, counter that spell. That player creates X 1/1 white and blue Bird creature tokens with flying, where X is the spell's mana value.",
+          "implementation": ["interpreter: Birds instead of the spell (grammar/answer-forms.ts)"],
+          "engineTestIds": ["cards/dovescape.test.ts::dovescape-birds-instead"],
+          "viewerScenarioIds": ["dovescape-birds-instead"]
+        }
+      ],
+      "gameplayAiScenarioIds": []
+    },
+    "17c651c7-da4e-45e9-9a64-fad3e873123d": {
+      "name": "Reality Smasher",
+      "oracleSha256": "35a560595c765c52f905731b421c0f381b333001f4e2c77ff5488f891736dc6d",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "({C} represents colorless mana.)",
+          "implementation": ["interpreter: other printed line"],
+          "engineTestIds": [],
+          "viewerScenarioIds": []
+        },
+        {
+          "oracleText": "Trample, haste",
+          "implementation": ["interpreter: other printed line"],
+          "engineTestIds": [],
+          "viewerScenarioIds": []
+        },
+        {
+          "oracleText": "Whenever this creature becomes the target of a spell an opponent controls, counter that spell unless its controller discards a card.",
+          "implementation": ["interpreter: a spell needs a discard (grammar/answer-forms.ts)"],
+          "engineTestIds": [
+            "cards/reality-smasher.test.ts::reality-smasher-discard-or-counter",
+            "batch76.test.ts::reality-smasher-discards"
+          ],
+          "viewerScenarioIds": ["reality-smasher-discard-or-counter"]
+        }
+      ],
+      "gameplayAiScenarioIds": []
+    },
+    "aeeb50f2-8e02-4d40-a1dd-28b1c5c85c7e": {
+      "name": "Moonstone, Harsh Mistress",
+      "oracleSha256": "011df0e0d4a4237b5f7e241fcfc81fa3b9c1cd1c66043bb86a0980ae56f0b259",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "Flying",
+          "implementation": ["interpreter: other printed line"],
+          "engineTestIds": [],
+          "viewerScenarioIds": []
+        },
+        {
+          "oracleText": "Whenever you discard a card, you may exile that card from your graveyard. If you do, until the end of your next turn, you may play that card.",
+          "implementation": ["interpreter: play the discarded card (grammar/answer-forms.ts)"],
+          "engineTestIds": [
+            "cards/moonstone-harsh-mistress.test.ts::moonstone-harsh-mistress-play-the-discard"
+          ],
+          "viewerScenarioIds": ["moonstone-harsh-mistress-play-the-discard"]
+        }
+      ],
+      "gameplayAiScenarioIds": []
+    },
+    "f75ac0a3-8795-48b4-91fd-4717900ef5b7": {
+      "name": "Raven Eagle",
+      "oracleSha256": "5c86a5ca7a10303c731f28f99b7379493098b2ba42e0f88436a0fade091ae916",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "Flying",
+          "implementation": ["interpreter: other printed line"],
+          "engineTestIds": [],
+          "viewerScenarioIds": []
+        },
+        {
+          "oracleText": "Whenever this creature enters or attacks, exile up to one target card from a graveyard. If a creature card is exiled this way, create a Clue token. (It's an artifact with \"{2}, Sacrifice this token: Draw a card.\")",
+          "implementation": ["interpreter: a Clue for a creature card (grammar/answer-forms.ts)"],
+          "engineTestIds": ["cards/raven-eagle.test.ts::raven-eagle-creature-card-clue"],
+          "viewerScenarioIds": ["raven-eagle-creature-card-clue"]
+        },
+        {
+          "oracleText": "Whenever you draw your second card each turn, each opponent loses 1 life and you gain 1 life.",
+          "implementation": ["interpreter: other printed line"],
+          "engineTestIds": [],
+          "viewerScenarioIds": []
+        }
+      ],
+      "gameplayAiScenarioIds": []
+    },
+    "17da3654-7517-473b-89e7-0303f6f030cb": {
+      "name": "Deathgorge Scavenger",
+      "oracleSha256": "8af773062c5cf75f7482a1eb8aded491e51d725235acbeed8aea586aed4e7236",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "Whenever this creature enters or attacks, you may exile target card from a graveyard. If a creature card is exiled this way, you gain 2 life. If a noncreature card is exiled this way, this creature gets +1/+1 until end of turn.",
+          "implementation": [
+            "interpreter: bigger for a noncreature card (grammar/answer-forms.ts)"
+          ],
+          "engineTestIds": [
+            "cards/deathgorge-scavenger.test.ts::deathgorge-scavenger-noncreature-card"
+          ],
+          "viewerScenarioIds": ["deathgorge-scavenger-noncreature-card"]
+        }
+      ],
+      "gameplayAiScenarioIds": []
+    },
+    "6d2eb412-e09b-4ab3-8653-b458e9f38eff": {
+      "name": "Curse of Vitality",
+      "oracleSha256": "2248e277c70ad74deaed62aae9da149388b75a31ed848e9bbb7957e95f43b71d",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "Enchant player",
+          "implementation": ["interpreter: other printed line"],
+          "engineTestIds": [],
+          "viewerScenarioIds": []
+        },
+        {
+          "oracleText": "Whenever enchanted player is attacked, you gain 2 life. Each opponent attacking that player does the same.",
+          "implementation": ["interpreter: attacking the cursed player (grammar/answer-forms.ts)"],
+          "engineTestIds": [
+            "cards/curse-of-vitality.test.ts::curse-of-vitality-you-gain-life",
+            "batch76.test.ts::curse-of-vitality-opponent"
+          ],
+          "viewerScenarioIds": ["curse-of-vitality-you-gain-life"]
+        }
+      ],
+      "gameplayAiScenarioIds": []
+    },
+    "f22c3624-6bd5-4761-b8ad-ac301ad9351c": {
+      "name": "Curse of the Pierced Heart",
+      "oracleSha256": "eeec1bb439075fb7d8cf259944a1cb69c568896a39e4077c553ea00559205f0b",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "Enchant player",
+          "implementation": ["interpreter: other printed line"],
+          "engineTestIds": [],
+          "viewerScenarioIds": []
+        },
+        {
+          "oracleText": "At the beginning of enchanted player's upkeep, this Aura deals 1 damage to that player or a planeswalker that player controls.",
+          "implementation": ["interpreter: 1 damage each upkeep (grammar/answer-forms.ts)"],
+          "engineTestIds": [
+            "cards/curse-of-the-pierced-heart.test.ts::curse-of-the-pierced-heart-their-upkeep"
+          ],
+          "viewerScenarioIds": ["curse-of-the-pierced-heart-their-upkeep"]
+        }
+      ],
+      "gameplayAiScenarioIds": []
+    },
+    "20490b29-4f08-48a2-bf54-2ba118e746ac": {
+      "name": "Lightmine Field",
+      "oracleSha256": "e7986f96f3dca87c08cbddf6a5676a3ad0b5aab33050405b33a9f3d38c32d600",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "Whenever one or more creatures attack, this enchantment deals damage to each of those creatures equal to the number of attacking creatures.",
+          "implementation": [
+            "interpreter: each attacker takes that much (grammar/answer-forms.ts)"
+          ],
+          "engineTestIds": ["cards/lightmine-field.test.ts::lightmine-field-number-of-attackers"],
+          "viewerScenarioIds": ["lightmine-field-number-of-attackers"]
+        }
+      ],
+      "gameplayAiScenarioIds": []
+    },
+    "1f8d387e-e4bb-4e76-a173-f46f7b107b95": {
+      "name": "Olivia, Mobilized for War",
+      "oracleSha256": "14f0991e66026f5984fa40f8c668f6f404b851cc090b30fa0a5f1996590364dc",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "Flying",
+          "implementation": ["interpreter: other printed line"],
+          "engineTestIds": [],
+          "viewerScenarioIds": []
+        },
+        {
+          "oracleText": "Whenever another creature you control enters, you may discard a card. If you do, put a +1/+1 counter on that creature, it gains haste until end of turn, and it becomes a Vampire in addition to its other types.",
+          "implementation": ["interpreter: a counter, haste and Vampire (grammar/answer-forms.ts)"],
+          "engineTestIds": [
+            "cards/olivia-mobilized-for-war.test.ts::olivia-mobilized-for-war-discard-to-grow"
+          ],
+          "viewerScenarioIds": ["olivia-mobilized-for-war-discard-to-grow"]
+        }
+      ],
+      "gameplayAiScenarioIds": []
+    },
+    "cddb3ec4-01a2-4f4d-a690-3486c73c3df8": {
+      "name": "Eldrazi Mimic",
+      "oracleSha256": "315398757808cf813cfbfcebbb12679c2c402ee7a774a1ec157d2134e2c0625a",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "Whenever another colorless creature you control enters, you may have this creature's base power and toughness become equal to that creature's power and toughness until end of turn.",
+          "implementation": [
+            "interpreter: copies the size of a colorless creature (grammar/answer-forms.ts)"
+          ],
+          "engineTestIds": ["cards/eldrazi-mimic.test.ts::eldrazi-mimic-same-size"],
+          "viewerScenarioIds": ["eldrazi-mimic-same-size"]
+        }
+      ],
+      "gameplayAiScenarioIds": []
+    },
+    "80d1866f-b5a5-42c6-b81a-851a34ec0cd9": {
+      "name": "Herald of Ilharg",
+      "oracleSha256": "1f89d3fa3b35047df3c8ccdd5bf0325019705001f6863e381bb931487eb2a6a9",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "Trample",
+          "implementation": ["interpreter: other printed line"],
+          "engineTestIds": [],
+          "viewerScenarioIds": []
+        },
+        {
+          "oracleText": "Whenever you cast a creature spell, put two +1/+1 counters on this creature. If that spell has mana value 5 or greater, this creature deals damage equal to the number of counters on it to each opponent.",
+          "implementation": ["interpreter: damage equal to its counters (grammar/answer-forms.ts)"],
+          "engineTestIds": ["cards/herald-of-ilharg.test.ts::herald-of-ilharg-big-creature-spell"],
+          "viewerScenarioIds": ["herald-of-ilharg-big-creature-spell"]
+        }
+      ],
+      "gameplayAiScenarioIds": []
+    },
+    "1374ac18-01bd-452f-af72-a5f96285ed69": {
+      "name": "Wall of Essence",
+      "oracleSha256": "9695f02ef9c50d5cff7cb64e39873e60e43173f949d1b0258822ef79946766bf",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "Defender (This creature can't attack.)",
+          "implementation": ["interpreter: other printed line"],
+          "engineTestIds": [],
+          "viewerScenarioIds": []
+        },
+        {
+          "oracleText": "Whenever this creature is dealt combat damage, you gain that much life.",
+          "implementation": ["interpreter: life for combat damage (grammar/answer-forms.ts)"],
+          "engineTestIds": ["cards/wall-of-essence.test.ts::wall-of-essence-gains-combat-damage"],
+          "viewerScenarioIds": ["wall-of-essence-gains-combat-damage"]
+        }
+      ],
+      "gameplayAiScenarioIds": []
+    },
+    "33a11c01-89a6-446b-84da-e48fd1f27446": {
+      "name": "Monkey Cage",
+      "oracleSha256": "663a52746eb41562e58e17743a353dbcbbf6d3b6fe0ecb6280dee8c29732f12e",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "When a creature enters, sacrifice this artifact and create X 2/2 green Monkey creature tokens, where X is that creature's mana value.",
+          "implementation": [
+            "interpreter: as many Monkeys as its mana value (grammar/answer-forms.ts)"
+          ],
+          "engineTestIds": ["cards/monkey-cage.test.ts::monkey-cage-mana-value-monkeys"],
+          "viewerScenarioIds": ["monkey-cage-mana-value-monkeys"]
+        }
+      ],
+      "gameplayAiScenarioIds": []
+    },
+    "956250da-532a-4457-8696-73915be56943": {
+      "name": "Cradle of Vitality",
+      "oracleSha256": "4020a3ff450ce3b5fd08f1e87de1c0db86242e5702a57cb0fc8ca4d1563d17e6",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "Whenever you gain life, you may pay {1}{W}. If you do, put a +1/+1 counter on target creature for each 1 life you gained.",
+          "implementation": [
+            "interpreter: a counter for each life gained (grammar/answer-forms.ts)"
+          ],
+          "engineTestIds": [
+            "cards/cradle-of-vitality.test.ts::cradle-of-vitality-counters-for-life"
+          ],
+          "viewerScenarioIds": ["cradle-of-vitality-counters-for-life"]
+        }
+      ],
+      "gameplayAiScenarioIds": []
+    },
+    "13fc4168-fcc2-4011-804f-211d5d86b7dd": {
+      "name": "Wasitora, Nekoru Queen",
+      "oracleSha256": "8d92790d07c1a46fad5b02a80bab015bdb7b3ceb3c7bb926a5a9a5e5ca4c8f30",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "Flying, trample",
+          "implementation": ["interpreter: other printed line"],
+          "engineTestIds": [],
+          "viewerScenarioIds": []
+        },
+        {
+          "oracleText": "Whenever Wasitora deals combat damage to a player, that player sacrifices a creature of their choice. If the player can't, you create a 3/3 black, red, and green Cat Dragon creature token with flying.",
+          "implementation": [
+            "interpreter: a token when they have no creature (grammar/answer-forms.ts)"
+          ],
+          "engineTestIds": [
+            "cards/wasitora-nekoru-queen.test.ts::wasitora-nekoru-queen-cat-dragon",
+            "batch76.test.ts::wasitora-sacrifice"
+          ],
+          "viewerScenarioIds": ["wasitora-nekoru-queen-cat-dragon"]
+        }
+      ],
+      "gameplayAiScenarioIds": []
+    },
+    "f6ea8085-5ba9-43b6-994d-04be35c5793b": {
+      "name": "The Prydwen, Steel Flagship",
+      "oracleSha256": "823459cc36651449c778ef428391ab823e722a1d523872ed0a857fe6dbe1835b",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "Flying",
+          "implementation": ["interpreter: other printed line"],
+          "engineTestIds": [],
+          "viewerScenarioIds": []
+        },
+        {
+          "oracleText": "Whenever another nontoken artifact you control enters, create a 2/2 white Human Knight creature token with \"This token gets +2/+2 as long as an artifact entered the battlefield under your control this turn.\"",
+          "implementation": [
+            "interpreter: Knights grow when an artifact enters (grammar/token-abilities.ts)"
+          ],
+          "engineTestIds": [
+            "cards/the-prydwen-steel-flagship.test.ts::the-prydwen-steel-flagship-knights",
+            "batch76.test.ts::the-prydwen-later-turn"
+          ],
+          "viewerScenarioIds": ["the-prydwen-steel-flagship-knights"]
+        },
+        {
+          "oracleText": "Crew 2",
+          "implementation": ["interpreter: other printed line"],
+          "engineTestIds": [],
+          "viewerScenarioIds": []
+        }
+      ],
+      "gameplayAiScenarioIds": []
+    },
+    "1fe549c3-79be-40ef-b57c-de59f24df5ab": {
+      "name": "The Sentry, Golden Guardian",
+      "oracleSha256": "6bab0b7024cb1bb895df9b3886e3332e3c3ac506f863043b6d474379a6ba292e",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "Flying, vigilance, indestructible",
+          "implementation": ["interpreter: other printed line"],
+          "engineTestIds": [],
+          "viewerScenarioIds": []
+        },
+        {
+          "oracleText": "When The Sentry enters, target opponent creates The Void, a legendary 5/5 black Horror Villain creature token with flying, indestructible, and \"The Void attacks each combat if able.\"",
+          "implementation": ["interpreter: an opponent gets The Void (grammar/token-abilities.ts)"],
+          "engineTestIds": [
+            "cards/the-sentry-golden-guardian.test.ts::the-sentry-golden-guardian-the-void"
+          ],
+          "viewerScenarioIds": ["the-sentry-golden-guardian-the-void"]
+        }
+      ],
+      "gameplayAiScenarioIds": []
+    },
+    "8f561498-66e7-4cbf-8cb9-e6fd4717993d": {
+      "name": "Dragon Egg",
+      "oracleSha256": "551e3a61278c6389356d92f4d5176b7b8209563b2c70476df4351bc66546495a",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "Defender",
+          "implementation": ["interpreter: other printed line"],
+          "engineTestIds": [],
+          "viewerScenarioIds": []
+        },
+        {
+          "oracleText": "When this creature dies, create a 2/2 red Dragon creature token with flying and \"{R}: This token gets +1/+0 until end of turn.\"",
+          "implementation": [
+            "interpreter: a Dragon with its own ability (grammar/token-abilities.ts)"
+          ],
+          "engineTestIds": ["cards/dragon-egg.test.ts::dragon-egg-firebreathing-token"],
+          "viewerScenarioIds": ["dragon-egg-firebreathing-token"]
+        }
+      ],
+      "gameplayAiScenarioIds": []
+    },
+    "3aa4c374-b146-4890-a8e1-717f214d9741": {
+      "name": "Pink Horror",
+      "oracleSha256": "6a1bbc09ab40ce0152208fe032fc4d78ea152c42049a6fc1b03205c806dbb077",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "Coruscating Flames — Whenever you cast an instant or sorcery spell, this creature deals 2 damage to any target.",
+          "implementation": ["interpreter: other printed line"],
+          "engineTestIds": [],
+          "viewerScenarioIds": []
+        },
+        {
+          "oracleText": "Split — When this creature dies, create two 2/2 blue and red Demon Horror creature tokens named Blue Horror with \"Whenever you cast an instant or sorcery spell, this token deals 1 damage to any target.\"",
+          "implementation": [
+            "interpreter: splits into two Blue Horrors (grammar/token-abilities.ts)"
+          ],
+          "engineTestIds": ["cards/pink-horror.test.ts::pink-horror-two-blue-horrors"],
+          "viewerScenarioIds": ["pink-horror-two-blue-horrors"]
+        }
+      ],
+      "gameplayAiScenarioIds": []
+    },
+    "8d6b94d5-bb53-4941-8c6b-7ebef764c1ce": {
+      "name": "Elvish Guidance",
+      "oracleSha256": "f0e3ed8fe03d86f581e9536adc48ca224552c556e6df4a025f0bc8c91a05d210",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "Enchant land",
+          "implementation": ["interpreter: other printed line"],
+          "engineTestIds": [],
+          "viewerScenarioIds": []
+        },
+        {
+          "oracleText": "Whenever enchanted land is tapped for mana, its controller adds an additional {G} for each Elf on the battlefield.",
+          "implementation": ["interpreter: extra mana for each Elf (interpret.ts)"],
+          "engineTestIds": [
+            "cards/elvish-guidance.test.ts::elvish-guidance-green-for-each-elf",
+            "batch76.test.ts::elvish-guidance-no-elves"
+          ],
+          "viewerScenarioIds": ["elvish-guidance-green-for-each-elf"]
+        }
+      ],
+      "gameplayAiScenarioIds": []
+    },
+    "238b270c-152a-48e5-a955-65f5cb80c174": {
+      "name": "Vernal Bloom",
+      "oracleSha256": "afe3cbed5b5003ce97e42b2126f3e7ee7f1bcec02c4dc76af166c5a73aaf7592",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "Whenever a Forest is tapped for mana, its controller adds an additional {G}.",
+          "implementation": ["interpreter: an extra {G} from each Forest (interpret.ts)"],
+          "engineTestIds": [
+            "cards/vernal-bloom.test.ts::vernal-bloom-an-extra-green",
+            "batch76.test.ts::vernal-bloom-opponent"
+          ],
+          "viewerScenarioIds": ["vernal-bloom-an-extra-green"]
+        }
+      ],
+      "gameplayAiScenarioIds": []
+    },
+    "daff70a4-a990-47c9-b6ef-2c379272c8a3": {
+      "name": "Dragonlord Atarka",
+      "oracleSha256": "b572b1ddddcb04d0f457f97cbb7d8f3ce6b5393ecf2a8b165d640dfdbf45f281",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "Flying, trample",
+          "implementation": ["interpreter: other printed line"],
+          "engineTestIds": [],
+          "viewerScenarioIds": []
+        },
+        {
+          "oracleText": "When Dragonlord Atarka enters, it deals 5 damage divided as you choose among any number of target creatures and/or planeswalkers your opponents control.",
+          "implementation": ["interpreter: 5 damage divided (grammar/effect.ts)"],
+          "engineTestIds": ["cards/dragonlord-atarka.test.ts::dragonlord-atarka-divided-damage"],
+          "viewerScenarioIds": ["dragonlord-atarka-divided-damage"]
+        }
+      ],
+      "gameplayAiScenarioIds": []
+    },
+    "a14a838a-49f4-45e3-9ec0-3c803af45a68": {
+      "name": "Red Hulk",
+      "oracleSha256": "71a498bbac5dc1cce6899661eb53f26520e16d0e6c1800160892784f1a42505f",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "Reach, trample",
+          "implementation": ["interpreter: other printed line"],
+          "engineTestIds": [],
+          "viewerScenarioIds": []
+        },
+        {
+          "oracleText": "Enrage — Whenever Red Hulk is dealt damage, put a +1/+1 counter on him. When you do, he deals damage equal to the number of +1/+1 counters on him to any other target.",
+          "implementation": ["interpreter: damage equal to its counters (grammar/answer-forms.ts)"],
+          "engineTestIds": ["cards/red-hulk.test.ts::red-hulk-counter-then-damage"],
+          "viewerScenarioIds": ["red-hulk-counter-then-damage"]
+        }
+      ],
+      "gameplayAiScenarioIds": []
+    },
+    "5fcbb5d3-71d1-4946-b806-ba6376338eba": {
+      "name": "Horrid Shadowspinner",
+      "oracleSha256": "8f4f5335b09474f95250b1b0fea3ec0f35e570c7264fa77cf75cf7c9e24eb29b",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "Lifelink",
+          "implementation": ["interpreter: other printed line"],
+          "engineTestIds": [],
+          "viewerScenarioIds": []
+        },
+        {
+          "oracleText": "Whenever this creature attacks, you may draw cards equal to its power. If you do, discard that many cards.",
+          "implementation": [
+            "interpreter: draws its power, then discards that many (grammar/answer-forms.ts)"
+          ],
+          "engineTestIds": [
+            "cards/horrid-shadowspinner.test.ts::horrid-shadowspinner-draw-then-discard",
+            "batch76.test.ts::horrid-shadowspinner-declined"
+          ],
+          "viewerScenarioIds": ["horrid-shadowspinner-draw-then-discard"]
+        }
+      ],
+      "gameplayAiScenarioIds": []
+    },
+    "b133129d-1ffb-4b78-9f5b-852d163cc9b7": {
+      "name": "Mass Polymorph",
+      "oracleSha256": "526039dc7c13c3c419f926e60a9dad8f9d7701eaa337ecb1e799ffb582b81331",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "Exile all creatures you control, then reveal cards from the top of your library until you reveal that many creature cards. Put all creature cards revealed this way onto the battlefield, then shuffle the rest of the revealed cards into your library.",
+          "implementation": [
+            "interpreter: a creature for each one exiled (grammar/spell-forms.ts)"
+          ],
+          "engineTestIds": ["cards/mass-polymorph.test.ts::mass-polymorph-one-for-each"],
+          "viewerScenarioIds": ["mass-polymorph-one-for-each"]
+        }
+      ],
+      "gameplayAiScenarioIds": []
+    },
+    "aa91d092-7f4a-4e4d-85db-e200692f3d9d": {
+      "name": "Lay Down Arms",
+      "oracleSha256": "f76c48c19b6c5fd8e4bda1d8754e35a5223d5ad6b3d1570f3146a0beb7a2c280",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "Exile target creature with mana value less than or equal to the number of Plains you control. Its controller gains 3 life.",
+          "implementation": ["interpreter: mana value up to your Plains (grammar/spell-forms.ts)"],
+          "engineTestIds": [
+            "cards/lay-down-arms.test.ts::lay-down-arms-plains-limit",
+            "batch77.test.ts::lay-down-arms-over-limit"
+          ],
+          "viewerScenarioIds": ["lay-down-arms-plains-limit"]
+        }
+      ],
+      "gameplayAiScenarioIds": []
+    },
+    "8ee64f9d-54c4-4a75-a8ac-6bb0a060b960": {
+      "name": "Rushed Rebirth",
+      "oracleSha256": "d71d096bef4733c55d001d12fc7fc89c1e4de62bd4bc22694d76a7ce03821ab0",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "Choose target creature. When that creature dies this turn, search your library for a creature card with lesser mana value, put it onto the battlefield tapped, then shuffle.",
+          "implementation": [
+            "interpreter: a cheaper creature when it dies (grammar/spell-forms.ts)"
+          ],
+          "engineTestIds": ["cards/rushed-rebirth.test.ts::rushed-rebirth-lesser-creature"],
+          "viewerScenarioIds": ["rushed-rebirth-lesser-creature"]
+        }
+      ],
+      "gameplayAiScenarioIds": []
+    },
+    "f1f3df1c-5c51-445a-b66d-eee4aab23691": {
+      "name": "Desperate Measures",
+      "oracleSha256": "33ff816d33a55945e2734c41d403dd475785b48f560f59d509b760d435e3083e",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "Target creature gets +1/-1 until end of turn. When it dies under your control this turn, draw two cards.",
+          "implementation": ["interpreter: two cards when it dies (grammar/spell-forms.ts)"],
+          "engineTestIds": [
+            "cards/desperate-measures.test.ts::desperate-measures-dies-draw-two",
+            "batch77.test.ts::desperate-measures-other-control"
+          ],
+          "viewerScenarioIds": ["desperate-measures-dies-draw-two"]
+        }
+      ],
+      "gameplayAiScenarioIds": []
+    },
+    "c4d05f64-d1bb-4725-81ba-baf737f3066c": {
+      "name": "Vengeful Regrowth",
+      "oracleSha256": "1d5d41cfcf8801359da4df331f3dc187cb7ab51991d6e95ee0397a8d6aba5912",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "Return up to three target land cards from your graveyard to the battlefield tapped. Create that many 4/2 green Plant Warrior creature tokens with reach.",
+          "implementation": ["interpreter: a Plant Warrior for each land (grammar/spell-forms.ts)"],
+          "engineTestIds": ["cards/vengeful-regrowth.test.ts::vengeful-regrowth-plant-for-each"],
+          "viewerScenarioIds": ["vengeful-regrowth-plant-for-each"]
+        },
+        {
+          "oracleText": "Flashback {6}{G}{G} (You may cast this card from your graveyard for its flashback cost. Then exile it.)",
+          "implementation": ["interpreter: other printed line"],
+          "engineTestIds": [],
+          "viewerScenarioIds": []
+        }
+      ],
+      "gameplayAiScenarioIds": []
+    },
+    "9d612686-2d7f-49a3-b9c4-1e99a30134f6": {
+      "name": "Rally the Ancestors",
+      "oracleSha256": "9e949eee18a35524d8ab7c468da9164eada12e297501c9756feeb3152bf08cdc",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "Return each creature card with mana value X or less from your graveyard to the battlefield. Exile those creatures at the beginning of your next upkeep. Exile Rally the Ancestors.",
+          "implementation": ["interpreter: small creatures return (grammar/spell-forms.ts)"],
+          "engineTestIds": [
+            "cards/rally-the-ancestors.test.ts::rally-the-ancestors-cheap-ones-back",
+            "batch77.test.ts::rally-the-ancestors-upkeep"
+          ],
+          "viewerScenarioIds": ["rally-the-ancestors-cheap-ones-back"]
+        }
+      ],
+      "gameplayAiScenarioIds": []
+    },
+    "c46738a4-e0d4-41dc-a20d-4800f00cea62": {
+      "name": "Seasons Past",
+      "oracleSha256": "40bad3f0c6461bf363801775f92f5f05fd6039d83b79846be9096126fa58b8e6",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "Return any number of cards with different mana values from your graveyard to your hand. Put Seasons Past on the bottom of its owner's library.",
+          "implementation": [
+            "interpreter: cards with different mana values (grammar/spell-forms.ts)"
+          ],
+          "engineTestIds": ["cards/seasons-past.test.ts::seasons-past-different-mana-values"],
+          "viewerScenarioIds": ["seasons-past-different-mana-values"]
+        }
+      ],
+      "gameplayAiScenarioIds": []
+    },
+    "5f928e54-3027-4f2f-9fef-d63b9ca416aa": {
+      "name": "Psychic Spiral",
+      "oracleSha256": "4949eabb07c103f65bd58be83c85b8f78e4ab2768d873d33041ba6b484321530",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "Shuffle all cards from your graveyard into your library. Target player mills that many cards.",
+          "implementation": ["interpreter: mills as many as you shuffled (grammar/spell-forms.ts)"],
+          "engineTestIds": ["cards/psychic-spiral.test.ts::psychic-spiral-mills-that-many"],
+          "viewerScenarioIds": ["psychic-spiral-mills-that-many"]
+        }
+      ],
+      "gameplayAiScenarioIds": []
+    },
+    "9843d8a6-bcbf-40c2-8c41-316e97db9c62": {
+      "name": "Shallow Grave",
+      "oracleSha256": "7f634ea02509ec53d9eaab1483880e095e64820594101c723c26744d2369740a",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "Return the top creature card of your graveyard to the battlefield. That creature gains haste until end of turn. Exile it at the beginning of the next end step.",
+          "implementation": ["interpreter: the top creature card returns (grammar/spell-forms.ts)"],
+          "engineTestIds": ["cards/shallow-grave.test.ts::shallow-grave-top-creature"],
+          "viewerScenarioIds": ["shallow-grave-top-creature"]
+        }
+      ],
+      "gameplayAiScenarioIds": []
+    },
+    "8965ca34-5ea2-4797-9093-5a8ee02bfa43": {
+      "name": "Mind Grind",
+      "oracleSha256": "8d5f9485def922dbaef9bcf7803f9fabb6e07e0c2f61612dd9fddbb1a8aba869",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "Each opponent reveals cards from the top of their library until they reveal X land cards, then puts all cards revealed this way into their graveyard. X can't be 0.",
+          "implementation": ["interpreter: mills until X lands (grammar/spell-forms.ts)"],
+          "engineTestIds": [
+            "cards/mind-grind.test.ts::mind-grind-until-x-lands",
+            "batch77.test.ts::mind-grind-not-zero"
+          ],
+          "viewerScenarioIds": ["mind-grind-until-x-lands"]
+        }
+      ],
+      "gameplayAiScenarioIds": []
+    },
+    "6ac3abba-cf55-4d97-a253-bce45972b050": {
+      "name": "Teachings of the Archaics",
+      "oracleSha256": "e243b6186fbffeffd24c674eb60b744acfec993724ce9affbdd5b9af18da626d",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "If an opponent has more cards in hand than you, draw two cards. Draw three cards instead if an opponent has at least four more cards in hand than you.",
+          "implementation": ["interpreter: more cards for a bigger hand (grammar/spell-forms.ts)"],
+          "engineTestIds": [
+            "cards/teachings-of-the-archaics.test.ts::teachings-of-the-archaics-four-more-cards",
+            "batch77.test.ts::teachings-of-the-archaics-one-more"
+          ],
+          "viewerScenarioIds": ["teachings-of-the-archaics-four-more-cards"]
+        }
+      ],
+      "gameplayAiScenarioIds": []
+    },
+    "f42fa525-dd17-448a-b0c3-29b90db2e30e": {
+      "name": "Secret Salvage",
+      "oracleSha256": "72cf9494f794146a1e24fd4f11fd726fc24b4499dfff436cbeb4f03e6bd13fb1",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "Exile target nonland card from your graveyard. Search your library for any number of cards with the same name as that card, reveal them, put them into your hand, then shuffle.",
+          "implementation": ["interpreter: cards with the same name (grammar/spell-forms.ts)"],
+          "engineTestIds": ["cards/secret-salvage.test.ts::secret-salvage-same-name-cards"],
+          "viewerScenarioIds": ["secret-salvage-same-name-cards"]
+        }
+      ],
+      "gameplayAiScenarioIds": []
+    },
+    "87864421-505c-4bdb-b1e3-3e44e05f2beb": {
+      "name": "From Father to Son",
+      "oracleSha256": "1b8f627ea54d1a1007f1995d1d43a413ed3899ee303ea3e13bf28292185874a2",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "Search your library for a Vehicle card, reveal it, and put it into your hand. If this spell was cast from a graveyard, put that card onto the battlefield instead. Then shuffle.",
+          "implementation": [
+            "interpreter: onto the battlefield from the graveyard (grammar/spell-forms.ts)"
+          ],
+          "engineTestIds": [
+            "cards/from-father-to-son.test.ts::from-father-to-son-flashback-battlefield"
+          ],
+          "viewerScenarioIds": ["from-father-to-son-flashback-battlefield"]
+        },
+        {
+          "oracleText": "Flashback {4}{W}{W}{W} (You may cast this card from your graveyard for its flashback cost. Then exile it.)",
+          "implementation": [
+            "interpreter: onto the battlefield from the graveyard (grammar/spell-forms.ts)"
+          ],
+          "engineTestIds": [
+            "cards/from-father-to-son.test.ts::from-father-to-son-flashback-battlefield"
+          ],
+          "viewerScenarioIds": ["from-father-to-son-flashback-battlefield"]
+        }
+      ],
+      "gameplayAiScenarioIds": []
+    },
+    "af65bbf9-e328-4b8b-8caa-c6dff743867b": {
+      "name": "Too Greedily, Too Deep",
+      "oracleSha256": "b9289109e4dc2cad20056d0cc7b88f6742b501970f2906c214395a4e97410523",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "Put target creature card from a graveyard onto the battlefield under your control. That creature deals damage equal to its power to each other creature.",
+          "implementation": [
+            "interpreter: it damages each other creature (grammar/spell-forms.ts)"
+          ],
+          "engineTestIds": [
+            "cards/too-greedily-too-deep.test.ts::too-greedily-too-deep-damages-the-others"
+          ],
+          "viewerScenarioIds": ["too-greedily-too-deep-damages-the-others"]
+        }
+      ],
+      "gameplayAiScenarioIds": []
+    },
+    "3e5cd60f-8fef-4152-a957-0a803997b3da": {
+      "name": "Invoke Justice",
+      "oracleSha256": "e613b79bc467255b6f80e19573afe428c326b732c40231e53ec38bfa4f434b3c",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "Return target permanent card from your graveyard to the battlefield, then distribute four +1/+1 counters among any number of creatures and/or Vehicles target player controls.",
+          "implementation": ["interpreter: four counters among them (grammar/spell-forms.ts)"],
+          "engineTestIds": ["cards/invoke-justice.test.ts::invoke-justice-distribute-four"],
+          "viewerScenarioIds": ["invoke-justice-distribute-four"]
+        }
+      ],
+      "gameplayAiScenarioIds": []
+    },
+    "30812870-87c0-469c-95a5-811d5a181e72": {
+      "name": "Biogenic Upgrade",
+      "oracleSha256": "891a871741f83d2751f6547c10bcb993d1bcf98de99a8a8a1dce3c0f0c6fcec8",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "Distribute three +1/+1 counters among one, two, or three target creatures, then double the number of +1/+1 counters on each of those creatures.",
+          "implementation": ["interpreter: doubles the counters (grammar/spell-forms.ts)"],
+          "engineTestIds": ["cards/biogenic-upgrade.test.ts::biogenic-upgrade-double-the-counters"],
+          "viewerScenarioIds": ["biogenic-upgrade-double-the-counters"]
+        }
+      ],
+      "gameplayAiScenarioIds": []
+    },
+    "ae0b8c13-0a71-4a60-bf9f-6e2da9503e9c": {
+      "name": "Worldfire",
+      "oracleSha256": "cc2d7f5d07f5043be1fdaec9365c22937c2d8338e7f5ac98b64c4d5070f11afe",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "Exile all permanents. Exile all cards from all hands and graveyards. Each player's life total becomes 1.",
+          "implementation": [
+            "interpreter: exiles everything, 1 life each (grammar/spell-forms.ts)"
+          ],
+          "engineTestIds": ["cards/worldfire.test.ts::worldfire-one-life-left"],
+          "viewerScenarioIds": ["worldfire-one-life-left"]
+        }
+      ],
+      "gameplayAiScenarioIds": []
+    },
+    "f69d65e0-4d8a-4e27-b4dd-dd8c50acb8eb": {
+      "name": "Summary Dismissal",
+      "oracleSha256": "9734f23457e6c49ce675c75cb5688d67405a47753b9df013587a876222fd68b9",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "Exile all other spells and counter all abilities.",
+          "implementation": ["interpreter: exiles all other spells (grammar/spell-forms.ts)"],
+          "engineTestIds": ["cards/summary-dismissal.test.ts::summary-dismissal-exiles-the-spell"],
+          "viewerScenarioIds": ["summary-dismissal-exiles-the-spell"]
+        }
+      ],
+      "gameplayAiScenarioIds": []
+    },
+    "11ed8209-2184-4416-a8f0-72de00599574": {
+      "name": "Glen Elendra's Answer",
+      "oracleSha256": "5870d0f94a4c5a35738b64c429c6e3538cca826bbfe8bab34706fe0512614a71",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "This spell can't be countered.",
+          "implementation": [
+            "interpreter: counters all and makes Faeries (grammar/spell-forms.ts)"
+          ],
+          "engineTestIds": [
+            "cards/glen-elendras-answer.test.ts::glen-elendras-answer-faerie-for-each"
+          ],
+          "viewerScenarioIds": ["glen-elendras-answer-faerie-for-each"]
+        },
+        {
+          "oracleText": "Counter all spells your opponents control and all abilities your opponents control. Create a 1/1 blue and black Faerie creature token with flying for each spell and ability countered this way.",
+          "implementation": [
+            "interpreter: counters all and makes Faeries (grammar/spell-forms.ts)"
+          ],
+          "engineTestIds": [
+            "cards/glen-elendras-answer.test.ts::glen-elendras-answer-faerie-for-each"
+          ],
+          "viewerScenarioIds": ["glen-elendras-answer-faerie-for-each"]
+        }
+      ],
+      "gameplayAiScenarioIds": []
+    },
+    "ba9e129d-a3cf-431c-93af-f2e4902d40a0": {
+      "name": "Whirlwind Denial",
+      "oracleSha256": "c14663290c048faa4f2e4fc08eb4fd985c73ac588786c28d7aae14a5948b437b",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "For each spell and ability your opponents control, counter it unless its controller pays {4}.",
+          "implementation": ["interpreter: counters all unless they pay (grammar/spell-forms.ts)"],
+          "engineTestIds": [
+            "cards/whirlwind-denial.test.ts::whirlwind-denial-pay-four",
+            "batch77.test.ts::whirlwind-denial-paid"
+          ],
+          "viewerScenarioIds": ["whirlwind-denial-pay-four"]
+        }
+      ],
+      "gameplayAiScenarioIds": []
+    },
+    "add60aad-2532-4f59-bfb9-f0168c2adda6": {
+      "name": "Cosmic Rebirth",
+      "oracleSha256": "1ff9911ff6d9a61684499e6494ed1515519ab720d1114f685e12de4eef649da7",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "Choose target permanent card in your graveyard. If it has mana value 3 or less, you may put it onto the battlefield. If you don't put it onto the battlefield, put it into your hand.",
+          "implementation": ["interpreter: battlefield or hand (grammar/spell-forms.ts)"],
+          "engineTestIds": [
+            "cards/cosmic-rebirth.test.ts::cosmic-rebirth-onto-the-battlefield",
+            "batch77.test.ts::cosmic-rebirth-too-big"
+          ],
+          "viewerScenarioIds": ["cosmic-rebirth-onto-the-battlefield"]
+        },
+        {
+          "oracleText": "You gain 3 life.",
+          "implementation": ["interpreter: battlefield or hand (grammar/spell-forms.ts)"],
+          "engineTestIds": [
+            "cards/cosmic-rebirth.test.ts::cosmic-rebirth-onto-the-battlefield",
+            "batch77.test.ts::cosmic-rebirth-too-big"
+          ],
+          "viewerScenarioIds": ["cosmic-rebirth-onto-the-battlefield"]
+        }
+      ],
+      "gameplayAiScenarioIds": []
+    },
+    "37994591-3494-4314-a7da-49c112b0866f": {
+      "name": "Smite the Deathless",
+      "oracleSha256": "ac064d5cd7227023f1d97034fb6cbef997eda979309678a1e63e19703ce6ac64",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "Smite the Deathless deals 3 damage to target creature. That creature loses indestructible until end of turn. If that creature would die this turn, exile it instead.",
+          "implementation": ["interpreter: loses indestructible (grammar/spell-forms.ts)"],
+          "engineTestIds": [
+            "cards/smite-the-deathless.test.ts::smite-the-deathless-loses-indestructible"
+          ],
+          "viewerScenarioIds": ["smite-the-deathless-loses-indestructible"]
+        }
+      ],
+      "gameplayAiScenarioIds": []
+    },
+    "b23c1f40-291d-43b3-971d-97ded8b367cb": {
+      "name": "See the Truth",
+      "oracleSha256": "0d272a0ef93c72fbb74ad0063cb3534ed7540e62f44b2b9a079f1d51b0572f46",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "Look at the top three cards of your library. Put one of those cards into your hand and the rest on the bottom of your library in any order. If this spell was cast from anywhere other than your hand, put each of those cards into your hand instead.",
+          "implementation": ["interpreter: one of the top three (grammar/spell-forms.ts)"],
+          "engineTestIds": ["cards/see-the-truth.test.ts::see-the-truth-one-of-three"],
+          "viewerScenarioIds": ["see-the-truth-one-of-three"]
+        }
+      ],
+      "gameplayAiScenarioIds": []
+    },
+    "287aae84-b098-456e-b9cb-8eac51c36360": {
+      "name": "Lidless Gaze",
+      "oracleSha256": "8e1156c83e49299f99743d2498b7a1275a28ba39e41cf1062fac28a61083a793",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "Exile the top card of each player's library. Until the end of your next turn, you may play those cards, and mana of any type can be spent to cast those spells.",
+          "implementation": ["interpreter: play the exiled cards (grammar/spell-forms.ts)"],
+          "engineTestIds": ["cards/lidless-gaze.test.ts::lidless-gaze-play-their-cards"],
+          "viewerScenarioIds": ["lidless-gaze-play-their-cards"]
+        },
+        {
+          "oracleText": "Flashback {2}{B}{R} (You may cast this card from your graveyard for its flashback cost. Then exile it.)",
+          "implementation": ["interpreter: other printed line"],
+          "engineTestIds": [],
+          "viewerScenarioIds": []
+        }
+      ],
+      "gameplayAiScenarioIds": []
+    },
+    "e197104f-5382-4cb2-8afe-5ca0594629c2": {
+      "name": "Reinterpret",
+      "oracleSha256": "f96571aecc89dff2b1d3831f4d609737e7c044926dd542343bacaec4da6ec427",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "Counter target spell. You may cast a spell with equal or lesser mana value from your hand without paying its mana cost.",
+          "implementation": ["interpreter: counters, then a free spell (grammar/spell-forms.ts)"],
+          "engineTestIds": ["cards/reinterpret.test.ts::reinterpret-free-spell"],
+          "viewerScenarioIds": ["reinterpret-free-spell"]
+        }
+      ],
+      "gameplayAiScenarioIds": []
+    },
+    "cfd61b53-83c6-4886-8503-ddcb92dc7f85": {
+      "name": "Mogg Infestation",
+      "oracleSha256": "558cfdd8e91a7c75db95f3e8a6a34bef1a870b66de2c594a4a265ea414c12dd7",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "Destroy all creatures target player controls. For each creature that died this way, that player creates two 1/1 red Goblin creature tokens.",
+          "implementation": ["interpreter: two Goblins for each (grammar/spell-forms.ts)"],
+          "engineTestIds": ["cards/mogg-infestation.test.ts::mogg-infestation-two-goblins-each"],
+          "viewerScenarioIds": ["mogg-infestation-two-goblins-each"]
+        }
+      ],
+      "gameplayAiScenarioIds": []
+    },
+    "e9e25800-9ee7-40c9-b22d-611c7281c125": {
+      "name": "Coalition Victory",
+      "oracleSha256": "8541cb7f6231f3fd24acafb3429c96c7988a03c45ceb1f293337fd318a2f0a90",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "You win the game if you control a land of each basic land type and a creature of each color.",
+          "implementation": [
+            "interpreter: wins with every type and color (grammar/spell-forms.ts)"
+          ],
+          "engineTestIds": [
+            "cards/coalition-victory.test.ts::coalition-victory-wins",
+            "batch77.test.ts::coalition-victory-missing-color"
+          ],
+          "viewerScenarioIds": ["coalition-victory-wins"]
+        }
+      ],
+      "gameplayAiScenarioIds": []
+    },
+    "4ba1f2c5-6456-4809-a563-fd5bd311869a": {
+      "name": "Valiant Endeavor",
+      "oracleSha256": "dd4d904cc004eda5cd215a51df508e922917e928d3092064fddd98fbe7c27df6",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "Roll two d6 and choose one result. Destroy each creature with power greater than or equal to that result. Then create a number of 2/2 white Knight creature tokens with vigilance equal to the other result.",
+          "implementation": ["interpreter: two dice, one for each part (grammar/spell-forms.ts)"],
+          "engineTestIds": ["cards/valiant-endeavor.test.ts::valiant-endeavor-one-result-each"],
+          "viewerScenarioIds": ["valiant-endeavor-one-result-each"]
+        }
+      ],
+      "gameplayAiScenarioIds": []
+    },
+    "917dc5a0-071d-4658-ab58-29ac841260f7": {
+      "name": "Grave Endeavor",
+      "oracleSha256": "041ff40431953862ee37ced1c36a124afeebd2fff95d59b9cbfc5a34397c8a37",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "Roll two d10 and choose one result. Return a creature card from your graveyard to the battlefield with a number of +1/+1 counters on it equal to that result. Then each opponent loses X life and you gain X life, where X is the other result.",
+          "implementation": ["interpreter: two dice, one for each part (grammar/spell-forms.ts)"],
+          "engineTestIds": ["cards/grave-endeavor.test.ts::grave-endeavor-counters-and-drain"],
+          "viewerScenarioIds": ["grave-endeavor-counters-and-drain"]
+        }
+      ],
+      "gameplayAiScenarioIds": []
+    },
+    "755bd5d8-67f1-4f24-a4e8-d98edf2f2e03": {
+      "name": "Finale of Revelation",
+      "oracleSha256": "9d206fd895cfc176ea6d2fc1ed8ee70adc5d9bdc341db25631c4cec84a4a9740",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "Draw X cards. If X is 10 or more, instead shuffle your graveyard into your library, draw X cards, untap up to five lands, and you have no maximum hand size for the rest of the game.",
+          "implementation": ["interpreter: draws X cards (grammar/spell-forms.ts)"],
+          "engineTestIds": [
+            "cards/finale-of-revelation.test.ts::finale-of-revelation-draw-x",
+            "batch77.test.ts::finale-of-revelation-ten"
+          ],
+          "viewerScenarioIds": ["finale-of-revelation-draw-x"]
+        },
+        {
+          "oracleText": "Exile Finale of Revelation.",
+          "implementation": ["interpreter: draws X cards (grammar/spell-forms.ts)"],
+          "engineTestIds": [
+            "cards/finale-of-revelation.test.ts::finale-of-revelation-draw-x",
+            "batch77.test.ts::finale-of-revelation-ten"
+          ],
+          "viewerScenarioIds": ["finale-of-revelation-draw-x"]
+        }
+      ],
+      "gameplayAiScenarioIds": []
+    },
+    "81338d64-8fc3-41ac-afc8-e2a79df1159b": {
+      "name": "Dream Cache",
+      "oracleSha256": "0931cf50f13f242e65298a894dbafb16083107925798ef0254a4450fb5b5f646",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "Draw three cards, then put two cards from your hand both on top of your library or both on the bottom of your library.",
+          "implementation": [
+            "interpreter: two cards to the top or bottom (grammar/spell-forms.ts)"
+          ],
+          "engineTestIds": [
+            "cards/dream-cache.test.ts::dream-cache-both-on-the-bottom",
+            "batch77.test.ts::dream-cache-on-top"
+          ],
+          "viewerScenarioIds": ["dream-cache-both-on-the-bottom"]
+        }
+      ],
+      "gameplayAiScenarioIds": []
+    },
+    "c4fb12cb-05e1-4df2-b62e-3391621a601b": {
+      "name": "Here Comes a New Hero!",
+      "oracleSha256": "1d1aac1378bb9f2767f8628e93e0f1f6dc9bd9672ff6de3c66c2f2da01c87072",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "Target player draws X cards. Create a token that's a copy of up to one target creature with mana value X or less.",
+          "implementation": ["interpreter: copies a small creature (grammar/spell-forms.ts)"],
+          "engineTestIds": [
+            "cards/here-comes-a-new-hero.test.ts::here-comes-a-new-hero-copy-up-to-x"
+          ],
+          "viewerScenarioIds": ["here-comes-a-new-hero-copy-up-to-x"]
+        }
+      ],
+      "gameplayAiScenarioIds": []
     }
   }
 }

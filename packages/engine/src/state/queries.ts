@@ -64,7 +64,7 @@ import {
   subtractManaCost,
   totalPips,
 } from '../mana/cost';
-import { orderByKeepValue } from '../mana/tap-preference';
+import { orderByKeepValue, spentLast } from '../mana/tap-preference';
 import type {
   DamageKeyword,
   EngineCardObject,
@@ -1027,6 +1027,7 @@ export function playerHasHexproofStatic(ctx: GameContext, playerId: PlayerId): b
  */
 export function lifeGainProhibited(ctx: GameContext, playerId: PlayerId): boolean {
   if (ctx.state.lifeGainProhibitedTurn === ctx.state.turnNumber) return true;
+  if (ctx.state.lifeGainProhibitedPlayers?.includes(playerId) === true) return true;
   return gatherRuleStatics(ctx).some(
     (entry) =>
       entry.static.kind === 'cantGainLife' &&
@@ -1757,10 +1758,13 @@ function manaSources(
         (entry) =>
           entry.static.kind === 'manaActivationRider' &&
           entry.static.add.kind !== 'fixed' &&
+          entry.static.add.kind !== 'forEach' &&
           entry.static.add.kind !== 'multiply',
       ),
       ...statics.filter(
-        (entry) => entry.static.kind === 'manaActivationRider' && entry.static.add.kind === 'fixed',
+        (entry) =>
+          entry.static.kind === 'manaActivationRider' &&
+          (entry.static.add.kind === 'fixed' || entry.static.add.kind === 'forEach'),
       ),
     ];
     // How many units each ability made before any rider added to it: "one mana of any type that
@@ -1799,6 +1803,14 @@ function manaSources(
         const color = (['W', 'U', 'B', 'R', 'G'] as const).find((symbol) => symbol === chosen);
         if (color === undefined) continue;
         step = { kind: 'chosenColor', color };
+      } else if (rider.add.kind === 'forEach') {
+        const { unit, count } = rider.add;
+        const made = evaluateValueIn(ctx, count, {
+          controllerId: entry.controllerId,
+          sourceCardId: entry.sourceCardId,
+        });
+        if (made <= 0) continue;
+        step = { kind: 'fixed', units: Array.from({ length: made }, () => unit) };
       } else step = rider.add;
       abilities = abilities.flatMap((ability) => {
         if (!riderApplies(ability)) return [ability];
@@ -1914,10 +1926,13 @@ function manaSources(
   const preferred =
     order === 'board'
       ? sources
-      : orderByKeepValue(
-          sources,
+      : spentLast(
+          orderByKeepValue(
+            sources,
+            (cardId) => tierByCard.get(cardId) ?? 0,
+            () => otherManaDemand(ctx, playerId),
+          ),
           (cardId) => tierByCard.get(cardId) ?? 0,
-          () => otherManaDemand(ctx, playerId),
         );
   const boardSources = preferred.flatMap((source) => {
     if (source.costs.every((cost) => ['tap', 'mana', 'exertSelf'].includes(cost.kind)))

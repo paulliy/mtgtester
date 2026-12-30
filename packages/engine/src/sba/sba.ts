@@ -40,6 +40,7 @@ import { targetingSourceFields } from '../targets/context';
 import { expandPerPlayerTargets } from '../targets/per-player';
 import { breakYieldsForStop } from '../turn/stops';
 import {
+  queueStateTriggers,
   noteCrime,
   replaceDestruction,
   umbraArmorAurasOf,
@@ -731,6 +732,7 @@ function findBattlefieldSba(ctx: GameContext): BattlefieldSba | undefined {
 /** Put waiting triggers on the stack in APNAP order; same-player order is a choice (§5.5). */
 function* placePendingTriggers(ctx: GameContext): GameGen<boolean> {
   const s = ctx.state;
+  queueStateTriggers(ctx);
   if (s.pendingTriggers.length === 0) return false;
 
   // "This ability triggers only once each turn" (Ability.triggersOncePerTurn): the source's first
@@ -1224,7 +1226,7 @@ function* pushTriggerOnStack(ctx: GameContext, trigger: PendingTrigger): GameGen
     ...Object.values(countTargets).flat(),
   ];
   queueWardTriggers(ctx, trigger.controllerId, id, allTargets);
-  queueBecomesTargetedTriggers(ctx, trigger.controllerId, allTargets, 'ability');
+  queueBecomesTargetedTriggers(ctx, trigger.controllerId, allTargets, 'ability', [], id);
   noteCrime(ctx, trigger.controllerId, allTargets);
   emit(ctx, 'triggerOnStack', { source: trigger.sourceName, description }, trigger.controllerId);
   debug(ctx, 'stack', `trigger on stack: ${trigger.sourceName} — ${description}`);

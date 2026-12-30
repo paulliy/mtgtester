@@ -25,6 +25,8 @@ import { mergeCopyForms } from './copy-forms';
 import { mergeMomentForms } from './moment-forms';
 import { mergeRepeatForms } from './repeat-forms';
 import { mergeTotalForms } from './total-forms';
+import { mergeAnswerForms } from './answer-forms';
+import { mergeSpellForms } from './spell-forms';
 import { mergeBorrowedForms } from './borrowed-forms';
 import { mergeEchoForms } from './echo-forms';
 import { mergeShareForms } from './share-forms';
@@ -386,6 +388,8 @@ export function mergeLinkedSentences(text: string, fragments: Fragments): string
     splitUntapIt,
     // First: "A. You may cast it. If you don't, B" is one instruction, not a general "if you don't".
     mergeBorrowedForms,
+    mergeSpellForms,
+    mergeAnswerForms,
     mergeWhoCant,
     mergeWhenYouDo,
     mergeRevealUntil,

@@ -291,7 +291,13 @@ describe('Ureni, the Song Unending — damage divided among a variable-count gro
     expect(def.modeled).toBe(true);
     const trigger = def.triggers.find((t) => t.trigger?.when === 'enters') as Ability;
     expect(trigger.targets).toEqual([
-      { kind: 'creature', count: { min: 0, max: Infinity }, controller: 'opponent' },
+      {
+        // "target creatures and/or planeswalkers your opponents control"
+        kind: 'permanent',
+        filter: { kind: 'anyOf', of: expect.anything() },
+        count: { min: 0, max: Infinity },
+        controller: 'opponent',
+      },
     ]);
     expect(trigger.effects).toEqual([
       {

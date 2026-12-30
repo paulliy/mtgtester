@@ -1,0 +1,55 @@
+{
+  "schemaVersion": 1,
+  "card": "Dream Cache",
+  "supportCards": [],
+  "scenarios": [
+    {
+      "id": "dream-cache-both-on-the-bottom",
+      "title": "Dream Cache: two cards to the bottom",
+      "clauses": [1],
+      "instructions": ["Cast Dream Cache, then put Plains and Swamp on the bottom."],
+      "expectedOutcome": "P1 keeps Forest. Plains and Swamp are in the library.",
+      "seats": {
+        "P1": {
+          "hand": ["Dream Cache"],
+          "battlefield": ["Island", "Island", "Island"],
+          "libraryTop": ["Plains", "Swamp", "Forest"]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/^Cast Dream Cache/"
+        },
+        {
+          "player": "P1",
+          "choose": "Put them on the bottom"
+        },
+        {
+          "player": "P1",
+          "choose": "/Plains/"
+        },
+        {
+          "player": "P1",
+          "choose": "/Swamp/"
+        }
+      ],
+      "expect": [
+        {
+          "zone": {
+            "player": "P1",
+            "zone": "hand",
+            "has": ["Forest"]
+          }
+        },
+        {
+          "zone": {
+            "player": "P1",
+            "zone": "library",
+            "has": ["Plains", "Swamp"]
+          }
+        }
+      ]
+    }
+  ]
+}

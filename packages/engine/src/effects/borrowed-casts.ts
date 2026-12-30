@@ -146,7 +146,8 @@ export function* castTopCard(
   limits: CastLimits,
 ): GameGen<'cast' | 'left' | 'none'> {
   const top = player.library[0];
-  if (top === undefined) return 'none';
+  // With no card to reveal nothing is cast, so "if you don't cast it, draw a card" still happens.
+  if (top === undefined) return effect.optional === true ? 'none' : 'left';
   if (effect.optional === true) {
     const reveal = yield* chooseYes(
       ctx,
@@ -157,6 +158,14 @@ export function* castTopCard(
     if (!reveal) return 'none';
   }
   if (effect.see === 'reveal') revealCard(ctx, player.id, top);
+  else {
+    // The player sees the card even when it can't be cast (CR 701.20a: the event names no card).
+    player.knownLibraryTops = [
+      ...(player.knownLibraryTops ?? []).filter((entry) => entry.owner !== player.id),
+      { owner: player.id, objectId: top.id },
+    ];
+    emit(ctx, 'lookAtLibraryTop', { player: player.id, target: player.id }, player.id);
+  }
   const eligible =
     (effect.filter === undefined ||
       selectMatches(

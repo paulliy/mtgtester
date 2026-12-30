@@ -725,7 +725,20 @@
               "max": null,
               "min": 0
             },
-            "kind": "creature"
+            "filter": {
+              "kind": "anyOf",
+              "of": [
+                {
+                  "kind": "type",
+                  "value": "Creature"
+                },
+                {
+                  "kind": "type",
+                  "value": "Planeswalker"
+                }
+              ]
+            },
+            "kind": "permanent"
           }
         ],
         "trigger": {

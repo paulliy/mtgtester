@@ -11292,6 +11292,17 @@ export function coverageFlows(h: Helpers): Record<string, Flow> {
       await passStackUntil(page, inZone(page, 'P2', 'Graveyard', 'Scenario Bolt'));
       await passStackUntil(page, permanent(page, 'P1', 'Scenario Bear'));
     },
+    'kira-great-glass-spinner-counters-trigger': async (page) => {
+      await castOnly(page, 'Scenario Sparker');
+      const bear = permanent(page, 'P1', 'Scenario Bear').first();
+      await passStackUntil(page, bear.and(page.locator('.targetable')));
+      await bear.click();
+      if (await visibleSoon(confirmButton(page))) await confirmButton(page).click();
+      await passStackUntil(page, logLine(page, /Kira, Great Glass-Spinner|counter that spell/));
+      await settled(page);
+      await expect(permanent(page, 'P1', 'Scenario Bear')).toHaveCount(1);
+      await expect(permanent(page, 'P1', 'Scenario Sparker')).toHaveCount(1);
+    },
     'tale-of-katara-and-toph-tap': async (page) => {
       await activateNamed(page, 'Scenario Tapper', /gain 3/);
       await passStackUntil(
@@ -16251,5 +16262,489 @@ export function coverageFlows(h: Helpers): Record<string, Flow> {
       if (await visibleSoon(confirmButton(page))) await confirmButton(page).click();
       await passUntil(page, permanent(page, 'P2', 'Scenario Bear'));
     },
+    // BEGIN76
+    'darksteel-reactor-twentieth-counter': async (page) => {
+      const yes = page.getByRole('button', { name: /^(Yes|Use|Copy)/ }).first();
+      await passUntil(page, yes);
+      await yes.click();
+      await passUntil(page, page.getByText(/Game Over: Winner P1/));
+    },
+    'dark-depths-marit-lage': async (page) => {
+      await activateOnly(page, 'Dark Depths');
+      await passStackUntil(page, permanent(page, 'P1', 'Marit Lage'));
+      await expect(inZone(page, 'P1', 'Graveyard', 'Dark Depths')).toHaveCount(1);
+    },
+    'standstill-opponents-draw': async (page) => {
+      await passStackUntil(page, hand(page, 'Swamp'));
+      await expect(hand(page, 'Plains')).toHaveCount(1);
+      await expect(inZone(page, 'P1', 'Graveyard', 'Standstill')).toHaveCount(1);
+    },
+    'screaming-nemesis-no-life-gain': async (page) => {
+      await castTargeting(page, 'Scenario Shock', ['P1', 'Screaming Nemesis']);
+      await passStackUntil(page, page.getByText(/Targets for Screaming Nemesis/i).first());
+      await page.locator('.opponent[data-seat="P2"] > header').click();
+      if (await visibleSoon(confirmButton(page))) await confirmButton(page).click();
+      await passStackUntil(page, life(page, 'P2').filter({ hasText: '38' }));
+      await castAtSeat(page, 'Scenario Gift', 'P2');
+      await passStackUntil(page, inZone(page, 'P1', 'Graveyard', 'Scenario Gift'));
+      await expect(life(page, 'P2').filter({ hasText: '38' })).toHaveCount(1);
+    },
+    'dash-hopes-pay-five-life': async (page) => {
+      await startCast(page, 'Dash Hopes');
+      const salve = page.locator('.stack li', { hasText: 'Scenario Salve' }).first();
+      if (await visibleSoon(salve.and(page.locator('.targetable')))) await salve.click();
+      if (await visibleSoon(confirmButton(page))) await confirmButton(page).click();
+      await decide(page, "Don't pay");
+      await passStackUntil(page, life(page, 'P2').filter({ hasText: '38' }));
+      await expect(inZone(page, 'P1', 'Graveyard', 'Dash Hopes')).toHaveCount(1);
+    },
+    'vexing-devil-takes-the-damage': async (page) => {
+      await castOnly(page, 'Vexing Devil');
+      await passStackUntil(page, life(page, 'P2').filter({ hasText: '36' }));
+      await expect(inZone(page, 'P1', 'Graveyard', 'Vexing Devil')).toHaveCount(1);
+    },
+    'vendilion-clique-bottom-then-draw': async (page) => {
+      await castOnly(page, 'Vendilion Clique');
+      await passStackUntil(page, page.getByText(/Targets for Vendilion Clique/i).first());
+      await page.locator('.opponent[data-seat="P2"] > header').click();
+      if (await visibleSoon(confirmButton(page))) await confirmButton(page).click();
+      await pickEach(page, ['Scenario Salve']);
+      await expect.poll(() => logLines(page, /Scenario Salve/).count()).toBeGreaterThan(0);
+    },
+    'deep-cavern-bat-exile-from-hand': async (page) => {
+      await castOnly(page, 'Deep-Cavern Bat');
+      await passStackUntil(page, page.getByText(/Targets for Deep-Cavern Bat/i).first());
+      await page.locator('.opponent[data-seat="P2"] > header').click();
+      if (await visibleSoon(confirmButton(page))) await confirmButton(page).click();
+      await pickEach(page, ['Scenario Salve']);
+      await passStackUntil(page, inZone(page, 'P2', 'Exile', 'Scenario Salve'));
+    },
+    'mindclaw-shaman-cast-from-their-hand': async (page) => {
+      await castOnly(page, 'Mindclaw Shaman');
+      await passStackUntil(page, page.getByText(/Targets for Mindclaw Shaman/i).first());
+      await page.locator('.opponent[data-seat="P2"] > header').click();
+      if (await visibleSoon(confirmButton(page))) await confirmButton(page).click();
+      await pickEach(page, ['Scenario Salve']);
+      await passStackUntil(page, life(page, 'P1').filter({ hasText: '43' }));
+      await expect(inZone(page, 'P2', 'Graveyard', 'Scenario Salve')).toHaveCount(1);
+    },
+    'spectral-arcanist-any-graveyard': async (page) => {
+      await castOnly(page, 'Spectral Arcanist');
+      const yes = page.getByRole('button', { name: /^(Yes|Use|Copy)/ }).first();
+      await passStackUntil(page, yes);
+      await yes.click();
+      await pickEach(page, ['Scenario Salve']);
+      await passStackUntil(page, life(page, 'P1').filter({ hasText: '43' }));
+      await expect(inZone(page, 'P2', 'Exile', 'Scenario Salve')).toHaveCount(1);
+    },
+    'nettling-nuisance-goaded-pirate': async (page) => {
+      await attack(page, [['Nettling Nuisance', 'P2']]);
+      await passUntil(page, powerToughness(page, 'P2', 'Pirate', '4/2'));
+      await expect(life(page, 'P2').filter({ hasText: '37' })).toHaveCount(1);
+    },
+    'chalice-of-the-void-counters-equal': async (page) => {
+      await passStackUntil(page, inZone(page, 'P2', 'Graveyard', 'Scenario Salve'));
+      await expect(life(page, 'P2').filter({ hasText: '40' })).toHaveCount(1);
+    },
+    'dovescape-birds-instead': async (page) => {
+      await castOnly(page, 'Scenario Big');
+      await passStackUntil(page, stackedTokens(page, 'Bird', 3));
+      await expect(inZone(page, 'P1', 'Graveyard', 'Scenario Big')).toHaveCount(1);
+    },
+    'reality-smasher-discard-or-counter': async (page) => {
+      await passStackUntil(page, inZone(page, 'P2', 'Graveyard', 'Scenario Shock'));
+      await expect(permanent(page, 'P1', 'Reality Smasher')).toHaveCount(1);
+    },
+    'moonstone-harsh-mistress-play-the-discard': async (page) => {
+      await castOnly(page, 'Scenario Rummage');
+      const yes = page.getByRole('button', { name: /^(Yes|Use|Copy)/ }).first();
+      await passStackUntil(page, yes);
+      await yes.click();
+      await castExiled(page, 'Scenario Salve');
+      await passStackUntil(page, life(page, 'P1').filter({ hasText: '43' }));
+    },
+    'raven-eagle-creature-card-clue': async (page) => {
+      await castOnly(page, 'Raven Eagle');
+      await passStackUntil(
+        page,
+        page.getByRole('button', { name: /Target Scenario Bear/ }).first(),
+      );
+      await chooseUpTo(page, ['Scenario Bear'], false);
+      await passStackUntil(page, permanent(page, 'P1', 'Clue'));
+      await expect(inZone(page, 'P2', 'Exile', 'Scenario Bear')).toHaveCount(1);
+    },
+    'deathgorge-scavenger-noncreature-card': async (page) => {
+      await castOnly(page, 'Deathgorge Scavenger');
+      const yes = page.getByRole('button', { name: /^(Yes|Use|Copy)/ }).first();
+      await passStackUntil(page, yes);
+      await yes.click();
+      await passStackUntil(page, powerToughness(page, 'P1', 'Deathgorge Scavenger', '4/3'));
+      await expect(inZone(page, 'P2', 'Exile', 'Scenario Salve')).toHaveCount(1);
+      await expect(life(page, 'P1').filter({ hasText: '40' })).toHaveCount(1);
+    },
+    'curse-of-vitality-you-gain-life': async (page) => {
+      await castAtSeat(page, 'Curse of Vitality', 'P2');
+      await passStackUntil(
+        page,
+        page.locator('.human-zone').getByText('Curse of Vitality').first(),
+      );
+      await attack(page, [['Scenario Bear', 'P2']]);
+      await passUntil(page, life(page, 'P1').filter({ hasText: '42' }));
+      await expect(life(page, 'P2').filter({ hasText: '38' })).toHaveCount(1);
+    },
+    'curse-of-the-pierced-heart-their-upkeep': async (page) => {
+      await castAtSeat(page, 'Curse of the Pierced Heart', 'P2');
+      await passUntil(page, life(page, 'P2').filter({ hasText: '39' }));
+    },
+    'lightmine-field-number-of-attackers': async (page) => {
+      await attack(page, [
+        ['Scenario Bear', 'P2'],
+        ['Scenario Hulk', 'P2'],
+      ]);
+      await passUntil(page, life(page, 'P2').filter({ hasText: '36' }));
+      await expect(inZone(page, 'P1', 'Graveyard', 'Scenario Bear')).toHaveCount(1);
+    },
+    'olivia-mobilized-for-war-discard-to-grow': async (page) => {
+      await castOnly(page, 'Scenario Bear');
+      const yes = page.getByRole('button', { name: /^(Yes|Use|Copy)/ }).first();
+      await passStackUntil(page, yes);
+      await yes.click();
+      await passStackUntil(page, powerToughness(page, 'P1', 'Scenario Bear', '3/3'));
+      await expect(inZone(page, 'P1', 'Graveyard', 'Island')).toHaveCount(1);
+      await expect(keyword(page, 'P1', 'Scenario Bear', 'haste')).toHaveCount(1);
+    },
+    'eldrazi-mimic-same-size': async (page) => {
+      await castOnly(page, 'Scenario Construct');
+      const yes = page.getByRole('button', { name: /^(Yes|Use|Copy)/ }).first();
+      await passStackUntil(page, yes);
+      await yes.click();
+      await passStackUntil(page, powerToughness(page, 'P1', 'Eldrazi Mimic', '5/4'));
+    },
+    'herald-of-ilharg-big-creature-spell': async (page) => {
+      await castOnly(page, 'Scenario Colossus');
+      await passStackUntil(page, powerToughness(page, 'P1', 'Herald of Ilharg', '5/5'));
+      await passStackUntil(page, life(page, 'P2').filter({ hasText: '38' }));
+      await expect(life(page, 'P3').filter({ hasText: '38' })).toHaveCount(1);
+      await expect(life(page, 'P4').filter({ hasText: '38' })).toHaveCount(1);
+    },
+    'wall-of-essence-gains-combat-damage': async (page) => {
+      const block = page.getByRole('button', { name: /Declare blockers/ });
+      await passUntil(page, block);
+      await block.click();
+      await permanent(page, 'P1', 'Wall of Essence').click();
+      await permanent(page, 'P2', 'Scenario Bear').click();
+      await page.getByRole('button', { name: /Confirm blocks/ }).click();
+      await passUntil(page, life(page, 'P1').filter({ hasText: '42' }));
+    },
+    'monkey-cage-mana-value-monkeys': async (page) => {
+      await castOnly(page, 'Scenario Hulk');
+      await passStackUntil(page, stackedTokens(page, 'Monkey', 3));
+      await expect(inZone(page, 'P1', 'Graveyard', 'Monkey Cage')).toHaveCount(1);
+    },
+    'cradle-of-vitality-counters-for-life': async (page) => {
+      await castOnly(page, 'Scenario Salve');
+      const yes = page.getByRole('button', { name: /^(Yes|Use|Pay)/ }).first();
+      await passStackUntil(page, yes);
+      await yes.click();
+      await passStackUntil(page, powerToughness(page, 'P1', 'Scenario Bear', '5/5'));
+    },
+    'wasitora-nekoru-queen-cat-dragon': async (page) => {
+      await attack(page, [['Wasitora, Nekoru Queen', 'P2']]);
+      await passUntil(page, powerToughness(page, 'P1', 'Cat Dragon', '3/3'));
+      await expect(life(page, 'P2').filter({ hasText: '35' })).toHaveCount(1);
+    },
+    'the-prydwen-steel-flagship-knights': async (page) => {
+      await castOnly(page, 'Scenario Glass');
+      await passStackUntil(page, powerToughness(page, 'P1', 'Human Knight', '4/4'));
+    },
+    'the-sentry-golden-guardian-the-void': async (page) => {
+      await castOnly(page, 'The Sentry, Golden Guardian');
+      await passStackUntil(page, page.getByText(/Targets for The Sentry/i).first());
+      await page.locator('.opponent[data-seat="P2"] > header').click();
+      if (await visibleSoon(confirmButton(page))) await confirmButton(page).click();
+      await passStackUntil(page, powerToughness(page, 'P2', 'The Void', '5/5'));
+    },
+    'dragon-egg-firebreathing-token': async (page) => {
+      await castTargeting(page, 'Scenario Doom', ['P1', 'Dragon Egg']);
+      await passStackUntil(page, powerToughness(page, 'P1', 'Dragon', '2/2'));
+      await activateOnly(page, 'Dragon');
+      await passStackUntil(page, powerToughness(page, 'P1', 'Dragon', '3/2'));
+    },
+    'pink-horror-two-blue-horrors': async (page) => {
+      await castTargeting(page, 'Scenario Doom', ['P1', 'Pink Horror']);
+      await passStackUntil(page, page.getByText(/Targets for Pink Horror/i).first());
+      await page.locator('.opponent[data-seat="P2"] > header').click();
+      if (await visibleSoon(confirmButton(page))) await confirmButton(page).click();
+      await passStackUntil(page, life(page, 'P2').filter({ hasText: '38' }));
+      await passStackUntil(page, stackedTokens(page, 'Blue Horror', 2));
+    },
+    'elvish-guidance-green-for-each-elf': async (page) => {
+      await castOnly(page, 'Scenario Big');
+      await passStackUntil(page, hand(page, 'Plains'));
+    },
+    'vernal-bloom-an-extra-green': async (page) => {
+      await castOnly(page, 'Scenario Hulk');
+      await passStackUntil(page, permanent(page, 'P1', 'Scenario Hulk'));
+    },
+    'dragonlord-atarka-divided-damage': async (page) => {
+      await castOnly(page, 'Dragonlord Atarka');
+      await passStackUntil(
+        page,
+        page.getByRole('button', { name: /Target Scenario Bear/ }).first(),
+      );
+      await chooseUpTo(page, ['Scenario Bear', 'Scenario Elf'], false);
+      await decide(page, '4');
+      await passStackUntil(page, inZone(page, 'P2', 'Graveyard', 'Scenario Bear'));
+      await expect(inZone(page, 'P2', 'Graveyard', 'Scenario Elf')).toHaveCount(1);
+    },
+    'red-hulk-counter-then-damage': async (page) => {
+      await castTargeting(page, 'Scenario Shock', ['P1', 'Red Hulk']);
+      await passStackUntil(page, page.getByText(/Targets for Red Hulk/i).first());
+      await page.locator('.opponent[data-seat="P2"] > header').click();
+      if (await visibleSoon(confirmButton(page))) await confirmButton(page).click();
+      await passStackUntil(page, life(page, 'P2').filter({ hasText: '39' }));
+      await expect(powerToughness(page, 'P1', 'Red Hulk', '7/8')).toHaveCount(1);
+    },
+    'horrid-shadowspinner-draw-then-discard': async (page) => {
+      await attack(page, [['Horrid Shadowspinner', 'P2']]);
+      const yes = page.getByRole('button', { name: /^(Yes|Use|Copy)/ }).first();
+      await passUntil(page, yes);
+      await yes.click();
+      const swamp = cardChoice(page, 'Swamp', 'Discard');
+      await passUntil(page, swamp);
+      await swamp.click();
+      await passUntil(page, inZone(page, 'P1', 'Graveyard', 'Plains'));
+      await expect(inZone(page, 'P1', 'Graveyard', 'Swamp')).toHaveCount(1);
+    },
+    // END76
+    // BEGIN77
+    'mass-polymorph-one-for-each': async (page) => {
+      await castOnly(page, 'Mass Polymorph');
+      await passStackUntil(page, inZone(page, 'P1', 'Graveyard', 'Mass Polymorph'));
+      await expect.poll(() => copies(page, 'P1', 'Scenario Ogre')).toBe(2);
+      await expect(inZone(page, 'P1', 'Exile', 'Scenario Bear').first()).toBeAttached();
+    },
+    'lay-down-arms-plains-limit': async (page) => {
+      await castTargeting(page, 'Lay Down Arms', ['P2', 'Scenario Bear']);
+      await passStackUntil(page, life(page, 'P2').filter({ hasText: '43' }));
+      await expect(inZone(page, 'P2', 'Exile', 'Scenario Bear')).toHaveCount(1);
+      await expect(permanent(page, 'P2', 'Scenario Ogre')).toHaveCount(1);
+    },
+    'rushed-rebirth-lesser-creature': async (page) => {
+      await castTargeting(page, 'Rushed Rebirth', ['P1', 'Scenario Ogre']);
+      await passStackUntil(page, inZone(page, 'P1', 'Graveyard', 'Rushed Rebirth'));
+      await castTargeting(page, 'Scenario Doom', ['P1', 'Scenario Ogre']);
+      await pickEach(page, ['Scenario Bear']);
+      await passStackUntil(page, permanent(page, 'P1', 'Scenario Bear'));
+      await expect(inZone(page, 'P1', 'Graveyard', 'Scenario Ogre')).toHaveCount(1);
+    },
+    'desperate-measures-dies-draw-two': async (page) => {
+      await castTargeting(page, 'Desperate Measures', ['P1', 'Scenario Bear']);
+      await passStackUntil(page, inZone(page, 'P1', 'Graveyard', 'Desperate Measures'));
+      await castTargeting(page, 'Scenario Doom', ['P1', 'Scenario Bear']);
+      await passStackUntil(page, hand(page, 'Island'));
+      await expect(hand(page, 'Plains')).toHaveCount(1);
+    },
+    'vengeful-regrowth-plant-for-each': async (page) => {
+      await castOnly(page, 'Vengeful Regrowth');
+      await passStackUntil(page, page.getByRole('button', { name: /Target Plains/ }).first());
+      await chooseUpTo(page, ['Plains', 'Island'], false);
+      await passStackUntil(page, stackedTokens(page, 'Plant Warrior', 2));
+    },
+    'rally-the-ancestors-cheap-ones-back': async (page) => {
+      await castWithX(page, 'Rally the Ancestors', 1);
+      await passStackUntil(page, permanent(page, 'P1', 'Scenario Bear'));
+      await expect(inZone(page, 'P1', 'Graveyard', 'Scenario Ogre')).toHaveCount(1);
+    },
+    'seasons-past-different-mana-values': async (page) => {
+      await castOnly(page, 'Seasons Past');
+      await pickEach(page, ['Scenario Bear', 'Scenario Ogre', 'Plains']);
+      await passStackUntil(page, hand(page, 'Scenario Bear'));
+      await expect(hand(page, 'Scenario Ogre')).toHaveCount(1);
+      await expect(hand(page, 'Plains')).toHaveCount(1);
+      await expect(inZone(page, 'P1', 'Graveyard', 'Scenario Salve')).toHaveCount(1);
+    },
+    'psychic-spiral-mills-that-many': async (page) => {
+      await castAtSeat(page, 'Psychic Spiral', 'P2');
+      await passStackUntil(page, inZone(page, 'P2', 'Graveyard', 'Island'));
+      await expect(inZone(page, 'P2', 'Graveyard', 'Plains')).toHaveCount(1);
+      await expect(inZone(page, 'P2', 'Graveyard', 'Swamp')).toHaveCount(0);
+    },
+    'shallow-grave-top-creature': async (page) => {
+      await castOnly(page, 'Shallow Grave');
+      await passStackUntil(page, permanent(page, 'P1', 'Scenario Ogre'));
+      await attack(page, [['Scenario Ogre', 'P2']]);
+      await passUntil(page, life(page, 'P2').filter({ hasText: '36' }));
+      await expect(inZone(page, 'P1', 'Graveyard', 'Scenario Bear')).toHaveCount(1);
+    },
+    'mind-grind-until-x-lands': async (page) => {
+      await castOnly(page, 'Mind Grind');
+      await passStackUntil(page, inZone(page, 'P2', 'Graveyard', 'Plains'));
+      await expect(inZone(page, 'P2', 'Graveyard', 'Island')).toHaveCount(0);
+    },
+    'teachings-of-the-archaics-four-more-cards': async (page) => {
+      await castOnly(page, 'Teachings of the Archaics');
+      await passStackUntil(page, hand(page, 'Plains'));
+      await expect(hand(page, 'Swamp')).toHaveCount(1);
+      await expect(hand(page, 'Forest')).toHaveCount(1);
+    },
+    'secret-salvage-same-name-cards': async (page) => {
+      await castAtGraveyard(page, 'Secret Salvage', 'P1', 'Scenario Salve');
+      await pickEach(page, ['Scenario Salve', 'Scenario Salve']);
+      await passStackUntil(page, hand(page, 'Scenario Salve').first());
+      await expect(hand(page, 'Scenario Salve')).toHaveCount(2);
+      await expect(inZone(page, 'P1', 'Exile', 'Scenario Salve')).toHaveCount(1);
+    },
+    'from-father-to-son-flashback-battlefield': async (page) => {
+      await castFromGraveyard(page, 'From Father to Son');
+      await pickEach(page, ['Scenario Van']);
+      await passStackUntil(page, permanent(page, 'P1', 'Scenario Van'));
+      await expect(inZone(page, 'P1', 'Exile', 'From Father to Son')).toHaveCount(1);
+    },
+    'too-greedily-too-deep-damages-the-others': async (page) => {
+      await castAtGraveyard(page, 'Too Greedily, Too Deep', 'P2', 'Scenario Ogre');
+      await passStackUntil(page, permanent(page, 'P1', 'Scenario Ogre'));
+      await expect(inZone(page, 'P2', 'Graveyard', 'Scenario Bear')).toHaveCount(1);
+    },
+    'invoke-justice-distribute-four': async (page) => {
+      await startCast(page, 'Invoke Justice');
+      await inZone(page, 'P1', 'Graveyard', 'Scenario Ogre').first().click();
+      await page.locator('.human-zone > header').click();
+      if (await visibleSoon(confirmButton(page))) await confirmButton(page).click();
+      await passStackUntil(page, page.getByText('(4 left)').first());
+      await panelPick(page, 'Scenario Bear').click();
+      await passStackUntil(page, page.getByText('(3 left)').first());
+      await panelPick(page, 'Scenario Ogre').click();
+      await passStackUntil(page, page.getByText('(2 left)').first());
+      await panelPick(page, 'Scenario Ogre').click();
+      await passStackUntil(page, page.getByText('(1 left)').first());
+      await panelPick(page, 'Scenario Ogre').click();
+      await passStackUntil(page, powerToughness(page, 'P1', 'Scenario Ogre', '7/7'));
+      await expect(powerToughness(page, 'P1', 'Scenario Bear', '3/3')).toHaveCount(1);
+    },
+    'biogenic-upgrade-double-the-counters': async (page) => {
+      await castOnly(page, 'Biogenic Upgrade');
+      await passStackUntil(page, powerToughness(page, 'P1', 'Scenario Bear', '8/8'));
+    },
+    'worldfire-one-life-left': async (page) => {
+      await castOnly(page, 'Worldfire');
+      await passStackUntil(page, life(page, 'P1').filter({ hasText: '1' }));
+      await expect(life(page, 'P2').filter({ hasText: '1' })).toHaveCount(1);
+      await expect(life(page, 'P3').filter({ hasText: '1' })).toHaveCount(1);
+      await expect(inZone(page, 'P2', 'Exile', 'Scenario Bear')).toHaveCount(1);
+      await expect(inZone(page, 'P2', 'Exile', 'Island')).toHaveCount(1);
+    },
+    'summary-dismissal-exiles-the-spell': async (page) => {
+      await passUntil(page, page.locator('.stack li', { hasText: 'Scenario Salve' }).first());
+      await castOnly(page, 'Summary Dismissal');
+      await passStackUntil(page, inZone(page, 'P2', 'Exile', 'Scenario Salve'));
+      await expect(life(page, 'P2').filter({ hasText: '40' })).toHaveCount(1);
+    },
+    'glen-elendras-answer-faerie-for-each': async (page) => {
+      await passUntil(page, page.locator('.stack li', { hasText: 'Scenario Salve' }).first());
+      await castOnly(page, "Glen Elendra's Answer");
+      await passStackUntil(page, permanent(page, 'P1', 'Faerie'));
+      await expect(inZone(page, 'P2', 'Graveyard', 'Scenario Salve')).toHaveCount(1);
+      await expect(life(page, 'P2').filter({ hasText: '40' })).toHaveCount(1);
+    },
+    'whirlwind-denial-pay-four': async (page) => {
+      await passUntil(page, page.locator('.stack li', { hasText: 'Scenario Salve' }).first());
+      await castOnly(page, 'Whirlwind Denial');
+      await passStackUntil(page, inZone(page, 'P2', 'Graveyard', 'Scenario Salve'));
+      await expect(life(page, 'P2').filter({ hasText: '40' })).toHaveCount(1);
+    },
+    'cosmic-rebirth-onto-the-battlefield': async (page) => {
+      await castAtGraveyard(page, 'Cosmic Rebirth', 'P1', 'Scenario Bear');
+      const pick = page.getByRole('button', { name: /onto the battlefield/i }).first();
+      await passStackUntil(page, pick);
+      await pick.click();
+      await passStackUntil(page, permanent(page, 'P1', 'Scenario Bear'));
+      await passStackUntil(page, life(page, 'P1').filter({ hasText: '43' }));
+    },
+    'smite-the-deathless-loses-indestructible': async (page) => {
+      await castTargeting(page, 'Smite the Deathless', ['P2', 'Scenario Idol']);
+      await passStackUntil(page, inZone(page, 'P2', 'Exile', 'Scenario Idol'));
+    },
+    'see-the-truth-one-of-three': async (page) => {
+      await castOnly(page, 'See the Truth');
+      await pickEach(page, ['Forest']);
+      const pick = page.getByRole('button', { name: /current (bottom )?order/ }).first();
+      await passStackUntil(page, pick);
+      await pick.click();
+      await passStackUntil(page, hand(page, 'Forest'));
+      await expect(hand(page, 'Plains')).toHaveCount(0);
+    },
+    'lidless-gaze-play-their-cards': async (page) => {
+      await castOnly(page, 'Lidless Gaze');
+      await castExiled(page, 'Scenario Salve');
+      await passStackUntil(page, life(page, 'P1').filter({ hasText: '43' }));
+      await expect(inZone(page, 'P2', 'Graveyard', 'Scenario Salve')).toHaveCount(1);
+    },
+    'reinterpret-free-spell': async (page) => {
+      await passUntil(page, page.locator('.stack li', { hasText: 'Scenario Salve' }).first());
+      await startCast(page, 'Reinterpret');
+      await page.locator('.stack li', { hasText: 'Scenario Salve' }).first().click();
+      if (await visibleSoon(confirmButton(page))) await confirmButton(page).click();
+      const pick = panelPick(page, 'Scenario Mend');
+      await passStackUntil(page, pick);
+      await pick.click();
+      await passStackUntil(page, life(page, 'P1').filter({ hasText: '41' }));
+      await expect(life(page, 'P2').filter({ hasText: '40' })).toHaveCount(1);
+      await expect(inZone(page, 'P2', 'Graveyard', 'Scenario Salve')).toHaveCount(1);
+    },
+    'mogg-infestation-two-goblins-each': async (page) => {
+      await castAtSeat(page, 'Mogg Infestation', 'P2');
+      await passStackUntil(page, inZone(page, 'P1', 'Graveyard', 'Mogg Infestation'));
+      await expect.poll(() => copies(page, 'P2', 'Goblin')).toBe(4);
+      await expect(inZone(page, 'P2', 'Graveyard', 'Scenario Bear').first()).toBeAttached();
+    },
+    'coalition-victory-wins': async (page) => {
+      await castOnly(page, 'Coalition Victory');
+      await passStackUntil(page, page.getByText(/Game Over: Winner P1/).first());
+    },
+    'valiant-endeavor-one-result-each': async (page) => {
+      await castOnly(page, 'Valiant Endeavor');
+      const result = page.getByRole('button', { name: /^Choose 3 / }).first();
+      await passStackUntil(page, result);
+      await result.click();
+      await passStackUntil(page, stackedTokens(page, 'Knight', 6));
+      await expect(inZone(page, 'P2', 'Graveyard', 'Scenario Ogre')).toHaveCount(1);
+    },
+    'grave-endeavor-counters-and-drain': async (page) => {
+      await castOnly(page, 'Grave Endeavor');
+      const result = page.getByRole('button', { name: /^Choose 2 / }).first();
+      await passStackUntil(page, result);
+      await result.click();
+      await passStackUntil(page, powerToughness(page, 'P1', 'Scenario Bear', '4/4'));
+      await passStackUntil(page, life(page, 'P2').filter({ hasText: '39' }));
+      await passStackUntil(page, life(page, 'P1').filter({ hasText: '41' }));
+    },
+    'finale-of-revelation-draw-x': async (page) => {
+      await castWithX(page, 'Finale of Revelation', 2);
+      await passStackUntil(page, hand(page, 'Swamp'));
+      await expect(hand(page, 'Plains')).toHaveCount(1);
+      await expect(inZone(page, 'P1', 'Exile', 'Finale of Revelation')).toHaveCount(1);
+    },
+    'dream-cache-both-on-the-bottom': async (page) => {
+      await castOnly(page, 'Dream Cache');
+      await decide(page, 'Put them on the bottom');
+      await pickEach(page, ['Plains', 'Swamp']);
+      await passStackUntil(page, hand(page, 'Forest'));
+      await expect(hand(page, 'Plains')).toHaveCount(0);
+    },
+    'here-comes-a-new-hero-copy-up-to-x': async (page) => {
+      await startCast(page, 'Here Comes a New Hero!');
+      const row = page.locator('.source-actions .x-group');
+      await row.getByRole('spinbutton').fill('1');
+      await row.getByRole('button').click();
+      await page.locator('.human-zone > header').click();
+      if (await visibleSoon(confirmButton(page))) await confirmButton(page).click();
+      const pick = page.getByRole('button', { name: /Scenario Bear/ }).first();
+      await passStackUntil(page, pick);
+      await pick.click();
+      await passStackUntil(page, permanent(page, 'P1', 'Scenario Bear'));
+      await expect(hand(page, 'Plains')).toHaveCount(1);
+    },
+    // END77
   };
 }

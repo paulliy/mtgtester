@@ -1700,7 +1700,7 @@ function priorityOptions(ctx: GameContext, player: EnginePlayerState): EngineAct
             xChoices.push(x);
           }
         } else {
-          for (let x = 0; maximumX === undefined || x <= maximumX; x++) {
+          for (let x = castingDef.minX ?? 0; maximumX === undefined || x <= maximumX; x++) {
             if (
               !jointlyPayable(
                 reduceBest(addManaCosts(costWithX(x), additionalManaCost), x),

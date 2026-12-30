@@ -127,6 +127,8 @@ function legalFreeCastSelections(
   for (const { definition: printed, ...variant } of variants) {
     // Cast without paying its mana cost, a spell's X is 0 (CR 107.3b).
     const definition = bindSpellX(printed, 0);
+    // … so one whose X can't be 0 can't be cast that way (Mind Grind).
+    if ((definition.minX ?? 0) > 0) continue;
     if (!spellAllowed(definition)) continue;
     if (castingSpellsBlockedFor(ctx, controllerId, definition, card)) continue;
     // "Cast this spell only during an opponent's turn" holds however it is cast (CR 601.3), so a

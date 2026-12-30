@@ -1,0 +1,60 @@
+{
+  "schemaVersion": 1,
+  "card": "Mindclaw Shaman",
+  "supportCards": [
+    {
+      "name": "Scenario Salve",
+      "typeLine": "Sorcery",
+      "manaCost": "{1}",
+      "oracleText": "You gain 3 life."
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "mindclaw-shaman-cast-from-their-hand",
+      "title": "Mindclaw Shaman: casts a spell from their hand",
+      "clauses": [1],
+      "instructions": ["Cast Mindclaw Shaman, then cast Scenario Salve from P2's hand."],
+      "expectedOutcome": "P1 gains 3 life, and Scenario Salve goes to P2's graveyard.",
+      "seats": {
+        "P1": {
+          "hand": ["Mindclaw Shaman"],
+          "battlefield": ["Mountain", "Mountain", "Mountain", "Mountain", "Mountain"]
+        },
+        "P2": {
+          "hand": ["Scenario Salve", "Island"]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/^Cast Mindclaw Shaman/"
+        },
+        {
+          "player": "P1",
+          "choose": "/^Targets for Mindclaw/",
+          "targets": ["P2"]
+        },
+        {
+          "player": "P1",
+          "choose": "/Scenario Salve/"
+        }
+      ],
+      "expect": [
+        {
+          "life": {
+            "player": "P1",
+            "equals": 43
+          }
+        },
+        {
+          "zone": {
+            "player": "P2",
+            "zone": "graveyard",
+            "has": ["Scenario Salve"]
+          }
+        }
+      ]
+    }
+  ]
+}

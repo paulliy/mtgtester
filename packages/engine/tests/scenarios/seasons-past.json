@@ -1,0 +1,83 @@
+{
+  "schemaVersion": 1,
+  "card": "Seasons Past",
+  "supportCards": [
+    {
+      "name": "Scenario Bear",
+      "typeLine": "Creature — Bear",
+      "manaCost": "{1}",
+      "power": "2",
+      "toughness": "2"
+    },
+    {
+      "name": "Scenario Ogre",
+      "typeLine": "Creature — Ogre",
+      "manaCost": "{3}",
+      "power": "4",
+      "toughness": "4"
+    },
+    {
+      "name": "Scenario Salve",
+      "typeLine": "Sorcery",
+      "manaCost": "{1}",
+      "oracleText": "You gain 3 life."
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "seasons-past-different-mana-values",
+      "title": "Seasons Past: one card of each mana value",
+      "clauses": [1, 2],
+      "instructions": ["Cast Seasons Past and take Scenario Bear, Scenario Ogre and Plains."],
+      "expectedOutcome": "The three cards are in P1's hand. Scenario Salve, with the same mana value as Scenario Bear, stays.",
+      "seats": {
+        "P1": {
+          "hand": ["Seasons Past"],
+          "battlefield": ["Forest", "Forest", "Forest", "Forest", "Forest", "Forest"],
+          "graveyard": ["Scenario Bear", "Scenario Ogre", "Scenario Salve", "Plains"]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/^Cast Seasons Past/"
+        },
+        {
+          "player": "P1",
+          "choose": "/Scenario Bear/"
+        },
+        {
+          "player": "P1",
+          "choose": "/Scenario Ogre/"
+        },
+        {
+          "player": "P1",
+          "choose": "/Plains/"
+        }
+      ],
+      "expect": [
+        {
+          "zone": {
+            "player": "P1",
+            "zone": "hand",
+            "has": ["Scenario Bear", "Scenario Ogre", "Plains"]
+          }
+        },
+        {
+          "zone": {
+            "player": "P1",
+            "zone": "graveyard",
+            "has": ["Scenario Salve"]
+          }
+        },
+        {
+          "zone": {
+            "player": "P1",
+            "zone": "library",
+            "has": ["Seasons Past"]
+          }
+        }
+      ]
+    }
+  ]
+}

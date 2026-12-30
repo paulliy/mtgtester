@@ -1,0 +1,63 @@
+{
+  "schemaVersion": 1,
+  "card": "Lidless Gaze",
+  "supportCards": [
+    {
+      "name": "Scenario Salve",
+      "typeLine": "Sorcery",
+      "manaCost": "{1}",
+      "oracleText": "You gain 3 life."
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "lidless-gaze-play-their-cards",
+      "title": "Lidless Gaze: play the exiled cards",
+      "clauses": [1],
+      "instructions": ["Cast Lidless Gaze, then cast P2's exiled Scenario Salve."],
+      "expectedOutcome": "P1 gains 3 life, and Scenario Salve goes to P2's graveyard.",
+      "seats": {
+        "P1": {
+          "hand": ["Lidless Gaze"],
+          "battlefield": ["Swamp", "Swamp", "Swamp", "Swamp", "Mountain"],
+          "libraryTop": ["Plains"]
+        },
+        "P2": {
+          "libraryTop": ["Scenario Salve"]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/^Cast Lidless Gaze/"
+        },
+        {
+          "player": "P1",
+          "choose": "/^Cast Scenario Salve/"
+        }
+      ],
+      "expect": [
+        {
+          "life": {
+            "player": "P1",
+            "equals": 43
+          }
+        },
+        {
+          "zone": {
+            "player": "P2",
+            "zone": "graveyard",
+            "has": ["Scenario Salve"]
+          }
+        },
+        {
+          "zone": {
+            "player": "P1",
+            "zone": "exile",
+            "has": ["Plains"]
+          }
+        }
+      ]
+    }
+  ]
+}

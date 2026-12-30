@@ -22,6 +22,7 @@ import {
   tapOnlySource,
   tapOtherSource,
 } from '../src/mana/stateful-payment';
+import { engineWork, engineWorkSince } from '../src/work-counters';
 import type { AbilityCost } from '../src/cards/ability';
 import type { ManaUnit } from '../src/mana/cost';
 import { createGame } from '../src/state/game';
@@ -967,6 +968,136 @@ describe('a counted amount', () => {
     expect(search(ctx, parseManaCost('{2}{W}').cost!, true)).not.toEqual({ plan: null });
   });
 
+  it.each([
+    [0, '{2}{W}', '{3}{W}'],
+    // At 20 counters the Elevator's gate is open, and it makes 20 of one color.
+    [20, '{21}{W}', '{23}{W}'],
+  ])(
+    'stateful-planner-elevator — a gate on its own counters keeps the bound, at %i counters (random deck 3657)',
+    (counters, payable, tooMuch) => {
+      const ctx = board((c) => {
+        spawn(c, 'P1', island());
+        spawn(c, 'P1', relic());
+        const elevator = spawn(
+          c,
+          'P1',
+          oracle({
+            name: 'The Eternity Elevator',
+            typeLine: 'Legendary Artifact — Spacecraft',
+            manaCost: '{5}',
+            oracleText:
+              '{T}: Add {C}{C}{C}.\nStation (Tap another creature you control: Put charge counters equal to its power on this Spacecraft. Station only as a sorcery.)\n20+ | {T}: Add X mana of any one color, where X is the number of charge counters on The Eternity Elevator.',
+          }),
+        );
+        if (counters > 0) elevator.counters = { charge: counters };
+        else elevator.tapped = true;
+        spawn(
+          c,
+          'P1',
+          oracle({
+            name: 'Test Legend',
+            typeLine: 'Legendary Creature — Human',
+            manaCost: '{1}{W}',
+            power: '2',
+            toughness: '2',
+          }),
+        );
+      });
+      expect(search(ctx, parseManaCost(tooMuch).cost!, true)).toEqual({ plan: null });
+      expect(search(ctx, parseManaCost(payable).cost!, true)).not.toEqual({ plan: null });
+    },
+  );
+
+  it('stateful-planner-weather-maker — counters a source removes from itself keep the bound (random deck 3826)', () => {
+    const maker = () =>
+      artifact(
+        'Weather Maker',
+        '{T}: Add one mana of any color.\n{T}, Remove two charge counters from this artifact: Add {C}{C}.',
+      );
+    const treasures = (count: number, counters: number) =>
+      board((c) => {
+        const perm = spawn(c, 'P1', maker());
+        if (counters > 0) perm.counters = { charge: counters };
+        for (let i = 0; i < count; i++) spawn(c, 'P1', treasure());
+      });
+    const before = engineWork();
+    expect(search(treasures(4, 0), parseManaCost('{6}').cost!, true)).toEqual({ plan: null });
+    expect(engineWorkSince(before).manaPlannerStates).toBeLessThan(20);
+    // Both searches agree on small boards, with and without the counters to spend.
+    for (const counters of [0, 1, 2, 4])
+      for (const cost of ['{2}{U}', '{3}', '{4}', '{5}', '{2}{U}{B}']) {
+        const [now, was] = [true, false].map((current) =>
+          search(treasures(2, counters), parseManaCost(cost).cost!, current),
+        );
+        expect([counters, cost, 'plan' in now! && now.plan !== null]).toEqual([
+          counters,
+          cost,
+          'plan' in was! && was.plan !== null,
+        ]);
+      }
+  }, 30_000);
+
+  const refractor = () =>
+    artifact(
+      'Energy Refractor',
+      'When this artifact enters, draw a card.\n{2}: Add one mana of any color.',
+    );
+
+  it('stateful-planner-converter — "{2}: Add one mana of any color" adds nothing to the bound (random deck 3331)', () => {
+    const ctx = board((c) => {
+      for (let i = 0; i < 9; i++) spawn(c, 'P1', forest());
+      spawn(c, 'P1', orchard());
+      spawn(c, 'P1', refractor());
+    });
+    const started = performance.now();
+    // Ten mana: too many pips, then a color only the Refractor makes, at two mana for each.
+    expect(search(ctx, parseManaCost('{11}').cost!, true)).toEqual({ plan: null });
+    expect(search(ctx, parseManaCost('{6}{B}{B}{B}').cost!, true)).toEqual({ plan: null });
+    expect(performance.now() - started).toBeLessThan(5_000);
+  }, 30_000);
+
+  it('stateful-planner-converter-any-color — mana spent as any color needs no converter', () => {
+    const ctx = board((c) => {
+      for (let i = 0; i < 4; i++) spawn(c, 'P1', forest());
+      spawn(c, 'P1', orchard());
+      spawn(c, 'P1', refractor());
+    });
+    const cost = parseManaCost('{4}{B}').cost!;
+    // Five mana: {B} through the Refractor would lose one, but this spell takes the {G} itself.
+    expect(search(ctx, cost, true)).toEqual({ plan: null });
+    expect(search(ctx, { ...cost, spendAsAnyColor: true }, true)).not.toEqual({ plan: null });
+  });
+
+  it('stateful-planner-converter-agrees — both searches agree beside a converter', () => {
+    const boards = [
+      (c: GameContext) => {
+        for (let i = 0; i < 4; i++) spawn(c, 'P1', forest());
+      },
+      (c: GameContext) => {
+        spawn(c, 'P1', orchard());
+        spawn(c, 'P1', treasure());
+        for (let i = 0; i < 2; i++) spawn(c, 'P1', plains());
+      },
+    ];
+    for (const lands of boards) {
+      const ctx = board((c) => {
+        lands(c);
+        spawn(c, 'P1', refractor());
+      });
+      for (const cost of [
+        ...COSTS,
+        '{4}',
+        '{5}',
+        '{B}{B}',
+        '{2}{B}',
+        '{3}{B}',
+        '{G}{G}{B}',
+        '{B}{R}',
+      ])
+        agree(ctx, cost);
+    }
+  }, 30_000);
+
   it('stateful-planner-new-bounds-agree — on small boards both searches agree on every cost', () => {
     for (const extra of [fetters, wurm, autogenerator]) {
       const ctx = board((c) => {
@@ -1277,6 +1408,30 @@ describe('sacrifice mana sources', () => {
   const altar = () => artifact("Ashnod's Altar", 'Sacrifice a creature: Add {C}{C}.');
   const fodder = (name: string) =>
     oracle({ name, typeLine: 'Creature — Human', manaCost: '{1}', power: '1', toughness: '1' });
+  it('stateful-planner-sacrifice-sooner — a cost only the Altar completes skips the search without it (random deck 3401)', () => {
+    const ctx = board((c) => {
+      for (let i = 0; i < 6; i++) spawn(c, 'P1', island());
+      spawn(
+        c,
+        'P1',
+        artifact(
+          'Nyx Lotus',
+          'This artifact enters tapped.\n{T}: Choose a color. Add an amount of mana of that color equal to your devotion to that color.',
+        ),
+      ).tapped = false;
+      spawn(c, 'P1', altar());
+      spawn(c, 'P1', fodder('Fodder A'));
+      spawn(c, 'P1', fodder('Fodder B'));
+    });
+    const before = engineWork();
+    // Six Islands make six, so the Altar has to join in.
+    const outcome = search(ctx, parseManaCost('{7}{U}').cost!, true);
+    // One creature is enough, so the other stays.
+    expect(names(ctx, outcome).filter((name) => name === "Ashnod's Altar")).toHaveLength(1);
+    // It was 64 states and more: every set of the Islands, then the answer.
+    expect(engineWorkSince(before).manaPlannerStates).toBeLessThan(40);
+    expect(search(ctx, parseManaCost('{10}{U}').cost!, true)).toEqual({ plan: null });
+  });
   const names = (ctx: GameContext, outcome: Outcome): string[] =>
     (outcome as { plan: { tapCardIds: string[] } }).plan.tapCardIds.map(
       (cardId) => ctx.state.battlefield.find((p) => p.cardId === cardId)!.name,

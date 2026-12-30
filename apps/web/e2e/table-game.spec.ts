@@ -276,6 +276,16 @@ test('two people and two bots play a table game through to the post-game replay'
   }
   await host.setViewportSize(desktop);
 
+  // On a phone on its side a plain priority stop takes a third of the screen at most, with its
+  // answers beside its title, so the boards keep more room than the prompt.
+  const passButton = host.getByRole('button', { name: 'Pass priority', exact: true });
+  await playUntil([{ page: guest, plan: guestPlan }], () => passButton.isVisible());
+  await host.setViewportSize({ width: 844, height: 390 });
+  await expect(passButton).toBeInViewport({ ratio: 1 });
+  expect((await host.locator('.decision').boundingBox())!.height).toBeLessThanOrEqual(133);
+  await host.screenshot({ path: test.info().outputPath('sideways-phone.png') });
+  await host.setViewportSize(desktop);
+
   // The bar names whoever the table waits on and counts their clock down.
   await playUntil(
     [{ page: host, plan: hostPlan }],

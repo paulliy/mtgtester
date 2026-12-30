@@ -1,0 +1,55 @@
+{
+  "schemaVersion": 1,
+  "card": "Coalition Victory",
+  "supportCards": [
+    {
+      "name": "Scenario Rainbow",
+      "typeLine": "Creature — Avatar",
+      "manaCost": "{W}{U}{B}{R}{G}",
+      "power": "5",
+      "toughness": "5"
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "coalition-victory-wins",
+      "title": "Coalition Victory: every land type and color",
+      "clauses": [1],
+      "instructions": [
+        "Cast Coalition Victory with a land of each basic type and a five-color creature."
+      ],
+      "expectedOutcome": "P1 wins the game.",
+      "end": "gameOver",
+      "seats": {
+        "P1": {
+          "hand": ["Coalition Victory"],
+          "battlefield": [
+            "Scenario Rainbow",
+            "Plains",
+            "Island",
+            "Swamp",
+            "Mountain",
+            "Forest",
+            "Plains",
+            "Plains",
+            "Plains"
+          ]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/^Cast Coalition Victory/"
+        }
+      ],
+      "expect": [
+        {
+          "event": {
+            "type": "gameOver",
+            "count": 1
+          }
+        }
+      ]
+    }
+  ]
+}

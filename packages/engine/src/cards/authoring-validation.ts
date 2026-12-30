@@ -688,6 +688,12 @@ function visit(value: unknown, path: string, issues: AuthoringIssue[], scope?: S
     }
   }
   let owningScope = scope;
+  // Both results are read by what follows inside it: the chosen one, and the other as X.
+  if (record['op'] === 'rollTwoChooseOne' && scope !== undefined)
+    owningScope = {
+      ...scope,
+      scopeFields: new Set([...(scope.scopeFields ?? []), 'dieRolled']),
+    };
   if (
     ['spell', 'triggered', 'activated'].includes(String(record['kind'])) &&
     (record['targets'] !== undefined ||

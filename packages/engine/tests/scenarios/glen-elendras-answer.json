@@ -1,0 +1,66 @@
+{
+  "schemaVersion": 1,
+  "card": "Glen Elendra's Answer",
+  "supportCards": [
+    {
+      "name": "Scenario Salve",
+      "typeLine": "Sorcery",
+      "manaCost": "{1}",
+      "oracleText": "You gain 3 life."
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "glen-elendras-answer-faerie-for-each",
+      "title": "Glen Elendra's Answer: a Faerie for each one countered",
+      "clauses": [1, 2],
+      "instructions": ["P2 casts Scenario Salve. Answer with Glen Elendra's Answer."],
+      "expectedOutcome": "Scenario Salve is countered, and P1 creates a 1/1 Faerie.",
+      "turn": {
+        "player": "P2"
+      },
+      "seats": {
+        "P1": {
+          "hand": ["Glen Elendra's Answer"],
+          "battlefield": ["Island", "Island", "Island", "Island"]
+        },
+        "P2": {
+          "hand": ["Scenario Salve"],
+          "battlefield": ["Swamp"]
+        }
+      },
+      "script": [
+        {
+          "player": "P2",
+          "choose": "/^Cast Scenario Salve/"
+        },
+        {
+          "player": "P1",
+          "choose": "/^Cast Glen Elendra's Answer/"
+        }
+      ],
+      "expect": [
+        {
+          "zone": {
+            "player": "P2",
+            "zone": "graveyard",
+            "has": ["Scenario Salve"]
+          }
+        },
+        {
+          "life": {
+            "player": "P2",
+            "equals": 40
+          }
+        },
+        {
+          "zone": {
+            "player": "P1",
+            "zone": "battlefield",
+            "has": ["Faerie"]
+          }
+        }
+      ]
+    }
+  ]
+}

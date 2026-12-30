@@ -1,0 +1,48 @@
+{
+  "schemaVersion": 1,
+  "card": "Dragon Egg",
+  "supportCards": [
+    {
+      "name": "Scenario Doom",
+      "typeLine": "Instant",
+      "manaCost": "{1}",
+      "oracleText": "Destroy target creature."
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "dragon-egg-firebreathing-token",
+      "title": "Dragon Egg: a Dragon with its own ability",
+      "clauses": [2],
+      "instructions": ["Cast Scenario Doom on Dragon Egg. Then pay {R} for the Dragon's ability."],
+      "expectedOutcome": "The Dragon token is 3/2 until end of turn.",
+      "seats": {
+        "P1": {
+          "hand": ["Scenario Doom"],
+          "battlefield": ["Dragon Egg", "Swamp", "Mountain"]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/^Cast Scenario Doom/",
+          "targets": ["Dragon Egg"]
+        },
+        {
+          "player": "P1",
+          "choose": "/Dragon.*:/"
+        }
+      ],
+      "expect": [
+        {
+          "stats": {
+            "card": "Dragon",
+            "power": 3,
+            "toughness": 2,
+            "player": "P1"
+          }
+        }
+      ]
+    }
+  ]
+}

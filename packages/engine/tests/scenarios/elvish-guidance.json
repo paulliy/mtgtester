@@ -1,0 +1,68 @@
+{
+  "schemaVersion": 1,
+  "card": "Elvish Guidance",
+  "supportCards": [
+    {
+      "name": "Scenario Elf",
+      "typeLine": "Creature — Elf",
+      "manaCost": "{1}",
+      "power": "1",
+      "toughness": "1"
+    },
+    {
+      "name": "Scenario Big",
+      "typeLine": "Sorcery",
+      "manaCost": "{2}{U}",
+      "oracleText": "Draw a card."
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "elvish-guidance-green-for-each-elf",
+      "title": "Elvish Guidance: extra mana for each Elf",
+      "clauses": [2],
+      "instructions": ["Tap the enchanted Island with two Elves in play to cast Scenario Big."],
+      "expectedOutcome": "P1 casts Scenario Big for {2}{U} with one land and draws Plains.",
+      "seats": {
+        "P1": {
+          "hand": ["Scenario Big"],
+          "battlefield": [
+            "Island",
+            {
+              "card": "Elvish Guidance",
+              "attachedTo": {
+                "player": "P1",
+                "card": "Island"
+              }
+            },
+            "Scenario Elf",
+            "Scenario Elf"
+          ],
+          "libraryTop": ["Plains"]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/^Cast Scenario Big/"
+        }
+      ],
+      "expect": [
+        {
+          "zone": {
+            "player": "P1",
+            "zone": "hand",
+            "has": ["Plains"]
+          }
+        },
+        {
+          "tapped": {
+            "card": "Island",
+            "player": "P1",
+            "equals": true
+          }
+        }
+      ]
+    }
+  ]
+}
