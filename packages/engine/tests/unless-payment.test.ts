@@ -4,6 +4,7 @@ import { executeAbility } from '../src/effects/resolve';
 import { queueCastTriggers } from '../src/state/objects';
 import { createGame } from '../src/state/game';
 import type { EngineStackObject, GameContext } from '../src/state/types';
+import { script } from './script';
 import { copies, conjure, forest, gameConfig, oracle, pick, pump, spawn } from './fixtures';
 
 const rhysticStudy = (): ReturnType<typeof oracle> =>
@@ -146,7 +147,6 @@ describe('unlessPays', () => {
     const p1 = ctx.state.players.find((player) => player.id === 'P1');
     if (p1 === undefined) throw new Error('test players missing');
     p1.manaEntries = [{ symbol: 'C' }];
-    const prompts: string[] = [];
     pump(
       executeAbility(
         ctx,
@@ -172,12 +172,11 @@ describe('unlessPays', () => {
         },
         [],
       ),
-      (decision) => {
-        prompts.push(decision.prompt);
-        return pick(decision, 'Pay {1}');
-      },
+      script([{ prompt, choose: 'Pay {1}' }]),
     );
-    expect(prompts).toEqual([prompt]);
+    expect(p1.manaEntries).toEqual([]);
+    expect(ctx.state.battlefield).toContain(source);
+    expect(p1.hasLost).toBe(false);
   });
 
   it("charges Esper Sentinel's CURRENT power, not a printed number", () => {
