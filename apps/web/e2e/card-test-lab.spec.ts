@@ -7656,7 +7656,7 @@ test('Fallen Ideal: sacrifice for a pump, then sacrifice the creature to get the
   // The ability has no mana cost, so there is no payment to configure; the sacrifice is chosen
   // from your creatures, the enchanted one included.
   await confirm(page);
-  await expect(page.getByText(/choose permanent 1 of 1 to sacrifice/)).toBeVisible();
+  await expect(page.getByText(/choose a permanent to sacrifice/)).toBeVisible();
   await permanent(page, 'Lab Ox').click();
   await expect(page.getByText('Sacrifice Lab Ox')).toBeVisible();
   await confirm(page);

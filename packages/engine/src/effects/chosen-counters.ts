@@ -2,7 +2,7 @@
 
 import type { PlayerId } from '@mtg/shared';
 import type { GameGen } from '../decisions';
-import { plainOption } from '../present';
+import { counted, plainOption } from '../present';
 import type { EnginePermanent, GameContext } from '../state/types';
 import type { EffectSource } from './resolve';
 import { removeSomeCounters } from './resolve';
@@ -25,7 +25,7 @@ export function* removeUpToCounters(
     const outcome = yield {
       decisionType: 'general',
       player: playerId,
-      prompt: `${source.name}: remove up to ${most} counters from ${permanent.name} (${removed} so far).`,
+      prompt: `${source.name}: remove up to ${counted(most, 'counter')} from ${permanent.name} (${removed} so far).`,
       options: [
         ...kinds.map((kind) =>
           plainOption({

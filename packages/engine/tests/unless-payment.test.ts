@@ -115,6 +115,21 @@ describe('unlessPays', () => {
     expect(study.controllerId).toBe('P1');
   });
 
+  it('says that paying is what stops the effect', () => {
+    const ctx = pod();
+    spawn(ctx, 'P1', rhysticStudy());
+    const pending = queueOpponentCast(ctx);
+    const p2 = ctx.state.players.find((player) => player.id === 'P2');
+    if (p2 === undefined) throw new Error('test players missing');
+    p2.manaEntries = [{ symbol: 'C' }];
+    const prompts: string[] = [];
+    resolvePending(ctx, pending, (decision) => {
+      prompts.push(decision.prompt);
+      return pick(decision, 'Pay {1}');
+    });
+    expect(prompts).toEqual([expect.stringMatching(/: pay \{1\} to stop its effect\?$/)]);
+  });
+
   it("charges Esper Sentinel's CURRENT power, not a printed number", () => {
     const ctx = pod();
     const sentinel = spawn(ctx, 'P1', esperSentinel());

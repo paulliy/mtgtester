@@ -340,7 +340,7 @@ describe('batch 15: artifact and enchantment types, land mana riders, "that many
       act(ctx, 'P1', pkg.id, 'activateAbility'),
       script([
         {
-          prompt: 'to sacrifice as an activation cost',
+          prompt: 'Stimulus Package: choose a permanent to sacrifice as an activation cost',
           // Two identical Treasures: sacrifice the first one by its id.
           answer: (decision) => {
             const index = decision.options.findIndex((candidate) =>

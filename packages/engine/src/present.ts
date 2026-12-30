@@ -22,6 +22,16 @@ import type { EngineActionOption } from './decisions';
 import { scryfallIdOf } from './state/queries';
 import type { EngineCardObject, EnginePermanent, GameContext } from './state/types';
 
+/** "1 card", "3 cards": a prompt's count with its noun, for a count that may be one. */
+export function counted(count: number, noun: string): string {
+  return `${count} ${noun}${count === 1 ? '' : 's'}`;
+}
+
+/** Which pick of a cost this is: "a permanent" when one is all it takes, else "permanent 2 of 3". */
+export function costPick(index: number, count: number, noun: string): string {
+  return count === 1 ? `a ${noun}` : `${noun} ${index + 1} of ${count}`;
+}
+
 /** Build a `PresentedCard` from any card-shaped engine object (hand/graveyard/exile card or permanent). */
 export function presentedCard(
   ctx: GameContext,

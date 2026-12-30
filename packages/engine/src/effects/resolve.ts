@@ -280,7 +280,15 @@ import type {
 import { debug, emit } from '../log/log';
 import { takeInitiative, ventureIntoDungeon } from '../state/dungeons';
 import { isRingBearer, THE_RING } from '../state/ring';
-import { cardOption, plainOption, playerOption, presentedSource, valueOption } from '../present';
+import {
+  cardOption,
+  costPick,
+  counted,
+  plainOption,
+  playerOption,
+  presentedSource,
+  valueOption,
+} from '../present';
 import { millForCreature, setHandsAside, takeHandsBack, turnRoomDoor } from './table-acts';
 import { chooseCard, type ChooseCardSpec } from './choose';
 import { chooseDamageSource, runDamageModifiers } from './damage-modifiers';
@@ -7472,13 +7480,13 @@ function* executeAbilityEffects(
             ? null
             : yield* chooseCard(ctx, {
                 player: discarder.id,
-                prompt: `${source.name}: discard a matching card, or discard ${effect.count} cards`,
+                prompt: `${source.name}: discard a matching card, or discard ${counted(effect.count, 'card')}`,
                 cards: matching,
                 type: 'discard',
                 verb: 'Discard',
                 decline: {
                   type: 'decline',
-                  description: `Discard ${effect.count} cards instead`,
+                  description: `Discard ${counted(effect.count, 'card')} instead`,
                   verb: `Discard ${effect.count}`,
                 },
               });
@@ -9134,11 +9142,11 @@ function* executeAbilityEffects(
           const outcome = yield {
             decisionType: 'general' as const,
             player: player.id,
-            prompt: `${source.name}: discard your hand and draw ${effect.count} cards?`,
+            prompt: `${source.name}: discard your hand and draw ${counted(effect.count, 'card')}?`,
             options: [
               plainOption({
                 type: 'discardHand',
-                description: `Discard your hand and draw ${effect.count} cards`,
+                description: `Discard your hand and draw ${counted(effect.count, 'card')}`,
                 verb: 'Discard hand',
               }),
               plainOption({
@@ -9201,9 +9209,13 @@ function* executeAbilityEffects(
         const outcome = yield {
           decisionType: 'general' as const,
           player: controller.id,
-          prompt: `${source.name}: mill ${effect.count} cards?`,
+          prompt: `${source.name}: mill ${counted(effect.count, 'card')}?`,
           options: [
-            plainOption({ type: 'mill', description: `Mill ${effect.count} cards`, verb: 'Mill' }),
+            plainOption({
+              type: 'mill',
+              description: `Mill ${counted(effect.count, 'card')}`,
+              verb: 'Mill',
+            }),
             plainOption({
               type: 'decline',
               description: "Don't mill",
@@ -14052,7 +14064,7 @@ function* executeAbilityEffects(
         const outcome = yield {
           decisionType: 'general',
           player: drawingPlayer.id,
-          prompt: `${source.name}: draw up to ${effect.count} cards. Choose an amount.`,
+          prompt: `${source.name}: draw up to ${counted(effect.count, 'card')}. Choose an amount.`,
           options,
         };
         yield* drawCards(ctx, drawingPlayer, outcome.index);
@@ -15297,7 +15309,7 @@ function* executeAbilityEffects(
           const outcome = yield {
             decisionType: 'general' as const,
             player: payer.id,
-            prompt: source.name + ': pay ' + costDescription + ' or its effect does not happen.',
+            prompt: source.name + ': pay ' + costDescription + ' to stop its effect?',
             options: [
               { type: 'payCost', description: 'Pay ' + costDescription },
               { type: 'decline', description: "Don't pay " + costDescription },
@@ -17665,7 +17677,7 @@ function* executeAbilityEffects(
           while (returned.length < effect.upTo && returned.length < eligible.length) {
             const card = yield* chooseCard(ctx, {
               player: controller.id,
-              prompt: `${source.name}: return up to ${effect.upTo} cards from your graveyard to your hand`,
+              prompt: `${source.name}: return up to ${counted(effect.upTo, 'card')} from your graveyard to your hand`,
               cards: eligible.filter((candidate) => !returned.includes(candidate)),
               type: 'returnToHand',
               verb: 'Return',
@@ -19065,7 +19077,7 @@ function* searchLibraryGroup(
   const outcome = yield {
     decisionType: 'general',
     player: player.id,
-    prompt: `${source.name}: search your library for ${effect.min === 0 ? 'up to ' : ''}${effect.max} cards to put ${where}.`,
+    prompt: `${source.name}: search your library for ${effect.min === 0 ? 'up to ' : ''}${counted(effect.max, 'card')} to put ${where}.`,
     presentationSource: presentedSource(ctx, source),
     options: selections.map((cards) =>
       cards.length === 0
@@ -20412,7 +20424,7 @@ function* payAbilityCostsNow(
           const outcome = yield {
             decisionType: 'general',
             player: player.id,
-            prompt: `${perm.name}: choose permanent ${i + 1} of ${cost.count} to tap as an activation cost.`,
+            prompt: `${perm.name}: choose ${costPick(i, cost.count, 'permanent')} to tap as an activation cost.`,
             options: options.map((candidate) => ({
               type: 'tapCost',
               description: `Tap ${candidate.name}`,
@@ -20448,7 +20460,7 @@ function* payAbilityCostsNow(
           const outcome = yield {
             decisionType: 'general',
             player: player.id,
-            prompt: `${perm.name}: choose permanent ${i + 1} of ${announcedX} to tap as an activation cost.`,
+            prompt: `${perm.name}: choose ${costPick(i, announcedX, 'permanent')} to tap as an activation cost.`,
             options: options.map((candidate) => ({
               type: 'tapCost',
               description: `Tap ${candidate.name}`,
@@ -20500,7 +20512,7 @@ function* payAbilityCostsNow(
           const outcome = yield {
             decisionType: 'general',
             player: player.id,
-            prompt: `${perm.name}: choose permanent ${i + 1} of ${count} to sacrifice as an activation cost.`,
+            prompt: `${perm.name}: choose ${costPick(i, count, 'permanent')} to sacrifice as an activation cost.`,
             options: options.map((candidate) => ({
               type: 'sacrificeCost',
               description: `Sacrifice ${candidate.name}`,
@@ -20712,7 +20724,7 @@ function* payAbilityCostsNow(
         for (let i = 0; i < cost.count; i++) {
           const card: EngineCardObject | null = yield* chooseCard(ctx, {
             player: player.id,
-            prompt: `${perm.name}: choose card ${i + 1} of ${cost.count} to exile from ${cost.single === true ? 'a single' : 'your'} graveyard as an activation cost.`,
+            prompt: `${perm.name}: choose ${costPick(i, cost.count, 'card')} to exile from ${cost.single === true ? 'a single' : 'your'} graveyard as an activation cost.`,
             cards: graveyardCostCards(ctx, perm, cost, from),
             type: 'exile',
             verb: 'Exile',
