@@ -10091,9 +10091,12 @@ function* executeAbilityEffects(
         const outcome = yield {
           decisionType: 'general',
           player: controller.id,
-          prompt: `${source.name}: pay ${power} life to put ${power} +1/+1 counter(s) on the entering creature?`,
+          prompt: `${source.name}: pay ${power} life to put ${countersLabel(power, '+1/+1')} on the entering creature?`,
           options: [
-            { type: 'payLife', description: `Pay ${power} life and add ${power} counter(s)` },
+            {
+              type: 'payLife',
+              description: `Pay ${power} life and add ${power} ${power === 1 ? 'counter' : 'counters'}`,
+            },
             { type: 'decline', description: 'Decline' },
           ],
         };
@@ -12655,7 +12658,7 @@ function* executeAbilityEffects(
             const offer = yield {
               decisionType: 'general' as const,
               player: controller.id,
-              prompt: `${source.name}: myriad — create a token copy attacking ${opponent.id}?`,
+              prompt: `${source.name}: create a token copy attacking ${opponent.id}?`,
               options: [
                 { type: 'myriadCopy', description: `Create a copy attacking ${opponent.id}` },
                 { type: 'decline', description: `No copy for ${opponent.id}` },

@@ -16,6 +16,7 @@ import { queueBecomesTargetedTriggers, queueWardTriggers } from '../actions/appl
 import {
   abilityForModes,
   abilityModeLabel,
+  announcedDescription,
   abilityModeTargetSlots,
   legalAbilityModeSelections,
   slotIsActive,
@@ -1021,7 +1022,7 @@ function* pushTriggerOnStack(ctx: GameContext, trigger: PendingTrigger): GameGen
     const outcome = yield {
       decisionType: 'chooseTargets',
       player: trigger.controllerId,
-      prompt: `Choose targets for ${trigger.sourceName} — ${ability.description ?? ''}`,
+      prompt: `Choose targets for ${trigger.sourceName} — ${announcedDescription(ability.description ?? '', modeLabel)}`,
       options: menus.map((menu) => ({
         type: 'chooseTargets',
         description: `Targets for ${trigger.sourceName}`,
@@ -1169,9 +1170,7 @@ function* pushTriggerOnStack(ctx: GameContext, trigger: PendingTrigger): GameGen
   const sourceTransformations =
     transformingSource === undefined ? undefined : (transformingSource.transformations ?? 0);
   // The announced mode is public (CR 700.2b) — name it on the stack, where every player sees it.
-  const description =
-    (ability.description ?? trigger.sourceName) +
-    (modeLabel === undefined ? '' : ` [mode: ${modeLabel}]`);
+  const description = announcedDescription(ability.description ?? trigger.sourceName, modeLabel);
   const stackEntry: EngineStackObject = {
     id,
     sourceId: trigger.sourceObjectId ?? trigger.sourceCardId,

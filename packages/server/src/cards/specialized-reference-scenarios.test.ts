@@ -121,7 +121,7 @@ describe('pinned Madame Null real Lab event identity and life-payment scenarios'
         );
         if (pay) {
           choices++;
-          expect(pay.description).toBe('Pay 2 life and add 2 counter(s)');
+          expect(pay.description).toBe('Pay 2 life and add 2 counters');
         }
         const action =
           castAction ||

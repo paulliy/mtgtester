@@ -272,7 +272,7 @@ async function verifyOptionalLife(
   const pass = page.getByRole('button', { name: 'Pass priority', exact: true });
   const passAnyway = page.getByRole('button', { name: 'Pass anyway', exact: true });
   const over = page.getByText(/game over/i).first();
-  const pay = page.getByRole('button', { name: 'Pay 2 life and add 2 counter(s)', exact: true });
+  const pay = page.getByRole('button', { name: 'Pay 2 life and add 2 counters', exact: true });
   let responded = false;
   let choices = 0;
   let originalId: string | undefined;
@@ -281,7 +281,7 @@ async function verifyOptionalLife(
       .poll(
         async () =>
           (await over.isVisible()) ||
-          (offeredDescriptions.includes('Pay 2 life and add 2 counter(s)') &&
+          (offeredDescriptions.includes('Pay 2 life and add 2 counters') &&
             (await pay.isVisible())) ||
           (offeredTypes.includes('pass') && (await pass.isVisible())),
       )
@@ -314,7 +314,7 @@ async function verifyOptionalLife(
       continue;
     }
     const before = requestId;
-    if (offeredDescriptions.includes('Pay 2 life and add 2 counter(s)')) {
+    if (offeredDescriptions.includes('Pay 2 life and add 2 counters')) {
       choices++;
       await (decline ? page.getByRole('button', { name: 'Decline', exact: true }) : pay).click();
     } else {

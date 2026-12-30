@@ -6,6 +6,7 @@
  * whose illegality could fizzle it.
  */
 
+import { announcedDescription } from '../src/actions/ability-modes';
 import { describe, expect, it } from 'vitest';
 import { applyPriorityAction } from '../src/actions/apply';
 import { computePriorityOptions, type PriorityActionPayload } from '../src/actions/legal';
@@ -84,6 +85,34 @@ function enter(ctx: GameContext, card: ReturnType<typeof oracle>): void {
 const isModeChoice = (d: PendingDecision) => d.options.some((o) => o.type === 'chooseModes');
 const isTargetChoice = (d: PendingDecision) => d.decisionType === 'chooseTargets';
 
+describe('what an announced modal ability is called', () => {
+  it.each([
+    [
+      'When Momo leaves the battlefield, choose one —\n• Create a Food token.\n• Scry 2.',
+      'Scry 2',
+      'When Momo leaves the battlefield: Scry 2.',
+    ],
+    ['{T}: Choose one —\n• Surveil 2.\n• You gain 2 life.', 'Surveil 2', '{T}: Surveil 2.'],
+    [
+      'When this creature enters, choose one or both —\n• Heckle — Tap target creature.\n• Hero Worship — Untap target creature.',
+      'Heckle — Tap target creature',
+      'When this creature enters: Heckle — Tap target creature.',
+    ],
+    [
+      'Remove a charge counter: use a mode',
+      'You gain 2 life',
+      'Remove a charge counter: use a mode [mode: You gain 2 life]',
+    ],
+    [
+      'When this creature enters, draw a card.',
+      undefined,
+      'When this creature enters, draw a card.',
+    ],
+  ])('%s', (text, mode, expected) => {
+    expect(announcedDescription(text, mode)).toBe(expected);
+  });
+});
+
 describe('modal triggered abilities choose the mode as they go on the stack (CR 603.3c)', () => {
   it('asks for the mode before any target, and announces only the chosen mode’s targets', () => {
     const ctx = pod('modal-trigger-order');
@@ -109,7 +138,7 @@ describe('modal triggered abilities choose the mode as they go on the stack (CR 
     expect(order).toEqual(['mode', 'target']);
     const top = ctx.state.stack.at(-1);
     expect(top?.ability?.modes).toBeUndefined();
-    expect(top?.description).toMatch(/\[mode: Target creature gets \+2\/\+2/);
+    expect(top?.description).toMatch(/(?:\[mode|): Target creature gets \+2\/\+2/);
     expect(top?.targets).toEqual([ally.id]);
 
     const { decisions } = pump(resolveTopOfStack(ctx));
@@ -161,7 +190,7 @@ describe('modal triggered abilities choose the mode as they go on the stack (CR 
     const { decisions } = pump(priorityCheckpoint(ctx));
     expect(decisions).toHaveLength(0);
     expect(ctx.state.eventLog.some((e) => e.type === 'triggerRemovedNoTargets')).toBe(false);
-    expect(ctx.state.stack.at(-1)?.description).toMatch(/\[mode: You gain 3 life\]/);
+    expect(ctx.state.stack.at(-1)?.description).toMatch(/You gain 3 life[.\]]$/);
 
     pump(resolveTopOfStack(ctx));
     expect(ctx.state.players[0]!.life).toBe(lifeBefore + 3);
@@ -218,7 +247,7 @@ describe('modal activated abilities choose the mode as part of activation (CR 60
     expect(jitte.counters['charge']).toBe(1);
     const top = ctx.state.stack.at(-1);
     expect(top?.ability?.modes).toBeUndefined();
-    expect(top?.description).toMatch(/\[mode: Target creature gets -1\/-1/);
+    expect(top?.description).toMatch(/(?:\[mode|): Target creature gets -1\/-1/);
 
     const { decisions } = pump(resolveTopOfStack(ctx));
     expect(decisions.some(isModeChoice)).toBe(false);
