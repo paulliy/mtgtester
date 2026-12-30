@@ -1,0 +1,87 @@
+{
+  "schemaVersion": 1,
+  "card": "Expand the Sphere",
+  "supportCards": [
+    {
+      "name": "Scenario Bear",
+      "typeLine": "Creature — Bear",
+      "manaCost": "{G}",
+      "power": "2",
+      "toughness": "2"
+    },
+    {
+      "name": "Scenario Ogre",
+      "typeLine": "Creature — Ogre",
+      "manaCost": "{2}{R}",
+      "power": "3",
+      "toughness": "3"
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "expand-the-sphere-one-short",
+      "title": "Expand the Sphere: proliferate for the difference",
+      "clauses": [1],
+      "instructions": [
+        "Cast Expand the Sphere. Only Forest is a land among the top six, so proliferate Scenario Bear once."
+      ],
+      "expectedOutcome": "Forest enters tapped, and Scenario Bear goes from one +1/+1 counter to two.",
+      "seats": {
+        "P1": {
+          "hand": ["Expand the Sphere"],
+          "battlefield": [
+            "Forest",
+            "Forest",
+            "Forest",
+            "Forest",
+            {
+              "card": "Scenario Bear",
+              "counters": {
+                "+1/+1": 1
+              }
+            }
+          ],
+          "libraryTop": [
+            "Plains",
+            "Scenario Ogre",
+            "Scenario Ogre",
+            "Scenario Ogre",
+            "Scenario Ogre",
+            "Scenario Ogre"
+          ]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/^Cast Expand the Sphere/"
+        },
+        {
+          "player": "P1",
+          "choose": "/Plains/"
+        },
+        {
+          "player": "P1",
+          "choose": "Proliferate Scenario Bear"
+        }
+      ],
+      "expect": [
+        {
+          "stats": {
+            "card": "Scenario Bear",
+            "power": 4,
+            "toughness": 4,
+            "player": "P1"
+          }
+        },
+        {
+          "tapped": {
+            "card": "Plains",
+            "player": "P1",
+            "equals": true
+          }
+        }
+      ]
+    }
+  ]
+}

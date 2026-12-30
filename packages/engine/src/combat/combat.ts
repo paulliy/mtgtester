@@ -2394,7 +2394,7 @@ function applyBlockDeclaration(
     queueTriggersForEvent(
       ctx,
       'blockedByCreature',
-      blockers.map((blocker) => ({ permanent: attacker, blocker })),
+      blockers.map((blocker) => ({ permanent: attacker, blockedObjectId: blocker.id })),
     );
     queueRingBlockedTriggers(ctx, attacker, blockers);
   }

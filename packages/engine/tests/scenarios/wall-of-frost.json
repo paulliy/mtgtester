@@ -1,0 +1,64 @@
+{
+  "schemaVersion": 1,
+  "card": "Wall of Frost",
+  "supportCards": [
+    {
+      "name": "Scenario Ogre",
+      "typeLine": "Creature — Ogre",
+      "manaCost": "{2}{R}",
+      "power": "3",
+      "toughness": "3"
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "wall-of-frost-blocked-stays-tapped",
+      "title": "Wall of Frost: the creature it blocked",
+      "clauses": [2],
+      "instructions": ["On P2's turn, P2 attacks P1 with Scenario Ogre. Block with Wall of Frost."],
+      "expectedOutcome": "Scenario Ogre stays tapped through P2's next untap step.",
+      "turn": {
+        "player": "P2"
+      },
+      "continue": {
+        "throughCombat": true,
+        "throughUpkeeps": 4
+      },
+      "seats": {
+        "P1": {
+          "battlefield": ["Wall of Frost"]
+        },
+        "P2": {
+          "battlefield": ["Scenario Ogre"]
+        }
+      },
+      "script": [
+        {
+          "player": "P2",
+          "choose": "Declare attackers",
+          "targets": ["P1"]
+        },
+        {
+          "player": "P1",
+          "choose": "Declare blockers",
+          "targets": ["Scenario Ogre"]
+        }
+      ],
+      "expect": [
+        {
+          "tapped": {
+            "card": "Scenario Ogre",
+            "player": "P2",
+            "equals": true
+          }
+        },
+        {
+          "life": {
+            "player": "P1",
+            "equals": 40
+          }
+        }
+      ]
+    }
+  ]
+}

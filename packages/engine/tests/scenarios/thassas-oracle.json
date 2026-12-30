@@ -1,0 +1,51 @@
+{
+  "schemaVersion": 1,
+  "card": "Thassa's Oracle",
+  "supportCards": [
+    {
+      "name": "Scenario Study",
+      "typeLine": "Instant",
+      "manaCost": "{1}",
+      "oracleText": "Draw a card."
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "thassas-oracle-devotion-dig",
+      "title": "Thassa's Oracle: look at devotion many",
+      "clauses": [1],
+      "instructions": ["Cast Thassa's Oracle (devotion 2). Put Plains on top of your library."],
+      "expectedOutcome": "Plains is on top and Island goes to the bottom.",
+      "seats": {
+        "P1": {
+          "hand": ["Thassa's Oracle", "Scenario Study"],
+          "battlefield": ["Island", "Island", "Island"],
+          "libraryTop": ["Swamp", "Plains", "Mountain"]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/^Cast Thassa's Oracle/"
+        },
+        {
+          "player": "P1",
+          "choose": "/Plains/"
+        },
+        {
+          "player": "P1",
+          "choose": "/^Cast Scenario Study/"
+        }
+      ],
+      "expect": [
+        {
+          "zone": {
+            "player": "P1",
+            "zone": "hand",
+            "has": ["Plains"]
+          }
+        }
+      ]
+    }
+  ]
+}

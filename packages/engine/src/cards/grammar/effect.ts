@@ -125,6 +125,7 @@ import {
 import { parseEventFormSentence, parseMillBlock } from './event-forms';
 import { parseCopyForm } from './copy-forms';
 import { ASKS_BY_ITSELF_RE, parseRepeatSentence } from './repeat-forms';
+import { CHOICE_IS_DECLINE_RE, parseTotalSentence } from './total-forms';
 import { parseGroupTargets, parseMomentSentence, parseTurnabout } from './moment-forms';
 import { parseForageBlock, parseSacrificeForPowerBlock, parseShareSentence } from './share-forms';
 import { parseGroupSentence } from './group-forms';
@@ -6997,6 +6998,13 @@ export function parseTriggerLine(line: string, card: OracleCard): Ability[] | nu
       right: { kind: 'const', n: Number(/\d+/.exec(iff[1]!)![0]) },
     };
     body = iff[2] as string;
+  } else if (
+    iff !== null &&
+    iff[1] === "it's the first time +1/+1 counters have been put on that permanent this turn" &&
+    heads.every((head) => head.when === 'countersPut' && head.counter === '+1/+1')
+  ) {
+    heads = heads.map((head) => ({ ...head, firstTimeThisTurn: true }) as TriggerHead);
+    body = iff[2] as string;
   } else if (iff !== null) {
     const event = parseEventCondition(iff[1] as string, heads, card);
     const parsed = event?.condition ?? parseConditionClause(iff[1] as string, card);
@@ -7258,7 +7266,9 @@ export function parseTriggerLine(line: string, card: OracleCard): Ability[] | nu
     paidX === null &&
     paidLife === null &&
     body.startsWith('you may ') &&
-    !RUMMAGE_RE.test(body) &&
+    // "Do this only once each turn" counts a yes, so there the discard is asked for first.
+    (doOnceEachTurn || !RUMMAGE_RE.test(body)) &&
+    !CHOICE_IS_DECLINE_RE.test(body) &&
     // Its "if you don't" also answers for a declined cast (Kellan, the Kid).
     !/^you may cast [^;]+; if you don't, /.test(body) &&
     !ASKS_BY_ITSELF_RE.test(body) &&
@@ -7270,6 +7280,7 @@ export function parseTriggerLine(line: string, card: OracleCard): Ability[] | nu
       .replace(/^this (creature|artifact|enchantment|land|permanent)\b/, '~')
       .replace(/^(~|it|this [a-z]+) deal\b/, '$1 deals')
       .replace(/^(~|it) become\b/, '$1 becomes')
+      .replace(/^(~|it) connive\b/, '$1 connives')
       // "you may have that player lose 1 life" (Suture Priest): the player verb in its
       // third-person form, the same instruction made optional (CR 603.5).
       .replace(
@@ -7592,7 +7603,8 @@ export function parseTriggerLine(line: string, card: OracleCard): Ability[] | nu
 
 /** Whether the head's object is the creature dealt the damage, not the card itself. */
 const namesDamagedCreature = (head: TriggerHead): boolean =>
-  'objectIsDamaged' in head && head.objectIsDamaged === true;
+  ('objectIsDamaged' in head && head.objectIsDamaged === true) ||
+  ('objectIsOpposing' in head && head.objectIsOpposing === true);
 
 /**
  * A trigger's body is read in lower case; the modes a player picks from keep the printed
@@ -7744,6 +7756,14 @@ export function parseEffectSentence(
     (text, more) => parseEffectSentence(text, args[1], args[2], { ...args[3], ...more }),
   );
   if (repeated !== null) return repeated;
+  const totalled = parseTotalSentence(
+    args[0].toLowerCase().replace(/’/g, "'").replace(/\.$/, ''),
+    args[1],
+    args[2],
+    args[3] ?? {},
+    (text, more) => parseEffectSentence(text, args[1], args[2], { ...args[3], ...more }),
+  );
+  if (totalled !== null) return totalled;
   // A merged "A. If C, B instead." is read as that choice or not at all.
   if (/; if [^,]+, instead /i.test(args[0]))
     return parseInsteadSentence(

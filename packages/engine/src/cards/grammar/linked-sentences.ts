@@ -24,6 +24,7 @@ import { mergeEventForms } from './event-forms';
 import { mergeCopyForms } from './copy-forms';
 import { mergeMomentForms } from './moment-forms';
 import { mergeRepeatForms } from './repeat-forms';
+import { mergeTotalForms } from './total-forms';
 import { mergeShareForms } from './share-forms';
 import { mergeGroupForms } from './group-forms';
 import { mergePileForms } from './pile-forms';
@@ -385,6 +386,7 @@ export function mergeLinkedSentences(text: string, fragments: Fragments): string
     mergeCopyForms,
     mergeMomentForms,
     mergeRepeatForms,
+    mergeTotalForms,
   ];
   return mergeInsteadParagraph(text, fragments)
     .split('\n')
