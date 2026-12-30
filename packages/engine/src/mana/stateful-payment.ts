@@ -433,6 +433,9 @@ function converterPrice(costs: readonly AbilityCost[] | undefined): number | nul
   return totalPips(cost) === cost.generic ? cost.generic : null;
 }
 
+/** The states one retry for a payment with fewer sacrifices may spend (`withFewerSacrifices`). */
+const FEWER_SACRIFICES_STATES = 32;
+
 /** Costs the search pays by replaying the activation on a copy of the game. */
 const REPLAYED_COST_KINDS: ReadonlySet<AbilityCost['kind']> = new Set<AbilityCost['kind']>([
   'tap',
@@ -537,6 +540,20 @@ export function searchPayment(
   let withSacrifice = false;
   /** Third phase: tapOther sources join the final payment (see `tapOtherSource`). */
   let withTapOther = false;
+  /** The states this search may spend; `withFewerSacrifices` lowers it. */
+  let stateBudget = bounds.states;
+  /** The most activations of one sacrifice source on offer (see `withFewerSacrifices`). */
+  let sacrificeCap = Infinity;
+  const capped = (list: readonly ManaSource[]): readonly ManaSource[] => {
+    if (sacrificeCap === Infinity) return list;
+    const offered = new Map<string, number>();
+    return list.filter((source) => {
+      if (!sacrificeSource(source)) return true;
+      const count = (offered.get(source.cardId) ?? 0) + 1;
+      offered.set(source.cardId, count);
+      return count <= sacrificeCap;
+    });
+  };
   /** A source a later phase leaves to the final payment instead of replaying. */
   const leftToFinal = (source: ManaSource): boolean =>
     (withSacrifice && sacrificeSource(source)) || (withTapOther && tapOtherSource(source));
@@ -1028,7 +1045,7 @@ export function searchPayment(
   const visit = (snapshot: GameContext): PaymentPlan | null => {
     countWork('manaPlannerStates');
     const payer = snapshot.state.players.find((p) => p.id === player.id)!;
-    const availableSources = sourcesFor(snapshot, payer);
+    const availableSources = capped(sourcesFor(snapshot, payer));
     if (
       (lifeReserved === 0 ||
         (!playerLifeLocked(snapshot, payer.id) && payer.life >= lifeReserved)) &&
@@ -1206,7 +1223,7 @@ export function searchPayment(
         return null;
       }
     }
-    if (++states > bounds.states) {
+    if (++states > stateBudget) {
       if (provablyImpossible()) throw rootImpossible;
       unsupported('mana activation state budget exceeded');
     }
@@ -1688,6 +1705,36 @@ export function searchPayment(
         (sacrificeBound && sacrificeSource(source)) || (tapOtherBound && tapOtherSource(source)),
     );
   };
+  /**
+   * `found`, or a payment that gives up fewer permanents. The second phase tries the final payment
+   * after each replayed source and takes the first that balances, so an Ashnod's Altar paid {7}{U}
+   * with four Islands and two creatures while two more Islands stood untapped. Offering fewer
+   * activations of each sacrifice source finds the better payment, or fails at the capacity bound.
+   * Whatever a retry fails on, `found` is still a legal payment, so a small budget is enough.
+   */
+  const withFewerSacrifices = (found: PaymentPlan): PaymentPlan => {
+    const count = (plan: PaymentPlan): number => plan.tapSources.filter(sacrificeSource).length;
+    let best = found;
+    stateBudget = Math.min(bounds.states, FEWER_SACRIFICES_STATES);
+    for (let most = count(best) - 1; most > 0; most = count(best) - 1) {
+      sacrificeCap = most;
+      sources.length = 0;
+      produced.length = 0;
+      orders.length = 0;
+      let plan: PaymentPlan | null;
+      try {
+        plan = laterPhase(() => {});
+      } catch (error) {
+        if (!(error instanceof UnmodeledCardError)) throw error;
+        break;
+      }
+      if (plan === null || count(plan) > most) break;
+      best = plan;
+    }
+    sacrificeCap = Infinity;
+    stateBudget = bounds.states;
+    return best;
+  };
   let result: PaymentPlan | null;
   try {
     result = attemptOrImpossible();
@@ -1710,6 +1757,7 @@ export function searchPayment(
     result = laterPhase(() => {
       withSacrifice = true;
     });
+    if (result !== null) result = withFewerSacrifices(result);
   }
   // A cast that needs "tap an untapped creature you control" (a tapOther source) is solved the same
   // way, by a third search that leaves those sources to the final payment too. It comes last, after

@@ -1385,9 +1385,10 @@ describe('sacrifice mana sources', () => {
     const before = engineWork();
     // Six Islands make six, so the Altar has to join in.
     const outcome = search(ctx, parseManaCost('{7}{U}').cost!, true);
-    expect(names(ctx, outcome)).toContain("Ashnod's Altar");
+    // One creature is enough, so the other stays.
+    expect(names(ctx, outcome).filter((name) => name === "Ashnod's Altar")).toHaveLength(1);
     // It was 64 states and more: every set of the Islands, then the answer.
-    expect(engineWorkSince(before).manaPlannerStates).toBeLessThan(20);
+    expect(engineWorkSince(before).manaPlannerStates).toBeLessThan(40);
     expect(search(ctx, parseManaCost('{10}{U}').cost!, true)).toEqual({ plan: null });
   });
   const names = (ctx: GameContext, outcome: Outcome): string[] =>
