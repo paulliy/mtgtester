@@ -1,0 +1,87 @@
+{
+  "schemaVersion": 1,
+  "card": "Baba Lysaga, Night Witch",
+  "supportCards": [
+    {
+      "name": "Scenario Trinket",
+      "typeLine": "Artifact",
+      "manaCost": "{1}",
+      "oracleText": ""
+    },
+    {
+      "name": "Scenario Bear",
+      "typeLine": "Creature — Bear",
+      "manaCost": "{1}",
+      "oracleText": "",
+      "power": "2",
+      "toughness": "2"
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "baba-lysaga-three-types",
+      "title": "Baba Lysaga: three kinds of offerings",
+      "clauses": [1],
+      "instructions": [
+        "Activate Baba Lysaga, sacrificing Scenario Trinket, Scenario Bear and Forest."
+      ],
+      "expectedOutcome": "Each opponent is at 37 life, you’re at 43, and you drew three cards.",
+      "seats": {
+        "P1": {
+          "battlefield": [
+            "Baba Lysaga, Night Witch",
+            "Scenario Trinket",
+            "Scenario Bear",
+            "Forest"
+          ],
+          "libraryTop": ["Island", "Swamp", "Plains"]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/X=3/"
+        },
+        {
+          "player": "P1",
+          "choose": "/^Sacrifice Scenario Trinket/"
+        },
+        {
+          "player": "P1",
+          "choose": "/^Sacrifice Scenario Bear/"
+        },
+        {
+          "player": "P1",
+          "choose": "/^Sacrifice Forest/"
+        }
+      ],
+      "expect": [
+        {
+          "life": {
+            "player": "P2",
+            "equals": 37
+          }
+        },
+        {
+          "life": {
+            "player": "P4",
+            "equals": 37
+          }
+        },
+        {
+          "life": {
+            "player": "P1",
+            "equals": 43
+          }
+        },
+        {
+          "zone": {
+            "player": "P1",
+            "zone": "hand",
+            "has": ["Island", "Swamp", "Plains"]
+          }
+        }
+      ]
+    }
+  ]
+}

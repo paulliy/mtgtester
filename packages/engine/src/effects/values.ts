@@ -520,6 +520,8 @@ export function evaluateValueIn(ctx: GameContext, value: Value, scope: ValueScop
       return scopeFact(scope, 'sacrificedManaValue');
     case 'sacrificedLegendary':
       return scopeFact(scope, 'sacrificedLegendary');
+    case 'sacrificedCardTypes':
+      return scopeFact(scope, 'sacrificedCardTypes');
     case 'countersOnSelf': {
       const facts = sourceObjectFacts(ctx, scope);
       return facts === undefined ? 0 : counterCount(facts.counters, value.counter);
@@ -732,9 +734,11 @@ export function evaluateValueIn(ctx: GameContext, value: Value, scope: ValueScop
       ).length;
     }
     case 'totalLifeLostThisTurn':
-      return (
-        value.who === 'opponents' ? opponentsOf(ctx, scope.controllerId) : ctx.state.players
-      ).reduce((sum, player) => sum + (ctx.state.lifeLostThisTurn[player.id] ?? 0), 0);
+      return Object.entries(ctx.state.lifeLostThisTurn).reduce(
+        (sum, [player, lost]) =>
+          value.who === 'opponents' && player === scope.controllerId ? sum : sum + lost,
+        0,
+      );
     case 'cardsInTargetHand': {
       const targetId = typeof value.target === 'number' ? scope.targets?.[value.target] : undefined;
       return ctx.state.players.find((player) => player.id === targetId)?.hand.length ?? 0;

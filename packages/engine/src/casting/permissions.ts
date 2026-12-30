@@ -1,13 +1,15 @@
 import type { PlayerId } from '@mtg/shared';
 import { evaluateCondition } from '../cards/condition';
-import type { AlternativeCast } from '../cards/ability';
+import type { AbilityCost, AlternativeCast } from '../cards/ability';
+import { allOf, ofType, powerAtLeast } from '../cards/selector';
 import type { CardDefinition } from '../cards/definition';
 import type { ParsedManaCost } from '../mana/cost';
-import { subtractGeneric } from '../mana/cost';
+import { manaCostTextOf, subtractGeneric } from '../mana/cost';
+import { grantedSpellKeywords, spellCandidate, type SpellBeingCast } from '../state/queries';
 import { evaluateValueIn } from '../effects/values';
 import { retraceCast } from '../cards/grammar/zone-grants';
 import type { EngineCardObject, EnginePlayerState, GameContext } from '../state/types';
-import { grantedGraveyardCast } from '../state/zone-grants';
+import { grantedGraveyardCast, grantedWarpCosts } from '../state/zone-grants';
 
 /** CR 903.8: ordinary command-zone casting permission belongs to the designated owner. */
 export function mayCastCommanderFromCommand(
@@ -49,10 +51,54 @@ export function castsItselfFromExile(card: EngineCardObject, def: CardDefinition
 }
 
 /**
- * A graveyard card's definition with the ways to cast it that effects give it there: flashback,
- * then retrace for a card a static gives it to (Deeproot Historian; CR 702.81a).
+ * A card's definition with the ways to cast it that effects give it where it is: flashback and
+ * retrace in a graveyard, warp in a hand (Tannuk), and prowl anywhere (Hunting Velociraptor).
  */
-export function withGrantedGraveyardCasts(
+export function withGrantedCasts(
+  ctx: GameContext,
+  card: EngineCardObject,
+  def: CardDefinition,
+  casterId: PlayerId,
+): CardDefinition {
+  if (card.zone === 'graveyard') return withGrantedGraveyardCasts(ctx, card, def);
+  if (def.types.includes('Land')) return def;
+  const granted: AlternativeCast[] = [
+    ...(card.zone === 'hand' ? grantedWarpCosts(ctx, card) : []).map((manaCost) => ({
+      kind: 'nonMana' as const,
+      from: 'hand' as const,
+      manaCost,
+      mechanic: 'warp' as const,
+      description: `Warp ${manaCostTextOf(manaCost)}`,
+    })),
+    ...grantedSpellKeywords(ctx, casterId, { def, cardId: card.cardId }).flatMap((grant) =>
+      grant.ability === 'prowl' && prowled(ctx, casterId, def)
+        ? [
+            {
+              kind: 'nonMana' as const,
+              manaCost: grant.cost,
+              mechanic: 'prowl' as const,
+              description: `Prowl ${manaCostTextOf(grant.cost)}`,
+            },
+          ]
+        : [],
+    ),
+  ];
+  if (granted.length === 0) return def;
+  return { ...def, alternativeCasts: [...(def.alternativeCasts ?? []), ...granted] };
+}
+
+/**
+ * Prowl's condition (CR 702.76a): a source its caster controlled, with any of the spell's creature
+ * types as it dealt the damage, dealt combat damage to a player this turn.
+ */
+function prowled(ctx: GameContext, casterId: PlayerId, def: CardDefinition): boolean {
+  const types = ctx.state.turnHistory?.combatDamageCreatureTypes?.[casterId] ?? [];
+  if (types.length === 0) return false;
+  return spellCandidate(ctx, casterId, def, '').subtypes.some((type) => types.includes(type));
+}
+
+/** Flashback, then retrace for a card a static gives it to (Deeproot Historian; CR 702.81a). */
+function withGrantedGraveyardCasts(
   ctx: GameContext,
   card: EngineCardObject,
   def: CardDefinition,
@@ -173,4 +219,28 @@ export function alternativeManaCost(
   if (discount === undefined) return manaCost;
   const amount = evaluateValueIn(ctx, discount, { controllerId: playerId, sourceCardId: cardId });
   return subtractGeneric(manaCost, Math.max(0, amount));
+}
+
+/**
+ * What each casualty ability statics give `spell` asks for (CR 702.153a): "As an additional cost to
+ * cast this spell, you may sacrifice a creature with power N or greater." The lowest N comes first,
+ * so paying some of them is paying the easiest ones.
+ */
+export function casualtyCosts(
+  ctx: GameContext,
+  casterId: PlayerId,
+  spell: SpellBeingCast,
+): AbilityCost[] {
+  return grantedSpellKeywords(ctx, casterId, spell)
+    .flatMap((grant) => (grant.ability === 'casualty' ? [grant.power] : []))
+    .sort((a, b) => a - b)
+    .map((power) => ({
+      kind: 'sacrificeOther',
+      selector: allOf(ofType('Creature'), powerAtLeast(power)),
+      allowSelf: true,
+    }));
+}
+
+export function casualtyLabel(paid: number): string {
+  return paid === 1 ? 'casualty' : `casualty paid ${paid} times`;
 }

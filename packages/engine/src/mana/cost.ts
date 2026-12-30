@@ -44,6 +44,11 @@ export interface ParsedManaCost {
   phyrexian?: Color[];
   /** Number of {S} pips, each payable with one mana of any type from a snow source (CR 107.4h). */
   snow?: number;
+  /**
+   * Trinisphere on a cost with Phyrexian pips: the mana this must still come to once the pips
+   * paid with life are taken out, topped up with generic mana.
+   */
+  minimumMana?: number;
   /** Internal casting permission: colored pips may be paid with mana of any color. */
   spendAsAnyColor?: true;
   /** "Spend only mana produced by creatures to cast this spell" (Myr Superion). */
@@ -148,6 +153,36 @@ export function subtractColored(cost: ParsedManaCost, reduction: ParsedManaCost)
   return {
     ...cost,
     colored: newColored,
+  };
+}
+
+/**
+ * A cost reduced by a whole mana cost (CR 118.7): colored and colorless mana takes off mana of its
+ * own type first, and any excess takes off generic mana. A hybrid or Phyrexian symbol in `by` takes
+ * off one of its colors if the cost still has it (CR 118.7d, the player's best choice).
+ */
+export function subtractManaCost(cost: ParsedManaCost, by: ParsedManaCost): ParsedManaCost {
+  const colored = { ...cost.colored };
+  let generic = by.generic;
+  for (const color of ALL_COLORS) {
+    const taken = Math.min(colored[color], by.colored[color]);
+    colored[color] -= taken;
+    generic += by.colored[color] - taken;
+  }
+  const colorless = Math.min(cost.colorless, by.colorless);
+  generic += by.colorless - colorless;
+  for (const symbol of [...(by.hybrid ?? []), ...(by.phyrexian ?? []).map((color) => [color])]) {
+    const color = ALL_COLORS.find(
+      (c) => (symbol as readonly string[]).includes(c) && colored[c] > 0,
+    );
+    if (color === undefined) generic += 1;
+    else colored[color] -= 1;
+  }
+  return {
+    ...cost,
+    colored,
+    colorless: cost.colorless - colorless,
+    generic: Math.max(0, cost.generic - generic),
   };
 }
 
@@ -622,6 +657,10 @@ function planPaymentWith(
           colored,
         };
         delete resolvedCost.phyrexian;
+        if (resolvedCost.minimumMana !== undefined) {
+          resolvedCost.generic += Math.max(0, resolvedCost.minimumMana - totalPips(resolvedCost));
+          delete resolvedCost.minimumMana;
+        }
         const plan = planPaymentWith(
           resolvedCost,
           poolEntries,

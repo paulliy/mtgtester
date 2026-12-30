@@ -31,6 +31,7 @@ export type ScopeField =
   | 'sacrificedToughness'
   | 'sacrificedManaValue'
   | 'sacrificedLegendary'
+  | 'sacrificedCardTypes'
   | 'costObject';
 
 /** The scope field each `Value` kind reads, or null for a kind that reads only the board. */
@@ -103,6 +104,7 @@ export const VALUE_SCOPE_NEEDS: Record<Value['kind'], ScopeField | null> = {
   sacrificedToughness: 'sacrificedToughness',
   sacrificedManaValue: 'sacrificedManaValue',
   sacrificedLegendary: 'sacrificedLegendary',
+  sacrificedCardTypes: 'sacrificedCardTypes',
   countersOnSelf: null,
   allCountersOnSelf: null,
   countersOnTarget: null,

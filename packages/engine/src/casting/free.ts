@@ -18,15 +18,18 @@ import type { AbilityCost } from '../cards/ability';
 import type { GameGen } from '../decisions';
 import { addGeneric, manaCostTextOf, subtractColored, subtractGeneric } from '../mana/cost';
 import type { ParsedManaCost } from '../mana/cost';
+import { withX } from '../mana/cost';
 import { planSpellPayment } from '../mana/spell-payment';
 import {
   getDefByOracleId,
   castingSpellsBlockedFor,
+  raisedToMinimum,
   spellCostIncreaseFor,
   targetingFromDefinition,
 } from '../state/queries';
 import type { EngineCardObject, GameContext } from '../state/types';
 import { castSpell } from './cast';
+import { casualtyCosts, casualtyLabel } from './permissions';
 import { evaluateCondition } from '../cards/condition';
 import { selectedSpellDefinition } from '../cards/spell-faces';
 import type { CardDefinition } from '../cards/definition';
@@ -42,6 +45,8 @@ interface FreeCastSelection {
   optionalCostCount: number;
   /** The "<A> or <B>" additional cost paid (CR 601.2b), when the spell has one. */
   additionalCostChoice?: number;
+  /** How many casualty costs are paid (CR 702.153a). */
+  casualtyPaid: number;
   targets: Map<number, ObjectId>;
 }
 
@@ -160,7 +165,17 @@ function legalFreeCastSelections(
       const choiceIndexes: Array<number | undefined> = definition.spellAdditionalCostChoices?.map(
         (_, index) => index,
       ) ?? [undefined];
-      for (const additionalCostChoice of choiceIndexes)
+      const casualties = casualtyCosts(preview, controllerId, {
+        def: definition,
+        cardId: card.cardId,
+      });
+      const announcements = choiceIndexes.flatMap((additionalCostChoice) =>
+        [0, ...casualties.keys()].map((_, casualtyPaid) => ({
+          additionalCostChoice,
+          casualtyPaid,
+        })),
+      );
+      for (const { additionalCostChoice, casualtyPaid } of announcements)
         for (
           let optionalCostCount = 0;
           optionalCostCount <=
@@ -177,6 +192,7 @@ function legalFreeCastSelections(
           ];
           for (let i = 0; i < optionalCostCount; i++)
             costs.push({ kind: 'mana', cost: optional!.cost });
+          costs.push(...casualties.slice(0, casualtyPaid));
           const commanderTax =
             card.zone === 'command' ? 2 * (previewPlayer.commanderCastCount[card.cardId] ?? 0) : 0;
           const manaAt = (chosen: readonly ObjectId[]): ParsedManaCost => {
@@ -189,9 +205,12 @@ function legalFreeCastSelections(
                 }) +
                 targetingCostIncreaseFor(preview, controllerId, chosen),
             );
-            return subtractGeneric(
-              reduction.colored === undefined ? total : subtractColored(total, reduction.colored),
-              reduction.generic,
+            return raisedToMinimum(
+              preview,
+              subtractGeneric(
+                reduction.colored === undefined ? total : subtractColored(total, reduction.colored),
+                reduction.generic,
+              ),
             );
           };
           for (const targets of targetAssignments) {
@@ -234,6 +253,7 @@ function legalFreeCastSelections(
                 ...variant,
                 ...(modes === undefined ? {} : { modes }),
                 optionalCostCount,
+                casualtyPaid,
                 ...(additionalCostChoice === undefined ? {} : { additionalCostChoice }),
                 targets,
               });
@@ -279,8 +299,36 @@ function freeCastXChoices(
   controllerId: PlayerId,
   selection: FreeCastSelection,
   lifeCost: number,
+  manaInstead: ParsedManaCost | undefined,
 ): number[] {
   const definition = selection.definition;
+  // An {X} in the cost paid instead (a miracle cost made from the mana cost) is announced too.
+  if ((manaInstead?.x ?? 0) > 0) {
+    const affordable = [0];
+    for (let x = 1; ; x++) {
+      const same = legalFreeCastSelections(
+        ctx,
+        card,
+        controllerId,
+        Infinity,
+        lifeCost,
+        undefined,
+        withX(manaInstead!, x),
+      ).some(
+        (other) =>
+          other.definition.name === definition.name &&
+          other.alternativeCast === selection.alternativeCast &&
+          other.altIndex === selection.altIndex &&
+          other.optionalCostCount === selection.optionalCostCount &&
+          other.casualtyPaid === selection.casualtyPaid &&
+          other.additionalCostChoice === selection.additionalCostChoice &&
+          other.modes?.join() === selection.modes?.join() &&
+          [...selection.targets].every(([slot, id]) => other.targets.get(slot) === id),
+      );
+      if (!same) return affordable;
+      affordable.push(x);
+    }
+  }
   if (definition.announcesX !== true || definition.manaCost?.x !== undefined) return [0];
   const player = ctx.state.players.find((candidate) => candidate.id === controllerId)!;
   const costs: AbilityCost[] = [
@@ -359,7 +407,8 @@ export function* resolveFreeCard(
           : ` — ${selection.definition.optionalAdditionalCost?.mechanic} ${selection.optionalCostCount}`) +
         (selection.additionalCostChoice === undefined
           ? ''
-          : ` — ${selection.definition.spellAdditionalCostChoices?.[selection.additionalCostChoice]?.description}`),
+          : ` — ${selection.definition.spellAdditionalCostChoices?.[selection.additionalCostChoice]?.description}`) +
+        (selection.casualtyPaid === 0 ? '' : ` — ${casualtyLabel(selection.casualtyPaid)}`),
       ...(selection.targets.size === 0
         ? {}
         : { targets: [...selection.targets].map(([slot, id]) => ({ slot, options: [id] })) }),
@@ -374,7 +423,7 @@ export function* resolveFreeCard(
     throw new Error('invalid free-cast target response');
   }
   const player = ctx.state.players.find((candidate) => candidate.id === controllerId)!;
-  const xChoices = freeCastXChoices(ctx, card, controllerId, selection, lifeCost);
+  const xChoices = freeCastXChoices(ctx, card, controllerId, selection, lifeCost, manaInstead);
   let x = 0;
   if (xChoices.length > 1 || (xChoices[0] ?? 0) > 0) {
     const choice = yield {
@@ -411,6 +460,7 @@ export function* resolveFreeCard(
       ...(selection.additionalCostChoice === undefined
         ? {}
         : { additionalCostChoice: selection.additionalCostChoice }),
+      ...(selection.casualtyPaid === 0 ? {} : { casualtyPaid: selection.casualtyPaid }),
       ...(selection.definition.manaCost?.x !== undefined || selection.definition.announcesX === true
         ? { x }
         : {}),
@@ -420,7 +470,7 @@ export function* resolveFreeCard(
       card,
       withoutManaCost: true,
       ...(lifeCost > 0 ? { lifeCost } : {}),
-      ...(manaInstead === undefined ? {} : { manaInstead }),
+      ...(manaInstead === undefined ? {} : { manaInstead: withX(manaInstead, x) }),
       ...(costsInstead === undefined ? {} : { costsInstead: costsInstead(selection.definition) }),
       ...(exileIfGraveyardFromStack === true ? { exileIfGraveyardFromStack: true } : {}),
     },

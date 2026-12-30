@@ -27,6 +27,8 @@ const ALLOWED: Record<string, string> = {
   'stack/copy.ts':
     'a spell copy on the stack copies the spell it copies (CR 707.10), not a permanent',
   'casting/free.ts': 'previews cards outside the battlefield for an immediate casting permission',
+  'casting/permissions.ts':
+    'withGrantedCasts reads a card in a hand, a graveyard or exile that is about to be cast',
   'casting/cast.ts':
     'reads the announced card outside the battlefield; casting uses its printed characteristics',
   'actions/legal.ts':

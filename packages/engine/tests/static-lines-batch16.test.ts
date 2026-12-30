@@ -148,7 +148,7 @@ describe('static lines: grammar', () => {
     };
     read(
       '{T}: The next spell you cast this turn has convoke.',
-      '{T}: The next spell you cast this turn has cascade.',
+      '{T}: The next spell you cast this turn has delve.',
     );
     read(
       '{T}: Return a creature card at random from your graveyard to your hand.',

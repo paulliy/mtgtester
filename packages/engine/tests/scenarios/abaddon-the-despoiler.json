@@ -1,0 +1,125 @@
+{
+  "schemaVersion": 1,
+  "card": "Abaddon the Despoiler",
+  "supportCards": [
+    {
+      "name": "Scenario Cinder",
+      "typeLine": "Instant",
+      "manaCost": "{R}{R}",
+      "oracleText": "Scenario Cinder deals 3 damage to target player."
+    },
+    {
+      "name": "Scenario Cub",
+      "typeLine": "Creature — Bear",
+      "manaCost": "{1}",
+      "oracleText": "",
+      "power": "2",
+      "toughness": "2"
+    },
+    {
+      "name": "Scenario Growth",
+      "typeLine": "Sorcery",
+      "manaCost": "{1}{G}",
+      "oracleText": "You gain 3 life."
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "abaddon-cascade",
+      "title": "Abaddon: chaos after blood",
+      "clauses": [2],
+      "instructions": ["Cast Scenario Cinder on P2, then cast Scenario Growth."],
+      "expectedOutcome": "Three life was lost, so Scenario Growth cascades into Scenario Cub.",
+      "seats": {
+        "P1": {
+          "hand": ["Scenario Cinder", "Scenario Growth"],
+          "battlefield": ["Abaddon the Despoiler", "Mountain", "Mountain", "Forest", "Forest"],
+          "libraryTop": ["Island", "Scenario Cub"]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/^Cast Scenario Cinder/",
+          "targets": ["P2"]
+        },
+        {
+          "player": "P1",
+          "choose": "/^Cast Scenario Growth/"
+        },
+        {
+          "player": "P1",
+          "choose": "/^Cast Scenario Cub without paying/"
+        }
+      ],
+      "expect": [
+        {
+          "zone": {
+            "player": "P1",
+            "zone": "battlefield",
+            "has": ["Scenario Cub"]
+          }
+        },
+        {
+          "life": {
+            "player": "P2",
+            "equals": 37
+          }
+        },
+        {
+          "life": {
+            "player": "P1",
+            "equals": 43
+          }
+        }
+      ]
+    },
+    {
+      "id": "abaddon-trample",
+      "title": "Abaddon: trample",
+      "clauses": [1],
+      "instructions": ["Attack P2 with Abaddon. P2 blocks with Scenario Cub."],
+      "expectedOutcome": "P2 is at 37 life.",
+      "seats": {
+        "P1": {
+          "battlefield": ["Abaddon the Despoiler"]
+        },
+        "P2": {
+          "battlefield": ["Scenario Cub"]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "Declare attackers",
+          "targets": ["P2"]
+        },
+        {
+          "player": "P2",
+          "choose": "Declare blockers",
+          "targets": ["Abaddon the Despoiler"]
+        },
+        {
+          "player": "P1",
+          "choose": "All 5 damage to Scenario Cub",
+          "split": {
+            "Scenario Cub": 2,
+            "P2": 3
+          }
+        }
+      ],
+      "expect": [
+        {
+          "life": {
+            "player": "P2",
+            "equals": 37
+          }
+        }
+      ],
+      "continue": {
+        "throughCombat": true,
+        "toPostcombatMain": true
+      }
+    }
+  ]
+}

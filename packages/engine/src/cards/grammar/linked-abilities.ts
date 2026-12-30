@@ -5,6 +5,7 @@
  */
 
 import type { Ability, ActivatedAbility, Effect } from '../ability';
+import type { StaticEffect } from '../continuous-types';
 
 /**
  * Make the ability that exiles remember what it exiled, so the return finds exactly those cards
@@ -32,10 +33,18 @@ export function linkExileAndReturn(triggers: Ability[]): boolean {
 
 /**
  * The same for activated abilities: "Exile target creature you control." beside "Return each
- * creature card exiled with this land" (Endless Sands), or a card from a graveyard (Ghost Vacuum).
+ * creature card exiled with this land" (Endless Sands), or a card from a graveyard (Ghost Vacuum),
+ * or a bonus that counts what was exiled (Keen-Eyed Curator).
  */
-export function linkExiledWithSource(activated: ActivatedAbility[]): boolean {
-  if (!activated.some(({ ability }) => ability.effects.some(returnsExiled))) return true;
+export function linkExiledWithSource(
+  activated: ActivatedAbility[],
+  statics: readonly StaticEffect[],
+): boolean {
+  if (
+    !activated.some(({ ability }) => ability.effects.some(returnsExiled)) &&
+    !statics.some(({ condition }) => condition?.kind === 'cardTypesExiledWithSourceAtLeast')
+  )
+    return true;
   let linked = false;
   for (const [index, entry] of activated.entries()) {
     const effects = entry.ability.effects.map((effect): Effect => {

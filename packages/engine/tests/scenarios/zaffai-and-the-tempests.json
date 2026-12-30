@@ -1,0 +1,41 @@
+{
+  "schemaVersion": 1,
+  "card": "Zaffai and the Tempests",
+  "supportCards": [
+    {
+      "name": "Scenario Growth",
+      "typeLine": "Sorcery",
+      "manaCost": "{1}{G}",
+      "oracleText": "You gain 3 life."
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "zaffai-free-spell",
+      "title": "Zaffai and the Tempests: a free performance",
+      "clauses": [1],
+      "instructions": ["Cast Scenario Growth without paying its mana cost, with no lands."],
+      "expectedOutcome": "You’re at 43 life.",
+      "seats": {
+        "P1": {
+          "hand": ["Scenario Growth"],
+          "battlefield": ["Zaffai and the Tempests"]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/^Cast Scenario Growth/"
+        }
+      ],
+      "expect": [
+        {
+          "life": {
+            "player": "P1",
+            "equals": 43
+          }
+        }
+      ]
+    }
+  ]
+}

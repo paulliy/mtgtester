@@ -30,7 +30,7 @@ import type { Color, OracleCard } from '@mtg/shared';
 import { emptyCost, parseManaCost } from '../../mana/cost';
 import type { ManaUnit, ParsedManaCost } from '../../mana/cost';
 import type { ManaRestriction, SearchDestination } from '../ability';
-import { DECAYED_TRIGGER, IMPLEMENTED_KEYWORDS, SELF_SUBJECT } from '../ability';
+import { DECAYED_TRIGGER, FLANKING_TRIGGER, IMPLEMENTED_KEYWORDS, SELF_SUBJECT } from '../ability';
 import type {
   Ability,
   ActivatedAbility,
@@ -1086,6 +1086,7 @@ export function parseCreateTokenSentence(
           ...spec,
           keywords: parsed.keywords,
           ...(parsed.keywords.includes('decayed') ? { triggers: [DECAYED_TRIGGER] } : {}),
+          ...(parsed.keywords.includes('flanking') ? { triggers: [FLANKING_TRIGGER] } : {}),
         }),
         count,
         ...(tapped ? { tapped: true } : {}),

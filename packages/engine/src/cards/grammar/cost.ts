@@ -81,12 +81,13 @@ function sacrificeNoun(phrase: string, card: OracleCard): Selector | null {
 function sacrificeAnnouncingX(phrase: string, card: OracleCard): AbilityCost | null {
   const counted = phrase.match(/^x ([a-z]+)$/);
   if (counted !== null) {
-    const noun = permanentNoun((counted[1] as string).replace(/s$/, ''), card);
+    const word = (counted[1] as string).replace(/s$/, '');
+    const noun = word === 'permanent' ? YOURS : permanentNoun(word, card);
     return noun === null
       ? null
       : {
           kind: 'sacrificeOther',
-          selector: allOf(YOURS, noun),
+          selector: noun === YOURS ? YOURS : allOf(YOURS, noun),
           countIsX: true,
           allowSelf: true,
         };
@@ -108,7 +109,8 @@ function sacrificeAnnouncingX(phrase: string, card: OracleCard): AbilityCost | n
 /** Whether only an activated ability of a permanent can pay a cost, because it announces X. */
 const announcesXItself = (cost: AbilityCost): boolean =>
   cost.kind === 'tapXOthers' ||
-  (cost.kind === 'sacrificeOther' && (cost.countIsX === true || readsAnnouncedX(cost)));
+  (cost.kind === 'sacrificeOther' && (cost.countIsX === true || readsAnnouncedX(cost))) ||
+  (cost.kind === 'removeCountersFromAmong' && cost.countIsX === true);
 
 /** Costs only a permanent's activated ability can pay; no spell, flashback or mana path pays them. */
 const PERMANENT_ONLY_COSTS: ReadonlySet<AbilityCost['kind']> = new Set([
@@ -261,6 +263,18 @@ function parseActivationCostsUntraced(costText: string, card?: OracleCard): Abil
     }
     // "Exile a creature card from your graveyard" (Moorland Haunt), "Exile two cards from your
     // graveyard" (Bearscape).
+    // "Exile an artifact card with mana value X from your graveyard" (Osgir): X is announced.
+    const exiledAtX = part.match(/^exile an? ([a-z]+) card with mana value x from your graveyard$/);
+    if (exiledAtX !== null) {
+      const type = CARD_TYPE_SINGULARS[exiledAtX[1] as string];
+      if (type === undefined) return null;
+      costs.push({
+        kind: 'exileCardsFromGraveyard',
+        count: 1,
+        selector: allOf(ofType(type), { kind: 'manaValueIsX' }),
+      });
+      continue;
+    }
     const exiledCards = part.match(
       /^exile (an?|one|two|three|four|five|six|seven|eight|nine|ten) (?:([a-z]+) )?cards? from your graveyard$/,
     );
@@ -576,6 +590,23 @@ function parseActivationCostsUntraced(costText: string, card?: OracleCard): Abil
         kind: 'removeCountersFromAmong',
         counter: fromAmong[2] as string,
         count,
+        selector: noun,
+      });
+      continue;
+    }
+    const spread = part.match(
+      /^remove x (\+1\/\+1|-1\/-1|[a-z]+) counters from among (.+) you control$/,
+    );
+    if (spread !== null) {
+      const noun =
+        card === undefined ? null : parseSubject(`${spread[2] as string} you control`, card);
+      if (noun === null) return null;
+      costs.push({
+        kind: 'removeCountersFromAmong',
+        counter: spread[1] as string,
+        count: 1,
+        countIsX: true,
+        fromSeveral: true,
         selector: noun,
       });
       continue;
