@@ -186,9 +186,8 @@ export function* castFromGraveyardAsOnlySpell(
 ): GameGen<void> {
   const card = controller.graveyard.find((candidate) => candidate.id === targetId);
   if (card === undefined || controller.spellsCastThisTurn > 0) return;
-  const cost = getDefByOracleId(ctx, card.oracleId, card.name).manaCost;
-  if (cost === null || !freeCardIsCastable(ctx, card, controller.id, Infinity, 0, undefined, cost))
-    return;
+  // Each face is cast for its own mana cost (CR 712.11b).
+  if (!freeCardIsCastable(ctx, card, controller.id, Infinity, 0, undefined, 'itsManaCost')) return;
   const outcome = yield {
     decisionType: 'general',
     player: controller.id,
@@ -204,7 +203,16 @@ export function* castFromGraveyardAsOnlySpell(
     ],
   };
   if (outcome.index !== 0) return;
-  yield* resolveFreeCard(ctx, card, controller.id, Infinity, 0, undefined, undefined, cost);
+  yield* resolveFreeCard(
+    ctx,
+    card,
+    controller.id,
+    Infinity,
+    0,
+    undefined,
+    undefined,
+    'itsManaCost',
+  );
   if (controller.spellsCastThisTurn > 0)
     ctx.state.spellsProhibitedPlayers = {
       ...(ctx.state.spellsProhibitedPlayers ?? {}),

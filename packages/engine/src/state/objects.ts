@@ -1968,6 +1968,8 @@ function entersExiledUncast(ctx: GameContext, obj: EngineObject, target: MoveDes
     return false;
   if (target.faceDown === true || target.addTypes?.includes('Creature') === true) return true;
   const printed = getDefByOracleId(ctx, obj.oracleId, obj.name);
+  // Entering transformed, it would be what its back face is (CR 614.12).
+  if (target.transformed === true) return enteringBackFace(printed).types.includes('Creature');
   const face = target.face ?? obj.face;
   if (face === 'back' && printed.alternativeCasts?.some((alt) => alt.landFace !== undefined))
     return false;
