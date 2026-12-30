@@ -311,6 +311,7 @@ export function* finishSpellCard(ctx: GameContext, spell: EngineStackObject): Ga
       // A Room spell cast as one door enters with that door unlocked (CR 709.5d).
       ...(unlockedDoor === undefined ? {} : { unlockedDoor }),
       ...(def.subtypes.includes('Aura') || bestowed ? { attachedTo: spell.targets[0] } : {}),
+      ...(spell.entersWithCounters === undefined ? {} : { withCounters: spell.entersWithCounters }),
       // Its sneak cost was paid (CR 702.190b).
       ...(spell.sneakAttack === undefined ? {} : { entersTapped: true }),
       // A bestowed Aura spell becomes a bestowed Aura (CR 702.103b).

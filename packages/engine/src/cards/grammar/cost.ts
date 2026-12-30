@@ -547,6 +547,11 @@ function parseActivationCostsUntraced(costText: string, card?: OracleCard): Abil
       costs.push({ kind: 'discardCard', selector: ofType(type as 'Land') });
       continue;
     }
+    // Jhoira of the Ghitu.
+    if (part === 'exile a nonland card from your hand') {
+      costs.push({ kind: 'exileCardFromHand', selector: not(ofType('Land')) });
+      continue;
+    }
     // "Discard a land card or Shrine card" (Sanctum of Shattered Heights).
     const discardEither = part.match(/^discard an? ([a-z]+) card or ([a-z]+) card$/);
     if (discardEither !== null && card !== undefined) {
@@ -761,6 +766,10 @@ function parseSpellAdditionalCostUntraced(line: string): AbilityCost[] | null {
   // "pay X life" (Toxic Deluge): X is announced with the spell (CR 601.2b) and paid as a cost
   // while casting (CR 601.2h). The caller marks the spell as announcing X.
   if (m[1] === 'pay x life') return [{ kind: 'payLifeValue', amount: { kind: 'xValue' } }];
+  if (m[1] === 'sacrifice half the lands you control, rounded up')
+    return [
+      { kind: 'sacrificeOther', selector: allOf(YOURS, ofType('Land')), halfRoundedUp: true },
+    ];
   return spellPayable(parseActivationCosts(m[1] as string));
 }
 

@@ -1,0 +1,78 @@
+{
+  "schemaVersion": 1,
+  "card": "Thawing Glaciers",
+  "supportCards": [],
+  "scenarios": [
+    {
+      "id": "thawing-glaciers-returns",
+      "title": "Thawing Glaciers: melt and refreeze",
+      "clauses": [2],
+      "instructions": ["Activate Thawing Glaciers and find Forest.", "End your turn."],
+      "expectedOutcome": "Forest is on the battlefield, and Thawing Glaciers is back in your hand.",
+      "seats": {
+        "P1": {
+          "battlefield": ["Thawing Glaciers", "Wastes"],
+          "libraryTop": ["Forest"]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/^Thawing Glaciers: /"
+        },
+        {
+          "player": "P1",
+          "choose": "/Forest/"
+        }
+      ],
+      "expect": [
+        {
+          "zone": {
+            "player": "P1",
+            "zone": "hand",
+            "has": ["Thawing Glaciers"]
+          }
+        },
+        {
+          "zone": {
+            "player": "P1",
+            "zone": "battlefield",
+            "has": ["Forest", "Wastes"]
+          }
+        }
+      ],
+      "continue": {
+        "throughPrecombatMains": 1
+      },
+      "end": {
+        "turn": 5
+      }
+    },
+    {
+      "id": "thawing-glaciers-enters-tapped",
+      "title": "Thawing Glaciers: still frozen",
+      "clauses": [1],
+      "instructions": ["Play Thawing Glaciers."],
+      "expectedOutcome": "It enters tapped.",
+      "seats": {
+        "P1": {
+          "hand": ["Thawing Glaciers"]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/^Play Thawing Glaciers/"
+        }
+      ],
+      "expect": [
+        {
+          "tapped": {
+            "card": "Thawing Glaciers",
+            "equals": true
+          }
+        }
+      ]
+    }
+  ]
+}

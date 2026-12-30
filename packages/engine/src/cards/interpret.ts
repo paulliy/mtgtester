@@ -9,6 +9,7 @@
  * behavior is needed â€” a visible failure is more useful than a wrong game (brief Â§6.3),
  * and the reasons form the backlog of mechanics to implement next.
  */
+import { setTokenAbilityReader } from './grammar/token-abilities';
 import { assertNever } from '../utils/assert-never';
 import { KEYWORD_COUNTERS } from '../state/counters';
 import { persistAbility } from './grammar/activated-sentences';
@@ -111,6 +112,7 @@ import {
   splitActivation,
 } from './grammar/cost';
 import { manaForAnyPlayer, parseEffectManaAbility } from './grammar/effect-mana';
+import { parseHostStaticLine } from './grammar/host-statics';
 import {
   ANTHEM_RE,
   actsOnlyOnSource,
@@ -252,6 +254,7 @@ const ABILITY_WORDS = [
   'domain',
   'eminence',
   'enrage',
+  'fathomless descent',
   'fateful hour',
   'ferocious',
   'formidable',
@@ -373,10 +376,13 @@ function parseSpreeSpellBlock(
   const alloc: SlotAllocator = (kind, filter, controller, graveyardOwnerScope, extra) => {
     targets.push(
       kind === 'cardInGraveyard'
-        ? graveyardCardTarget(
-            graveyardOwnerScope ?? 'controller',
-            filter === undefined ? {} : { filter },
-          )
+        ? {
+            ...graveyardCardTarget(
+              graveyardOwnerScope ?? 'controller',
+              filter === undefined ? {} : { filter },
+            ),
+            ...extra,
+          }
         : {
             kind,
             ...(filter !== undefined ? { filter } : {}),
@@ -766,10 +772,13 @@ function parseTargetThenUntapBlock(
   const alloc: SlotAllocator = (kind, filter, controller, graveyardOwnerScope, extra) => {
     targets.push(
       kind === 'cardInGraveyard'
-        ? graveyardCardTarget(
-            graveyardOwnerScope ?? 'controller',
-            filter === undefined ? {} : { filter },
-          )
+        ? {
+            ...graveyardCardTarget(
+              graveyardOwnerScope ?? 'controller',
+              filter === undefined ? {} : { filter },
+            ),
+            ...extra,
+          }
         : {
             kind,
             ...(filter === undefined ? {} : { filter }),
@@ -1803,6 +1812,9 @@ function parseActivatedLineForController(line: string, card: OracleCard): Activa
   const upTo = lower.match(/^([^:]*\bsacrifice )up to (\w+) ([a-z]+s:.+)$/);
   const maxX = upTo === null ? null : parseAmount(upTo[2] as string);
   if (upTo !== null && maxX !== null) lower = `${upTo[1] as string}x ${upTo[3] as string}`;
+  // "Sacrifice one or more artifacts" (Radiant Lotus): X is how many, at least one.
+  const oneOrMore = lower.match(/^([^:]*\bsacrifice )one or more ([a-z]+s:.+)$/);
+  if (oneOrMore !== null) lower = `${oneOrMore[1] as string}x ${oneOrMore[2] as string}`;
   // "Spend only black mana on X" (Crypt Rats).
   const xMana = lower.match(/^(.+)\. spend only (white|blue|black|red|green) mana on x$/);
   if (xMana !== null) lower = xMana[1] as string;
@@ -1920,10 +1932,13 @@ function parseActivatedLineForController(line: string, card: OracleCard): Activa
   const alloc: SlotAllocator = (kind, filter, controller, graveyardOwnerScope, extra) => {
     targets.push(
       kind === 'cardInGraveyard'
-        ? graveyardCardTarget(
-            graveyardOwnerScope ?? 'controller',
-            filter === undefined ? {} : { filter },
-          )
+        ? {
+            ...graveyardCardTarget(
+              graveyardOwnerScope ?? 'controller',
+              filter === undefined ? {} : { filter },
+            ),
+            ...extra,
+          }
         : {
             kind,
             ...(filter !== undefined ? { filter } : {}),
@@ -2071,7 +2086,7 @@ function parseActivatedLineForController(line: string, card: OracleCard): Activa
     costs,
     timing,
     ...(oncePerTurn ? { oncePerTurn: true } : {}),
-    ...(nonzeroX === null ? {} : { minX: 1 }),
+    ...(nonzeroX === null && oneOrMore === null ? {} : { minX: 1 }),
     ...(maxX === null ? {} : { maxX }),
     ...(condition === undefined ? {} : { condition }),
     ...(fromGraveyard ? { zone: 'graveyard' as const } : {}),
@@ -2297,6 +2312,7 @@ function parseQuotedAbility(quoted: string, card: OracleCard): ContinuousOp[] | 
  * kinds are also looked up on the printed card, where a granted one would be missed.
  */
 const GRANTABLE_RULE_STATICS: ReadonlySet<RuleStatic['kind']> = new Set([
+  'additionalCountersOnEntry',
   'costReduction',
   'drawReplacement',
   'lookTopLibrary',
@@ -2326,6 +2342,22 @@ function parseQuotedStatic(quoted: string, card: OracleCard): ContinuousOp[] | n
   }
   return ops.length === 0 ? null : ops;
 }
+
+setTokenAbilityReader((text, card) => {
+  const activated = parseActivatedLine(text, card);
+  if (activated !== null) return { activatedAbilities: [activated] };
+  const rules = parseRuleStaticLine(text.toLowerCase(), card);
+  if (rules !== null) return { ruleStatics: rules };
+  const conditional = text.toLowerCase().match(/^(~ .+?) as long as (.+)$/);
+  const statics =
+    conditional === null
+      ? parseStaticLine(text.toLowerCase(), card)
+      : parseConditionalStaticLine(
+          `as long as ${conditional[2] as string}, ${conditional[1] as string}`,
+          card,
+        );
+  return statics === null || statics.length === 0 ? null : { staticEffects: statics };
+});
 
 function parseStaticLineShapes(lower: string, card: OracleCard): StaticEffect[] | null {
   const allActivated = parseHasAllActivatedAbilities(lower, card);
@@ -3036,6 +3068,12 @@ const SAME_TYPE_LAND_MANA_RIDER_RE =
 /** "Whenever you tap a Swamp for mana, add an additional {B}" (Nirkana Revenant, Crypt Ghast). */
 const TAPPED_LAND_FIXED_MANA_RIDER_RE =
   /^whenever you tap an? ([a-z]+) for mana, add (?:an additional )?((?:\{[wubrgc]\})+)$/;
+/** "Whenever a Forest is tapped for mana, its controller adds an additional {G}" (Vernal Bloom). */
+const ANY_LAND_FIXED_MANA_RIDER_RE =
+  /^whenever an? ([a-z]+) is tapped for mana, its controller adds an additional ((?:\{[wubrgc]\})+)$/;
+/** "… adds an additional {G} for each Elf on the battlefield" (Elvish Guidance). */
+const ENCHANTED_LAND_COUNTED_MANA_RE =
+  /^whenever enchanted land is tapped for mana, its controller adds an additional \{([wubrgc])\} for each ([a-z]+) on the battlefield$/;
 
 /**
  * "You may look at the top card of your library any time" (Korlessa, Realmwalker) - the
@@ -3307,6 +3345,13 @@ function parseAlternativeCostStatic(lower: string, card: OracleCard): RuleStatic
           },
         ];
   }
+  if (
+    lower ===
+    'rather than pay the mana cost for a spell, its controller may discard a card that shares a color with that spell'
+  )
+    return [
+      { kind: 'castWithoutPayingManaCost', allPlayers: true, paidWith: 'discardSharingColor' },
+    ];
   const without = lower.match(
     /^(you|any player) may cast (.+? spells|spells)( with mana value \d+ or (?:less|greater))?( from your hand)? without paying their mana costs( and as though they had flash)?$/,
   );
@@ -3980,6 +4025,18 @@ function combatBans(ban: string, filter: Selector): RuleStatic[] {
  * discounted (Heartstone).
  */
 function parseActivationDiscount(lower: string, card: OracleCard): RuleStatic[] | null {
+  const equips = lower.match(
+    /^equip abilities you activate that target (?:~|this creature) cost \{(\d+)\} less to activate$/,
+  );
+  if (equips !== null)
+    return [
+      {
+        kind: 'costReduction',
+        appliesTo: 'activate',
+        equipTarget: SELF,
+        amount: constant(Number(equips[1])),
+      },
+    ];
   const cycling = lower.match(/^cycling abilities you activate cost \{(\d+)\} less to activate$/);
   if (cycling !== null)
     return [
@@ -4080,6 +4137,16 @@ function parseGrantedSpellKeyword(lower: string, card: OracleCard): RuleStatic[]
       grants = { ability: 'prowl', cost };
     }
     return [{ kind: 'spellsHaveKeyword', ...(filter === ANY_SPELL ? {} : { filter }), grants }];
+  }
+  // Hatchery Sliver.
+  const replicates = lower.match(
+    /^each (.*?spell) you cast has replicate\. the replicate cost is equal to its mana cost$/,
+  );
+  if (replicates !== null) {
+    const filter = parseSpellFilter(replicates[1] as string, card);
+    return filter === null
+      ? null
+      : [{ kind: 'spellsHaveKeyword', filter, grants: { ability: 'replicate' } }];
   }
   if (lower === 'spend only mana produced by creatures to cast this spell')
     return [{ kind: 'onlyCreatureMana' }];
@@ -5179,15 +5246,36 @@ function parseRuleStaticLine(lower: string, card: OracleCard): RuleStatic[] | nu
     }
   }
   {
-    const m = lower.match(TAPPED_LAND_FIXED_MANA_RIDER_RE);
+    const m = lower.match(ENCHANTED_LAND_COUNTED_MANA_RE);
     if (m !== null) {
+      const counted = parseSubject(m[2] as string, card);
+      return counted === null
+        ? null
+        : [
+            {
+              kind: 'manaActivationRider',
+              source: { kind: 'attachedToSource' },
+              add: {
+                kind: 'forEach',
+                unit: manaSymbols(`{${m[1] as string}}`),
+                count: { kind: 'countPermanents', selector: counted, scope: 'all' },
+              },
+            },
+          ];
+    }
+  }
+  {
+    const m =
+      lower.match(TAPPED_LAND_FIXED_MANA_RIDER_RE) ?? lower.match(ANY_LAND_FIXED_MANA_RIDER_RE);
+    if (m !== null) {
+      const own = lower.startsWith('whenever you ') ? [YOURS] : [];
       const noun = m[1] as string;
       const subtype = noun === 'land' ? null : resolveSubtype(noun, card);
       if (noun !== 'land' && (subtype === null || !LAND_TYPES.includes(subtype))) return null;
       return [
         {
           kind: 'manaActivationRider',
-          source: allOf(ofType('Land'), YOURS, ...(subtype === null ? [] : [ofSubtype(subtype)])),
+          source: allOf(ofType('Land'), ...own, ...(subtype === null ? [] : [ofSubtype(subtype)])),
           add: { kind: 'fixed', units: manaSymbols(m[2] as string).map((symbol) => [symbol]) },
         },
       ];
@@ -5253,6 +5341,33 @@ function parseRuleStaticLine(lower: string, card: OracleCard): RuleStatic[] | nu
     if (permission !== null) return [permission];
   }
   {
+    // Thundermane Dragon; Mikey & Don.
+    const giving = lower.match(
+      /^you may (play lands and )?cast (.+ spells(?: with power \d+ or greater)?) from the top of your library\. if you cast a creature spell this way, (?:(it gains haste until end of turn)|that creature enters with an additional (\+1\/\+1) counter on it)$/,
+    );
+    if (giving !== null) {
+      const filter = parseSpellFilter(giving[2] as string, card);
+      return filter === null
+        ? null
+        : [
+            ...(giving[1] === undefined
+              ? []
+              : [
+                  {
+                    kind: 'playFromZone' as const,
+                    zone: 'libraryTop' as const,
+                    filter: ofType('Land'),
+                  },
+                ]),
+            {
+              kind: 'castFromZone',
+              zone: 'libraryTop',
+              ...(filter === ANY_SPELL ? {} : { filter }),
+              creatureSpellGets:
+                giving[3] === undefined ? { counter: giving[4] as string } : { haste: true },
+            },
+          ];
+    }
     const m = lower.match(CAST_FROM_LIBRARY_TOP_RE);
     if (m) {
       const filter = parseSpellFilter(m[1] as string, card);
@@ -5340,6 +5455,19 @@ function parseLimitedZonePermission(lower: string, card: OracleCard): RuleStatic
       ...(once[4] === undefined ? {} : { exileAfter: true }),
     };
   }
+  // The Lunar Whale.
+  if (lower === 'as long as ~ attacked this turn, you may play the top card of your library')
+    return {
+      kind: 'playFromZone',
+      zone: 'libraryTop',
+      condition: {
+        kind: 'countPermanents',
+        selector: allOf(SELF, { kind: 'attackedThisTurn' }),
+        scope: 'all',
+        cmp: '>=',
+        n: 1,
+      },
+    };
   const gated = lower.match(
     /^as long as (.+), you may (?:play (lands)|cast (.+ spells)) from (your graveyard|the top of your library)$/,
   );
@@ -6068,6 +6196,7 @@ function interpretOracleCard(card: OracleCard): CardDefinition {
   let faceDownVariant: CardDefinition['faceDownVariant'];
   let toxic = 0;
   let devour: number | undefined;
+  let entersTakingCounters = false;
   let doesntUntapDuringUntapStep = false;
   let asTurnedFaceUpCounters: Record<string, number> | undefined;
   let shuffleIntoLibraryInsteadOfGraveyard = false;
@@ -6268,9 +6397,14 @@ function interpretOracleCard(card: OracleCard): CardDefinition {
     card.layout === 'modal_dfc' ? (card.name.split(' // ')[0] ?? card.name) : frontName;
   // Merged fragments with their printed wording, so an unread line is reported as printed.
   const printedFragments: [merged: string, printed: string][] = [];
+  // "X can't be 0." (Mind Grind) limits what may be announced, so it is no instruction.
+  const X_NOT_ZERO = / X can't be 0\.(?=\n|$)/;
+  const minX = isSpell && X_NOT_ZERO.test(card.oracleText) ? 1 : undefined;
   const text = mergeLinkedSentences(
     substituteSelfName(
-      stripReminderText(card.oracleText),
+      stripReminderText(
+        minX === undefined ? card.oracleText : card.oracleText.replace(X_NOT_ZERO, ''),
+      ),
       selfName,
       /\bLegendary\b/.test(card.typeLine),
     ),
@@ -7352,6 +7486,15 @@ function interpretOracleCard(card: OracleCard): CardDefinition {
         continue;
       }
     }
+    // Thief of Blood.
+    if (
+      /^as this creature enters, remove all counters from all permanents\. (?:~|this creature) enters with a \+1\/\+1 counter on it for each counter removed this way$/.test(
+        lower,
+      )
+    ) {
+      entersTakingCounters = true;
+      continue;
+    }
     // "~ doesn't untap during your untap step" (Grim Monolith, CR 502.3).
     if (
       /^(?:~|this (?:artifact|creature|land|permanent)) doesn't untap during your untap step$/.test(
@@ -7522,6 +7665,28 @@ function interpretOracleCard(card: OracleCard): CardDefinition {
           });
           continue;
         }
+      }
+      // Master Chef: the first ability works as the commander enters, the second once it has.
+      const chef = lower.match(
+        /^commander creatures you own have "(?:~|this creature) enters with an additional (\+1\/\+1) counter on it" and "other creatures you control enter with an additional \1 counter on them\."$/,
+      );
+      if (chef !== null) {
+        const affects = allOf(IS_COMMANDER, ofType('Creature'), { kind: 'owner', who: 'you' });
+        const counter = chef[1] as string;
+        additionalCountersOnEntry.push({ affects, counter, count: constant(1) });
+        staticEffects.push({
+          affects,
+          op: {
+            layer: 6,
+            addRuleStatic: {
+              kind: 'additionalCountersOnEntry',
+              affects: allOf(OTHER, YOURS, ofType('Creature')),
+              counter,
+              count: constant(1),
+            },
+          },
+        });
+        continue;
       }
       const arwen = lower.match(
         /^each (.+) enters with a number of additional ([+-][0-9]+[/][+-][0-9]+) counters? on (?:it|them) equal to (.+?)(?: and as (.+))?$/,
@@ -7917,7 +8082,7 @@ function interpretOracleCard(card: OracleCard): CardDefinition {
       }
     }
     {
-      const block = parseBlockRestrictionLine(lower, card);
+      const block = parseHostStaticLine(lower) ?? parseBlockRestrictionLine(lower, card);
       if (block !== null) {
         staticEffects.push(...block.statics);
         ruleStatics.push(...block.rules);
@@ -8716,17 +8881,27 @@ function interpretOracleCard(card: OracleCard): CardDefinition {
       // it instead" (From the Catacombs).
       {
         const blockTargets: TargetSpec[] = [];
-        const blockAlloc: SlotAllocator = (kind, filter, controller, graveyardOwnerScope) => {
+        const blockAlloc: SlotAllocator = (
+          kind,
+          filter,
+          controller,
+          graveyardOwnerScope,
+          extra,
+        ) => {
           blockTargets.push(
             kind === 'cardInGraveyard'
-              ? graveyardCardTarget(
-                  graveyardOwnerScope ?? 'controller',
-                  filter === undefined ? {} : { filter },
-                )
+              ? {
+                  ...graveyardCardTarget(
+                    graveyardOwnerScope ?? 'controller',
+                    filter === undefined ? {} : { filter },
+                  ),
+                  ...extra,
+                }
               : {
                   kind,
                   ...(filter !== undefined ? { filter } : {}),
                   ...(controller !== undefined ? { controller } : {}),
+                  ...extra,
                 },
           );
           return spellTargets.length + blockTargets.length - 1;
@@ -8771,10 +8946,13 @@ function interpretOracleCard(card: OracleCard): CardDefinition {
       const lineAlloc: SlotAllocator = (kind, filter, controller, graveyardOwnerScope, extra) => {
         lineTargets.push(
           kind === 'cardInGraveyard'
-            ? graveyardCardTarget(
-                graveyardOwnerScope ?? 'controller',
-                filter === undefined ? {} : { filter },
-              )
+            ? {
+                ...graveyardCardTarget(
+                  graveyardOwnerScope ?? 'controller',
+                  filter === undefined ? {} : { filter },
+                ),
+                ...extra,
+              }
             : {
                 kind,
                 ...(filter !== undefined ? { filter } : {}),
@@ -9067,6 +9245,7 @@ function interpretOracleCard(card: OracleCard): CardDefinition {
             }
           : null,
       ...(spellCantBeCountered ? { spellCantBeCountered: true } : {}),
+      ...(minX === undefined ? {} : { minX }),
       ...(commanderFreeCast ? { commanderFreeCast: true } : {}),
       ...(spellAdditionalCosts.length > 0 ? { spellAdditionalCosts } : {}),
       ...(spellAdditionalCostChoices !== undefined ? { spellAdditionalCostChoices } : {}),
@@ -9111,6 +9290,7 @@ function interpretOracleCard(card: OracleCard): CardDefinition {
       ...(vanishing > 0 ? { vanishing } : {}),
       ...(toxic > 0 ? { toxic } : {}),
       ...(devour === undefined ? {} : { devour }),
+      ...(entersTakingCounters ? { entersTakingCounters: true as const } : {}),
       ...(doesntUntapDuringUntapStep ? { doesntUntapDuringUntapStep: true } : {}),
       ...(faceDownVariant !== undefined && morphCost !== undefined ? { faceDownVariant } : {}),
       ...(asTurnedFaceUpCounters !== undefined ? { asTurnedFaceUpCounters } : {}),

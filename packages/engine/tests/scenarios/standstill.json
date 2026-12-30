@@ -1,0 +1,62 @@
+{
+  "schemaVersion": 1,
+  "card": "Standstill",
+  "supportCards": [
+    {
+      "name": "Scenario Salve",
+      "typeLine": "Sorcery",
+      "manaCost": "{1}",
+      "oracleText": "You gain 3 life."
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "standstill-opponents-draw",
+      "title": "Standstill: the caster’s opponents draw",
+      "clauses": [1],
+      "instructions": ["P2 casts Scenario Salve while you control Standstill."],
+      "expectedOutcome": "Standstill is sacrificed, and P1, P3 and P4 each draw three cards.",
+      "turn": {
+        "player": "P2"
+      },
+      "seats": {
+        "P1": {
+          "battlefield": ["Standstill"],
+          "libraryTop": ["Plains", "Island", "Swamp"]
+        },
+        "P2": {
+          "hand": ["Scenario Salve"],
+          "battlefield": ["Swamp"]
+        }
+      },
+      "script": [
+        {
+          "player": "P2",
+          "choose": "/^Cast Scenario Salve/"
+        }
+      ],
+      "expect": [
+        {
+          "zone": {
+            "player": "P1",
+            "zone": "hand",
+            "has": ["Plains", "Island", "Swamp"]
+          }
+        },
+        {
+          "zone": {
+            "player": "P1",
+            "zone": "graveyard",
+            "has": ["Standstill"]
+          }
+        },
+        {
+          "life": {
+            "player": "P2",
+            "equals": 43
+          }
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,57 @@
+{
+  "schemaVersion": 1,
+  "card": "Valiant Endeavor",
+  "supportCards": [
+    {
+      "name": "Scenario Ogre",
+      "typeLine": "Creature — Ogre",
+      "manaCost": "{3}",
+      "power": "4",
+      "toughness": "4"
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "valiant-endeavor-one-result-each",
+      "title": "Valiant Endeavor: one result destroys, the other makes Knights",
+      "clauses": [1],
+      "instructions": ["Cast Valiant Endeavor. The dice show 3 and 6. Choose 3."],
+      "expectedOutcome": "Scenario Ogre, with power 4, is destroyed, and P1 creates six 2/2 Knights.",
+      "seats": {
+        "P1": {
+          "hand": ["Valiant Endeavor"],
+          "battlefield": ["Plains", "Plains", "Plains", "Plains", "Plains", "Plains"]
+        },
+        "P2": {
+          "battlefield": ["Scenario Ogre"]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/^Cast Valiant Endeavor/"
+        },
+        {
+          "player": "P1",
+          "choose": "/^Choose 3/"
+        }
+      ],
+      "expect": [
+        {
+          "zone": {
+            "player": "P1",
+            "zone": "battlefield",
+            "has": ["Knight", "Knight", "Knight", "Knight", "Knight", "Knight"]
+          }
+        },
+        {
+          "zone": {
+            "player": "P2",
+            "zone": "graveyard",
+            "has": ["Scenario Ogre"]
+          }
+        }
+      ]
+    }
+  ]
+}

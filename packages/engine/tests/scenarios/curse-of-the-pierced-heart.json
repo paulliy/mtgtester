@@ -1,0 +1,41 @@
+{
+  "schemaVersion": 1,
+  "card": "Curse of the Pierced Heart",
+  "supportCards": [],
+  "scenarios": [
+    {
+      "id": "curse-of-the-pierced-heart-their-upkeep",
+      "title": "Curse of the Pierced Heart: 1 damage each upkeep",
+      "clauses": [2],
+      "instructions": ["Cast Curse of the Pierced Heart on P2, then go to P2's upkeep."],
+      "expectedOutcome": "P2 is at 39 life.",
+      "continue": {
+        "throughPrecombatMains": 1
+      },
+      "seats": {
+        "P1": {
+          "hand": ["Curse of the Pierced Heart"],
+          "battlefield": ["Mountain", "Mountain"]
+        },
+        "P2": {
+          "libraryTop": ["Island"]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/^Cast Curse of the Pierced Heart/",
+          "targets": ["P2"]
+        }
+      ],
+      "expect": [
+        {
+          "life": {
+            "player": "P2",
+            "equals": 39
+          }
+        }
+      ]
+    }
+  ]
+}

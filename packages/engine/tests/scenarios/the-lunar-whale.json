@@ -1,0 +1,74 @@
+{
+  "schemaVersion": 1,
+  "card": "The Lunar Whale",
+  "supportCards": [
+    {
+      "name": "Scenario Bear",
+      "typeLine": "Creature — Bear",
+      "manaCost": "{1}",
+      "oracleText": "",
+      "power": "2",
+      "toughness": "2"
+    },
+    {
+      "name": "Scenario Sprout",
+      "typeLine": "Sorcery",
+      "manaCost": "{G}",
+      "oracleText": "You gain 3 life."
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "the-lunar-whale-plays-the-top",
+      "title": "The Lunar Whale: ride, then draw on the moon",
+      "clauses": [1, 2, 3, 4],
+      "instructions": [
+        "Crew The Lunar Whale with Scenario Bear and attack P2.",
+        "After combat, cast Scenario Sprout from the top of your library."
+      ],
+      "expectedOutcome": "P2 is at 37 life, and you’re at 43.",
+      "seats": {
+        "P1": {
+          "battlefield": ["The Lunar Whale", "Scenario Bear", "Forest"],
+          "libraryTop": ["Scenario Sprout"]
+        },
+        "P2": {
+          "battlefield": ["Scenario Bear"]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/^The Lunar Whale: Crew/"
+        },
+        {
+          "player": "P1",
+          "choose": "Declare attackers",
+          "targets": ["P2"]
+        },
+        {
+          "player": "P1",
+          "choose": "/^Cast Scenario Sprout/"
+        }
+      ],
+      "expect": [
+        {
+          "life": {
+            "player": "P2",
+            "equals": 37
+          }
+        },
+        {
+          "life": {
+            "player": "P1",
+            "equals": 43
+          }
+        }
+      ],
+      "continue": {
+        "throughCombat": true,
+        "toPostcombatMain": true
+      }
+    }
+  ]
+}

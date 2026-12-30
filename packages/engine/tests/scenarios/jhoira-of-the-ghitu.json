@@ -1,0 +1,55 @@
+{
+  "schemaVersion": 1,
+  "card": "Jhoira of the Ghitu",
+  "supportCards": [
+    {
+      "name": "Scenario Tide",
+      "typeLine": "Sorcery",
+      "manaCost": "{4}{U}{U}",
+      "oracleText": "You gain 3 life."
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "jhoira-suspends-a-spell",
+      "title": "Jhoira of the Ghitu: patience pays",
+      "clauses": [1],
+      "instructions": ["Activate Jhoira, exiling Scenario Tide from your hand."],
+      "expectedOutcome": "Scenario Tide is suspended with four time counters.",
+      "seats": {
+        "P1": {
+          "hand": ["Scenario Tide"],
+          "battlefield": ["Jhoira of the Ghitu", "Mountain", "Mountain"]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/^Jhoira of the Ghitu: /"
+        }
+      ],
+      "expect": [
+        {
+          "zone": {
+            "player": "P1",
+            "zone": "exile",
+            "has": ["Scenario Tide"]
+          }
+        },
+        {
+          "zone": {
+            "player": "P1",
+            "zone": "hand",
+            "lacks": ["Scenario Tide"]
+          }
+        },
+        {
+          "event": {
+            "type": "suspended",
+            "payload": "Scenario Tide"
+          }
+        }
+      ]
+    }
+  ]
+}

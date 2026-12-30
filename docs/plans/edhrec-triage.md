@@ -6,20 +6,20 @@ Each of the 5917 cards in the [EDHREC ready list](edhrec-ready-list.md) that is 
 
 | Failing slot | Cards | Share of slots |
 | ------------ | ----: | -------------: |
-| line | 3464 | 18.05% |
-| subject | 1126 | 5.06% |
-| effect | 810 | 3.38% |
-| cost | 168 | 0.58% |
-| target | 117 | 0.44% |
+| line | 3543 | 18.23% |
+| subject | 1103 | 5.00% |
+| effect | 769 | 3.30% |
+| cost | 168 | 0.59% |
+| target | 112 | 0.43% |
 | trigger event | 80 | 0.29% |
-| condition | 76 | 0.25% |
-| amount | 60 | 0.19% |
-| card filter | 11 | 0.02% |
+| condition | 74 | 0.23% |
+| amount | 53 | 0.17% |
+| card filter | 10 | 0.02% |
 | spell filter | 5 | 0.02% |
 
 `line` means no slot recorded a failure inside the line: the line matched no sentence shape at all.
 
-## line (3464)
+## line (3543)
 
 - 11 × `modular n` (Arcbound Ravager, Arcbound Crusher, Scrapyard Recombiner)
 - 10 × `when this land enters, it deals n damage to target opponent` (Abraded Bluffs, Bristling Backwoods, Jagged Barrens)
@@ -37,11 +37,11 @@ Each of the 5917 cards in the [EDHREC ready list](edhrec-ready-list.md) that is 
 - 5 × `suspend n—{m}` (Search for Tomorrow, Sol Talisman, Ancestral Vision)
 - 5 × `prowess` (Stormcatch Mentor, Queen Brahne, Monastery Swiftspear)
 
-## subject (1126)
+## subject (1103)
 
 - 28 × `target creature you control` (Bridgeworks Battle, Tyvar's Stand, Sylvan Safekeeper)
 - 25 × `~` (Yahenni, Undying Partisan, Paradise Druid, Poison Dart Frog)
-- 22 × `target creature` (Basilisk Gate, Renegade Tactics, Timberwatch Elf)
+- 21 × `target creature` (Basilisk Gate, Renegade Tactics, Timberwatch Elf)
 - 11 × `opponent` (Fanatic of Mogis, Zhur-Taa Druid, Goblin Chainwhirler)
 - 10 × `cards in your hand` (Sea Gate Restoration, Castle Locthwain, Alandra, Sky Dreamer)
 - 10 × `this creature enters or` (Stitcher's Supplier, Patron of the Arts, Vinereap Mentor)
@@ -55,9 +55,9 @@ Each of the 5917 cards in the [EDHREC ready list](edhrec-ready-list.md) that is 
 - 6 × `enchanted creature gets +n/+n,` (Vow of Duty, Vow of Lightning, Vow of Malice)
 - 5 × `that creature` (Tragic Slip, Reyav, Master Smith, Ogre Battledriver)
 
-## effect (810)
+## effect (769)
 
-- 17 × `look at the top n cards of your library` (Experimental Augury, Lim-Dûl's Vault, Flow State)
+- 16 × `look at the top n cards of your library` (Experimental Augury, Lim-Dûl's Vault, Flow State)
 - 9 × `attacking` (Ilharg, the Raze-Boar, Doors of Durin, Olivia, Crimson Bride)
 - 7 × `exile the top n cards of your library` (Sword of Forge and Frontier, Ignite the Future, Commune with Lava)
 - 7 × `ninjutsu {m}{m}` (Ingenious Infiltrator, Ninja of the Deep Hours, Moonsnare Specialist)
@@ -71,7 +71,7 @@ Each of the 5917 cards in the [EDHREC ready list](edhrec-ready-list.md) that is 
 - 4 × `enchantments` (Bane of Progress, Fade from History, Death Begets Life)
 - 4 × `that player adds n mana of any type that land produced` (Mana Flare, Heartbeat of Spring, Dictate of Karametra)
 - 4 × `sacrifice it unless you pay {m}` (Gateway Plaza, Rupture Spire, Transguild Promenade)
-- 4 × `you may play lands` (Future Sight, Glarb, Calamity's Augur, Eye of Duskmantle)
+- 4 × `regenerate this creature` (Blight Mamba, Hunted Troll, Skeletal Changeling)
 
 ## cost (168)
 
@@ -91,13 +91,12 @@ Each of the 5917 cards in the [EDHREC ready list](edhrec-ready-list.md) that is 
 - 1 × `whenever an enchantment you control enters and whenever you fully unlock a room, draw a card` (Entity Tracker)
 - 1 × `equipped creature has "{m}, {m}` (Umbral Mantle)
 
-## target (117)
+## target (112)
 
 - 13 × `creatures` (Protection Magic, Cauldron of Souls, Elrond, Master of Healing)
 - 5 × `creatures you control` (Eerie Interlude, Guardian of Faith, Verdurous Gearhulk)
 - 4 × `creature, then proliferate` (Grim Affliction, Courage in Crisis, Spread the Sickness)
 - 3 × `creature you own` (Sword of Hearth and Home, Slip On the Ring, Meneldor, Swift Savior)
-- 3 × `card from a graveyard` (Chrome Companion, Raven Eagle, Junktroller)
 - 2 × `artifacts and/or enchantments` (Angel of the Ruins, Force of Vigor)
 - 2 × `permanent you own` (Staff of Compleation, Despotic Scepter)
 - 2 × `spell or permanent` (Venser, Shaper Savant, Jeskai Revelation)
@@ -105,6 +104,7 @@ Each of the 5917 cards in the [EDHREC ready list](edhrec-ready-list.md) that is 
 - 2 × `lands` (Magus of the Candelabra, Candelabra of Tawnos)
 - 2 × `nonland permanent and all other permanents with the same name as that permanent` (Maelstrom Pulse, Echoing Truth)
 - 2 × `creature with mana value n` (Stolen by the Fae, Entrancing Melody)
+- 2 × `card from a graveyard` (Chrome Companion, Junktroller)
 - 1 × `noncreature artifact or noncreature enchantment` (Haywire Mite)
 - 1 × `artifact, target creature, target enchantment,` (Decimate)
 - 1 × `noncreature permanents` (Terastodon)
@@ -127,7 +127,7 @@ Each of the 5917 cards in the [EDHREC ready list](edhrec-ready-list.md) that is 
 - 1 × `whenever a spell or ability an opponent controls destroys a noncreature permanent you control, you may destroy target permanent that opponent controls` (Karmic Justice)
 - 1 × `whenever n or more zombies you control deal combat damage to n or more of your opponents, you may draw cards equal to the number of opponents dealt damage this way. if you do, discard that many cards` (Hordewing Skaab)
 
-## condition (76)
+## condition (74)
 
 - 5 × `this land entered this turn or if you control a basic land` (Dark Fortress, Gleaming Bastion, Hidden Lair)
 - 3 × `n or more mana was spent to cast that spell` (Exhibition Tidecaller, Thunderdrum Soloist, Muse Seeker)
@@ -137,21 +137,21 @@ Each of the 5917 cards in the [EDHREC ready list](edhrec-ready-list.md) that is 
 - 2 × `~ remains on the battlefield` (The Wondrous Wasp, Intet, the Dreamer)
 - 1 × `your devotion to red is less than n` (Purphoros, God of the Forge)
 - 1 × `you control a legendary creature` (The Shire)
-- 1 × `it's blocking or blocked by a goblin or orc` (Sting, the Glinting Dagger)
 - 1 × `it's the first end step of the turn` (Y'shtola Rhul)
 - 1 × `your devotion to white is less than n` (Heliod, God of the Sun)
 - 1 × `your devotion to green is less than n` (Nylea, God of the Hunt)
 - 1 × `it's your main phase` (All-Out Assault)
 - 1 × `that creature is legendary` (Andúril, Flame of the West)
 - 1 × `your devotion to green and white is less than n` (Karametra, God of Harvests)
+- 1 × `you waterbend {m}` (Waterbending Lesson)
 
-## amount (60)
+## amount (53)
 
-- 14 × `its power` (Threefold Thunderhulk, Itzquinth, Firstborn of Gishath, Too Greedily, Too Deep)
-- 5 × `that many` (Elder Brain, Illuminate History, Psychic Spiral)
-- 3 × `that creature's mana value` (Industrial Advancement, Radagast the Brown, Monkey Cage)
+- 12 × `its power` (Threefold Thunderhulk, Itzquinth, Firstborn of Gishath, Widespread Brutality)
+- 3 × `that many` (Elder Brain, Illuminate History, Whirlpool Rider)
 - 2 × `the difference` (Sovereign Okinec Ahau, Conformer Shuriken)
 - 2 × `the power of target creature you control` (Soul's Majesty, Wall of Reverence)
+- 2 × `that creature's mana value` (Industrial Advancement, Radagast the Brown)
 - 2 × `that much` (Foul-Tongue Shriek, Amazing Alliance)
 - 1 × `the result` (Ancient Brass Dragon)
 - 1 × `the amount of damage those creatures dealt to that player` (Quartzwood Crasher)
@@ -163,13 +163,12 @@ Each of the 5917 cards in the [EDHREC ready list](edhrec-ready-list.md) that is 
 - 1 × `that aura and with a different name than each aura you control` (Light-Paws, Emperor's Voice)
 - 1 × `n cards unless they discard a land` (Compulsive Research)
 
-## card filter (11)
+## card filter (10)
 
 - 2 × `creature card with mana value n` (Kinscaer Sentry, Paladin Elizabeth Taggerdy)
 - 1 × `spell` (Sunken Palace)
 - 1 × `island, pirate,` (Mary Read and Anne Bonny)
 - 1 × `number of zombie creature cards equal to the number of zombies sacrificed this way` (Empty the Laboratory)
-- 1 × `instant, sorcery,` (Scholar of the Lost Trove)
 - 1 × `nonbattle permanent` (Invasion of Tolvada)
 - 1 × `nonlegendary creature card with lesser mana value` (Kethek, Crucible Goliath)
 - 1 × `artifact, creature,` (Excava, the Risen Past)

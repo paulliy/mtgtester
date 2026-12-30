@@ -20,7 +20,11 @@ import {
 import { candidateOf, computeCharacteristics, matchesSelector } from '../effects/continuous';
 import { withReadScope } from '../effects/layer-cache';
 import { spellTargetOccurrences } from '../stack/target-occurrences';
-import { offBattlefieldCdaPower, offBattlefieldCdaToughness } from '../effects/values';
+import {
+  evaluateValueIn,
+  offBattlefieldCdaPower,
+  offBattlefieldCdaToughness,
+} from '../effects/values';
 import { spellManaValue } from '../state/objects';
 import {
   cardZoneCandidate,
@@ -197,6 +201,15 @@ export function targetIsLegal(
   const spec = typeof target === 'string' ? { kind: target } : target;
   const { kind, filter, controller } = spec;
   const { controllerId, eventPlayerId } = context;
+  if (
+    spec.manaValueAtMost !== undefined &&
+    targetManaValue(ctx, candidate) >
+      evaluateValueIn(ctx, spec.manaValueAtMost, {
+        controllerId,
+        ...(context.sourceCardId === undefined ? {} : { sourceCardId: context.sourceCardId }),
+      })
+  )
+    return false;
   if (spec.differentPlayerTargetSlots?.some((slot) => context.chosenTargets?.[slot] === candidate))
     return false;
   if (spec.differentFromSlots?.some((slot) => context.chosenTargets?.[slot] === candidate))
@@ -305,6 +318,8 @@ export function targetIsLegal(
       if (!matchesController(entry.controllerId)) return false;
       if (kind !== 'stackObject' && entry.kind !== 'spell') return false;
       if (kind === 'noncreatureSpell' && isCreatureSpell(ctx, entry)) return false;
+      // Only a copy of a spell is a spell that wasn't cast (CR 707.10).
+      if (spec.spellWasntCast === true && entry.card !== null) return false;
       if (spec.spellHasSingleTarget === true && spellTargetOccurrences(entry).length !== 1)
         return false;
       if (
@@ -389,6 +404,10 @@ export function targetIsLegal(
         !hexproofIgnored(ctx, controllerId, { player: player.id })
       ) &&
       matchesController(player.id) &&
+      (spec.dealtCombatDamageBySource !== true ||
+        (context.sourceCardId !== undefined &&
+          ctx.state.combatDamagePlayersBySource[context.sourceCardId]?.includes(player.id) ===
+            true)) &&
       (filter === undefined || playerFilterAlwaysTrue(filter))
     );
   }

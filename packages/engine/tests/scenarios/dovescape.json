@@ -1,0 +1,49 @@
+{
+  "schemaVersion": 1,
+  "card": "Dovescape",
+  "supportCards": [
+    {
+      "name": "Scenario Big",
+      "typeLine": "Sorcery",
+      "manaCost": "{2}{U}",
+      "oracleText": "Draw a card."
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "dovescape-birds-instead",
+      "title": "Dovescape: Birds instead of the spell",
+      "clauses": [2],
+      "instructions": ["Cast Scenario Big, a noncreature spell with mana value 3."],
+      "expectedOutcome": "Scenario Big is countered, and P1 creates three 1/1 Birds.",
+      "seats": {
+        "P1": {
+          "hand": ["Scenario Big"],
+          "battlefield": ["Dovescape", "Island", "Island", "Island"]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/^Cast Scenario Big/"
+        }
+      ],
+      "expect": [
+        {
+          "zone": {
+            "player": "P1",
+            "zone": "battlefield",
+            "has": ["Bird", "Bird", "Bird"]
+          }
+        },
+        {
+          "zone": {
+            "player": "P1",
+            "zone": "graveyard",
+            "has": ["Scenario Big"]
+          }
+        }
+      ]
+    }
+  ]
+}

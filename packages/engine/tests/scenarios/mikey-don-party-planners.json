@@ -1,0 +1,50 @@
+{
+  "schemaVersion": 1,
+  "card": "Mikey & Don, Party Planners",
+  "supportCards": [
+    {
+      "name": "Scenario Turtle",
+      "typeLine": "Creature — Turtle",
+      "manaCost": "{1}{G}",
+      "oracleText": "",
+      "power": "2",
+      "toughness": "2"
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "mikey-and-don-top-turtle",
+      "title": "Mikey & Don: the party grows",
+      "clauses": [2, 3],
+      "instructions": [
+        "Play Forest from the top of your library, then cast Scenario Turtle from the top."
+      ],
+      "expectedOutcome": "Scenario Turtle enters as a 3/3.",
+      "seats": {
+        "P1": {
+          "battlefield": ["Mikey & Don, Party Planners", "Forest"],
+          "libraryTop": ["Forest", "Scenario Turtle"]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/^Play Forest/"
+        },
+        {
+          "player": "P1",
+          "choose": "/^Cast Scenario Turtle/"
+        }
+      ],
+      "expect": [
+        {
+          "stats": {
+            "card": "Scenario Turtle",
+            "power": 3,
+            "toughness": 3
+          }
+        }
+      ]
+    }
+  ]
+}

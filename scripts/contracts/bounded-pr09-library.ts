@@ -291,6 +291,7 @@ export function boundedPr09Library(id: Pr09LibraryCompositionId): CardDefinition
     const definition = base(id, 'Enchantment', ['Enchantment'], ['G'], '{3}{G}');
     definition.triggers = [
       triggered(onCast('you', allOf(ofType('Creature'), powerAtLeast(5))), {
+        optional: false,
         effects: [{ op: 'discover', count: { kind: 'spellManaValue' } }],
       }),
     ];

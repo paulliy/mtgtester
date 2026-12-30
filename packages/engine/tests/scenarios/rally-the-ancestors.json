@@ -1,0 +1,67 @@
+{
+  "schemaVersion": 1,
+  "card": "Rally the Ancestors",
+  "supportCards": [
+    {
+      "name": "Scenario Bear",
+      "typeLine": "Creature — Bear",
+      "manaCost": "{1}",
+      "power": "2",
+      "toughness": "2"
+    },
+    {
+      "name": "Scenario Ogre",
+      "typeLine": "Creature — Ogre",
+      "manaCost": "{3}",
+      "power": "4",
+      "toughness": "4"
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "rally-the-ancestors-cheap-ones-back",
+      "title": "Rally the Ancestors: creatures with mana value X or less",
+      "clauses": [1, 2],
+      "instructions": [
+        "Cast Rally the Ancestors with X = 1. Scenario Bear and Scenario Ogre are in your graveyard."
+      ],
+      "expectedOutcome": "Scenario Bear returns, Scenario Ogre stays, and Rally the Ancestors is exiled.",
+      "seats": {
+        "P1": {
+          "hand": ["Rally the Ancestors"],
+          "battlefield": ["Plains", "Plains", "Plains"],
+          "graveyard": ["Scenario Bear", "Scenario Ogre"]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/Cast Rally the Ancestors.*X ?= ?1\\b/"
+        }
+      ],
+      "expect": [
+        {
+          "zone": {
+            "player": "P1",
+            "zone": "battlefield",
+            "has": ["Scenario Bear"]
+          }
+        },
+        {
+          "zone": {
+            "player": "P1",
+            "zone": "graveyard",
+            "has": ["Scenario Ogre"]
+          }
+        },
+        {
+          "zone": {
+            "player": "P1",
+            "zone": "exile",
+            "has": ["Rally the Ancestors"]
+          }
+        }
+      ]
+    }
+  ]
+}

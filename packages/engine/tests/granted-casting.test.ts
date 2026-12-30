@@ -87,6 +87,12 @@ const support = [
       'When this creature enters, you gain life equal to the number of creatures your opponents control.',
   },
   spell('Lab Trinket', 'Artifact', '{1}'),
+  spell(
+    'Lab Crypt',
+    'Enchantment',
+    '{2}',
+    'Once during each of your turns, you may cast a creature spell from your graveyard.',
+  ),
   spell('Lab Engine', 'Artifact', '{2}'),
   spell('Lab Banner', 'Enchantment', '{2}{W}', 'Creatures you control get +1/+1.'),
   spell('Lab Sprout', 'Sorcery', '{G}', 'You gain 3 life.'),
@@ -306,6 +312,21 @@ describe('prowl', () => {
       ...swing('Lab Raptor', [p1('/^Cast Lab Raze/', ['Lab Raptor']), p1('/^Cast Lab Dino/')]),
       expect: [onField('Lab Dino'), inZone('P1', 'graveyard', { has: ['Lab Raptor'] })],
     });
+  });
+
+  it('prowl-from-the-graveyard — Hunting Velociraptor: with permission to cast from there, the prowl cost can be paid', () => {
+    const cast = (...extra: string[]) => ({
+      seats: {
+        P1: {
+          battlefield: [raptor, 'Lab Raptor', ...extra, ...many('Mountain', 3)],
+          graveyard: ['Lab Dino'],
+        },
+      },
+      script: [p1('Declare attackers', ['__no_attack__', 'P2']), p1('/^Cast Lab Dino/')],
+      ...throughCombat,
+    });
+    play(raptor, { ...cast('Lab Crypt'), expect: [onField('Lab Dino')] });
+    refused(raptor, { ...cast(), expect: [] });
   });
 
   it('prowl-no-damage — Hunting Velociraptor: before combat damage there’s no prowl cost', () => {

@@ -1,0 +1,54 @@
+{
+  "schemaVersion": 1,
+  "card": "Thundermane Dragon",
+  "supportCards": [
+    {
+      "name": "Scenario Brawler",
+      "typeLine": "Creature — Beast",
+      "manaCost": "{2}{G}{G}",
+      "oracleText": "",
+      "power": "5",
+      "toughness": "4"
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "thundermane-dragon-hasty-top-card",
+      "title": "Thundermane Dragon: straight off the top",
+      "clauses": [2, 3],
+      "instructions": [
+        "Cast Scenario Brawler from the top of your library, then attack P2 with it."
+      ],
+      "expectedOutcome": "Scenario Brawler has haste, so P2 is at 35 life.",
+      "seats": {
+        "P1": {
+          "battlefield": ["Thundermane Dragon", "Forest", "Forest", "Forest", "Forest"],
+          "libraryTop": ["Scenario Brawler"]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/^Cast Scenario Brawler/"
+        },
+        {
+          "player": "P1",
+          "choose": "Declare attackers",
+          "targets": ["__no_attack__", "P2"]
+        }
+      ],
+      "expect": [
+        {
+          "life": {
+            "player": "P2",
+            "equals": 35
+          }
+        }
+      ],
+      "continue": {
+        "throughCombat": true,
+        "toPostcombatMain": true
+      }
+    }
+  ]
+}

@@ -63,7 +63,12 @@ export type SlotAllocator = (
   /** What else a stack target must be ("target activated or triggered ability"). */
   extra?: Pick<
     TargetSpec,
-    'stackKind' | 'orSpell' | 'spellTargets' | 'stackSource' | 'differentFromSlots'
+    | 'stackKind'
+    | 'orSpell'
+    | 'spellTargets'
+    | 'stackSource'
+    | 'differentFromSlots'
+    | 'manaValueAtMost'
   >,
 ) => number;
 
@@ -1308,6 +1313,14 @@ function parseCompoundSpellFilter(phrase: string, noun: string, card: OracleCard
       withKeyword(eitherKeyword[4] as string),
     );
     return base === null ? null : base === ANY_SPELL ? quality : allOf(base, quality);
+  }
+  // "creature spells with power 4 or greater" (Thundermane Dragon): the spell's own power.
+  const power = phrase.match(/^(.*creature spells?) with power (\d+) or (greater|less)$/);
+  if (power !== null) {
+    const base = parseSpellFilter(power[1] as string, card);
+    const n = Number(power[2]);
+    if (base === null || base === ANY_SPELL) return null;
+    return allOf(base, power[3] === 'greater' ? powerAtLeast(n) : { kind: 'powerAtMost', n });
   }
   // "spells with flash" (Cunning Nightbonder): any spell that has the keyword.
   const keyword = phrase.match(/^((?:.+ )?spells?) with ([a-z ]+)$/);

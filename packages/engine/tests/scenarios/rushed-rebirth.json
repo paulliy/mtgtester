@@ -1,0 +1,78 @@
+{
+  "schemaVersion": 1,
+  "card": "Rushed Rebirth",
+  "supportCards": [
+    {
+      "name": "Scenario Bear",
+      "typeLine": "Creature — Bear",
+      "manaCost": "{1}",
+      "power": "2",
+      "toughness": "2"
+    },
+    {
+      "name": "Scenario Ogre",
+      "typeLine": "Creature — Ogre",
+      "manaCost": "{3}",
+      "power": "4",
+      "toughness": "4"
+    },
+    {
+      "name": "Scenario Doom",
+      "typeLine": "Instant",
+      "manaCost": "{1}",
+      "oracleText": "Destroy target creature."
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "rushed-rebirth-lesser-creature",
+      "title": "Rushed Rebirth: a cheaper creature when it dies",
+      "clauses": [1],
+      "instructions": ["Cast Rushed Rebirth on Scenario Ogre, then destroy it with Scenario Doom."],
+      "expectedOutcome": "P1 finds Scenario Bear, a cheaper creature, and puts it onto the battlefield tapped.",
+      "seats": {
+        "P1": {
+          "hand": ["Rushed Rebirth", "Scenario Doom"],
+          "battlefield": ["Scenario Ogre", "Swamp", "Forest", "Swamp"],
+          "libraryTop": ["Scenario Bear"]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/^Cast Rushed Rebirth/",
+          "targets": ["Scenario Ogre"]
+        },
+        {
+          "player": "P1",
+          "choose": "Pass priority"
+        },
+        {
+          "player": "P1",
+          "choose": "/^Cast Scenario Doom/",
+          "targets": ["Scenario Ogre"]
+        },
+        {
+          "player": "P1",
+          "choose": "/Scenario Bear/"
+        }
+      ],
+      "expect": [
+        {
+          "zone": {
+            "player": "P1",
+            "zone": "battlefield",
+            "has": ["Scenario Bear"]
+          }
+        },
+        {
+          "zone": {
+            "player": "P1",
+            "zone": "graveyard",
+            "has": ["Scenario Ogre"]
+          }
+        }
+      ]
+    }
+  ]
+}
