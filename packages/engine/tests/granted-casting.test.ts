@@ -137,10 +137,6 @@ const inZone = (
   zone: 'battlefield' | 'hand' | 'graveyard' | 'exile' | 'library',
   facts: { has?: string[]; lacks?: string[] },
 ) => ({ zone: { player, zone, ...facts } });
-const stats = (card: string, power: number, toughness: number) => ({
-  stats: { card, power, toughness },
-});
-const tapped = (card: string) => ({ tapped: { card, equals: true } });
 const onField = (...has: string[]) => inZone('P1', 'battlefield', { has });
 /** P2's fifth turn. */
 const theirTurn = { turn: { player: 'P2' as const, number: 5 } };
