@@ -26,6 +26,7 @@
     "Hand-size rule changes",
     "Incubate",
     "Mana production variants",
+    "Mana spend restrictions by spell/cost predicate",
     "Protection from creature types and players",
     "Put onto battlefield tapped and attacking or attached",
     "Sacrificed cost object's power/mana value",
@@ -121,42 +122,6 @@
     },
     {
       "rank": 4,
-      "feature": "Exile-and-return with delayed riders",
-      "description": "Add exile with a delayed return including optional immediate return, attached Auras and returning all cards exiled by the source.",
-      "cards": 3,
-      "weightedCards": 3,
-      "weightedDecks": 73665,
-      "slotShare": 0.00008762,
-      "xmageKnown": 0,
-      "members": [
-        {
-          "name": "Gilraen, Dúnedain Protector",
-          "rank": 4568,
-          "decks": 35093,
-          "xmageBucket": "xmage-custom-classes",
-          "trial": "docs/reviews/card-compiler-trial-02",
-          "reason": "No effect lets the controller choose to return an exiled creature immediately, and otherwise return it at the next end step with vigilance and lifelink counters; exileTargetReturnAtNextEndStep returns it unconditionally."
-        },
-        {
-          "name": "Worldgorger Dragon",
-          "rank": 5893,
-          "decks": 26153,
-          "xmageBucket": "xmage-custom-classes",
-          "trial": "docs/reviews/card-compiler-trial-02",
-          "reason": "The schema has no effect that returns every card exiled with this permanent to the battlefield under their owners' control."
-        },
-        {
-          "name": "Flickerform",
-          "rank": 9912,
-          "decks": 12419,
-          "xmageBucket": "xmage-custom-classes",
-          "trial": "docs/reviews/card-compiler-trial-02",
-          "reason": "The schema has no effect that exiles the enchanted creature together with all Auras attached to it and later returns the other exiled cards attached to that creature; exileTargetReturnAtNextEndStep covers only one target."
-        }
-      ]
-    },
-    {
-      "rank": 5,
       "feature": "Damage prevention variants",
       "description": "Add permanent prevent combat damage dealt by self and colored-source damage shields.",
       "cards": 1,
@@ -176,7 +141,7 @@
       ]
     },
     {
-      "rank": 6,
+      "rank": 5,
       "feature": "Shares-a-creature-type selector",
       "description": "Add a selector for cards sharing a creature type with the source or dying creature.",
       "cards": 2,
@@ -204,7 +169,7 @@
       ]
     },
     {
-      "rank": 7,
+      "rank": 6,
       "feature": "Turn-history conditions",
       "description": "Add conditions for this-turn history: attacked, descended, any player (incl. you) lost N life, nonland permanent left battlefield / spell warped, Pirates dealt combat damage, creatures died under your control.",
       "cards": 3,
@@ -240,7 +205,7 @@
       ]
     },
     {
-      "rank": 8,
+      "rank": 7,
       "feature": "Another player's optional choice on resolution",
       "description": "Add an effect where another player decides on resolution (opponent may sacrifice, each player may discard, defending player may let you draw) with a fallback branch.",
       "cards": 1,
@@ -260,7 +225,7 @@
       ]
     },
     {
-      "rank": 9,
+      "rank": 8,
       "feature": "Random selection of permanent, player or card",
       "description": "Add random-choice ops: random one of chosen permanents, random player per permanent with control change, random card from hand to reveal/cast.",
       "cards": 3,
@@ -296,7 +261,7 @@
       ]
     },
     {
-      "rank": 10,
+      "rank": 9,
       "feature": "Temporary or permanent characteristic-setting effects",
       "description": "Add set-base-P/T, add/lose types and abilities, set color, and become-copy effects with durations (EOT, until next turn, permanent) and X-valued P/T.",
       "cards": 3,
@@ -332,7 +297,7 @@
       ]
     },
     {
-      "rank": 11,
+      "rank": 10,
       "feature": "Dynamic mana-value comparand in selectors",
       "description": "Let manaValueAtMost/AtLeast/equals take a Value (announced X, count of Shrines, graveyard permanent count, dead target's mana value) instead of a fixed number.",
       "cards": 2,
@@ -360,6 +325,34 @@
       ]
     },
     {
+      "rank": 11,
+      "feature": "Exile-and-return with delayed riders",
+      "description": "Add exile with a delayed return including optional immediate return, attached Auras and returning all cards exiled by the source.",
+      "cards": 2,
+      "weightedCards": 2,
+      "weightedDecks": 38572,
+      "slotShare": 0.00004588,
+      "xmageKnown": 0,
+      "members": [
+        {
+          "name": "Worldgorger Dragon",
+          "rank": 5893,
+          "decks": 26153,
+          "xmageBucket": "xmage-custom-classes",
+          "trial": "docs/reviews/card-compiler-trial-02",
+          "reason": "The schema has no effect that returns every card exiled with this permanent to the battlefield under their owners' control."
+        },
+        {
+          "name": "Flickerform",
+          "rank": 9912,
+          "decks": 12419,
+          "xmageBucket": "xmage-custom-classes",
+          "trial": "docs/reviews/card-compiler-trial-02",
+          "reason": "The schema has no effect that exiles the enchanted creature together with all Auras attached to it and later returns the other exiled cards attached to that creature; exileTargetReturnAtNextEndStep covers only one target."
+        }
+      ]
+    },
+    {
       "rank": 12,
       "feature": "Token creation replacement generalization",
       "description": "Generalize tokenCreationReplacement to any token type (Food, Treasure, Clue), add-extra-token and choose-between-token-specs variants.",
@@ -381,26 +374,6 @@
     },
     {
       "rank": 13,
-      "feature": "Mana spend restrictions by spell/cost predicate",
-      "description": "Extend ManaRestriction with predicates: costs containing X, colored spells without X, nonartifact spells only (abilities/artifact spells allowed).",
-      "cards": 1,
-      "weightedCards": 1,
-      "weightedDecks": 30853,
-      "slotShare": 0.0000367,
-      "xmageKnown": 0,
-      "members": [
-        {
-          "name": "Nexos",
-          "rank": 5125,
-          "decks": 30853,
-          "xmageBucket": "xmage-custom-classes",
-          "trial": "docs/reviews/card-compiler-trial-02",
-          "reason": "The granted mana may be spent only on costs containing {X}, and ManaRestriction has no predicate for costs containing X."
-        }
-      ]
-    },
-    {
-      "rank": 14,
       "feature": "Trigger events and filters that do not exist yet",
       "description": "Add trigger events/filters for combat damage to a planeswalker or creature, playing a land, a permanent entering tapped, cycling a card, and a land-entering filter on trigger doubling.",
       "cards": 1,
@@ -420,7 +393,7 @@
       ]
     },
     {
-      "rank": 15,
+      "rank": 14,
       "feature": "Face-down pile split with opponent choice",
       "description": "Add two-pile split where an opponent chooses which pile goes to hand.",
       "cards": 1,
@@ -440,7 +413,7 @@
       ]
     },
     {
-      "rank": 16,
+      "rank": 15,
       "feature": "Per-player scope and chooser on effects",
       "description": "Add player-scope/chooser fields so each player (or the event player/chosen opponent) performs hand-shuffle, sacrifice choice, return-to-hand, draw, mana and graveyard returns.",
       "cards": 2,
@@ -468,7 +441,7 @@
       ]
     },
     {
-      "rank": 17,
+      "rank": 16,
       "feature": "Variable-count target slots and chosen-count value",
       "description": "Support 'any number of target' slots, distributing counters among them, and a Value counting the cards/targets chosen.",
       "cards": 2,
@@ -496,7 +469,7 @@
       ]
     },
     {
-      "rank": 18,
+      "rank": 17,
       "feature": "Modern keyword actions (venture, ring tempts, suspect, crime)",
       "description": "Add venture, the Ring tempts you, suspect state and commit-a-crime trigger.",
       "cards": 2,
@@ -524,7 +497,7 @@
       ]
     },
     {
-      "rank": 19,
+      "rank": 18,
       "feature": "Conditional spell cost modification",
       "description": "Extend costReduction/tax with conditions: spell cast from graveyard, target is tapped, spells targeting this creature, spells the drawing player casts.",
       "cards": 2,
@@ -553,7 +526,7 @@
       ]
     },
     {
-      "rank": 20,
+      "rank": 19,
       "feature": "Counters read from events and other permanents",
       "description": "Add Values for number/kind of counters placed in the triggering event and counters on another permanent (token P/T).",
       "cards": 2,
@@ -581,7 +554,7 @@
       ]
     },
     {
-      "rank": 21,
+      "rank": 20,
       "feature": "Counterspell riders",
       "description": "Add counter variants: counter then put on battlefield under your control, counter unless pay X with tap-lands penalty, lose life per creature for countered object's controller.",
       "cards": 1,
@@ -601,7 +574,7 @@
       ]
     },
     {
-      "rank": 22,
+      "rank": 21,
       "feature": "Reveal/exile/mill-until loops with leftovers handling",
       "description": "Add a repeat-until-predicate reveal/exile/mill op (until creature/land/instant card or N cards) with rest to bottom/graveyard and optional cast or hand.",
       "cards": 1,
@@ -621,7 +594,7 @@
       ]
     },
     {
-      "rank": 23,
+      "rank": 22,
       "feature": "Unless-you-do non-mana payments",
       "description": "Support 'unless you return a land / tap two creatures' as a choice with sacrifice-or-draw fallback.",
       "cards": 1,
@@ -641,7 +614,7 @@
       ]
     },
     {
-      "rank": 24,
+      "rank": 23,
       "feature": "Damage-would-kill replacement: exile instead",
       "description": "Add a this-turn replacement exiling creatures damaged by the effect that would die.",
       "cards": 1,
@@ -998,6 +971,10 @@
       "by": "modeled"
     },
     {
+      "name": "Gilraen, Dúnedain Protector",
+      "by": "modeled"
+    },
+    {
       "name": "Go-Shintai of Hidden Cruelty",
       "by": "modeled"
     },
@@ -1123,6 +1100,10 @@
     },
     {
       "name": "Mycoloth",
+      "by": "modeled"
+    },
+    {
+      "name": "Nexos",
       "by": "modeled"
     },
     {

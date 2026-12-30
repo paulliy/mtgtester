@@ -694,6 +694,34 @@ export const BLOOD: TokenSpec = {
   ],
 };
 
+/** "Create a Tarmogoyf token" (Tarmogoyf Nest): the token has that card's characteristics. */
+export const TARMOGOYF: TokenSpec = {
+  name: 'Tarmogoyf',
+  typeLine: 'Token Creature — Lhurgoyf',
+  types: ['Creature'],
+  subtypes: ['Lhurgoyf'],
+  colors: ['G'],
+  power: null,
+  toughness: null,
+  manaCost: {
+    generic: 1,
+    colorless: 0,
+    colored: { W: 0, U: 0, B: 0, R: 0, G: 1 },
+  },
+  manaCostText: '{1}{G}' as never,
+  staticEffects: [
+    {
+      affects: { kind: 'self' },
+      op: {
+        layer: 7,
+        sublayer: 'a',
+        power: { kind: 'cardTypesInAllGraveyards' },
+        toughness: { kind: 'plus', of: { kind: 'cardTypesInAllGraveyards' }, n: 1 },
+      },
+    },
+  ],
+};
+
 /** Junk (CR 111.10t): an impulse draw at sorcery speed. */
 export const JUNK: TokenSpec = {
   ...artifactToken({ name: 'Junk', subtypes: ['Junk'] }),
@@ -917,6 +945,7 @@ export const ALL_TOKENS: TokenSpec[] = [
   GOLD,
   BLOOD,
   JUNK,
+  TARMOGOYF,
   LANDER,
   MAP,
   MONSTER_ROLE,

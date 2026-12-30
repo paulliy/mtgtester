@@ -44,6 +44,7 @@ import {
   opponentsOf,
   lifeBudget,
 } from '../state/queries';
+import { blockedAttackers } from '../state/objects';
 import type { GameContext } from '../state/types';
 import { canPay, describeManaCost } from '../mana/cost';
 import type { ParsedManaCost } from '../mana/cost';
@@ -1240,7 +1241,7 @@ export function evaluateCondition(
         host !== undefined &&
         selectPermanents(ctx, condition.selector, source).some(
           (perm) =>
-            perm.blockedByOrdered.includes(host.id) || host.blockedByOrdered.includes(perm.id),
+            blockedAttackers(perm).includes(host.id) || blockedAttackers(host).includes(perm.id),
         )
       );
     }

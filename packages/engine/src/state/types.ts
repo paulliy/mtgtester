@@ -233,6 +233,8 @@ export interface EngineObject extends GameObject {
   preparedBy?: ObjectId;
   /** The active face while a modal DFC is on the battlefield. Non-battlefield cards use front. */
   face?: 'front' | 'back';
+  /** Set only while the engine works out how this card enters with its back face up (CR 712.14a). */
+  entersTransformed?: true;
   /**
    * A Room permanent's unlocked designations (CR 709.5c), in printed order. Absent means both
    * doors are locked; never present off the battlefield.
@@ -592,6 +594,8 @@ export interface EngineCardObject extends EngineObject, CastRecord {
   >;
   /** Mana from Treasure permanents spent to cast this card, retained until it enters. */
   treasureManaSpentToCast?: number;
+  /** Mana from artifact sources spent to cast it (Coin of Mastery). */
+  artifactManaSpentToCast?: number;
   /** How many colors of mana were spent to cast it (sunburst, CR 702.44a). */
   colorsOfManaSpentToCast?: number;
   /** Creatures tapped for convoke to cast this card, retained until it enters. */
@@ -994,6 +998,8 @@ export interface UntilEotEffect extends ContinuousEffect {
    * animated Forest is a creature dying).
    */
   targetObjectIds?: ObjectId[];
+  /** It ends once its permanent has none of these counters (Minas Morgul). */
+  whileCounter?: string;
   kind:
     | 'ptDelta'
     | 'grantKeyword'

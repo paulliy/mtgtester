@@ -1177,7 +1177,7 @@ const MANA_N_OF_ONE_COLOR_RE = /^add (\w+) mana of any one color$/;
  * "â€¦Spend this mana only to cast a Dragon creature spell." (Haven of the Spirit Dragon) â€” a
  * CR 106.6 restriction riding on the mana produced.
  */
-const MANA_SPEND_ONLY_RE = /^(add [^.]+)\. spend this mana only to (.+)$/;
+const MANA_SPEND_ONLY_RE = /^(add [^.]+)\. spend this mana only (?:to )?(.+)$/;
 const MANA_SPEND_UNCOUNTERABLE_RE =
   /^(add [^.]+)\. spend this mana only to (.+?),? and that spell (?:can't|cannot) be countered$/;
 
@@ -1798,7 +1798,8 @@ function parseActivatedLineForController(line: string, card: OracleCard): Activa
     lower = sorceryOnly[1] as string;
   }
   // "X can't be 0" (Katara, Water Tribe's Hope).
-  const nonzeroX = lower.match(/^(.+)\. x can't be 0$/);
+  // "This ability can't be copied and X can't be 0" (Gogo, Master of Mimicry).
+  const nonzeroX = lower.match(/^(.+?)\. (this ability can't be copied and )?x can't be 0$/);
   if (nonzeroX !== null) lower = nonzeroX[1] as string;
   // "Sacrifice up to three permanents" (Baba Lysaga): X is how many, chosen from none to three.
   const upTo = lower.match(/^([^:]*\bsacrifice )up to (\w+) ([a-z]+s:.+)$/);
@@ -2088,6 +2089,7 @@ function parseActivatedLineForController(line: string, card: OracleCard): Activa
       targets,
       effects,
       ...(block?.targetsX === undefined ? {} : { targetsX: block.targetsX }),
+      ...(nonzeroX?.[2] === undefined ? {} : { cantBeCopied: true as const }),
       description: line,
     },
   };
@@ -6381,6 +6383,11 @@ function interpretOracleCard(card: OracleCard): CardDefinition {
       /\b([Cc]opy (?:it|that spell|target [a-z ]+? (?:spell|ability)(?: you control)?(?: from an?(?:other)? [a-z' ]*?source(?: that's not a commander)?)?))\. You may choose new targets for the copy(?=\.|$)/g,
       '$1, choosing new targets for the copy',
     )
+    // Endless Whispers: "that player" is the opponent just chosen.
+    .replace(
+      /\bchoose (target opponent)\. That player (puts this card from its owner's graveyard)/gi,
+      '$1 $2',
+    )
     // "Choose a color. White creatures you control gain protection from the chosen color …" (Brave
     // the Elements): one color, chosen as the grant resolves.
     .replace(
@@ -7501,6 +7508,12 @@ function interpretOracleCard(card: OracleCard): CardDefinition {
         else if (filter !== null) wardOther = { kind: 'sacrifice', filter, noun: m[1] as string };
         if (wardOther !== undefined) continue;
       }
+      // "Ward—Collect evidence 4" (Axebane Ferox).
+      const evidence = lower.match(/^ward[\u2014\u2013-]\s*collect evidence (\d+)$/);
+      if (evidence !== null && ward === undefined && wardLife === undefined) {
+        wardOther ??= { kind: 'evidence', amount: Number(evidence[1]) };
+        continue;
+      }
     }
     // 1. A pure keyword list ("Flying, vigilance", "Flying, ward {3}").
     {
@@ -7670,6 +7683,21 @@ function interpretOracleCard(card: OracleCard): CardDefinition {
         const count = gorma[3] === undefined ? constant(1) : parseForEachCount(gorma[3], card);
         if (affects !== null && count !== null) {
           additionalCountersOnEntry.push({ affects, counter: gorma[2] as string, count });
+          continue;
+        }
+      }
+      // Coin of Mastery.
+      const mastery = lower.match(
+        /^each (creature you control) enters with an additional (\+1\/\+1) counter on it for each mana from an artifact source spent to cast it$/,
+      );
+      if (mastery !== null) {
+        const affects = parseSubject(mastery[1] as string, card);
+        if (affects !== null) {
+          additionalCountersOnEntry.push({
+            affects,
+            counter: mastery[2] as string,
+            count: { kind: 'artifactManaSpent' },
+          });
           continue;
         }
       }
@@ -7883,6 +7911,13 @@ function interpretOracleCard(card: OracleCard): CardDefinition {
     }
     if (lower === NO_MAXIMUM_HAND_SIZE) {
       ruleStatics.push({ kind: 'noMaximumHandSize' });
+      continue;
+    }
+    if (
+      lower ===
+      'as you cascade, you may put a land card from among the exiled cards onto the battlefield tapped'
+    ) {
+      ruleStatics.push({ kind: 'cascadePutsLand' });
       continue;
     }
     // Platinum Angel / Abyssal Persecutor (CR 104.3a): each clause is its own restriction.
@@ -8612,6 +8647,30 @@ function interpretOracleCard(card: OracleCard): CardDefinition {
         lineIndex = activatedEnd;
         continue;
       }
+    }
+    // Craft (CR 702.167a): the exiled material is a permanent you control or a card in your
+    // graveyard, so each way to pay is its own ability.
+    const craft = lower.match(/^craft with (artifact|creature|enchantment|land) ((?:\{[^}]+\})+)$/);
+    const craftCost = craft === null ? null : parseManaCost(craft[2]!.toUpperCase() as never).cost;
+    if (craft !== null && craftCost !== null && !isSpell) {
+      const material = ofType(titleCase(craft[1] as string));
+      for (const from of [
+        { kind: 'exilePermanent' as const, selector: allOf(OTHER, material) },
+        { kind: 'exileCardsFromGraveyard' as const, count: 1, selector: material },
+      ])
+        activatedAbilities.push({
+          costs: [{ kind: 'mana', cost: craftCost }, { kind: 'exileSelf' }, from],
+          timing: 'sorcery',
+          ability: {
+            kind: 'activated',
+            targets: [],
+            effects: [{ op: 'returnCraftedSource' }],
+            description: `Craft: exile a ${craft[1] as string} ${
+              from.kind === 'exilePermanent' ? 'you control' : 'card from your graveyard'
+            }`,
+          },
+        });
+      continue;
     }
     // 4d. "This spell can't be countered." â€” a property of the spell object itself (CR 601),
     //     not an effect it does at resolution: it changes what the `counter` executor and

@@ -1,0 +1,60 @@
+{
+  "schemaVersion": 1,
+  "card": "Coin of Mastery",
+  "supportCards": [
+    {
+      "name": "Scenario Golem",
+      "typeLine": "Artifact Creature — Golem",
+      "manaCost": "{4}",
+      "oracleText": "",
+      "power": "4",
+      "toughness": "4"
+    },
+    {
+      "name": "Scenario Ring",
+      "typeLine": "Artifact",
+      "manaCost": "{1}",
+      "oracleText": "{T}: Add {C}{C}."
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "coin-of-mastery-counts-artifact-mana",
+      "title": "Coin of Mastery: well-spent coin",
+      "clauses": [1],
+      "instructions": [
+        "Cast Scenario Golem with two mana from Scenario Ring and two from your lands."
+      ],
+      "expectedOutcome": "Scenario Golem has two +1/+1 counters.",
+      "seats": {
+        "P1": {
+          "hand": ["Scenario Golem"],
+          "battlefield": [
+            {
+              "card": "Coin of Mastery",
+              "tapped": true
+            },
+            "Scenario Ring",
+            "Forest",
+            "Forest"
+          ]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/^Cast Scenario Golem/"
+        }
+      ],
+      "expect": [
+        {
+          "stats": {
+            "card": "Scenario Golem",
+            "power": 6,
+            "toughness": 6
+          }
+        }
+      ]
+    }
+  ]
+}

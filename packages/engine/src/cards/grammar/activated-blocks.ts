@@ -86,7 +86,194 @@ const CONSTRUCTS_YOU_CONTROL: Value = {
   scope: 'you',
 };
 
+const CREATURE = ofType('Creature');
+
 const BLOCKS: readonly (readonly [RegExp, Block])[] = [
+  // Golden Guardian.
+  [
+    /^~ fights another target creature you control\. when (?:this creature|~) dies this turn, return it to the battlefield transformed under your control$/,
+    (_m, slot) => [
+      {
+        op: 'fight',
+        first: 'source',
+        second: slot({ kind: 'creature', controller: 'you', filter: OTHER }),
+      },
+      {
+        op: 'registerDelayedTrigger',
+        when: 'dies',
+        target: 'source',
+        sameObject: true,
+        expiry: 'cleanup',
+        ability: {
+          kind: 'triggered',
+          targets: [],
+          effects: [
+            { op: 'returnDiedTriggerObject', returnUnder: 'sourceController', transformed: true },
+          ],
+          description: 'Return it to the battlefield transformed under your control',
+        },
+      },
+    ],
+  ],
+  // Underdark Rift.
+  [
+    /^roll a d(\d+)\. put target artifact, creature, or planeswalker into its owner's library just beneath the top x cards of that library, where x is the result$/,
+    (m, slot) => [
+      { op: 'rollDie', sides: Number(m[1]) },
+      {
+        op: 'putBeneathLibraryTop',
+        target: slot({
+          kind: 'permanent',
+          filter: anyOf(ofType('Artifact'), CREATURE, ofType('Planeswalker')),
+        }),
+        above: { kind: 'dieRolled' },
+      },
+    ],
+  ],
+  // Gogo, Master of Mimicry.
+  [
+    /^copy target activated or triggered ability you control x times(?:\. you may choose new targets for the copies|, choosing new targets for the copies)$/,
+    (_m, slot) => [
+      {
+        op: 'copyTargetAbility',
+        target: slot({ kind: 'stackObject', controller: 'you', stackKind: 'ability' }),
+        count: { kind: 'xValue' },
+        newTargets: true,
+      },
+    ],
+  ],
+  // Zack Fair.
+  [
+    /^target creature you control gains indestructible until end of turn\. put ~'s counters on that creature and attach an equipment that was attached to ~ to that creature$/,
+    (_m, slot) => {
+      const target = slot({ kind: 'creature', controller: 'you' });
+      return [
+        { op: 'grantKeywordUntilEot', target, keyword: 'indestructible' },
+        { op: 'passOnCountersAndEquipment', target },
+      ];
+    },
+  ],
+  // Gilraen, Dúnedain Protector.
+  [
+    /^exile another target creature you control\. you may return that card to the battlefield under its owner's control\. if you don't, at the beginning of the next end step, return that card to the battlefield under its owner's control with a vigilance counter and a lifelink counter on it$/,
+    (_m, slot) => [
+      {
+        op: 'exileThenReturnNowOrLater',
+        target: slot({ kind: 'creature', controller: 'you', filter: OTHER }),
+        laterCounters: ['vigilance', 'lifelink'],
+      },
+    ],
+  ],
+  // Eladamri, Korvecdal.
+  [
+    /^reveal a card from your hand or the top card of your library\. if you reveal a creature card this way, put it onto the battlefield$/,
+    () => [{ op: 'revealOneToBattlefield', cardType: 'Creature' }],
+  ],
+  // Hidetsugu, Devouring Chaos.
+  [
+    /^exile the top card of your library\. you may play that card this turn\. when you exile a nonland card this way, ~ deals damage equal to the exiled card's mana value to any target$/,
+    () => [
+      {
+        op: 'exileTopNPlayableUntilEot',
+        count: constant(1),
+        ifExiled: [
+          {
+            land: false,
+            then: [
+              {
+                op: 'reflexiveTrigger',
+                then: {
+                  kind: 'triggered',
+                  targets: [{ kind: 'anyTarget' }],
+                  effects: [{ op: 'dealDamage', target: 0, amount: { kind: 'xValue' } }],
+                  description:
+                    "It deals damage equal to the exiled card's mana value to any target",
+                },
+              },
+            ],
+          },
+        ],
+      },
+    ],
+  ],
+  // Minas Morgul, Dark Fortress.
+  [
+    /^put a shadow counter on target creature\. for as long as that creature has a shadow counter on it, it's a wraith in addition to its other types$/,
+    (_m, slot) => {
+      const target = slot({ kind: 'creature' });
+      return [
+        { op: 'putCounters', target, counter: 'shadow', count: 1 },
+        { op: 'addSubtypeWhileCounter', target, counter: 'shadow', subtype: 'Wraith' },
+      ];
+    },
+  ],
+  // Wishing Well.
+  [
+    new RegExp(
+      `^put a coin counter on ${SELF}\\. when you do, you may cast target instant or sorcery card with mana value equal to the number of coin counters on ${SELF} from your graveyard without paying its mana cost, exiling it if it would be put into your graveyard$`,
+    ),
+    () => [
+      { op: 'putCounters', target: 'source', counter: 'coin', count: 1 },
+      {
+        op: 'reflexiveTrigger',
+        then: {
+          kind: 'triggered',
+          targets: [
+            {
+              kind: 'cardInGraveyard',
+              graveyardOwnerScope: 'controller',
+              filter: allOf(anyOf(ofType('Instant'), ofType('Sorcery')), { kind: 'manaValueIsX' }),
+            },
+          ],
+          targetsX: { kind: 'countersOnSelf', counter: 'coin' },
+          effects: [
+            {
+              op: 'castTargetFromGraveyardFree',
+              target: 0,
+              exileInstead: true,
+              optional: true,
+            },
+          ],
+          description: 'You may cast target instant or sorcery card without paying its mana cost',
+        },
+      },
+    ],
+  ],
+  // Conduit of Worlds.
+  [
+    /^choose target nonland permanent card in your graveyard\. if you haven't cast a spell this turn, you may cast that card\. if you do, you can't cast additional spells this turn$/,
+    (_m, slot) => [
+      {
+        op: 'castFromGraveyardAsOnlySpell',
+        target: slot({
+          kind: 'cardInGraveyard',
+          graveyardOwnerScope: 'controller',
+          filter: allOf(
+            not(ofType('Land')),
+            anyOf(...['Artifact', 'Battle', 'Creature', 'Enchantment', 'Planeswalker'].map(ofType)),
+          ),
+        }),
+      },
+    ],
+  ],
+  // Scholar of New Horizons.
+  [
+    /^search your library for a plains card and reveal it\. if an opponent controls more lands than you, you may put that card onto the battlefield tapped\. if you don't put the card onto the battlefield, put it into your hand\. then shuffle$/,
+    () => [
+      {
+        op: 'searchLibrary',
+        filter: ofSubtype('Plains'),
+        destinations: [
+          {
+            zone: 'hand',
+            battlefieldTappedIf: { kind: 'opponentControlsMore', selector: ofType('Land') },
+          },
+        ],
+        reveal: true,
+      },
+      SHUFFLE,
+    ],
+  ],
   // Stardew Valley. Each opponent is "another player", since every player is on their own side.
   [
     /^choose target permanent you control\. draw a card, then another player of your choice may gain control of that permanent$/,

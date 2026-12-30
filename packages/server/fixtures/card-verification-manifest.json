@@ -54440,6 +54440,438 @@
         }
       ],
       "gameplayAiScenarioIds": []
+    },
+    "58afb897-4d57-4b53-a5c3-b532cb3d5180": {
+      "name": "Golden Guardian // Gold-Forge Garrison",
+      "oracleSha256": "96b1500a56345676002cb7699f146de54d0bd1707ee2451a497792ed9d17e5aa",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "Defender",
+          "implementation": ["Keyword.defender"],
+          "engineTestIds": [],
+          "viewerScenarioIds": []
+        },
+        {
+          "oracleText": "{2}: This creature fights another target creature you control. When this creature dies this turn, return it to the battlefield transformed under your control.",
+          "implementation": [
+            "engine: a creature that dies this turn returns with its back face up"
+          ],
+          "engineTestIds": [
+            "cards/golden-guardian-gold-forge-garrison.test.ts::golden-guardian-becomes-a-land",
+            "returned-transformed.test.ts::guardian-survives — Golden Guardian: surviving the fight, it stays a creature, and dying next turn brings nothing back"
+          ],
+          "viewerScenarioIds": ["golden-guardian-becomes-a-land"]
+        },
+        {
+          "oracleText": "(Transforms from Golden Guardian.)",
+          "implementation": ["reminder text"],
+          "engineTestIds": [],
+          "viewerScenarioIds": []
+        },
+        {
+          "oracleText": "{T}: Add two mana of any one color.",
+          "implementation": ["interpreter: mana ability"],
+          "engineTestIds": [],
+          "viewerScenarioIds": []
+        },
+        {
+          "oracleText": "{4}, {T}: Create a 4/4 colorless Golem artifact creature token.",
+          "implementation": ["interpreter: create token"],
+          "engineTestIds": [
+            "cards/golden-guardian-gold-forge-garrison.test.ts::golden-guardian-becomes-a-land"
+          ],
+          "viewerScenarioIds": ["golden-guardian-becomes-a-land"]
+        }
+      ],
+      "gameplayAiScenarioIds": []
+    },
+    "883a4180-9ede-4249-a4b8-3a29c998fb63": {
+      "name": "Tithing Blade // Consuming Sepulcher",
+      "oracleSha256": "a325766eaded6d26ba99788be6b7249d42d599423c804962737776debb18dbd8",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "When this artifact enters, each opponent sacrifices a creature of their choice.",
+          "implementation": ["interpreter: each opponent sacrifices"],
+          "engineTestIds": [],
+          "viewerScenarioIds": []
+        },
+        {
+          "oracleText": "Craft with creature {4}{B} ({4}{B}, Exile this artifact, Exile a creature you control or a creature card from your graveyard: Return this card transformed under its owner's control. Craft only as a sorcery.)",
+          "implementation": [
+            "engine: craft with a creature you control or a creature card in your graveyard"
+          ],
+          "engineTestIds": [
+            "cards/tithing-blade-consuming-sepulcher.test.ts::tithing-blade-crafts-with-a-creature",
+            "returned-transformed.test.ts::blade-crafted-with-a-creature — Tithing Blade: exiling a creature you control",
+            "returned-transformed.test.ts::blade-crafted-from-the-graveyard — Tithing Blade: exiling a creature card, then draining each upkeep",
+            "returned-transformed.test.ts::blade-needs-a-creature — Tithing Blade: no craft without a creature to exile"
+          ],
+          "viewerScenarioIds": ["tithing-blade-crafts-with-a-creature"]
+        },
+        {
+          "oracleText": "At the beginning of your upkeep, each opponent loses 1 life and you gain 1 life.",
+          "implementation": ["reminder text"],
+          "engineTestIds": [],
+          "viewerScenarioIds": []
+        }
+      ],
+      "gameplayAiScenarioIds": []
+    },
+    "7d6ccd0b-df16-40b2-930b-bcde0b6ef73f": {
+      "name": "Journey to Eternity // Atzal, Cave of Eternity",
+      "oracleSha256": "019c09b7e71657b2d7708be3acebeca4b74b268678ee0e1bef3168d93becd923",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "Enchant creature you control",
+          "implementation": ["Keyword.enchant"],
+          "engineTestIds": [],
+          "viewerScenarioIds": []
+        },
+        {
+          "oracleText": "When enchanted creature dies, return it to the battlefield under your control, then return this card to the battlefield transformed under your control.",
+          "implementation": [
+            "engine: the creature and then the Aura return, the Aura with its back face up"
+          ],
+          "engineTestIds": [
+            "cards/journey-to-eternity-atzal-cave-of-eternity.test.ts::journey-to-eternity-both-return"
+          ],
+          "viewerScenarioIds": ["journey-to-eternity-both-return"]
+        },
+        {
+          "oracleText": "(Transforms from Journey to Eternity.)",
+          "implementation": ["reminder text"],
+          "engineTestIds": [],
+          "viewerScenarioIds": []
+        },
+        {
+          "oracleText": "{T}: Add one mana of any color.",
+          "implementation": ["interpreter: mana ability"],
+          "engineTestIds": [],
+          "viewerScenarioIds": []
+        },
+        {
+          "oracleText": "{3}{B}{G}, {T}: Return target creature card from your graveyard to the battlefield.",
+          "implementation": ["interpreter: reanimate"],
+          "engineTestIds": [],
+          "viewerScenarioIds": []
+        }
+      ],
+      "gameplayAiScenarioIds": []
+    },
+    "e84d146a-1c67-49df-b062-622794e45c42": {
+      "name": "Zack Fair",
+      "oracleSha256": "7161b44ad0905788b86dde09b9179f043db4e11c1eedbd279236dc224f6a50ed",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "Zack Fair enters with a +1/+1 counter on it.",
+          "implementation": ["interpreter: enters with a counter"],
+          "engineTestIds": [],
+          "viewerScenarioIds": []
+        },
+        {
+          "oracleText": "{1}, Sacrifice Zack Fair: Target creature you control gains indestructible until end of turn. Put Zack Fair's counters on that creature and attach an Equipment that was attached to Zack Fair to that creature.",
+          "implementation": ["engine: the sacrificed creature hands on its counters and Equipment"],
+          "engineTestIds": [
+            "cards/zack-fair.test.ts::zack-fair-hands-on-the-sword",
+            "returned-transformed.test.ts::zack-hands-on-everything — Zack Fair: counters, Equipment and indestructible"
+          ],
+          "viewerScenarioIds": ["zack-fair-hands-on-the-sword"]
+        }
+      ],
+      "gameplayAiScenarioIds": []
+    },
+    "27e83bae-0ffe-4cc7-a6c0-cbca25f2ba4e": {
+      "name": "Gilraen, Dúnedain Protector",
+      "oracleSha256": "f2001e639c8cc13d8dbfcf8cbbb19b6a9c832b7a64a48a5283caa6dbd233c4e3",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "{2}, {T}: Exile another target creature you control. You may return that card to the battlefield under its owner's control. If you don't, at the beginning of the next end step, return that card to the battlefield under its owner's control with a vigilance counter and a lifelink counter on it.",
+          "implementation": ["engine: a card returned now, or later with counters"],
+          "engineTestIds": [
+            "cards/gilraen-dunedain-protector.test.ts::gilraen-returns-it-later",
+            "returned-transformed.test.ts::gilraen-returns-now — Gilraen: back at once with no counters"
+          ],
+          "viewerScenarioIds": ["gilraen-returns-it-later"]
+        }
+      ],
+      "gameplayAiScenarioIds": []
+    },
+    "9aff3d55-e25d-4f06-a783-c3aa9eb9fd50": {
+      "name": "Eladamri, Korvecdal",
+      "oracleSha256": "afd99e49a4aebf85cf9d9da52a0c05d101ee2e533e3bdb1ef92e73d99eca9747",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "You may look at the top card of your library any time.",
+          "implementation": ["interpreter: look at the top card"],
+          "engineTestIds": [],
+          "viewerScenarioIds": []
+        },
+        {
+          "oracleText": "You may cast creature spells from the top of your library.",
+          "implementation": ["interpreter: cast from the library"],
+          "engineTestIds": [],
+          "viewerScenarioIds": []
+        },
+        {
+          "oracleText": "{G}, {T}, Tap two untapped creatures you control: Reveal a card from your hand or the top card of your library. If you reveal a creature card this way, put it onto the battlefield. Activate only during your turn.",
+          "implementation": ["engine: reveal one card from hand or library"],
+          "engineTestIds": [
+            "cards/eladamri-korvecdal.test.ts::eladamri-reveals-from-hand",
+            "returned-transformed.test.ts::eladamri-from-library — Eladamri: another card revealed stays where it is"
+          ],
+          "viewerScenarioIds": ["eladamri-reveals-from-hand"]
+        }
+      ],
+      "gameplayAiScenarioIds": []
+    },
+    "ed14be15-8f8d-4fe3-a147-f5da8ed873bf": {
+      "name": "Conduit of Worlds",
+      "oracleSha256": "2cf9e74ca4260c638317761796ec4284d3e227d832696e6d93312fbf7d8cd624",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "You may play lands from your graveyard.",
+          "implementation": ["interpreter: lands from the graveyard"],
+          "engineTestIds": [],
+          "viewerScenarioIds": []
+        },
+        {
+          "oracleText": "{T}: Choose target nonland permanent card in your graveyard. If you haven't cast a spell this turn, you may cast that card. If you do, you can't cast additional spells this turn. Activate only as a sorcery.",
+          "implementation": ["engine: the turn’s only spell, cast from the graveyard"],
+          "engineTestIds": [
+            "cards/conduit-of-worlds.test.ts::conduit-of-worlds-one-spell",
+            "returned-transformed.test.ts::conduit-one-spell — Conduit of Worlds: it costs mana, and no other spell this turn",
+            "returned-transformed.test.ts::conduit-after-a-spell — Conduit of Worlds: nothing to cast after another spell, or without the mana"
+          ],
+          "viewerScenarioIds": ["conduit-of-worlds-one-spell"]
+        }
+      ],
+      "gameplayAiScenarioIds": []
+    },
+    "61586052-7d69-489c-84c4-0359228d131b": {
+      "name": "Gogo, Master of Mimicry",
+      "oracleSha256": "8d19a1243d6a835e85107ae3996ae671f25068c8a088d5d777cd7ec94e45d07a",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "{X}{X}, {T}: Copy target activated or triggered ability you control X times. You may choose new targets for the copies. This ability can't be copied and X can't be 0. (Mana abilities can't be targeted.)",
+          "implementation": ["engine: copy an ability X times, X at least 1, itself never copied"],
+          "engineTestIds": [
+            "cards/gogo-master-of-mimicry.test.ts::gogo-mimics-twice",
+            "returned-transformed.test.ts::gogo-needs-x — Gogo: X can’t be 0"
+          ],
+          "viewerScenarioIds": ["gogo-mimics-twice"]
+        }
+      ],
+      "gameplayAiScenarioIds": []
+    },
+    "d78518ee-df79-48d1-b9d5-4f968b441899": {
+      "name": "Coin of Mastery",
+      "oracleSha256": "febfe52898f4bb8aac5a03861384253ec7c117c7abeec46783dd9ff27e72d010",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "Each creature you control enters with an additional +1/+1 counter on it for each mana from an artifact source spent to cast it.",
+          "implementation": [
+            "engine: mana from artifact sources is counted as a creature spell is paid for"
+          ],
+          "engineTestIds": [
+            "cards/coin-of-mastery.test.ts::coin-of-mastery-counts-artifact-mana",
+            "returned-transformed.test.ts::coin-ignores-land-mana — Coin of Mastery: none for mana from lands"
+          ],
+          "viewerScenarioIds": ["coin-of-mastery-counts-artifact-mana"]
+        },
+        {
+          "oracleText": "{T}: Create a Treasure token. (It's an artifact with \"{T}, Sacrifice this token: Add one mana of any color.\")",
+          "implementation": ["interpreter: Treasure token"],
+          "engineTestIds": [],
+          "viewerScenarioIds": []
+        }
+      ],
+      "gameplayAiScenarioIds": []
+    },
+    "4b9a2d17-205a-49cf-98c3-fd833015da18": {
+      "name": "Nexos",
+      "oracleSha256": "a4c88e4f880eeebb559b247d0f78a7900563a0bfab18a56b1d70d2e5ee5b1e8b",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "Strategic Coordinator — Basic lands you control have \"{T}: Add {C}{C}. Spend this mana only on costs that contain {X}.\"",
+          "implementation": ["engine: mana that pays only for costs with {X}"],
+          "engineTestIds": [
+            "cards/nexos.test.ts::nexos-pays-for-x",
+            "returned-transformed.test.ts::nexos-only-for-x — Nexos: no other cost can use it"
+          ],
+          "viewerScenarioIds": ["nexos-pays-for-x"]
+        }
+      ],
+      "gameplayAiScenarioIds": []
+    },
+    "35b3ae1c-4116-49b0-89a9-7332fe9bbff0": {
+      "name": "Axebane Ferox",
+      "oracleSha256": "49af1a8f3546980380a9ebcf7c9110080914c54e0b6fd0f0edd891039e39e7ee",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "Deathtouch, haste",
+          "implementation": ["Keyword.deathtouch, Keyword.haste"],
+          "engineTestIds": [],
+          "viewerScenarioIds": []
+        },
+        {
+          "oracleText": "Ward—Collect evidence 4. (Whenever this creature becomes the target of a spell or ability an opponent controls, counter it unless that player exiles cards with total mana value 4 or greater from their graveyard.)",
+          "implementation": ["engine: ward paid by exiling cards worth 4 from the graveyard"],
+          "engineTestIds": [
+            "cards/axebane-ferox.test.ts::axebane-ferox-evidence",
+            "returned-transformed.test.ts::ferox-too-little-evidence — Axebane Ferox: with less than 4 the spell is countered"
+          ],
+          "viewerScenarioIds": ["axebane-ferox-evidence"]
+        }
+      ],
+      "gameplayAiScenarioIds": []
+    },
+    "78dbbc15-9304-4178-b9b2-1db6c64ca11a": {
+      "name": "Wishing Well",
+      "oracleSha256": "6259efb1e982ad8bd2b4ae054b6ebe9f079444a2074caef44ee9c24f7718a777",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "{T}: Put a coin counter on this artifact. When you do, you may cast target instant or sorcery card with mana value equal to the number of coin counters on this artifact from your graveyard without paying its mana cost. If that spell would be put into your graveyard, exile it instead. Activate only as a sorcery.",
+          "implementation": [
+            "engine: a target worth as many as the coin counters, cast free and then exiled"
+          ],
+          "engineTestIds": [
+            "cards/wishing-well.test.ts::wishing-well-second-coin",
+            "returned-transformed.test.ts::well-matches-coins — Wishing Well: a card worth exactly that many coins, then exiled"
+          ],
+          "viewerScenarioIds": ["wishing-well-second-coin"]
+        }
+      ],
+      "gameplayAiScenarioIds": []
+    },
+    "867dbd5a-c3cf-41ce-980b-c9babc6f30f2": {
+      "name": "Minas Morgul, Dark Fortress",
+      "oracleSha256": "0f6beef20cf008c872199012d9a2fc4e6c3d22cca54ab63dfba7e417321bcf46",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "Minas Morgul enters tapped.",
+          "implementation": ["interpreter: enters tapped"],
+          "engineTestIds": [],
+          "viewerScenarioIds": []
+        },
+        {
+          "oracleText": "{T}: Add {B}.",
+          "implementation": ["interpreter: mana ability"],
+          "engineTestIds": [],
+          "viewerScenarioIds": []
+        },
+        {
+          "oracleText": "{3}{B}, {T}: Put a shadow counter on target creature. For as long as that creature has a shadow counter on it, it's a Wraith in addition to its other types. (A creature with shadow can block or be blocked by only creatures with shadow.)",
+          "implementation": ["engine: a type that lasts as long as the shadow counter"],
+          "engineTestIds": [
+            "cards/minas-morgul-dark-fortress.test.ts::minas-morgul-makes-a-wraith",
+            "returned-transformed.test.ts::morgul-makes-a-wraith — Minas Morgul: shadow, and a Wraith while the counter lasts"
+          ],
+          "viewerScenarioIds": ["minas-morgul-makes-a-wraith"]
+        }
+      ],
+      "gameplayAiScenarioIds": []
+    },
+    "29fede1b-e379-46d4-93e9-a589c896add6": {
+      "name": "Tarmogoyf Nest",
+      "oracleSha256": "350a8779a3ec8a9ecb24665147f7961cd0fbaf82473a8d3112ebfe1deac3b981",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "Enchant land",
+          "implementation": ["Keyword.enchant"],
+          "engineTestIds": [],
+          "viewerScenarioIds": []
+        },
+        {
+          "oracleText": "Enchanted land has \"{1}{G}, {T}: Create a Tarmogoyf token.\" (It's a {1}{G} Lhurgoyf creature with \"Tarmogoyf's power is equal to the number of card types among cards in all graveyards and its toughness is equal to that number plus 1.\")",
+          "implementation": [
+            "engine: a Tarmogoyf token whose size counts card types in graveyards"
+          ],
+          "engineTestIds": [
+            "cards/tarmogoyf-nest.test.ts::tarmogoyf-nest-hatches",
+            "returned-transformed.test.ts::nest-makes-a-tarmogoyf — Tarmogoyf Nest: its size counts card types in every graveyard"
+          ],
+          "viewerScenarioIds": ["tarmogoyf-nest-hatches"]
+        }
+      ],
+      "gameplayAiScenarioIds": []
+    },
+    "3c7ea603-c985-4107-806b-a467b5fcca36": {
+      "name": "Scholar of New Horizons",
+      "oracleSha256": "b98da64b2a3ff26e2332a9c1c0a48d41d27be68a5674ba02530caa9289af178b",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "This creature enters with a +1/+1 counter on it.",
+          "implementation": ["interpreter: enters with a counter"],
+          "engineTestIds": [],
+          "viewerScenarioIds": []
+        },
+        {
+          "oracleText": "{T}, Remove a counter from a permanent you control: Search your library for a Plains card and reveal it. If an opponent controls more lands than you, you may put that card onto the battlefield tapped. If you don't put the card onto the battlefield, put it into your hand. Then shuffle.",
+          "implementation": [
+            "engine: a found land goes onto the battlefield only while an opponent has more lands"
+          ],
+          "engineTestIds": [
+            "cards/scholar-of-new-horizons.test.ts::scholar-of-new-horizons-catches-up",
+            "returned-transformed.test.ts::scholar-even-on-lands — Scholar of New Horizons: only into hand"
+          ],
+          "viewerScenarioIds": ["scholar-of-new-horizons-catches-up"]
+        }
+      ],
+      "gameplayAiScenarioIds": []
+    },
+    "d56f24a1-04dc-4769-9941-05bd99508e40": {
+      "name": "Hidetsugu, Devouring Chaos",
+      "oracleSha256": "1c995217bc7b7d85fb3d5dd12d3eaadd37f4d7e818bae54b75e641b881895ffc",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "{B}, Sacrifice a creature: Scry 2.",
+          "implementation": ["interpreter: sacrifice to scry"],
+          "engineTestIds": [],
+          "viewerScenarioIds": []
+        },
+        {
+          "oracleText": "{2}{R}, {T}: Exile the top card of your library. You may play that card this turn. When you exile a nonland card this way, Hidetsugu deals damage equal to the exiled card's mana value to any target.",
+          "implementation": ["engine: damage equal to the exiled card’s mana value"],
+          "engineTestIds": [
+            "cards/hidetsugu-devouring-chaos.test.ts::hidetsugu-exiles-a-titan",
+            "returned-transformed.test.ts::hidetsugu-land — Hidetsugu: a land does no damage, and can be played"
+          ],
+          "viewerScenarioIds": ["hidetsugu-exiles-a-titan"]
+        }
+      ],
+      "gameplayAiScenarioIds": []
+    },
+    "47630b28-c0bc-4911-8d76-33c6fcabf2d7": {
+      "name": "Endless Whispers",
+      "oracleSha256": "d0e92b9b69e693febc8881a22ae3f000067246b78697070420683e08f9a42e6a",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "Each creature has \"When this creature dies, choose target opponent. That player puts this card from its owner's graveyard onto the battlefield under their control at the beginning of the next end step.\"",
+          "implementation": [
+            "engine: the dead creature comes back under a target opponent’s control"
+          ],
+          "engineTestIds": ["cards/endless-whispers.test.ts::endless-whispers-changes-sides"],
+          "viewerScenarioIds": ["endless-whispers-changes-sides"]
+        }
+      ],
+      "gameplayAiScenarioIds": []
     }
   }
 }

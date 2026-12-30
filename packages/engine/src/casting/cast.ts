@@ -207,6 +207,8 @@ function describeWardCost(cost: WardCost): string {
       return `sacrifice ${cost.noun}`;
     case 'discard':
       return 'discard a card';
+    case 'evidence':
+      return `collect evidence ${cost.amount}`;
   }
 }
 
@@ -1459,6 +1461,9 @@ function* proposeCast(
       : {}),
     ...(manaPayment.colorsOfManaSpent > 0
       ? { colorsOfManaSpentToCast: manaPayment.colorsOfManaSpent }
+      : {}),
+    ...(manaPayment.artifactManaSpent > 0
+      ? { artifactManaSpentToCast: manaPayment.artifactManaSpent }
       : {}),
     ...(manaPayment.treasureManaSpent > 0
       ? { treasureManaSpentToCast: manaPayment.treasureManaSpent }

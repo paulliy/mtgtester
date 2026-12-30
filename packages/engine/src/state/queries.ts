@@ -527,6 +527,23 @@ export function cardZoneCandidate(
   };
 }
 
+/** Whether a cost contains {X} ("costs that contain {X}", Nexos). */
+export function costsContainX(costs: readonly AbilityCost[]): boolean {
+  return costs.some((cost) => cost.kind === 'mana' && (cost.cost.x ?? 0) > 0);
+}
+
+/** What paying for this activated ability's cost counts as (CR 106.6). */
+export function activationPurpose(
+  sourceOracleId: string,
+  costs: readonly AbilityCost[],
+): Extract<PaymentPurpose, { kind: 'activateAbility' }> {
+  return {
+    kind: 'activateAbility',
+    sourceOracleId,
+    ...(costsContainX(costs) ? { xInCost: true as const } : {}),
+  };
+}
+
 /**
  * Does a CR 106.6 restriction permit paying for `purpose`?
  *
@@ -560,6 +577,13 @@ export function manaRestrictionAllows(
       : ctx.defs.get(oracleId);
   if (def === undefined) return false;
   if (restriction.withoutXInCost === true && (def.manaCost?.x ?? 0) > 0) return false;
+  if (
+    restriction.withXInCost === true &&
+    (purpose.kind === 'castSpell'
+      ? (def.manaCost?.x ?? 0) === 0 && !costsContainX(def.spellAdditionalCosts ?? [])
+      : purpose.xInCost !== true)
+  )
+    return false;
 
   // Matched on PRINTED characteristics: a spell is on the stack and an ability's source is
   // named by oracle id, so in neither case is there a layered permanent to read.

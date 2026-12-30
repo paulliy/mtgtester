@@ -933,6 +933,11 @@ export type RuleStatic =
    */
   | { kind: 'kicker'; cost?: ParsedManaCost }
   | { kind: 'noMaximumHandSize' }
+  /**
+   * "As you cascade, you may put a land card from among the exiled cards onto the battlefield
+   * tapped" (Averna, the Chaos Bloom).
+   */
+  | { kind: 'cascadePutsLand' }
   /** "Each opponent's maximum hand size is reduced by one" (Gnat Miser, CR 402.2). */
   | { kind: 'maximumHandSizeReduced'; who: 'opponents'; by: number }
   /**

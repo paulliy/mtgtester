@@ -68,6 +68,7 @@ import { greatestPowerInGraveyard } from './values';
 import type { LayerValueScope, Value } from '../cards/value';
 import type { ManaUnit } from '../mana/cost';
 import { manaValueOf, parseManaCost, type ParsedManaCost } from '../mana/cost';
+import { blockedAttackers } from '../state/objects';
 import type { EnginePermanent, GameContext } from '../state/types';
 import { blockersWereDeclared, cardZoneCandidate } from '../state/queries';
 import {
@@ -633,7 +634,7 @@ function effectExists(ctx: GameContext, work: WorkMap, effect: LayerEffect): boo
     const host = hostId == null ? undefined : work.get(hostId)?.perm;
     if (host === undefined) return false;
     const fights = (perm: EnginePermanent): boolean =>
-      perm.blockedByOrdered.includes(host.id) || host.blockedByOrdered.includes(perm.id);
+      blockedAttackers(perm).includes(host.id) || blockedAttackers(host).includes(perm.id);
     return countMatching(ctx, work, condition.selector, source, fights) > 0;
   }
   // One opponent alone has to control that many, so the count is kept per player.

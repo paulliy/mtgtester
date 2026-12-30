@@ -62,6 +62,8 @@ export interface ObjectFacts extends SourceCastState {
    * Aura: "each Aura you controlled that was attached to it" (Hateful Eidolon).
    */
   attachedAuraControllerIds?: string[];
+  /** The Equipment attached to it (Zack Fair), by object. */
+  attachedEquipmentIds?: string[];
   /**
    * The permanent it was attached to as it last existed: "put a +1/+1 counter on enchanted
    * creature" still finds that creature after the Aura has left (Forced Adaptation ruling).
@@ -237,6 +239,13 @@ export function captureObjectFacts(ctx: GameContext, permanent: EnginePermanent)
         computeCharacteristics(ctx, other).subtypes.includes('Aura'),
     )
     .map((aura) => aura.controllerId);
+  const attachedEquipmentIds = ctx.state.battlefield
+    .filter(
+      (other) =>
+        other.attachedTo === permanent.id &&
+        computeCharacteristics(ctx, other).subtypes.includes('Equipment'),
+    )
+    .map((equipment) => equipment.id);
   // Outside `computeCharacteristics`/`candidateOf` on purpose: `permanent.attacking` already
   // names the defending player for both kinds of attack, so capturing here never re-runs layers.
   const lastAttackingDefendingPlayerId =
@@ -284,6 +293,7 @@ export function captureObjectFacts(ctx: GameContext, permanent: EnginePermanent)
     ...(permanent.impended === true ? { impended: true } : {}),
     ...(permanent.blocking === null ? {} : { blockedCardIds: blockedCardIds(ctx, permanent) }),
     ...(attachedAuraControllerIds.length === 0 ? {} : { attachedAuraControllerIds }),
+    ...(attachedEquipmentIds.length === 0 ? {} : { attachedEquipmentIds }),
     ...(permanent.attachedTo === null ? {} : { attachedToObjectId: permanent.attachedTo }),
     copiable: copiableStateOf(permanent),
   };

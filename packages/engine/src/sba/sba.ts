@@ -54,6 +54,7 @@ import {
   equipmentAllowsPower,
   stopBlockingAttacker,
 } from '../state/objects';
+import { counterCount } from '../state/counters';
 import { removeFinishedDungeons, takeInitiative } from '../state/dungeons';
 import {
   gatherRuleStatics,
@@ -127,6 +128,7 @@ function outlastDepartedPlayer(s: GameContext['state'], departedId: PlayerId): v
   remap(s.attackDirections);
   remap(s.attackLifeTaxes);
   remap(s.blockRestrictions);
+  remap(s.noncreatureSpellBans);
   remap(
     s.effects.filter(
       (entry): entry is typeof entry & { expires: EffectExpiry } => entry.expires !== undefined,
@@ -264,11 +266,26 @@ function* processEliminations(ctx: GameContext): GameGen<void> {
   }
 }
 
+/** "For as long as that creature has a shadow counter on it" is over (Minas Morgul, CR 611.2b). */
+function endCounterBoundEffects(ctx: GameContext): void {
+  if (!ctx.state.effects.some((effect) => effect.whileCounter !== undefined)) return;
+  ctx.state.effects = ctx.state.effects.filter(
+    (effect) =>
+      effect.whileCounter === undefined ||
+      !ctx.state.battlefield.some(
+        (perm) =>
+          effect.targetObjectIds?.includes(perm.id) === true &&
+          counterCount(perm.counters, effect.whileCounter as string) === 0,
+      ),
+  );
+}
+
 /**
  * One full SBA pass (CR 704.5 subset per brief §5.6). Returns true if anything happened.
  * A generator: the legend rule and CR 903.9a command-zone returns are player choices.
  */
 function* sbaPass(ctx: GameContext, resume?: object): GameGen<boolean> {
+  endCounterBoundEffects(ctx);
   const s = ctx.state;
   let acted = false;
   applyAttachedControl(ctx);

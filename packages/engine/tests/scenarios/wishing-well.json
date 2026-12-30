@@ -1,0 +1,75 @@
+{
+  "schemaVersion": 1,
+  "card": "Wishing Well",
+  "supportCards": [
+    {
+      "name": "Scenario Current",
+      "typeLine": "Sorcery",
+      "manaCost": "{1}{U}",
+      "oracleText": "You gain 3 life."
+    },
+    {
+      "name": "Scenario Sprout",
+      "typeLine": "Sorcery",
+      "manaCost": "{G}",
+      "oracleText": "You gain 3 life."
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "wishing-well-second-coin",
+      "title": "Wishing Well: a second coin",
+      "clauses": [1],
+      "instructions": [
+        "Activate Wishing Well, which has one coin counter.",
+        "Cast Scenario Current, which has mana value 2."
+      ],
+      "expectedOutcome": "You’re at 43 life, and Scenario Current is in exile.",
+      "seats": {
+        "P1": {
+          "battlefield": [
+            {
+              "card": "Wishing Well",
+              "counters": {
+                "coin": 1
+              }
+            }
+          ],
+          "graveyard": ["Scenario Current", "Scenario Sprout"]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/^Wishing Well: /"
+        },
+        {
+          "player": "P1",
+          "choose": "/^Cast Scenario Current/"
+        }
+      ],
+      "expect": [
+        {
+          "life": {
+            "player": "P1",
+            "equals": 43
+          }
+        },
+        {
+          "zone": {
+            "player": "P1",
+            "zone": "exile",
+            "has": ["Scenario Current"]
+          }
+        },
+        {
+          "zone": {
+            "player": "P1",
+            "zone": "graveyard",
+            "has": ["Scenario Sprout"]
+          }
+        }
+      ]
+    }
+  ]
+}

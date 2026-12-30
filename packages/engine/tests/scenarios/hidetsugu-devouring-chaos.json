@@ -1,0 +1,55 @@
+{
+  "schemaVersion": 1,
+  "card": "Hidetsugu, Devouring Chaos",
+  "supportCards": [
+    {
+      "name": "Scenario Titan",
+      "typeLine": "Creature — Giant",
+      "manaCost": "{5}",
+      "oracleText": "",
+      "power": "5",
+      "toughness": "5"
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "hidetsugu-exiles-a-titan",
+      "title": "Hidetsugu: chaos from the top of the deck",
+      "clauses": [2],
+      "instructions": ["Activate Hidetsugu’s second ability.", "Target P2 with the damage."],
+      "expectedOutcome": "P2 is at 35 life, and Scenario Titan is in exile.",
+      "seats": {
+        "P1": {
+          "battlefield": ["Hidetsugu, Devouring Chaos", "Mountain", "Mountain", "Mountain"],
+          "libraryTop": ["Scenario Titan"]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/^Hidetsugu.*Exile the top/"
+        },
+        {
+          "player": "P1",
+          "choose": "/Targets/",
+          "targets": ["P2"]
+        }
+      ],
+      "expect": [
+        {
+          "life": {
+            "player": "P2",
+            "equals": 35
+          }
+        },
+        {
+          "zone": {
+            "player": "P1",
+            "zone": "exile",
+            "has": ["Scenario Titan"]
+          }
+        }
+      ]
+    }
+  ]
+}
