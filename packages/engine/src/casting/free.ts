@@ -55,6 +55,14 @@ interface FreeCastSelection {
   targets: Map<number, ObjectId>;
 }
 
+/** Mana paid for the spell: a given cost, or the mana cost of the face that's cast (CR 712.11b). */
+type ManaPaid = ParsedManaCost | 'itsManaCost';
+
+const manaPaidFor = (
+  paid: ManaPaid | undefined,
+  definition: CardDefinition,
+): ParsedManaCost | null | undefined => (paid === 'itsManaCost' ? definition.manaCost : paid);
+
 /** The resolving instruction supplies the permission; timing is not ordinary priority timing. */
 function legalFreeCastSelections(
   ctx: GameContext,
@@ -69,7 +77,7 @@ function legalFreeCastSelections(
    * A mana cost paid rather than the mana cost (madness, CR 702.35a), paid with the other costs
    * as part of the total cost (CR 601.2f), so reductions and increases apply to it.
    */
-  manaInstead?: ParsedManaCost,
+  manaInstead?: ManaPaid,
   /** Other costs paid rather than the mana cost: a discard, {E} equal to its mana value. */
   costsInstead: (definition: CardDefinition) => readonly AbilityCost[] = () => [],
 ): FreeCastSelection[] {
@@ -130,6 +138,9 @@ function legalFreeCastSelections(
     // … so one whose X can't be 0 can't be cast that way (Mind Grind).
     if ((definition.minX ?? 0) > 0) continue;
     if (!spellAllowed(definition)) continue;
+    const mana = manaPaidFor(manaInstead, definition);
+    // A face with no mana cost can't be cast by paying it (CR 118.6).
+    if (mana === null) continue;
     if (castingSpellsBlockedFor(ctx, controllerId, definition, card)) continue;
     // "Cast this spell only during an opponent's turn" holds however it is cast (CR 601.3), so a
     // free cast the restriction forbids is never offered: `castSpell` would refuse it.
@@ -199,7 +210,7 @@ function legalFreeCastSelections(
             ...additionalCostChoiceCosts(definition, additionalCostChoice),
             ...modeAdditionalCosts(definition, modes),
             ...(lifeCost > 0 ? [{ kind: 'payLife' as const, amount: lifeCost }] : []),
-            ...(manaInstead === undefined ? [] : [{ kind: 'mana' as const, cost: manaInstead }]),
+            ...(mana === undefined ? [] : [{ kind: 'mana' as const, cost: mana }]),
             ...costsInstead(definition),
           ];
           for (let i = 0; i < optionalCostCount; i++)
@@ -283,7 +294,7 @@ export function freeCardIsCastable(
   manaValueLessThan = Infinity,
   lifeCost = 0,
   spellAllowed?: (definition: CardDefinition) => boolean,
-  manaInstead?: ParsedManaCost,
+  manaInstead?: ManaPaid,
   costsInstead?: (definition: CardDefinition) => readonly AbilityCost[],
 ): boolean {
   return (
@@ -379,7 +390,7 @@ export function* resolveFreeCard(
   spellAllowed?: (definition: CardDefinition) => boolean,
   exileIfGraveyardFromStack?: true,
   /** A mana cost paid rather than the mana cost (madness). */
-  manaInstead?: ParsedManaCost,
+  manaInstead?: ManaPaid,
   costsInstead?: (definition: CardDefinition) => readonly AbilityCost[],
 ): GameGen<void> {
   const selections = legalFreeCastSelections(
@@ -399,7 +410,9 @@ export function* resolveFreeCard(
     prompt:
       manaInstead === undefined
         ? `Configure free-cast ${card.name}.`
-        : `Configure ${card.name}, cast for ${manaCostTextOf(manaInstead)}.`,
+        : manaInstead === 'itsManaCost'
+          ? `Configure ${card.name}, cast for its mana cost.`
+          : `Configure ${card.name}, cast for ${manaCostTextOf(manaInstead)}.`,
     options: selections.map((selection) => ({
       type: 'castFree',
       description:
@@ -435,7 +448,8 @@ export function* resolveFreeCard(
     throw new Error('invalid free-cast target response');
   }
   const player = ctx.state.players.find((candidate) => candidate.id === controllerId)!;
-  const xChoices = freeCastXChoices(ctx, card, controllerId, selection, lifeCost, manaInstead);
+  const manaPaid = manaPaidFor(manaInstead, selection.definition) ?? undefined;
+  const xChoices = freeCastXChoices(ctx, card, controllerId, selection, lifeCost, manaPaid);
   let x = 0;
   if (xChoices.length > 1 || (xChoices[0] ?? 0) > 0) {
     const choice = yield {
@@ -482,7 +496,7 @@ export function* resolveFreeCard(
       card,
       withoutManaCost: true,
       ...(lifeCost > 0 ? { lifeCost } : {}),
-      ...(manaInstead === undefined ? {} : { manaInstead: withX(manaInstead, x) }),
+      ...(manaPaid === undefined ? {} : { manaInstead: withX(manaPaid, x) }),
       ...(costsInstead === undefined ? {} : { costsInstead: costsInstead(selection.definition) }),
       ...(exileIfGraveyardFromStack === true ? { exileIfGraveyardFromStack: true } : {}),
     },

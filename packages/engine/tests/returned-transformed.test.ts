@@ -171,6 +171,20 @@ describe('returned transformed', () => {
     });
   });
 
+  it('guardian-returns-as-a-land — Golden Guardian: Containment Priest exiles creatures, and it enters as a land', () => {
+    play(guardian, {
+      seats: {
+        P1: { battlefield: [guardian, 'Lab Giant', ...many('Wastes', 2)] },
+        P2: { battlefield: ['Containment Priest'] },
+      },
+      script: [p1('/^Golden Guardian.*fights/', ['Lab Giant'])],
+      expect: [
+        onField('Gold-Forge Garrison'),
+        inZone('P1', 'exile', { lacks: ['Golden Guardian'] }),
+      ],
+    });
+  });
+
   it('guardian-survives — Golden Guardian: surviving the fight, it stays a creature, and dying next turn brings nothing back', () => {
     play(guardian, {
       ...nextTurn,
@@ -334,6 +348,22 @@ describe('cards from hand, library and graveyard', () => {
   });
 
   const conduit = 'Conduit of Worlds';
+  it('conduit-charges-the-chosen-face — Conduit of Worlds: Lukka costs {4}{R}{R}, not what Mila costs', () => {
+    const mila = 'Mila, Crafty Companion // Lukka, Wayward Bonder';
+    const seats = (...lands: string[]) => board([conduit, ...lands], [], { graveyard: [mila] });
+    const target = p1('/^Conduit of Worlds: /', [mila]);
+    refused(conduit, {
+      seats: seats(...many('Plains', 3)),
+      script: [target, p1('/^Cast/'), p1('/Lukka/')],
+      expect: [],
+    });
+    play(conduit, {
+      seats: seats(...many('Mountain', 6)),
+      script: [target, p1('/^Cast/')],
+      expect: [onField('Lukka, Wayward Bonder')],
+    });
+  });
+
   it('conduit-one-spell — Conduit of Worlds: it costs mana, and no other spell this turn', () => {
     play(conduit, {
       seats: board([conduit, ...many('Forest', 2)], ['Lab Sprout'], { graveyard: ['Lab Bear'] }),
