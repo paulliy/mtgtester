@@ -2089,10 +2089,20 @@ function priorityOptions(ctx: GameContext, player: EnginePlayerState): EngineAct
         obj.zone,
       );
       for (const permission of permissions) {
-        const free = totalPips(permission.cost) === 0;
+        const free = totalPips(permission.cost) === 0 && permission.costs.length === 0;
+        const [paid] = permission.costs;
+        const by =
+          paid?.kind === 'payLife'
+            ? `, paying ${paid.amount} life`
+            : paid === undefined
+              ? ''
+              : ', discarding a card that shares a color with it';
         offerCast(
           permission.cost,
-          altIndex === undefined ? spellAdditionalCosts : (face.spellAdditionalCosts ?? []),
+          [
+            ...(altIndex === undefined ? spellAdditionalCosts : (face.spellAdditionalCosts ?? [])),
+            ...permission.costs,
+          ],
           face,
           {
             alternativeCast: 'staticFree',
@@ -2100,7 +2110,7 @@ function priorityOptions(ctx: GameContext, player: EnginePlayerState): EngineAct
             ...(altIndex === undefined ? {} : { altIndex }),
           },
           `${altIndex === undefined ? '' : ` as ${face.name}`}${
-            free ? ' without paying its mana cost' : ' rather than paying its mana cost'
+            free ? ' without paying its mana cost' : ` rather than paying its mana cost${by}`
           }${permission.onceKey === undefined ? '' : ` (${permission.sourceName})`}`,
           0,
           flash || permission.asThoughFlash,

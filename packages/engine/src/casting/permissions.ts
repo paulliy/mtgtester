@@ -6,6 +6,7 @@ import type { CardDefinition } from '../cards/definition';
 import type { ParsedManaCost } from '../mana/cost';
 import { manaCostTextOf, subtractGeneric } from '../mana/cost';
 import { grantedSpellKeywords, spellCandidate, type SpellBeingCast } from '../state/queries';
+import { matchesSelector } from '../effects/continuous';
 import { evaluateValueIn } from '../effects/values';
 import { retraceCast } from '../cards/grammar/zone-grants';
 import type { EngineCardObject, EnginePlayerState, GameContext } from '../state/types';
@@ -61,8 +62,35 @@ export function withGrantedCasts(
   casterId: PlayerId,
 ): CardDefinition {
   if (def.types.includes('Land') && card.zone !== 'graveyard') return def;
-  const costed = withGrantedReplicate(ctx, card, def, casterId);
+  const counted = withCountedCosts(ctx, def, casterId);
+  const costed = withGrantedReplicate(ctx, card, counted, casterId);
   return withGrantedAlternatives(ctx, card, withGrantedGraveyardCasts(ctx, card, costed), casterId);
+}
+
+/**
+ * A spell whose additional cost is half of what its caster controls, with that number worked out
+ * (CR 601.2f, before mana abilities are activated): half of nothing is no cost.
+ */
+export function withCountedCosts(
+  ctx: GameContext,
+  def: CardDefinition,
+  casterId: PlayerId,
+): CardDefinition {
+  const costs = def.spellAdditionalCosts;
+  if (costs?.some((cost) => cost.kind === 'sacrificeOther' && cost.halfRoundedUp) !== true)
+    return def;
+  return {
+    ...def,
+    spellAdditionalCosts: costs.flatMap((cost) => {
+      if (cost.kind !== 'sacrificeOther' || cost.halfRoundedUp !== true) return [cost];
+      const { halfRoundedUp: _half, ...rest } = cost;
+      const matching = ctx.state.battlefield.filter((permanent) =>
+        matchesSelector(ctx, permanent, cost.selector, { cardId: '', controllerId: casterId }),
+      );
+      const count = Math.ceil(matching.length / 2);
+      return count === 0 ? [] : [{ ...rest, count }];
+    }),
+  };
 }
 
 /**

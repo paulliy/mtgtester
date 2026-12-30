@@ -249,6 +249,7 @@ import { debug, emit } from '../log/log';
 import { takeInitiative, ventureIntoDungeon } from '../state/dungeons';
 import { isRingBearer, THE_RING } from '../state/ring';
 import { cardOption, plainOption, playerOption, presentedSource, valueOption } from '../present';
+import { millForCreature, setHandsAside, takeHandsBack, turnRoomDoor } from './table-acts';
 import { chooseCard, type ChooseCardSpec } from './choose';
 import { chooseDamageSource, runDamageModifiers } from './damage-modifiers';
 import { removeUpToCounters } from './chosen-counters';
@@ -2080,7 +2081,7 @@ function* replaceDrawWithDredge(ctx: GameContext, player: EnginePlayerState): Ga
 }
 
 /** Discard N cards, one controller choice at a time (CR 701.8a). */
-function* discardCards(
+export function* discardCards(
   ctx: GameContext,
   player: EnginePlayerState,
   count: number,
@@ -3237,7 +3238,7 @@ function* resolveSuspendPlay(
  * Put `count` time counters on an exiled card; "if it doesn't have suspend, it gains suspend"
  * (CR 702.62b: it is then suspended, so its owner's upkeep removes the counters).
  */
-function suspendExiledCard(ctx: GameContext, card: EngineCardObject, count: number): void {
+export function suspendExiledCard(ctx: GameContext, card: EngineCardObject, count: number): void {
   card.timeCounters = (card.timeCounters ?? 0) + count;
   if (ctx.defs.get(card.oracleId)?.suspend === undefined) card.gainedSuspend = true;
   emit(ctx, 'suspended', { player: card.ownerId, name: card.name, counters: card.timeCounters });
@@ -6682,6 +6683,22 @@ function* executeAbilityEffects(
         ) {
           const opponent = yield* chooseOpponentRecipient(ctx, source, controller.id, perm.name);
           if (opponent === null) break;
+          if (effect.recipientMay === true) {
+            const answer = yield {
+              decisionType: 'general' as const,
+              player: opponent,
+              prompt: `${source.name}: gain control of ${perm.name}?`,
+              options: [
+                plainOption({
+                  type: 'accept',
+                  description: `Gain control of ${perm.name}`,
+                  verb: `Gain control of ${perm.name}`,
+                }),
+                plainOption({ type: 'decline', description: 'Decline', verb: 'Decline' }),
+              ],
+            };
+            if (answer.index !== 0) break;
+          }
           newController = opponent;
         } else if (recipient !== undefined && 'targetPlayer' in recipient) {
           const recipientId = ref(recipient.targetPlayer);
@@ -7275,6 +7292,7 @@ function* executeAbilityEffects(
                 ).map((rule) =>
                   (rule.kind === 'castAsThoughFlash' ||
                     rule.kind === 'costReduction' ||
+                    rule.kind === 'castWithoutPayingManaCost' ||
                     rule.kind === 'spellsHaveCascade') &&
                   rule.nextMatchingSpell === true
                     ? {
@@ -8866,6 +8884,48 @@ function* executeAbilityEffects(
         for (const { player, cards } of picks) yield* drawCards(ctx, player, cards.length);
         break;
       }
+      case 'setHandsAside':
+        yield* setHandsAside(ctx, source, effect);
+        break;
+      case 'takeHandsBack':
+        yield* takeHandsBack(ctx, effect);
+        break;
+      case 'millForCreature': {
+        const targetId = ref(effect.target);
+        const milling = ctx.state.players.find((p) => p.id === targetId && !p.hasLost);
+        if (milling !== undefined)
+          yield* millForCreature(ctx, source, milling, amountOf(effect.atMost));
+        break;
+      }
+      case 'turnRoomDoor': {
+        const t = ref(effect.target);
+        const room = t === null ? undefined : findPermanent(ctx, t);
+        if (room !== undefined) yield* turnRoomDoor(ctx, source, room);
+        break;
+      }
+      case 'suspendCostObject': {
+        const card = ctx.state.exile.find((entry) => entry.id === scope.costObject?.copiable.id);
+        if (card !== undefined) suspendExiledCard(ctx, card, effect.timeCounters);
+        break;
+      }
+      case 'returnSourceAtNextCleanup':
+        ctx.state.delayedTriggers.push({
+          id: `dt-${ctx.state.nextObjectNum++}`,
+          sourceCardId: source.cardId,
+          sourceOracleId: source.oracleId as never,
+          controllerId: controller.id,
+          when: 'cleanupStep',
+          ability: {
+            kind: 'triggered',
+            targets: [],
+            effects: [{ op: 'returnToHand', target: 'triggerObject' }],
+            description: `Return ${source.name} to its owner's hand`,
+          },
+          targetId: source.cardId as never,
+          targetObjectId: source.id as never,
+          expiry: 'onFire',
+        });
+        break;
       case 'swapHandCardsWithLibraryTop': {
         const chosen = yield* chooseAnyFromHand(ctx, source, controller.id, 'exile');
         const exiled: EngineCardObject[] = [];
@@ -20312,6 +20372,25 @@ function* payAbilityCostsNow(
         break;
       }
       case 'exileCardFromHand':
+        for (let paid = 0; paid < (cost.count ?? 1); paid++) {
+          const eligible = player.hand.filter((card) =>
+            selectMatches(cardZoneCandidate(ctx, card, player.id), cost.selector, costSource(perm)),
+          );
+          const chosen = yield* chooseCard(ctx, {
+            player: player.id,
+            prompt: `${perm.name}: choose a card in your hand to exile.`,
+            cards: eligible,
+            type: 'exile',
+            verb: 'Exile',
+          });
+          if (chosen === null) throw new Error('prepared exile cost became unpayable');
+          const candidate = cardZoneCandidate(ctx, chosen, player.id);
+          const moved = yield* moveObject(ctx, chosen, { zone: 'exile' });
+          emit(ctx, 'exile', { target: chosen.name, source: perm.name }, player.id);
+          if (moved?.zone === 'exile')
+            costObject = cardCostObject(moved as EngineCardObject, candidate);
+        }
+        break;
       case 'opponentGainsLife':
       case 'revealCardFromHand':
         throw new Error(`engine bug: ${cost.kind} is only supported for spell costs`);

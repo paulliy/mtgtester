@@ -39309,7 +39309,7 @@
     "toughness": null,
     "triggers": [
       {
-        "description": "Discover X, where X is the mana value of the creature spell with power five or greater",
+        "description": "Whenever you cast a creature spell with power 5 or greater, discover X, where X is that spell's mana value.",
         "effects": [
           {
             "count": {
@@ -39319,6 +39319,7 @@
           }
         ],
         "kind": "triggered",
+        "optional": false,
         "targets": [],
         "trigger": {
           "caster": "you",

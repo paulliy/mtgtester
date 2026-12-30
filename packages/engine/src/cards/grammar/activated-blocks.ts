@@ -74,6 +74,7 @@ function readsCostObject(effects: readonly Effect[]): boolean {
   return effects.some(
     (effect) =>
       effect.op === 'createTokenCopyOfCostObject' ||
+      effect.op === 'suspendCostObject' ||
       (effect.op === 'searchLibrary' && effect.sharesCreatureTypeWithCostObject === true) ||
       (effect.op === 'conditionalEffect' && effect.condition.kind === 'costObjectMatches'),
   );
@@ -86,6 +87,86 @@ const CONSTRUCTS_YOU_CONTROL: Value = {
 };
 
 const BLOCKS: readonly (readonly [RegExp, Block])[] = [
+  // Stardew Valley. Each opponent is "another player", since every player is on their own side.
+  [
+    /^choose target permanent you control\. draw a card, then another player of your choice may gain control of that permanent$/,
+    (_m, slot) => {
+      const target = slot({ kind: 'permanent', controller: 'you' });
+      return [
+        { op: 'draw', count: constant(1) },
+        {
+          op: 'gainControlTarget',
+          target,
+          recipient: { chooseOpponent: true },
+          recipientMay: true,
+        },
+      ];
+    },
+  ],
+  // Jhoira of the Ghitu.
+  [
+    /^put (\w+) time counters on the exiled card\. if it doesn't have suspend, it gains suspend$/,
+    (m) => {
+      const timeCounters = parseAmount(m[1] as string);
+      return timeCounters === null ? null : [{ op: 'suspendCostObject', timeCounters }];
+    },
+  ],
+  // Marshland Bloodcaster.
+  [
+    /^rather than pay the mana cost of the next spell you cast this turn, you may pay life equal to that spell's mana value$/,
+    () =>
+      thisTurn({
+        kind: 'castWithoutPayingManaCost',
+        paidWith: 'lifeEqualToManaValue',
+        nextMatchingSpell: true,
+      }),
+  ],
+  // Thawing Glaciers.
+  [
+    new RegExp(
+      `^search your library for a basic land card, put that card onto the battlefield tapped, then shuffle\\. return ${SELF} to its owner's hand at the beginning of the next cleanup step$`,
+    ),
+    () => [
+      {
+        op: 'searchLibrary',
+        filter: allOf(ofSupertype('Basic'), ofType('Land')),
+        destinations: [{ zone: 'battlefield', tapped: true }],
+      },
+      SHUFFLE,
+      { op: 'returnSourceAtNextCleanup' },
+    ],
+  ],
+  // Helm of Obedience.
+  [
+    new RegExp(
+      `^target opponent mills a card, then repeats this process until a creature card or x cards have been put into their graveyard this way, whichever comes first\\. if one or more creature cards were put into that graveyard this way, sacrifice ${SELF} and put one of them onto the battlefield under your control$`,
+    ),
+    (_m, slot) => [
+      {
+        op: 'millForCreature',
+        target: slot({ kind: 'player', controller: 'opponent' }),
+        atMost: { kind: 'xValue' },
+      },
+    ],
+  ],
+  // Memory Jar.
+  [
+    /^each player exiles all cards from their hand face down and draws (\w+) cards\. at the beginning of the next end step, each player discards their hand and returns to their hand each card they exiled this way$/,
+    (m) => {
+      const draw = parseAmount(m[1] as string);
+      return draw === null ? null : [{ op: 'setHandsAside', draw }];
+    },
+  ],
+  // Keys to the House.
+  [
+    /^lock or unlock a door of target room you control$/,
+    (_m, slot) => [
+      {
+        op: 'turnRoomDoor',
+        target: slot({ kind: 'permanent', controller: 'you', filter: ofSubtype('Room') }),
+      },
+    ],
+  ],
   // Hope of Ghirapur.
   [
     /^until your next turn, target player who was dealt combat damage by ~ this turn can't cast noncreature spells$/,

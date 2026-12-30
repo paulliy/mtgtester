@@ -80,6 +80,11 @@ export type AbilityCost =
       count?: number;
       /** "Sacrifice X Treasures" (Grim Hireling): X announced as the ability is activated. */
       countIsX?: true;
+      /**
+       * "Sacrifice half the lands you control, rounded up" (Tectonic Split): a spell's cost, whose
+       * `count` is worked out as the cast begins (`withCountedCosts`).
+       */
+      halfRoundedUp?: true;
       allowSelf?: boolean;
       onlyCardId?: string;
     }
@@ -2170,6 +2175,29 @@ export type Effect =
    * any order" (Scroll Rack).
    */
   | { op: 'swapHandCardsWithLibraryTop' }
+  /**
+   * "Each player exiles all cards from their hand face down and draws seven cards. At the beginning
+   * of the next end step, each player discards their hand and returns to their hand each card they
+   * exiled this way" (Memory Jar).
+   */
+  | { op: 'setHandsAside'; draw: number }
+  /** Its delayed half, naming the exiled objects. Engine-built only. */
+  | { op: 'takeHandsBack'; objectIds: string[] }
+  /**
+   * "Target opponent mills a card, then repeats this process until a creature card or [atMost] cards
+   * have been put into their graveyard this way …. sacrifice this artifact and put one of them onto
+   * the battlefield under your control" (Helm of Obedience).
+   */
+  | { op: 'millForCreature'; target: number; atMost: Value }
+  /** "Lock or unlock a door of target Room you control" (Keys to the House). */
+  | { op: 'turnRoomDoor'; target: EffectRef }
+  /**
+   * "Put four time counters on the exiled card. If it doesn't have suspend, it gains suspend"
+   * (Jhoira of the Ghitu): the card its cost exiled, while it's still that object.
+   */
+  | { op: 'suspendCostObject'; timeCounters: number }
+  /** "Return this land to its owner's hand at the beginning of the next cleanup step" (Thawing Glaciers). */
+  | { op: 'returnSourceAtNextCleanup' }
   /** "Double the amount of each type of unspent mana you have" (Doubling Cube, CR 701.10f). */
   | { op: 'doubleUnspentMana' }
   /**
@@ -2308,6 +2336,8 @@ export type Effect =
        * resolution (Wishclaw Talisman searches and shuffles before the gift).
        */
       recipient?: { targetPlayer: number } | { chooseOpponent: true };
+      /** "Then another player of your choice may gain control" (Stardew Valley): that player is asked. */
+      recipientMay?: true;
       /** "If they do, you draw a card" (Stiltzkin): only if the permanent changed hands. */
       ifChanged?: Effect[];
     }
@@ -5193,7 +5223,15 @@ export type TriggerHead =
    * `beginningOfCombat` is CR 507.1's begin combat step, queued the same way.
    */
   | {
-      when: 'upkeep' | 'endStep' | 'untapStep' | 'drawStep' | 'beginningOfCombat' | 'endOfCombat';
+      when:
+        | 'upkeep'
+        | 'endStep'
+        | 'untapStep'
+        | 'drawStep'
+        | 'beginningOfCombat'
+        | 'endOfCombat'
+        /** CR 514: only delayed triggers use it (Thawing Glaciers). */
+        | 'cleanupStep';
       /**
        * `'enchanted'`: only the step of the player this Aura enchants ("at the beginning of enchanted
        * opponent's end step", Tenuous Truce); the event player is that player.

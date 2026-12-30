@@ -836,6 +836,12 @@ const effectExpressions = {
   discardAnyNumberThenDraw: {},
   doubleUnspentMana: {},
   swapHandCardsWithLibraryTop: {},
+  setHandsAside: { draw: positiveInteger },
+  takeHandsBack: {},
+  millForCreature: { atMost: numberValue },
+  turnRoomDoor: {},
+  suspendCostObject: { timeCounters: positiveInteger },
+  returnSourceAtNextCleanup: {},
   revealAnyNumberFromHandThen: { filter: selector },
   sacrificeAnyNumberThen: { selector: selector },
   eachPlayerMayDiscardHandThenDraw: {
@@ -1300,7 +1306,7 @@ const effectExtraFields: Partial<Record<Effect['op'], Record<string, Check>>> = 
   // The executor reads only 'all'; anything else would silently mean "your graveyard".
   graveyardToBattlefieldEach: { scope: optional(oneOf('you', 'all')), tapped: optional(flag) },
   graveyardToHandEach: { scope: optional(oneOf('you', 'all')) },
-  gainControlTarget: { duration: optional(controlDuration) },
+  gainControlTarget: { duration: optional(controlDuration), recipientMay: optional(flag) },
   gainControlEachChosen: {
     duration: optional(oneOf('untilEndOfTurn')),
     untap: optional(flag),

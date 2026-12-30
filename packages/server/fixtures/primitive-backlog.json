@@ -434,43 +434,6 @@
     },
     {
       "rank": 14,
-      "feature": "Reveal/exile/mill-until loops with leftovers handling",
-      "description": "Add a repeat-until-predicate reveal/exile/mill op (until creature/land/instant card or N cards) with rest to bottom/graveyard and optional cast or hand.",
-      "cards": 3,
-      "weightedCards": 2.5,
-      "weightedDecks": 31382,
-      "slotShare": 0.00003733,
-      "xmageKnown": 0,
-      "members": [
-        {
-          "name": "The Infamous Cruelclaw",
-          "rank": 7095,
-          "decks": 20597,
-          "weight": 0.5,
-          "xmageBucket": "xmage-custom-classes",
-          "trial": "docs/reviews/card-compiler-trial-02",
-          "reason": "No effect exiles cards from the controller's library until a nonland is exiled and then offers casting that card by discarding a card as its alternative cost."
-        },
-        {
-          "name": "Mind Funeral",
-          "rank": 9693,
-          "decks": 12880,
-          "xmageBucket": "xmage-custom-classes",
-          "trial": "docs/reviews/card-compiler-trial-02",
-          "reason": "No effect reveals cards from a library until a stated number of land cards is revealed and then puts all revealed cards into the graveyard."
-        },
-        {
-          "name": "Helm of Obedience",
-          "rank": 12421,
-          "decks": 8203,
-          "xmageBucket": "xmage-custom-classes",
-          "trial": "docs/reviews/card-compiler-trial-02",
-          "reason": "The schema has no repeat-until loop that mills cards until a creature card or X cards are put into the graveyard, followed by a conditional sacrifice and put onto the battlefield."
-        }
-      ]
-    },
-    {
-      "rank": 15,
       "feature": "Mana spend restrictions by spell/cost predicate",
       "description": "Extend ManaRestriction with predicates: costs containing X, colored spells without X, nonartifact spells only (abilities/artifact spells allowed).",
       "cards": 1,
@@ -490,7 +453,7 @@
       ]
     },
     {
-      "rank": 16,
+      "rank": 15,
       "feature": "Trigger events and filters that do not exist yet",
       "description": "Add trigger events/filters for combat damage to a planeswalker or creature, playing a land, a permanent entering tapped, cycling a card, and a land-entering filter on trigger doubling.",
       "cards": 1,
@@ -510,7 +473,7 @@
       ]
     },
     {
-      "rank": 17,
+      "rank": 16,
       "feature": "Face-down pile split with opponent choice",
       "description": "Add two-pile split where an opponent chooses which pile goes to hand.",
       "cards": 1,
@@ -526,6 +489,35 @@
           "xmageBucket": "xmage-custom-classes",
           "trial": "docs/reviews/card-compiler-trial-02",
           "reason": "The schema has no face-down exile pile effect in which an opponent chooses one pile for hand and the other goes to the graveyard."
+        }
+      ]
+    },
+    {
+      "rank": 17,
+      "feature": "Reveal/exile/mill-until loops with leftovers handling",
+      "description": "Add a repeat-until-predicate reveal/exile/mill op (until creature/land/instant card or N cards) with rest to bottom/graveyard and optional cast or hand.",
+      "cards": 2,
+      "weightedCards": 1.5,
+      "weightedDecks": 23179,
+      "slotShare": 0.00002757,
+      "xmageKnown": 0,
+      "members": [
+        {
+          "name": "The Infamous Cruelclaw",
+          "rank": 7095,
+          "decks": 20597,
+          "weight": 0.5,
+          "xmageBucket": "xmage-custom-classes",
+          "trial": "docs/reviews/card-compiler-trial-02",
+          "reason": "No effect exiles cards from the controller's library until a nonland is exiled and then offers casting that card by discarding a card as its alternative cost."
+        },
+        {
+          "name": "Mind Funeral",
+          "rank": 9693,
+          "decks": 12880,
+          "xmageBucket": "xmage-custom-classes",
+          "trial": "docs/reviews/card-compiler-trial-02",
+          "reason": "No effect reveals cards from a library until a stated number of land cards is revealed and then puts all revealed cards into the graveyard."
         }
       ]
     },
@@ -1077,6 +1069,10 @@
     },
     {
       "name": "Hazardous Blast",
+      "by": "modeled"
+    },
+    {
+      "name": "Helm of Obedience",
       "by": "modeled"
     },
     {

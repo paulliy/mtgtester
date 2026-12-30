@@ -2301,6 +2301,7 @@ function parseQuotedAbility(quoted: string, card: OracleCard): ContinuousOp[] | 
  * kinds are also looked up on the printed card, where a granted one would be missed.
  */
 const GRANTABLE_RULE_STATICS: ReadonlySet<RuleStatic['kind']> = new Set([
+  'additionalCountersOnEntry',
   'costReduction',
   'drawReplacement',
   'lookTopLibrary',
@@ -3311,6 +3312,13 @@ function parseAlternativeCostStatic(lower: string, card: OracleCard): RuleStatic
           },
         ];
   }
+  if (
+    lower ===
+    'rather than pay the mana cost for a spell, its controller may discard a card that shares a color with that spell'
+  )
+    return [
+      { kind: 'castWithoutPayingManaCost', allPlayers: true, paidWith: 'discardSharingColor' },
+    ];
   const without = lower.match(
     /^(you|any player) may cast (.+? spells|spells)( with mana value \d+ or (?:less|greater))?( from your hand)? without paying their mana costs( and as though they had flash)?$/,
   );
@@ -5279,6 +5287,33 @@ function parseRuleStaticLine(lower: string, card: OracleCard): RuleStatic[] | nu
     if (permission !== null) return [permission];
   }
   {
+    // Thundermane Dragon; Mikey & Don.
+    const giving = lower.match(
+      /^you may (play lands and )?cast (.+ spells(?: with power \d+ or greater)?) from the top of your library\. if you cast a creature spell this way, (?:(it gains haste until end of turn)|that creature enters with an additional (\+1\/\+1) counter on it)$/,
+    );
+    if (giving !== null) {
+      const filter = parseSpellFilter(giving[2] as string, card);
+      return filter === null
+        ? null
+        : [
+            ...(giving[1] === undefined
+              ? []
+              : [
+                  {
+                    kind: 'playFromZone' as const,
+                    zone: 'libraryTop' as const,
+                    filter: ofType('Land'),
+                  },
+                ]),
+            {
+              kind: 'castFromZone',
+              zone: 'libraryTop',
+              ...(filter === ANY_SPELL ? {} : { filter }),
+              creatureSpellGets:
+                giving[3] === undefined ? { counter: giving[4] as string } : { haste: true },
+            },
+          ];
+    }
     const m = lower.match(CAST_FROM_LIBRARY_TOP_RE);
     if (m) {
       const filter = parseSpellFilter(m[1] as string, card);
@@ -7571,6 +7606,28 @@ function interpretOracleCard(card: OracleCard): CardDefinition {
           });
           continue;
         }
+      }
+      // Master Chef: the first ability works as the commander enters, the second once it has.
+      const chef = lower.match(
+        /^commander creatures you own have "(?:~|this creature) enters with an additional (\+1\/\+1) counter on it" and "other creatures you control enter with an additional \1 counter on them\."$/,
+      );
+      if (chef !== null) {
+        const affects = allOf(IS_COMMANDER, ofType('Creature'), { kind: 'owner', who: 'you' });
+        const counter = chef[1] as string;
+        additionalCountersOnEntry.push({ affects, counter, count: constant(1) });
+        staticEffects.push({
+          affects,
+          op: {
+            layer: 6,
+            addRuleStatic: {
+              kind: 'additionalCountersOnEntry',
+              affects: allOf(OTHER, YOURS, ofType('Creature')),
+              counter,
+              count: constant(1),
+            },
+          },
+        });
+        continue;
       }
       const arwen = lower.match(
         /^each (.+) enters with a number of additional ([+-][0-9]+[/][+-][0-9]+) counters? on (?:it|them) equal to (.+?)(?: and as (.+))?$/,

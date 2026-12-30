@@ -62,6 +62,7 @@ import {
 import {
   castFromLibraryTopCandidates,
   libraryTopCastCosts,
+  libraryTopCastGets,
   castingSpellsBlockedFor,
   convokeSourcesFor,
   manaSourcesFor,
@@ -902,6 +903,11 @@ function* proposeCast(
     (costlyPermissions.length > 0 || payload.libraryTopPermission !== undefined)
   )
     throw new Error('missing or unknown library-top permission');
+  // Read now: the card leaves the library as it's announced.
+  const libraryTopGets =
+    resolutionPermission === undefined && payload.fromLibraryTop === true && !lifeFromLibraryTop
+      ? libraryTopCastGets(ctx, player.id, permissionSpell, costlyPermission)
+      : undefined;
   if (payload.zoneBudgetType !== undefined && consumeZonePermission === undefined) {
     throw new Error('unexpected permanent-type budget choice');
   }
@@ -1098,6 +1104,7 @@ function* proposeCast(
     )
       throw new Error('a spell cast without paying its mana cost has X=0');
     cost = alternativeCost.cost;
+    castingAdditionalCosts = [...castingAdditionalCosts, ...alternativeCost.costs];
     if (facePaidOtherwise) {
       if (selectedAlternative?.ability === undefined)
         throw new Error('alternative spell face has no executable ability');
@@ -1401,7 +1408,7 @@ function* proposeCast(
   }
   // On the spell, not its ability: a copy was not cast with that mana (Cavern of Souls).
   if (manaPayment.spellCantBeCountered) spellEntry.cantBeCountered = true;
-  if (manaPayment.spellHaste !== undefined) {
+  if (manaPayment.spellHaste !== undefined && spellEntry.grantHasteOnResolution !== 'permanent') {
     spellEntry.grantHasteOnResolution = manaPayment.spellHaste;
     spellEntry.hasteTimestamp = s.nextTimestamp++;
   }
@@ -1498,6 +1505,11 @@ function* proposeCast(
     ...(warped ? { warped: true } : {}),
     ...(casualtyPaid > 0 ? { casualtyPaid } : {}),
     ...(zonePermissionGains === undefined ? {} : { permanentGains: zonePermissionGains }),
+    ...(libraryTopGets === undefined
+      ? {}
+      : 'haste' in libraryTopGets
+        ? { grantHasteOnResolution: true as const, hasteTimestamp: s.nextTimestamp++ }
+        : { entersWithCounters: { [libraryTopGets.counter]: 1 } }),
     ...(returnedAttacker === undefined ? {} : { sneakAttack: returnedAttacker }),
     ...(resolutionPermission === undefined &&
     payload.fromExile !== true &&

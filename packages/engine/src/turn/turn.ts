@@ -402,7 +402,8 @@ export function queueStepTriggers(
     | 'precombatMain'
     | 'secondMainPhase'
     | 'beginningOfCombat'
-    | 'endOfCombat',
+    | 'endOfCombat'
+    | 'cleanupStep',
 ): void {
   assertTriggerEventFamily(when, 'step');
   const apId = ctx.state.currentTurnPlayer;
@@ -644,6 +645,8 @@ export function* cleanupStep(ctx: GameContext): GameGen<void> {
   const ap = playerById(ctx, ctx.state.currentTurnPlayer);
   for (;;) {
     setStep(ctx, 'cleanup');
+    // They wait for the turn-based actions, then give players priority (CR 514.3a).
+    queueStepTriggers(ctx, 'cleanupStep');
 
     // Discard to maximum hand size (CR 514.1) — which card is an AI decision.
     for (;;) {

@@ -684,6 +684,16 @@ export function unlockRoomDoor(ctx: GameContext, perm: EnginePermanent, door: Ro
   return true;
 }
 
+/** Take a door's unlocked designation away (CR 709.5h). False when it was locked already. */
+export function lockRoomDoor(ctx: GameContext, perm: EnginePermanent, door: RoomDoor): boolean {
+  if (perm.unlockedDoors?.includes(door) !== true) return false;
+  perm.unlockedDoors = perm.unlockedDoors.filter((entry) => entry !== door);
+  const printed = getDefByOracleId(ctx, perm.oracleId, perm.name);
+  if (!perm.faceDown)
+    Object.assign(perm, roomFaceText(roomDefinition(printed, perm.unlockedDoors)));
+  return true;
+}
+
 /** How `makePermanent` orders its entering-counter replacements (CR 616.1). */
 export interface EnteringCounterChoice {
   totals?: Record<string, number>;
@@ -744,6 +754,9 @@ function addCountersFromOthers(
   // Guildmage).
   for (const { static: rule, sourceCardId, controllerId } of gatherRuleStatics(ctx)) {
     if (rule.kind !== 'additionalCountersOnEntry') continue;
+    // One granted to a permanent entering at the same time isn't there yet (CR 614.12).
+    if (sourceCardId === enteringCardId || ctx.enteringTogether?.has(sourceCardId) === true)
+      continue;
     if (!matches(rule.affects, { cardId: sourceCardId, controllerId })) continue;
     const amount = evaluateValueIn(ctx, rule.count, { ...valueScope, controllerId, sourceCardId });
     setCounterCount(counters, rule.counter, counterCount(counters, rule.counter) + amount);

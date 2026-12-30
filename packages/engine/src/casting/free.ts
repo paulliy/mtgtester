@@ -29,7 +29,12 @@ import {
 } from '../state/queries';
 import type { EngineCardObject, GameContext } from '../state/types';
 import { castSpell } from './cast';
-import { casualtyCosts, casualtyLabel, withGrantedReplicate } from './permissions';
+import {
+  casualtyCosts,
+  casualtyLabel,
+  withCountedCosts,
+  withGrantedReplicate,
+} from './permissions';
 import { evaluateCondition } from '../cards/condition';
 import { selectedSpellDefinition } from '../cards/spell-faces';
 import type { CardDefinition } from '../cards/definition';
@@ -186,7 +191,7 @@ function legalFreeCastSelections(
           optionalCostCount++
         ) {
           const costs: AbilityCost[] = [
-            ...(definition.spellAdditionalCosts ?? []),
+            ...(withCountedCosts(ctx, definition, controllerId).spellAdditionalCosts ?? []),
             ...additionalCostChoiceCosts(definition, additionalCostChoice),
             ...modeAdditionalCosts(definition, modes),
             ...(lifeCost > 0 ? [{ kind: 'payLife' as const, amount: lifeCost }] : []),
@@ -332,7 +337,7 @@ function freeCastXChoices(
   if (definition.announcesX !== true || definition.manaCost?.x !== undefined) return [0];
   const player = ctx.state.players.find((candidate) => candidate.id === controllerId)!;
   const costs: AbilityCost[] = [
-    ...(definition.spellAdditionalCosts ?? []),
+    ...(withCountedCosts(ctx, definition, controllerId).spellAdditionalCosts ?? []),
     ...additionalCostChoiceCosts(definition, selection.additionalCostChoice),
     ...modeAdditionalCosts(definition, selection.modes),
     ...(lifeCost > 0 ? [{ kind: 'payLife' as const, amount: lifeCost }] : []),

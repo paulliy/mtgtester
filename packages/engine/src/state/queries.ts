@@ -34,7 +34,7 @@ import type { TargetingSource } from '../targets/context';
 import { evaluateCondition } from '../cards/condition';
 import { evaluateValue } from '../cards/value';
 import type { Selector, SelectorCandidate, SelectorSource } from '../cards/selector';
-import { bindChosenOption, selectMatches } from '../cards/selector';
+import { anyOf, bindChosenOption, ofColor, selectMatches } from '../cards/selector';
 import {
   candidateOf,
   computeAllCharacteristics,
@@ -1522,7 +1522,18 @@ export function canPayNonManaCosts(
       case 'exileOtherCardsFromGraveyard':
         // Supported only by the spell-cost path, not battlefield activations.
         return false;
-      case 'exileCardFromHand':
+      case 'exileCardFromHand': {
+        const hand = ctx.state.players.find((p) => p.id === perm.controllerId)?.hand ?? [];
+        const exilable = hand.filter((card) =>
+          selectMatches(
+            cardZoneCandidate(ctx, card, perm.controllerId),
+            cost.selector,
+            costSource(perm),
+          ),
+        );
+        if (exilable.length < (cost.count ?? 1)) return false;
+        break;
+      }
       case 'opponentGainsLife':
       case 'revealCardFromHand':
         return false;
@@ -2335,9 +2346,23 @@ export interface AlternativeCostPermission {
   sourceCardId: string;
   sourceName: string;
   cost: ParsedManaCost;
+  /** What is paid besides or instead of mana (Dream Halls, Marshland Bloodcaster). */
+  costs: readonly AbilityCost[];
   asThoughFlash: boolean;
   /** "Once each turn": what `state.onceEachTurnActionsTaken` records when it is used. */
   onceKey?: string;
+}
+
+function paidInstead(
+  paidWith: Extract<RuleStatic, { kind: 'castWithoutPayingManaCost' }>['paidWith'],
+  colors: readonly Color[],
+  manaValue: number,
+): AbilityCost[] {
+  if (paidWith === 'discardSharingColor')
+    return [{ kind: 'discardCard', selector: anyOf(...colors.map(ofColor)) }];
+  return paidWith === 'lifeEqualToManaValue' && manaValue > 0
+    ? [{ kind: 'payLife', amount: manaValue }]
+    : [];
 }
 
 /**
@@ -2360,7 +2385,19 @@ export function alternativeCostPermissions(
     if (entry.controllerId !== playerId && rule.allPlayers !== true) continue;
     if (rule.from !== undefined && rule.from !== zone) continue;
     if (rule.yourTurnOnly === true && ctx.state.currentTurnPlayer !== playerId) continue;
+    if (
+      rule.nextMatchingSpell === true &&
+      castMatchingSpellThisTurn(
+        ctx,
+        playerId,
+        rule.filter,
+        { cardId: entry.sourceCardId, controllerId: entry.controllerId },
+        rule.afterSpells,
+      )
+    )
+      continue;
     candidate ??= spellCandidate(ctx, playerId, spell.def, spell.cardId);
+    if (rule.paidWith === 'discardSharingColor' && candidate.colors.length === 0) continue;
     if (
       rule.filter !== undefined &&
       !selectMatches(candidate, rule.filter, {
@@ -2389,12 +2426,14 @@ export function alternativeCostPermissions(
       sourceCardId: entry.sourceCardId,
       sourceName: permanent?.name ?? '',
       cost: rule.cost ?? emptyCost(),
+      costs: paidInstead(rule.paidWith, candidate.colors, spellManaValue(spell.def, 0)),
       asThoughFlash: rule.asThoughFlash === true,
       ...(onceKey === undefined ? {} : { onceKey }),
     });
   }
   const sameCost = (a: AlternativeCostPermission, b: AlternativeCostPermission): boolean =>
-    describeManaCost(a.cost) === describeManaCost(b.cost);
+    describeManaCost(a.cost) === describeManaCost(b.cost) &&
+    JSON.stringify(a.costs) === JSON.stringify(b.costs);
   return found.filter(
     (permission, index) =>
       !found.some(
@@ -3302,16 +3341,47 @@ export function libraryTopCastCosts(
   ctx: GameContext,
   playerId: PlayerId,
   spellDefinition: CardDefinition,
-): { sourceCardId: string; costs: readonly AbilityCost[] }[] {
+): LibraryTopPermission[] {
   const top = ctx.state.players.find((p) => p.id === playerId)?.library[0];
   if (top === undefined) return [];
   const permissions = libraryTopPermissions(ctx, playerId, spellDefinition, 'mana');
+  const free = permissions.filter(({ costs }) => costs.length === 0);
+  // Two free permissions that give the creature different things are a choice between them.
+  const giving = new Map(
+    free.flatMap((entry) =>
+      entry.gets === undefined ? [] : [[JSON.stringify(entry.gets), entry]],
+    ),
+  );
+  if (giving.size > 1) return [...giving.values()];
   if (
-    permissions.some(({ costs }) => costs.length === 0) ||
+    free.length > 0 ||
     playFromZonePermission(ctx, playerId, top, 'libraryTop', spellDefinition) !== null
   )
     return [];
   return permissions;
+}
+
+/**
+ * What a creature spell cast from the top of the library gets from the permission it's cast under:
+ * the chosen one (`libraryTopCastCosts`), or the one that gives something among those that ask for
+ * nothing.
+ */
+export function libraryTopCastGets(
+  ctx: GameContext,
+  playerId: PlayerId,
+  spellDefinition: CardDefinition,
+  chosen: LibraryTopPermission | undefined,
+): LibraryTopPermission['gets'] {
+  if (chosen !== undefined) return chosen.gets;
+  return libraryTopPermissions(ctx, playerId, spellDefinition, 'mana').find(
+    ({ costs, gets }) => costs.length === 0 && gets !== undefined,
+  )?.gets;
+}
+
+interface LibraryTopPermission {
+  sourceCardId: string;
+  costs: readonly AbilityCost[];
+  gets?: NonNullable<Extract<RuleStatic, { kind: 'castFromZone' }>['creatureSpellGets']>;
 }
 
 /** The `castFromZone` statics that let `playerId` cast the top card of their library. */
@@ -3320,13 +3390,20 @@ function libraryTopPermissions(
   playerId: PlayerId,
   spellDefinition: CardDefinition | undefined,
   payment: 'mana' | 'life',
-): { sourceCardId: string; costs: readonly AbilityCost[] }[] {
+): LibraryTopPermission[] {
   const top = ctx.state.players.find((p) => p.id === playerId)?.library[0];
   if (top === undefined) return [];
   const candidate = spellZoneCandidate(ctx, top, playerId, spellDefinition);
   return gatherRuleStatics(ctx).flatMap((entry) => {
     if (entry.static.kind !== 'castFromZone' || entry.static.zone !== 'libraryTop') return [];
-    const permission = [{ sourceCardId: entry.sourceCardId, costs: entry.static.extraCosts ?? [] }];
+    const gets = candidate.types.includes('Creature') ? entry.static.creatureSpellGets : undefined;
+    const permission: LibraryTopPermission[] = [
+      {
+        sourceCardId: entry.sourceCardId,
+        costs: entry.static.extraCosts ?? [],
+        ...(gets === undefined ? {} : { gets }),
+      },
+    ];
     if (entry.controllerId !== playerId) return [];
     if ((entry.static.lifeInsteadOfMana === true) !== (payment === 'life')) return [];
     if (entry.static.filter === undefined) return permission;

@@ -771,6 +771,7 @@ function visit(value: unknown, path: string, issues: AuthoringIssue[], scope?: S
   const needed =
     record['kind'] === 'costObjectMatches' ||
     record['op'] === 'createTokenCopyOfCostObject' ||
+    record['op'] === 'suspendCostObject' ||
     record['sharesCreatureTypeWithCostObject'] === true
       ? ('costObject' as const)
       : typeof record['kind'] === 'string' && Object.hasOwn(VALUE_SCOPE_NEEDS, record['kind'])
@@ -993,7 +994,16 @@ function visit(value: unknown, path: string, issues: AuthoringIssue[], scope?: S
       validateExpression('value', record['maxManaValue'], `${path}.maxManaValue`, issues);
     if (record['from'] !== undefined && record['from'] !== 'hand' && record['from'] !== 'exile')
       issues.push({ path: `${path}.from`, message: 'from must be hand or exile' });
-    for (const key of ['oncePerTurn', 'allPlayers', 'asThoughFlash'])
+    if (
+      record['paidWith'] !== undefined &&
+      (record['cost'] !== undefined ||
+        !['discardSharingColor', 'lifeEqualToManaValue'].includes(record['paidWith'] as string))
+    )
+      issues.push({
+        path: `${path}.paidWith`,
+        message: 'paidWith is a known payment, and the only',
+      });
+    for (const key of ['oncePerTurn', 'allPlayers', 'asThoughFlash', 'nextMatchingSpell'])
       if (record[key] !== undefined && record[key] !== true)
         issues.push({ path: `${path}.${key}`, message: `${key} must be true when present` });
   }

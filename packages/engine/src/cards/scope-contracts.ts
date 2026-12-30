@@ -191,6 +191,7 @@ export const TRIGGER_SCOPE_FIELDS: Record<TriggerWhen, readonly ScopeField[]> = 
   drawStep: [],
   beginningOfCombat: [],
   endOfCombat: [],
+  cleanupStep: [],
   mainPhase: [],
   precombatMain: [],
   secondMainPhase: [],

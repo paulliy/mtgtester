@@ -1229,7 +1229,7 @@ rank	outcome	definition
 3251	blocked	fdf1fda54b6ac85b
 3255	modeled	294d01f23534023a
 3256	modeled	5f9bd1857654160f
-3257	blocked	689e8c22c4feccf5
+3257	["instant/sorcery with no interpretable effect"]	ce0e01b422c4e4cd
 3259	modeled	9f4ae81a6b238500
 3261	["instant/sorcery with no interpretable effect"]	55eb73b770d03455
 3262	modeled	ee863a8bce2420e6
@@ -1722,7 +1722,7 @@ rank	outcome	definition
 4319	modeled	762cd0caad9693a2
 4321	modeled	697fa082581d2a0a
 4322	modeled	35258d7a8615ea75
-4323	blocked	56383756efb7649c
+4323	modeled	6b311b8569c31292
 4325	modeled	f5c81644106d67ee
 4326	modeled	17e121d8d5429faf
 4328	modeled	26837b92c64763b2
@@ -2820,7 +2820,7 @@ rank	outcome	definition
 6594	modeled	443baa85714cc77e
 6595	modeled	1915df7ffde3094c
 6596	["instant/sorcery with no interpretable effect"]	f1ed693d1df5fb85
-6599	blocked	9b89f98916667e8a
+6599	modeled	0e3e4fa9b5f8e89e
 6601	modeled	a34a3591a87ab9ff
 6602	blocked	d11c75aeabd0880b
 6609	modeled	0b3c8321f04b4ab1
@@ -3246,7 +3246,7 @@ rank	outcome	definition
 7473	blocked	b8c53550600eadf2
 7479	modeled	96ddf59c6267cd13
 7482	modeled	e75fbb36598a5fa8
-7486	blocked	4991a39c49ca2925
+7486	["instant/sorcery with no interpretable effect"]	266e3e53fbd6d255
 7489	blocked	9f09b4474097d04f
 7490	modeled	1d53fc57539c5723
 7496	modeled	1a5186e66bf6bd83
@@ -3270,7 +3270,7 @@ rank	outcome	definition
 7538	modeled	cf2722c695caf8f4
 7539	["unrecognized rules text: \"When you next cast an instant or sorcery spell this turn, copy that spell, choosing new targets for the copy.\""]	7cb61a0bdb693ad0
 7540	blocked	556d43235a539410
-7543	blocked	858e8a64a7c9180c
+7543	modeled	e9b935ae551fc643
 7544	blocked	24e9e57b5b65f420
 7546	blocked	47980c5bee3e8fb4
 7548	blocked	be2b562d1df27b59
@@ -4874,7 +4874,7 @@ rank	outcome	definition
 10743	blocked	49bdf04258263260
 10744	blocked	aeeda17b51c43801
 10745	modeled	a4f5824bfd6ddfe5
-10748	blocked	717bd57fab60aa9c
+10748	modeled	0f8584331f81686d
 10749	modeled	fd25ffc75bba4fc9
 10752	blocked	bc9f4f0544b2b995
 10753	modeled	d8f37e717433dfd3
@@ -5051,7 +5051,7 @@ rank	outcome	definition
 11109	modeled	eb59c095747ea55e
 11110	modeled	d42f6c44b1a9e2e9
 11116	modeled	2187c07c02f8aa66
-11117	blocked	b062de6f0db50822
+11117	modeled	2d3302bebb862ae7
 11118	modeled	6a77b182aed0f1d1
 11119	blocked	4c85d250de029d0d
 11122	blocked	43778bee28562f9a
@@ -5308,7 +5308,7 @@ rank	outcome	definition
 11654	modeled	be86a9c1a93f8f80
 11655	modeled	ddf8d1c17412aba2
 11658	blocked	68e132c2729c1c9b
-11660	blocked	5dd99f6467262ed7
+11660	["instant/sorcery with no interpretable effect"]	9c40ab4ea36a9d4c
 11661	blocked	eed5ad1771fc5e4f
 11664	modeled	7df17860c2fa29a3
 11670	modeled	bcf51d94a7961b5a
@@ -5428,7 +5428,7 @@ rank	outcome	definition
 11879	modeled	826c03b7ac58dc76
 11882	modeled	a72c3cc8c5f9e1e7
 11885	modeled	eb3c777a669f5856
-11888	blocked	51180a9912f4d577
+11888	modeled	695b44caac50c11d
 11891	blocked	80b9f6f31d617250
 11892	modeled	2a38117ffacec3bd
 11893	modeled	b00989c6008804bf
@@ -5548,7 +5548,7 @@ rank	outcome	definition
 12121	blocked	9916977cc0a4c7ef
 12122	["instant/sorcery with no interpretable effect"]	f45bd21f87f760b0
 12124	blocked	0a0de652ba653512
-12125	blocked	a358d4604a323591
+12125	["instant/sorcery with no interpretable effect"]	fd1debc98cf3b9a0
 12126	modeled	33dc83528f4d3ba9
 12128	modeled	e9cb24e72d25da86
 12129	modeled	b84d4e33812ac439
@@ -5644,7 +5644,7 @@ rank	outcome	definition
 12307	blocked	4c3103b8919a66d4
 12308	blocked	546babf0fdf46d91
 12309	modeled	9f1b7f27e2923a94
-12311	["unsupported mana production: \"{T}, Sacrifice X Goats: Add X mana of any one color. You gain X life.\""]	c72f23aeab6b2423
+12311	modeled	f1bdf992383725c4
 12312	modeled	b95e43d035fba2b4
 12313	modeled	5b40ea3143208fc9
 12314	blocked	8e4dba54f1c4105e
@@ -5700,7 +5700,7 @@ rank	outcome	definition
 12418	modeled	aaff3d99b81b0b16
 12419	modeled	7a2dd494c2ff558e
 12420	modeled	438c85444040d2a8
-12421	blocked	3af85031f014b3fb
+12421	modeled	3fff66d016500053
 12423	["instant/sorcery with no interpretable effect"]	4743847675a4b4fa
 12424	blocked	7b87183a5bcbcb72
 12428	modeled	9a224355dac31282
@@ -5912,7 +5912,7 @@ rank	outcome	definition
 12813	blocked	c192054d825f7c7c
 12814	modeled	75a6bb8b5af42d74
 12815	blocked	92e3a4e89f24fb8e
-12816	blocked	ac5381ec4d14c55c
+12816	modeled	7a713bdaa1fbf5ad
 12817	modeled	6016f14ea3a3fee1
 12818	modeled	6e2b56920e666190
 12819	blocked	0a7e3e44274e3a75

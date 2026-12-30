@@ -22179,47 +22179,6 @@
     }
   },
   {
-    "oracleId": "6e27956e-ba2f-41a9-8e39-ec54424591b6",
-    "name": "Monstrous Vortex",
-    "handledLines": [
-      "unrecognized rules text: \"Whenever you cast a creature spell with power 5 or greater, discover X, where X is that spell's mana value.\""
-    ],
-    "def": {
-      "triggers": [
-        {
-          "description": "Discover X, where X is the mana value of the creature spell with power five or greater",
-          "effects": [
-            {
-              "count": {
-                "kind": "spellManaValue"
-              },
-              "op": "discover"
-            }
-          ],
-          "kind": "triggered",
-          "targets": [],
-          "trigger": {
-            "caster": "you",
-            "filter": {
-              "kind": "allOf",
-              "of": [
-                {
-                  "kind": "type",
-                  "value": "Creature"
-                },
-                {
-                  "kind": "powerAtLeast",
-                  "n": 5
-                }
-              ]
-            },
-            "when": "castsSpell"
-          }
-        }
-      ]
-    }
-  },
-  {
     "oracleId": "6e64f1e0-ddd6-4ee7-8797-086e234b02e8",
     "name": "Steel Hellkite",
     "handledLines": [
@@ -80221,47 +80180,6 @@
             }
           ],
           "timing": "any"
-        }
-      ]
-    }
-  },
-  {
-    "oracleId": "oracle-monstrous-vortex",
-    "name": "Monstrous Vortex",
-    "handledLines": [
-      "unrecognized rules text: \"Whenever you cast a creature spell with power 5 or greater, discover X, where X is that spell's mana value.\""
-    ],
-    "def": {
-      "triggers": [
-        {
-          "description": "Discover X, where X is the mana value of the creature spell with power five or greater",
-          "effects": [
-            {
-              "count": {
-                "kind": "spellManaValue"
-              },
-              "op": "discover"
-            }
-          ],
-          "kind": "triggered",
-          "targets": [],
-          "trigger": {
-            "caster": "you",
-            "filter": {
-              "kind": "allOf",
-              "of": [
-                {
-                  "kind": "type",
-                  "value": "Creature"
-                },
-                {
-                  "kind": "powerAtLeast",
-                  "n": 5
-                }
-              ]
-            },
-            "when": "castsSpell"
-          }
         }
       ]
     }

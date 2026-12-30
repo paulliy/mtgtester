@@ -794,6 +794,8 @@ export interface EngineStackObject extends StackObject {
   casualtyPaid?: number;
   /** What the permanent this spell becomes has gained (Serra Paragon, The Eighth Doctor). */
   permanentGains?: NonNullable<Extract<RuleStatic, { kind: 'playFromZone' }>['permanentGains']>;
+  /** Counters its creature enters with (`castFromZone.creatureSpellGets`). */
+  entersWithCounters?: Record<string, number>;
   /** The original hand-cast carried Rebound and should be exiled after resolving. */
   reboundPending?: boolean;
   /**

@@ -4416,6 +4416,19 @@ export const RUNNER_SCENARIO_FILES: ReadonlyArray<{ name: string; file: CardScen
     ),
   },
   {
+    name: 'dread-linnorm-scale-deflection.json',
+    file: scenarioFile(
+      'dread-linnorm-scale-deflection.json',
+      readFileSync(
+        new URL(
+          '../../../../packages/engine/tests/scenarios/dread-linnorm-scale-deflection.json',
+          import.meta.url,
+        ),
+        'utf8',
+      ),
+    ),
+  },
+  {
     name: 'dread-summons.json',
     file: scenarioFile(
       'dread-summons.json',
@@ -4444,6 +4457,16 @@ export const RUNNER_SCENARIO_FILES: ReadonlyArray<{ name: string; file: CardScen
       'dreadship-reef.json',
       readFileSync(
         new URL('../../../../packages/engine/tests/scenarios/dreadship-reef.json', import.meta.url),
+        'utf8',
+      ),
+    ),
+  },
+  {
+    name: 'dream-halls.json',
+    file: scenarioFile(
+      'dream-halls.json',
+      readFileSync(
+        new URL('../../../../packages/engine/tests/scenarios/dream-halls.json', import.meta.url),
         'utf8',
       ),
     ),
@@ -7498,6 +7521,19 @@ export const RUNNER_SCENARIO_FILES: ReadonlyArray<{ name: string; file: CardScen
     ),
   },
   {
+    name: 'helm-of-obedience.json',
+    file: scenarioFile(
+      'helm-of-obedience.json',
+      readFileSync(
+        new URL(
+          '../../../../packages/engine/tests/scenarios/helm-of-obedience.json',
+          import.meta.url,
+        ),
+        'utf8',
+      ),
+    ),
+  },
+  {
     name: 'helm-of-the-host.json',
     file: scenarioFile(
       'helm-of-the-host.json',
@@ -8174,6 +8210,19 @@ export const RUNNER_SCENARIO_FILES: ReadonlyArray<{ name: string; file: CardScen
     ),
   },
   {
+    name: 'jhoira-of-the-ghitu.json',
+    file: scenarioFile(
+      'jhoira-of-the-ghitu.json',
+      readFileSync(
+        new URL(
+          '../../../../packages/engine/tests/scenarios/jhoira-of-the-ghitu.json',
+          import.meta.url,
+        ),
+        'utf8',
+      ),
+    ),
+  },
+  {
     name: 'jirina-dauntless-general.json',
     file: scenarioFile(
       'jirina-dauntless-general.json',
@@ -8409,6 +8458,19 @@ export const RUNNER_SCENARIO_FILES: ReadonlyArray<{ name: string; file: CardScen
       readFileSync(
         new URL(
           '../../../../packages/engine/tests/scenarios/kess-dissident-mage.json',
+          import.meta.url,
+        ),
+        'utf8',
+      ),
+    ),
+  },
+  {
+    name: 'keys-to-the-house.json',
+    file: scenarioFile(
+      'keys-to-the-house.json',
+      readFileSync(
+        new URL(
+          '../../../../packages/engine/tests/scenarios/keys-to-the-house.json',
           import.meta.url,
         ),
         'utf8',
@@ -9427,6 +9489,19 @@ export const RUNNER_SCENARIO_FILES: ReadonlyArray<{ name: string; file: CardScen
     ),
   },
   {
+    name: 'marshland-bloodcaster.json',
+    file: scenarioFile(
+      'marshland-bloodcaster.json',
+      readFileSync(
+        new URL(
+          '../../../../packages/engine/tests/scenarios/marshland-bloodcaster.json',
+          import.meta.url,
+        ),
+        'utf8',
+      ),
+    ),
+  },
+  {
     name: 'martial-coup.json',
     file: scenarioFile(
       'martial-coup.json',
@@ -9572,6 +9647,16 @@ export const RUNNER_SCENARIO_FILES: ReadonlyArray<{ name: string; file: CardScen
     ),
   },
   {
+    name: 'master-chef.json',
+    file: scenarioFile(
+      'master-chef.json',
+      readFileSync(
+        new URL('../../../../packages/engine/tests/scenarios/master-chef.json', import.meta.url),
+        'utf8',
+      ),
+    ),
+  },
+  {
     name: 'master-of-the-pearl-trident.json',
     file: scenarioFile(
       'master-of-the-pearl-trident.json',
@@ -9674,6 +9759,16 @@ export const RUNNER_SCENARIO_FILES: ReadonlyArray<{ name: string; file: CardScen
     ),
   },
   {
+    name: 'memory-jar.json',
+    file: scenarioFile(
+      'memory-jar.json',
+      readFileSync(
+        new URL('../../../../packages/engine/tests/scenarios/memory-jar.json', import.meta.url),
+        'utf8',
+      ),
+    ),
+  },
+  {
     name: 'memory-lapse.json',
     file: scenarioFile(
       'memory-lapse.json',
@@ -9755,6 +9850,19 @@ export const RUNNER_SCENARIO_FILES: ReadonlyArray<{ name: string; file: CardScen
       'michelangelo.json',
       readFileSync(
         new URL('../../../../packages/engine/tests/scenarios/michelangelo.json', import.meta.url),
+        'utf8',
+      ),
+    ),
+  },
+  {
+    name: 'mikey-don-party-planners.json',
+    file: scenarioFile(
+      'mikey-don-party-planners.json',
+      readFileSync(
+        new URL(
+          '../../../../packages/engine/tests/scenarios/mikey-don-party-planners.json',
+          import.meta.url,
+        ),
         'utf8',
       ),
     ),
@@ -14498,6 +14606,19 @@ export const RUNNER_SCENARIO_FILES: ReadonlyArray<{ name: string; file: CardScen
     ),
   },
   {
+    name: 'springjack-pasture.json',
+    file: scenarioFile(
+      'springjack-pasture.json',
+      readFileSync(
+        new URL(
+          '../../../../packages/engine/tests/scenarios/springjack-pasture.json',
+          import.meta.url,
+        ),
+        'utf8',
+      ),
+    ),
+  },
+  {
     name: 'spry-and-mighty.json',
     file: scenarioFile(
       'spry-and-mighty.json',
@@ -14552,6 +14673,16 @@ export const RUNNER_SCENARIO_FILES: ReadonlyArray<{ name: string; file: CardScen
       'stab-wound.json',
       readFileSync(
         new URL('../../../../packages/engine/tests/scenarios/stab-wound.json', import.meta.url),
+        'utf8',
+      ),
+    ),
+  },
+  {
+    name: 'stardew-valley.json',
+    file: scenarioFile(
+      'stardew-valley.json',
+      readFileSync(
+        new URL('../../../../packages/engine/tests/scenarios/stardew-valley.json', import.meta.url),
         'utf8',
       ),
     ),
@@ -15238,6 +15369,16 @@ export const RUNNER_SCENARIO_FILES: ReadonlyArray<{ name: string; file: CardScen
     ),
   },
   {
+    name: 'tectonic-split.json',
+    file: scenarioFile(
+      'tectonic-split.json',
+      readFileSync(
+        new URL('../../../../packages/engine/tests/scenarios/tectonic-split.json', import.meta.url),
+        'utf8',
+      ),
+    ),
+  },
+  {
     name: 'teferis-puzzle-box.json',
     file: scenarioFile(
       'teferis-puzzle-box.json',
@@ -15429,6 +15570,19 @@ export const RUNNER_SCENARIO_FILES: ReadonlyArray<{ name: string; file: CardScen
       'thassas-oracle.json',
       readFileSync(
         new URL('../../../../packages/engine/tests/scenarios/thassas-oracle.json', import.meta.url),
+        'utf8',
+      ),
+    ),
+  },
+  {
+    name: 'thawing-glaciers.json',
+    file: scenarioFile(
+      'thawing-glaciers.json',
+      readFileSync(
+        new URL(
+          '../../../../packages/engine/tests/scenarios/thawing-glaciers.json',
+          import.meta.url,
+        ),
         'utf8',
       ),
     ),
@@ -15835,6 +15989,19 @@ export const RUNNER_SCENARIO_FILES: ReadonlyArray<{ name: string; file: CardScen
       readFileSync(
         new URL(
           '../../../../packages/engine/tests/scenarios/thunderherd-migration.json',
+          import.meta.url,
+        ),
+        'utf8',
+      ),
+    ),
+  },
+  {
+    name: 'thundermane-dragon.json',
+    file: scenarioFile(
+      'thundermane-dragon.json',
+      readFileSync(
+        new URL(
+          '../../../../packages/engine/tests/scenarios/thundermane-dragon.json',
           import.meta.url,
         ),
         'utf8',

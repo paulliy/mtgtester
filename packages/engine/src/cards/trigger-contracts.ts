@@ -72,6 +72,7 @@ export function triggerEventFamily(
     case 'drawStep':
     case 'beginningOfCombat':
     case 'endOfCombat':
+    case 'cleanupStep':
     case 'mainPhase':
     case 'precombatMain':
     case 'secondMainPhase':
@@ -155,6 +156,7 @@ export function triggerProvidesEventPlayer(when: TriggerHead['when']): boolean {
     case 'drawStep':
     case 'beginningOfCombat':
     case 'endOfCombat':
+    case 'cleanupStep':
     case 'mainPhase':
     case 'precombatMain':
     case 'secondMainPhase':

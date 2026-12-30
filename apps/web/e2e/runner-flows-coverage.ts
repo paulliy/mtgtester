@@ -15474,5 +15474,162 @@ export function coverageFlows(h: Helpers): Record<string, Flow> {
       await castOnly(page, 'Scenario Trample');
       await passStackUntil(page, life(page, 'P1').filter({ hasText: '43' }));
     },
+    'thundermane-dragon-hasty-top-card': async (page) => {
+      await castTopOfLibrary(page, 'Scenario Brawler');
+      await passStackUntil(page, permanent(page, 'P1', 'Scenario Brawler'));
+      await attack(page, [['Scenario Brawler', 'P2']]);
+      await passUntil(page, life(page, 'P2').filter({ hasText: '35' }));
+    },
+    'mikey-and-don-top-turtle': async (page) => {
+      await libraryTop(page, 'Forest').click();
+      if (await visibleSoon(confirmButton(page))) await confirmButton(page).click();
+      await passStackUntil(page, permanent(page, 'P1', 'Forest'));
+      await castTopOfLibrary(page, 'Scenario Turtle');
+      await passStackUntil(page, powerToughness(page, 'P1', 'Scenario Turtle', '3/3'));
+    },
+    'scale-deflection-bolsters': async (page) => {
+      await startCastMode(page, 'Dread Linnorm', /Scale Deflection/i);
+      await permanent(page, 'P1', 'Scenario Bear').first().click();
+      if (await visibleSoon(confirmButton(page))) await confirmButton(page).click();
+      await passStackUntil(page, powerToughness(page, 'P1', 'Scenario Bear', '4/4'));
+      await expect(keyword(page, 'P1', 'Scenario Bear', 'hexproof')).toHaveCount(1);
+      await expect(tapBadge(page, 'P1', 'Scenario Bear')).toHaveCount(0);
+    },
+    'stardew-valley-gift': async (page) => {
+      await startActivation(page, 'Stardew Valley', /Choose target/);
+      await permanent(page, 'P1', 'Scenario Trinket').first().click();
+      if (await visibleSoon(confirmButton(page))) await confirmButton(page).click();
+      await passStackUntil(page, panelPlayer(page, 'P2'));
+      await panelPlayer(page, 'P2').click();
+      await passStackUntil(page, permanent(page, 'P2', 'Scenario Trinket'));
+    },
+    'stardew-valley-food': async (page) => {
+      await startActivation(page, 'Stardew Valley', /Food/);
+      if (await visibleSoon(confirmButton(page))) await confirmButton(page).click();
+      await passStackUntil(page, permanent(page, 'P1', 'Food'));
+      await expect(tapBadge(page, 'P1', 'Scenario Bear')).toHaveCount(1);
+    },
+    'jhoira-suspends-a-spell': async (page) => {
+      await activateOnly(page, 'Jhoira of the Ghitu');
+      await passStackUntil(page, inZone(page, 'P1', 'Exile', 'Scenario Tide'));
+      await expect(logLine(page, /Scenario Tide/).first()).toBeVisible();
+    },
+    'thawing-glaciers-returns': async (page) => {
+      await startActivation(page, 'Thawing Glaciers', /Search/);
+      if (await visibleSoon(confirmButton(page))) await confirmButton(page).click();
+      await passStackUntil(
+        page,
+        cardChoice(page, 'Forest', 'Put onto the battlefield tapped').first(),
+      );
+      await cardChoice(page, 'Forest', 'Put onto the battlefield tapped').first().click();
+      await passStackUntil(page, permanent(page, 'P1', 'Forest'));
+      await passUntil(page, hand(page, 'Thawing Glaciers'));
+    },
+    'thawing-glaciers-enters-tapped': async (page) => {
+      await playLand(page, 'Thawing Glaciers');
+      await expect(tapBadge(page, 'P1', 'Thawing Glaciers')).toHaveCount(1);
+    },
+    'springjack-pasture-goats': async (page) => {
+      const pasture = permanent(page, 'P1', 'Springjack Pasture').first();
+      await passUntil(page, pasture.and(actionable(page)));
+      await pasture.click({ position: { x: 12, y: 6 } });
+      const row = page.locator('.source-actions .x-group');
+      await row.getByRole('spinbutton').fill('3');
+      await row.getByRole('button').click();
+      if (await visibleSoon(confirmButton(page))) await confirmButton(page).click();
+      await passStackUntil(page, page.getByRole('button', { name: /Add 3 \{G\}/ }).first());
+      await page
+        .getByRole('button', { name: /Add 3 \{G\}/ })
+        .first()
+        .click();
+      await castOnly(page, 'Scenario Trample');
+      await passStackUntil(page, life(page, 'P1').filter({ hasText: '46' }));
+    },
+    'springjack-pasture-makes-a-goat': async (page) => {
+      await startActivation(page, 'Springjack Pasture', /Goat/);
+      if (await visibleSoon(confirmButton(page))) await confirmButton(page).click();
+      await passStackUntil(page, permanent(page, 'P1', 'Goat'));
+    },
+    'tectonic-split-half-the-lands': async (page) => {
+      await startCast(page, 'Tectonic Split');
+      if (await visibleSoon(confirmButton(page))) await confirmButton(page).click();
+      await passStackUntil(page, cardChoice(page, 'Forest', 'Sacrifice').first());
+      await cardChoice(page, 'Forest', 'Sacrifice').first().click();
+      await passStackUntil(page, cardChoice(page, 'Forest', 'Sacrifice').first());
+      await cardChoice(page, 'Forest', 'Sacrifice').first().click();
+      await passStackUntil(page, cardChoice(page, 'Forest', 'Sacrifice').first());
+      await cardChoice(page, 'Forest', 'Sacrifice').first().click();
+      await passStackUntil(page, cardChoice(page, 'Mountain', 'Sacrifice').first());
+      await cardChoice(page, 'Mountain', 'Sacrifice').first().click();
+      await passStackUntil(page, permanent(page, 'P1', 'Tectonic Split'));
+      await passStackUntil(page, inZone(page, 'P1', 'Graveyard', 'Mountain'));
+    },
+    'master-chef-feeds-the-party': async (page) => {
+      const leader = page
+        .locator('.human-zone')
+        .getByRole('button', { name: /Scenario Leader/ })
+        .first();
+      await passUntil(page, leader);
+      await leader.click();
+      if (await visibleSoon(confirmButton(page))) await confirmButton(page).click();
+      await passStackUntil(page, powerToughness(page, 'P1', 'Scenario Leader', '4/4'));
+      await castOnly(page, 'Scenario Bear');
+      await passStackUntil(page, powerToughness(page, 'P1', 'Scenario Bear', '3/3'));
+    },
+    'helm-of-obedience-finds-a-giant': async (page) => {
+      const helm = permanent(page, 'P1', 'Helm of Obedience').first();
+      await passUntil(page, helm.and(actionable(page)));
+      await helm.click();
+      const row = page.locator('.source-actions .x-group').first();
+      await row.getByRole('spinbutton').fill('4');
+      await row.getByRole('button').click();
+      await page.locator('.opponent[data-seat="P2"] > header').click();
+      if (await visibleSoon(confirmButton(page))) await confirmButton(page).click();
+      await passStackUntil(page, permanent(page, 'P1', 'Scenario Giant'));
+      await passStackUntil(page, inZone(page, 'P1', 'Graveyard', 'Helm of Obedience'));
+    },
+    'keys-to-the-house-basic': async (page) => {
+      await startActivation(page, 'Keys to the House', /Search/);
+      if (await visibleSoon(confirmButton(page))) await confirmButton(page).click();
+      await passStackUntil(page, cardChoice(page, 'Forest', 'Put into your hand').first());
+      await cardChoice(page, 'Forest', 'Put into your hand').first().click();
+      await passStackUntil(page, hand(page, 'Forest'));
+    },
+    'keys-to-the-house-unlocks-a-door': async (page) => {
+      await startCastMode(page, "Dollmaker's Shop", /Dollmaker/i);
+      if (await visibleSoon(confirmButton(page))) await confirmButton(page).click();
+      await passStackUntil(page, permanent(page, 'P1', "Dollmaker's Shop"));
+      await startActivation(page, 'Keys to the House', /Lock or unlock/);
+      await permanent(page, 'P1', "Dollmaker's Shop").first().click();
+      if (await visibleSoon(confirmButton(page))) await confirmButton(page).click();
+      await passStackUntil(
+        page,
+        page.getByRole('button', { name: /Unlock Porcelain Gallery/ }).first(),
+      );
+      await page
+        .getByRole('button', { name: /Unlock Porcelain Gallery/ })
+        .first()
+        .click();
+      await passStackUntil(page, powerToughness(page, 'P1', 'Scenario Goat', '2/2'));
+      await passStackUntil(page, powerToughness(page, 'P1', 'Scenario Ogre', '2/2'));
+    },
+    'memory-jar-returns-hands': async (page) => {
+      await activateOnly(page, 'Memory Jar');
+      await passStackUntil(page, inZone(page, 'P1', 'Graveyard', 'Memory Jar'));
+      await expect(hand(page, 'Scenario Trinket')).toHaveCount(0);
+      await passUntil(page, hand(page, 'Scenario Trinket'));
+    },
+    'marshland-bloodcaster-pays-life': async (page) => {
+      await activateOnly(page, 'Marshland Bloodcaster');
+      await passStackUntil(page, hand(page, 'Scenario Colossus').and(actionable(page)));
+      await castOnly(page, 'Scenario Colossus');
+      await passStackUntil(page, permanent(page, 'P1', 'Scenario Colossus'));
+      await passStackUntil(page, life(page, 'P1').filter({ hasText: '32' }));
+    },
+    'dream-halls-discard-to-cast': async (page) => {
+      await castOnly(page, 'Scenario Tide');
+      await passStackUntil(page, life(page, 'P1').filter({ hasText: '43' }));
+      await passStackUntil(page, inZone(page, 'P1', 'Graveyard', 'Scenario Pupil'));
+    },
   };
 }
