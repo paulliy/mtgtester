@@ -1610,6 +1610,18 @@ function canStopTapping(ctx: PolicyContext): boolean {
   return ctx.request.legalActions.some((action) => action.type === 'decline');
 }
 
+/**
+ * The offer to copy a free discard Chain (Chain of Smog) once a copy cannot matter: no opponent
+ * holds a card, or this seat was emptied. Refusing with an empty hand gives up one last copy, and
+ * it is what ends the chain: a seat then copies only after losing cards of its own, so hands
+ * shrink with every copy. Four bots with empty hands passed one around over 6,000 times.
+ */
+function chainIsSpent(ctx: PolicyContext): boolean {
+  const name = /^(?:Copy of )*(.+): copy this spell\?$/.exec(ctx.request.prompt)?.[1];
+  if (traitsFor(ctx, name)?.freeDiscardChain !== true) return false;
+  return ctx.view.hand.length === 0 || ctx.view.opponents.every((o) => o.handSize === 0);
+}
+
 /** Opt-out choices that score below opting in. */
 const DECLINES: ReadonlySet<string> = new Set([
   'findNothing',
@@ -1675,6 +1687,7 @@ export function choiceValue(action: LegalAction, ctx: PolicyContext): number | n
   if (action.type === 'promiseGift') return -1;
   // A tap cost offers "stop" only once it is paid (crew): every further tap buys nothing.
   if (action.type === 'tapCost' && fixOn(ctx, 'crewStop') && canStopTapping(ctx)) return -1;
+  if (action.type === 'accept' && fixOn(ctx, 'chainStop') && chainIsSpent(ctx)) return -1;
   const id = subjectOf(action, ctx);
   if (id !== undefined) {
     const value = subjectValue(id, action, ctx);

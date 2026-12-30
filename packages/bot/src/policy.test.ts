@@ -1158,6 +1158,33 @@ describe('review fixes', () => {
     expect(decide(request([tap, stop]), board, new Rng('a'), { fixes: [] }).actionId).toBe(0);
   });
 
+  it('copies a free discard chain only while it can still cost someone a card', () => {
+    const copy: LegalAction = { id: 0, type: 'accept', description: 'Copy this spell' };
+    const end: LegalAction = { id: 1, type: 'decline', description: "Don't copy it" };
+    const offer = (name: string) =>
+      request([copy, end], { prompt: `Copy of ${name}: copy this spell?` });
+    const traits = { manaValue: 2, types: ['Sorcery'], roles: [], power: null, toughness: null };
+    const options = {
+      fixes: ['chainStop' as const],
+      knowledge: (name: string) =>
+        name === 'Chain of Smog' ? { ...traits, freeDiscardChain: true } : traits,
+    };
+    const card = { id: 'h1', name: 'Forest', typeLine: 'Basic Land — Forest' };
+    const hands = (mine: number, theirs: number) =>
+      view({
+        hand: mine > 0 ? [card] : [],
+        opponents: view().opponents.map((o) => ({ ...o, handSize: theirs })),
+      } as Partial<PlayerView>);
+    const answers = (name: string, mine: number, theirs: number) =>
+      decide(offer(name), hands(mine, theirs), new Rng('a'), options).actionId;
+    expect(answers('Chain of Smog', 0, 0)).toBe(1);
+    expect(answers('Chain of Smog', 1, 0)).toBe(1);
+    // An emptied player lets it end, or two of them could pass it back and forth.
+    expect(answers('Chain of Smog', 0, 5)).toBe(1);
+    // Any other Chain is copied as before.
+    expect(answers('Chain of Smog', 1, 5)).toBe(answers('Chain Lightning', 1, 5));
+  });
+
   it('counters a counterspell aimed at its own spell (the top of the stack is the last entry)', () => {
     const counter: LegalAction = {
       id: 1,

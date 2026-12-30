@@ -124,6 +124,11 @@ export interface CardTraits {
    */
   hardRemoval?: boolean;
   /**
+   * The spell only makes its target discard, and that player may copy it for free (Chain of Smog).
+   * Nothing but the players' choices ends such a chain.
+   */
+  freeDiscardChain?: boolean;
+  /**
    * The classifier cannot account for the card: at least one effect op matches no role and no
    * hostile or friendly pattern, or the engine does not model the card. Distinct from a card with
    * nothing notable (a vanilla creature, a basic land), which has no effect ops (ADR 0044).
