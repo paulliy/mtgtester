@@ -6630,7 +6630,7 @@ test('Mask of Memory: equip it, connect, then draw two and discard a card', asyn
   await page.getByRole('button', { name: 'Yes', exact: true }).click();
 
   // The hand is Lab Hex plus the two drawn Forests; discarding is the player's choice.
-  await expect(page.getByText(/Discard a card/i)).toBeVisible({ timeout: 15_000 });
+  await expect(page.getByText('Discard a card.', { exact: true })).toBeVisible({ timeout: 15_000 });
   await page
     .locator('.panel-group')
     .filter({ hasText: 'Lab Hex' })
