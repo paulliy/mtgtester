@@ -1,0 +1,73 @@
+{
+  "schemaVersion": 1,
+  "card": "Beatrix, Loyal General",
+  "supportCards": [
+    {
+      "name": "Scenario Bear",
+      "typeLine": "Creature — Bear",
+      "manaCost": "{G}",
+      "power": "2",
+      "toughness": "2"
+    },
+    {
+      "name": "Scenario Blade",
+      "typeLine": "Artifact — Equipment",
+      "manaCost": "{1}",
+      "oracleText": "Equipped creature gets +1/+0.\nEquip {1}"
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "beatrix-loyal-general-two-equipment",
+      "title": "Beatrix, Loyal General: any number of Equipment",
+      "clauses": [2],
+      "instructions": [
+        "At the beginning of combat, target Scenario Bear and attach both Scenario Blades."
+      ],
+      "expectedOutcome": "Scenario Bear is 4/2.",
+      "continue": {
+        "throughCombat": true
+      },
+      "seats": {
+        "P1": {
+          "battlefield": [
+            "Beatrix, Loyal General",
+            "Scenario Bear",
+            "Scenario Blade",
+            "Scenario Blade"
+          ]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/Targets for/",
+          "targets": ["Scenario Bear"]
+        },
+        {
+          "player": "P1",
+          "choose": "/Scenario Blade/"
+        },
+        {
+          "player": "P1",
+          "choose": "/Scenario Blade/"
+        },
+        {
+          "player": "P1",
+          "choose": "Declare attackers",
+          "targets": ["__no_attack__", "__no_attack__"]
+        }
+      ],
+      "expect": [
+        {
+          "stats": {
+            "card": "Scenario Bear",
+            "power": 4,
+            "toughness": 2,
+            "player": "P1"
+          }
+        }
+      ]
+    }
+  ]
+}

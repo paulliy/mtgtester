@@ -1,0 +1,62 @@
+{
+  "schemaVersion": 1,
+  "card": "Coalstoke Gearhulk",
+  "supportCards": [
+    {
+      "name": "Scenario Ogre",
+      "typeLine": "Creature — Ogre",
+      "manaCost": "{2}{R}",
+      "power": "3",
+      "toughness": "3"
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "coalstoke-gearhulk-borrowed-attacker",
+      "title": "Coalstoke Gearhulk: a creature for the turn",
+      "clauses": [2],
+      "instructions": ["Cast Coalstoke Gearhulk on P2's Scenario Ogre, then attack P2 with it."],
+      "expectedOutcome": "Scenario Ogre deals 3 damage to P2 and is exiled at the end step.",
+      "continue": {
+        "throughCombat": true,
+        "toPostcombatMain": true,
+        "toEndStep": true
+      },
+      "seats": {
+        "P1": {
+          "hand": ["Coalstoke Gearhulk"],
+          "battlefield": ["Mountain", "Mountain", "Mountain", "Swamp", "Swamp"]
+        },
+        "P2": {
+          "graveyard": ["Scenario Ogre"]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/^Cast Coalstoke Gearhulk/"
+        },
+        {
+          "player": "P1",
+          "choose": "Declare attackers",
+          "targets": ["P2"]
+        }
+      ],
+      "expect": [
+        {
+          "life": {
+            "player": "P2",
+            "equals": 37
+          }
+        },
+        {
+          "zone": {
+            "player": "P2",
+            "zone": "exile",
+            "has": ["Scenario Ogre"]
+          }
+        }
+      ]
+    }
+  ]
+}

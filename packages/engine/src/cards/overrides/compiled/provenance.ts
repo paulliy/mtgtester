@@ -717,13 +717,6 @@ export const COMPILED_PROVENANCE: Readonly<Record<string, CompiledProvenance>> =
     behaviorSha256: '79a41d8e7bfaaaa58556bfe7705bc08b6c1ca675f31dd0f20b70694312cc2552',
     acceptedBy: 'main-thread',
   },
-  '29f1484c-91b6-436a-a6be-3ab8b58c0fc1': {
-    source: 'compiler@claude-haiku-5-5',
-    trial: 'docs/reviews/card-compiler-trial-chunk-012',
-    patchSha256: 'd03bdb41e07ca4de506876225a8d58233c053e608e7e454187936d6afd3c7836',
-    behaviorSha256: '48f1a2c714b00bc23e132f8b3698d0fbbc8ad65c5d60cbc3d4f744e850e85b75',
-    acceptedBy: 'main-thread',
-  },
   '2a885729-0618-4a25-b18d-b0587f14718d': {
     source: 'compiler@claude-haiku-5-5',
     trial: 'docs/reviews/card-compiler-trial-chunk-013',

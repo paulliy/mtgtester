@@ -1,0 +1,67 @@
+{
+  "schemaVersion": 1,
+  "card": "Grave Betrayal",
+  "supportCards": [
+    {
+      "name": "Scenario Bear",
+      "typeLine": "Creature — Bear",
+      "manaCost": "{G}",
+      "power": "2",
+      "toughness": "2"
+    },
+    {
+      "name": "Scenario Doom",
+      "typeLine": "Instant",
+      "manaCost": "{1}",
+      "oracleText": "Destroy target creature."
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "grave-betrayal-black-zombie",
+      "title": "Grave Betrayal: back as a black Zombie",
+      "clauses": [1],
+      "instructions": ["Cast Scenario Doom on P2's Scenario Bear, then move to the end step."],
+      "expectedOutcome": "Scenario Bear enters under P1's control with a +1/+1 counter, so it is 3/3.",
+      "continue": {
+        "throughCombat": true,
+        "toPostcombatMain": true,
+        "toEndStep": true
+      },
+      "seats": {
+        "P1": {
+          "hand": ["Scenario Doom"],
+          "battlefield": ["Grave Betrayal", "Swamp"]
+        },
+        "P2": {
+          "battlefield": ["Scenario Bear"]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/^Cast Scenario Doom/",
+          "targets": ["Scenario Bear"]
+        }
+      ],
+      "expect": [
+        {
+          "stats": {
+            "card": "Scenario Bear",
+            "power": 3,
+            "toughness": 3,
+            "player": "P1"
+          }
+        },
+        {
+          "counters": {
+            "card": "Scenario Bear",
+            "counter": "+1/+1",
+            "equals": 1,
+            "player": "P1"
+          }
+        }
+      ]
+    }
+  ]
+}

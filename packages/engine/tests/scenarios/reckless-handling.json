@@ -1,0 +1,61 @@
+{
+  "schemaVersion": 1,
+  "card": "Reckless Handling",
+  "supportCards": [
+    {
+      "name": "Scenario Glass",
+      "typeLine": "Artifact",
+      "manaCost": "{2}",
+      "oracleText": "{T}: Add {C}."
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "reckless-handling-artifact-discarded",
+      "title": "Reckless Handling: an artifact discarded at random",
+      "clauses": [1],
+      "instructions": [
+        "Cast Reckless Handling with no other card in hand and find Scenario Glass."
+      ],
+      "expectedOutcome": "Scenario Glass is the only card to discard, so each opponent is dealt 2 damage.",
+      "seats": {
+        "P1": {
+          "hand": ["Reckless Handling"],
+          "battlefield": ["Mountain", "Mountain"],
+          "libraryTop": ["Scenario Glass"]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/^Cast Reckless Handling/"
+        },
+        {
+          "player": "P1",
+          "choose": "/Scenario Glass/"
+        }
+      ],
+      "expect": [
+        {
+          "zone": {
+            "player": "P1",
+            "zone": "graveyard",
+            "has": ["Scenario Glass"]
+          }
+        },
+        {
+          "life": {
+            "player": "P2",
+            "equals": 38
+          }
+        },
+        {
+          "life": {
+            "player": "P4",
+            "equals": 38
+          }
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,49 @@
+{
+  "schemaVersion": 1,
+  "card": "Geosurge",
+  "supportCards": [
+    {
+      "name": "Scenario Colossus",
+      "typeLine": "Creature — Giant",
+      "manaCost": "{5}{G}",
+      "power": "6",
+      "toughness": "6"
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "geosurge-creature-only",
+      "title": "Geosurge: only artifact or creature spells",
+      "clauses": [1],
+      "instructions": [
+        "Cast Geosurge, then cast Scenario Colossus ({5}{G}) with its mana and a Forest."
+      ],
+      "expectedOutcome": "Scenario Colossus enters.",
+      "seats": {
+        "P1": {
+          "hand": ["Geosurge", "Scenario Colossus"],
+          "battlefield": ["Mountain", "Mountain", "Mountain", "Mountain", "Forest"]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/^Cast Geosurge/"
+        },
+        {
+          "player": "P1",
+          "choose": "/^Cast Scenario Colossus/"
+        }
+      ],
+      "expect": [
+        {
+          "zone": {
+            "player": "P1",
+            "zone": "battlefield",
+            "has": ["Scenario Colossus"]
+          }
+        }
+      ]
+    }
+  ]
+}

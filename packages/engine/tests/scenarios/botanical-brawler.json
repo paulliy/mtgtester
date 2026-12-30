@@ -1,0 +1,74 @@
+{
+  "schemaVersion": 1,
+  "card": "Botanical Brawler",
+  "supportCards": [
+    {
+      "name": "Scenario Bear",
+      "typeLine": "Creature — Bear",
+      "manaCost": "{G}",
+      "power": "2",
+      "toughness": "2"
+    },
+    {
+      "name": "Scenario Grow",
+      "typeLine": "Instant",
+      "manaCost": "{1}",
+      "oracleText": "Put a +1/+1 counter on target creature."
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "botanical-brawler-first-time-only",
+      "title": "Botanical Brawler: only the first time each turn",
+      "clauses": [3],
+      "instructions": ["Cast Scenario Grow on Scenario Bear twice."],
+      "expectedOutcome": "Botanical Brawler gets one counter, so it is 3/3. The second Scenario Grow isn't the first time.",
+      "seats": {
+        "P1": {
+          "hand": ["Scenario Grow", "Scenario Grow"],
+          "battlefield": [
+            {
+              "card": "Botanical Brawler",
+              "counters": {
+                "+1/+1": 2
+              }
+            },
+            "Scenario Bear",
+            "Forest",
+            "Forest"
+          ]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/^Cast Scenario Grow/",
+          "targets": ["Scenario Bear"]
+        },
+        {
+          "player": "P1",
+          "choose": "/^Cast Scenario Grow/",
+          "targets": ["Scenario Bear"]
+        }
+      ],
+      "expect": [
+        {
+          "stats": {
+            "card": "Botanical Brawler",
+            "power": 3,
+            "toughness": 3,
+            "player": "P1"
+          }
+        },
+        {
+          "stats": {
+            "card": "Scenario Bear",
+            "power": 4,
+            "toughness": 4,
+            "player": "P1"
+          }
+        }
+      ]
+    }
+  ]
+}

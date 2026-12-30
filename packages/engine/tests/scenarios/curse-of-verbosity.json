@@ -1,0 +1,60 @@
+{
+  "schemaVersion": 1,
+  "card": "Curse of Verbosity",
+  "supportCards": [
+    {
+      "name": "Scenario Bear",
+      "typeLine": "Creature — Bear",
+      "manaCost": "{G}",
+      "power": "2",
+      "toughness": "2"
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "curse-of-verbosity-your-attack",
+      "title": "Curse of Verbosity: one card when you attack",
+      "clauses": [2],
+      "instructions": ["Cast Curse of Verbosity on P2 and attack P2 with Scenario Bear."],
+      "expectedOutcome": "P1 draws one card, not two: nobody else is attacking.",
+      "continue": {
+        "throughCombat": true
+      },
+      "seats": {
+        "P1": {
+          "hand": ["Curse of Verbosity"],
+          "battlefield": ["Island", "Island", "Island", "Scenario Bear"],
+          "libraryTop": ["Plains", "Swamp"]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/^Cast Curse of Verbosity/",
+          "targets": ["P2"]
+        },
+        {
+          "player": "P1",
+          "choose": "Declare attackers",
+          "targets": ["P2"]
+        }
+      ],
+      "expect": [
+        {
+          "zone": {
+            "player": "P1",
+            "zone": "hand",
+            "has": ["Plains"],
+            "lacks": ["Swamp"]
+          }
+        },
+        {
+          "life": {
+            "player": "P2",
+            "equals": 38
+          }
+        }
+      ]
+    }
+  ]
+}

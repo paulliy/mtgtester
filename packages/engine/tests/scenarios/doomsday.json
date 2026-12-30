@@ -1,0 +1,97 @@
+{
+  "schemaVersion": 1,
+  "card": "Doomsday",
+  "supportCards": [
+    {
+      "name": "Scenario Bear",
+      "typeLine": "Creature — Bear",
+      "manaCost": "{G}",
+      "power": "2",
+      "toughness": "2"
+    },
+    {
+      "name": "Scenario Ogre",
+      "typeLine": "Creature — Ogre",
+      "manaCost": "{2}{R}",
+      "power": "3",
+      "toughness": "3"
+    },
+    {
+      "name": "Scenario Study",
+      "typeLine": "Instant",
+      "manaCost": "{1}",
+      "oracleText": "Draw a card."
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "doomsday-five-cards",
+      "title": "Doomsday: five cards from two zones",
+      "clauses": [1],
+      "instructions": [
+        "Cast Doomsday. Choose Scenario Ogre from your graveyard, then four cards from your library."
+      ],
+      "expectedOutcome": "The library is those five cards with Scenario Ogre on top. Everything else is exiled, and P1 loses 20 life.",
+      "seats": {
+        "P1": {
+          "hand": ["Doomsday", "Scenario Study"],
+          "battlefield": ["Swamp", "Swamp", "Swamp", "Swamp"],
+          "graveyard": ["Scenario Ogre", "Scenario Bear"],
+          "libraryTop": ["Island", "Plains", "Mountain", "Forest"]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/^Cast Doomsday/"
+        },
+        {
+          "player": "P1",
+          "choose": "/Scenario Ogre/"
+        },
+        {
+          "player": "P1",
+          "choose": "/Island/"
+        },
+        {
+          "player": "P1",
+          "choose": "/Plains/"
+        },
+        {
+          "player": "P1",
+          "choose": "/Mountain/"
+        },
+        {
+          "player": "P1",
+          "choose": "/Forest/"
+        },
+        {
+          "player": "P1",
+          "choose": "/^Cast Scenario Study/"
+        }
+      ],
+      "expect": [
+        {
+          "life": {
+            "player": "P1",
+            "equals": 20
+          }
+        },
+        {
+          "zone": {
+            "player": "P1",
+            "zone": "hand",
+            "has": ["Scenario Ogre"]
+          }
+        },
+        {
+          "zone": {
+            "player": "P1",
+            "zone": "exile",
+            "has": ["Scenario Bear"]
+          }
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,38 @@
+{
+  "schemaVersion": 1,
+  "card": "Goblin Traprunner",
+  "supportCards": [],
+  "scenarios": [
+    {
+      "id": "goblin-traprunner-three-flips",
+      "title": "Goblin Traprunner: a Goblin for each win",
+      "clauses": [1],
+      "instructions": ["Attack P2 with Goblin Traprunner."],
+      "expectedOutcome": "P1 flips three coins.",
+      "continue": {
+        "throughCombat": true
+      },
+      "seats": {
+        "P1": {
+          "battlefield": ["Goblin Traprunner"]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "Declare attackers",
+          "targets": ["P2"]
+        }
+      ],
+      "expect": [
+        {
+          "event": {
+            "type": "coinFlip",
+            "payload": "Goblin Traprunner",
+            "count": 3
+          }
+        }
+      ]
+    }
+  ]
+}

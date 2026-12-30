@@ -1,0 +1,51 @@
+{
+  "schemaVersion": 1,
+  "card": "Guild Summit",
+  "supportCards": [
+    {
+      "name": "Scenario Gate",
+      "typeLine": "Land — Gate",
+      "oracleText": "{T}: Add {C}."
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "guild-summit-tap-two-gates",
+      "title": "Guild Summit: a card for each Gate tapped",
+      "clauses": [1],
+      "instructions": ["Cast Guild Summit. Tap both Scenario Gates."],
+      "expectedOutcome": "P1 draws two cards.",
+      "seats": {
+        "P1": {
+          "hand": ["Guild Summit"],
+          "battlefield": ["Island", "Island", "Island", "Scenario Gate", "Scenario Gate"],
+          "libraryTop": ["Plains", "Mountain", "Forest"]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/^Cast Guild Summit/"
+        },
+        {
+          "player": "P1",
+          "choose": "/Scenario Gate/"
+        },
+        {
+          "player": "P1",
+          "choose": "/Scenario Gate/"
+        }
+      ],
+      "expect": [
+        {
+          "zone": {
+            "player": "P1",
+            "zone": "hand",
+            "has": ["Plains", "Mountain"],
+            "lacks": ["Forest"]
+          }
+        }
+      ]
+    }
+  ]
+}

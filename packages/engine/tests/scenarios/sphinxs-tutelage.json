@@ -1,0 +1,61 @@
+{
+  "schemaVersion": 1,
+  "card": "Sphinx's Tutelage",
+  "supportCards": [
+    {
+      "name": "Scenario Green",
+      "typeLine": "Creature — Elf",
+      "manaCost": "{G}",
+      "power": "2",
+      "toughness": "2"
+    },
+    {
+      "name": "Scenario Study",
+      "typeLine": "Instant",
+      "manaCost": "{1}",
+      "oracleText": "Draw a card."
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "sphinxs-tutelage-shared-color",
+      "title": "Sphinx's Tutelage: nonland cards that share a color",
+      "clauses": [1],
+      "instructions": [
+        "Cast Scenario Study to draw a card, and target P2. P2's library starts with two green cards, then two lands."
+      ],
+      "expectedOutcome": "P2 mills two green cards, so the process repeats, and the two lands end it.",
+      "seats": {
+        "P1": {
+          "hand": ["Scenario Study"],
+          "battlefield": ["Sphinx's Tutelage", "Island"],
+          "libraryTop": ["Plains"]
+        },
+        "P2": {
+          "libraryTop": ["Scenario Green", "Scenario Green", "Island", "Forest", "Swamp"]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/^Cast Scenario Study/"
+        },
+        {
+          "player": "P1",
+          "choose": "/Targets for/",
+          "targets": ["P2"]
+        }
+      ],
+      "expect": [
+        {
+          "zone": {
+            "player": "P2",
+            "zone": "graveyard",
+            "has": ["Scenario Green", "Scenario Green", "Island", "Forest"],
+            "lacks": ["Swamp"]
+          }
+        }
+      ]
+    }
+  ]
+}
