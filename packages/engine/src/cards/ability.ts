@@ -1936,6 +1936,8 @@ export type Effect =
         alternativeCastKind?: 'bestow';
         sneakAttack?: { defenderId: PlayerId; planeswalkerId: ObjectId | null };
         targetNames?: Record<string, string>;
+        /** How it was paid for: a copy uses the objects that paid its costs (CR 707.10). */
+        triggerScope?: import('./value').TriggerScope;
       };
     }
   | { op: 'copyEachTargetedSpell'; targetSlot: number; newTargets?: true }

@@ -720,6 +720,7 @@ const shapes = {
         alternativeCastKind: leaf,
         sneakAttack: leaf,
         targetNames: { record: leaf },
+        triggerScope: leaf,
       } satisfies Fields<Objects<Property<Effect, 'spell'>>>,
     },
     zones: { array: leaf },

@@ -13,6 +13,26 @@
       "typeLine": "Instant",
       "manaCost": "{W}",
       "oracleText": "You gain 3 life."
+    },
+    {
+      "name": "Scenario Toss",
+      "typeLine": "Instant",
+      "manaCost": "{R}",
+      "oracleText": "As an additional cost to cast this spell, sacrifice a creature.\nScenario Toss deals damage equal to the sacrificed creature's power to any target."
+    },
+    {
+      "name": "Scenario Ogre",
+      "typeLine": "Creature — Ogre",
+      "manaCost": "{4}",
+      "oracleText": "",
+      "power": "4",
+      "toughness": "4"
+    },
+    {
+      "name": "Scenario Thaw",
+      "typeLine": "Sorcery",
+      "manaCost": "{1}{G}",
+      "oracleText": "You gain X life, where X is the amount of {S} spent to cast this spell."
     }
   ],
   "scenarios": [
@@ -89,6 +109,85 @@
           "life": {
             "player": "P1",
             "equals": 49
+          }
+        },
+        {
+          "event": {
+            "type": "spellCopied",
+            "count": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "double-vision-copies-a-paid-sacrifice",
+      "title": "Double Vision: a copied spell still counts the creature you sacrificed",
+      "clauses": [1],
+      "instructions": [
+        "With Double Vision out, cast Scenario Toss at P2, sacrificing Scenario Ogre (4/4). Aim the copy at P3."
+      ],
+      "expectedOutcome": "Both the spell and its copy deal 4, so P2 and P3 are at 36.",
+      "seats": {
+        "P1": {
+          "battlefield": ["Double Vision", "Scenario Ogre", "Mountain"],
+          "hand": ["Scenario Toss"]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/^Cast Scenario Toss/",
+          "targets": ["P2"]
+        },
+        {
+          "player": "P1",
+          "choose": "P3"
+        }
+      ],
+      "expect": [
+        {
+          "life": {
+            "player": "P2",
+            "equals": 36
+          }
+        },
+        {
+          "life": {
+            "player": "P3",
+            "equals": 36
+          }
+        },
+        {
+          "event": {
+            "type": "spellCopied",
+            "count": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "double-vision-copy-spent-no-snow",
+      "title": "Double Vision: no snow mana was spent on the copy",
+      "clauses": [1],
+      "instructions": ["With Double Vision out, cast Scenario Thaw with two snow lands."],
+      "expectedOutcome": "The spell gains you 2 life and its copy gains none, so you are at 42.",
+      "seats": {
+        "P1": {
+          "battlefield": ["Double Vision", "Snow-Covered Forest", "Snow-Covered Forest"],
+          "hand": ["Scenario Thaw"]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/^Cast Scenario Thaw/"
+        }
+      ],
+      "expect": [
+        {
+          "life": {
+            "player": "P1",
+            "equals": 42
           }
         },
         {
