@@ -1,0 +1,54 @@
+{
+  "schemaVersion": 1,
+  "card": "Armory Automaton",
+  "supportCards": [
+    {
+      "name": "Scenario Blade",
+      "typeLine": "Artifact — Equipment",
+      "manaCost": "{1}",
+      "oracleText": "Equipped creature gets +1/+0.\nEquip {1}"
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "armory-automaton-any-equipment",
+      "title": "Armory Automaton: target Equipment, whoever controls it",
+      "clauses": [1],
+      "instructions": ["Cast Armory Automaton and attach both Scenario Blades, one of them P2's."],
+      "expectedOutcome": "Armory Automaton is 4/2.",
+      "seats": {
+        "P1": {
+          "hand": ["Armory Automaton"],
+          "battlefield": ["Plains", "Plains", "Plains", "Scenario Blade"]
+        },
+        "P2": {
+          "battlefield": ["Scenario Blade"]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/^Cast Armory Automaton/"
+        },
+        {
+          "player": "P1",
+          "choose": "/Target Scenario Blade/"
+        },
+        {
+          "player": "P1",
+          "choose": "/Target Scenario Blade/"
+        }
+      ],
+      "expect": [
+        {
+          "stats": {
+            "card": "Armory Automaton",
+            "power": 4,
+            "toughness": 2,
+            "player": "P1"
+          }
+        }
+      ]
+    }
+  ]
+}

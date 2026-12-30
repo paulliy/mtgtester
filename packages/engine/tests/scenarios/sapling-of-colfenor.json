@@ -1,0 +1,55 @@
+{
+  "schemaVersion": 1,
+  "card": "Sapling of Colfenor",
+  "supportCards": [
+    {
+      "name": "Scenario Lopsided",
+      "typeLine": "Creature — Wall",
+      "manaCost": "{1}",
+      "power": "1",
+      "toughness": "5"
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "sapling-of-colfenor-toughness-less-power",
+      "title": "Sapling of Colfenor: gain toughness, lose power",
+      "clauses": [2],
+      "instructions": [
+        "Attack P2 with Sapling of Colfenor. The top card is Scenario Lopsided, a 1/5."
+      ],
+      "expectedOutcome": "P1 gains 5 life and loses 1, then puts Scenario Lopsided into hand.",
+      "continue": {
+        "throughCombat": true
+      },
+      "seats": {
+        "P1": {
+          "battlefield": ["Sapling of Colfenor"],
+          "libraryTop": ["Scenario Lopsided"]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "Declare attackers",
+          "targets": ["P2"]
+        }
+      ],
+      "expect": [
+        {
+          "life": {
+            "player": "P1",
+            "equals": 44
+          }
+        },
+        {
+          "zone": {
+            "player": "P1",
+            "zone": "hand",
+            "has": ["Scenario Lopsided"]
+          }
+        }
+      ]
+    }
+  ]
+}

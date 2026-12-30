@@ -73,6 +73,11 @@ export interface PairedOptions {
   diedTriggerObject?: boolean;
   subjectController?: boolean;
   castSpellTrigger?: boolean;
+  /** "Whenever enchanted player is attacked": the event player is the attacking player. */
+  enchantedPlayerAttacked?: boolean;
+  /** The event object, or the card itself, went to the graveyard. */
+  departedToGraveyard?: boolean;
+  departedTriggerObject?: boolean;
   /** X is a number the surrounding reading supplies. */
   xBound?: boolean;
 }

@@ -1,0 +1,71 @@
+{
+  "schemaVersion": 1,
+  "card": "Dreadhorde Arcanist",
+  "supportCards": [
+    {
+      "name": "Scenario Mend",
+      "typeLine": "Instant",
+      "manaCost": "{1}",
+      "oracleText": "You gain 1 life."
+    },
+    {
+      "name": "Scenario Tome",
+      "typeLine": "Sorcery",
+      "manaCost": "{3}",
+      "oracleText": "Draw three cards."
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "dreadhorde-arcanist-power-one",
+      "title": "Dreadhorde Arcanist: mana value up to its power",
+      "clauses": [2],
+      "instructions": [
+        "Attack P2 with Dreadhorde Arcanist and cast Scenario Mend (mana value 1) from your graveyard."
+      ],
+      "expectedOutcome": "P1 gains 1 life and Scenario Mend is exiled. Scenario Tome costs too much to be chosen.",
+      "continue": {
+        "throughCombat": true
+      },
+      "seats": {
+        "P1": {
+          "battlefield": ["Dreadhorde Arcanist"],
+          "graveyard": ["Scenario Mend", "Scenario Tome"]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "Declare attackers",
+          "targets": ["P2"]
+        },
+        {
+          "player": "P1",
+          "choose": "/^(Yes|Use|Cast)/"
+        }
+      ],
+      "expect": [
+        {
+          "life": {
+            "player": "P1",
+            "equals": 41
+          }
+        },
+        {
+          "zone": {
+            "player": "P1",
+            "zone": "exile",
+            "has": ["Scenario Mend"]
+          }
+        },
+        {
+          "zone": {
+            "player": "P1",
+            "zone": "graveyard",
+            "has": ["Scenario Tome"]
+          }
+        }
+      ]
+    }
+  ]
+}

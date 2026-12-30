@@ -207,6 +207,8 @@ export function* chooseNewTargets(
     ctx.state.battlefield.find((perm) => perm.id === id)?.name ??
     ctx.state.stack.find((entry) => entry.id === id)?.description ??
     originalNames[id] ??
+    // "Copy this spell and choose a new target": a card in a graveyard (Sevinne's Reclamation).
+    ctx.state.players.flatMap((player) => player.graveyard).find((card) => card.id === id)?.name ??
     String(id);
   for (const [index, position] of positions.entries()) {
     const choices = domains[index]!.filter((id) => {

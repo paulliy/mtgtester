@@ -98,6 +98,9 @@ const mana: Check = (value, path, issues) => {
 };
 const selector: Check = (value, path, issues) =>
   validateExpression('selector', value, path, issues);
+/** A plain number, or a number the game counts. */
+const amountOrValue: Check = (value, path, issues) =>
+  (typeof value === 'number' ? finite : numberValue)(value, path, issues);
 const numberValue: Check = (value, path, issues) =>
   validateExpression('value', value, path, issues);
 const condition: Check = (value, path, issues) =>
@@ -269,12 +272,17 @@ const valueShapes = {
   damageDealtThisWay: {},
   excessDamageDealtThisWay: {},
   destroyedThisWay: {
+    died: optional(flag),
     controlledByYou: optional(flag),
     nontoken: optional(flag),
     creature: optional(flag),
   },
   exiledThisWay: { creature: optional(flag) },
-  discardedThisWay: { measure: oneOf('cardTypes', 'greatestManaValue') },
+  discardedThisWay: {
+    measure: oneOf('cardTypes', 'greatestManaValue', 'ofType'),
+    type: optional(text),
+  },
+  powerOfTwo: { of: numberValue },
   turnHistoryCount: {
     event: oneOf('died', 'entered', 'created'),
     selector: selector,
@@ -596,7 +604,7 @@ const effectExpressions = {
   loseKeywordsEachUntilEot: { selector: optional(selector) },
   rewriteUntilEot: { selector: optional(selector) },
   grantKeywordToAttackGroupUntilEot: {},
-  putCountersOnCreatureOfChoice: { count: finite },
+  putCountersOnCreatureOfChoice: { count: amountOrValue, filter: optional(selector) },
   returnBlockedCreatureAtEndOfCombat: {},
   damageEachOtherOpponent: { amount: numberValue },
   grantProtectionUntilEot: {},
@@ -795,6 +803,21 @@ const effectExpressions = {
   sacrificeEachUnlessLifePaid: { amount: numberValue },
   flipUntilBothHeads: {},
   mayCopyThisSpell: {},
+  playerMayLet: { description: text },
+  sacrificeLeastPower: {},
+  tapAnyNumberThen: { selector: selector },
+  attachAnyNumberTo: { selector: selector },
+  flipCoinsThen: { count: positiveInteger },
+  destroyEachOnTails: { selector: selector },
+  opponentsOfDrawAndGain: { life: numberValue },
+  chosenPowerThen: {},
+  opponentsExileUntilTotal: { total: numberValue },
+  exileAllButChosenColors: {},
+  returnFromGraveyard: { filter: selector, count: optional(numberValue) },
+  keepCardsOnLibrary: { count: positiveInteger },
+  joinForces: {},
+  revealCreatureForLife: {},
+  exileHandThenDraw: {},
   drawUpToOpponentsHand: {},
   commanderManaValueThen: {},
   chosenPairByDifference: {},
@@ -1095,7 +1118,7 @@ const effectExpressions = {
   removeTargetFromCombat: {},
   cantBeBlockedExceptByThisTurn: { selector: optional(selector), onlyBy: selector },
   spellCantBeCountered: {},
-  nextSpellCantBeCountered: {},
+  nextSpellCantBeCountered: { filter: optional(selector) },
   phaseOutTarget: {},
   limitAttacksToNearestOpponent: {},
   attackLifeTaxUntilYourNextTurn: {},
@@ -1233,7 +1256,7 @@ const effectExpressions = {
   graveyardToLibraryEachChosen: { position: oneOf('top', 'bottom', 'shuffle') },
   dealDamageToAttackedDefender: { amount: numberValue },
   connive: { count: optional(numberValue) },
-  exileTopNPlayableUntilEot: { count: numberValue },
+  exileTopNPlayableUntilEot: { count: numberValue, playable: optional(selector) },
   noOp: {},
 } satisfies { [O in Effect['op']]: ExpressionFields<Extract<Effect, { op: O }>> };
 

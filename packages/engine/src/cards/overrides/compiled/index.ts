@@ -22268,43 +22268,6 @@ const BATCH_CHUNK_012: readonly CompiledCard[] = [
     },
   },
   {
-    oracleId: '29f1484c-91b6-436a-a6be-3ab8b58c0fc1',
-    name: 'Veteran Beastrider',
-    handledLines: ['At the beginning of your end step, untap each creature you control.'],
-    def: {
-      triggers: [
-        {
-          kind: 'triggered',
-          trigger: {
-            when: 'endStep',
-            player: 'you',
-          },
-          optional: false,
-          targets: [],
-          effects: [
-            {
-              op: 'untapEach',
-              selector: {
-                kind: 'allOf',
-                of: [
-                  {
-                    kind: 'controller',
-                    who: 'you',
-                  },
-                  {
-                    kind: 'type',
-                    value: 'Creature',
-                  },
-                ],
-              },
-            },
-          ],
-          description: 'At the beginning of your end step, untap each creature you control.',
-        },
-      ],
-    },
-  },
-  {
     oracleId: '5cbbb3f3-63a4-4983-81ea-8c405b10e63f',
     name: 'Voice of Resurgence',
     handledLines: [

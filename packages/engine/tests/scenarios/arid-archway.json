@@ -1,0 +1,66 @@
+{
+  "schemaVersion": 1,
+  "card": "Arid Archway",
+  "supportCards": [
+    {
+      "name": "Scenario Desert",
+      "typeLine": "Land — Desert",
+      "oracleText": "{T}: Add {C}."
+    },
+    {
+      "name": "Scenario Bear",
+      "typeLine": "Creature — Bear",
+      "manaCost": "{G}",
+      "power": "2",
+      "toughness": "2"
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "arid-archway-another-desert",
+      "title": "Arid Archway: another Desert",
+      "clauses": [2],
+      "instructions": [
+        "Play Arid Archway, return Scenario Desert and surveil Scenario Bear into the graveyard."
+      ],
+      "expectedOutcome": "Scenario Desert returns to P1's hand and P1 surveils 1.",
+      "seats": {
+        "P1": {
+          "hand": ["Arid Archway"],
+          "battlefield": ["Scenario Desert", "Forest"],
+          "libraryTop": ["Scenario Bear"]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/Play Arid Archway/"
+        },
+        {
+          "player": "P1",
+          "choose": "/Scenario Desert/"
+        },
+        {
+          "player": "P1",
+          "choose": "/graveyard/"
+        }
+      ],
+      "expect": [
+        {
+          "zone": {
+            "player": "P1",
+            "zone": "hand",
+            "has": ["Scenario Desert"]
+          }
+        },
+        {
+          "zone": {
+            "player": "P1",
+            "zone": "graveyard",
+            "has": ["Scenario Bear"]
+          }
+        }
+      ]
+    }
+  ]
+}

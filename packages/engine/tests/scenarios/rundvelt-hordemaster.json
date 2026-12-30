@@ -1,0 +1,64 @@
+{
+  "schemaVersion": 1,
+  "card": "Rundvelt Hordemaster",
+  "supportCards": [
+    {
+      "name": "Scenario Goblin",
+      "typeLine": "Creature — Goblin",
+      "manaCost": "{1}",
+      "power": "1",
+      "toughness": "1"
+    },
+    {
+      "name": "Scenario Doom",
+      "typeLine": "Instant",
+      "manaCost": "{1}",
+      "oracleText": "Destroy target creature."
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "rundvelt-hordemaster-goblin-card",
+      "title": "Rundvelt Hordemaster: cast an exiled Goblin",
+      "clauses": [2],
+      "instructions": [
+        "Cast Scenario Doom on your own Scenario Goblin. The top card, Scenario Goblin, is exiled. Cast it."
+      ],
+      "expectedOutcome": "Scenario Goblin enters from exile.",
+      "seats": {
+        "P1": {
+          "hand": ["Scenario Doom"],
+          "battlefield": ["Rundvelt Hordemaster", "Scenario Goblin", "Mountain", "Swamp"],
+          "libraryTop": ["Scenario Goblin"]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/^Cast Scenario Doom/",
+          "targets": ["Scenario Goblin"]
+        },
+        {
+          "player": "P1",
+          "choose": "/^Cast Scenario Goblin/"
+        }
+      ],
+      "expect": [
+        {
+          "zone": {
+            "player": "P1",
+            "zone": "battlefield",
+            "has": ["Scenario Goblin"]
+          }
+        },
+        {
+          "zone": {
+            "player": "P1",
+            "zone": "graveyard",
+            "has": ["Scenario Goblin"]
+          }
+        }
+      ]
+    }
+  ]
+}

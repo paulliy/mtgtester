@@ -1,0 +1,95 @@
+{
+  "schemaVersion": 1,
+  "card": "Lorthos, the Tidemaker",
+  "supportCards": [
+    {
+      "name": "Scenario Bear",
+      "typeLine": "Creature — Bear",
+      "manaCost": "{G}",
+      "power": "2",
+      "toughness": "2"
+    },
+    {
+      "name": "Scenario Ogre",
+      "typeLine": "Creature — Ogre",
+      "manaCost": "{2}{R}",
+      "power": "3",
+      "toughness": "3"
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "lorthos-the-tidemaker-frozen",
+      "title": "Lorthos, the Tidemaker: they stay tapped",
+      "clauses": [1],
+      "instructions": [
+        "Attack P2 with Lorthos, target Scenario Bear and Scenario Ogre, and pay {8}."
+      ],
+      "expectedOutcome": "Both are tapped and stay tapped through their controllers' next untap steps.",
+      "continue": {
+        "throughCombat": true,
+        "throughUpkeeps": 4
+      },
+      "seats": {
+        "P1": {
+          "battlefield": [
+            "Lorthos, the Tidemaker",
+            "Island",
+            "Island",
+            "Island",
+            "Island",
+            "Island",
+            "Island",
+            "Island",
+            "Island"
+          ]
+        },
+        "P2": {
+          "battlefield": ["Scenario Bear"]
+        },
+        "P3": {
+          "battlefield": ["Scenario Ogre"]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "Declare attackers",
+          "targets": ["P2"]
+        },
+        {
+          "player": "P1",
+          "choose": "Target Scenario Bear"
+        },
+        {
+          "player": "P1",
+          "choose": "Target Scenario Ogre"
+        },
+        {
+          "player": "P1",
+          "choose": "Choose no more targets"
+        },
+        {
+          "player": "P1",
+          "choose": "/Pay/"
+        }
+      ],
+      "expect": [
+        {
+          "tapped": {
+            "card": "Scenario Bear",
+            "player": "P2",
+            "equals": true
+          }
+        },
+        {
+          "tapped": {
+            "card": "Scenario Ogre",
+            "player": "P3",
+            "equals": true
+          }
+        }
+      ]
+    }
+  ]
+}

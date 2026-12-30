@@ -11,12 +11,14 @@
   "clearedFeatures": [
     "Ability and spell copying with source filters",
     "Ability cost forms",
+    "Announced X where a fixed number is required",
     "Blocker restriction by creature selector",
     "Conditions on the triggering object or event player",
     "Count of distinct names/powers",
     "Count of objects affected by the previous effect",
     "Cross-player hand and graveyard comparison values",
     "Devour",
+    "Division/halving Value",
     "Enter-with-counters rider on blink, reanimation and copy",
     "Global alternative cost for spells",
     "Grant landwalk, horsemanship and afflict keywords",
@@ -172,34 +174,6 @@
     },
     {
       "rank": 5,
-      "feature": "Another player's optional choice on resolution",
-      "description": "Add an effect where another player decides on resolution (opponent may sacrifice, each player may discard, defending player may let you draw) with a fallback branch.",
-      "cards": 2,
-      "weightedCards": 2,
-      "weightedDecks": 72877,
-      "slotShare": 0.00008668,
-      "xmageKnown": 0,
-      "members": [
-        {
-          "name": "Orzhov Advokist",
-          "rank": 3271,
-          "decks": 50438,
-          "xmageBucket": "xmage-custom-classes",
-          "trial": "docs/reviews/card-compiler-trial-02",
-          "reason": "The schema cannot say that only the players who put counters are then barred from attacking you until your next turn; eachPlayerMayPutCountersAndGoad would add an unwanted goad, and no restriction op is conditioned on that choice."
-        },
-        {
-          "name": "Shakedown Heavy",
-          "rank": 6677,
-          "decks": 22439,
-          "xmageBucket": "xmage-custom-classes",
-          "trial": "docs/reviews/card-compiler-trial-02",
-          "reason": "The defending player's choice to let the controller draw (and the untap and removal from combat that follow) has no schema form; eventPlayerMayDraw lets the player draw for themselves, not choose whether the controller draws."
-        }
-      ]
-    },
-    {
-      "rank": 6,
       "feature": "Damage prevention variants",
       "description": "Add permanent prevent combat damage dealt by self and colored-source damage shields.",
       "cards": 1,
@@ -219,7 +193,7 @@
       ]
     },
     {
-      "rank": 7,
+      "rank": 6,
       "feature": "Shares-a-creature-type selector",
       "description": "Add a selector for cards sharing a creature type with the source or dying creature.",
       "cards": 2,
@@ -247,7 +221,7 @@
       ]
     },
     {
-      "rank": 8,
+      "rank": 7,
       "feature": "Turn-history conditions",
       "description": "Add conditions for this-turn history: attacked, descended, any player (incl. you) lost N life, nonland permanent left battlefield / spell warped, Pirates dealt combat damage, creatures died under your control.",
       "cards": 3,
@@ -279,6 +253,26 @@
           "xmageBucket": "xmage-known-classes",
           "trial": "docs/reviews/card-compiler-trial-02",
           "reason": "No condition checks whether a nonland permanent left the battlefield this turn or whether a spell was warped this turn."
+        }
+      ]
+    },
+    {
+      "rank": 8,
+      "feature": "Another player's optional choice on resolution",
+      "description": "Add an effect where another player decides on resolution (opponent may sacrifice, each player may discard, defending player may let you draw) with a fallback branch.",
+      "cards": 1,
+      "weightedCards": 1,
+      "weightedDecks": 50438,
+      "slotShare": 0.00005999,
+      "xmageKnown": 0,
+      "members": [
+        {
+          "name": "Orzhov Advokist",
+          "rank": 3271,
+          "decks": 50438,
+          "xmageBucket": "xmage-custom-classes",
+          "trial": "docs/reviews/card-compiler-trial-02",
+          "reason": "The schema cannot say that only the players who put counters are then barred from attacking you until your next turn; eachPlayerMayPutCountersAndGoad would add an unwanted goad, and no restriction op is conditioned on that choice."
         }
       ]
     },
@@ -420,46 +414,6 @@
     },
     {
       "rank": 13,
-      "feature": "Announced X where a fixed number is required",
-      "description": "Allow announced X (or a Value) for look-at-top counts, target counts and repeat counts (populate X times).",
-      "cards": 1,
-      "weightedCards": 1,
-      "weightedDecks": 41640,
-      "slotShare": 0.00004953,
-      "xmageKnown": 0,
-      "members": [
-        {
-          "name": "Stargaze",
-          "rank": 3931,
-          "decks": 41640,
-          "xmageBucket": "xmage-custom-classes",
-          "trial": "docs/reviews/card-compiler-trial-02",
-          "reason": "lookAtTopN takes a fixed numeric count, so \"look at twice X cards\" and \"put X cards into your hand\" cannot be stated with X."
-        }
-      ]
-    },
-    {
-      "rank": 14,
-      "feature": "Division/halving Value",
-      "description": "Add Value division with round-down (half the Zombies, half the non-God creatures).",
-      "cards": 1,
-      "weightedCards": 1,
-      "weightedDecks": 35960,
-      "slotShare": 0.00004277,
-      "xmageKnown": 0,
-      "members": [
-        {
-          "name": "Zodiark, Umbral God",
-          "rank": 4471,
-          "decks": 35960,
-          "xmageBucket": "xmage-custom-classes",
-          "trial": "docs/reviews/card-compiler-trial-02",
-          "reason": "The schema has no value for half the non-God creatures a player controls, rounded down, so the sacrifice count cannot be stated."
-        }
-      ]
-    },
-    {
-      "rank": 15,
       "feature": "Token creation replacement generalization",
       "description": "Generalize tokenCreationReplacement to any token type (Food, Treasure, Clue), add-extra-token and choose-between-token-specs variants.",
       "cards": 1,
@@ -479,7 +433,7 @@
       ]
     },
     {
-      "rank": 16,
+      "rank": 14,
       "feature": "Reveal/exile/mill-until loops with leftovers handling",
       "description": "Add a repeat-until-predicate reveal/exile/mill op (until creature/land/instant card or N cards) with rest to bottom/graveyard and optional cast or hand.",
       "cards": 3,
@@ -516,7 +470,7 @@
       ]
     },
     {
-      "rank": 17,
+      "rank": 15,
       "feature": "Mana spend restrictions by spell/cost predicate",
       "description": "Extend ManaRestriction with predicates: costs containing X, colored spells without X, nonartifact spells only (abilities/artifact spells allowed).",
       "cards": 1,
@@ -536,7 +490,7 @@
       ]
     },
     {
-      "rank": 18,
+      "rank": 16,
       "feature": "Trigger events and filters that do not exist yet",
       "description": "Add trigger events/filters for combat damage to a planeswalker or creature, playing a land, a permanent entering tapped, cycling a card, and a land-entering filter on trigger doubling.",
       "cards": 1,
@@ -556,7 +510,7 @@
       ]
     },
     {
-      "rank": 19,
+      "rank": 17,
       "feature": "Face-down pile split with opponent choice",
       "description": "Add two-pile split where an opponent chooses which pile goes to hand.",
       "cards": 1,
@@ -576,7 +530,7 @@
       ]
     },
     {
-      "rank": 20,
+      "rank": 18,
       "feature": "Variable-count target slots and chosen-count value",
       "description": "Support 'any number of target' slots, distributing counters among them, and a Value counting the cards/targets chosen.",
       "cards": 2,
@@ -604,7 +558,7 @@
       ]
     },
     {
-      "rank": 21,
+      "rank": 19,
       "feature": "Modern keyword actions (venture, ring tempts, suspect, crime)",
       "description": "Add venture, the Ring tempts you, suspect state and commit-a-crime trigger.",
       "cards": 2,
@@ -632,7 +586,7 @@
       ]
     },
     {
-      "rank": 22,
+      "rank": 20,
       "feature": "Conditional spell cost modification",
       "description": "Extend costReduction/tax with conditions: spell cast from graveyard, target is tapped, spells targeting this creature, spells the drawing player casts.",
       "cards": 2,
@@ -661,7 +615,7 @@
       ]
     },
     {
-      "rank": 23,
+      "rank": 21,
       "feature": "Counters read from events and other permanents",
       "description": "Add Values for number/kind of counters placed in the triggering event and counters on another permanent (token P/T).",
       "cards": 2,
@@ -689,7 +643,7 @@
       ]
     },
     {
-      "rank": 24,
+      "rank": 22,
       "feature": "Counterspell riders",
       "description": "Add counter variants: counter then put on battlefield under your control, counter unless pay X with tap-lands penalty, lose life per creature for countered object's controller.",
       "cards": 1,
@@ -709,7 +663,7 @@
       ]
     },
     {
-      "rank": 25,
+      "rank": 23,
       "feature": "Unless-you-do non-mana payments",
       "description": "Support 'unless you return a land / tap two creatures' as a choice with sacrifice-or-draw fallback.",
       "cards": 1,
@@ -729,7 +683,7 @@
       ]
     },
     {
-      "rank": 26,
+      "rank": 24,
       "feature": "Damage-would-kill replacement: exile instead",
       "description": "Add a this-turn replacement exiling creatures damaged by the effect that would die.",
       "cards": 1,
@@ -1286,6 +1240,10 @@
       "by": "modeled"
     },
     {
+      "name": "Shakedown Heavy",
+      "by": "modeled"
+    },
+    {
       "name": "Skullwinder",
       "by": "modeled"
     },
@@ -1319,6 +1277,10 @@
     },
     {
       "name": "Starfield of Nyx",
+      "by": "modeled"
+    },
+    {
+      "name": "Stargaze",
       "by": "modeled"
     },
     {
@@ -1475,6 +1437,10 @@
     },
     {
       "name": "Wrenn and Six",
+      "by": "modeled"
+    },
+    {
+      "name": "Zodiark, Umbral God",
       "by": "modeled"
     }
   ],

@@ -1309,6 +1309,11 @@ export interface EngineState extends GameState {
   noncreatureSpellsProhibitedPlayers?: Record<PlayerId, number>;
   /** Players whose next spell this turn can't be countered, by the turn it applies to. */
   nextSpellUncounterable?: Record<PlayerId, number>;
+  /** "The next instant or sorcery spell you cast this turn can't be countered" (Overmaster). */
+  nextMatchingSpellUncounterable?: {
+    playerId: PlayerId;
+    filter: import('../cards/selector').Selector;
+  }[];
   /**
    * "The next spell you cast this turn has convoke" (Wand of the Worldsoul): what each player's
    * next spell has. Used up as that spell becomes cast, and cleared at cleanup.

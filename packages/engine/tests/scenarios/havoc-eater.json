@@ -1,0 +1,75 @@
+{
+  "schemaVersion": 1,
+  "card": "Havoc Eater",
+  "supportCards": [
+    {
+      "name": "Scenario Bear",
+      "typeLine": "Creature — Bear",
+      "manaCost": "{G}",
+      "power": "2",
+      "toughness": "2"
+    },
+    {
+      "name": "Scenario Ogre",
+      "typeLine": "Creature — Ogre",
+      "manaCost": "{2}{R}",
+      "power": "3",
+      "toughness": "3"
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "havoc-eater-total-power",
+      "title": "Havoc Eater: counters for the power goaded",
+      "clauses": [2],
+      "instructions": [
+        "Cast Havoc Eater. Goad P2's Scenario Bear (power 2) and P3's Scenario Ogre (power 3)."
+      ],
+      "expectedOutcome": "Havoc Eater gets five +1/+1 counters and is 8/8.",
+      "seats": {
+        "P1": {
+          "hand": ["Havoc Eater"],
+          "battlefield": [
+            "Mountain",
+            "Mountain",
+            "Mountain",
+            "Mountain",
+            "Mountain",
+            "Mountain",
+            "Mountain"
+          ]
+        },
+        "P2": {
+          "battlefield": ["Scenario Bear"]
+        },
+        "P3": {
+          "battlefield": ["Scenario Ogre"]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/^Cast Havoc Eater/"
+        },
+        {
+          "player": "P1",
+          "choose": "Target Scenario Bear"
+        },
+        {
+          "player": "P1",
+          "choose": "Target Scenario Ogre"
+        }
+      ],
+      "expect": [
+        {
+          "stats": {
+            "card": "Havoc Eater",
+            "power": 8,
+            "toughness": 8,
+            "player": "P1"
+          }
+        }
+      ]
+    }
+  ]
+}

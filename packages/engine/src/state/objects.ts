@@ -4260,7 +4260,7 @@ export interface TriggerEventSubject {
   firstTargetingThisTurn?: true;
   /** `becomesTargeted`: the spell or ability on the stack that targets it. */
   targetingStackId?: ObjectId;
-  /** `blocks`: the attacking creature this blocker blocked, by object. */
+  /** `blocks`: the attacking creature this blocker blocked; `blockedByCreature`: the blocker. */
   blockedObjectId?: ObjectId;
   /** A `blocks` event for a further creature the same blocker blocks (CR 509.3a, 509.3b). */
   additionalBlock?: true;
@@ -5143,6 +5143,14 @@ function queueObjectEventTriggers(
             ctx.state.currentTurnPlayer !== source.controllerId)
         )
           return false;
+        // "The first time +1/+1 counters have been put on that permanent this turn": who put them is
+        // noted once this event has been queued.
+        if (
+          'firstTimeThisTurn' in spec &&
+          spec.firstTimeThisTurn === true &&
+          (s.permanent.plusCountersPutByThisTurn?.length ?? 0) > 0
+        )
+          return false;
         // "Attacks a player" (Guild Artisan): not one of their planeswalkers.
         if (
           'attacksPlayer' in spec &&
@@ -5212,14 +5220,20 @@ function queueObjectEventTriggers(
         for (let copy = 0; copy <= additional; copy++) {
           const first = group[0] as TriggerEventSubject;
           // The object the ability's "that creature" names.
+          const opposing =
+            'objectIsOpposing' in spec && spec.objectIsOpposing === true
+              ? ctx.state.battlefield.find((perm) => perm.id === first.blockedObjectId)
+              : undefined;
           const eventObject =
-            'objectIsDamaged' in spec &&
-            spec.objectIsDamaged === true &&
-            first.damaged !== undefined
-              ? first.damaged
-              : spec.subject.kind === 'self'
-                ? undefined
-                : first.permanent;
+            opposing !== undefined
+              ? opposing
+              : 'objectIsDamaged' in spec &&
+                  spec.objectIsDamaged === true &&
+                  first.damaged !== undefined
+                ? first.damaged
+                : spec.subject.kind === 'self'
+                  ? undefined
+                  : first.permanent;
           const eventPlayerId =
             'defendingPlayerIsEventPlayer' in spec &&
             spec.defendingPlayerIsEventPlayer === true &&
@@ -5258,6 +5272,7 @@ function queueObjectEventTriggers(
           // creature" abilities, which use the blocked creature, trigger for each (CR 509.3a-b).
           if (
             first.additionalBlock === true &&
+            !('objectIsOpposing' in spec && spec.objectIsOpposing === true) &&
             !ability.effects.some((effect) => effect.op === 'returnBlockedCreatureAtEndOfCombat')
           )
             continue;
@@ -5831,6 +5846,20 @@ export function queueCastTriggers(ctx: GameContext, spell: EngineStackObject): v
   if (ctx.state.nextSpellUncounterable?.[caster.id] === ctx.state.turnNumber) {
     delete ctx.state.nextSpellUncounterable[caster.id];
     spell.cantBeCountered = true;
+  }
+  // "The next instant or sorcery spell" (Overmaster): each such effect waits for its own spell.
+  const waiting = ctx.state.nextMatchingSpellUncounterable ?? [];
+  const matching = waiting.filter(
+    (entry) =>
+      entry.playerId === caster.id &&
+      selectMatches(stackSpellCandidate(ctx, spell, def), entry.filter, {
+        cardId: spell.sourceCardId,
+        controllerId: caster.id,
+      }),
+  );
+  if (matching.length > 0) {
+    spell.cantBeCountered = true;
+    ctx.state.nextMatchingSpellUncounterable = waiting.filter((entry) => !matching.includes(entry));
   }
   // "The next spell you cast this turn has convoke" is this one, whether or not it was used.
   if (ctx.state.nextSpellPaymentAids !== undefined)
