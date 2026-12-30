@@ -750,6 +750,7 @@ const effectExpressions = {
     oncePerTurn: optional(flag),
     keepTargets: optional(flag),
     exceptNonLegendary: optional(flag),
+    opponentCopiesToo: optional(flag),
   },
   copyCastSpell: {
     times: optional(numberValue),
@@ -912,6 +913,7 @@ const effectExpressions = {
   endure: { count: numberValue },
   vanishingRemoveTimeCounter: {},
   miracleCast: {},
+  ripple: { cards: nonnegativeInteger },
   grantUnearthToArtifactCreaturesInGraveyard: {},
   exileSource: {},
   draw: { count: numberValue },

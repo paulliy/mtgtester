@@ -647,6 +647,7 @@ const RULES_IRRELEVANT_TO_PRODUCTION: ReadonlySet<string> = new Set([
   'maximumHandSizeReduced',
   'assignsDamageByToughness',
   'spellsHaveCascade',
+  'spellsHaveKeyword',
   'spellsHaveSplitSecond',
   'flipsTwoCoins',
   'playersCantSearch',
@@ -914,6 +915,10 @@ function readsBoardMembership(value: unknown): boolean {
   // commander are board membership too: a departure moves them (`PAYMENT_FIXED_CONDITION_KINDS`
   // admits them only because a tap or a mana payment does not).
   // So are what an opponent controls and a player's tally (cards in a graveyard).
+  // "Commander creatures you own" (every Background) asks what a permanent is, which no departure
+  // changes for the ones that stay. Without this one Background at the table beside a Treasure
+  // dropped the bound, and an unpayable {11} from nine sources halted the game (random deck 2784).
+  if (kind === 'isCommander') return false;
   if (
     typeof kind === 'string' &&
     /count|zone|graveyard|devotion|commander|opponentControls|playerStat/i.test(kind)

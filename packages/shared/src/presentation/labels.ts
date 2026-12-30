@@ -94,13 +94,13 @@ function primaryActionLabel(action: LegalAction): string {
     // Replicate, squad and kicker counts are separate cast options with the same verb.
     const count = data(action, 'optionalCostCount');
     const mechanic = data(action, 'optionalMechanic');
-    if (typeof count === 'number' && count > 0 && typeof mechanic === 'string') {
-      return `Cast with ${mechanic} ${count}`;
-    }
+    const paid =
+      typeof count === 'number' && count > 0 && typeof mechanic === 'string'
+        ? `Cast with ${mechanic} ${count}`
+        : 'Cast';
     // "Sacrifice a creature or discard a card" (Bone Shards): one option per additional cost.
     const choice = data(action, 'additionalCostLabel');
-    if (typeof choice === 'string') return `Cast — ${choice}`;
-    return 'Cast';
+    return typeof choice === 'string' ? `${paid} — ${choice}` : paid;
   }
   // Combat actions (attack/block) land here: falling back to `action.type` renders every
   // option in a source's button list as the same bare word ("attack", "block", …), which is

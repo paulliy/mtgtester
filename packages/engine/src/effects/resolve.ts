@@ -24,6 +24,7 @@ import {
   exileUntilThenCastFree,
   exileTopCountingColor,
   lookAtTopCastOneFree,
+  resolveRipple,
   revealCreatureOrBottom,
   bottomCards,
   revealTopPutOntoBattlefield,
@@ -131,6 +132,7 @@ import {
   stackAbilitySnapshot,
   exertPermanent,
   untapPermanent,
+  chooseKeywordCost,
 } from '../state/objects';
 import {
   costSource,
@@ -234,6 +236,7 @@ import {
 } from '../mana/cost';
 import { withoutReserved } from '../mana/activation';
 import type { ParsedManaCost, PaymentPlan } from '../mana/cost';
+import { miracleCostsOf } from '../state/zone-grants';
 import type { SpellPaymentChoice } from '../mana/spell-payment';
 import { addMana, removeMana, selectEntriesToSpend } from '../mana/pool';
 import type {
@@ -1099,9 +1102,18 @@ export function* dealDamageToPlayer(
     if (facts?.types.includes('Creature') && facts.supertypes.includes('Legendary'))
       ((ctx.state.turnHistory ??= {}).combatDamagedByLegendaryCreature ??= {})[target.id] = true;
   }
-  // Freerunning (CR 702.173a) reads the source as it dealt the damage.
+  // Freerunning (CR 702.173a) and prowl (CR 702.76a) read the source as it dealt the damage.
   if (opts.combat) {
     const dealer = ctx.state.battlefield.find((permanent) => permanent.id === source.id);
+    if (dealer !== undefined) {
+      const types = computeCharacteristics(ctx, dealer).subtypes.filter((subtype) =>
+        CREATURE_TYPES.includes(subtype),
+      );
+      const seen = ((ctx.state.turnHistory ??= {}).combatDamageCreatureTypes ??= {});
+      seen[source.controllerId] = [
+        ...new Set([...(seen[source.controllerId] ?? []), ...types]),
+      ].sort();
+    }
     if (
       opts.sourceIsCommander ||
       (dealer !== undefined &&
@@ -2010,8 +2022,9 @@ function* offerMiracleReveal(
   player: EnginePlayerState,
   drawn: EngineCardObject,
 ): GameGen<void> {
-  const cost = ctx.defs.get(drawn.oracleId)?.miracle;
-  if (cost === undefined || !player.hand.includes(drawn)) return;
+  if (!player.hand.includes(drawn)) return;
+  const cost = yield* chooseKeywordCost(drawn, player.id, 'miracle', miracleCostsOf(ctx, drawn));
+  if (cost === undefined) return;
   const outcome = yield {
     decisionType: 'general' as const,
     player: player.id,
@@ -2034,7 +2047,7 @@ function* offerMiracleReveal(
     ability: {
       kind: 'triggered',
       targets: [],
-      effects: [{ op: 'miracleCast' }],
+      effects: [{ op: 'miracleCast', cost }],
       description: `Miracle ${manaCostTextOf(cost)} — cast it for its miracle cost`,
     },
     scope: { triggerObjectId: drawn.id },
@@ -2550,7 +2563,8 @@ function* paySpellAdditionalCostsNow(
             throw new Error('engine bug: spell additional sacrifice choice was invalid');
           const permanent = chosen as EnginePermanent;
           // Its last known power and toughness, for "the sacrificed creature's power" (CR 608.2h).
-          if (count === 1) sacrificed = sacrificedFactsOf(ctx, permanent);
+          // The spell's own cost comes before an added casualty cost, so the first one stands.
+          if (count === 1) sacrificed ??= sacrificedFactsOf(ctx, permanent);
           emit(ctx, 'sacrifice', { name: permanent.name, cardId: permanent.cardId }, player.id);
           yield* moveObject(ctx, permanent, { zone: 'graveyard', reason: 'sacrifice' });
         }
@@ -2842,6 +2856,11 @@ export function* placeCountersOn(
   );
 }
 
+/** "1 +1/+1 counter", "3 charge counters". */
+function countersLabel(count: number, kind: string): string {
+  return `${count} ${kind} counter${count === 1 ? '' : 's'}`;
+}
+
 /**
  * Put counters on a permanent. `+1/+1` and `-1/-1` feed layer 7c through `perm.counters`, so
  * effective P/T follows immediately; pairs of them annihilate at the next SBA check (CR 704.5r).
@@ -2917,11 +2936,11 @@ function* eachPlayerMayPutCountersAndGoad(
     if (creatures.length === 0) continue;
     const picked = yield* chooseCard(ctx, {
       player: player.id,
-      prompt: `${source.name}: put ${count} ${effect.counter} counters on a creature you control, or put none.`,
+      prompt: `${source.name}: put ${countersLabel(count, effect.counter)} on a creature you control, or put none.`,
       cards: creatures,
       type: 'putCounters',
       verb: 'Choose',
-      describe: (perm) => `Put ${count} ${effect.counter} counters on ${perm.name}`,
+      describe: (perm) => `Put ${countersLabel(count, effect.counter)} on ${perm.name}`,
       decline: { type: 'decline', description: 'Put no counters', verb: 'Decline' },
     });
     // The choice is public the moment it is made (druidPurification's precedent), with the
@@ -3244,13 +3263,13 @@ function* resolveMadnessCast(
   ctx: GameContext,
   objectId: string | undefined,
   controllerId: PlayerId,
+  /** Set as the card was discarded: it holds even if the card has lost madness (Falkenrath Gorger). */
+  cost: ParsedManaCost,
 ): GameGen<void> {
   const card = ctx.state.exile.find((candidate) => candidate.id === objectId);
   if (card === undefined) return;
-  const cost = ctx.defs.get(card.oracleId)?.madness;
   const owner = card.ownerId;
   if (
-    cost !== undefined &&
     owner === controllerId &&
     freeCardIsCastable(ctx, card, owner, Infinity, 0, undefined, cost)
   ) {
@@ -3295,13 +3314,13 @@ function* resolveMiracleCast(
   ctx: GameContext,
   objectId: string | undefined,
   controllerId: PlayerId,
+  /** Set as the card was revealed. */
+  cost: ParsedManaCost,
 ): GameGen<void> {
   const owner = ctx.state.players.find((player) => player.id === controllerId);
   const card = owner?.hand.find((candidate) => candidate.id === objectId);
   if (owner === undefined || card === undefined) return;
-  const cost = ctx.defs.get(card.oracleId)?.miracle;
-  if (cost === undefined || !freeCardIsCastable(ctx, card, owner.id, Infinity, 0, undefined, cost))
-    return;
+  if (!freeCardIsCastable(ctx, card, owner.id, Infinity, 0, undefined, cost)) return;
   const outcome = yield {
     decisionType: 'general' as const,
     player: owner.id,
@@ -4675,7 +4694,7 @@ function* executeAbilityEffects(
         );
         const chosen = yield* chooseCard(ctx, {
           player: controller.id,
-          prompt: `${source.name}: choose a creature you control to put ${amountOf(effect.count)} ${effect.counter} counters on`,
+          prompt: `${source.name}: choose a creature you control to put ${countersLabel(amountOf(effect.count), effect.counter)} on`,
           cards: candidates,
           type: 'putCounters',
           verb: 'Choose',
@@ -5685,6 +5704,9 @@ function* executeAbilityEffects(
         break;
       }
       case 'destroy': {
+        // Nothing destroyed yet is a fact too: a target that survives, or has already left, must
+        // read as none destroyed rather than as a destruction that never ran.
+        scope.destroyedThisWay ??= [];
         const t = ref(effect.target);
         if (t === null) break;
         const perm = findPermanent(ctx, t);
@@ -10854,8 +10876,20 @@ function* executeAbilityEffects(
       }
       case 'replicateCopies': {
         for (const copierId of effect.copiers ?? [controller.id])
-          if (!playerById(ctx, copierId).hasLost)
-            yield* replicateCopies(ctx, copierId, effect, source);
+          if (!playerById(ctx, copierId).hasLost) {
+            const copied = yield* replicateCopies(ctx, copierId, effect, source);
+            if (!copied || effect.opponentCopiesToo !== true) continue;
+            const opponent = yield* chooseOpponentForSharedEffect(
+              ctx,
+              source,
+              copierId,
+              'to copy it too',
+            );
+            if (opponent !== null) {
+              const { optional: _decided, ...copy } = effect;
+              yield* replicateCopies(ctx, opponent, copy, source);
+            }
+          }
         break;
       }
       case 'copyCastSpell':
@@ -11040,7 +11074,7 @@ function* executeAbilityEffects(
         yield* resolveSuspendPlay(ctx, scope.triggerObjectId, controller.id);
         break;
       case 'madnessCast':
-        yield* resolveMadnessCast(ctx, scope.triggerObjectId, controller.id);
+        yield* resolveMadnessCast(ctx, scope.triggerObjectId, controller.id, effect.cost);
         break;
       case 'fabricate': {
         // CR 702.123a: counters only on the permanent that entered, still on the battlefield;
@@ -11136,8 +11170,16 @@ function* executeAbilityEffects(
         queueVanishingSacrifice(ctx, self, present);
         break;
       }
+      case 'ripple': {
+        const left = yield* resolveRipple(ctx, source, controller.id, effect.cards, effect.name);
+        const ordered = yield* orderForLibrary(ctx, source, controller, left, 'bottom');
+        // zone-mutation: reorders the library in place: the revealed cards go back to its bottom, and nothing changes zone
+        controller.library = controller.library.filter((card) => !left.includes(card));
+        controller.library.push(...ordered);
+        break;
+      }
       case 'miracleCast':
-        yield* resolveMiracleCast(ctx, scope.triggerObjectId, controller.id);
+        yield* resolveMiracleCast(ctx, scope.triggerObjectId, controller.id, effect.cost);
         break;
       case 'searchLibrary': {
         const destinations =
@@ -16525,7 +16567,14 @@ function* executeAbilityEffects(
       case 'opponentsMay': {
         const accepted: EnginePlayerState[] = [];
         for (const opponent of opponentsOf(ctx, controller.id))
-          if (yield* playerAccepts(opponent.id, `${effect.description}?`, 'Accept', 'Decline'))
+          if (
+            yield* playerAccepts(
+              opponent.id,
+              `${effect.description}?`,
+              `Accept: ${effect.description}`,
+              'Decline',
+            )
+          )
             accepted.push(opponent);
         // Every target was checked for the controller as this began, and an opponent copying "that
         // creature" is not choosing it, so whose creature it is isn't asked again.
@@ -18752,12 +18801,13 @@ function* copyAbilityOnStack(
   return copy;
 }
 
+/** Make the copies. False when none was made: it can't be copied, or its controller declined. */
 function* replicateCopies(
   ctx: GameContext,
   controllerId: PlayerId,
   effect: Extract<Effect, { op: 'replicateCopies' }>,
   source: EffectSource,
-): GameGen<void> {
+): GameGen<boolean> {
   const original = ctx.state.stack.find(
     (entry) => entry.id === effect.spell.stackObjectId && entry.kind === 'spell',
   );
@@ -18766,14 +18816,14 @@ function* replicateCopies(
       ? (effect.spell.definition ?? getDefByOracleId(ctx, effect.spell.oracleId, effect.spell.name))
       : spellDefinitionOf(ctx, original);
   const ability = original?.ability ?? effect.spell.ability ?? def.spellAbility;
-  if (ability === null || ability === undefined) return;
+  if (ability === null || ability === undefined) return false;
   // "This spell can't be copied" (Display of Power).
-  if (def.cantBeCopied === true) return;
+  if (def.cantBeCopied === true) return false;
   // "Do this only once each turn" (Cosmic Crucible): keyed by the source object, so a new object
   // of the same card may copy again (CR 400.7).
   const onceKey = `${source.id ?? source.cardId}:copyCastSpell`;
   const taken = (ctx.state.onceEachTurnActionsTaken ??= []);
-  if (effect.oncePerTurn === true && taken.includes(onceKey)) return;
+  if (effect.oncePerTurn === true && taken.includes(onceKey)) return false;
   if (effect.optional === true) {
     const outcome = yield {
       decisionType: 'general',
@@ -18784,7 +18834,7 @@ function* replicateCopies(
         { type: 'decline', description: "Don't copy it" },
       ],
     };
-    if (outcome.index !== 0) return;
+    if (outcome.index !== 0) return false;
   }
   if (effect.oncePerTurn === true) taken.push(onceKey);
   const originalTargets = original?.targets ?? (effect.spell.targets as ObjectId[]);
@@ -18842,6 +18892,7 @@ function* replicateCopies(
     queueBecomesTargetedTriggers(ctx, controllerId, allTargets, 'spell', def.types);
     queueSpellCopyTriggers(ctx, copy);
   }
+  return true;
 }
 
 function* searchLibraryCastFree(

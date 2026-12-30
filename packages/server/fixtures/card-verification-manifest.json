@@ -52255,6 +52255,311 @@
         }
       ],
       "gameplayAiScenarioIds": []
+    },
+    "b2bd40a1-1857-4f4c-aed6-d4e224ac0ef7": {
+      "name": "Thrumming Stone",
+      "oracleSha256": "961270fd6c5b21fad9fadb20c074974fa17988e95b76448160677215feee07fa",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "Spells you cast have ripple 4. (Whenever you cast a spell, you may reveal the top four cards of your library. You may cast spells with the same name as that spell from among the revealed cards without paying their mana costs. Put the rest on the bottom of your library.)",
+          "implementation": ["interpreter: every spell its controller casts has ripple 4"],
+          "engineTestIds": [
+            "cards/thrumming-stone.test.ts::thrumming-stone-ripple",
+            "granted-casting.test.ts::ripple-same-name — Thrumming Stone: only cards with the spell’s name can be cast",
+            "granted-casting.test.ts::ripple-again — Thrumming Stone: a spell cast by ripple ripples too",
+            "granted-casting.test.ts::ripple-yours-only — Thrumming Stone: an opponent’s spells have no ripple"
+          ],
+          "viewerScenarioIds": ["thrumming-stone-ripple"]
+        }
+      ],
+      "gameplayAiScenarioIds": []
+    },
+    "ac230b68-f945-4a1a-bd89-33e6d62e3c36": {
+      "name": "Silverquill Lecturer",
+      "oracleSha256": "56556fbed6e2df887cd6d887a5aec9739743874c130d7d75030fe7d8979e54a3",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "Creature spells you cast have demonstrate. (Whenever you cast a creature spell, you may copy it. If you do, choose an opponent to also copy it. Each copy becomes a token.)",
+          "implementation": ["interpreter: creature spells its controller casts have demonstrate"],
+          "engineTestIds": [
+            "cards/silverquill-lecturer.test.ts::silverquill-lecturer-demonstrate",
+            "granted-casting.test.ts::demonstrate-declined — Silverquill Lecturer: with no copy for you, no opponent copies it",
+            "granted-casting.test.ts::demonstrate-order — Silverquill Lecturer: the opponent’s copy resolves first, then yours",
+            "granted-casting.test.ts::demonstrate-creatures-only — Silverquill Lecturer: a sorcery has no demonstrate"
+          ],
+          "viewerScenarioIds": ["silverquill-lecturer-demonstrate"]
+        }
+      ],
+      "gameplayAiScenarioIds": []
+    },
+    "66deb3f3-0314-427e-9cb8-6befa365ae94": {
+      "name": "Silverquill, the Disputant",
+      "oracleSha256": "02420c22f6bd5f1418b525e802234cfec8759ced21e654e365d20f4e3c5e3064",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "Flying, vigilance",
+          "implementation": ["interpreter: flying, vigilance"],
+          "engineTestIds": [
+            "cards/silverquill-the-disputant.test.ts::silverquill-the-disputant-vigilance"
+          ],
+          "viewerScenarioIds": ["silverquill-the-disputant-vigilance"]
+        },
+        {
+          "oracleText": "Each instant and sorcery spell you cast has casualty 1. (As you cast that spell, you may sacrifice a creature with power 1 or greater. When you do, copy the spell and you may choose new targets for the copy.)",
+          "implementation": [
+            "interpreter: instant and sorcery spells its controller casts have casualty 1"
+          ],
+          "engineTestIds": [
+            "cards/silverquill-the-disputant.test.ts::silverquill-the-disputant-casualty",
+            "granted-casting.test.ts::casualty-one-creature — Silverquill, the Disputant: one creature is sacrificed for one copy",
+            "granted-casting.test.ts::casualty-power — Silverquill, the Disputant: a creature with power 0 can’t pay for it",
+            "granted-casting.test.ts::casualty-optional — Silverquill, the Disputant: without it there’s no copy, and creature spells don’t have it"
+          ],
+          "viewerScenarioIds": ["silverquill-the-disputant-casualty"]
+        }
+      ],
+      "gameplayAiScenarioIds": []
+    },
+    "bca33fb6-cd37-4259-8c0b-7a4675754a00": {
+      "name": "Hunting Velociraptor",
+      "oracleSha256": "ed9092e443ce140dee8bf9498441e4ad094f3a0148d5eb8a036cb5c6f9645caa",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "First strike",
+          "implementation": ["interpreter: first strike"],
+          "engineTestIds": [
+            "cards/hunting-velociraptor.test.ts::hunting-velociraptor-first-strike"
+          ],
+          "viewerScenarioIds": ["hunting-velociraptor-first-strike"]
+        },
+        {
+          "oracleText": "Dinosaur spells you cast have prowl {2}{R}. (You may cast a spell for its prowl cost if you dealt combat damage to a player this turn with a creature with any of its creature types.)",
+          "implementation": ["interpreter: Dinosaur spells its controller casts have prowl {2}{R}"],
+          "engineTestIds": [
+            "cards/hunting-velociraptor.test.ts::hunting-velociraptor-prowl",
+            "granted-casting.test.ts::prowl-type — Hunting Velociraptor: the damage has to come from a creature sharing a type",
+            "granted-casting.test.ts::prowl-creature-gone — Hunting Velociraptor: it still works once the creature that dealt the damage is gone",
+            "granted-casting.test.ts::prowl-no-damage — Hunting Velociraptor: before combat damage there’s no prowl cost"
+          ],
+          "viewerScenarioIds": ["hunting-velociraptor-prowl"]
+        }
+      ],
+      "gameplayAiScenarioIds": []
+    },
+    "26aba6fa-830f-4a7f-8618-488d8e00215a": {
+      "name": "Falkenrath Gorger",
+      "oracleSha256": "d215dcaec3c789b1ec806f112a5fbbbedd41808d728f066a1120bddc62e6e514",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "Each Vampire creature card you own that isn't on the battlefield has madness. The madness cost is equal to its mana cost. (If you discard a card with madness, discard it into exile. When you do, cast it for its madness cost or put it into your graveyard.)",
+          "implementation": [
+            "interpreter: Vampire creature cards its controller discards have madness for their mana cost"
+          ],
+          "engineTestIds": [
+            "cards/falkenrath-gorger.test.ts::falkenrath-gorger-madness",
+            "granted-casting.test.ts::gorger-gone — Falkenrath Gorger: the card can still be cast after the Gorger leaves",
+            "granted-casting.test.ts::gorger-two-costs — Falkenrath Gorger: a Vampire with its own madness lets you pick which to use",
+            "granted-casting.test.ts::gorger-vampires-you-own — Falkenrath Gorger: other creatures, and opponents’ Vampires, have no madness"
+          ],
+          "viewerScenarioIds": ["falkenrath-gorger-madness"]
+        }
+      ],
+      "gameplayAiScenarioIds": []
+    },
+    "34b4d137-780b-446c-8cdd-fd1673180971": {
+      "name": "Homing Sliver",
+      "oracleSha256": "efebc49922274f002b8b0ba052a09c5c3d4b2f48814d57c12255acd125173795",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "Each Sliver card in each player's hand has slivercycling {3}.",
+          "implementation": ["interpreter: Sliver cards in every hand have slivercycling {3}"],
+          "engineTestIds": [
+            "cards/homing-sliver.test.ts::homing-sliver-grants",
+            "granted-casting.test.ts::homing-every-hand — Homing Sliver: an opponent’s Slivers have it too",
+            "granted-casting.test.ts::homing-slivers-only — Homing Sliver: a card that isn’t a Sliver can’t be slivercycled, or found"
+          ],
+          "viewerScenarioIds": ["homing-sliver-grants"]
+        },
+        {
+          "oracleText": "Slivercycling {3} ({3}, Discard this card: Search your library for a Sliver card, reveal it, put it into your hand, then shuffle.)",
+          "implementation": ["interpreter: slivercycling {3}"],
+          "engineTestIds": ["cards/homing-sliver.test.ts::homing-sliver-cycles"],
+          "viewerScenarioIds": ["homing-sliver-cycles"]
+        }
+      ],
+      "gameplayAiScenarioIds": []
+    },
+    "ba944437-0b55-47cb-92dc-2477ce6726c3": {
+      "name": "Molecule Man",
+      "oracleSha256": "920bcf51f28c6a4cdd693993239fb1a22b2e80275df5b650f393242eb83d09bd",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "Nonland cards in your hand have miracle {0}. (You may cast a card for its miracle cost when you draw it if it's the first card you drew this turn.)",
+          "implementation": [
+            "interpreter: nonland cards in its controller’s hand have miracle {0}"
+          ],
+          "engineTestIds": [
+            "cards/molecule-man.test.ts::molecule-man-miracle",
+            "granted-casting.test.ts::molecule-man-lands-and-later-draws — Molecule Man: a land has no miracle, nor does the turn’s second card"
+          ],
+          "viewerScenarioIds": ["molecule-man-miracle"]
+        }
+      ],
+      "gameplayAiScenarioIds": []
+    },
+    "bf45f5ee-4d5f-4920-b612-b5492c2f035d": {
+      "name": "Aminatou, Veil Piercer",
+      "oracleSha256": "eebab18d867a4871994e0ed7ce67ada849dccd82d0c8217002d7fd27fcb991b6",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "At the beginning of your upkeep, surveil 2. (Look at the top two cards of your library, then put any number of them into your graveyard and the rest on top of your library in any order.)",
+          "implementation": ["interpreter: surveil 2 at its controller’s upkeep"],
+          "engineTestIds": ["cards/aminatou-veil-piercer.test.ts::aminatou-surveil"],
+          "viewerScenarioIds": ["aminatou-surveil"]
+        },
+        {
+          "oracleText": "Each enchantment card in your hand has miracle. Its miracle cost is equal to its mana cost reduced by {4}. (You may cast a card for its miracle cost when you draw it if it's the first card you drew this turn.)",
+          "implementation": [
+            "interpreter: enchantment cards in its controller’s hand have miracle for their mana cost less {4}"
+          ],
+          "engineTestIds": [
+            "cards/aminatou-veil-piercer.test.ts::aminatou-miracle",
+            "granted-casting.test.ts::aminatou-reduction — Aminatou, Veil Piercer: {4} takes off only generic mana"
+          ],
+          "viewerScenarioIds": ["aminatou-miracle"]
+        }
+      ],
+      "gameplayAiScenarioIds": []
+    },
+    "b5ae8016-92ed-4ae8-83a8-65068defc616": {
+      "name": "Tannuk, Steadfast Second",
+      "oracleSha256": "849bb4f4f1f0b7f86db832db056ffe8ed4e6d4a1b4a1db3dec056be016af521f",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "Other creatures you control have haste.",
+          "implementation": ["interpreter: haste for its controller’s other creatures"],
+          "engineTestIds": ["cards/tannuk-steadfast-second.test.ts::tannuk-warp"],
+          "viewerScenarioIds": ["tannuk-warp"]
+        },
+        {
+          "oracleText": "Artifact cards and red creature cards in your hand have warp {2}{R}. (You may cast a card from your hand for its warp cost. Exile that permanent at the beginning of the next end step, then you may cast it from exile on a later turn.)",
+          "implementation": [
+            "interpreter: artifact cards and red creature cards in its controller’s hand have warp {2}{R}"
+          ],
+          "engineTestIds": [
+            "cards/tannuk-steadfast-second.test.ts::tannuk-warp",
+            "granted-casting.test.ts::tannuk-red-or-artifact — Tannuk, Steadfast Second: red creatures have warp, and others don’t"
+          ],
+          "viewerScenarioIds": ["tannuk-warp"]
+        }
+      ],
+      "gameplayAiScenarioIds": []
+    },
+    "ecd8d7f4-7b11-4097-afc0-ef3c81edd90c": {
+      "name": "Serra Paragon",
+      "oracleSha256": "72adc4ef59e7a4742090a2cc99a6614a2d3e081728bda213dd4ed1ced2ef81e3",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "Flying",
+          "implementation": ["interpreter: flying"],
+          "engineTestIds": ["cards/serra-paragon.test.ts::serra-paragon-flying"],
+          "viewerScenarioIds": ["serra-paragon-flying"]
+        },
+        {
+          "oracleText": "Once during each of your turns, you may play a land from your graveyard or cast a permanent spell with mana value 3 or less from your graveyard. If you do, it gains \"When this permanent is put into a graveyard from the battlefield, exile it and you gain 2 life.\"",
+          "implementation": [
+            "interpreter: once each of its controller’s turns, a land or a permanent spell with mana value 3 or less from the graveyard, which gains the exile and life ability"
+          ],
+          "engineTestIds": [
+            "cards/serra-paragon.test.ts::serra-paragon-cast",
+            "cards/serra-paragon.test.ts::serra-paragon-land",
+            "granted-casting.test.ts::serra-paragon-once — Serra Paragon: one land or spell each turn, of mana value 3 or less",
+            "granted-casting.test.ts::serra-paragon-your-turn — Serra Paragon: not on an opponent’s turn",
+            "granted-casting.test.ts::serra-paragon-bounce — Serra Paragon: returned to hand and cast again, it no longer has the ability"
+          ],
+          "viewerScenarioIds": ["serra-paragon-cast", "serra-paragon-land"]
+        }
+      ],
+      "gameplayAiScenarioIds": []
+    },
+    "0956bc16-ff04-4e96-8059-ef62afa2405f": {
+      "name": "The Eighth Doctor",
+      "oracleSha256": "1b9582a95637cb89a32b81fea6e756605e89368e5f9f7445dd14e5d5a0d3ee11",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "When The Eighth Doctor enters, mill three cards.",
+          "implementation": ["interpreter: mill three on entering"],
+          "engineTestIds": ["cards/the-eighth-doctor.test.ts::the-eighth-doctor-historic"],
+          "viewerScenarioIds": ["the-eighth-doctor-historic"]
+        },
+        {
+          "oracleText": "Once during each of your turns, you may play a historic land or cast a historic permanent spell from your graveyard. If you do, it gains \"If this permanent would leave the battlefield, exile it instead of putting it anywhere else.\"",
+          "implementation": [
+            "interpreter: once each of its controller’s turns, a historic land or historic permanent spell from the graveyard, which is exiled if it would leave the battlefield"
+          ],
+          "engineTestIds": [
+            "cards/the-eighth-doctor.test.ts::the-eighth-doctor-historic",
+            "granted-casting.test.ts::eighth-doctor-historic — The Eighth Doctor: only historic cards, and even a bounce exiles them"
+          ],
+          "viewerScenarioIds": ["the-eighth-doctor-historic"]
+        }
+      ],
+      "gameplayAiScenarioIds": []
+    },
+    "e001d7e6-71c9-42fa-9d5c-9455da66e4ec": {
+      "name": "Arcade Gannon",
+      "oracleSha256": "99b950ed0b5ae146137d11fb62c8b3b967e31735541a9df068dd409d1bda55c1",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "{T}: Draw a card, then discard a card. Put a quest counter on Arcade Gannon.",
+          "implementation": ["interpreter: draw, discard and a quest counter"],
+          "engineTestIds": ["cards/arcade-gannon.test.ts::arcade-gannon-quest"],
+          "viewerScenarioIds": ["arcade-gannon-quest"]
+        },
+        {
+          "oracleText": "For Auld Lang Syne — Once during each of your turns, you may cast an artifact or Human spell from your graveyard with mana value less than or equal to the number of quest counters on Arcade Gannon.",
+          "implementation": [
+            "interpreter: once each of its controller’s turns, an artifact or Human spell with mana value at most its quest counters from the graveyard"
+          ],
+          "engineTestIds": [
+            "cards/arcade-gannon.test.ts::arcade-gannon-quest",
+            "granted-casting.test.ts::arcade-gannon-limit — Arcade Gannon: artifact and Human spells up to the quest counters, once a turn"
+          ],
+          "viewerScenarioIds": ["arcade-gannon-quest"]
+        }
+      ],
+      "gameplayAiScenarioIds": []
+    },
+    "3f8a8650-0e38-4926-8f48-526351e6a863": {
+      "name": "Zaffai and the Tempests",
+      "oracleSha256": "652c6e994ebcea17c80f37d433df1df4f8d4e4dd121ce2ff0e7859565d1811ad",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "Once during each of your turns, you may cast an instant or sorcery spell from your hand without paying its mana cost.",
+          "implementation": [
+            "interpreter: once each of its controller’s turns, an instant or sorcery spell from hand without paying its mana cost"
+          ],
+          "engineTestIds": [
+            "cards/zaffai-and-the-tempests.test.ts::zaffai-free-spell",
+            "granted-casting.test.ts::zaffai-limits — Zaffai and the Tempests: one instant or sorcery, on your own turn"
+          ],
+          "viewerScenarioIds": ["zaffai-free-spell"]
+        }
+      ],
+      "gameplayAiScenarioIds": []
     }
   }
 }

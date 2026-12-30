@@ -2,6 +2,7 @@ import type { Color, ObjectId, OracleId, PlayerId } from '@mtg/shared';
 import type { Ability, Effect, StackAbilitySnapshot } from '../cards/ability';
 import type { CardDefinition } from '../cards/definition';
 import { isPermanentCard } from '../cards/definition';
+import type { TriggerScope } from '../cards/value';
 import type { DamageKeyword, EngineStackObject, GameContext } from '../state/types';
 import { getDefByOracleId, keptCastChoices, spellDefinitionOf } from '../state/queries';
 
@@ -31,6 +32,25 @@ export function applyCopyException(
   }
 }
 
+/**
+ * How the original was paid for, as its copy sees it. The copy uses the objects that paid the
+ * original's costs, such as the creature sacrificed to it (CR 707.10), but no mana was spent on it.
+ */
+function copiedPaymentFacts(
+  scope: TriggerScope | undefined,
+): Pick<EngineStackObject, 'triggerScope'> {
+  if (scope === undefined) return {};
+  return {
+    triggerScope: {
+      ...scope,
+      manaSpent: 0,
+      treasureManaSpent: 0,
+      snowManaSpent: 0,
+      colorsOfManaSpent: 0,
+    },
+  };
+}
+
 /** CR 707.10: a spell copy is a separate stack object, never a cast or a physical card. */
 export function queueSpellCopy(
   ctx: GameContext,
@@ -49,17 +69,7 @@ export function queueSpellCopy(
   const id = `o-${ctx.state.nextObjectNum++}`;
   const copy: EngineStackObject = {
     ...original,
-    ...(original.triggerScope === undefined
-      ? {}
-      : {
-          triggerScope: {
-            ...original.triggerScope,
-            manaSpent: 0,
-            treasureManaSpent: 0,
-            snowManaSpent: 0,
-            colorsOfManaSpent: 0,
-          },
-        }),
+    ...copiedPaymentFacts(original.triggerScope),
     id,
     sourceId: id,
     card: null,
@@ -163,6 +173,7 @@ export function queueReplicateCopy(
       ? { announcedX: original?.announcedX ?? spell.announcedX }
       : {}),
     ...keptCastChoices(original ?? spell),
+    ...copiedPaymentFacts(original?.triggerScope ?? spell.triggerScope),
     // The gift promise is a choice made while casting, which a copy keeps (CR 707.10).
     ...((original?.giftRecipientId ?? spell.giftRecipientId) !== undefined
       ? { giftRecipientId: original?.giftRecipientId ?? spell.giftRecipientId }

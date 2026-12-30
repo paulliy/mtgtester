@@ -28,7 +28,7 @@ import type {
   ManaAbilitySpec,
 } from '../cards/definition';
 import { TAP_COST } from '../cards/definition';
-import type { RuleStatic } from '../cards/rule-statics';
+import type { GrantedSpellKeyword, RuleStatic } from '../cards/rule-statics';
 import type { Characteristics } from '../cards/continuous-types';
 import type { TargetingSource } from '../targets/context';
 import { evaluateCondition } from '../cards/condition';
@@ -2222,6 +2222,23 @@ export function spellCandidate(
   };
 }
 
+/** The keyword abilities statics give `spell` as `casterId` casts it, one for each instance. */
+export function grantedSpellKeywords(
+  ctx: GameContext,
+  casterId: PlayerId,
+  spell: SpellBeingCast,
+): GrantedSpellKeyword[] {
+  let candidate: SelectorCandidate | undefined;
+  return gatherRuleStatics(ctx).flatMap(({ static: rule, controllerId, sourceCardId }) => {
+    if (rule.kind !== 'spellsHaveKeyword' || controllerId !== casterId) return [];
+    candidate ??= spellCandidate(ctx, casterId, spell.def, spell.cardId);
+    return rule.filter === undefined ||
+      selectMatches(candidate, rule.filter, { cardId: sourceCardId, controllerId })
+      ? [rule.grants]
+      : [];
+  });
+}
+
 /** The spell being priced or timed: the face cast, and the card it is cast from. */
 export interface SpellBeingCast {
   def: CardDefinition;
@@ -2277,6 +2294,10 @@ export function castMatchingSpellThisTurn(
     .slice(afterSpells)
     .some((record) => filter === undefined || selectMatches(record.candidate, filter, source));
 }
+
+export type PermanentGains = NonNullable<
+  Extract<RuleStatic, { kind: 'playFromZone' }>['permanentGains']
+>;
 
 /**
  * The flash permissions `playerId` has now (CR 601.3b): a turn-long grant (Borne Upon a Wind)
@@ -2338,6 +2359,7 @@ export function alternativeCostPermissions(
     if (rule.kind !== 'castWithoutPayingManaCost') continue;
     if (entry.controllerId !== playerId && rule.allPlayers !== true) continue;
     if (rule.from !== undefined && rule.from !== zone) continue;
+    if (rule.yourTurnOnly === true && ctx.state.currentTurnPlayer !== playerId) continue;
     candidate ??= spellCandidate(ctx, playerId, spell.def, spell.cardId);
     if (
       rule.filter !== undefined &&
@@ -2908,7 +2930,13 @@ export function playFromZonePermission(
   zone: 'libraryTop' | 'graveyard',
   /** The spell the card would be cast as (a bestowed Aura), when that differs (CR 601.3e). */
   spellDefinition?: CardDefinition,
-): { budgetTypes?: string[]; exilesAfter?: string[] } | null {
+  /** The X announced for it, part of the spell's mana value (CR 202.3e). */
+  x = 0,
+): {
+  budgetTypes?: string[];
+  exilesAfter?: string[];
+  gains?: Record<string, PermanentGains>;
+} | null {
   const player = ctx.state.players.find((candidate) => candidate.id === playerId);
   if (player === undefined) return null;
   // Mayhem without a cost (CR 702.187c): the card's own permission, spending no other one.
@@ -2918,7 +2946,17 @@ export function playFromZonePermission(
     getDefByOracleId(ctx, card.oracleId, card.name).mayhemPlay === true
   )
     return {};
-  const candidate = spellZoneCandidate(ctx, card, playerId, spellDefinition);
+  const candidate = {
+    ...spellZoneCandidate(ctx, card, playerId, spellDefinition),
+    ...(x === 0
+      ? {}
+      : {
+          manaValue: spellManaValue(
+            spellDefinition ?? getDefByOracleId(ctx, card.oracleId, card.name),
+            x,
+          ),
+        }),
+  };
   const source: SelectorSource = { cardId: '', controllerId: playerId };
   const matching = gatherRuleStatics(ctx).filter((entry) => {
     if (entry.static.kind !== 'playFromZone' || entry.static.zone !== zone) return false;
@@ -2931,6 +2969,15 @@ export function playFromZonePermission(
         cardId: entry.sourceCardId,
         controllerId: entry.controllerId,
       })
+    )
+      return false;
+    if (
+      entry.static.maxManaValue !== undefined &&
+      (candidate.manaValue ?? 0) >
+        evaluateValueIn(ctx, entry.static.maxManaValue, {
+          controllerId: entry.controllerId,
+          sourceCardId: entry.sourceCardId,
+        })
     )
       return false;
     return (
@@ -2961,6 +3008,7 @@ export function playFromZonePermission(
   // A "once each turn" permission is its own budget, one use for each source object: a source that
   // left and came back is a new object with a new use (CR 400.7).
   const exilesAfter: string[] = [];
+  const gains: Record<string, PermanentGains> = {};
   for (const { static: rule, sourceCardId } of matching) {
     if (rule.kind !== 'playFromZone' || rule.oncePerTurn !== true) continue;
     const source = ctx.state.battlefield.find((permanent) => permanent.cardId === sourceCardId);
@@ -2971,9 +3019,14 @@ export function playFromZonePermission(
     if (budgetTypes.some((other) => zoneBudgetLabel(other) === source.name)) continue;
     budgetTypes.push(use);
     if (rule.exileAfter === true) exilesAfter.push(use);
+    if (rule.permanentGains !== undefined) gains[use] = rule.permanentGains;
   }
   return budgetTypes.length > 0
-    ? { budgetTypes, ...(exilesAfter.length > 0 ? { exilesAfter } : {}) }
+    ? {
+        budgetTypes,
+        ...(exilesAfter.length > 0 ? { exilesAfter } : {}),
+        ...(Object.keys(gains).length > 0 ? { gains } : {}),
+      }
     : null;
 }
 
@@ -3042,6 +3095,9 @@ export function raisedToMinimum(ctx: GameContext, cost: ParsedManaCost): ParsedM
         : 0,
     ),
   );
+  // A Phyrexian pip paid with life isn't mana, so how much is missing waits for that choice.
+  if ((cost.phyrexian?.length ?? 0) > 0)
+    return minimum > 0 ? { ...cost, minimumMana: minimum } : cost;
   const missing = minimum - totalPips(cost);
   return missing > 0 ? addGeneric(cost, missing) : cost;
 }

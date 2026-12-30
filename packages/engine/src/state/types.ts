@@ -786,6 +786,10 @@ export interface EngineStackObject extends StackObject {
    * returned unblocked attacker was attacking when the cost was paid (CR 702.49c).
    */
   ninjutsu?: NinjutsuEntry;
+  /** How many casualty costs were paid (CR 702.153a): each one copies the spell as it's cast. */
+  casualtyPaid?: number;
+  /** What the permanent this spell becomes has gained (Serra Paragon, The Eighth Doctor). */
+  permanentGains?: NonNullable<Extract<RuleStatic, { kind: 'playFromZone' }>['permanentGains']>;
   /** The original hand-cast carried Rebound and should be exiled after resolving. */
   reboundPending?: boolean;
   /**
@@ -1633,6 +1637,11 @@ export interface TurnHistory {
    * player (freerunning, CR 702.173a).
    */
   assassinOrCommanderDamagedPlayer?: Record<PlayerId, true>;
+  /**
+   * The creature types of everything a player controlled as it dealt combat damage to a player
+   * (prowl, CR 702.76a), under that player.
+   */
+  combatDamageCreatureTypes?: Record<PlayerId, string[]>;
   /** The players each permanent has dealt damage to, by the permanent's object id. */
   damagedPlayers?: Record<ObjectId, PlayerId[]>;
   /** The damage each source has dealt, under the player who controlled it then (Dragon Cultist). */

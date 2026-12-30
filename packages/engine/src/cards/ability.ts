@@ -230,10 +230,11 @@ export interface AlternativeCast {
    * `sneak` (CR 702.190b): a permanent spell enters tapped and attacking what the returned creature
    * attacked. `freerunning` (CR 702.173a) and `web-slinging` (CR 702.188a) are wholly their
    * condition and their cost, and are named so the player sees which way to cast it is offered.
+   * `prowl` (CR 702.76a) is only ever given by another card (Hunting Velociraptor).
    * `flash` is the spell's own "as though it had flash" for a price or under a condition (Rout),
    * offered only when it couldn't be cast at this time otherwise.
    */
-  mechanic?: 'warp' | 'mayhem' | 'freerunning' | 'web-slinging' | 'sneak' | 'flash';
+  mechanic?: 'warp' | 'mayhem' | 'freerunning' | 'web-slinging' | 'sneak' | 'flash' | 'prowl';
   /** The spell can be cast this way only with X this high or lower (Silver Scrutiny). */
   maxX?: number;
   /** "This spell costs {X} less to cast this way" (Visions of Glory): generic mana taken off. */
@@ -1935,6 +1936,11 @@ export type Effect =
       exceptNonLegendary?: true;
       /** "You may copy it": the controller decides on resolution. */
       optional?: true;
+      /**
+       * Demonstrate (CR 702.144a): "If you do, choose an opponent to also copy it." Read only with
+       * `optional`.
+       */
+      opponentCopiesToo?: true;
       /** "Do this only once each turn": at most one resolution per source object per turn. */
       oncePerTurn?: true;
       /** The copies keep the original's targets: no "you may choose new targets" (CR 707.10c). */
@@ -1968,6 +1974,8 @@ export type Effect =
         alternativeCastKind?: 'bestow';
         sneakAttack?: { defenderId: PlayerId; planeswalkerId: ObjectId | null };
         targetNames?: Record<string, string>;
+        /** How it was paid for: a copy uses the objects that paid its costs (CR 707.10). */
+        triggerScope?: import('./value').TriggerScope;
       };
     }
   | { op: 'copyEachTargetedSpell'; targetSlot: number; newTargets?: true }
@@ -2447,7 +2455,7 @@ export type Effect =
    * paying [cost] rather than paying its mana cost. If that player doesn't, they put this card
    * into their graveyard." Acts on the exiled card named by the trigger's `triggerObjectId`.
    */
-  | { op: 'madnessCast' }
+  | { op: 'madnessCast'; cost: ParsedManaCost }
   /**
    * Fabricate N (CR 702.123a): "When this permanent enters, you may put N +1/+1 counters on it. If
    * you don't, create N 1/1 colorless Servo artifact creature tokens." Counters are offered only
@@ -2469,7 +2477,13 @@ export type Effect =
    * [cost] rather than its mana cost." Acts on the revealed card named by `triggerObjectId`, only
    * while it is still in its owner's hand.
    */
-  | { op: 'miracleCast' }
+  | { op: 'miracleCast'; cost: ParsedManaCost }
+  /**
+   * Ripple's trigger (CR 702.60a): "you may reveal the top N cards of your library. If you do, you
+   * may cast any of those cards with the same name as this spell without paying their mana costs,
+   * then put all revealed cards not cast this way on the bottom of your library in any order."
+   */
+  | { op: 'ripple'; cards: number; name: string }
   /**
    * A delayed "sacrifice them" / "exile the tokens" for a group of tokens one effect created
    * (mobilize, myriad): one trigger for the whole group, acting on the members still on the

@@ -390,6 +390,7 @@ export const EFFECT_REFERENCE_CONTRACTS = {
   endure: { target: permanent },
   vanishingRemoveTimeCounter: {},
   miracleCast: {},
+  ripple: {},
   grantUnearthToArtifactCreaturesInGraveyard: {},
   exileSource: {},
   draw: {},
