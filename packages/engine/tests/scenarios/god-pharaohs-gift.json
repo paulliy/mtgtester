@@ -1,0 +1,67 @@
+{
+  "schemaVersion": 1,
+  "card": "God-Pharaoh's Gift",
+  "supportCards": [
+    {
+      "name": "Scenario Colossus",
+      "typeLine": "Creature — Giant",
+      "manaCost": "{5}{G}",
+      "power": "6",
+      "toughness": "6"
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "god-pharaohs-gift-eternal",
+      "title": "God-Pharaoh's Gift: a hasty 4/4 copy",
+      "clauses": [1],
+      "instructions": [
+        "At the beginning of combat, exile Scenario Colossus from your graveyard, then attack P2 with the token."
+      ],
+      "expectedOutcome": "The token is a 4/4 with haste, so P2 loses 4 life.",
+      "continue": {
+        "throughCombat": true
+      },
+      "seats": {
+        "P1": {
+          "battlefield": ["God-Pharaoh's Gift"],
+          "graveyard": ["Scenario Colossus"]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "Yes"
+        },
+        {
+          "player": "P1",
+          "choose": "Declare attackers",
+          "targets": ["P2"]
+        }
+      ],
+      "expect": [
+        {
+          "zone": {
+            "player": "P1",
+            "zone": "exile",
+            "has": ["Scenario Colossus"]
+          }
+        },
+        {
+          "stats": {
+            "card": "Scenario Colossus",
+            "power": 4,
+            "toughness": 4,
+            "player": "P1"
+          }
+        },
+        {
+          "life": {
+            "player": "P2",
+            "equals": 36
+          }
+        }
+      ]
+    }
+  ]
+}

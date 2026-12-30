@@ -1,0 +1,61 @@
+{
+  "schemaVersion": 1,
+  "card": "The Infamous Cruelclaw",
+  "supportCards": [
+    {
+      "name": "Scenario Colossus",
+      "typeLine": "Creature — Giant",
+      "manaCost": "{5}{G}",
+      "power": "6",
+      "toughness": "6"
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "the-infamous-cruelclaw-discard-to-cast",
+      "title": "The Infamous Cruelclaw: discard instead of paying",
+      "clauses": [2],
+      "instructions": [
+        "Attack P2 with The Infamous Cruelclaw. Exile Scenario Colossus, and discard Swamp to cast it."
+      ],
+      "expectedOutcome": "Scenario Colossus enters the battlefield, and Swamp is in P1's graveyard.",
+      "continue": {
+        "throughCombat": true
+      },
+      "seats": {
+        "P1": {
+          "hand": ["Swamp"],
+          "battlefield": ["The Infamous Cruelclaw"],
+          "libraryTop": ["Scenario Colossus"]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "Declare attackers",
+          "targets": ["P2"]
+        },
+        {
+          "player": "P1",
+          "choose": "/^(Yes|Use|Cast (?!no )|Pay|Copy|Exile|Put)/"
+        }
+      ],
+      "expect": [
+        {
+          "zone": {
+            "player": "P1",
+            "zone": "battlefield",
+            "has": ["Scenario Colossus"]
+          }
+        },
+        {
+          "zone": {
+            "player": "P1",
+            "zone": "graveyard",
+            "has": ["Swamp"]
+          }
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,48 @@
+{
+  "schemaVersion": 1,
+  "card": "Amped Raptor",
+  "supportCards": [
+    {
+      "name": "Scenario Salve",
+      "typeLine": "Sorcery",
+      "manaCost": "{1}",
+      "oracleText": "You gain 3 life."
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "amped-raptor-pay-energy",
+      "title": "Amped Raptor: energy instead of mana",
+      "clauses": [2],
+      "instructions": [
+        "Cast Amped Raptor from your hand and exile Scenario Salve. Pay {E} to cast it."
+      ],
+      "expectedOutcome": "P1 gains 3 life and has one energy counter left.",
+      "seats": {
+        "P1": {
+          "hand": ["Amped Raptor"],
+          "battlefield": ["Mountain", "Mountain"],
+          "libraryTop": ["Scenario Salve"]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/^Cast Amped Raptor/"
+        },
+        {
+          "player": "P1",
+          "choose": "/^(Yes|Use|Cast (?!no )|Pay|Copy|Exile|Put)/"
+        }
+      ],
+      "expect": [
+        {
+          "life": {
+            "player": "P1",
+            "equals": 43
+          }
+        }
+      ]
+    }
+  ]
+}

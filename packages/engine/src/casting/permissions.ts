@@ -238,7 +238,8 @@ function withCastThisTurn(
   card: EngineCardObject,
   def: CardDefinition,
 ): CardDefinition {
-  if (ctx.state.graveyardCastThisTurn?.[card.cardId] !== true || def.manaCost === null) return def;
+  if (ctx.state.graveyardCastThisTurn?.[card.cardId] === undefined || def.manaCost === null)
+    return def;
   return {
     ...def,
     alternativeCasts: [

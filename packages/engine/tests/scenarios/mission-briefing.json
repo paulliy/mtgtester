@@ -1,0 +1,68 @@
+{
+  "schemaVersion": 1,
+  "card": "Mission Briefing",
+  "supportCards": [
+    {
+      "name": "Scenario Mend",
+      "typeLine": "Instant",
+      "manaCost": "{1}",
+      "oracleText": "You gain 1 life."
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "mission-briefing-flashback-like",
+      "title": "Mission Briefing: cast a card from your graveyard",
+      "clauses": [1],
+      "instructions": [
+        "Cast Mission Briefing, surveil 2 and choose Scenario Mend in your graveyard, then cast it."
+      ],
+      "expectedOutcome": "P1 gains 1 life, and Scenario Mend is exiled.",
+      "seats": {
+        "P1": {
+          "hand": ["Mission Briefing"],
+          "battlefield": ["Island", "Island", "Island"],
+          "graveyard": ["Scenario Mend"],
+          "libraryTop": ["Plains", "Swamp"]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/^Cast Mission Briefing/"
+        },
+        {
+          "player": "P1",
+          "choose": "/top/i"
+        },
+        {
+          "player": "P1",
+          "choose": "/top/i"
+        },
+        {
+          "player": "P1",
+          "choose": "Keep the current top order"
+        },
+        {
+          "player": "P1",
+          "choose": "/^Cast Scenario Mend/"
+        }
+      ],
+      "expect": [
+        {
+          "life": {
+            "player": "P1",
+            "equals": 41
+          }
+        },
+        {
+          "zone": {
+            "player": "P1",
+            "zone": "exile",
+            "has": ["Scenario Mend"]
+          }
+        }
+      ]
+    }
+  ]
+}

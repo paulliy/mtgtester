@@ -1,0 +1,64 @@
+{
+  "schemaVersion": 1,
+  "card": "Host of the Hereafter",
+  "supportCards": [
+    {
+      "name": "Scenario Doom",
+      "typeLine": "Instant",
+      "manaCost": "{1}",
+      "oracleText": "Destroy target creature."
+    },
+    {
+      "name": "Scenario Bear",
+      "typeLine": "Creature — Bear",
+      "manaCost": "{G}",
+      "power": "2",
+      "toughness": "2"
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "host-of-the-hereafter-pass-them-on",
+      "title": "Host of the Hereafter: put its counters on another creature",
+      "clauses": [2],
+      "instructions": ["Cast Scenario Doom on Host of the Hereafter, and target Scenario Bear."],
+      "expectedOutcome": "Scenario Bear gets its two +1/+1 counters.",
+      "seats": {
+        "P1": {
+          "hand": ["Scenario Doom"],
+          "battlefield": [
+            {
+              "card": "Host of the Hereafter",
+              "counters": {
+                "+1/+1": 2
+              }
+            },
+            "Scenario Bear",
+            "Swamp"
+          ]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/^Cast Scenario Doom/",
+          "targets": ["Host of the Hereafter"]
+        },
+        {
+          "player": "P1",
+          "choose": "/Scenario Bear/"
+        }
+      ],
+      "expect": [
+        {
+          "counters": {
+            "card": "Scenario Bear",
+            "counter": "+1/+1",
+            "equals": 2,
+            "player": "P1"
+          }
+        }
+      ]
+    }
+  ]
+}

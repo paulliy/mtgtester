@@ -1,0 +1,43 @@
+{
+  "schemaVersion": 1,
+  "card": "Wurmcoil Engine",
+  "supportCards": [
+    {
+      "name": "Scenario Doom",
+      "typeLine": "Instant",
+      "manaCost": "{1}",
+      "oracleText": "Destroy target creature."
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "wurmcoil-engine-two-wurms",
+      "title": "Wurmcoil Engine: two different Wurms",
+      "clauses": [2],
+      "instructions": ["Cast Scenario Doom on Wurmcoil Engine."],
+      "expectedOutcome": "P1 gets two 3/3 Phyrexian Wurms, one with deathtouch and one with lifelink.",
+      "seats": {
+        "P1": {
+          "hand": ["Scenario Doom"],
+          "battlefield": ["Wurmcoil Engine", "Swamp"]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/^Cast Scenario Doom/",
+          "targets": ["Wurmcoil Engine"]
+        }
+      ],
+      "expect": [
+        {
+          "zone": {
+            "player": "P1",
+            "zone": "battlefield",
+            "has": ["Phyrexian Wurm", "Phyrexian Wurm"]
+          }
+        }
+      ]
+    }
+  ]
+}

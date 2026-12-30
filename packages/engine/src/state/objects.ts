@@ -5957,6 +5957,8 @@ function queueSpellWatcherTriggers(
             );
           });
           if (!hasMatchingTarget) continue;
+          // Several instances of "target" may all name that one permanent, but nothing else.
+          if (spec.onlyTarget === true && new Set(announced.filter(Boolean)).size !== 1) continue;
         }
         const { manaSpent } = spell.triggerScope ?? {};
         if (
@@ -6319,7 +6321,10 @@ export function stackAbilitySnapshot(entry: EngineStackObject): StackAbilitySnap
 function bindTriggeringStackObject(ability: Ability, stackObjectId: string | undefined): Ability {
   if (
     stackObjectId === undefined ||
-    !ability.effects.some((effect) => effect.op === 'counterTriggeringObject')
+    !ability.effects.some(
+      (effect) =>
+        effect.op === 'counterTriggeringObject' || effect.op === 'counterCastSpellMatchingTop',
+    )
   )
     return ability;
   return {
@@ -6333,7 +6338,13 @@ function bindTriggeringStackObject(ability: Ability, stackObjectId: string | und
               cost: { kind: 'mana' as const, cost: effect.unlessPays },
               stackObjectId,
             }
-        : effect,
+        : effect.op === 'counterCastSpellMatchingTop'
+          ? {
+              op: 'counterStackObjectMatchingTop' as const,
+              stackObjectId,
+              ...(effect.optional === true ? { optional: true as const } : {}),
+            }
+          : effect,
     ),
   };
 }
@@ -6383,6 +6394,8 @@ function bindCastSpell(ctx: GameContext, unbound: Ability, spell: EngineStackObj
           ...(effect.optional === true ? { optional: true as const } : {}),
           ...(effect.oncePerTurn === true ? { oncePerTurn: true as const } : {}),
           ...(effect.keepTargets === true ? { keepTargets: true as const } : {}),
+          ...(effect.forEachOther === undefined ? {} : { forEachOther: effect.forEachOther }),
+          ...(effect.copyTargets === undefined ? {} : { copyTargets: effect.copyTargets }),
         }
       : effect.op === 'unlessPays'
         ? { ...effect, then: effect.then.map(bind) }

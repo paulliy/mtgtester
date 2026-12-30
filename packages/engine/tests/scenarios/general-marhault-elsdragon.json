@@ -1,0 +1,76 @@
+{
+  "schemaVersion": 1,
+  "card": "General Marhault Elsdragon",
+  "supportCards": [
+    {
+      "name": "Scenario Bear",
+      "typeLine": "Creature — Bear",
+      "manaCost": "{G}",
+      "power": "2",
+      "toughness": "2"
+    },
+    {
+      "name": "Scenario Elf",
+      "typeLine": "Creature — Elf",
+      "manaCost": "{1}",
+      "power": "1",
+      "toughness": "1"
+    },
+    {
+      "name": "Scenario Imp",
+      "typeLine": "Creature — Imp",
+      "manaCost": "{3}",
+      "power": "2",
+      "toughness": "2",
+      "oracleText": "Flying"
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "general-marhault-elsdragon-double-block",
+      "title": "General Marhault Elsdragon: for each creature blocking it",
+      "clauses": [1],
+      "instructions": [
+        "Attack P2 with Scenario Bear. P2 blocks with Scenario Elf and Scenario Imp."
+      ],
+      "expectedOutcome": "Scenario Bear is 8/8 and survives.",
+      "continue": {
+        "throughCombat": true
+      },
+      "seats": {
+        "P1": {
+          "battlefield": ["General Marhault Elsdragon", "Scenario Bear"]
+        },
+        "P2": {
+          "battlefield": ["Scenario Elf", "Scenario Imp"]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "Declare attackers",
+          "targets": ["__no_attack__", "P2"]
+        },
+        {
+          "player": "P2",
+          "choose": "Declare blockers",
+          "targets": ["Scenario Bear", "Scenario Bear"]
+        },
+        {
+          "player": "P1",
+          "choose": "All 8 damage to Scenario Elf"
+        }
+      ],
+      "expect": [
+        {
+          "stats": {
+            "card": "Scenario Bear",
+            "power": 8,
+            "toughness": 8,
+            "player": "P1"
+          }
+        }
+      ]
+    }
+  ]
+}

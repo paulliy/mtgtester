@@ -31018,22 +31018,68 @@
             "spec": {
               "colors": [],
               "keywords": [
-                "trample"
+                "flying"
               ],
-              "name": "Golem Golem Golem",
+              "name": "Golem",
               "power": 3,
               "subtypes": [
-                "Golem",
-                "Golem",
                 "Golem"
               ],
               "toughness": 3,
-              "typeLine": "Token Artifact Creature — Golem Golem Golem",
+              "typeLine": "Token Artifact Creature — Golem",
               "types": [
                 "Artifact",
                 "Creature"
               ]
-            }
+            },
+            "together": [
+              {
+                "count": {
+                  "kind": "const",
+                  "n": 1
+                },
+                "spec": {
+                  "colors": [],
+                  "keywords": [
+                    "vigilance"
+                  ],
+                  "name": "Golem",
+                  "power": 3,
+                  "subtypes": [
+                    "Golem"
+                  ],
+                  "toughness": 3,
+                  "typeLine": "Token Artifact Creature — Golem",
+                  "types": [
+                    "Artifact",
+                    "Creature"
+                  ]
+                }
+              },
+              {
+                "count": {
+                  "kind": "const",
+                  "n": 1
+                },
+                "spec": {
+                  "colors": [],
+                  "keywords": [
+                    "trample"
+                  ],
+                  "name": "Golem",
+                  "power": 3,
+                  "subtypes": [
+                    "Golem"
+                  ],
+                  "toughness": 3,
+                  "typeLine": "Token Artifact Creature — Golem",
+                  "types": [
+                    "Artifact",
+                    "Creature"
+                  ]
+                }
+              }
+            ]
           }
         ],
         "kind": "triggered",

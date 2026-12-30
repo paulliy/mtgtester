@@ -1,0 +1,55 @@
+{
+  "schemaVersion": 1,
+  "card": "Rashmi, Eternities Crafter",
+  "supportCards": [
+    {
+      "name": "Scenario Hulk",
+      "typeLine": "Creature — Beast",
+      "manaCost": "{2}{G}",
+      "power": "4",
+      "toughness": "4"
+    },
+    {
+      "name": "Scenario Salve",
+      "typeLine": "Sorcery",
+      "manaCost": "{1}",
+      "oracleText": "You gain 3 life."
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "rashmi-eternities-crafter-lesser-value",
+      "title": "Rashmi, Eternities Crafter: a free spell with lesser mana value",
+      "clauses": [1],
+      "instructions": [
+        "Cast Scenario Hulk, your first spell this turn. The top card of your library is Scenario Salve."
+      ],
+      "expectedOutcome": "Scenario Salve costs less than Scenario Hulk, so P1 casts it for free and gains 3 life.",
+      "seats": {
+        "P1": {
+          "hand": ["Scenario Hulk"],
+          "battlefield": ["Rashmi, Eternities Crafter", "Forest", "Forest", "Forest"],
+          "libraryTop": ["Scenario Salve"]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/^Cast Scenario Hulk/"
+        },
+        {
+          "player": "P1",
+          "choose": "/^(Yes|Use|Cast (?!no )|Pay|Copy|Exile|Put)/"
+        }
+      ],
+      "expect": [
+        {
+          "life": {
+            "player": "P1",
+            "equals": 43
+          }
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,69 @@
+{
+  "schemaVersion": 1,
+  "card": "Florian, Voldaren Scion",
+  "supportCards": [
+    {
+      "name": "Scenario Salve",
+      "typeLine": "Sorcery",
+      "manaCost": "{1}",
+      "oracleText": "You gain 3 life."
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "florian-voldaren-scion-after-combat",
+      "title": "Florian, Voldaren Scion: as many cards as life lost",
+      "clauses": [2],
+      "instructions": [
+        "Attack P2 with Florian for 3. In your postcombat main phase, exile Scenario Salve from the top three cards, then cast it."
+      ],
+      "expectedOutcome": "P1 gains 3 life. The other two cards go to the bottom of the library.",
+      "continue": {
+        "throughCombat": true,
+        "toPostcombatMain": true
+      },
+      "seats": {
+        "P1": {
+          "battlefield": ["Florian, Voldaren Scion", "Swamp"],
+          "libraryTop": ["Plains", "Island", "Scenario Salve"]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "Declare attackers",
+          "targets": ["P2"]
+        },
+        {
+          "player": "P1",
+          "choose": "/Scenario Salve/"
+        },
+        {
+          "player": "P1",
+          "choose": "/^Cast Scenario Salve/"
+        }
+      ],
+      "expect": [
+        {
+          "life": {
+            "player": "P2",
+            "equals": 37
+          }
+        },
+        {
+          "life": {
+            "player": "P1",
+            "equals": 43
+          }
+        },
+        {
+          "zone": {
+            "player": "P1",
+            "zone": "library",
+            "has": ["Plains", "Island"]
+          }
+        }
+      ]
+    }
+  ]
+}

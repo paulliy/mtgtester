@@ -41,6 +41,7 @@ import type {
   TargetKind,
   TargetSpec,
   TemporaryStay,
+  TokenCopyFields,
   TokenSpec,
   TriggerHead,
   TriggerSpec,
@@ -125,6 +126,8 @@ import {
 import { parseEventFormSentence, parseMillBlock } from './event-forms';
 import { parseCopyForm } from './copy-forms';
 import { ASKS_BY_ITSELF_RE, parseRepeatSentence } from './repeat-forms';
+import { parseBorrowedSentence } from './borrowed-forms';
+import { parseEchoSentence } from './echo-forms';
 import { CHOICE_IS_DECLINE_RE, parseTotalSentence } from './total-forms';
 import { parseGroupTargets, parseMomentSentence, parseTurnabout } from './moment-forms';
 import { parseForageBlock, parseSacrificeForPowerBlock, parseShareSentence } from './share-forms';
@@ -547,6 +550,14 @@ export const PREDEFINED_TOKENS: Record<string, TokenSpec> = {
 };
 
 /** "1/1 black and green Pest creature token" → a `TokenSpec`, or null if any part is unread. */
+const BASIC_LAND_SYMBOL: Record<string, Color> = {
+  Plains: 'W',
+  Island: 'U',
+  Swamp: 'B',
+  Mountain: 'R',
+  Forest: 'G',
+};
+
 export function parseTokenFace(phrase: string, card: OracleCard): TokenSpec | null {
   const predefined = PREDEFINED_TOKENS[phrase.replace(/ tokens?$/, '').trim()];
   if (predefined !== undefined) return predefined;
@@ -592,23 +603,43 @@ export function parseTokenFace(phrase: string, card: OracleCard): TokenSpec | nu
 
   const kindPhrase = m[5] ?? 'creature';
   const types: string[] = [];
+  // "Golem enchantment artifact creature token" (Hammer of Purphoros), "Forest Dryad land creature
+  // token" (Staff of Titania): the card types before "[artifact] creature".
+  for (;;) {
+    const more = kindPhrase.includes('creature') ? rest.match(/^(.+) (enchantment|land)$/i) : null;
+    if (more === null) break;
+    types.unshift((more[2] as string).toLowerCase() === 'land' ? 'Land' : 'Enchantment');
+    rest = more[1] as string;
+  }
   if (kindPhrase.includes('artifact')) types.push('Artifact');
   if (kindPhrase.includes('creature') || !types.includes('Artifact')) types.push('Creature');
 
   const subtypes: string[] = [];
+  const unknown: string[] = [];
   const words = rest.split(/\s+/);
   for (const word of words) {
     if (word.length === 0) continue;
     const sub = resolveSubtype(word, card);
     if (sub !== null) {
       subtypes.push(sub);
-    }
+    } else unknown.push(word);
   }
   if (subtypes.length === 0 && rest.length > 0) {
     const singleSub = resolveSubtype(rest, card);
     if (singleSub !== null) subtypes.push(singleSub);
   }
   if (subtypes.length === 0) return null;
+  // A word that is no subtype is something else the sentence said: "… token with haste, then copy
+  // that spell; the copy targets that token". Reading past it would drop an instruction.
+  if (unknown.length > 0) return null;
+
+  // A land token has its basic land types' mana abilities (CR 305.6).
+  const manaAbilities = types.includes('Land')
+    ? subtypes.flatMap((subtype) => {
+        const symbol = BASIC_LAND_SYMBOL[subtype];
+        return symbol === undefined ? [] : [{ units: [[symbol]] }];
+      })
+    : [];
 
   const name = subtypes.join(' ');
   const typeLine = `Token ${types.join(' ')} — ${subtypes.join(' ')}`;
@@ -628,6 +659,7 @@ export function parseTokenFace(phrase: string, card: OracleCard): TokenSpec | nu
     power,
     toughness,
     ...(legendary ? { legendary: true } : {}),
+    ...(manaAbilities.length === 0 ? {} : { manaAbilities }),
   });
 }
 
@@ -698,14 +730,11 @@ function parseTokenCopyWithExceptions(
 }
 
 const X_VALUE: Value = { kind: 'xValue' };
-type TokenCopyExceptions = Partial<
-  Omit<Extract<Effect, { op: 'createTokenCopyOf' }>, 'op' | 'ref' | 'count'>
->;
 
 /** "it's not legendary and it's a 2/2 black Zombie in addition to its other colors and types". */
-function parseTokenCopyExceptions(text: string, card: OracleCard): TokenCopyExceptions | null {
+export function parseTokenCopyExceptions(text: string, card: OracleCard): TokenCopyFields | null {
   let except = text;
-  const out: TokenCopyExceptions = {};
+  const out: TokenCopyFields = {};
   // "it's 1/1" / "it's a 1/1 green Frog" / "it's a 3/3 black Zombie creature in addition to …":
   // power and toughness, then a color, then the types it is.
   const sized = except.match(
@@ -3029,6 +3058,11 @@ function parseEffectSentenceUntraced(
   }
   // "After this phase, there is an additional combat phase" (Aurelia, Genji Glove): from an
   // attack trigger it follows the current combat phase (CR 500.8).
+  // Sphinx of the Second Sun; Paradox Haze's player is always the one whose upkeep it is.
+  if (s === 'there is an additional beginning phase after this phase')
+    return [{ op: 'extraBeginningPhase' }];
+  if (/^(?:you get|that player gets) an additional upkeep step after this step$/.test(s))
+    return [{ op: 'extraUpkeepStep' }];
   if (s === 'after this phase, there is an additional combat phase')
     return [{ op: 'extraCombatPhase' }];
   if (
@@ -7029,7 +7063,7 @@ export function parseTriggerLine(line: string, card: OracleCard): Ability[] | nu
   // "You may … Do this only once each turn." (Ondu Spiritdancer): checked once the rest of the
   // body is known to be one optional ability.
   {
-    const doOnce = body.match(/^([\s\S]+?)\.? do this only once each turn\.?$/);
+    const doOnce = body.match(/^([\s\S]+?)(?<!;)\.? do this only once each turn\.?$/);
     if (doOnce !== null) {
       doOnceEachTurn = true;
       body = doOnce[1] as string;
@@ -7404,6 +7438,7 @@ export function parseTriggerLine(line: string, card: OracleCard): Ability[] | nu
     ),
     enchantedPlayerAttacked: heads.every((head) => head.when === 'enchantedPlayerAttacked'),
     castSpellTrigger: heads.every((head) => head.when === 'castsSpell'),
+    discardTrigger: heads.every((head) => head.when === 'discardsCard' && head.aggregate !== true),
     targetedTrigger: heads.every((head) => head.when === 'becomesTargeted'),
     subjectController: heads.every(
       (head) =>
@@ -7468,7 +7503,17 @@ export function parseTriggerLine(line: string, card: OracleCard): Ability[] | nu
           heads.every((head) => head.when === 'dealsCombatDamageToPlayer'),
         ) ??
         parseLookAtTopBlock(body, card, opts) ??
-        parseExileTopPlayableBlock(body, opts.xBound === true, card) ??
+        parseExileTopPlayableBlock(
+          body,
+          knowsX(card, opts) ||
+            // The X announced as the permanent was cast (Hugs, Grisly Guardian; CR 107.3m).
+            ((card.manaCost ?? '').includes('{X}') &&
+              heads.every(
+                (head) =>
+                  head.when === 'enters' && 'subject' in head && head.subject.kind === 'self',
+              )),
+          card,
+        ) ??
         parseAddManaTriggerBlock(body, card) ??
         parseCreatureGiftBody(body, alloc, card, firstHead.when === 'dealsCombatDamageToPlayer') ??
         parseHellkiteCourserBlock(body, alloc, card) ??
@@ -7764,6 +7809,22 @@ export function parseEffectSentence(
     (text, more) => parseEffectSentence(text, args[1], args[2], { ...args[3], ...more }),
   );
   if (totalled !== null) return totalled;
+  const echoed = parseEchoSentence(
+    args[0].toLowerCase().replace(/’/g, "'").replace(/\.$/, ''),
+    args[1],
+    args[2],
+    args[3] ?? {},
+    (text, more) => parseEffectSentence(text, args[1], args[2], { ...args[3], ...more }),
+  );
+  if (echoed !== null) return echoed;
+  const borrowed = parseBorrowedSentence(
+    args[0].toLowerCase().replace(/’/g, "'").replace(/\.$/, ''),
+    args[1],
+    args[2],
+    args[3] ?? {},
+    (text, more) => parseEffectSentence(text, args[1], args[2], { ...args[3], ...more }),
+  );
+  if (borrowed !== null) return borrowed;
   // A merged "A. If C, B instead." is read as that choice or not at all.
   if (/; if [^,]+, instead /i.test(args[0]))
     return parseInsteadSentence(

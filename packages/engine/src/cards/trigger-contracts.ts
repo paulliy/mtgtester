@@ -212,6 +212,7 @@ export function validateTriggerHead(value: unknown, path: string, issues: Author
     ...(head['when'] === 'attacks' ||
     head['when'] === 'leavesGraveyard' ||
     head['when'] === 'gainsLife' ||
+    head['when'] === 'becomesUntapped' ||
     head['when'] === 'losesLife' ||
     head['when'] === 'sacrificed' ||
     head['when'] === 'putIntoGraveyardFromAnywhere'
@@ -258,6 +259,7 @@ export function validateTriggerHead(value: unknown, path: string, issues: Author
             'caster',
             'filter',
             'targetFilter',
+            'onlyTarget',
             'ordinal',
             'castFrom',
             'orCopies',
@@ -558,6 +560,14 @@ export function validateTriggerHead(value: unknown, path: string, issues: Author
       )
     )
       issues.push({ path: `${path}.castFrom`, message: 'unknown spell origin restriction' });
+    if (
+      head['onlyTarget'] !== undefined &&
+      (head['onlyTarget'] !== true || head['targetFilter'] === undefined)
+    )
+      issues.push({
+        path: `${path}.onlyTarget`,
+        message: 'an only-target restriction needs the target it describes',
+      });
     // A copy is never cast, so it has no origin and no number among the spells cast this turn.
     if (head['sharesCreatureType'] !== undefined && head['sharesCreatureType'] !== true)
       issues.push({
@@ -642,8 +652,7 @@ export function validateTriggerHead(value: unknown, path: string, issues: Author
             ? ['you', 'opponent']
             : head['when'] === 'activatesAbility'
               ? ['you', 'opponent', 'each']
-              : family === 'step' &&
-                  !['mainPhase', 'precombatMain'].includes(head['when'] as string)
+              : family === 'step' && !['precombatMain'].includes(head['when'] as string)
                 ? [
                     'you',
                     'each',

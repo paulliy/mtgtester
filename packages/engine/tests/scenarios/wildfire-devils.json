@@ -1,0 +1,55 @@
+{
+  "schemaVersion": 1,
+  "card": "Wildfire Devils",
+  "supportCards": [
+    {
+      "name": "Scenario Salve",
+      "typeLine": "Sorcery",
+      "manaCost": "{1}",
+      "oracleText": "You gain 3 life."
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "wildfire-devils-random-player",
+      "title": "Wildfire Devils: a random player’s card",
+      "clauses": [1],
+      "instructions": ["Cast Wildfire Devils. Each player has Scenario Salve in their graveyard."],
+      "expectedOutcome": "The chosen player exiles Scenario Salve, and P1 casts the copy for 3 life.",
+      "seats": {
+        "P1": {
+          "hand": ["Wildfire Devils"],
+          "battlefield": ["Mountain", "Mountain", "Mountain", "Mountain"],
+          "graveyard": ["Scenario Salve"]
+        },
+        "P2": {
+          "graveyard": ["Scenario Salve"]
+        },
+        "P3": {
+          "graveyard": ["Scenario Salve"]
+        },
+        "P4": {
+          "graveyard": ["Scenario Salve"]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/^Cast Wildfire Devils/"
+        },
+        {
+          "player": "P1",
+          "choose": "/^(Yes|Use|Cast (?!no )|Pay|Copy|Exile|Put)/"
+        }
+      ],
+      "expect": [
+        {
+          "life": {
+            "player": "P1",
+            "equals": 43
+          }
+        }
+      ]
+    }
+  ]
+}

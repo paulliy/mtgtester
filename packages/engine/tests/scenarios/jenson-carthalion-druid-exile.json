@@ -1,0 +1,55 @@
+{
+  "schemaVersion": 1,
+  "card": "Jenson Carthalion, Druid Exile",
+  "supportCards": [
+    {
+      "name": "Scenario Rainbow",
+      "typeLine": "Creature — Beast",
+      "manaCost": "{W}{U}{B}{R}{G}",
+      "power": "5",
+      "toughness": "5"
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "jenson-carthalion-druid-exile-all-colors",
+      "title": "Jenson Carthalion, Druid Exile: an Angel for a spell of all colors",
+      "clauses": [1],
+      "instructions": ["Cast Scenario Rainbow, which is all colors. Scry 1."],
+      "expectedOutcome": "P1 gets a 4/4 Angel.",
+      "seats": {
+        "P1": {
+          "hand": ["Scenario Rainbow"],
+          "battlefield": [
+            "Jenson Carthalion, Druid Exile",
+            "Plains",
+            "Island",
+            "Swamp",
+            "Mountain",
+            "Forest"
+          ]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/^Cast Scenario Rainbow/"
+        },
+        {
+          "player": "P1",
+          "choose": "/top/i"
+        }
+      ],
+      "expect": [
+        {
+          "stats": {
+            "card": "Angel",
+            "power": 4,
+            "toughness": 4,
+            "player": "P1"
+          }
+        }
+      ]
+    }
+  ]
+}

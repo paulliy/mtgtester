@@ -1,0 +1,68 @@
+{
+  "schemaVersion": 1,
+  "card": "Ardyn, the Usurper",
+  "supportCards": [
+    {
+      "name": "Scenario Greeter",
+      "typeLine": "Creature — Elf",
+      "manaCost": "{1}",
+      "power": "1",
+      "toughness": "1",
+      "oracleText": "When this creature enters, you gain 1 life."
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "ardyn-the-usurper-starscourge",
+      "title": "Ardyn, the Usurper: a copy that’s a 5/5 Demon",
+      "clauses": [2],
+      "instructions": ["At the beginning of combat, target Scenario Greeter in P2's graveyard."],
+      "expectedOutcome": "Scenario Greeter is exiled, and P1's token copy is a 5/5 Demon that gains 1 life as it enters.",
+      "continue": {
+        "throughCombat": true
+      },
+      "seats": {
+        "P1": {
+          "battlefield": ["Ardyn, the Usurper"]
+        },
+        "P2": {
+          "graveyard": ["Scenario Greeter"]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/Scenario Greeter/"
+        },
+        {
+          "player": "P1",
+          "choose": "Declare attackers",
+          "targets": ["__no_attack__", "__no_attack__"]
+        }
+      ],
+      "expect": [
+        {
+          "zone": {
+            "player": "P2",
+            "zone": "exile",
+            "has": ["Scenario Greeter"]
+          }
+        },
+        {
+          "stats": {
+            "card": "Scenario Greeter",
+            "power": 5,
+            "toughness": 5,
+            "player": "P1"
+          }
+        },
+        {
+          "life": {
+            "player": "P1",
+            "equals": 41
+          }
+        }
+      ]
+    }
+  ]
+}

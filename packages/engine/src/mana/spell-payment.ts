@@ -106,12 +106,22 @@ export function planSpellPayment(
   const lossMultiplier = lossFactor(ctx, player.id, 'loseLife');
   let lifeNeeded = lifePaid;
   let lifeLost = lifePaid * lossMultiplier;
-  if (player.energy < (request.energyAlternativeCost ?? 0)) return null;
+  // {E} paid for the spell itself can't also pay for a mana ability.
+  const energyDue = lockedCosts.reduce(
+    (due, cost) => due + (cost.kind === 'payEnergy' ? cost.amount : 0),
+    request.energyAlternativeCost ?? 0,
+  );
+  if (player.energy < energyDue) return null;
   const groups: ChoiceGroup[] = [];
   /** Untapped permanents that can be returned only if this payment's mana abilities tap them. */
   const tappedByPayment = new Set<string>();
   for (const [costIndex, cost] of lockedCosts.entries()) {
     if (cost.kind === 'mana') continue;
+    if (cost.kind === 'payEnergy') {
+      // An activated ability pays {E} through its own source (`payNonManaCosts`).
+      if (request.activation === true) return null;
+      continue;
+    }
     if (cost.kind === 'payLife') {
       if (!Number.isSafeInteger(cost.amount) || cost.amount < 0) return null;
       lifePaid += cost.amount;
@@ -313,10 +323,7 @@ export function planSpellPayment(
             resource.key === 'energy'
               ? {
                   ...resource,
-                  available: Math.min(
-                    resource.available,
-                    payer.energy - (request.energyAlternativeCost ?? 0),
-                  ),
+                  available: Math.min(resource.available, payer.energy - energyDue),
                 }
               : resource,
           );
@@ -374,7 +381,7 @@ export function planSpellPayment(
                 ),
               reservedObjectIds,
               lifeNeeded,
-              request.energyAlternativeCost ?? 0,
+              energyDue,
             )
           : (countsSnowMana ? planWithMostSnow : countsColors ? planWithMostColors : planPayment)(
               request.mana,

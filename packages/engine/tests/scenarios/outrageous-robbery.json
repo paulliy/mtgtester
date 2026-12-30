@@ -1,0 +1,58 @@
+{
+  "schemaVersion": 1,
+  "card": "Outrageous Robbery",
+  "supportCards": [
+    {
+      "name": "Scenario Mend",
+      "typeLine": "Instant",
+      "manaCost": "{1}",
+      "oracleText": "You gain 1 life."
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "outrageous-robbery-face-down",
+      "title": "Outrageous Robbery: X cards, face down",
+      "clauses": [1],
+      "instructions": [
+        "Cast Outrageous Robbery on P2 with X = 2, then cast Scenario Mend from exile."
+      ],
+      "expectedOutcome": "P1 gains 1 life. P2's Island stays in exile.",
+      "seats": {
+        "P1": {
+          "hand": ["Outrageous Robbery"],
+          "battlefield": ["Swamp", "Swamp", "Swamp", "Swamp", "Swamp"]
+        },
+        "P2": {
+          "libraryTop": ["Scenario Mend", "Island"]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/^Cast Outrageous Robbery.*X ?= ?2/",
+          "targets": ["P2"]
+        },
+        {
+          "player": "P1",
+          "choose": "/^Cast Scenario Mend/"
+        }
+      ],
+      "expect": [
+        {
+          "life": {
+            "player": "P1",
+            "equals": 41
+          }
+        },
+        {
+          "zone": {
+            "player": "P2",
+            "zone": "exile",
+            "has": ["Island"]
+          }
+        }
+      ]
+    }
+  ]
+}

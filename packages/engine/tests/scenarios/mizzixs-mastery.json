@@ -1,0 +1,89 @@
+{
+  "schemaVersion": 1,
+  "card": "Mizzix's Mastery",
+  "supportCards": [
+    {
+      "name": "Scenario Salve",
+      "typeLine": "Sorcery",
+      "manaCost": "{1}",
+      "oracleText": "You gain 3 life."
+    },
+    {
+      "name": "Scenario Study",
+      "typeLine": "Instant",
+      "manaCost": "{1}",
+      "oracleText": "Draw a card."
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "mizzixs-mastery-overloaded",
+      "title": "Mizzix's Mastery: overload copies every card",
+      "clauses": [1, 2],
+      "instructions": [
+        "Cast Mizzix's Mastery for its overload cost with Scenario Salve and Scenario Study in your graveyard."
+      ],
+      "expectedOutcome": "Both are exiled and copied: P1 gains 3 life and draws Plains.",
+      "seats": {
+        "P1": {
+          "hand": ["Mizzix's Mastery"],
+          "battlefield": [
+            "Mountain",
+            "Mountain",
+            "Mountain",
+            "Mountain",
+            "Mountain",
+            "Mountain",
+            "Mountain",
+            "Mountain"
+          ],
+          "graveyard": ["Scenario Salve", "Scenario Study"],
+          "libraryTop": ["Plains"]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/overload/i"
+        },
+        {
+          "player": "P1",
+          "choose": "/Scenario Salve/"
+        },
+        {
+          "player": "P1",
+          "choose": "/Scenario Study/"
+        }
+      ],
+      "expect": [
+        {
+          "life": {
+            "player": "P1",
+            "equals": 43
+          }
+        },
+        {
+          "zone": {
+            "player": "P1",
+            "zone": "hand",
+            "has": ["Plains"]
+          }
+        },
+        {
+          "zone": {
+            "player": "P1",
+            "zone": "exile",
+            "has": ["Scenario Salve"]
+          }
+        },
+        {
+          "zone": {
+            "player": "P1",
+            "zone": "exile",
+            "has": ["Scenario Study"]
+          }
+        }
+      ]
+    }
+  ]
+}

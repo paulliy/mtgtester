@@ -285,6 +285,10 @@ export type Condition =
   | { kind: 'eventPlayersTurn' }
   /** "If it's the first combat phase of the turn" (Genji Glove). */
   | { kind: 'firstCombatPhaseThisTurn' }
+  /** "Enchanted player's first upkeep each turn" (Paradox Haze): this turn's first upkeep step. */
+  | { kind: 'firstUpkeepThisTurn' }
+  /** "Each of your postcombat main phases" (CR 505.1a): any main phase after the first. */
+  | { kind: 'postcombatMainPhase' }
   /** "If an opponent lost life last turn" (Feast on the Fallen): the turn before this one. */
   | { kind: 'opponentLostLifeLastTurn' }
   /** "If that creature entered this turn" (Samut, Vizier of Naktamun). */
@@ -585,6 +589,8 @@ export function isChoiceCondition(condition: Condition): boolean {
     case 'yourTurn':
     case 'eventPlayersTurn':
     case 'firstCombatPhaseThisTurn':
+    case 'firstUpkeepThisTurn':
+    case 'postcombatMainPhase':
     case 'opponentLostLifeLastTurn':
     case 'triggerObjectEnteredThisTurn':
     case 'duringStep':
@@ -1036,6 +1042,10 @@ export function evaluateCondition(
         (condition.fromZone === undefined || entered.castFromZone === condition.fromZone)
       );
     }
+    case 'firstUpkeepThisTurn':
+      return ctx.state.upkeepsThisTurn === 1;
+    case 'postcombatMainPhase':
+      return ctx.state.phase === 'postcombatMain';
     case 'firstCombatPhaseThisTurn':
       return ctx.state.combatPhasesThisTurn === 1;
     case 'opponentLostLifeLastTurn':

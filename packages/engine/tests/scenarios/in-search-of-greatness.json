@@ -1,0 +1,64 @@
+{
+  "schemaVersion": 1,
+  "card": "In Search of Greatness",
+  "supportCards": [
+    {
+      "name": "Scenario Glass",
+      "typeLine": "Artifact",
+      "manaCost": "{2}",
+      "oracleText": "{T}: Add {C}."
+    },
+    {
+      "name": "Scenario Hulk",
+      "typeLine": "Creature — Beast",
+      "manaCost": "{2}{G}",
+      "power": "4",
+      "toughness": "4"
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "in-search-of-greatness-one-greater",
+      "title": "In Search of Greatness: one more than the greatest",
+      "clauses": [1],
+      "instructions": [
+        "Start your turn with Scenario Glass, mana value 2, in play. Cast Scenario Hulk, mana value 3, from your hand."
+      ],
+      "expectedOutcome": "Scenario Hulk enters without its cost being paid.",
+      "turn": {
+        "player": "P4"
+      },
+      "continue": {
+        "throughPrecombatMains": 1
+      },
+      "seats": {
+        "P1": {
+          "hand": ["Scenario Hulk"],
+          "battlefield": [
+            "In Search of Greatness",
+            {
+              "card": "Scenario Glass",
+              "tapped": true
+            }
+          ],
+          "libraryTop": ["Island"]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/Scenario Hulk/"
+        }
+      ],
+      "expect": [
+        {
+          "zone": {
+            "player": "P1",
+            "zone": "battlefield",
+            "has": ["Scenario Hulk"]
+          }
+        }
+      ]
+    }
+  ]
+}

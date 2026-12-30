@@ -1,0 +1,86 @@
+{
+  "schemaVersion": 1,
+  "card": "Oversimplify",
+  "supportCards": [
+    {
+      "name": "Scenario Bear",
+      "typeLine": "Creature — Bear",
+      "manaCost": "{G}",
+      "power": "2",
+      "toughness": "2"
+    },
+    {
+      "name": "Scenario Ogre",
+      "typeLine": "Creature — Ogre",
+      "manaCost": "{2}{R}",
+      "power": "3",
+      "toughness": "3"
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "oversimplify-one-fractal",
+      "title": "Oversimplify: the total power exiled",
+      "clauses": [1],
+      "instructions": [
+        "Cast Oversimplify. P1 has Scenario Bear and Scenario Ogre (total power 5), and P2 has Scenario Ogre."
+      ],
+      "expectedOutcome": "All creatures are exiled. P1's Fractal is 5/5 and P2's is 3/3. P3's and P4's 0/0 Fractals die.",
+      "seats": {
+        "P1": {
+          "hand": ["Oversimplify"],
+          "battlefield": [
+            "Forest",
+            "Forest",
+            "Forest",
+            "Island",
+            "Island",
+            "Scenario Bear",
+            "Scenario Ogre"
+          ]
+        },
+        "P2": {
+          "battlefield": ["Scenario Ogre"]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/^Cast Oversimplify/"
+        }
+      ],
+      "expect": [
+        {
+          "zone": {
+            "player": "P1",
+            "zone": "exile",
+            "has": ["Scenario Bear", "Scenario Ogre"]
+          }
+        },
+        {
+          "stats": {
+            "card": "Fractal",
+            "power": 5,
+            "toughness": 5,
+            "player": "P1"
+          }
+        },
+        {
+          "stats": {
+            "card": "Fractal",
+            "power": 3,
+            "toughness": 3,
+            "player": "P2"
+          }
+        },
+        {
+          "zone": {
+            "player": "P3",
+            "zone": "battlefield",
+            "lacks": ["Fractal"]
+          }
+        }
+      ]
+    }
+  ]
+}

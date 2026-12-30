@@ -162,7 +162,11 @@ function checkReference(
   }
   try {
     const domains = scope.narrowedDomains?.get(value) ?? targetDomains(spec.kind);
-    if (domains.some((domain) => !contract.domains.includes(domain)))
+    // A card an earlier instruction put onto the battlefield is a permanent from then on ("return
+    // target creature card to the battlefield and attach this Equipment to it").
+    const entered =
+      scope.movedToBattlefieldSlots?.has(value) === true && contract.domains.includes('permanent');
+    if (!entered && domains.some((domain) => !contract.domains.includes(domain)))
       issues.push({
         path,
         message: `${spec.kind} is incompatible with effect domains ${contract.domains.join(', ')}`,
@@ -349,13 +353,16 @@ function validateTargets(
         spec.controllerPlayer !== undefined ||
         spec.slotGroup !== undefined ||
         !knownDomain ||
-        !targetDomains(spec.kind).includes('permanent') ||
+        !(
+          targetDomains(spec.kind).includes('permanent') ||
+          (spec.kind === 'cardInGraveyard' && spec.graveyardOwnerScope === 'opponent')
+        ) ||
         slot !== targets.length - 1
       )
         issues.push({
           path: `${at}.perPlayer`,
           message:
-            'a per-player target must be the last slot, an optional (0 to 1) battlefield permanent with either no controller restriction or opponents only',
+            'a per-player target must be the last slot, an optional (0 to 1) battlefield permanent with either no controller restriction or opponents only, or a card in the graveyard of an opponent',
         });
     } else if (spec.controllerPlayer !== undefined || spec.slotGroup !== undefined) {
       issues.push({
@@ -1251,6 +1258,8 @@ function visit(value: unknown, path: string, issues: AuthoringIssue[], scope?: S
       'manaValueOfTriggerObject',
       'countersOnTriggerObject',
       'aurasYouControlledAttachedToTriggerObject',
+      'creaturesSharingTypeWithTriggerObject',
+      'blockersOfTriggerObject',
       'triggerObjectMatches',
       'triggerObjectHadToAttackThisCombat',
       'triggerObjectAttackingOpponent',

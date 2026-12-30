@@ -1,0 +1,63 @@
+{
+  "schemaVersion": 1,
+  "card": "Wondrous Crucible",
+  "supportCards": [
+    {
+      "name": "Scenario Salve",
+      "typeLine": "Sorcery",
+      "manaCost": "{1}",
+      "oracleText": "You gain 3 life."
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "wondrous-crucible-random-copy",
+      "title": "Wondrous Crucible: a random nonland card, copied",
+      "clauses": [2],
+      "instructions": [
+        "Go to your end step with Scenario Salve in your graveyard and two lands on top of your library."
+      ],
+      "expectedOutcome": "P1 mills two lands, exiles Scenario Salve and casts the copy for 3 life.",
+      "continue": {
+        "throughCombat": true,
+        "toPostcombatMain": true,
+        "toEndStep": true
+      },
+      "seats": {
+        "P1": {
+          "battlefield": ["Wondrous Crucible"],
+          "graveyard": ["Scenario Salve"],
+          "libraryTop": ["Island", "Swamp"]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/^(Yes|Use|Cast (?!no )|Pay|Copy|Exile|Put)/"
+        }
+      ],
+      "expect": [
+        {
+          "life": {
+            "player": "P1",
+            "equals": 43
+          }
+        },
+        {
+          "zone": {
+            "player": "P1",
+            "zone": "exile",
+            "has": ["Scenario Salve"]
+          }
+        },
+        {
+          "zone": {
+            "player": "P1",
+            "zone": "graveyard",
+            "has": ["Island", "Swamp"]
+          }
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,57 @@
+{
+  "schemaVersion": 1,
+  "card": "Dire Fleet Daredevil",
+  "supportCards": [
+    {
+      "name": "Scenario Salve",
+      "typeLine": "Sorcery",
+      "manaCost": "{1}",
+      "oracleText": "You gain 3 life."
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "dire-fleet-daredevil-borrowed-spell",
+      "title": "Dire Fleet Daredevil: cast it, then exile it",
+      "clauses": [2],
+      "instructions": [
+        "Cast Dire Fleet Daredevil and exile Scenario Salve from P2's graveyard, then cast it."
+      ],
+      "expectedOutcome": "P1 gains 3 life, and Scenario Salve is exiled again.",
+      "seats": {
+        "P1": {
+          "hand": ["Dire Fleet Daredevil"],
+          "battlefield": ["Mountain", "Mountain", "Mountain"]
+        },
+        "P2": {
+          "graveyard": ["Scenario Salve"]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/^Cast Dire Fleet Daredevil/"
+        },
+        {
+          "player": "P1",
+          "choose": "/^Cast Scenario Salve/"
+        }
+      ],
+      "expect": [
+        {
+          "life": {
+            "player": "P1",
+            "equals": 43
+          }
+        },
+        {
+          "zone": {
+            "player": "P2",
+            "zone": "exile",
+            "has": ["Scenario Salve"]
+          }
+        }
+      ]
+    }
+  ]
+}
