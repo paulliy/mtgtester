@@ -451,10 +451,24 @@ export function cardTraits(def: CardDefinition): CardTraits {
     ...(team !== undefined ? { massPump: team } : {}),
     ...(mana !== undefined ? { manaUnits: mana } : {}),
     ...(roles.has('removal') && destroysOrExiles(main) ? { hardRemoval: true } : {}),
+    ...(freeDiscardChain(def.spellAbility) ? { freeDiscardChain: true } : {}),
     ...(unclassified ? { unclassified: true } : {}),
     power: def.power,
     toughness: def.toughness,
   };
+}
+
+/** "Target player discards two cards. That player may copy this spell" (Chain of Smog), no price. */
+function freeDiscardChain(spellAbility: unknown): boolean {
+  const ops = collectOps(spellAbility);
+  const copies = ops.filter(({ op }) => op === 'mayCopyThisSpell');
+  const rest = ops.filter(({ op }) => op !== 'mayCopyThisSpell');
+  return (
+    copies.length > 0 &&
+    copies.every(({ raw }) => raw['cost'] === undefined && raw['sacrificeLand'] !== true) &&
+    rest.length > 0 &&
+    rest.every(({ op }) => op.startsWith('discard'))
+  );
 }
 
 /** Mana value of the printed cost (CR 202.3): X counts as 0, hybrid and Phyrexian pips as 1. */

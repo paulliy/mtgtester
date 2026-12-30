@@ -82,6 +82,25 @@ export const ARMS: Record<string, LeagueArm> = {
       'commanderValue',
     ],
   },
+  // The production bot before `chainStop`: its gate.
+  'fixed-before-chain-stop': {
+    name: 'fixed-before-chain-stop',
+    knowledge: true,
+    fixes: [
+      'ownStack',
+      'neverYield',
+      'lethalTargets',
+      'lethalValue',
+      'castOrder',
+      'landColors',
+      'attackReserve',
+      'scarceAnswer',
+      'faceDamage',
+      'costChoices',
+      'commanderValue',
+      'crewStop',
+    ],
+  },
   ...FIX_ARMS,
   aggro: { name: 'aggro', knowledge: true, steering: { aggression: 0.85 } },
   control: {
