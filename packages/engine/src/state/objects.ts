@@ -6089,6 +6089,7 @@ function castSpellSnapshot(
     targetNames: Object.fromEntries(ctx.state.battlefield.map((perm) => [perm.id, perm.name])),
     oracleText: spell.card?.oracleText ?? '',
     manaCost: spell.card?.manaCost ?? null,
+    ...(spell.triggerScope === undefined ? {} : { triggerScope: { ...spell.triggerScope } }),
   };
 }
 

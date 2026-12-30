@@ -8,6 +8,14 @@
       "manaCost": "{2}{G}",
       "power": "4",
       "toughness": "4"
+    },
+    {
+      "name": "Scenario Idol",
+      "typeLine": "Creature — Golem",
+      "manaCost": "{4}",
+      "oracleText": "Indestructible",
+      "power": "3",
+      "toughness": "5"
     }
   ],
   "scenarios": [
@@ -48,6 +56,47 @@
             "player": "P2",
             "zone": "graveyard",
             "has": ["Scenario Hulk"]
+          }
+        }
+      ]
+    },
+    {
+      "id": "noxious-gearhulk-target-survives",
+      "title": "Noxious Gearhulk: no life when the creature is not destroyed",
+      "clauses": [2],
+      "instructions": ["Cast Noxious Gearhulk and choose the indestructible Scenario Idol."],
+      "expectedOutcome": "Scenario Idol stays, and P1 gains no life.",
+      "seats": {
+        "P1": {
+          "hand": ["Noxious Gearhulk"],
+          "battlefield": ["Swamp", "Swamp", "Swamp", "Swamp", "Swamp", "Swamp"]
+        },
+        "P2": {
+          "battlefield": ["Scenario Idol"]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/^Cast Noxious Gearhulk/"
+        },
+        {
+          "player": "P1",
+          "choose": "/^(Yes|Use|Destroy)/"
+        }
+      ],
+      "expect": [
+        {
+          "life": {
+            "player": "P1",
+            "equals": 40
+          }
+        },
+        {
+          "zone": {
+            "player": "P2",
+            "zone": "battlefield",
+            "has": ["Scenario Idol"]
           }
         }
       ]

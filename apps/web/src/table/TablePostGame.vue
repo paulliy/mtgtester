@@ -3,7 +3,7 @@
  * After the game (plan M6 task 1): the result, every decklist, the game's key, and a
  * turn-by-turn replay read from the table's committed snapshots with `replayTurn`.
  */
-import { computed, ref, watch } from 'vue';
+import { computed, nextTick, ref, watch } from 'vue';
 import { useTableStore } from '../stores/table';
 import SinglePlayerLink from './SinglePlayerLink.vue';
 import { postGameHeadline } from './postGameHeadline';
@@ -49,6 +49,21 @@ const shownIndex = computed(() => {
 });
 const loading = computed(
   () => turnIndex.value >= 0 && turnIndex.value !== shownIndex.value && canLoad.value,
+);
+
+/** A long game's ruler is wider than a phone, so it scrolls sideways to the turn on show. */
+const ruler = ref<HTMLElement | null>(null);
+watch(
+  shownIndex,
+  async () => {
+    await nextTick();
+    const tick = ruler.value?.querySelector<HTMLElement>('.tick.here');
+    if (!ruler.value || !tick) return;
+    const box = ruler.value.getBoundingClientRect();
+    const at = tick.getBoundingClientRect();
+    ruler.value.scrollLeft += at.left + at.width / 2 - (box.left + box.width / 2);
+  },
+  { immediate: true },
 );
 
 const endingText = computed(() => {
@@ -159,7 +174,7 @@ const deckSize = (deck: { cards: Array<{ quantity: number }> }): number =>
           Turn ▶
         </button>
       </div>
-      <div class="turn-ruler" role="group" aria-label="Go to turn">
+      <div ref="ruler" class="turn-ruler" role="group" aria-label="Go to turn">
         <button
           v-for="(turn, i) in turns"
           :key="turn"
@@ -193,8 +208,10 @@ const deckSize = (deck: { cards: Array<{ quantity: number }> }): number =>
             <span class="life" :aria-label="`${entry.seat.life} life`">{{ entry.seat.life }}</span>
           </header>
           <p class="meta">
-            {{ entry.seat.hand.length }} in hand · {{ entry.seat.librarySize }} in library ·
-            {{ entry.seat.graveyard.length }} in graveyard
+            <span
+              >{{ entry.seat.hand.length }} in hand · {{ entry.seat.librarySize }} in library ·
+              {{ entry.seat.graveyard.length }} in graveyard</span
+            >
             <span v-if="entry.active" class="flag">Active</span>
             <span v-if="entry.out" class="flag out">Out</span>
           </p>
@@ -426,13 +443,16 @@ const deckSize = (deck: { cards: Array<{ quantity: number }> }): number =>
   line-height: 1;
 }
 .meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem 0.35rem;
+  align-items: center;
   margin: 0;
   font-family: var(--font-body);
   font-size: 0.75rem;
   color: var(--muted);
 }
 .flag {
-  margin-left: 0.35rem;
   padding: 0.05rem 0.35rem;
   border: 1px solid var(--ink);
   font-family: var(--font-ui);
