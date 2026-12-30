@@ -1199,7 +1199,8 @@ export function searchPayment(
         // A colored pip that the pool and the other sources cannot make must come out of a converter,
         // and each use loses the difference between its price and what it makes.
         let lost = 0;
-        if (converters.length > 0 && lifePips === 0) {
+        // Where mana of any color pays the pip (Grenzo's exiled cards), none has to be converted.
+        if (converters.length > 0 && lifePips === 0 && cost.spendAsAnyColor !== true) {
           let missing = 0;
           for (const [color, needed] of Object.entries(cost.colored)) {
             let able = payer.manaEntries.filter((entry) => entry.symbol === color).length;

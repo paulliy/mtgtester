@@ -1056,6 +1056,18 @@ describe('a counted amount', () => {
     expect(performance.now() - started).toBeLessThan(5_000);
   }, 30_000);
 
+  it('stateful-planner-converter-any-color — mana spent as any color needs no converter', () => {
+    const ctx = board((c) => {
+      for (let i = 0; i < 4; i++) spawn(c, 'P1', forest());
+      spawn(c, 'P1', orchard());
+      spawn(c, 'P1', refractor());
+    });
+    const cost = parseManaCost('{4}{B}').cost!;
+    // Five mana: {B} through the Refractor would lose one, but this spell takes the {G} itself.
+    expect(search(ctx, cost, true)).toEqual({ plan: null });
+    expect(search(ctx, { ...cost, spendAsAnyColor: true }, true)).not.toEqual({ plan: null });
+  });
+
   it('stateful-planner-converter-agrees — both searches agree beside a converter', () => {
     const boards = [
       (c: GameContext) => {
