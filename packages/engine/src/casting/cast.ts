@@ -220,9 +220,13 @@ export function queueBecomesTargetedTriggers(
   targets: readonly ObjectId[],
   targetingKind: 'spell' | 'ability',
   /** The targeting spell's card types, for "of an instant or sorcery spell" (Wild Defiance). */
-  spellTypes: readonly string[] = [],
-  /** The targeting spell or ability on the stack, for "counter that spell or ability" (Kira). */
-  stackId?: ObjectId,
+  spellTypes: readonly string[],
+  /**
+   * The targeting spell or ability on the stack, for "counter that spell or ability" (Kira).
+   * Required: leaving it out for triggered abilities crashed every game where one targeted a
+   * creature Kira protects (random decks 3246 and 3280).
+   */
+  stackId: ObjectId,
 ): void {
   const instantOrSorcery = spellTypes.includes('Instant') || spellTypes.includes('Sorcery');
   const subjects = [...new Set(targets)]
@@ -246,7 +250,7 @@ export function queueBecomesTargetedTriggers(
         ...(instantOrSorcery ? { targetingInstantOrSorcery: true as const } : {}),
         ...(first ? { firstTargetingByControllerThisTurn: true as const } : {}),
         ...(firstByAnyone ? { firstTargetingThisTurn: true as const } : {}),
-        ...(stackId === undefined ? {} : { targetingStackId: stackId }),
+        targetingStackId: stackId,
       };
     });
   queueTriggersForEvent(ctx, 'becomesTargeted', subjects);

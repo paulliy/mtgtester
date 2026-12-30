@@ -18858,6 +18858,7 @@ function* copySpellOnStack(
       allStackTargets(copy),
       'spell',
       spellDefinitionOf(ctx, copy).types,
+      copy.id,
     );
   }
   emit(
@@ -19148,7 +19149,7 @@ function* replicateCopies(
       ...Object.values(copy.countTargets ?? {}).flat(),
     ];
     queueWardTriggers(ctx, controllerId, copy.id, allTargets);
-    queueBecomesTargetedTriggers(ctx, controllerId, allTargets, 'spell', def.types);
+    queueBecomesTargetedTriggers(ctx, controllerId, allTargets, 'spell', def.types, copy.id);
     queueSpellCopyTriggers(ctx, copy);
   }
   return true;

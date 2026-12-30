@@ -20,6 +20,14 @@
       "typeLine": "Instant",
       "manaCost": "{1}",
       "oracleText": "You gain 3 life."
+    },
+    {
+      "name": "Scenario Sparker",
+      "typeLine": "Creature — Elemental",
+      "manaCost": "{1}",
+      "power": "1",
+      "toughness": "1",
+      "oracleText": "When this creature enters, it deals 2 damage to any target."
     }
   ],
   "scenarios": [
@@ -63,6 +71,39 @@
             "player": "P2",
             "zone": "graveyard",
             "has": ["Scenario Bolt"]
+          }
+        }
+      ]
+    },
+    {
+      "id": "kira-great-glass-spinner-counters-trigger",
+      "title": "Kira, Great Glass-Spinner: counters a triggered ability",
+      "clauses": [1, 2],
+      "instructions": ["P1 casts Scenario Sparker and aims its enters ability at Scenario Bear."],
+      "expectedOutcome": "The enters ability is countered and Scenario Bear survives.",
+      "seats": {
+        "P1": {
+          "hand": ["Scenario Sparker"],
+          "battlefield": ["Kira, Great Glass-Spinner", "Scenario Bear", "Wastes"]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/^Cast Scenario Sparker/"
+        },
+        {
+          "player": "P1",
+          "choose": "/^Targets for/",
+          "targets": ["Scenario Bear"]
+        }
+      ],
+      "expect": [
+        {
+          "zone": {
+            "player": "P1",
+            "zone": "battlefield",
+            "has": ["Scenario Bear", "Scenario Sparker"]
           }
         }
       ]
