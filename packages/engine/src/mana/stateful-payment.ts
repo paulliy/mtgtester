@@ -692,6 +692,15 @@ export function searchPayment(
       ability.costs?.some((cost) => cost.kind.startsWith('removeCounter')) ||
       ability.onActivate?.some((effect) => effect.op === 'putCounters' && !inertRider(effect)),
   );
+  /**
+   * A gate no payment opens: a board count, or counters on the source itself ("20+ | ...", The
+   * Eternity Elevator) while no cost or rider moves a counter, which cannot close either. Without
+   * the second, one Elevator at the table dropped every bound, and Relic of Legends beside it
+   * halted the game (random deck 3657).
+   */
+  const gateStaysShut = (condition: Condition): boolean =>
+    gateCannotOpenDuringPayment(condition) ||
+    (condition.kind === 'hasCounters' && condition.selector.kind === 'self' && countersStay);
   const fixedAmount = (amount: NonNullable<ManaAbilitySpec['amount']>): boolean =>
     premise &&
     // "Add {C} for each charge counter on this" (Everflowing Chalice): nothing that leaves takes
@@ -826,8 +835,7 @@ export function searchPayment(
         (ability.conditionalUnits === undefined ||
           (!strict && premise && ability.amount === undefined && ability.dynamic === undefined) ||
           fixedCondition(ability.conditionalUnits.condition)) &&
-        (ability.condition === undefined ||
-          (gatesHold && gateCannotOpenDuringPayment(ability.condition))) &&
+        (ability.condition === undefined || (gatesHold && gateStaysShut(ability.condition))) &&
         (ability.costs === undefined ||
           (ability.costs.some(needsActivation) && ability.costs.every(keeps)) ||
           // Each use pays at least what it makes, checked on the listed source in `visit`.
@@ -882,7 +890,7 @@ export function searchPayment(
     premise &&
     ownAbilities.every(
       (ability) =>
-        (ability.condition === undefined || gateCannotOpenDuringPayment(ability.condition)) &&
+        (ability.condition === undefined || gateStaysShut(ability.condition)) &&
         (ability.conditionalUnits === undefined ||
           countFixedWhileNothingLeaves(ability.conditionalUnits.condition)) &&
         (ability.amount === undefined ||

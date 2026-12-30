@@ -968,6 +968,46 @@ describe('a counted amount', () => {
     expect(search(ctx, parseManaCost('{2}{W}').cost!, true)).not.toEqual({ plan: null });
   });
 
+  it.each([
+    [0, '{2}{W}', '{3}{W}'],
+    // At 20 counters the Elevator's gate is open, and it makes 20 of one color.
+    [20, '{21}{W}', '{23}{W}'],
+  ])(
+    'stateful-planner-elevator — a gate on its own counters keeps the bound, at %i counters (random deck 3657)',
+    (counters, payable, tooMuch) => {
+      const ctx = board((c) => {
+        spawn(c, 'P1', island());
+        spawn(c, 'P1', relic());
+        const elevator = spawn(
+          c,
+          'P1',
+          oracle({
+            name: 'The Eternity Elevator',
+            typeLine: 'Legendary Artifact — Spacecraft',
+            manaCost: '{5}',
+            oracleText:
+              '{T}: Add {C}{C}{C}.\nStation (Tap another creature you control: Put charge counters equal to its power on this Spacecraft. Station only as a sorcery.)\n20+ | {T}: Add X mana of any one color, where X is the number of charge counters on The Eternity Elevator.',
+          }),
+        );
+        if (counters > 0) elevator.counters = { charge: counters };
+        else elevator.tapped = true;
+        spawn(
+          c,
+          'P1',
+          oracle({
+            name: 'Test Legend',
+            typeLine: 'Legendary Creature — Human',
+            manaCost: '{1}{W}',
+            power: '2',
+            toughness: '2',
+          }),
+        );
+      });
+      expect(search(ctx, parseManaCost(tooMuch).cost!, true)).toEqual({ plan: null });
+      expect(search(ctx, parseManaCost(payable).cost!, true)).not.toEqual({ plan: null });
+    },
+  );
+
   const refractor = () =>
     artifact(
       'Energy Refractor',
