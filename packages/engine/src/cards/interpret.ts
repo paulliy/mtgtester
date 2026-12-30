@@ -48,7 +48,7 @@ import type {
 } from './ability';
 import { transformDefinition } from '../testing/definition-transform';
 import { cachedDefinition } from './definition-cache';
-import { DECAYED_TRIGGER, SELF_SUBJECT } from './ability';
+import { DECAYED_TRIGGER, FLANKING_TRIGGER, SELF_SUBJECT } from './ability';
 import type { Ability, Effect, KeywordAbility, TargetSpec } from './ability';
 import {
   linkExiledAbilities,
@@ -1726,6 +1726,32 @@ function parseActivatedLine(line: string, card: OracleCard): ActivatedAbility | 
   };
 }
 
+/** The land types that aren't basic land types (CR 205.3i). */
+const NONBASIC_LAND_TYPES = [
+  'Cave',
+  'Desert',
+  'Gate',
+  'Lair',
+  'Locus',
+  'Mine',
+  'Planet',
+  'Power-Plant',
+  'Sphere',
+  'Tower',
+  'Town',
+  "Urza's",
+];
+
+/**
+ * "This land is every nonbasic land type" (Planar Nexus): a characteristic-defining ability, so the
+ * card has those types in every zone (CR 604.3), which is why they go on the definition.
+ */
+const EVERY_NONBASIC_LAND_TYPE = /^this land is every nonbasic land type\.?$/i;
+const hasEveryNonbasicLandType = (card: OracleCard): boolean =>
+  card.oracleText
+    .split('\n')
+    .some((line) => EVERY_NONBASIC_LAND_TYPE.test(line.replace(/\s*\([^)]*\)/g, '').trim()));
+
 function parseActivatedLineForController(line: string, card: OracleCard): ActivatedAbility | null {
   // A modal activation arrives as its header line plus the bullet lines. Its "Activate only …"
   // restrictions trail the header ("{4}, {T}: Choose one. Activate only as a sorcery." —
@@ -1772,6 +1798,10 @@ function parseActivatedLineForController(line: string, card: OracleCard): Activa
   // "X can't be 0" (Katara, Water Tribe's Hope).
   const nonzeroX = lower.match(/^(.+)\. x can't be 0$/);
   if (nonzeroX !== null) lower = nonzeroX[1] as string;
+  // "Sacrifice up to three permanents" (Baba Lysaga): X is how many, chosen from none to three.
+  const upTo = lower.match(/^([^:]*\bsacrifice )up to (\w+) ([a-z]+s:.+)$/);
+  const maxX = upTo === null ? null : parseAmount(upTo[2] as string);
+  if (upTo !== null && maxX !== null) lower = `${upTo[1] as string}x ${upTo[3] as string}`;
   // "Spend only black mana on X" (Crypt Rats).
   const xMana = lower.match(/^(.+)\. spend only (white|blue|black|red|green) mana on x$/);
   if (xMana !== null) lower = xMana[1] as string;
@@ -2041,6 +2071,7 @@ function parseActivatedLineForController(line: string, card: OracleCard): Activa
     timing,
     ...(oncePerTurn ? { oncePerTurn: true } : {}),
     ...(nonzeroX === null ? {} : { minX: 1 }),
+    ...(maxX === null ? {} : { maxX }),
     ...(condition === undefined ? {} : { condition }),
     ...(fromGraveyard ? { zone: 'graveyard' as const } : {}),
     // "Discard this card" can only be paid from the hand, so the ability functions there
@@ -3975,7 +4006,7 @@ function parseActivationDiscount(lower: string, card: OracleCard): RuleStatic[] 
  */
 function parseGrantedSpellKeyword(lower: string, card: OracleCard): RuleStatic[] | null {
   const first = lower.match(
-    /^the first (.+? )?spell you cast( from exile)? each turn has cascade$/,
+    /^the first (.+? )?spell you cast( from exile)? each turn( that mana from a treasure was spent to cast)? has cascade$/,
   );
   if (first !== null) {
     const filter = first[1] === undefined ? ANY_SPELL : parseSpellFilter(`${first[1]}spell`, card);
@@ -3985,9 +4016,33 @@ function parseGrantedSpellKeyword(lower: string, card: OracleCard): RuleStatic[]
         kind: 'spellsHaveCascade',
         firstEachTurn: true,
         ...(first[2] === undefined ? {} : { castFrom: 'exile' }),
+        ...(first[3] === undefined ? {} : { treasureManaSpent: true }),
         ...(filter === ANY_SPELL ? {} : { filter }),
       },
     ];
+  }
+  // Abaddon the Despoiler.
+  if (
+    lower ===
+    'during your turn, spells you cast from your hand with mana value x or less have cascade, where x is the total amount of life your opponents have lost this turn'
+  )
+    return [
+      {
+        kind: 'spellsHaveCascade',
+        castFrom: 'hand',
+        yourTurnOnly: true,
+        maxManaValue: { kind: 'totalLifeLostThisTurn', who: 'opponents' },
+      },
+    ];
+  if (lower === 'if you would lose unspent mana, that mana becomes colorless instead')
+    return [{ kind: 'unspentManaBecomesColorless' }];
+  // Trinisphere.
+  const minimum = lower.match(
+    /^as long as this artifact is untapped, each spell that would cost less than (\w+) mana to cast costs (\w+) mana to cast$/,
+  );
+  if (minimum !== null && minimum[1] === minimum[2]) {
+    const mana = parseAmount(minimum[1] as string);
+    return mana === null ? null : [{ kind: 'spellsCostAtLeast', minimumMana: mana }];
   }
   if (lower === 'spend only mana produced by creatures to cast this spell')
     return [{ kind: 'onlyCreatureMana' }];
@@ -6165,6 +6220,8 @@ function interpretOracleCard(card: OracleCard): CardDefinition {
     )
     // "… if you're the monarch. Otherwise, you become the monarch." (Regal Sliver): one check.
     .replace(/( if you're the monarch)\. Otherwise, (?=you become the monarch)/g, '$1; otherwise, ')
+    // "As long as there are … cards exiled with this creature, it gets …" (Keen-Eyed Curator).
+    .replace(/^(As long as [^.\n]+ with this creature), it (gets|has) /gm, '$1, this creature $2 ')
     // "Put a +1/+1 counter on this Vehicle. It becomes …" (Phantom Train): "it" is that Vehicle.
     .replace(/( on this (?:Vehicle|creature|artifact)\. )It (becomes an? )/g, '$1~ $2');
 
@@ -6770,6 +6827,14 @@ function interpretOracleCard(card: OracleCard): CardDefinition {
     if (lower === 'decayed' && card.types.includes('Creature')) {
       if (!keywords.includes('decayed')) keywords.push('decayed');
       triggers.push(DECAYED_TRIGGER);
+      continue;
+    }
+    // Read off the text as the definition is built (`hasEveryNonbasicLandType`).
+    if (isLandCard && EVERY_NONBASIC_LAND_TYPE.test(line.replace(/^~/, 'this land'))) continue;
+    // Flanking (CR 702.25a): the keyword is what another flanking creature's trigger looks for.
+    if (lower === 'flanking' && card.types.includes('Creature')) {
+      if (!keywords.includes('flanking')) keywords.push('flanking');
+      triggers.push(FLANKING_TRIGGER);
       continue;
     }
     // Squad [cost] (CR 702.157a): an optional additional cost paid any number of times, and an
@@ -8347,11 +8412,7 @@ function interpretOracleCard(card: OracleCard): CardDefinition {
               : `${discount[1] as string}. ${discount[4] as string}`;
         }
       }
-      // "Power-up — …" may be activated only once, for less on the turn its permanent entered; the
-      // reduction is not modeled, so the label must not be dropped as if it said nothing.
-      const activated = /^power-up\s+[—–-]\s+/i.test(originalLine)
-        ? null
-        : parseActivatedLine(activatedText, card);
+      const activated = parseActivatedLine(activatedText, card);
       if (activated !== null) {
         // "Boast — [Cost]: [Effect]" adds "Activate only if this creature attacked this turn and
         // only once each turn" (CR 702.142a). The label itself was stripped as a generic label.
@@ -8362,6 +8423,8 @@ function interpretOracleCard(card: OracleCard): CardDefinition {
         }
         // "Exhaust — [Cost]: [Effect]" adds "Activate only once" (CR 702.177a).
         if (/^exhaust\s+[—–-]\s+/i.test(originalLine)) activated.exhaust = true;
+        // "Power-up — [Cost]: [Effect]" (CR 702.193a): only once, and for less at first.
+        if (/^power-up\s+[—–-]\s+/i.test(originalLine)) activated.powerUp = true;
         if (activationDiscount !== null) activated.costReduction = activationDiscount;
         activatedAbilities.push(activated);
         lineIndex = activatedEnd;
@@ -8857,7 +8920,7 @@ function interpretOracleCard(card: OracleCard): CardDefinition {
     reasons.push('unrecognized rules text: "return the exiled card" (no single linked exile)');
   if (
     !linkExiledAbilities(staticEffects, activatedAbilities) ||
-    !linkExiledWithSource(activatedAbilities)
+    !linkExiledWithSource(activatedAbilities, staticEffects)
   )
     reasons.push('unrecognized rules text: "cards exiled with it" (nothing it does exiles them)');
   // An authored override may implement lines the grammar cannot read (ADR 0010). It clears
@@ -8871,7 +8934,9 @@ function interpretOracleCard(card: OracleCard): CardDefinition {
       typeLine: card.typeLine,
       supertypes: card.supertypes,
       types: card.types,
-      subtypes: card.subtypes,
+      subtypes: hasEveryNonbasicLandType(card)
+        ? [...new Set([...card.subtypes, ...NONBASIC_LAND_TYPES])]
+        : card.subtypes,
       colors: card.colors,
       colorIdentity: card.colorIdentity,
       // CR 118.6: absence of a printed mana cost is an unpayable cost, distinct from {0}.

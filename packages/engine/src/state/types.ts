@@ -557,6 +557,8 @@ export interface CastSpellRecord {
   manaValue: number;
   /** The zone it was cast from, for "the first spell you cast from exile each turn". */
   castFromZone?: Zone;
+  /** Mana from a Treasure was spent to cast it. */
+  treasureManaSpent?: true;
 }
 
 /**

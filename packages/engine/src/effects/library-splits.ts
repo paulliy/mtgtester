@@ -327,16 +327,18 @@ export function* chooseAnyFromHand(
   ctx: GameContext,
   source: EffectSource,
   playerId: PlayerId,
+  verb: 'discard' | 'exile' = 'discard',
 ): GameGen<EngineCardObject[]> {
+  const Verb = verb === 'discard' ? 'Discard' : 'Exile';
   const chosen: EngineCardObject[] = [];
   for (;;) {
     const card = yield* chooseCard(ctx, {
       player: playerId,
-      prompt: `${source.name}: discard any number of cards (${chosen.length} chosen).`,
+      prompt: `${source.name}: ${verb} any number of cards (${chosen.length} chosen).`,
       cards: playerById(ctx, playerId).hand.filter((candidate) => !chosen.includes(candidate)),
-      type: 'discard',
-      verb: 'Discard',
-      decline: { type: 'done', description: 'Discard no more cards', verb: 'Done' },
+      type: verb,
+      verb: Verb,
+      decline: { type: 'done', description: `${Verb} no more cards`, verb: 'Done' },
     });
     if (card === null) return chosen;
     chosen.push(card);

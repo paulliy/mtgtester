@@ -1,0 +1,101 @@
+{
+  "schemaVersion": 1,
+  "card": "Forsworn Paladin",
+  "supportCards": [
+    {
+      "name": "Scenario Bear",
+      "typeLine": "Creature — Bear",
+      "manaCost": "{1}",
+      "oracleText": "",
+      "power": "2",
+      "toughness": "2"
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "forsworn-paladin-menace",
+      "title": "Forsworn Paladin: menace",
+      "clauses": [1],
+      "instructions": ["Attack P2 with Forsworn Paladin. P2’s one creature can’t block it alone."],
+      "expectedOutcome": "P2 is at 39 life.",
+      "seats": {
+        "P1": {
+          "battlefield": ["Forsworn Paladin"]
+        },
+        "P2": {
+          "battlefield": ["Scenario Bear"]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "Declare attackers",
+          "targets": ["P2"]
+        },
+        {
+          "player": "P2",
+          "choose": "Declare blockers",
+          "targets": ["__no_block__"]
+        }
+      ],
+      "expect": [
+        {
+          "life": {
+            "player": "P2",
+            "equals": 39
+          }
+        }
+      ],
+      "continue": {
+        "throughCombat": true,
+        "toPostcombatMain": true
+      }
+    },
+    {
+      "id": "forsworn-paladin-treasure",
+      "title": "Forsworn Paladin: make a Treasure",
+      "clauses": [2, 3],
+      "instructions": [
+        "Activate Forsworn Paladin’s Treasure ability, then its {2}{B} ability on Scenario Bear with the Treasure’s mana."
+      ],
+      "expectedOutcome": "You’re at 39 life, and Scenario Bear is a 4/2 with deathtouch.",
+      "seats": {
+        "P1": {
+          "battlefield": ["Forsworn Paladin", "Scenario Bear", "Swamp", "Swamp", "Swamp", "Swamp"]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/Create a Treasure/"
+        },
+        {
+          "player": "P1",
+          "choose": "/gets \\+2/",
+          "targets": ["Scenario Bear"]
+        }
+      ],
+      "expect": [
+        {
+          "life": {
+            "player": "P1",
+            "equals": 39
+          }
+        },
+        {
+          "stats": {
+            "card": "Scenario Bear",
+            "power": 4,
+            "toughness": 2
+          }
+        },
+        {
+          "keywords": {
+            "card": "Scenario Bear",
+            "has": ["deathtouch"]
+          }
+        }
+      ]
+    }
+  ]
+}

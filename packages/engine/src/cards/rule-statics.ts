@@ -808,6 +808,14 @@ export type RuleStatic =
   | { kind: 'tapCreaturesDiscount' }
   /** "Spend only mana produced by creatures to cast this spell" (Myr Superion). */
   | { kind: 'onlyCreatureMana' }
+  /**
+   * "As long as this artifact is untapped, each spell that would cost less than three mana to cast
+   * costs three mana to cast" (Trinisphere), only while its source is untapped: applied last to
+   * the total cost (CR 601.2f), whatever made it cheap, "without paying its mana cost" included.
+   */
+  | { kind: 'spellsCostAtLeast'; minimumMana: number }
+  /** "If you would lose unspent mana, that mana becomes colorless instead" (Horizon Stone). */
+  | { kind: 'unspentManaBecomesColorless' }
   /** "Your opponents play with their hands revealed" (Telepathy). */
   | { kind: 'opponentsRevealHands' }
   /** "Instant and sorcery spells you control have lifelink" (Heartflame Duelist). */
@@ -836,6 +844,15 @@ export type RuleStatic =
       firstEachTurn?: true;
       /** "Cascade, cascade" (Zhulodok): how many times the spell has it. */
       times?: number;
+      /** "… that mana from a Treasure was spent to cast" (Rain of Riches). */
+      treasureManaSpent?: true;
+      /** "During your turn, …" (Abaddon). */
+      yourTurnOnly?: true;
+      /** "Spells with mana value X or less", X read as the spell is cast (Abaddon). */
+      maxManaValue?: Value;
+      /** "The next noncreature spell you cast this turn" (Dark Apostle), as `castAsThoughFlash`'s. */
+      nextMatchingSpell?: true;
+      afterSpells?: number;
     }
   /** "Instant and sorcery spells you control have split second" (Samut, CR 702.61a). */
   | { kind: 'spellsHaveSplitSecond'; filter?: Selector }

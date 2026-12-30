@@ -118,6 +118,8 @@ export interface ValueScope {
   sacrificedToughness?: number;
   sacrificedManaValue?: number;
   sacrificedLegendary?: number;
+  /** How many card types the permanents sacrificed to pay the cost had among them. */
+  sacrificedCardTypes?: number;
   /** The one object a cost of this ability took, as it last was: see `CostObject`. */
   costObject?: CostObject;
   /** Player involved in the firing event (for that-player-controlled targets). */
@@ -218,6 +220,7 @@ export type TriggerScope = Pick<
   | 'sacrificedToughness'
   | 'sacrificedManaValue'
   | 'sacrificedLegendary'
+  | 'sacrificedCardTypes'
   | 'costObject'
   | 'sourceCountersTotal'
   | 'discardedThisWay'
@@ -459,6 +462,8 @@ export type Value =
   | { kind: 'sacrificedManaValue' }
   /** 1 if the permanent sacrificed as a cost was legendary, 0 if not (Nasty End). */
   | { kind: 'sacrificedLegendary' }
+  /** "card types among the sacrificed permanents" (Baba Lysaga). */
+  | { kind: 'sacrificedCardTypes' }
   | { kind: 'countersOnSelf'; counter: string }
   /** Total number of counters of every kind on the source permanent. */
   | { kind: 'allCountersOnSelf' }
@@ -534,7 +539,7 @@ export type Value =
    */
   | { kind: 'attackersSharingTypeWithTriggerObject' }
   /** "The total life lost by all players this turn" (Tainted Sigil). */
-  | { kind: 'totalLifeLostThisTurn' }
+  | { kind: 'totalLifeLostThisTurn'; who?: 'opponents' }
   /** "The number of cards they've drawn this turn" of a targeted player (Cerebral Vortex). */
   | { kind: 'cardsDrawnThisTurnByTarget'; target: EffectRef }
   | { kind: 'tappedCreaturesControlledByTarget'; target: EffectRef }
@@ -674,6 +679,7 @@ export function isDynamicValue(value: Value): boolean {
     case 'sacrificedToughness':
     case 'sacrificedManaValue':
     case 'sacrificedLegendary':
+    case 'sacrificedCardTypes':
     case 'countersOnSelf':
     case 'allCountersOnSelf':
     case 'countersOnTarget':
@@ -892,6 +898,7 @@ export function needsScope(value: Value): boolean {
     case 'sacrificedToughness':
     case 'sacrificedManaValue':
     case 'sacrificedLegendary':
+    case 'sacrificedCardTypes':
     case 'countersOnSelf':
     case 'allCountersOnSelf':
     case 'countersOnTarget':
@@ -1226,6 +1233,7 @@ export function evaluateValue(ctx: GameContext, value: Value, scope?: LayerValue
     case 'manaValuesInYourGraveyard':
     case 'sacrificedManaValue':
     case 'sacrificedLegendary':
+    case 'sacrificedCardTypes':
     case 'countersOnTarget':
     case 'manaValueOfTarget':
     case 'countOpponentsWithFewerCreatures':

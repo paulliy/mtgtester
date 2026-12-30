@@ -2,6 +2,7 @@
   "schemaVersion": 1,
   "names": {
     "Aarakocra Sneak": "d37a0ce8f1c6a3e756a088b7ef23dd5b924762dbbeb5ff34c04d03b20c90cec7",
+    "Abaddon the Despoiler": "116caf37d38d7ba9cbf1d01bb3f82248763c30ada0a2b00b9af38173afd67cda",
     "Abandoned Air Temple": "f8b0936ad7feb464189360e83f147f03dc81abf42b3b6435fb92b54832e53e5b",
     "Aberrant": "9585bd9575e0f3f9929ec5775c6734b3038ba3d334e1a290d3b4a86cac55d18a",
     "Abolish": "27ec49de88988830e98804258239624975fcf484311b940df9dfdf6c06c9c4ce",
@@ -168,6 +169,7 @@
     "Axgard Armory": "539323262a403163097bfa6637277793dd2653f2256d1a163a7ce17d69ba1e04",
     "Axis of Mortality": "5bbebda1b29fd5f1f6ed3f3346850046bd87ebc492eeb28261fa663f42f6cc12",
     "Aya of Alexandria": "857bdd53eb7a2d50477456eda30f70212aac0661e428decc68cb01f9a82f8092",
+    "Baba Lysaga, Night Witch": "4975805c6ba8a61142bb4e780ee32b512f34c9f5acfc18d99340d1c4447b0195",
     "Back in Town": "4b67f5ecd3b219ada2deca5e1975310c25dbef4b11f2237edadbd21bb5d7467c",
     "Back to Basics": "5048dc5d6baad29d341ea887ff2cb5f742b6185067deeb6292fb358c7dc86984",
     "Backlash": "116b1ea7f57a9a829f03d7c0a6ffeafd34ece8beb23320dcd9b13668659a9ae5",
@@ -532,6 +534,7 @@
     "Danitha, New Benalia's Light": "b694d9686600b515ac89e847b98d186181047143ab9bd3b58540496fcb7d61b2",
     "Darien, King of Kjeldor": "5792ef55ebb569f6ddb4b18367d4e5660bb70afa7e7f9054d3baaac6d2c31333",
     "Daring Piracy": "96ad9449c20b53ebd3b334fc89adf4e6f15e8f9b70fe276f8d5cd82af25fbe16",
+    "Dark Apostle": "bb9d07c641188e015aae2265145ba74041fdb3afa23f887cf3f028f2a05bf5e6",
     "Dark Confidant": "5c863d76ea0fab57e7161cd133318e755931aeab32971b0985d9149b35b2346e",
     "Dark Deal": "60aae2e7c035845345061415d981038fde4e53b25d440d8ba338e0cbc15c1ee7",
     "Dark Impostor": "41c59bc064df61ca73f5050fae328918f18db71172f1ffc15ee9f49fcefea10b",
@@ -620,6 +623,7 @@
     "Doc Ock's Tentacles": "917d9398d598cf54165fdf608ba25c79d2ef761f2aac07804923d08672411371",
     "Doctor Doom, Unrivaled": "56e8919c4404df7ca16817c8e032c89f1edbd651e5ac771a70905c14069e4ae4",
     "Dogged Detective": "a1908709ad271b80da7b762363dfaa1367240fd47704c4c3f0ad46518e9ef79a",
+    "Dollhouse of Horrors": "0fac3e226880fe8a8aeb34e6ca4be759210ed6f3b0e23d317528042ef9074e74",
     "Dollmaker's Shop // Porcelain Gallery": "1c35524e7fddd802fb1b0914bd1b6b10a1548ca20a8eaae70c839e1401173412",
     "Dolmen Gate": "10d1094263d59de99d21f85d166e15997bfcb1478c8a2717ed7f734834a70605",
     "Dominating Vampire": "9b7f6d70da0e282a961cfac949931d4af5ffcbdaf025847b545941ba7336e159",
@@ -906,6 +910,7 @@
     "Forgotten Ancient": "4024f52e734af98755f7494ab043fed6e9a7e9288ffb2fa538b8e0735ddb7d86",
     "Fork": "950c08d110afe760df4f4e4fead91baaa78d368635c9bc718fbb30bba1e814df",
     "Forsaken Miner": "dc8d016bf55e77f63d149f381257df364be0efd40c24a3b7f44af618594e0d5a",
+    "Forsworn Paladin": "312716370578e505bbcb0aff6344a4ec359ce93c0bd8e207238cfaa21622a06b",
     "Forum Filibuster": "0ba03edb28796d0bf9c9db05a772b35e3a219d24ff8a81648d9a440a2fd35cb2",
     "Forum of Amity": "b49800b6e3d748f53ad05c73cbf239e4c57e16fac1e8288c5fdf8d1f36b384ee",
     "Foulmire Knight // Profane Insight": "6147ece0c740e8e6f6b52e7a7fc85e9010317a91cca56c6c02c91290cb99d0e4",
@@ -1144,6 +1149,7 @@
     "Honden of Night's Reach": "59239c07df95a38aec34578aee2d4bcff36348743d641299224f899c55164f44",
     "Hooded Hydra": "576562e4f5b294c5c4c48aa1437b3774af944aae580b5b30548a7511712585f3",
     "Horde of Notions": "f749e274b6336c9206403433ad5a8e1e7b0ca886c50cbbb2af6db7d99a689f39",
+    "Horizon Stone": "fc12621b235bdceaf7a9e440ffe1c815d1a05676a125beaff56a3d59c68a2189",
     "Horn of Greed": "3c8ea17f820712604bb05bf4852be5b0eaac2311f334de79dce9c0d6e4173807",
     "Horn of the Mark": "cdd465d1caf4c616c674dc094302bc79da0a76b9ca6e44d1e4da904fe2eb3620",
     "Horn of Valhalla // Ysgard's Call": "83286b713c5253e0aea484b73a6f065021a0e7f1918c63194f6369a7824f147f",
@@ -1155,6 +1161,7 @@
     "Howling Golem": "f6f0bbb7aec743f8598ccd586e4e39bfb23e3611a1df0261e8c4db351794b0a7",
     "Howling Moon": "b1e603fe80ec111c72ee49b078cb6c906e1111e7c414e037dd094b7628011d41",
     "Human Torch": "f335ec2abc29e719d8092c9d014a85aaf39073c6c40d93548a0d66f8846826a4",
+    "Human Torch, Johnny Storm": "0e27e7745ff6ff1ad97d745569c47e3b27d52c31cfdf07bea65fe96555f8b7d4",
     "Humble Defector": "ab20c63164ea397b563967afac0fda59a57eedf602b7e4ecc3845c3cb092a3dc",
     "Hunted Bonebrute": "dfa3026556bd64246990c2339a39fcd2d9e5d2e6d7306bb584a2160f23fec682",
     "Hunted Phantasm": "5db639eed21e5fba575b7576efaa1bf465568f35128c648fd81c36856e1b7536",
@@ -1278,6 +1285,7 @@
     "Kazuul, Tyrant of the Cliffs": "5abee12570a0c0eb3f59f49417651ea5416ef70a985d592cf714d5457c008c0c",
     "Kederekt Parasite": "c01b642314e8047561b0cccd57e93be4b8bf24e4e7be405ceaf94c94ead97c0b",
     "Keen Duelist": "627aac8300f02188c46ce9ace0f40bff9e43f22c526c632c06b0ce9cbd6f1856",
+    "Keen-Eyed Curator": "c139e5665dfa83c3a130a17e0e014dcb3ed4ce96160df0b196274df7796d216e",
     "Keening Stone": "3ea7fa89fac2358187508333067602194745cf1fe496a701e517c33231692648",
     "Keep Safe": "257bce63531830993d8d65dc5ea405c889c6f086a741f6ec0ae6f63d2c465da1",
     "Keeper of Secrets": "4ef53442c20bda37718ff851155d979ab82ef135f39dc7da1f7076c9a88bdc5a",
@@ -1333,6 +1341,7 @@
     "Lasting Tarfire": "367034f6a8255fcf81981731c3184f09cfc6911dc3c6b0cdf498b945f4e5c6bf",
     "Lavaclaw Reaches": "da3a078093863c9570a016169a65e991151273caf86111c0c44669dde1102cb6",
     "Lazav, the Multifarious": "ad8c989006e46adbf6dbb225346e3f364d4f0e956b45e3d1d62c4ac1576958bc",
+    "Lazotep Quarry": "332559842888bf4e1ab7b1951363a7955d4a4b1403833eee2d7541c45a58c94f",
     "Leadership Vacuum": "b4d24cedaee3ab520a029ccac8e923fe61b485706cb14ea95c0767ccf6ff5b6b",
     "Leaping Ambush": "0ceaf5dd626757903c087aacc1c4ebf9ace2633c6aa0183b8d80c9b4966cb319",
     "Legion Leadership // Legion Stronghold": "d8607bb42245792c43210f1722afa9950432e67ff059bf244d4838b1a7c865cd",
@@ -1686,6 +1695,7 @@
     "Oriq Loremage": "9782c46f1a5f8d132e03795b624faa0e7334802754784e8a1fc8ce49dd6d25e6",
     "Oroku Saki, Shredder Rising": "6e20489240d3c2e9cb9dc644554eab5319b80d0f219f64abe4f80dd37fa987b3",
     "Oscorp Industries": "4d23b9ceb77b6e9c3524b705f0179da3462bf5a9cb052c159bb3ade94503e621",
+    "Osgir, the Reconstructor": "94254c3490eccc572cf291716a18e4e6b37c6dac602638107463cceaab63c92b",
     "Ossification": "48e39a3b5c85a249fc974ba8bedd145027bb8ca02ba210295d0a6311d2b55f41",
     "Otherworldly Journey": "36556fb4e104d2a0464de07f35e322f36bc3a6fc7ddf588465ace7eaaee2de7b",
     "Otterball Antics": "5c276aa942299b27f20666a12e8c13fb4780530857b0eeed665cbbc9ff7455da",
@@ -1775,6 +1785,7 @@
     "Plaguecrafter": "f2b211532f1fe8a1ba18e6fe82b73f8e47bde56199716e37d1ddf07c9c192222",
     "Planar Engineering": "c16f3eca527bdf957e128e68b3c6150fd8ce8c69522468eaa052abec5a8d7e62",
     "Planar Genesis": "94255beace801d927749466e73772a71c78e46107fad14fd21251b86961346e8",
+    "Planar Nexus": "0b772b329615d95b0319f31061406991da4efa08c3b1dcb34754bb8bb4389b87",
     "Planar Void": "146d72b8e678921fad84434578e02fd647a18c6cf2733a55c2df2d45080cf066",
     "Plasmancer": "0aedfcf7611280dfaf130e91c553dbc2a0bce3d94f087201255ccd6db34ea22e",
     "Plateau": "bd695c8f2c1fffefa85c8007572ed0c02fd67ead39836d6d38ff0ebad5927762",
@@ -1852,6 +1863,7 @@
     "Ragavan, Nimble Pilferer": "81603cf20aba624f8e0b93e53359993a31f047d317768f92676a51c5dd6f60dd",
     "Raid Bombardment": "16a1c2d93f2203c37a74d31ca3dadf05e1ed61af0d176c15bd24378ee135df5d",
     "Rain of Filth": "54fb7273cebba5036d435713f56cff2fbaac37e60af8272f17d3671437b3a46d",
+    "Rain of Riches": "2a95b08440b7111035a227430cf1538994a3f0f97cfd4e6d4abb882407fedd9e",
     "Raised by Giants": "67b0d91fb699de9773e7b3232a0ec94457693a07c243917df2e1c70e495f624e",
     "Raiyuu, Storm's Edge": "e9ae2f962bf060acb6c30c9bc0b20dd75ee1ef3c622191ca000dcdcc49653eaf",
     "Rakdos Charm": "9a0e59d80b1bbc7de43858d5ed720217e11ecd7c85afc8c65ac96fae7e1f24e2",
@@ -1923,6 +1935,7 @@
     "Restorative Technique": "25768c893a327ce966f418618b2a840f66e128a134cf92ccf9cc34090a490b32",
     "Resurrection Orb": "ef8c39d782702899614fb8e31035302042c3f3f55ddf16c655dce339079c2734",
     "Retraction Helix": "c3d220cae8ca9f06897705cab92c4074f5492ef0c1740f827c4a3a791e27cb6f",
+    "Retribution of the Ancients": "cff2616afe6cb8544401b2ce9dcffd64086ee6e7672fc5ff4b0fccf789f6562f",
     "Retrofitted Transmogrant": "260d8a7ca0cb76d8a76d17cbffca938a98039adb2fa4c25c2dc73714e9cbf89e",
     "Retrofitter Foundry": "39cf3707dcf66c91dc222d73e8ee28cb898c9969c597ae3c12a916d1b7537bc3",
     "Return the Past": "bd295f64c1d926cca78b6f7bfce9316be0e55b578ab27df1fca40635e0b41d41",
@@ -2042,6 +2055,7 @@
     "Screams from Within": "603a5285b42120672628369f049af0996b854d4928aab8bbaed3f809d63324a3",
     "Scriv, the Obligator": "0f73edd799205dbccd4459517e9a0e8c25f4e57a8c3767fb49a14742b4043129",
     "Scroll of Fate": "661be59b2c3388971a0bd533fd989c77a9570625d4c8e0154e74274226b85b2e",
+    "Scroll Rack": "f6742c98fddbb61248132cf7b93f56d693c39c5ea7b8daa1799dbabb3ae6c7c6",
     "Scrounging Skyray": "5664f3426a764fc8f49ada35936460420f19318d9c834e8e1b4643898dd58317",
     "Scrying Sheets": "f60fc617ec6886f4b71f54082f14fad45e7d335f07f0f464a63e6219b3139740",
     "Scute Swarm": "dd1103eff5ecbf92809aa5e26608cd346bdb97c2e89103a538717fe66668ff4e",
@@ -2108,6 +2122,7 @@
     "Shorikai, Genesis Engine": "26f101a3d513d7e90c4b15f5b79d5700075fd976691cd88191d3138230acb6ed",
     "Show and Tell": "d4019c18487a2c7716dbc2eec086f123f1b91bed74f1066230705f66b5636f60",
     "Shuri, Wakandan Inventor": "a245970d50597f05578458f2052bdeb9c281e5a39b84ab628f04319fb23564c0",
+    "Sidewinder Sliver": "ecd540702f9e1d0241e90f61017b826c94a61eddd6078ba8779faa9dc147f201",
     "Sidisi, Brood Tyrant": "f53eb63544e658df5e1d84fa200709228a91cc2f33e90dda5089dffaa841d3b9",
     "Sidisi, Regent of the Mire": "364c4fccfe6589e9059435fdb5f05afe978dfff88e659acf856834daf5f4edb6",
     "Siege Behemoth": "bd7d9a5c0e6d16df32a3a47d2335724557cd5f076a43e8080ad25a11d89aa3cc",
@@ -2483,6 +2498,7 @@
     "Triarch Stalker": "7042199aac64458d8a1613d741ff94a5cb545ca6b184502770943558e69ea338",
     "Tributary Instructor": "577882537bb2a80174d68787202fe46026199ebbf35221edb04c4fc93bdf0ae0",
     "Tribute Mage": "8e7a10c283be40e58a317e2e269067277f9a9f8563c2f557422b9ee72eadf9d2",
+    "Trinisphere": "1b75c3a8c604693384357d7f5a0c2a497b96fe8b94a8c9cbf67d39117cd5f208",
     "Triskelion": "460ab9834ab67114229a0ab37c1af2ff7f09f194a473c5f94c16c07031040cab",
     "Troll of Khazad-dûm": "cc03f7c3d3e5a1aa4c01dcffe6d22dd48d8ab27350e8e6a00b37cb10f7415919",
     "Tromell, Seymour's Butler": "17d83813581156ccf5e791b13c9efacc6fa569dac9dc20d622bf664b39a5b805",
@@ -6926,6 +6942,30 @@
         "defense": null
       }
     },
+    "0b772b329615d95b0319f31061406991da4efa08c3b1dcb34754bb8bb4389b87": {
+      "oracleId": "26005003-afcb-4c32-a760-be950246ff0f",
+      "scryfallId": "28603c1c-f9b4-4001-bc56-d1453d5cacf5",
+      "name": "Planar Nexus",
+      "manaCost": null,
+      "cmc": 0,
+      "colors": [],
+      "colorIdentity": [],
+      "typeLine": "Land",
+      "supertypes": [],
+      "types": [
+        "Land"
+      ],
+      "subtypes": [],
+      "oracleText": "This land is every nonbasic land type. (Nonbasic land types include Cave, Desert, Gate, Lair, Locus, Mine, Power-Plant, Sphere, Tower, and Urza's.)\n{T}: Add {C}.\n{1}, {T}: Add one mana of any color.",
+      "power": null,
+      "toughness": null,
+      "loyalty": null,
+      "defense": null,
+      "keywords": [],
+      "layout": "normal",
+      "commanderLegality": "legal",
+      "isBasicLand": false
+    },
     "0b785d14ede7b34a4a5a271e9fb08f74ffc0f9a4e8549859044cc237f95330c4": {
       "oracleId": "2fdeb920-2e48-4308-9517-743eec219c04",
       "scryfallId": "acc3557d-49c6-49cd-a540-1b24897f4e86",
@@ -7739,6 +7779,42 @@
         "defense": null
       }
     },
+    "0e27e7745ff6ff1ad97d745569c47e3b27d52c31cfdf07bea65fe96555f8b7d4": {
+      "oracleId": "5b6f2770-e774-4a77-801f-a3fda093c3dd",
+      "scryfallId": "8f8659f6-a793-4edc-8401-d9126840c1c2",
+      "name": "Human Torch, Johnny Storm",
+      "manaCost": "{2}{R}",
+      "cmc": 3,
+      "colors": [
+        "R"
+      ],
+      "colorIdentity": [
+        "R"
+      ],
+      "typeLine": "Legendary Creature — Human Hero",
+      "supertypes": [
+        "Legendary"
+      ],
+      "types": [
+        "Creature"
+      ],
+      "subtypes": [
+        "Human",
+        "Hero"
+      ],
+      "oracleText": "Flying\nWhenever you draw a card, if you control another Hero, Human Torch deals 1 damage to target opponent.\nPower-up — {6}{R}: Put three +1/+1 counters on Human Torch. (Activate each power-up ability only once. Reduce the cost by his mana cost if he entered this turn.)",
+      "power": "2",
+      "toughness": "2",
+      "loyalty": null,
+      "defense": null,
+      "keywords": [
+        "Flying",
+        "Power-up"
+      ],
+      "layout": "normal",
+      "commanderLegality": "legal",
+      "isBasicLand": false
+    },
     "0e2a0c1aebf054fb6063844843a3c209f8c06d7bbb11d5486512d7d96a582857": {
       "oracleId": "1515b0c2-1b55-4cd4-ad81-fb6b1f3e8188",
       "scryfallId": "70f852d6-3506-4968-9b95-d4cdb02109ca",
@@ -8540,6 +8616,30 @@
       "commanderLegality": "legal",
       "isBasicLand": false
     },
+    "0fac3e226880fe8a8aeb34e6ca4be759210ed6f3b0e23d317528042ef9074e74": {
+      "oracleId": "73970475-f899-4e93-8498-286240181295",
+      "scryfallId": "396abc9e-a738-430d-85cc-448ace2548f9",
+      "name": "Dollhouse of Horrors",
+      "manaCost": "{5}",
+      "cmc": 5,
+      "colors": [],
+      "colorIdentity": [],
+      "typeLine": "Artifact",
+      "supertypes": [],
+      "types": [
+        "Artifact"
+      ],
+      "subtypes": [],
+      "oracleText": "{1}, {T}, Exile a creature card from your graveyard: Create a token that's a copy of the exiled card, except it's a 0/0 Construct artifact in addition to its other types and it has \"This token gets +1/+1 for each Construct you control.\" It gains haste until end of turn. Activate only as a sorcery.",
+      "power": null,
+      "toughness": null,
+      "loyalty": null,
+      "defense": null,
+      "keywords": [],
+      "layout": "normal",
+      "commanderLegality": "legal",
+      "isBasicLand": false
+    },
     "0faed496072e8f0d88b1268acb7070b2e2fc5ef0984b6a2433d7dc2155032f3c": {
       "oracleId": "380a1fbf-68bc-4456-9a67-f01c0174944c",
       "scryfallId": "140457ff-ee7d-48ec-8b91-ef5c2cc1ed74",
@@ -8937,6 +9037,46 @@
       "loyalty": null,
       "defense": null,
       "keywords": [],
+      "layout": "normal",
+      "commanderLegality": "legal",
+      "isBasicLand": false
+    },
+    "116caf37d38d7ba9cbf1d01bb3f82248763c30ada0a2b00b9af38173afd67cda": {
+      "oracleId": "8dedb9a7-0afa-4dff-b124-2344c170f11a",
+      "scryfallId": "c9f1fc97-00c0-492b-a4a3-b179afc2f95d",
+      "name": "Abaddon the Despoiler",
+      "manaCost": "{2}{U}{B}{R}",
+      "cmc": 5,
+      "colors": [
+        "B",
+        "R",
+        "U"
+      ],
+      "colorIdentity": [
+        "B",
+        "R",
+        "U"
+      ],
+      "typeLine": "Legendary Creature — Astartes Warrior",
+      "supertypes": [
+        "Legendary"
+      ],
+      "types": [
+        "Creature"
+      ],
+      "subtypes": [
+        "Astartes",
+        "Warrior"
+      ],
+      "oracleText": "Trample\nMark of Chaos Ascendant — During your turn, spells you cast from your hand with mana value X or less have cascade, where X is the total amount of life your opponents have lost this turn.",
+      "power": "5",
+      "toughness": "5",
+      "loyalty": null,
+      "defense": null,
+      "keywords": [
+        "Mark of Chaos Ascendant",
+        "Trample"
+      ],
       "layout": "normal",
       "commanderLegality": "legal",
       "isBasicLand": false
@@ -12137,6 +12277,30 @@
       ],
       "subtypes": [],
       "oracleText": "You may sacrifice a Food. If you do, target creature gets +4/+4 until end of turn. Otherwise, that creature gets +2/+2 until end of turn.",
+      "power": null,
+      "toughness": null,
+      "loyalty": null,
+      "defense": null,
+      "keywords": [],
+      "layout": "normal",
+      "commanderLegality": "legal",
+      "isBasicLand": false
+    },
+    "1b75c3a8c604693384357d7f5a0c2a497b96fe8b94a8c9cbf67d39117cd5f208": {
+      "oracleId": "69d994f2-b8f6-425f-9655-977c2144d40c",
+      "scryfallId": "316caa4e-a53a-460b-978c-5f0fba7bc549",
+      "name": "Trinisphere",
+      "manaCost": "{3}",
+      "cmc": 3,
+      "colors": [],
+      "colorIdentity": [],
+      "typeLine": "Artifact",
+      "supertypes": [],
+      "types": [
+        "Artifact"
+      ],
+      "subtypes": [],
+      "oracleText": "As long as this artifact is untapped, each spell that would cost less than three mana to cast costs three mana to cast. (Additional mana in the cost may be paid with any color of mana or colorless mana. For example, a spell that would cost {1}{B} to cast costs {2}{B} to cast instead.)",
       "power": null,
       "toughness": null,
       "loyalty": null,
@@ -17052,6 +17216,36 @@
       "commanderLegality": "legal",
       "isBasicLand": false
     },
+    "2a95b08440b7111035a227430cf1538994a3f0f97cfd4e6d4abb882407fedd9e": {
+      "oracleId": "ef1e2d3d-e977-4729-9430-eba6242e5dfe",
+      "scryfallId": "d633a188-f533-4d28-b3f0-a19f4d78cc40",
+      "name": "Rain of Riches",
+      "manaCost": "{3}{R}{R}",
+      "cmc": 5,
+      "colors": [
+        "R"
+      ],
+      "colorIdentity": [
+        "R"
+      ],
+      "typeLine": "Enchantment",
+      "supertypes": [],
+      "types": [
+        "Enchantment"
+      ],
+      "subtypes": [],
+      "oracleText": "When this enchantment enters, create two Treasure tokens.\nThe first spell you cast each turn that mana from a Treasure was spent to cast has cascade. (When you cast the spell, exile cards from the top of your library until you exile a nonland card that costs less. You may cast it without paying its mana cost. Put the exiled cards on the bottom in a random order.)",
+      "power": null,
+      "toughness": null,
+      "loyalty": null,
+      "defense": null,
+      "keywords": [
+        "Treasure"
+      ],
+      "layout": "normal",
+      "commanderLegality": "legal",
+      "isBasicLand": false
+    },
     "2a9f0691d6b84a5df0d54fb2f95fbd6ad65bb9833b374a59546fa2def782bc9e": {
       "oracleId": "0355249a-8e4e-41db-9cea-1b901faffbe6",
       "scryfallId": "62061e7c-cf19-4f03-b8fa-2bdba62d6b0b",
@@ -19241,6 +19435,40 @@
       "commanderLegality": "legal",
       "isBasicLand": false
     },
+    "312716370578e505bbcb0aff6344a4ec359ce93c0bd8e207238cfaa21622a06b": {
+      "oracleId": "d3564614-4463-4683-83f0-07561ab3431c",
+      "scryfallId": "4acaf396-f950-42da-85ab-149ffb31fee6",
+      "name": "Forsworn Paladin",
+      "manaCost": "{B}",
+      "cmc": 1,
+      "colors": [
+        "B"
+      ],
+      "colorIdentity": [
+        "B"
+      ],
+      "typeLine": "Creature — Human Knight",
+      "supertypes": [],
+      "types": [
+        "Creature"
+      ],
+      "subtypes": [
+        "Human",
+        "Knight"
+      ],
+      "oracleText": "Menace\n{1}{B}, {T}, Pay 1 life: Create a Treasure token.\n{2}{B}: Target creature gets +2/+0 until end of turn. If mana from a Treasure was spent to activate this ability, that creature also gains deathtouch until end of turn.",
+      "power": "1",
+      "toughness": "1",
+      "loyalty": null,
+      "defense": null,
+      "keywords": [
+        "Treasure",
+        "Menace"
+      ],
+      "layout": "normal",
+      "commanderLegality": "legal",
+      "isBasicLand": false
+    },
     "3132bab244930b3bfbe5b2848025283146fee56ae7ed7a5f09b7b31f772ccf26": {
       "oracleId": "dbf0ad03-ab31-49d2-89b1-05b45948a61f",
       "scryfallId": "9fe3af8c-109d-486c-aa34-3f023abda5b7",
@@ -19821,6 +20049,32 @@
       "keywords": [
         "Sneak"
       ],
+      "layout": "normal",
+      "commanderLegality": "legal",
+      "isBasicLand": false
+    },
+    "332559842888bf4e1ab7b1951363a7955d4a4b1403833eee2d7541c45a58c94f": {
+      "oracleId": "0d2fa39a-9cac-4a1f-bb1e-b6162e6d5169",
+      "scryfallId": "22bf056b-24bb-4f32-93af-088817f42ce8",
+      "name": "Lazotep Quarry",
+      "manaCost": null,
+      "cmc": 0,
+      "colors": [],
+      "colorIdentity": [],
+      "typeLine": "Land — Desert",
+      "supertypes": [],
+      "types": [
+        "Land"
+      ],
+      "subtypes": [
+        "Desert"
+      ],
+      "oracleText": "{T}: Add {C}.\n{T}, Sacrifice a creature: Add one mana of any color.\n{X}{2}, {T}, Sacrifice a Desert: Exile target creature card with mana value X from your graveyard. Create a token that's a copy of it, except it's a 4/4 black Zombie. Activate only as a sorcery.",
+      "power": null,
+      "toughness": null,
+      "loyalty": null,
+      "defense": null,
+      "keywords": [],
       "layout": "normal",
       "commanderLegality": "legal",
       "isBasicLand": false
@@ -27305,6 +27559,41 @@
       "oracleText": "Return up to one target permanent card from your graveyard to your hand.\nCreate a Clue token. (It's an artifact with \"{2}, Sacrifice this token: Draw a card.\")",
       "power": null,
       "toughness": null,
+      "loyalty": null,
+      "defense": null,
+      "keywords": [],
+      "layout": "normal",
+      "commanderLegality": "legal",
+      "isBasicLand": false
+    },
+    "4975805c6ba8a61142bb4e780ee32b512f34c9f5acfc18d99340d1c4447b0195": {
+      "oracleId": "d6cd4aa1-ff3a-4453-8735-e5ace5cbe386",
+      "scryfallId": "2ef42c3f-f22e-4e99-adb0-9e8f8d442347",
+      "name": "Baba Lysaga, Night Witch",
+      "manaCost": "{1}{B}{G}",
+      "cmc": 3,
+      "colors": [
+        "B",
+        "G"
+      ],
+      "colorIdentity": [
+        "B",
+        "G"
+      ],
+      "typeLine": "Legendary Creature — Human Warlock",
+      "supertypes": [
+        "Legendary"
+      ],
+      "types": [
+        "Creature"
+      ],
+      "subtypes": [
+        "Human",
+        "Warlock"
+      ],
+      "oracleText": "{T}, Sacrifice up to three permanents: If there were three or more card types among the sacrificed permanents, each opponent loses 3 life, you gain 3 life, and you draw three cards.",
+      "power": "3",
+      "toughness": "3",
       "loyalty": null,
       "defense": null,
       "keywords": [],
@@ -51399,6 +51688,43 @@
       "commanderLegality": "legal",
       "isBasicLand": false
     },
+    "94254c3490eccc572cf291716a18e4e6b37c6dac602638107463cceaab63c92b": {
+      "oracleId": "add020f8-a6ae-4ce1-8d4e-f48f3fd14767",
+      "scryfallId": "5815fe6e-e26b-4918-a090-55d6442722c1",
+      "name": "Osgir, the Reconstructor",
+      "manaCost": "{2}{R}{W}",
+      "cmc": 4,
+      "colors": [
+        "R",
+        "W"
+      ],
+      "colorIdentity": [
+        "R",
+        "W"
+      ],
+      "typeLine": "Legendary Creature — Giant Artificer",
+      "supertypes": [
+        "Legendary"
+      ],
+      "types": [
+        "Creature"
+      ],
+      "subtypes": [
+        "Giant",
+        "Artificer"
+      ],
+      "oracleText": "Vigilance\n{1}, Sacrifice an artifact: Target creature you control gets +2/+0 until end of turn.\n{X}, {T}, Exile an artifact card with mana value X from your graveyard: Create two tokens that are copies of the exiled card. Activate only as a sorcery.",
+      "power": "4",
+      "toughness": "4",
+      "loyalty": null,
+      "defense": null,
+      "keywords": [
+        "Vigilance"
+      ],
+      "layout": "normal",
+      "commanderLegality": "legal",
+      "isBasicLand": false
+    },
     "94255beace801d927749466e73772a71c78e46107fad14fd21251b86961346e8": {
       "oracleId": "b368121b-9984-4a01-8d35-d1e4a8a87539",
       "scryfallId": "7fc9a10b-c9f9-4129-a671-ced0917ce78b",
@@ -64116,6 +64442,39 @@
       "commanderLegality": "legal",
       "isBasicLand": false
     },
+    "bb9d07c641188e015aae2265145ba74041fdb3afa23f887cf3f028f2a05bf5e6": {
+      "oracleId": "8a446307-d9ff-4854-90e6-9cdff5b77aa6",
+      "scryfallId": "6e346481-c01c-4a93-876e-1130c5edd970",
+      "name": "Dark Apostle",
+      "manaCost": "{3}{R}",
+      "cmc": 4,
+      "colors": [
+        "R"
+      ],
+      "colorIdentity": [
+        "R"
+      ],
+      "typeLine": "Creature — Astartes Warlock",
+      "supertypes": [],
+      "types": [
+        "Creature"
+      ],
+      "subtypes": [
+        "Astartes",
+        "Warlock"
+      ],
+      "oracleText": "Gift of Chaos — {3}, {T}: The next noncreature spell you cast this turn has cascade. (When you cast that spell, exile cards from the top of your library until you exile a nonland card that costs less. You may cast it without paying its mana cost. Put the exiled cards on the bottom in a random order.)",
+      "power": "3",
+      "toughness": "3",
+      "loyalty": null,
+      "defense": null,
+      "keywords": [
+        "Gift of Chaos"
+      ],
+      "layout": "normal",
+      "commanderLegality": "legal",
+      "isBasicLand": false
+    },
     "bb9de66a2c82d0538cab56c7ab4042f44bbf9fd9e4c720d9da9a594d9c1e2b19": {
       "oracleId": "9f6ea9fe-eee5-4dca-a34e-c66d3e218716",
       "scryfallId": "6b48dc56-667c-4fde-8175-952463e233cc",
@@ -66479,6 +66838,37 @@
       "oracleText": "{T}: Add {C}.\n{T}: Add {R}. Spend this mana only to cast a creature spell.\n{R}, {T}: Target Lizard, Mouse, Otter, or Raccoon you control gets +1/+0 and gains haste until end of turn. Activate only as a sorcery.",
       "power": null,
       "toughness": null,
+      "loyalty": null,
+      "defense": null,
+      "keywords": [],
+      "layout": "normal",
+      "commanderLegality": "legal",
+      "isBasicLand": false
+    },
+    "c139e5665dfa83c3a130a17e0e014dcb3ed4ce96160df0b196274df7796d216e": {
+      "oracleId": "46ce3698-e4e6-44e9-8b99-2b12a703e91e",
+      "scryfallId": "8cf33d80-0704-4dc4-8e8d-1dcbcbc35add",
+      "name": "Keen-Eyed Curator",
+      "manaCost": "{G}{G}",
+      "cmc": 2,
+      "colors": [
+        "G"
+      ],
+      "colorIdentity": [
+        "G"
+      ],
+      "typeLine": "Creature — Raccoon Scout",
+      "supertypes": [],
+      "types": [
+        "Creature"
+      ],
+      "subtypes": [
+        "Raccoon",
+        "Scout"
+      ],
+      "oracleText": "As long as there are four or more card types among cards exiled with this creature, it gets +4/+4 and has trample.\n{1}: Exile target card from a graveyard.",
+      "power": "3",
+      "toughness": "3",
       "loyalty": null,
       "defense": null,
       "keywords": [],
@@ -71164,6 +71554,34 @@
       "keywords": [
         "Firebending"
       ],
+      "layout": "normal",
+      "commanderLegality": "legal",
+      "isBasicLand": false
+    },
+    "cff2616afe6cb8544401b2ce9dcffd64086ee6e7672fc5ff4b0fccf789f6562f": {
+      "oracleId": "550b8bee-1773-427b-b300-aaceff243e11",
+      "scryfallId": "0d3ee29d-b374-471d-80c3-bcad7a4226e6",
+      "name": "Retribution of the Ancients",
+      "manaCost": "{B}",
+      "cmc": 1,
+      "colors": [
+        "B"
+      ],
+      "colorIdentity": [
+        "B"
+      ],
+      "typeLine": "Enchantment",
+      "supertypes": [],
+      "types": [
+        "Enchantment"
+      ],
+      "subtypes": [],
+      "oracleText": "{B}, Remove X +1/+1 counters from among creatures you control: Target creature gets -X/-X until end of turn.",
+      "power": null,
+      "toughness": null,
+      "loyalty": null,
+      "defense": null,
+      "keywords": [],
       "layout": "normal",
       "commanderLegality": "legal",
       "isBasicLand": false
@@ -80941,6 +81359,36 @@
       "commanderLegality": "legal",
       "isBasicLand": false
     },
+    "ecd540702f9e1d0241e90f61017b826c94a61eddd6078ba8779faa9dc147f201": {
+      "oracleId": "de8ccd32-f537-4a11-8dc4-e48836a0b139",
+      "scryfallId": "5616e0c7-1f1d-4716-95e5-773a8e3ae5e3",
+      "name": "Sidewinder Sliver",
+      "manaCost": "{W}",
+      "cmc": 1,
+      "colors": [
+        "W"
+      ],
+      "colorIdentity": [
+        "W"
+      ],
+      "typeLine": "Creature — Sliver",
+      "supertypes": [],
+      "types": [
+        "Creature"
+      ],
+      "subtypes": [
+        "Sliver"
+      ],
+      "oracleText": "All Sliver creatures have flanking. (Whenever a creature without flanking blocks a Sliver, the blocking creature gets -1/-1 until end of turn.)",
+      "power": "1",
+      "toughness": "1",
+      "loyalty": null,
+      "defense": null,
+      "keywords": [],
+      "layout": "normal",
+      "commanderLegality": "legal",
+      "isBasicLand": false
+    },
     "ecf4b14a1fe10b3a929c3966b53980acdaee35d3ec889342a7f0fe0b0335c8b3": {
       "oracleId": "b9538d53-480b-481a-abbf-83ab17e1a45b",
       "scryfallId": "63c5e1dd-2fe6-4734-8406-7bcdf17aa60c",
@@ -84304,6 +84752,30 @@
       "commanderLegality": "legal",
       "isBasicLand": false
     },
+    "f6742c98fddbb61248132cf7b93f56d693c39c5ea7b8daa1799dbabb3ae6c7c6": {
+      "oracleId": "648bd03d-247e-4d6f-87a9-12a67688cbf5",
+      "scryfallId": "dfaaa58d-89bb-4cb3-96a6-b480e6f6954e",
+      "name": "Scroll Rack",
+      "manaCost": "{2}",
+      "cmc": 2,
+      "colors": [],
+      "colorIdentity": [],
+      "typeLine": "Artifact",
+      "supertypes": [],
+      "types": [
+        "Artifact"
+      ],
+      "subtypes": [],
+      "oracleText": "{1}, {T}: Exile any number of cards from your hand face down. Put that many cards from the top of your library into your hand. Then look at the exiled cards and put them on top of your library in any order.",
+      "power": null,
+      "toughness": null,
+      "loyalty": null,
+      "defense": null,
+      "keywords": [],
+      "layout": "normal",
+      "commanderLegality": "legal",
+      "isBasicLand": false
+    },
     "f6c1706e1c9e4654ec809106a0ed6bd0dceab03ef1d01242d0e80bea2f05cbf0": {
       "oracleId": "9b8b5812-73bd-453e-bdff-aad1fafa9226",
       "scryfallId": "11f1d378-c78c-402a-ac46-2d32598c23e7",
@@ -86650,6 +87122,30 @@
       "keywords": [
         "Convoke"
       ],
+      "layout": "normal",
+      "commanderLegality": "legal",
+      "isBasicLand": false
+    },
+    "fc12621b235bdceaf7a9e440ffe1c815d1a05676a125beaff56a3d59c68a2189": {
+      "oracleId": "add46292-470e-47fa-a261-4884d02e65fe",
+      "scryfallId": "6affd9c6-f7ab-488e-85fa-2a3a48383414",
+      "name": "Horizon Stone",
+      "manaCost": "{5}",
+      "cmc": 5,
+      "colors": [],
+      "colorIdentity": [],
+      "typeLine": "Artifact",
+      "supertypes": [],
+      "types": [
+        "Artifact"
+      ],
+      "subtypes": [],
+      "oracleText": "If you would lose unspent mana, that mana becomes colorless instead.",
+      "power": null,
+      "toughness": null,
+      "loyalty": null,
+      "defense": null,
+      "keywords": [],
       "layout": "normal",
       "commanderLegality": "legal",
       "isBasicLand": false

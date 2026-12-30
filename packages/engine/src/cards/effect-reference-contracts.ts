@@ -313,6 +313,7 @@ export const EFFECT_REFERENCE_CONTRACTS = {
   playerToRightGainsControl: {},
   discardAnyNumberThenDraw: {},
   doubleUnspentMana: {},
+  swapHandCardsWithLibraryTop: {},
   revealAnyNumberFromHandThen: {},
   sacrificeAnyNumberThen: {},
   eachPlayerMayDiscardHandThenDraw: {},

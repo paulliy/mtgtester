@@ -213,6 +213,8 @@ export type Condition =
   | { kind: 'triggerObjectWasCast'; /** "if you cast it from your hand" */ fromZone?: 'hand' }
   /** "if there are four or more creature cards exiled with this artifact" (Negative Zone Portal). */
   | { kind: 'exiledWithSourceAtLeast'; cardType: string; n: number }
+  /** "there are four or more card types among cards exiled with this creature" (Keen-Eyed Curator). */
+  | { kind: 'cardTypesExiledWithSourceAtLeast'; n: number }
   | { kind: 'hadToAttackThisCombat' }
   /** The object that fired this trigger had to attack (currently, because it was goaded). */
   | { kind: 'triggerObjectHadToAttackThisCombat' }
@@ -553,6 +555,7 @@ export function isChoiceCondition(condition: Condition): boolean {
     case 'triggerObjectWasCast':
     case 'createdTokenThisTurn':
     case 'exiledWithSourceAtLeast':
+    case 'cardTypesExiledWithSourceAtLeast':
     case 'hadToAttackThisCombat':
     case 'triggerObjectHadToAttackThisCombat':
     case 'triggerObjectMatches':
@@ -1132,19 +1135,21 @@ export function evaluateCondition(
       return ctx.state.putCounterOnCreatureThisTurn?.includes(source.controllerId) === true;
     case 'createdTokenThisTurn':
       return ctx.state.createdTokenThisTurn?.[source.controllerId] === true;
-    case 'exiledWithSourceAtLeast': {
+    case 'exiledWithSourceAtLeast':
+    case 'cardTypesExiledWithSourceAtLeast': {
       // Only cards still in exile count: one that left is no longer "exiled with" it.
       const self = sourceState();
       const linked =
         self !== undefined && 'exiledWithIds' in self ? (self.exiledWithIds ?? []) : [];
-      const count = linked.filter((objectId: string) => {
+      const types = linked.flatMap((objectId: string) => {
         const card = ctx.state.exile.find((entry) => entry.id === objectId);
-        return (
-          card !== undefined &&
-          getDefByOracleId(ctx, card.oracleId, card.name).types.includes(condition.cardType)
-        );
-      }).length;
-      return count >= condition.n;
+        return card === undefined
+          ? []
+          : [getDefByOracleId(ctx, card.oracleId, card.name).types as readonly string[]];
+      });
+      return condition.kind === 'exiledWithSourceAtLeast'
+        ? types.filter((of) => of.includes(condition.cardType)).length >= condition.n
+        : new Set(types.flat()).size >= condition.n;
     }
     case 'sourceWasCast': {
       // A resolving spell knows where it was cast from; a copy of it wasn't cast (CR 707.10).

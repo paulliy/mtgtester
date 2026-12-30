@@ -713,7 +713,8 @@ function visit(value: unknown, path: string, issues: AuthoringIssue[], scope?: S
           : trigger.when === 'discardsCard'
             ? 'card'
             : trigger.subject?.kind !== 'permanent' &&
-                (trigger as { objectIsDamaged?: unknown }).objectIsDamaged !== true
+                (trigger as { objectIsDamaged?: unknown }).objectIsDamaged !== true &&
+                (trigger as { objectIsBlocker?: unknown }).objectIsBlocker !== true
               ? undefined
               : ['putIntoGraveyardFromAnywhere', 'leavesGraveyard'].includes(trigger.when ?? '')
                 ? 'card'
@@ -1852,6 +1853,20 @@ function nestedScope(
         : [];
   const costObject =
     key === 'ability' && takesOneObject(record['costs']) ? ['costObject' as const] : [];
+  // "If mana from a Treasure was spent to activate this ability" (Forsworn Paladin).
+  const mana: ScopeField[] =
+    key === 'ability' &&
+    Array.isArray(record['costs']) &&
+    record['costs'].some((cost) => (cost as { kind?: unknown } | null)?.kind === 'mana')
+      ? ['treasureManaSpent' as const]
+      : [];
+  // "Three or more card types among the sacrificed permanents" (Baba Lysaga).
+  if (
+    key === 'ability' &&
+    Array.isArray(record['costs']) &&
+    record['costs'].some((cost) => (cost as { kind?: unknown } | null)?.kind === 'sacrificeOther')
+  )
+    mana.push('sacrificedCardTypes');
   if (paysOneSacrifice(sacrificeCosts))
     return {
       ...(owningScope ?? { targets: [] }),
@@ -1861,10 +1876,14 @@ function nestedScope(
         'sacrificedManaValue',
         'sacrificedLegendary',
         ...costObject,
+        ...mana,
       ],
     };
   if (costObject.length > 0)
-    return { ...(owningScope ?? { targets: [] }), providedScopeFields: costObject };
+    return {
+      ...(owningScope ?? { targets: [] }),
+      providedScopeFields: [...costObject, ...mana],
+    };
   if (
     key === 'ability' &&
     Array.isArray(record['costs']) &&
@@ -1875,7 +1894,8 @@ function nestedScope(
         (cost as { capturePowerForStation?: unknown }).capturePowerForStation === true,
     )
   )
-    return { ...(owningScope ?? { targets: [] }), providedScopeFields: ['stationPower'] };
+    return { ...(owningScope ?? { targets: [] }), providedScopeFields: ['stationPower', ...mana] };
+  if (mana.length > 0) return { ...(owningScope ?? { targets: [] }), providedScopeFields: mana };
   // "That player" in a villainous choice is whoever faces it.
   if (key === 'options' && record['op'] === 'villainousChoice' && owningScope !== undefined)
     return { ...owningScope, eventPlayer: true };

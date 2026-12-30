@@ -804,9 +804,14 @@ function parseMoreConditions(clause: string, card: OracleCard): Condition | null
   )
     return { kind: 'enteredThisTurn' };
   {
-    const m = clause.match(/^there are (\w+) or more card types among cards in your graveyard$/);
+    const m = clause.match(
+      /^there are (\w+) or more card types among cards (?:in your graveyard|(exiled with (?:~|this \w+)))$/,
+    );
     const n = m === null ? null : parseAmount(m[1] as string);
-    if (n !== null) return atLeast({ kind: 'cardTypesInYourGraveyard' }, n);
+    if (n !== null)
+      return m?.[2] === undefined
+        ? atLeast({ kind: 'cardTypesInYourGraveyard' }, n)
+        : { kind: 'cardTypesExiledWithSourceAtLeast', n };
   }
   {
     const m = clause.match(/^creatures you control have total (power|toughness) (\w+) or greater$/);
