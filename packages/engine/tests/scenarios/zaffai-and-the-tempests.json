@@ -13,21 +13,13 @@
     {
       "id": "zaffai-free-spell",
       "title": "Zaffai and the Tempests: a free performance",
-      "clauses": [
-        1
-      ],
-      "instructions": [
-        "Cast Scenario Growth without paying its mana cost, with no lands."
-      ],
+      "clauses": [1],
+      "instructions": ["Cast Scenario Growth without paying its mana cost, with no lands."],
       "expectedOutcome": "You’re at 43 life.",
       "seats": {
         "P1": {
-          "hand": [
-            "Scenario Growth"
-          ],
-          "battlefield": [
-            "Zaffai and the Tempests"
-          ]
+          "hand": ["Scenario Growth"],
+          "battlefield": ["Zaffai and the Tempests"]
         }
       },
       "script": [

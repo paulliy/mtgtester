@@ -21,25 +21,14 @@
     {
       "id": "molecule-man-miracle",
       "title": "Molecule Man: a miracle for nothing",
-      "clauses": [
-        1
-      ],
-      "instructions": [
-        "Cast Scenario Insight, and cast the Scenario Giant you draw for {0}."
-      ],
+      "clauses": [1],
+      "instructions": ["Cast Scenario Insight, and cast the Scenario Giant you draw for {0}."],
       "expectedOutcome": "Scenario Giant is on the battlefield.",
       "seats": {
         "P1": {
-          "hand": [
-            "Scenario Insight"
-          ],
-          "battlefield": [
-            "Molecule Man",
-            "Island"
-          ],
-          "libraryTop": [
-            "Scenario Giant"
-          ]
+          "hand": ["Scenario Insight"],
+          "battlefield": ["Molecule Man", "Island"],
+          "libraryTop": ["Scenario Giant"]
         }
       },
       "script": [
@@ -61,9 +50,7 @@
           "zone": {
             "player": "P1",
             "zone": "battlefield",
-            "has": [
-              "Scenario Giant"
-            ]
+            "has": ["Scenario Giant"]
           }
         }
       ]

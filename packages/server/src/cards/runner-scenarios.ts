@@ -615,7 +615,16 @@ export const RUNNER_SCENARIO_FILES: ReadonlyArray<{ name: string; file: CardScen
   },
   {
     name: 'aminatou-veil-piercer.json',
-    file: scenarioFile('aminatou-veil-piercer.json', readFileSync(new URL('../../../../packages/engine/tests/scenarios/aminatou-veil-piercer.json', import.meta.url), 'utf8')),
+    file: scenarioFile(
+      'aminatou-veil-piercer.json',
+      readFileSync(
+        new URL(
+          '../../../../packages/engine/tests/scenarios/aminatou-veil-piercer.json',
+          import.meta.url,
+        ),
+        'utf8',
+      ),
+    ),
   },
   {
     name: 'amulet-of-vigor.json',
@@ -838,7 +847,13 @@ export const RUNNER_SCENARIO_FILES: ReadonlyArray<{ name: string; file: CardScen
   },
   {
     name: 'arcade-gannon.json',
-    file: scenarioFile('arcade-gannon.json', readFileSync(new URL('../../../../packages/engine/tests/scenarios/arcade-gannon.json', import.meta.url), 'utf8')),
+    file: scenarioFile(
+      'arcade-gannon.json',
+      readFileSync(
+        new URL('../../../../packages/engine/tests/scenarios/arcade-gannon.json', import.meta.url),
+        'utf8',
+      ),
+    ),
   },
   {
     name: 'arcane-epiphany.json',
@@ -5510,7 +5525,16 @@ export const RUNNER_SCENARIO_FILES: ReadonlyArray<{ name: string; file: CardScen
   },
   {
     name: 'falkenrath-gorger.json',
-    file: scenarioFile('falkenrath-gorger.json', readFileSync(new URL('../../../../packages/engine/tests/scenarios/falkenrath-gorger.json', import.meta.url), 'utf8')),
+    file: scenarioFile(
+      'falkenrath-gorger.json',
+      readFileSync(
+        new URL(
+          '../../../../packages/engine/tests/scenarios/falkenrath-gorger.json',
+          import.meta.url,
+        ),
+        'utf8',
+      ),
+    ),
   },
   {
     name: 'fanatic-of-rhonas.json',
@@ -7548,7 +7572,13 @@ export const RUNNER_SCENARIO_FILES: ReadonlyArray<{ name: string; file: CardScen
   },
   {
     name: 'homing-sliver.json',
-    file: scenarioFile('homing-sliver.json', readFileSync(new URL('../../../../packages/engine/tests/scenarios/homing-sliver.json', import.meta.url), 'utf8')),
+    file: scenarioFile(
+      'homing-sliver.json',
+      readFileSync(
+        new URL('../../../../packages/engine/tests/scenarios/homing-sliver.json', import.meta.url),
+        'utf8',
+      ),
+    ),
   },
   {
     name: 'hooded-hydra.json',
@@ -7667,7 +7697,16 @@ export const RUNNER_SCENARIO_FILES: ReadonlyArray<{ name: string; file: CardScen
   },
   {
     name: 'hunting-velociraptor.json',
-    file: scenarioFile('hunting-velociraptor.json', readFileSync(new URL('../../../../packages/engine/tests/scenarios/hunting-velociraptor.json', import.meta.url), 'utf8')),
+    file: scenarioFile(
+      'hunting-velociraptor.json',
+      readFileSync(
+        new URL(
+          '../../../../packages/engine/tests/scenarios/hunting-velociraptor.json',
+          import.meta.url,
+        ),
+        'utf8',
+      ),
+    ),
   },
   {
     name: 'hushwing-gryff.json',
@@ -9808,7 +9847,13 @@ export const RUNNER_SCENARIO_FILES: ReadonlyArray<{ name: string; file: CardScen
   },
   {
     name: 'molecule-man.json',
-    file: scenarioFile('molecule-man.json', readFileSync(new URL('../../../../packages/engine/tests/scenarios/molecule-man.json', import.meta.url), 'utf8')),
+    file: scenarioFile(
+      'molecule-man.json',
+      readFileSync(
+        new URL('../../../../packages/engine/tests/scenarios/molecule-man.json', import.meta.url),
+        'utf8',
+      ),
+    ),
   },
   {
     name: 'molt-tender.json',
@@ -13366,7 +13411,13 @@ export const RUNNER_SCENARIO_FILES: ReadonlyArray<{ name: string; file: CardScen
   },
   {
     name: 'serra-paragon.json',
-    file: scenarioFile('serra-paragon.json', readFileSync(new URL('../../../../packages/engine/tests/scenarios/serra-paragon.json', import.meta.url), 'utf8')),
+    file: scenarioFile(
+      'serra-paragon.json',
+      readFileSync(
+        new URL('../../../../packages/engine/tests/scenarios/serra-paragon.json', import.meta.url),
+        'utf8',
+      ),
+    ),
   },
   {
     name: 'servant-of-the-stinger.json',
@@ -13733,11 +13784,29 @@ export const RUNNER_SCENARIO_FILES: ReadonlyArray<{ name: string; file: CardScen
   },
   {
     name: 'silverquill-lecturer.json',
-    file: scenarioFile('silverquill-lecturer.json', readFileSync(new URL('../../../../packages/engine/tests/scenarios/silverquill-lecturer.json', import.meta.url), 'utf8')),
+    file: scenarioFile(
+      'silverquill-lecturer.json',
+      readFileSync(
+        new URL(
+          '../../../../packages/engine/tests/scenarios/silverquill-lecturer.json',
+          import.meta.url,
+        ),
+        'utf8',
+      ),
+    ),
   },
   {
     name: 'silverquill-the-disputant.json',
-    file: scenarioFile('silverquill-the-disputant.json', readFileSync(new URL('../../../../packages/engine/tests/scenarios/silverquill-the-disputant.json', import.meta.url), 'utf8')),
+    file: scenarioFile(
+      'silverquill-the-disputant.json',
+      readFileSync(
+        new URL(
+          '../../../../packages/engine/tests/scenarios/silverquill-the-disputant.json',
+          import.meta.url,
+        ),
+        'utf8',
+      ),
+    ),
   },
   {
     name: 'simian-spirit-guide.json',
@@ -14950,7 +15019,16 @@ export const RUNNER_SCENARIO_FILES: ReadonlyArray<{ name: string; file: CardScen
   },
   {
     name: 'tannuk-steadfast-second.json',
-    file: scenarioFile('tannuk-steadfast-second.json', readFileSync(new URL('../../../../packages/engine/tests/scenarios/tannuk-steadfast-second.json', import.meta.url), 'utf8')),
+    file: scenarioFile(
+      'tannuk-steadfast-second.json',
+      readFileSync(
+        new URL(
+          '../../../../packages/engine/tests/scenarios/tannuk-steadfast-second.json',
+          import.meta.url,
+        ),
+        'utf8',
+      ),
+    ),
   },
   {
     name: 'tariel-reckoner-of-souls.json',
@@ -15229,7 +15307,16 @@ export const RUNNER_SCENARIO_FILES: ReadonlyArray<{ name: string; file: CardScen
   },
   {
     name: 'the-eighth-doctor.json',
-    file: scenarioFile('the-eighth-doctor.json', readFileSync(new URL('../../../../packages/engine/tests/scenarios/the-eighth-doctor.json', import.meta.url), 'utf8')),
+    file: scenarioFile(
+      'the-eighth-doctor.json',
+      readFileSync(
+        new URL(
+          '../../../../packages/engine/tests/scenarios/the-eighth-doctor.json',
+          import.meta.url,
+        ),
+        'utf8',
+      ),
+    ),
   },
   {
     name: 'the-eternity-elevator.json',
@@ -15556,7 +15643,16 @@ export const RUNNER_SCENARIO_FILES: ReadonlyArray<{ name: string; file: CardScen
   },
   {
     name: 'thrumming-stone.json',
-    file: scenarioFile('thrumming-stone.json', readFileSync(new URL('../../../../packages/engine/tests/scenarios/thrumming-stone.json', import.meta.url), 'utf8')),
+    file: scenarioFile(
+      'thrumming-stone.json',
+      readFileSync(
+        new URL(
+          '../../../../packages/engine/tests/scenarios/thrumming-stone.json',
+          import.meta.url,
+        ),
+        'utf8',
+      ),
+    ),
   },
   {
     name: 'thunderherd-migration.json',
@@ -17420,7 +17516,16 @@ export const RUNNER_SCENARIO_FILES: ReadonlyArray<{ name: string; file: CardScen
   },
   {
     name: 'zaffai-and-the-tempests.json',
-    file: scenarioFile('zaffai-and-the-tempests.json', readFileSync(new URL('../../../../packages/engine/tests/scenarios/zaffai-and-the-tempests.json', import.meta.url), 'utf8')),
+    file: scenarioFile(
+      'zaffai-and-the-tempests.json',
+      readFileSync(
+        new URL(
+          '../../../../packages/engine/tests/scenarios/zaffai-and-the-tempests.json',
+          import.meta.url,
+        ),
+        'utf8',
+      ),
+    ),
   },
   {
     name: 'zameck-guildmage.json',

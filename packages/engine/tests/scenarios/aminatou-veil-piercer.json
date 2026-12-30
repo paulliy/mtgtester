@@ -19,26 +19,16 @@
     {
       "id": "aminatou-miracle",
       "title": "Aminatou: an enchantment for {W}",
-      "clauses": [
-        2
-      ],
+      "clauses": [2],
       "instructions": [
         "Cast Scenario Insight, and cast the Scenario Banner you draw for its miracle cost."
       ],
       "expectedOutcome": "Scenario Banner is on the battlefield, so Aminatou is 3/5.",
       "seats": {
         "P1": {
-          "hand": [
-            "Scenario Insight"
-          ],
-          "battlefield": [
-            "Aminatou, Veil Piercer",
-            "Island",
-            "Plains"
-          ],
-          "libraryTop": [
-            "Scenario Banner"
-          ]
+          "hand": ["Scenario Insight"],
+          "battlefield": ["Aminatou, Veil Piercer", "Island", "Plains"],
+          "libraryTop": ["Scenario Banner"]
         }
       },
       "script": [
@@ -60,9 +50,7 @@
           "zone": {
             "player": "P1",
             "zone": "battlefield",
-            "has": [
-              "Scenario Banner"
-            ]
+            "has": ["Scenario Banner"]
           }
         },
         {
@@ -77,22 +65,15 @@
     {
       "id": "aminatou-surveil",
       "title": "Aminatou: look ahead",
-      "clauses": [
-        1
-      ],
+      "clauses": [1],
       "instructions": [
         "On your next upkeep, put Island into your graveyard and keep Swamp on top."
       ],
       "expectedOutcome": "Island is in your graveyard, and Swamp is still in your library.",
       "seats": {
         "P1": {
-          "battlefield": [
-            "Aminatou, Veil Piercer"
-          ],
-          "libraryTop": [
-            "Island",
-            "Swamp"
-          ]
+          "battlefield": ["Aminatou, Veil Piercer"],
+          "libraryTop": ["Island", "Swamp"]
         }
       },
       "script": [
@@ -110,18 +91,14 @@
           "zone": {
             "player": "P1",
             "zone": "graveyard",
-            "has": [
-              "Island"
-            ]
+            "has": ["Island"]
           }
         },
         {
           "zone": {
             "player": "P1",
             "zone": "library",
-            "has": [
-              "Swamp"
-            ]
+            "has": ["Swamp"]
           }
         }
       ],

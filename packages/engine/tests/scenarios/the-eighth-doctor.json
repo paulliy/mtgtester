@@ -19,20 +19,14 @@
     {
       "id": "the-eighth-doctor-historic",
       "title": "The Eighth Doctor: a relic from the past",
-      "clauses": [
-        1,
-        2
-      ],
+      "clauses": [1, 2],
       "instructions": [
         "Cast The Eighth Doctor, then cast the milled Scenario Relic and cast Scenario Smash on it."
       ],
       "expectedOutcome": "Scenario Relic is in exile, and the other milled cards are in your graveyard.",
       "seats": {
         "P1": {
-          "hand": [
-            "The Eighth Doctor",
-            "Scenario Smash"
-          ],
+          "hand": ["The Eighth Doctor", "Scenario Smash"],
           "battlefield": [
             "Plains",
             "Island",
@@ -44,11 +38,7 @@
             "Mountain",
             "Mountain"
           ],
-          "libraryTop": [
-            "Scenario Relic",
-            "Swamp",
-            "Forest"
-          ]
+          "libraryTop": ["Scenario Relic", "Swamp", "Forest"]
         }
       },
       "script": [
@@ -63,9 +53,7 @@
         {
           "player": "P1",
           "choose": "/^Cast Scenario Smash/",
-          "targets": [
-            "Scenario Relic"
-          ]
+          "targets": ["Scenario Relic"]
         }
       ],
       "expect": [
@@ -73,22 +61,15 @@
           "zone": {
             "player": "P1",
             "zone": "exile",
-            "has": [
-              "Scenario Relic"
-            ]
+            "has": ["Scenario Relic"]
           }
         },
         {
           "zone": {
             "player": "P1",
             "zone": "graveyard",
-            "has": [
-              "Swamp",
-              "Forest"
-            ],
-            "lacks": [
-              "Scenario Relic"
-            ]
+            "has": ["Swamp", "Forest"],
+            "lacks": ["Scenario Relic"]
           }
         }
       ]

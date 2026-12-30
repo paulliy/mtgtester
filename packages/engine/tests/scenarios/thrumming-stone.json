@@ -13,28 +13,16 @@
     {
       "id": "thrumming-stone-ripple",
       "title": "Thrumming Stone: one spell finds another",
-      "clauses": [
-        1
-      ],
+      "clauses": [1],
       "instructions": [
         "Cast Scenario Sprout, reveal four cards, and cast the second Scenario Sprout for free."
       ],
       "expectedOutcome": "You’re at 46 life, and the other revealed cards are still in your library.",
       "seats": {
         "P1": {
-          "hand": [
-            "Scenario Sprout"
-          ],
-          "battlefield": [
-            "Thrumming Stone",
-            "Forest"
-          ],
-          "libraryTop": [
-            "Island",
-            "Scenario Sprout",
-            "Swamp",
-            "Plains"
-          ]
+          "hand": ["Scenario Sprout"],
+          "battlefield": ["Thrumming Stone", "Forest"],
+          "libraryTop": ["Island", "Scenario Sprout", "Swamp", "Plains"]
         }
       },
       "script": [
@@ -70,14 +58,8 @@
           "zone": {
             "player": "P1",
             "zone": "library",
-            "has": [
-              "Island",
-              "Swamp",
-              "Plains"
-            ],
-            "lacks": [
-              "Scenario Sprout"
-            ]
+            "has": ["Island", "Swamp", "Plains"],
+            "lacks": ["Scenario Sprout"]
           }
         }
       ]

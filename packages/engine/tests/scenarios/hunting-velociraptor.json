@@ -23,33 +23,22 @@
     {
       "id": "hunting-velociraptor-prowl",
       "title": "Hunting Velociraptor: the pack arrives",
-      "clauses": [
-        2
-      ],
+      "clauses": [2],
       "instructions": [
         "Attack P2 with Hunting Velociraptor, then cast Scenario Dino for its prowl cost with three Mountains."
       ],
       "expectedOutcome": "P2 is at 37 life, and Scenario Dino is on the battlefield.",
       "seats": {
         "P1": {
-          "hand": [
-            "Scenario Dino"
-          ],
-          "battlefield": [
-            "Hunting Velociraptor",
-            "Mountain",
-            "Mountain",
-            "Mountain"
-          ]
+          "hand": ["Scenario Dino"],
+          "battlefield": ["Hunting Velociraptor", "Mountain", "Mountain", "Mountain"]
         }
       },
       "script": [
         {
           "player": "P1",
           "choose": "Declare attackers",
-          "targets": [
-            "P2"
-          ]
+          "targets": ["P2"]
         },
         {
           "player": "P1",
@@ -67,9 +56,7 @@
           "zone": {
             "player": "P1",
             "zone": "battlefield",
-            "has": [
-              "Scenario Dino"
-            ]
+            "has": ["Scenario Dino"]
           }
         }
       ],
@@ -81,39 +68,27 @@
     {
       "id": "hunting-velociraptor-first-strike",
       "title": "Hunting Velociraptor: first strike",
-      "clauses": [
-        1
-      ],
-      "instructions": [
-        "Attack P2 with Hunting Velociraptor. P2 blocks with Scenario Bear."
-      ],
+      "clauses": [1],
+      "instructions": ["Attack P2 with Hunting Velociraptor. P2 blocks with Scenario Bear."],
       "expectedOutcome": "Scenario Bear dies, and Hunting Velociraptor is undamaged.",
       "seats": {
         "P1": {
-          "battlefield": [
-            "Hunting Velociraptor"
-          ]
+          "battlefield": ["Hunting Velociraptor"]
         },
         "P2": {
-          "battlefield": [
-            "Scenario Bear"
-          ]
+          "battlefield": ["Scenario Bear"]
         }
       },
       "script": [
         {
           "player": "P1",
           "choose": "Declare attackers",
-          "targets": [
-            "P2"
-          ]
+          "targets": ["P2"]
         },
         {
           "player": "P2",
           "choose": "Declare blockers",
-          "targets": [
-            "Hunting Velociraptor"
-          ]
+          "targets": ["Hunting Velociraptor"]
         }
       ],
       "expect": [
@@ -121,18 +96,14 @@
           "zone": {
             "player": "P2",
             "zone": "graveyard",
-            "has": [
-              "Scenario Bear"
-            ]
+            "has": ["Scenario Bear"]
           }
         },
         {
           "zone": {
             "player": "P1",
             "zone": "battlefield",
-            "has": [
-              "Hunting Velociraptor"
-            ]
+            "has": ["Hunting Velociraptor"]
           }
         }
       ],

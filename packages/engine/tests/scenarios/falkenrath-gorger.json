@@ -21,28 +21,16 @@
     {
       "id": "falkenrath-gorger-madness",
       "title": "Falkenrath Gorger: a discarded Vampire returns",
-      "clauses": [
-        1
-      ],
+      "clauses": [1],
       "instructions": [
         "Cast Scenario Study, discard Scenario Vampire, and cast it for its madness cost."
       ],
       "expectedOutcome": "Scenario Vampire is on the battlefield.",
       "seats": {
         "P1": {
-          "hand": [
-            "Scenario Study",
-            "Scenario Vampire"
-          ],
-          "battlefield": [
-            "Falkenrath Gorger",
-            "Island",
-            "Swamp",
-            "Swamp"
-          ],
-          "libraryTop": [
-            "Plains"
-          ]
+          "hand": ["Scenario Study", "Scenario Vampire"],
+          "battlefield": ["Falkenrath Gorger", "Island", "Swamp", "Swamp"],
+          "libraryTop": ["Plains"]
         }
       },
       "script": [
@@ -64,18 +52,14 @@
           "zone": {
             "player": "P1",
             "zone": "battlefield",
-            "has": [
-              "Scenario Vampire"
-            ]
+            "has": ["Scenario Vampire"]
           }
         },
         {
           "zone": {
             "player": "P1",
             "zone": "graveyard",
-            "lacks": [
-              "Scenario Vampire"
-            ]
+            "lacks": ["Scenario Vampire"]
           }
         }
       ]

@@ -21,33 +21,22 @@
     {
       "id": "silverquill-the-disputant-casualty",
       "title": "Silverquill, the Disputant: make it count twice",
-      "clauses": [
-        2
-      ],
+      "clauses": [2],
       "instructions": [
         "Cast Scenario Cinder on P2, sacrificing Scenario Cub, and send the copy at P3."
       ],
       "expectedOutcome": "P2 and P3 are at 37 life, and Scenario Cub is in your graveyard.",
       "seats": {
         "P1": {
-          "hand": [
-            "Scenario Cinder"
-          ],
-          "battlefield": [
-            "Silverquill, the Disputant",
-            "Scenario Cub",
-            "Mountain",
-            "Mountain"
-          ]
+          "hand": ["Scenario Cinder"],
+          "battlefield": ["Silverquill, the Disputant", "Scenario Cub", "Mountain", "Mountain"]
         }
       },
       "script": [
         {
           "player": "P1",
           "choose": "/^Cast Scenario Cinder.*asualty/",
-          "targets": [
-            "P2"
-          ]
+          "targets": ["P2"]
         },
         {
           "player": "P1",
@@ -75,9 +64,7 @@
           "zone": {
             "player": "P1",
             "zone": "graveyard",
-            "has": [
-              "Scenario Cub"
-            ]
+            "has": ["Scenario Cub"]
           }
         }
       ]
@@ -85,32 +72,22 @@
     {
       "id": "silverquill-the-disputant-vigilance",
       "title": "Silverquill, the Disputant: attack and stay ready",
-      "clauses": [
-        1
-      ],
-      "instructions": [
-        "Attack P2 with Silverquill."
-      ],
+      "clauses": [1],
+      "instructions": ["Attack P2 with Silverquill."],
       "expectedOutcome": "P2 is at 36 life, and Silverquill is untapped.",
       "seats": {
         "P1": {
-          "battlefield": [
-            "Silverquill, the Disputant"
-          ]
+          "battlefield": ["Silverquill, the Disputant"]
         },
         "P2": {
-          "battlefield": [
-            "Scenario Cub"
-          ]
+          "battlefield": ["Scenario Cub"]
         }
       },
       "script": [
         {
           "player": "P1",
           "choose": "Declare attackers",
-          "targets": [
-            "P2"
-          ]
+          "targets": ["P2"]
         }
       ],
       "expect": [

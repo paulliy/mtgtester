@@ -15125,13 +15125,28 @@ export function coverageFlows(h: Helpers): Record<string, Flow> {
     'thrumming-stone-ripple': async (page) => {
       await castOnly(page, 'Scenario Sprout');
       await passStackUntil(page, page.getByRole('button', { name: /^Reveal/ }).first());
-      await page.getByRole('button', { name: /^Reveal/ }).first().click();
+      await page
+        .getByRole('button', { name: /^Reveal/ })
+        .first()
+        .click();
       await passStackUntil(page, cardChoice(page, 'Scenario Sprout', 'Cast for free'));
       await cardChoice(page, 'Scenario Sprout', 'Cast for free').click();
-      await passStackUntil(page, page.getByRole('button', { name: /Keep the current|Keep current order/ }).first());
-      await page.getByRole('button', { name: /Keep the current|Keep current order/ }).first().click();
-      await passStackUntil(page, page.getByRole('button', { name: /^Decline|Don.t reveal/ }).first());
-      await page.getByRole('button', { name: /^Decline|Don.t reveal/ }).first().click();
+      await passStackUntil(
+        page,
+        page.getByRole('button', { name: /Keep the current|Keep current order/ }).first(),
+      );
+      await page
+        .getByRole('button', { name: /Keep the current|Keep current order/ })
+        .first()
+        .click();
+      await passStackUntil(
+        page,
+        page.getByRole('button', { name: /^Decline|Don.t reveal/ }).first(),
+      );
+      await page
+        .getByRole('button', { name: /^Decline|Don.t reveal/ })
+        .first()
+        .click();
       await passStackUntil(page, life(page, 'P1').filter({ hasText: '46' }));
     },
     'silverquill-lecturer-demonstrate': async (page) => {
@@ -15150,7 +15165,10 @@ export function coverageFlows(h: Helpers): Record<string, Flow> {
       await passStackUntil(page, cardChoice(page, 'Scenario Cub', 'Sacrifice'));
       await cardChoice(page, 'Scenario Cub', 'Sacrifice').click();
       await passStackUntil(page, page.getByRole('button', { name: /^Target P3/ }).first());
-      await page.getByRole('button', { name: /^Target P3/ }).first().click();
+      await page
+        .getByRole('button', { name: /^Target P3/ })
+        .first()
+        .click();
       await passStackUntil(page, life(page, 'P2').filter({ hasText: '37' }));
       await passStackUntil(page, life(page, 'P3').filter({ hasText: '37' }));
       await passStackUntil(page, inZone(page, 'P1', 'Graveyard', 'Scenario Cub'));
@@ -15196,7 +15214,10 @@ export function coverageFlows(h: Helpers): Record<string, Flow> {
     'molecule-man-miracle': async (page) => {
       await castOnly(page, 'Scenario Insight');
       await passStackUntil(page, page.getByRole('button', { name: /^Reveal/ }).first());
-      await page.getByRole('button', { name: /^Reveal/ }).first().click();
+      await page
+        .getByRole('button', { name: /^Reveal/ })
+        .first()
+        .click();
       await passStackUntil(page, page.getByRole('button', { name: /^Cast/ }).first());
       await page.getByRole('button', { name: /^Cast/ }).first().click();
       await passStackUntil(page, permanent(page, 'P1', 'Scenario Giant'));
@@ -15204,7 +15225,10 @@ export function coverageFlows(h: Helpers): Record<string, Flow> {
     'aminatou-miracle': async (page) => {
       await castOnly(page, 'Scenario Insight');
       await passStackUntil(page, page.getByRole('button', { name: /^Reveal/ }).first());
-      await page.getByRole('button', { name: /^Reveal/ }).first().click();
+      await page
+        .getByRole('button', { name: /^Reveal/ })
+        .first()
+        .click();
       await passStackUntil(page, page.getByRole('button', { name: /^Cast/ }).first());
       await page.getByRole('button', { name: /^Cast/ }).first().click();
       await passStackUntil(page, permanent(page, 'P1', 'Scenario Banner'));
@@ -15254,7 +15278,10 @@ export function coverageFlows(h: Helpers): Record<string, Flow> {
       await activateOnly(page, 'Arcade Gannon');
       await passStackUntil(page, cardChoice(page, 'Scenario Pebble', 'Discard'));
       await cardChoice(page, 'Scenario Pebble', 'Discard').click();
-      await passStackUntil(page, permanent(page, 'P1', 'Arcade Gannon').locator('.counters').filter({ hasText: 'quest' }));
+      await passStackUntil(
+        page,
+        permanent(page, 'P1', 'Arcade Gannon').locator('.counters').filter({ hasText: 'quest' }),
+      );
       await castFromGraveyard(page, 'Scenario Pebble');
       await passStackUntil(page, permanent(page, 'P1', 'Scenario Pebble'));
     },

@@ -21,26 +21,14 @@
     {
       "id": "serra-paragon-cast",
       "title": "Serra Paragon: one more chance",
-      "clauses": [
-        2
-      ],
-      "instructions": [
-        "Cast Scenario Bear from your graveyard, then cast Scenario Raze on it."
-      ],
+      "clauses": [2],
+      "instructions": ["Cast Scenario Bear from your graveyard, then cast Scenario Raze on it."],
       "expectedOutcome": "Scenario Bear is in exile, and you’re at 42 life.",
       "seats": {
         "P1": {
-          "hand": [
-            "Scenario Raze"
-          ],
-          "battlefield": [
-            "Serra Paragon",
-            "Wastes",
-            "Swamp"
-          ],
-          "graveyard": [
-            "Scenario Bear"
-          ]
+          "hand": ["Scenario Raze"],
+          "battlefield": ["Serra Paragon", "Wastes", "Swamp"],
+          "graveyard": ["Scenario Bear"]
         }
       },
       "script": [
@@ -51,9 +39,7 @@
         {
           "player": "P1",
           "choose": "/^Cast Scenario Raze/",
-          "targets": [
-            "Scenario Bear"
-          ]
+          "targets": ["Scenario Bear"]
         }
       ],
       "expect": [
@@ -61,9 +47,7 @@
           "zone": {
             "player": "P1",
             "zone": "exile",
-            "has": [
-              "Scenario Bear"
-            ]
+            "has": ["Scenario Bear"]
           }
         },
         {
@@ -77,21 +61,13 @@
     {
       "id": "serra-paragon-land",
       "title": "Serra Paragon: replay a land",
-      "clauses": [
-        2
-      ],
-      "instructions": [
-        "Play Forest from your graveyard."
-      ],
+      "clauses": [2],
+      "instructions": ["Play Forest from your graveyard."],
       "expectedOutcome": "Forest is on the battlefield.",
       "seats": {
         "P1": {
-          "battlefield": [
-            "Serra Paragon"
-          ],
-          "graveyard": [
-            "Forest"
-          ]
+          "battlefield": ["Serra Paragon"],
+          "graveyard": ["Forest"]
         }
       },
       "script": [
@@ -105,9 +81,7 @@
           "zone": {
             "player": "P1",
             "zone": "battlefield",
-            "has": [
-              "Forest"
-            ]
+            "has": ["Forest"]
           }
         }
       ]
@@ -115,32 +89,22 @@
     {
       "id": "serra-paragon-flying",
       "title": "Serra Paragon: flying",
-      "clauses": [
-        1
-      ],
-      "instructions": [
-        "Attack P2 with Serra Paragon. Scenario Bear can’t block it."
-      ],
+      "clauses": [1],
+      "instructions": ["Attack P2 with Serra Paragon. Scenario Bear can’t block it."],
       "expectedOutcome": "P2 is at 37 life.",
       "seats": {
         "P1": {
-          "battlefield": [
-            "Serra Paragon"
-          ]
+          "battlefield": ["Serra Paragon"]
         },
         "P2": {
-          "battlefield": [
-            "Scenario Bear"
-          ]
+          "battlefield": ["Scenario Bear"]
         }
       },
       "script": [
         {
           "player": "P1",
           "choose": "Declare attackers",
-          "targets": [
-            "P2"
-          ]
+          "targets": ["P2"]
         }
       ],
       "expect": [

@@ -15,25 +15,13 @@
     {
       "id": "silverquill-lecturer-demonstrate",
       "title": "Silverquill Lecturer: show the class",
-      "clauses": [
-        1
-      ],
-      "instructions": [
-        "Cast Scenario Giant, copy it, and choose P2 to copy it too."
-      ],
+      "clauses": [1],
+      "instructions": ["Cast Scenario Giant, copy it, and choose P2 to copy it too."],
       "expectedOutcome": "You have two Scenario Giants, and P2 has one.",
       "seats": {
         "P1": {
-          "hand": [
-            "Scenario Giant"
-          ],
-          "battlefield": [
-            "Silverquill Lecturer",
-            "Forest",
-            "Forest",
-            "Forest",
-            "Forest"
-          ]
+          "hand": ["Scenario Giant"],
+          "battlefield": ["Silverquill Lecturer", "Forest", "Forest", "Forest", "Forest"]
         }
       },
       "script": [
@@ -55,28 +43,21 @@
           "zone": {
             "player": "P1",
             "zone": "battlefield",
-            "has": [
-              "Scenario Giant",
-              "Scenario Giant"
-            ]
+            "has": ["Scenario Giant", "Scenario Giant"]
           }
         },
         {
           "zone": {
             "player": "P2",
             "zone": "battlefield",
-            "has": [
-              "Scenario Giant"
-            ]
+            "has": ["Scenario Giant"]
           }
         },
         {
           "zone": {
             "player": "P3",
             "zone": "battlefield",
-            "lacks": [
-              "Scenario Giant"
-            ]
+            "lacks": ["Scenario Giant"]
           }
         }
       ]
