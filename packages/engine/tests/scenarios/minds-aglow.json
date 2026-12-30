@@ -1,0 +1,57 @@
+{
+  "schemaVersion": 1,
+  "card": "Minds Aglow",
+  "supportCards": [],
+  "scenarios": [
+    {
+      "id": "minds-aglow-everyone-pays",
+      "title": "Minds Aglow: the total paid",
+      "clauses": [1],
+      "instructions": ["Cast Minds Aglow. P1 pays {1} and P2 pays {2}."],
+      "expectedOutcome": "Every player draws three cards.",
+      "seats": {
+        "P1": {
+          "hand": ["Minds Aglow"],
+          "battlefield": ["Island", "Island"],
+          "libraryTop": ["Plains", "Swamp", "Forest", "Mountain"]
+        },
+        "P2": {
+          "battlefield": ["Mountain", "Mountain"],
+          "libraryTop": ["Plains", "Swamp", "Forest", "Mountain"]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/^Cast Minds Aglow/"
+        },
+        {
+          "player": "P1",
+          "choose": "Pay {1}"
+        },
+        {
+          "player": "P2",
+          "choose": "Pay {2}"
+        }
+      ],
+      "expect": [
+        {
+          "zone": {
+            "player": "P1",
+            "zone": "hand",
+            "has": ["Plains", "Swamp", "Forest"],
+            "lacks": ["Mountain"]
+          }
+        },
+        {
+          "zone": {
+            "player": "P2",
+            "zone": "hand",
+            "has": ["Plains", "Swamp", "Forest"],
+            "lacks": ["Mountain"]
+          }
+        }
+      ]
+    }
+  ]
+}

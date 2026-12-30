@@ -1,0 +1,66 @@
+{
+  "schemaVersion": 1,
+  "card": "Overmaster",
+  "supportCards": [
+    {
+      "name": "Scenario Salve",
+      "typeLine": "Sorcery",
+      "manaCost": "{1}",
+      "oracleText": "You gain 3 life."
+    },
+    {
+      "name": "Scenario Negate",
+      "typeLine": "Instant",
+      "manaCost": "{1}",
+      "oracleText": "Counter target spell."
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "overmaster-next-sorcery",
+      "title": "Overmaster: the next one can’t be countered",
+      "clauses": [1],
+      "instructions": [
+        "Cast Overmaster, then Scenario Salve. P2 tries to counter it with Scenario Negate."
+      ],
+      "expectedOutcome": "Scenario Salve resolves and P1 gains 3 life.",
+      "seats": {
+        "P1": {
+          "hand": ["Overmaster", "Scenario Salve"],
+          "battlefield": ["Mountain", "Mountain"]
+        },
+        "P2": {
+          "hand": ["Scenario Negate"],
+          "battlefield": ["Island"]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/^Cast Overmaster/"
+        },
+        {
+          "player": "P2",
+          "choose": "Pass priority"
+        },
+        {
+          "player": "P1",
+          "choose": "/^Cast Scenario Salve/"
+        },
+        {
+          "player": "P2",
+          "choose": "/^Cast Scenario Negate/",
+          "targets": ["Scenario Salve"]
+        }
+      ],
+      "expect": [
+        {
+          "life": {
+            "player": "P1",
+            "equals": 43
+          }
+        }
+      ]
+    }
+  ]
+}

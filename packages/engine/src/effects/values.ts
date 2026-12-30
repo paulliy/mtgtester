@@ -17,6 +17,7 @@ import {
   cardsInCountedZone,
   combined,
   halfOf,
+  powerOfTwo,
   lifeBelowStarting,
   type Value,
   type ValueScope,
@@ -185,7 +186,9 @@ export function evaluateValueIn(ctx: GameContext, value: Value, scope: ValueScop
         );
       return value.measure === 'cardTypes'
         ? new Set(discarded.flatMap((fact) => fact.types)).size
-        : Math.max(0, ...discarded.map((fact) => fact.manaValue));
+        : value.measure === 'ofType'
+          ? discarded.filter((fact) => fact.types.includes(value.type ?? '')).length
+          : Math.max(0, ...discarded.map((fact) => fact.manaValue));
     }
     case 'cardsDiscardedThisTurn':
       return (
@@ -193,6 +196,8 @@ export function evaluateValueIn(ctx: GameContext, value: Value, scope: ValueScop
       );
     case 'half':
       return halfOf(evaluateValueIn(ctx, value.of, scope), value.round, value.by);
+    case 'powerOfTwo':
+      return powerOfTwo(evaluateValueIn(ctx, value.of, scope));
     case 'cardTypesInAllGraveyards':
       return cardTypesInAllGraveyards(ctx);
     case 'countPermanents':
@@ -465,7 +470,8 @@ export function evaluateValueIn(ctx: GameContext, value: Value, scope: ValueScop
         (fact) =>
           (value.controlledByYou !== true || fact.controllerId === scope.controllerId) &&
           (value.nontoken !== true || !fact.token) &&
-          (value.creature !== true || fact.creature),
+          (value.creature !== true || fact.creature) &&
+          (value.died !== true || fact.replaced !== true),
       ).length;
     }
     case 'exiledThisWay': {

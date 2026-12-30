@@ -598,13 +598,13 @@ function visit(value: unknown, path: string, issues: AuthoringIssue[], scope?: S
           ]),
         };
       // A mass destroy records what it destroyed, for "for each creature destroyed this way".
-      if (effect['op'] === 'destroyEach' || effect['op'] === 'destroy')
+      if (['destroyEach', 'destroy', 'destroyEachChosen'].includes(String(effect['op'])))
         currentScope = {
           ...currentScope,
           scopeFields: new Set([...(currentScope.scopeFields ?? []), 'destroyedThisWay']),
         };
       // And a discard, for "among cards discarded this way".
-      if (effect['op'] === 'discard')
+      if (effect['op'] === 'discard' || effect['op'] === 'discardAtRandom')
         currentScope = {
           ...currentScope,
           scopeFields: new Set([...(currentScope.scopeFields ?? []), 'discardedThisWay']),
@@ -713,7 +713,8 @@ function visit(value: unknown, path: string, issues: AuthoringIssue[], scope?: S
           : trigger.when === 'discardsCard'
             ? 'card'
             : trigger.subject?.kind !== 'permanent' &&
-                (trigger as { objectIsDamaged?: unknown }).objectIsDamaged !== true
+                (trigger as { objectIsDamaged?: unknown }).objectIsDamaged !== true &&
+                (trigger as { objectIsOpposing?: unknown }).objectIsOpposing !== true
               ? undefined
               : ['putIntoGraveyardFromAnywhere', 'leavesGraveyard'].includes(trigger.when ?? '')
                 ? 'card'

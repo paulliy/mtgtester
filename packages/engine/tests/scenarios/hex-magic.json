@@ -1,0 +1,69 @@
+{
+  "schemaVersion": 1,
+  "card": "Hex Magic",
+  "supportCards": [
+    {
+      "name": "Scenario Salve",
+      "typeLine": "Sorcery",
+      "manaCost": "{1}",
+      "oracleText": "You gain 3 life."
+    },
+    {
+      "name": "Scenario Mend",
+      "typeLine": "Instant",
+      "manaCost": "{1}",
+      "oracleText": "You gain 1 life."
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "hex-magic-exile-the-hand",
+      "title": "Hex Magic: play what you exiled",
+      "clauses": [1],
+      "instructions": [
+        "Cast Hex Magic with Scenario Salve and Scenario Mend in hand, then cast Scenario Salve from exile."
+      ],
+      "expectedOutcome": "P1 draws two cards, and Scenario Salve gains 3 life.",
+      "seats": {
+        "P1": {
+          "hand": ["Hex Magic", "Scenario Salve", "Scenario Mend"],
+          "battlefield": ["Mountain", "Mountain", "Mountain", "Mountain"],
+          "libraryTop": ["Plains", "Swamp", "Forest"]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/^Cast Hex Magic/"
+        },
+        {
+          "player": "P1",
+          "choose": "/^Cast Scenario Salve/"
+        }
+      ],
+      "expect": [
+        {
+          "life": {
+            "player": "P1",
+            "equals": 43
+          }
+        },
+        {
+          "zone": {
+            "player": "P1",
+            "zone": "hand",
+            "has": ["Plains", "Swamp"],
+            "lacks": ["Forest"]
+          }
+        },
+        {
+          "zone": {
+            "player": "P1",
+            "zone": "exile",
+            "has": ["Scenario Mend"]
+          }
+        }
+      ]
+    }
+  ]
+}

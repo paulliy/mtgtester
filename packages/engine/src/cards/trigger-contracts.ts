@@ -236,6 +236,8 @@ export function validateTriggerHead(value: unknown, path: string, issues: Author
           'alone',
           'firstAttackThisTurn',
           'firstTapOnYourTurn',
+          'firstTimeThisTurn',
+          'objectIsOpposing',
           'attacksPlayer',
           'toOpponent',
           'counter',
@@ -501,6 +503,7 @@ export function validateTriggerHead(value: unknown, path: string, issues: Author
     for (const [field, expected, event] of [
       ['noncombat', true, 'dealtDamage'],
       ['objectIsDamaged', true, 'dealsCombatDamageToCreature'],
+      ['firstTimeThisTurn', true, 'countersPut'],
       ['toEnchantedPlayer', true, 'dealsCombatDamageToPlayer'],
       ['damagedBySourceThisTurn', true, 'dies'],
       ['cardFrom', 'library', 'putIntoGraveyardFromAnywhere'],

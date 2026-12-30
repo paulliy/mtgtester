@@ -1,0 +1,48 @@
+{
+  "schemaVersion": 1,
+  "card": "Kari Zev, Skyship Raider",
+  "supportCards": [],
+  "scenarios": [
+    {
+      "id": "kari-zev-skyship-raider-ragavan",
+      "title": "Kari Zev, Skyship Raider: Ragavan attacks, then leaves",
+      "clauses": [2],
+      "instructions": ["Attack P2 with Kari Zev. Ragavan attacks P2 too."],
+      "expectedOutcome": "Ragavan attacks too, so P2 loses 3 life. Ragavan is exiled at end of combat.",
+      "continue": {
+        "throughCombat": true
+      },
+      "seats": {
+        "P1": {
+          "battlefield": ["Kari Zev, Skyship Raider"]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "Declare attackers",
+          "targets": ["P2"]
+        },
+        {
+          "player": "P1",
+          "choose": "Attack P2"
+        }
+      ],
+      "expect": [
+        {
+          "life": {
+            "player": "P2",
+            "equals": 37
+          }
+        },
+        {
+          "zone": {
+            "player": "P1",
+            "zone": "battlefield",
+            "lacks": ["Ragavan"]
+          }
+        }
+      ]
+    }
+  ]
+}

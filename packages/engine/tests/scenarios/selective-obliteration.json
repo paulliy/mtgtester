@@ -1,0 +1,104 @@
+{
+  "schemaVersion": 1,
+  "card": "Selective Obliteration",
+  "supportCards": [
+    {
+      "name": "Scenario Red",
+      "typeLine": "Creature — Goblin",
+      "manaCost": "{R}",
+      "power": "2",
+      "toughness": "2"
+    },
+    {
+      "name": "Scenario Green",
+      "typeLine": "Creature — Elf",
+      "manaCost": "{G}",
+      "power": "2",
+      "toughness": "2"
+    },
+    {
+      "name": "Scenario Glass",
+      "typeLine": "Artifact",
+      "manaCost": "{2}",
+      "oracleText": "{T}: Add {C}."
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "selective-obliteration-chosen-color",
+      "title": "Selective Obliteration: the color each player chose",
+      "clauses": [1],
+      "instructions": ["Cast Selective Obliteration. P1 chooses green and P2 chooses red."],
+      "expectedOutcome": "P1's Scenario Red and P2's Scenario Green are exiled. Colorless permanents and those of the chosen color stay.",
+      "seats": {
+        "P1": {
+          "hand": ["Selective Obliteration"],
+          "battlefield": [
+            "Wastes",
+            "Wastes",
+            "Wastes",
+            "Wastes",
+            "Wastes",
+            "Scenario Red",
+            "Scenario Green"
+          ]
+        },
+        "P2": {
+          "battlefield": ["Scenario Red", "Scenario Green", "Scenario Glass"]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/^Cast Selective Obliteration/"
+        },
+        {
+          "player": "P1",
+          "choose": "Green"
+        },
+        {
+          "player": "P2",
+          "choose": "Red"
+        },
+        {
+          "player": "P3",
+          "choose": "White"
+        },
+        {
+          "player": "P4",
+          "choose": "White"
+        }
+      ],
+      "expect": [
+        {
+          "zone": {
+            "player": "P1",
+            "zone": "battlefield",
+            "has": ["Scenario Green"]
+          }
+        },
+        {
+          "zone": {
+            "player": "P1",
+            "zone": "exile",
+            "has": ["Scenario Red"]
+          }
+        },
+        {
+          "zone": {
+            "player": "P2",
+            "zone": "battlefield",
+            "has": ["Scenario Red", "Scenario Glass"]
+          }
+        },
+        {
+          "zone": {
+            "player": "P2",
+            "zone": "exile",
+            "has": ["Scenario Green"]
+          }
+        }
+      ]
+    }
+  ]
+}

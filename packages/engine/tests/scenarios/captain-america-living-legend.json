@@ -1,0 +1,52 @@
+{
+  "schemaVersion": 1,
+  "card": "Captain America, Living Legend",
+  "supportCards": [
+    {
+      "name": "Scenario Bear",
+      "typeLine": "Creature — Bear",
+      "manaCost": "{G}",
+      "power": "2",
+      "toughness": "2"
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "captain-america-living-legend-first-tap",
+      "title": "Captain America, Living Legend: untap after attacking",
+      "clauses": [2],
+      "instructions": ["Attack P2 with Scenario Bear."],
+      "expectedOutcome": "Scenario Bear untaps, because it's the first time it became tapped this turn.",
+      "continue": {
+        "throughCombat": true
+      },
+      "seats": {
+        "P1": {
+          "battlefield": ["Captain America, Living Legend", "Scenario Bear"]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "Declare attackers",
+          "targets": ["__no_attack__", "P2"]
+        }
+      ],
+      "expect": [
+        {
+          "tapped": {
+            "card": "Scenario Bear",
+            "player": "P1",
+            "equals": false
+          }
+        },
+        {
+          "life": {
+            "player": "P2",
+            "equals": 38
+          }
+        }
+      ]
+    }
+  ]
+}

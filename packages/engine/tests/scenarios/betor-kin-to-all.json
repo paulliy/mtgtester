@@ -1,0 +1,100 @@
+{
+  "schemaVersion": 1,
+  "card": "Betor, Kin to All",
+  "supportCards": [
+    {
+      "name": "Scenario Colossus",
+      "typeLine": "Creature — Giant",
+      "manaCost": "{5}{G}",
+      "power": "6",
+      "toughness": "6"
+    },
+    {
+      "name": "Scenario Rhino",
+      "typeLine": "Creature — Rhino",
+      "manaCost": "{4}",
+      "power": "6",
+      "toughness": "6",
+      "oracleText": "Trample"
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "betor-kin-to-all-all-three-steps",
+      "title": "Betor, Kin to All: 40 toughness in all",
+      "clauses": [2],
+      "instructions": [
+        "Attack P2 with one Scenario Colossus, then move to the end step. Your creatures have 43 toughness in all."
+      ],
+      "expectedOutcome": "P1 draws a card, the attacker untaps, and each opponent loses half their life, rounded up.",
+      "continue": {
+        "throughCombat": true,
+        "toPostcombatMain": true,
+        "toEndStep": true
+      },
+      "seats": {
+        "P1": {
+          "battlefield": [
+            "Betor, Kin to All",
+            "Scenario Rhino",
+            "Scenario Rhino",
+            "Scenario Rhino",
+            "Scenario Rhino",
+            "Scenario Rhino",
+            "Scenario Colossus"
+          ],
+          "libraryTop": ["Island"]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "Declare attackers",
+          "targets": [
+            "__no_attack__",
+            "__no_attack__",
+            "__no_attack__",
+            "__no_attack__",
+            "__no_attack__",
+            "__no_attack__",
+            "P2"
+          ]
+        }
+      ],
+      "expect": [
+        {
+          "zone": {
+            "player": "P1",
+            "zone": "hand",
+            "has": ["Island"]
+          }
+        },
+        {
+          "tapped": {
+            "card": "Scenario Colossus",
+            "player": "P1",
+            "equals": false
+          }
+        },
+        {
+          "life": {
+            "player": "P2",
+            "equals": 17
+          }
+        },
+        {
+          "life": {
+            "player": "P3",
+            "equals": 20
+          }
+        },
+        {
+          "life": {
+            "player": "P1",
+            "equals": 40
+          }
+        }
+      ]
+    }
+  ]
+}

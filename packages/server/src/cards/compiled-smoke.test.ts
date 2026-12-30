@@ -68,7 +68,7 @@ describe('the baseline card', () => {
   });
 
   it('does not exist for a spell whose only line is the unparsed one', () => {
-    const target = targetOf('Torment of Hailfire');
+    const target = targetOf('Demonic Consultation');
     expect(target.card.oracleText!.split('\n')).toHaveLength(1);
     expect(baselineCard(target)).toBeNull();
   });

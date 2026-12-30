@@ -1,0 +1,56 @@
+{
+  "schemaVersion": 1,
+  "card": "Shakedown Heavy",
+  "supportCards": [],
+  "scenarios": [
+    {
+      "id": "shakedown-heavy-they-let-you",
+      "title": "Shakedown Heavy: the defending player lets you draw",
+      "clauses": [2],
+      "instructions": ["Attack P2 with Shakedown Heavy. P2 lets you draw."],
+      "expectedOutcome": "P1 draws a card, Shakedown Heavy untaps and leaves combat, and P2 takes no damage.",
+      "continue": {
+        "throughCombat": true
+      },
+      "seats": {
+        "P1": {
+          "battlefield": ["Shakedown Heavy"],
+          "libraryTop": ["Island"]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "Declare attackers",
+          "targets": ["P2"]
+        },
+        {
+          "player": "P2",
+          "choose": "/draw a card/"
+        }
+      ],
+      "expect": [
+        {
+          "zone": {
+            "player": "P1",
+            "zone": "hand",
+            "has": ["Island"]
+          }
+        },
+        {
+          "tapped": {
+            "card": "Shakedown Heavy",
+            "player": "P1",
+            "equals": false
+          }
+        },
+        {
+          "life": {
+            "player": "P2",
+            "equals": 40
+          }
+        }
+      ]
+    }
+  ]
+}
