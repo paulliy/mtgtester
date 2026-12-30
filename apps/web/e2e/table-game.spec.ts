@@ -397,6 +397,13 @@ test('two people and two bots play a table game through to the post-game replay'
     await page.getByTestId('replay-back').click();
     await expect(turn).not.toHaveText(`Turn ${last}`);
     expect(Number((await turn.innerText()).replace('Turn ', ''))).toBeLessThan(last);
+    // A game with more turns than the ruler has room for: it scrolls to the turn on show.
+    await page.addStyleTag({ content: '.turn-ruler { width: 28px; }' });
+    await page.getByTestId('replay-forward').click();
+    await expect(turn).toHaveText(`Turn ${last}`);
+    await expect(
+      page.getByRole('button', { name: `Show turn ${last}`, exact: true }),
+    ).toBeInViewport({ ratio: 0.9 });
   }
 });
 
@@ -515,6 +522,10 @@ test('after a mulligan the hand screen waits for the others, and the host can un
     .evaluateAll((seats) => seats.map((seat) => Math.round(seat.getBoundingClientRect().top)));
   expect(seatTops.length).toBeGreaterThan(1);
   expect(new Set(seatTops).size).toBe(1);
+  // Everything else shares a second row: one clock, yours while you are asked, and the buttons.
+  await expect(first.getByTestId('my-clock')).toBeInViewport({ ratio: 1 });
+  await expect(first.getByTestId('waiting-on')).toBeHidden();
+  expect((await first.getByTestId('table-bar').boundingBox())!.height).toBeLessThan(100);
   // The host's "Stuck?" menu opens inside the screen, not off its left edge.
   if (hostFirst) {
     await first.getByTestId('stuck-menu').click();

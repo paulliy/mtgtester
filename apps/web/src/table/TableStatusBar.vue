@@ -160,7 +160,11 @@ const myFallback = computed(() => {
         }}</span>
       </li>
     </ul>
-    <span v-if="waitingOn" class="waiting" data-testid="waiting-on">
+    <span
+      v-if="waitingOn"
+      :class="['waiting', { me: waitingOn.seat === table.mySeat }]"
+      data-testid="waiting-on"
+    >
       <span class="pip" aria-hidden="true" />Waiting on {{ waitingOn.name }} —
       {{ formatClock(waitingOn.ms) }}
     </span>
@@ -171,7 +175,11 @@ const myFallback = computed(() => {
           : 'The AI service refused this server: the AI bots play on as built-in bots.'
       }}
     </span>
-    <span v-if="mine" :class="['mine', { running: mine.running }]" data-testid="my-clock">
+    <span
+      v-if="mine"
+      :class="['mine', { running: mine.running, idle: waitingOn && !mine.running }]"
+      data-testid="my-clock"
+    >
       Your time {{ formatClock(mine.remaining) }} · bank {{ formatClock(mine.bank) }}
     </span>
     <button
@@ -227,7 +235,7 @@ const myFallback = computed(() => {
       data-testid="abandon"
       @click="confirmingEnd = true"
     >
-      End the game
+      <span>End<span class="rest"> the game</span></span>
     </button>
     <ConfirmDialog
       v-if="confirmingEnd"
@@ -402,6 +410,24 @@ const myFallback = computed(() => {
     left: 1rem;
     max-width: none;
   }
+  /* The clock, "Stuck?" and "End" share one row under the seats. */
+  .table-bar {
+    column-gap: 0.5rem;
+  }
+  .waiting,
+  .mine {
+    font-size: 0.7rem;
+  }
+  .table-bar .dt-btn.small {
+    padding-inline: 0.6rem;
+  }
+  .rest {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+  }
 }
 /* A phone, either way up, or a small tablet on its side: the seats share one row and long names
    shorten, so the bar leaves the screen to the boards. Only a seat whose player is away still says
@@ -431,6 +457,12 @@ const myFallback = computed(() => {
   }
   .dot {
     flex-shrink: 0;
+  }
+  /* One clock at a time, so the bar keeps its height as turns pass: yours while the table waits on
+     you, otherwise the one it waits on. */
+  .waiting.me,
+  .mine.idle {
+    display: none;
   }
   .seat:not(.fallback) .badge {
     position: absolute;
