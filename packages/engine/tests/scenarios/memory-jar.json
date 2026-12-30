@@ -1,0 +1,67 @@
+{
+  "schemaVersion": 1,
+  "card": "Memory Jar",
+  "supportCards": [
+    {
+      "name": "Scenario Sprout",
+      "typeLine": "Sorcery",
+      "manaCost": "{G}",
+      "oracleText": "You gain 3 life."
+    },
+    {
+      "name": "Scenario Trinket",
+      "typeLine": "Artifact",
+      "manaCost": "{1}",
+      "oracleText": ""
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "memory-jar-returns-hands",
+      "title": "Memory Jar: borrow seven memories",
+      "clauses": [1],
+      "instructions": [
+        "Sacrifice Memory Jar with Scenario Trinket in your hand.",
+        "Go to the end step."
+      ],
+      "expectedOutcome": "You discard the seven cards you drew, and Scenario Trinket is back in your hand.",
+      "seats": {
+        "P1": {
+          "hand": ["Scenario Trinket"],
+          "battlefield": ["Memory Jar"]
+        },
+        "P2": {
+          "hand": ["Scenario Sprout"]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/^Memory Jar: /"
+        }
+      ],
+      "expect": [
+        {
+          "zone": {
+            "player": "P1",
+            "zone": "hand",
+            "has": ["Scenario Trinket"]
+          }
+        },
+        {
+          "zone": {
+            "player": "P2",
+            "zone": "hand",
+            "has": ["Scenario Sprout"]
+          }
+        }
+      ],
+      "continue": {
+        "throughPrecombatMains": 1
+      },
+      "end": {
+        "turn": 5
+      }
+    }
+  ]
+}

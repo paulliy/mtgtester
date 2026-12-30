@@ -1,0 +1,70 @@
+{
+  "schemaVersion": 1,
+  "card": "Radiant Lotus",
+  "supportCards": [
+    {
+      "name": "Scenario Trinket",
+      "typeLine": "Artifact",
+      "manaCost": "{1}",
+      "oracleText": ""
+    },
+    {
+      "name": "Scenario Trample",
+      "typeLine": "Sorcery",
+      "manaCost": "{G}{G}{G}",
+      "oracleText": "You gain 3 life."
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "radiant-lotus-mana",
+      "title": "Radiant Lotus: trade a trinket for three mana",
+      "clauses": [1],
+      "instructions": [
+        "Tap Radiant Lotus, sacrificing Scenario Trinket and targeting yourself.",
+        "Choose green, then cast Scenario Trample."
+      ],
+      "expectedOutcome": "You’re at 43 life, and Scenario Trinket is in your graveyard.",
+      "seats": {
+        "P1": {
+          "hand": ["Scenario Trample"],
+          "battlefield": ["Radiant Lotus", "Scenario Trinket"]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/^Radiant Lotus: .*X=1/",
+          "targets": ["P1"]
+        },
+        {
+          "player": "P1",
+          "choose": "/Scenario Trinket/"
+        },
+        {
+          "player": "P1",
+          "choose": "/\\{G\\}/"
+        },
+        {
+          "player": "P1",
+          "choose": "/^Cast Scenario Trample/"
+        }
+      ],
+      "expect": [
+        {
+          "life": {
+            "player": "P1",
+            "equals": 43
+          }
+        },
+        {
+          "zone": {
+            "player": "P1",
+            "zone": "graveyard",
+            "has": ["Scenario Trinket"]
+          }
+        }
+      ]
+    }
+  ]
+}

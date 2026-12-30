@@ -684,6 +684,16 @@ export function unlockRoomDoor(ctx: GameContext, perm: EnginePermanent, door: Ro
   return true;
 }
 
+/** Take a door's unlocked designation away (CR 709.5h). False when it was locked already. */
+export function lockRoomDoor(ctx: GameContext, perm: EnginePermanent, door: RoomDoor): boolean {
+  if (perm.unlockedDoors?.includes(door) !== true) return false;
+  perm.unlockedDoors = perm.unlockedDoors.filter((entry) => entry !== door);
+  const printed = getDefByOracleId(ctx, perm.oracleId, perm.name);
+  if (!perm.faceDown)
+    Object.assign(perm, roomFaceText(roomDefinition(printed, perm.unlockedDoors)));
+  return true;
+}
+
 /** How `makePermanent` orders its entering-counter replacements (CR 616.1). */
 export interface EnteringCounterChoice {
   totals?: Record<string, number>;
@@ -744,6 +754,9 @@ function addCountersFromOthers(
   // Guildmage).
   for (const { static: rule, sourceCardId, controllerId } of gatherRuleStatics(ctx)) {
     if (rule.kind !== 'additionalCountersOnEntry') continue;
+    // One granted to a permanent entering at the same time isn't there yet (CR 614.12).
+    if (sourceCardId === enteringCardId || ctx.enteringTogether?.has(sourceCardId) === true)
+      continue;
     if (!matches(rule.affects, { cardId: sourceCardId, controllerId })) continue;
     const amount = evaluateValueIn(ctx, rule.count, { ...valueScope, controllerId, sourceCardId });
     setCounterCount(counters, rule.counter, counterCount(counters, rule.counter) + amount);
@@ -1345,6 +1358,8 @@ type CopyExceptionOptions = {
 export interface ApplyCopyOptions extends CopyExceptionOptions {
   /** Reverted at cleanup instead of persisting (Living Energy's temporary clone). */
   untilEot?: boolean | undefined;
+  /** Reverted as this player's next turn begins (Shapesharer). */
+  untilNextTurnOf?: PlayerId | undefined;
 }
 
 const COPY_LAYER_FIELDS = [
@@ -1365,17 +1380,82 @@ const COPY_LAYER_FIELDS = [
   'copyRemoveSupertypes',
   'copyAddSupertypes',
   'copyNameOverride',
+  'copyUntilNextTurn',
+  'copyBeneath',
 ] as const satisfies readonly (keyof CopyLayer)[];
 
-/** Put back the lasting copy effect a now ended until-end-of-turn copy was applied over. */
-export function restoreCopyBeneath(ctx: GameContext, perm: EnginePermanent): void {
-  const beneath = perm.copyBeneath;
-  if (beneath === undefined) return;
+/** Put back the longer copy effect a now ended temporary one was applied over. */
+function restoreCopyBeneath(ctx: GameContext, perm: EnginePermanent, beneath: CopyLayer): void {
   for (const field of COPY_LAYER_FIELDS) if (beneath[field] === undefined) delete perm[field];
   Object.assign(perm, beneath);
   perm.timestamp = ctx.state.nextTimestamp++;
   perm.copyUntilEot = false;
-  delete perm.copyBeneath;
+}
+
+/** The copy effect on `perm` ends: what it was applied over is back, or its printed values. */
+export function endCopyEffect(ctx: GameContext, perm: EnginePermanent): void {
+  if (perm.copyBeneath !== undefined) {
+    restoreCopyBeneath(ctx, perm, perm.copyBeneath);
+    return;
+  }
+  const original = perm.copyOriginal;
+  if (original === undefined) return;
+  perm.oracleId = original.oracleId;
+  perm.name = original.name;
+  perm.typeLine = original.typeLine;
+  perm.oracleText = original.oracleText;
+  perm.manaCost = original.manaCost;
+  perm.power = original.power;
+  perm.toughness = original.toughness;
+  const def = ctx.defs.get(original.oracleId);
+  const face = perm.transformed ? def?.backFace : def;
+  if (face !== undefined) {
+    perm.name = face.name;
+    perm.typeLine = face.typeLine;
+    perm.power = face.power;
+    perm.toughness = face.toughness;
+    if (def?.backFace !== undefined) {
+      perm.oracleText = perm.transformed ? def.backFace.oracleText : def.backFace.frontOracleText;
+      perm.manaCost = (
+        perm.transformed ? def.backFace.manaCostText : def.backFace.frontManaCostText
+      ) as EnginePermanent['manaCost'];
+    }
+    if (face.cantBlock) perm.cantBlock = true;
+    else delete perm.cantBlock;
+    if (face.cantBeBlocked) perm.cantBeBlocked = true;
+    else delete perm.cantBeBlocked;
+  }
+  perm.timestamp = ctx.state.nextTimestamp++;
+  delete perm.copyOriginal;
+  delete perm.copyUntilEot;
+  delete perm.copyUntilNextTurn;
+  delete perm.copyImageFace;
+  delete perm.copyAddTypes;
+  delete perm.copyAddSubtypes;
+  delete perm.copyAddKeywords;
+  delete perm.copyAddTriggers;
+  delete perm.copyRemoveSupertypes;
+  delete perm.copyAddSupertypes;
+  delete perm.copyNameOverride;
+}
+
+/** Copy effects that last until `playerId`'s next turn end as that turn begins. */
+export function endCopiesUntilNextTurn(
+  ctx: GameContext,
+  perm: EnginePermanent,
+  playerId: PlayerId,
+): void {
+  const over = (layer: CopyLayer | EnginePermanent): boolean =>
+    layer.copyUntilNextTurn?.playerId === playerId &&
+    layer.copyUntilNextTurn.setTurn < ctx.state.turnNumber;
+  // One under a later copy effect ends too, so it isn't there when that one does.
+  let holder: CopyLayer | EnginePermanent = perm;
+  while (holder.copyBeneath !== undefined) {
+    if (!over(holder.copyBeneath)) holder = holder.copyBeneath;
+    else if (holder.copyBeneath.copyBeneath === undefined) delete holder.copyBeneath;
+    else holder.copyBeneath = holder.copyBeneath.copyBeneath;
+  }
+  if (over(perm)) endCopyEffect(ctx, perm);
 }
 
 /**
@@ -1463,7 +1543,9 @@ export function applyCopy(
 ): void {
   const copied = withCopyExceptions(copiableDefinition(ctx, target), opts);
   const imageFace = copyImageFace(ctx, target);
-  if (opts.untilEot !== true) delete perm.copyBeneath;
+  const lasts = opts.untilEot !== true && opts.untilNextTurnOf === undefined;
+  if (lasts) delete perm.copyBeneath;
+  // One that ends at this turn's cleanup is over before a new temporary one can be.
   else if (perm.copyOriginal !== undefined && perm.copyUntilEot !== true)
     perm.copyBeneath = Object.fromEntries(
       COPY_LAYER_FIELDS.flatMap((field) =>
@@ -1501,6 +1583,8 @@ export function applyCopy(
   else delete perm.copyNameOverride;
   perm.timestamp = ctx.state.nextTimestamp++;
   perm.copyUntilEot = opts.untilEot === true;
+  if (opts.untilNextTurnOf === undefined) delete perm.copyUntilNextTurn;
+  else perm.copyUntilNextTurn = { playerId: opts.untilNextTurnOf, setTurn: ctx.state.turnNumber };
 }
 
 /**
@@ -2049,7 +2133,9 @@ export function* moveObject(
     // One that may enter as a copy has its counters placed once that is decided, below.
     const mayEnterAsCopy = target.faceDown !== true && def.entersAsCopy !== undefined;
     const entryCounters =
-      target.faceDown === true || mayEnterAsCopy || def.devour === undefined
+      target.faceDown === true ||
+      mayEnterAsCopy ||
+      (def.devour === undefined && def.entersTakingCounters !== true)
         ? target.withCounters
         : withMoreCounters(
             target.withCounters,
@@ -2519,6 +2605,26 @@ function* sacrificesToEnter(
   return true;
 }
 
+/** Remove all counters from all permanents, and say how many there were (Thief of Blood). */
+function takeEveryCounter(ctx: GameContext): number {
+  let taken = 0;
+  for (const perm of ctx.state.battlefield) {
+    taken += Object.values(perm.counters).reduce((total, count) => total + count, 0);
+    removeEveryCounter(ctx, perm);
+  }
+  return taken;
+}
+
+export function removeEveryCounter(ctx: GameContext, permanent: EnginePermanent): void {
+  const time = counterCount(permanent.counters, 'time');
+  for (const [counter, count] of Object.entries(permanent.counters)) {
+    delete permanent.counters[counter];
+    if (count > 0) emit(ctx, 'removeCounter', { target: permanent.name, counter, count });
+  }
+  expireCounterBoundAttackRestrictions(permanent);
+  if (time > 0) queueVanishingSacrifice(ctx, permanent, time);
+}
+
 /**
  * Devour N (CR 702.82a): as this enters, its controller may sacrifice any number of creatures, and
  * it enters with N +1/+1 counters for each. Returns those counters. Copied characteristics are
@@ -2530,9 +2636,12 @@ export function* devoursAsItEnters(
   controllerId: PlayerId,
   copied?: CardDefinition,
 ): GameGen<Record<string, number>> {
-  const devour = (copied ?? ctx.defs.get(obj.oracleId))?.devour;
-  if (devour === undefined) return {};
+  const def = copied ?? ctx.defs.get(obj.oracleId);
+  const devour = def?.devour;
+  if (devour === undefined && def?.entersTakingCounters !== true) return {};
   if (copied === undefined && losesAbilitiesAsItEnters(ctx, obj, controllerId)) return {};
+  if (def?.entersTakingCounters === true) return { '+1/+1': takeEveryCounter(ctx) };
+  if (devour === undefined) return {};
   const able = ctx.state.battlefield.filter(
     (perm) =>
       perm.cardId !== obj.cardId &&
@@ -3826,7 +3935,11 @@ function* devouringTokenGroups(
 ): GameGen<TokenGroup[]> {
   const out: TokenGroup[] = [];
   for (const group of groups) {
-    if ((group.spec.devour ?? (group.spec as CopyTokenSpec).copyDefinition?.devour) === undefined) {
+    const copied = (group.spec as CopyTokenSpec).copyDefinition;
+    if (
+      (group.spec.devour ?? copied?.devour) === undefined &&
+      copied?.entersTakingCounters !== true
+    ) {
       out.push(group);
       continue;
     }
@@ -5170,6 +5283,14 @@ function queueObjectEventTriggers(
         }
         if ('forMana' in spec && spec.forMana === true && s.forMana !== true) return false;
         if ('noncombat' in spec && spec.noncombat === true && s.noncombat !== true) return false;
+        if ('opposingKeyword' in spec && spec.opposingKeyword !== undefined) {
+          const other = ctx.state.battlefield.find((perm) => perm.id === s.blockedObjectId);
+          if (
+            other === undefined ||
+            !computeCharacteristics(ctx, other).keywords.includes(spec.opposingKeyword)
+          )
+            return false;
+        }
         if ('blockerWithoutKeyword' in spec && spec.blockerWithoutKeyword !== undefined) {
           const blocker = ctx.state.battlefield.find((perm) => perm.id === s.blockedObjectId);
           if (
@@ -6258,6 +6379,7 @@ function bindCastSpell(ctx: GameContext, unbound: Ability, spell: EngineStackObj
           op: 'replicateCopies' as const,
           count: copyCount(effect),
           spell: snapshot,
+          ...(effect.perCommanderCast === true ? { perCommanderCast: true as const } : {}),
           ...(effect.by === undefined
             ? {}
             : {
@@ -6331,7 +6453,7 @@ export function queueKeywordCastTriggers(ctx: GameContext, spell: EngineStackObj
   // Replicate (CR 702.56a): "When you cast this spell, if a replicate cost was paid for it, copy
   // it for each time its replicate cost was paid."
   const replicated = spell.optionalCostCounts?.replicate ?? 0;
-  if (def.optionalAdditionalCost?.mechanic === 'replicate' && replicated > 0) {
+  if (replicated > 0) {
     ctx.state.pendingTriggers.push({
       controllerId: spell.controllerId,
       sourceCardId: spell.sourceCardId,

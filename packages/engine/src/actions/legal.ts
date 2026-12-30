@@ -25,6 +25,7 @@ import {
   mayCastWarped,
   casualtyCosts,
   casualtyLabel,
+  isProwlCost,
   withGrantedCasts,
 } from '../casting/permissions';
 import { legalTargetMenus, type TargetMenu } from '../targets/announcement';
@@ -130,6 +131,8 @@ import {
   preparedCopyHolder,
   activatesOnlyOnce,
   activationCostReductionFor,
+  isEquip,
+  type RuleStaticEntry,
   unblockedAttackersOf,
   lifeBudget,
   castMatchingSpellThisTurn,
@@ -246,12 +249,39 @@ export type PriorityActionPayload =
   /** Paying a locked Room door's mana cost to unlock it (CR 709.5e). */
   | { kind: 'unlockDoor'; objectId: ObjectId; door: RoomDoor };
 
-/** An equip ability (CR 702.6a), whichever creatures it may be attached to. */
-function isEquip(activated: ActivatedAbility): boolean {
-  return (
-    /(?:^|— )equip\b/i.test(activated.ability.description ?? '') &&
-    activated.ability.effects.some((effect) => effect.op === 'attachSelfTo')
+/**
+ * Each activated ability, an equip ability once for every price its targets give it ("Equip
+ * abilities you activate that target this creature cost {2} less", Dwarven Mauler): the options
+ * name their targets, so each one has the price of the creatures it offers.
+ */
+function pricedByEquipTarget(
+  ctx: GameContext,
+  playerId: PlayerId,
+  perm: EnginePermanent,
+  abilities: readonly ActivatedAbility[],
+  statics: readonly RuleStaticEntry[],
+): { index: number; activated: ActivatedAbility; equipTargets?: ObjectId[] }[] {
+  const discounted = statics.some(
+    (entry) => entry.static.kind === 'costReduction' && entry.static.equipTarget !== undefined,
   );
+  return [...abilities.entries()].flatMap(([index, activated]) => {
+    if (!discounted || !isEquip(activated.ability)) return [{ index, activated }];
+    const byPrice = new Map<string, ObjectId[]>();
+    for (const target of ctx.state.battlefield) {
+      const price = describeManaCost(
+        activationCostReductionFor(
+          ctx,
+          playerId,
+          perm,
+          activated,
+          statics,
+          target.id,
+        )(manaPortionOf(activated.costs)),
+      );
+      byPrice.set(price, [...(byPrice.get(price) ?? []), target.id]);
+    }
+    return [...byPrice.values()].map((equipTargets) => ({ index, activated, equipTargets }));
+  });
 }
 
 /** Cheap printed check for an ability any player may activate, before its characteristics are read. */
@@ -1711,7 +1741,7 @@ function priorityOptions(ctx: GameContext, player: EnginePlayerState): EngineAct
                   manaPortionOf([...spellAdditionalCosts, ...modeCosts]),
                 );
                 for (let i = 0; i < count; i++)
-                  prospective = addManaCosts(prospective, optional.cost);
+                  prospective = addManaCosts(prospective, withX(optional.cost, x));
                 if (
                   !jointlyPayable(
                     reduceBest(prospective, x),
@@ -1750,7 +1780,7 @@ function priorityOptions(ctx: GameContext, player: EnginePlayerState): EngineAct
               const optionalCosts: AbilityCost[] = [];
               if (optional !== undefined) {
                 for (let i = 0; i < optionalCostCount; i++) {
-                  optionalCosts.push({ kind: 'mana', cost: optional.cost });
+                  optionalCosts.push({ kind: 'mana', cost: withX(optional.cost, x) });
                 }
               }
               const additionalCosts = [
@@ -2059,10 +2089,20 @@ function priorityOptions(ctx: GameContext, player: EnginePlayerState): EngineAct
         obj.zone,
       );
       for (const permission of permissions) {
-        const free = totalPips(permission.cost) === 0;
+        const free = totalPips(permission.cost) === 0 && permission.costs.length === 0;
+        const [paid] = permission.costs;
+        const by =
+          paid?.kind === 'payLife'
+            ? `, paying ${paid.amount} life`
+            : paid === undefined
+              ? ''
+              : ', discarding a card that shares a color with it';
         offerCast(
           permission.cost,
-          altIndex === undefined ? spellAdditionalCosts : (face.spellAdditionalCosts ?? []),
+          [
+            ...(altIndex === undefined ? spellAdditionalCosts : (face.spellAdditionalCosts ?? [])),
+            ...permission.costs,
+          ],
           face,
           {
             alternativeCast: 'staticFree',
@@ -2070,7 +2110,7 @@ function priorityOptions(ctx: GameContext, player: EnginePlayerState): EngineAct
             ...(altIndex === undefined ? {} : { altIndex }),
           },
           `${altIndex === undefined ? '' : ` as ${face.name}`}${
-            free ? ' without paying its mana cost' : ' rather than paying its mana cost'
+            free ? ' without paying its mana cost' : ` rather than paying its mana cost${by}`
           }${permission.onceKey === undefined ? '' : ` (${permission.sourceName})`}`,
           0,
           flash || permission.asThoughFlash,
@@ -2138,6 +2178,26 @@ function priorityOptions(ctx: GameContext, player: EnginePlayerState): EngineAct
       // permission applies, and which permanent-type budget it spends, is judged on the bestowed
       // Aura enchantment spell, not the creature card (CR 601.3e, 702.103b).
       for (const [index, alt] of (def.alternativeCasts ?? []).entries()) {
+        if (alt.kind === 'nonMana' && isProwlCost(alt)) {
+          if (
+            alt.condition !== undefined &&
+            !evaluateCondition(conditionCtx(), alt.condition, {
+              cardId: obj.cardId,
+              controllerId: player.id,
+            })
+          )
+            continue;
+          const start = options.length;
+          offerCast(
+            alternativeManaCost(ctx, player.id, obj.cardId, alt),
+            [...spellAdditionalCosts, ...(alt.costs ?? [])],
+            def,
+            { alternativeCast: alt.kind, altIndex: index },
+            ' (prowl)',
+          );
+          applyZonePermission(start, permission, separatelyCastableFromTop);
+          continue;
+        }
         if (
           alt.kind !== 'bestow' &&
           alt.kind !== 'adventure' &&
@@ -2267,7 +2327,7 @@ function priorityOptions(ctx: GameContext, player: EnginePlayerState): EngineAct
         if (fromCommand && alt.from === 'hand') continue;
         if (
           fromGraveyard
-            ? alt.from !== 'graveyard'
+            ? alt.from !== 'graveyard' && !(ownGraveyardCast && isProwlCost(alt))
             : alt.from === 'graveyard' || alt.from === 'exile'
         )
           continue;
@@ -2530,7 +2590,13 @@ function priorityOptions(ctx: GameContext, player: EnginePlayerState): EngineAct
     const def = getDefByOracleId(ctx, perm.oracleId, perm.name);
     const activatedAbilities =
       computeCharacteristics(ctx, perm).activatedAbilities ?? def.activatedAbilities;
-    for (const [index, activated] of activatedAbilities.entries()) {
+    for (const { index, activated, equipTargets } of pricedByEquipTarget(
+      ctx,
+      player.id,
+      perm,
+      activatedAbilities,
+      ruleStatics,
+    )) {
       if (!own && activated.anyPlayer !== true) continue;
       // Its mana would be lost on a player whose costs are paid automatically.
       if (activated.manaAbility === true && player.manualMana !== true) continue;
@@ -2548,7 +2614,11 @@ function priorityOptions(ctx: GameContext, player: EnginePlayerState): EngineAct
       ) {
         continue;
       }
-      if (activated.timing === 'sorcery' && !sorcerySpeed && !(equipsAnytime && isEquip(activated)))
+      if (
+        activated.timing === 'sorcery' &&
+        !sorcerySpeed &&
+        !(equipsAnytime && isEquip(activated.ability))
+      )
         continue;
       if (activated.timing === 'yourTurn' && !isActive) continue;
       // CR 602.5f — "activate only once each turn", tracked on the permanent.
@@ -2591,7 +2661,14 @@ function priorityOptions(ctx: GameContext, player: EnginePlayerState): EngineAct
         kind: 'activateAbility',
         sourceOracleId: perm.oracleId,
       });
-      const reduceActivation = activationCostReductionFor(ctx, player.id, perm, activated);
+      const reduceActivation = activationCostReductionFor(
+        ctx,
+        player.id,
+        perm,
+        activated,
+        ruleStatics,
+        equipTargets?.[0],
+      );
       const baseManaCost = manaPortionOf(activated.costs);
       // CR 601.2f (via 602.2b): the reduction applies once X is part of the total.
       const reducedWithX = (x: number): ParsedManaCost => reduceActivation(withX(baseManaCost, x));
@@ -2661,9 +2738,11 @@ function priorityOptions(ctx: GameContext, player: EnginePlayerState): EngineAct
             undefined,
             perm.cardId,
           );
-          return isAttachAbility && perm.attachedTo !== null
-            ? targetOptions.filter((id) => id !== perm.attachedTo)
-            : targetOptions;
+          return targetOptions.filter(
+            (id) =>
+              !(isAttachAbility && id === perm.attachedTo) &&
+              (equipTargets === undefined || equipTargets.includes(id)),
+          );
         };
         // A modal ability's mode is announced as part of activating it, before its targets
         // (CR 602.2b, 700.2a) — one option per choosable mode, the same "the option menu is the

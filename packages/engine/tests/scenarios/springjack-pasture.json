@@ -1,0 +1,95 @@
+{
+  "schemaVersion": 1,
+  "card": "Springjack Pasture",
+  "supportCards": [
+    {
+      "name": "Scenario Trample",
+      "typeLine": "Sorcery",
+      "manaCost": "{G}{G}{G}",
+      "oracleText": "You gain 3 life."
+    },
+    {
+      "name": "Scenario Goat",
+      "typeLine": "Creature — Goat",
+      "manaCost": "{1}",
+      "oracleText": "",
+      "power": "0",
+      "toughness": "1"
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "springjack-pasture-goats",
+      "title": "Springjack Pasture: the herd pays",
+      "clauses": [3],
+      "instructions": [
+        "Sacrifice three Goats to Springjack Pasture and choose green.",
+        "Cast Scenario Trample with that mana."
+      ],
+      "expectedOutcome": "You gain 3 life from the Goats and 3 from the spell, so you’re at 46.",
+      "manualMana": ["P1"],
+      "seats": {
+        "P1": {
+          "hand": ["Scenario Trample"],
+          "battlefield": ["Springjack Pasture", "Scenario Goat", "Scenario Goat", "Scenario Goat"]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/^Springjack Pasture: .*X=3/"
+        },
+        {
+          "player": "P1",
+          "choose": "/\\{G\\}/"
+        },
+        {
+          "player": "P1",
+          "choose": "/^Cast Scenario Trample/"
+        }
+      ],
+      "expect": [
+        {
+          "life": {
+            "player": "P1",
+            "equals": 46
+          }
+        },
+        {
+          "zone": {
+            "player": "P1",
+            "zone": "graveyard",
+            "has": ["Scenario Goat", "Scenario Goat", "Scenario Goat"]
+          }
+        }
+      ]
+    },
+    {
+      "id": "springjack-pasture-makes-a-goat",
+      "title": "Springjack Pasture: raise a goat",
+      "clauses": [2],
+      "instructions": ["Pay {4} and tap Springjack Pasture."],
+      "expectedOutcome": "You have a Goat token.",
+      "seats": {
+        "P1": {
+          "battlefield": ["Springjack Pasture", "Wastes", "Wastes", "Wastes", "Wastes"]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/^Springjack Pasture: .*Goat/"
+        }
+      ],
+      "expect": [
+        {
+          "zone": {
+            "player": "P1",
+            "zone": "battlefield",
+            "has": ["Goat"]
+          }
+        }
+      ]
+    }
+  ]
+}

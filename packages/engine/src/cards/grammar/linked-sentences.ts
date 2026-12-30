@@ -54,6 +54,21 @@ const HIT_RE = new RegExp(
 const ALL_TO_GRAVEYARD_RE =
   /^, then puts? (?:those cards|all cards revealed this way) into (?:your|their) graveyard(?=\.|$)/i;
 
+/**
+ * "Put two +1/+1 counters on target creature and untap it. It gains hexproof until end of turn"
+ * (Scale Deflection): the untap as its own sentence, so "it gains" follows a list of instructions
+ * about one target.
+ */
+function splitUntapIt(line: string, fragments: Fragments): string {
+  const m = line.match(
+    /^(put [a-z]+ \+1\/\+1 counters? on target creature) and (untap it\. it gains )/i,
+  );
+  if (m === null) return line;
+  const merged = `${m[1] as string}. Untap it. It gains `;
+  fragments.push([merged, m[0]]);
+  return merged + line.slice(m[0].length);
+}
+
 type Fragments = [merged: string, printed: string][];
 
 function mergeRevealUntil(line: string, fragments: Fragments): string {
@@ -368,6 +383,7 @@ function mergeInsteadParagraph(text: string, fragments: Fragments): string {
 export function mergeLinkedSentences(text: string, fragments: Fragments): string {
   // In this order: a later merge may read a form an earlier one made.
   const merges = [
+    splitUntapIt,
     // First: "A. You may cast it. If you don't, B" is one instruction, not a general "if you don't".
     mergeBorrowedForms,
     mergeWhoCant,

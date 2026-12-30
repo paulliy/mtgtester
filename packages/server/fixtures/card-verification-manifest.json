@@ -52561,6 +52561,765 @@
       ],
       "gameplayAiScenarioIds": []
     },
+    "6227fb65-d7ef-4bc6-a076-9aa10941632c": {
+      "name": "Hatchery Sliver",
+      "oracleSha256": "0400bd17f3b5432af10b15e3200292e10971a03205c2f22f69e464ff18917a11",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "Replicate {1}{G} (When you cast this spell, copy it for each time you paid its replicate cost.)",
+          "implementation": ["interpreter: replicate {1}{G}"],
+          "engineTestIds": ["cards/hatchery-sliver.test.ts::hatchery-sliver-replicate"],
+          "viewerScenarioIds": ["hatchery-sliver-replicate"]
+        },
+        {
+          "oracleText": "Each Sliver spell you cast has replicate. The replicate cost is equal to its mana cost. (A copy of a permanent spell becomes a token.)",
+          "implementation": [
+            "interpreter: Sliver spells its controller casts have replicate for their mana cost"
+          ],
+          "engineTestIds": [
+            "cards/hatchery-sliver.test.ts::hatchery-sliver-gives-replicate",
+            "replicate-and-equip.test.ts::replicate-slivers-you-cast — Hatchery Sliver: other creatures, and opponents’ Slivers, have no replicate",
+            "replicate-and-equip.test.ts::replicate-declined — Hatchery Sliver: with no replicate paid there is one Sliver"
+          ],
+          "viewerScenarioIds": ["hatchery-sliver-gives-replicate"]
+        }
+      ],
+      "gameplayAiScenarioIds": []
+    },
+    "70538676-2ffb-4cad-827e-b55e81088678": {
+      "name": "Dwarven Mauler",
+      "oracleSha256": "e4e9d8804b758b39bbd4c7104ae8f542ac50c572a6c0c454a2f93d6e17e46dc7",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "Equip abilities you activate that target this creature cost {2} less to activate.",
+          "implementation": [
+            "engine: an equip ability’s cost is reduced for a target that matches"
+          ],
+          "engineTestIds": [
+            "cards/dwarven-mauler.test.ts::dwarven-mauler-cheap-equip",
+            "replicate-and-equip.test.ts::mauler-only-target — Dwarven Mauler: equipping another creature costs full price"
+          ],
+          "viewerScenarioIds": ["dwarven-mauler-cheap-equip"]
+        }
+      ],
+      "gameplayAiScenarioIds": []
+    },
+    "1a20e805-c80b-4710-917b-706d29ec395e": {
+      "name": "Hope of Ghirapur",
+      "oracleSha256": "356bdd6d9b1469168e2a48575a2958028d3268325ea8df2417de300acb4eb173",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "Flying",
+          "implementation": ["interpreter: flying"],
+          "engineTestIds": ["cards/hope-of-ghirapur.test.ts::hope-of-ghirapur-silence"],
+          "viewerScenarioIds": ["hope-of-ghirapur-silence"]
+        },
+        {
+          "oracleText": "Sacrifice Hope of Ghirapur: Until your next turn, target player who was dealt combat damage by Hope of Ghirapur this turn can't cast noncreature spells.",
+          "implementation": [
+            "block reader: a player it dealt combat damage to can’t cast noncreature spells until its controller’s next turn"
+          ],
+          "engineTestIds": [
+            "cards/hope-of-ghirapur.test.ts::hope-of-ghirapur-silence",
+            "replicate-and-equip.test.ts::hope-needs-damage — Hope of Ghirapur: a player it dealt no combat damage to can’t be targeted",
+            "replicate-and-equip.test.ts::hope-noncreature-only — Hope of Ghirapur: the target can’t cast a noncreature spell on their turn"
+          ],
+          "viewerScenarioIds": ["hope-of-ghirapur-silence"]
+        }
+      ],
+      "gameplayAiScenarioIds": []
+    },
+    "400c9fd8-c307-4b27-af6a-73e100717881": {
+      "name": "Shapesharer",
+      "oracleSha256": "b4efe5b1a558b5df97a90ac428cb12fe1304e8f66171dea162219bed76e91ffb",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "Changeling (This card is every creature type.)",
+          "implementation": ["interpreter: changeling"],
+          "engineTestIds": ["cards/shapesharer.test.ts::shapesharer-borrows-a-form"],
+          "viewerScenarioIds": ["shapesharer-borrows-a-form"]
+        },
+        {
+          "oracleText": "{2}{U}: Target Shapeshifter becomes a copy of target creature until your next turn.",
+          "implementation": [
+            "effect reader: a copy effect that ends as its controller’s next turn begins"
+          ],
+          "engineTestIds": [
+            "cards/shapesharer.test.ts::shapesharer-borrows-a-form",
+            "replicate-and-equip.test.ts::sharer-ends — Shapesharer: the copy ends as its controller’s next turn begins",
+            "replicate-and-equip.test.ts::sharer-shapeshifter — Shapesharer: only a Shapeshifter can become the copy"
+          ],
+          "viewerScenarioIds": ["shapesharer-borrows-a-form"]
+        }
+      ],
+      "gameplayAiScenarioIds": []
+    },
+    "307be184-176a-40a8-944c-48aa00cfdd29": {
+      "name": "Radiant Lotus",
+      "oracleSha256": "405f122a5700ebfa073ab0b5320c45b6de5c4c8b3a7260f216ecf5204019f725",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "{T}, Sacrifice one or more artifacts: Choose a color. Target player adds three mana of the chosen color for each artifact sacrificed this way. (Activate only as an instant.)",
+          "implementation": [
+            "block reader: three mana of one color for each artifact sacrificed, to a target player"
+          ],
+          "engineTestIds": [
+            "cards/radiant-lotus.test.ts::radiant-lotus-mana",
+            "replicate-and-equip.test.ts::lotus-itself — Radiant Lotus: it can sacrifice itself for three mana"
+          ],
+          "viewerScenarioIds": ["radiant-lotus-mana"]
+        }
+      ],
+      "gameplayAiScenarioIds": []
+    },
+    "12326d23-1fb5-4084-a23a-d6e2c90ea36c": {
+      "name": "Arena",
+      "oracleSha256": "6d1fa3620d863cc3b26a4f47fa645294bf93adab0c4ae6ae06e65ccfd2ee86fa",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "{3}, {T}: Tap target creature you control and target creature of an opponent's choice they control. Those creatures fight each other. (Each deals damage equal to its power to the other.)",
+          "implementation": [
+            "engine: an opponent its controller picks chooses the second target; both are tapped and fight"
+          ],
+          "engineTestIds": [
+            "cards/arena.test.ts::arena-opponent-picks",
+            "replicate-and-equip.test.ts::arena-fight — Arena: both creatures are tapped and deal damage to each other",
+            "replicate-and-equip.test.ts::arena-one-target-gone — Arena: with one creature gone the other is still tapped, and there is no fight"
+          ],
+          "viewerScenarioIds": ["arena-opponent-picks"]
+        }
+      ],
+      "gameplayAiScenarioIds": []
+    },
+    "e475c96f-6cf8-4139-92fd-f68ecaae4893": {
+      "name": "Dog Umbra",
+      "oracleSha256": "57f5f547b4c3693c18d5f5462e7e0f5d735d5dbfa69081f7d06d37d85118e936",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "Flash",
+          "implementation": ["interpreter: flash"],
+          "engineTestIds": ["cards/dog-umbra.test.ts::dog-umbra-holds-a-blocker"],
+          "viewerScenarioIds": ["dog-umbra-holds-a-blocker"]
+        },
+        {
+          "oracleText": "Enchant creature",
+          "implementation": ["interpreter: enchant creature"],
+          "engineTestIds": ["cards/dog-umbra.test.ts::dog-umbra-holds-a-blocker"],
+          "viewerScenarioIds": ["dog-umbra-holds-a-blocker"]
+        },
+        {
+          "oracleText": "As long as another player controls enchanted creature, it can't attack or block. Otherwise, this Aura has umbra armor. (If enchanted creature would be destroyed, instead remove all damage from it and destroy this Aura.)",
+          "implementation": [
+            "host statics: umbra armor while its controller controls the creature, and no attacking or blocking otherwise"
+          ],
+          "engineTestIds": [
+            "cards/dog-umbra.test.ts::dog-umbra-armor",
+            "cards/dog-umbra.test.ts::dog-umbra-holds-a-blocker",
+            "replicate-and-equip.test.ts::umbra-not-theirs — Dog Umbra: on another player’s creature it has no umbra armor",
+            "replicate-and-equip.test.ts::umbra-yours-attacks — Dog Umbra: your own creature can still attack"
+          ],
+          "viewerScenarioIds": ["dog-umbra-armor", "dog-umbra-holds-a-blocker"]
+        }
+      ],
+      "gameplayAiScenarioIds": []
+    },
+    "44600a74-9584-488b-a342-2fccd8fa7599": {
+      "name": "Aeve, Progenitor Ooze",
+      "oracleSha256": "869202b01ad0e5cf56255fb0c14cd5b2a494ad4afeac34f63ebfb73343855f25",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "Storm (When you cast this spell, copy it for each spell cast before it this turn. Copies become tokens.)",
+          "implementation": ["interpreter: storm"],
+          "engineTestIds": ["cards/aeve-progenitor-ooze.test.ts::aeve-storm-tokens"],
+          "viewerScenarioIds": ["aeve-storm-tokens"]
+        },
+        {
+          "oracleText": "Aeve isn't legendary if it's a token.",
+          "implementation": ["host statics: a token Aeve isn’t legendary"],
+          "engineTestIds": [
+            "cards/aeve-progenitor-ooze.test.ts::aeve-storm-tokens",
+            "replicate-and-equip.test.ts::aeve-counts-oozes — Aeve, Progenitor Ooze: a counter for each other Ooze, and none for other creatures",
+            "replicate-and-equip.test.ts::aeve-storm — Aeve, Progenitor Ooze: tokens aren’t legendary, so every storm copy stays"
+          ],
+          "viewerScenarioIds": ["aeve-storm-tokens"]
+        },
+        {
+          "oracleText": "Aeve enters with a +1/+1 counter on it for each other Ooze you control.",
+          "implementation": [
+            "interpreter: a +1/+1 counter for each other Ooze its controller controls"
+          ],
+          "engineTestIds": [
+            "cards/aeve-progenitor-ooze.test.ts::aeve-storm-tokens",
+            "replicate-and-equip.test.ts::aeve-counts-oozes — Aeve, Progenitor Ooze: a counter for each other Ooze, and none for other creatures",
+            "replicate-and-equip.test.ts::aeve-storm — Aeve, Progenitor Ooze: tokens aren’t legendary, so every storm copy stays"
+          ],
+          "viewerScenarioIds": ["aeve-storm-tokens"]
+        }
+      ],
+      "gameplayAiScenarioIds": []
+    },
+    "97d61346-bd53-4eb8-a920-6ae0382eb20d": {
+      "name": "Thief of Blood",
+      "oracleSha256": "110b864d8cee6914f901911f32015e2bdac66916cc1e38e6a748b5be08c1d6da",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "Flying",
+          "implementation": ["interpreter: flying"],
+          "engineTestIds": ["cards/thief-of-blood.test.ts::thief-of-blood-takes-counters"],
+          "viewerScenarioIds": ["thief-of-blood-takes-counters"]
+        },
+        {
+          "oracleText": "As this creature enters, remove all counters from all permanents. This creature enters with a +1/+1 counter on it for each counter removed this way.",
+          "implementation": ["engine: it takes every counter from every permanent as it enters"],
+          "engineTestIds": [
+            "cards/thief-of-blood.test.ts::thief-of-blood-takes-counters",
+            "replicate-and-equip.test.ts::thief-no-counters — Thief of Blood: with nothing to take it is 1/1"
+          ],
+          "viewerScenarioIds": ["thief-of-blood-takes-counters"]
+        }
+      ],
+      "gameplayAiScenarioIds": []
+    },
+    "13b4aeac-4530-4e09-a547-548b4884bb2f": {
+      "name": "The Lunar Whale",
+      "oracleSha256": "8f466dcbc76cd569ff12aaab380cb0302fd68cbd82db37773289962955360427",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "Flying",
+          "implementation": ["interpreter: flying"],
+          "engineTestIds": ["cards/the-lunar-whale.test.ts::the-lunar-whale-plays-the-top"],
+          "viewerScenarioIds": ["the-lunar-whale-plays-the-top"]
+        },
+        {
+          "oracleText": "You may look at the top card of your library any time.",
+          "implementation": [
+            "interpreter: its controller may look at the top card of their library"
+          ],
+          "engineTestIds": ["cards/the-lunar-whale.test.ts::the-lunar-whale-plays-the-top"],
+          "viewerScenarioIds": ["the-lunar-whale-plays-the-top"]
+        },
+        {
+          "oracleText": "As long as The Lunar Whale attacked this turn, you may play the top card of your library.",
+          "implementation": [
+            "interpreter: the top card may be played while it has attacked this turn"
+          ],
+          "engineTestIds": [
+            "cards/the-lunar-whale.test.ts::the-lunar-whale-plays-the-top",
+            "replicate-and-equip.test.ts::whale-needs-attack — The Lunar Whale: before it attacks, the top card can’t be played"
+          ],
+          "viewerScenarioIds": ["the-lunar-whale-plays-the-top"]
+        },
+        {
+          "oracleText": "Crew 1",
+          "implementation": ["interpreter: crew 1"],
+          "engineTestIds": ["cards/the-lunar-whale.test.ts::the-lunar-whale-plays-the-top"],
+          "viewerScenarioIds": ["the-lunar-whale-plays-the-top"]
+        }
+      ],
+      "gameplayAiScenarioIds": []
+    },
+    "abdc1c92-1434-47d3-abaa-debe047903b9": {
+      "name": "Cryptic Gateway",
+      "oracleSha256": "42a177707e0cbaa37df50b74961cad2950810cfe8fac55eb0f9d9241c4edd42b",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "Tap two untapped creatures you control: You may put a creature card from your hand that shares a creature type with each creature tapped this way onto the battlefield.",
+          "implementation": [
+            "block reader: a creature card sharing a type with each creature tapped for the cost"
+          ],
+          "engineTestIds": [
+            "cards/cryptic-gateway.test.ts::cryptic-gateway-shared-type",
+            "replicate-and-equip.test.ts::gateway-shares-with-each — Cryptic Gateway: sharing a type with only one of the two isn’t enough"
+          ],
+          "viewerScenarioIds": ["cryptic-gateway-shared-type"]
+        }
+      ],
+      "gameplayAiScenarioIds": []
+    },
+    "57f2858e-5793-41fc-9bbb-1fdd3b99fe79": {
+      "name": "Mirror Shield",
+      "oracleSha256": "c7be87e84a4bebd8054869ea30c5b83773dc82260c7b10f847c67992a1c752d8",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "Equipped creature gets +0/+2 and has hexproof and \"Whenever a creature with deathtouch blocks or becomes blocked by this creature, destroy that creature.\"",
+          "implementation": ["interpreter: +0/+2, hexproof and the quoted trigger"],
+          "engineTestIds": [
+            "cards/mirror-shield.test.ts::mirror-shield-against-deathtouch",
+            "replicate-and-equip.test.ts::shield-blocking — Mirror Shield: blocking a creature with deathtouch destroys it too",
+            "replicate-and-equip.test.ts::shield-needs-deathtouch — Mirror Shield: a blocker without deathtouch isn’t destroyed"
+          ],
+          "viewerScenarioIds": ["mirror-shield-against-deathtouch"]
+        },
+        {
+          "oracleText": "Equip {2} ({2}: Attach to target creature you control. Equip only as a sorcery.)",
+          "implementation": ["interpreter: equip {2}"],
+          "engineTestIds": ["cards/mirror-shield.test.ts::mirror-shield-equip"],
+          "viewerScenarioIds": ["mirror-shield-equip"]
+        }
+      ],
+      "gameplayAiScenarioIds": []
+    },
+    "23e6df25-90db-42a4-8658-e592e67be15e": {
+      "name": "Errant, Street Artist",
+      "oracleSha256": "5ecb1d8c5fd4276c81d7700a297f1a4bcf4af44a1d65913fa0cef1554c5b3fe2",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "Flash",
+          "implementation": ["interpreter: flash"],
+          "engineTestIds": ["cards/errant-street-artist.test.ts::errant-copies-a-copy"],
+          "viewerScenarioIds": ["errant-copies-a-copy"]
+        },
+        {
+          "oracleText": "Defender, haste",
+          "implementation": ["interpreter: defender, haste"],
+          "engineTestIds": ["cards/errant-street-artist.test.ts::errant-copies-a-copy"],
+          "viewerScenarioIds": ["errant-copies-a-copy"]
+        },
+        {
+          "oracleText": "{1}{U}, {T}: Copy target spell you control that wasn't cast. You may choose new targets for the copy.",
+          "implementation": ["block reader: copy a spell that wasn’t cast"],
+          "engineTestIds": [
+            "cards/errant-street-artist.test.ts::errant-copies-a-copy",
+            "replicate-and-equip.test.ts::errant-not-cast-spells — Errant, Street Artist: a spell that was cast can’t be targeted"
+          ],
+          "viewerScenarioIds": ["errant-copies-a-copy"]
+        }
+      ],
+      "gameplayAiScenarioIds": []
+    },
+    "88d0a394-79e2-42ac-9a37-1a7b78231941": {
+      "name": "Thunderclap Drake",
+      "oracleSha256": "f9e580c37315d52c8dcc4799735fff6ecb03e936d3efbe5ad9e81d55a7c2ca4c",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "Flying",
+          "implementation": ["interpreter: flying"],
+          "engineTestIds": ["cards/thunderclap-drake.test.ts::thunderclap-drake-discount"],
+          "viewerScenarioIds": ["thunderclap-drake-discount"]
+        },
+        {
+          "oracleText": "Instant and sorcery spells you cast cost {1} less to cast.",
+          "implementation": ["interpreter: instant and sorcery spells cost {1} less"],
+          "engineTestIds": ["cards/thunderclap-drake.test.ts::thunderclap-drake-discount"],
+          "viewerScenarioIds": ["thunderclap-drake-discount"]
+        },
+        {
+          "oracleText": "{2}{U}, Sacrifice this creature: When you next cast an instant or sorcery spell this turn, copy it for each time you've cast your commander from the command zone this game. You may choose new targets for the copies.",
+          "implementation": [
+            "copy reader: the next one is copied for each time its controller cast their commander"
+          ],
+          "engineTestIds": [
+            "cards/thunderclap-drake.test.ts::thunderclap-drake-commander-copies",
+            "replicate-and-equip.test.ts::drake-no-commander — Thunderclap Drake: with no commander cast there are no copies",
+            "replicate-and-equip.test.ts::drake-discount-kind — Thunderclap Drake: creature spells cost full price"
+          ],
+          "viewerScenarioIds": ["thunderclap-drake-commander-copies"]
+        }
+      ],
+      "gameplayAiScenarioIds": []
+    },
+    "973c49a1-8425-40b9-8bdc-2c2434222314": {
+      "name": "Sting, the Glinting Dagger",
+      "oracleSha256": "20f455aff293f405000250848405d5038fbe7b79d9f5f134820c5c166d8bab55",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "Equipped creature gets +1/+1 and has haste.",
+          "implementation": ["interpreter: +1/+1 and haste"],
+          "engineTestIds": ["cards/sting-the-glinting-dagger.test.ts::sting-against-goblins"],
+          "viewerScenarioIds": ["sting-against-goblins"]
+        },
+        {
+          "oracleText": "At the beginning of each combat, untap equipped creature.",
+          "implementation": [
+            "interpreter: untap equipped creature at the beginning of each combat"
+          ],
+          "engineTestIds": ["cards/sting-the-glinting-dagger.test.ts::sting-untaps-for-combat"],
+          "viewerScenarioIds": ["sting-untaps-for-combat"]
+        },
+        {
+          "oracleText": "Equipped creature has first strike as long as it's blocking or blocked by a Goblin or Orc.",
+          "implementation": ["host statics: first strike while fighting a Goblin or Orc"],
+          "engineTestIds": [
+            "cards/sting-the-glinting-dagger.test.ts::sting-against-goblins",
+            "replicate-and-equip.test.ts::sting-goblin-or-orc — Sting, the Glinting Dagger: first strike comes only from fighting a Goblin or Orc",
+            "replicate-and-equip.test.ts::sting-blocking — Sting, the Glinting Dagger: it works while blocking too"
+          ],
+          "viewerScenarioIds": ["sting-against-goblins"]
+        },
+        {
+          "oracleText": "Equip {2}",
+          "implementation": ["interpreter: equip {2}"],
+          "engineTestIds": ["cards/sting-the-glinting-dagger.test.ts::sting-untaps-for-combat"],
+          "viewerScenarioIds": ["sting-untaps-for-combat"]
+        }
+      ],
+      "gameplayAiScenarioIds": []
+    },
+    "a1602bd0-f346-43cf-86ec-1dd300a7f2ed": {
+      "name": "Thundermane Dragon",
+      "oracleSha256": "9fab72b6b7ef9714eeb7e732ba553075d082e40c457ade0ff6c2ec883948f61e",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "Flying",
+          "implementation": ["interpreter: flying"],
+          "engineTestIds": [],
+          "viewerScenarioIds": []
+        },
+        {
+          "oracleText": "You may look at the top card of your library any time.",
+          "implementation": [
+            "interpreter: its controller may look at the top card of their library"
+          ],
+          "engineTestIds": ["cards/thundermane-dragon.test.ts::thundermane-dragon-hasty-top-card"],
+          "viewerScenarioIds": ["thundermane-dragon-hasty-top-card"]
+        },
+        {
+          "oracleText": "You may cast creature spells with power 4 or greater from the top of your library. If you cast a creature spell this way, it gains haste until end of turn.",
+          "implementation": [
+            "interpreter: creature spells with power 4 or greater may be cast from the top of the library, and gain haste"
+          ],
+          "engineTestIds": [
+            "cards/thundermane-dragon.test.ts::thundermane-dragon-hasty-top-card",
+            "jars-helms-and-halls.test.ts::thundermane-only-big-ones — Thundermane Dragon: a creature with power 3 can’t be cast from there",
+            "jars-helms-and-halls.test.ts::thundermane-from-hand — Thundermane Dragon: a creature cast from hand has no haste",
+            "jars-helms-and-halls.test.ts::two-permissions-one-used — Thundermane Dragon and Mikey & Don, Party Planners: the caster picks which one applies"
+          ],
+          "viewerScenarioIds": ["thundermane-dragon-hasty-top-card"]
+        }
+      ],
+      "gameplayAiScenarioIds": []
+    },
+    "529178e8-425e-4d59-948c-ca7d0663f6ff": {
+      "name": "Mikey & Don, Party Planners",
+      "oracleSha256": "d8df190a39ab22ab622bfd1f1b415648c44ce4cfbbb2664f1d39e3abced3a71d",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "Ward {2}",
+          "implementation": ["interpreter: ward {2}"],
+          "engineTestIds": [],
+          "viewerScenarioIds": []
+        },
+        {
+          "oracleText": "You may look at the top card of your library any time.",
+          "implementation": [
+            "interpreter: its controller may look at the top card of their library"
+          ],
+          "engineTestIds": ["cards/mikey-don-party-planners.test.ts::mikey-and-don-top-turtle"],
+          "viewerScenarioIds": ["mikey-and-don-top-turtle"]
+        },
+        {
+          "oracleText": "You may play lands and cast Mutant, Ninja, or Turtle spells from the top of your library. If you cast a creature spell this way, that creature enters with an additional +1/+1 counter on it.",
+          "implementation": [
+            "interpreter: lands and Mutant, Ninja and Turtle spells may be played from the top of the library, and creatures cast that way get a counter"
+          ],
+          "engineTestIds": [
+            "cards/mikey-don-party-planners.test.ts::mikey-and-don-top-turtle",
+            "jars-helms-and-halls.test.ts::mikey-only-this-way — Mikey & Don, Party Planners: other tribes stay on top, and a hand cast gets no counter",
+            "jars-helms-and-halls.test.ts::two-permissions-one-used — Thundermane Dragon and Mikey & Don, Party Planners: the caster picks which one applies"
+          ],
+          "viewerScenarioIds": ["mikey-and-don-top-turtle"]
+        }
+      ],
+      "gameplayAiScenarioIds": []
+    },
+    "1bf04a2a-7f96-412c-9d91-034bef26e1b6": {
+      "name": "Dread Linnorm // Scale Deflection",
+      "oracleSha256": "83c770b41d475369ddfbcedabc9334d798d5e86b902414c495adaaf4e1a82618",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "This creature can't be blocked by creatures with power 3 or less.",
+          "implementation": ["interpreter: can’t be blocked by creatures with power 3 or less"],
+          "engineTestIds": [
+            "cards/dread-linnorm-scale-deflection.test.ts::scale-deflection-bolsters"
+          ],
+          "viewerScenarioIds": ["scale-deflection-bolsters"]
+        }
+      ],
+      "gameplayAiScenarioIds": []
+    },
+    "6a4ee425-b3b8-487d-866c-9e2d73682466": {
+      "name": "Stardew Valley",
+      "oracleSha256": "a3b1cd797c995f0b4a7cf1a543d235311b60e2a6580ebd6bc4f0d434075bdb68",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "{T}: Add {C}.",
+          "implementation": ["interpreter: {C}"],
+          "engineTestIds": [],
+          "viewerScenarioIds": []
+        },
+        {
+          "oracleText": "{2}, {T}, Tap an untapped creature you control: Create a Food token.",
+          "implementation": ["interpreter: a Food for {2}, {T} and tapping a creature"],
+          "engineTestIds": ["cards/stardew-valley.test.ts::stardew-valley-food"],
+          "viewerScenarioIds": ["stardew-valley-food"]
+        },
+        {
+          "oracleText": "{3}, {T}: Choose target permanent you control. Draw a card, then another player of your choice may gain control of that permanent. Activate only as a sorcery.",
+          "implementation": [
+            "block reader: draw a card, then a chosen opponent may take the permanent"
+          ],
+          "engineTestIds": [
+            "cards/stardew-valley.test.ts::stardew-valley-gift",
+            "jars-helms-and-halls.test.ts::stardew-declined — Stardew Valley: the chosen player may turn the gift down"
+          ],
+          "viewerScenarioIds": ["stardew-valley-gift"]
+        }
+      ],
+      "gameplayAiScenarioIds": []
+    },
+    "ad3f4ec9-9905-421b-98ed-78bb6fc9b450": {
+      "name": "Jhoira of the Ghitu",
+      "oracleSha256": "a8fca324a49f3f2488db7dbdee5f60479b4e74891a25553daddfafaf4af63f4b",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "{2}, Exile a nonland card from your hand: Put four time counters on the exiled card. If it doesn't have suspend, it gains suspend. (At the beginning of your upkeep, remove a time counter. When the last is removed, you may cast it without paying its mana cost. If it's a creature, it has haste.)",
+          "implementation": [
+            "engine: a nonland card exiled from hand as the cost gets four time counters and suspend"
+          ],
+          "engineTestIds": [
+            "cards/jhoira-of-the-ghitu.test.ts::jhoira-suspends-a-spell",
+            "jars-helms-and-halls.test.ts::jhoira-nonland-only — Jhoira of the Ghitu: a land can’t pay the cost",
+            "jars-helms-and-halls.test.ts::jhoira-counts-down — Jhoira of the Ghitu: the last counter casts the card without its mana cost"
+          ],
+          "viewerScenarioIds": ["jhoira-suspends-a-spell"]
+        }
+      ],
+      "gameplayAiScenarioIds": []
+    },
+    "c6792d9f-8b74-43c4-814f-ba4adab2fdea": {
+      "name": "Thawing Glaciers",
+      "oracleSha256": "a5f2556349dbea86dfd0a30e7ebcd1cbba3fab2c89a2034a62515a370ca00e2b",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "This land enters tapped.",
+          "implementation": ["interpreter: enters tapped"],
+          "engineTestIds": ["cards/thawing-glaciers.test.ts::thawing-glaciers-enters-tapped"],
+          "viewerScenarioIds": ["thawing-glaciers-enters-tapped"]
+        },
+        {
+          "oracleText": "{1}, {T}: Search your library for a basic land card, put that card onto the battlefield tapped, then shuffle. Return this land to its owner's hand at the beginning of the next cleanup step.",
+          "implementation": [
+            "block reader: a basic land onto the battlefield tapped, and the land goes back to hand in the next cleanup step"
+          ],
+          "engineTestIds": [
+            "cards/thawing-glaciers.test.ts::thawing-glaciers-returns",
+            "jars-helms-and-halls.test.ts::glaciers-gone — Thawing Glaciers: destroyed first, it stays in the graveyard"
+          ],
+          "viewerScenarioIds": ["thawing-glaciers-returns"]
+        }
+      ],
+      "gameplayAiScenarioIds": []
+    },
+    "9eaadbbc-818b-4c21-9d4b-1bba48504d38": {
+      "name": "Springjack Pasture",
+      "oracleSha256": "8924c1477e94fbfcb5192f93ce2260d8963eb9e12df51525fa3812c40e8a7fd6",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "{T}: Add {C}.",
+          "implementation": ["interpreter: {C}"],
+          "engineTestIds": [],
+          "viewerScenarioIds": []
+        },
+        {
+          "oracleText": "{4}, {T}: Create a 0/1 white Goat creature token.",
+          "implementation": ["interpreter: a 0/1 white Goat"],
+          "engineTestIds": ["cards/springjack-pasture.test.ts::springjack-pasture-makes-a-goat"],
+          "viewerScenarioIds": ["springjack-pasture-makes-a-goat"]
+        },
+        {
+          "oracleText": "{T}, Sacrifice X Goats: Add X mana of any one color. You gain X life.",
+          "implementation": [
+            "engine: a mana ability that sacrifices X Goats for X mana of one color and X life"
+          ],
+          "engineTestIds": [
+            "cards/springjack-pasture.test.ts::springjack-pasture-goats",
+            "jars-helms-and-halls.test.ts::springjack-manual-only — Springjack Pasture: the Goats are never spent by automatic payment"
+          ],
+          "viewerScenarioIds": ["springjack-pasture-goats"]
+        }
+      ],
+      "gameplayAiScenarioIds": []
+    },
+    "b71c3c1e-f927-4192-ac3a-cf6a442ffd00": {
+      "name": "Tectonic Split",
+      "oracleSha256": "de77d924e6d62b1771684f47f46bef3a5d9b114f33f684e164f0a2cd67881607",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "As an additional cost to cast this spell, sacrifice half the lands you control, rounded up.",
+          "implementation": ["engine: an additional cost of half the caster’s lands, rounded up"],
+          "engineTestIds": [
+            "cards/tectonic-split.test.ts::tectonic-split-half-the-lands",
+            "jars-helms-and-halls.test.ts::split-even — Tectonic Split: six lands cost three",
+            "jars-helms-and-halls.test.ts::split-no-lands — Tectonic Split: with no lands there is nothing to sacrifice"
+          ],
+          "viewerScenarioIds": ["tectonic-split-half-the-lands"]
+        },
+        {
+          "oracleText": "Hexproof",
+          "implementation": ["interpreter: hexproof"],
+          "engineTestIds": [],
+          "viewerScenarioIds": []
+        },
+        {
+          "oracleText": "Lands you control have \"{T}: Add three mana of any one color.\"",
+          "implementation": [
+            "interpreter: lands its controller controls have “{T}: Add three mana of any one color.”"
+          ],
+          "engineTestIds": ["cards/tectonic-split.test.ts::tectonic-split-half-the-lands"],
+          "viewerScenarioIds": ["tectonic-split-half-the-lands"]
+        }
+      ],
+      "gameplayAiScenarioIds": []
+    },
+    "9eab87ff-82a0-4655-b6ea-00b27e882449": {
+      "name": "Master Chef",
+      "oracleSha256": "7129bcb5bb4a8491e34e6ed87ae6f60ffa8d9ded41dbc2bc67d9d05973ad8b50",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "Commander creatures you own have \"This creature enters with an additional +1/+1 counter on it\" and \"Other creatures you control enter with an additional +1/+1 counter on them.\"",
+          "implementation": [
+            "entry replacements: commander creatures its controller owns enter with a counter, and then give other creatures one"
+          ],
+          "engineTestIds": [
+            "cards/master-chef.test.ts::master-chef-feeds-the-party",
+            "jars-helms-and-halls.test.ts::chef-only-commanders — Master Chef: without a commander on the battlefield nothing gets a counter"
+          ],
+          "viewerScenarioIds": ["master-chef-feeds-the-party"]
+        }
+      ],
+      "gameplayAiScenarioIds": []
+    },
+    "16cadebf-c484-41f8-9e38-5c2c528f5b54": {
+      "name": "Helm of Obedience",
+      "oracleSha256": "fcc138ee60f8e03b601b8f1a5c79b43979ddccc66bf8df3d3d4089bc36fb6e0a",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "{X}, {T}: Target opponent mills a card, then repeats this process until a creature card or X cards have been put into their graveyard this way, whichever comes first. If one or more creature cards were put into that graveyard this way, sacrifice this artifact and put one of them onto the battlefield under your control. X can't be 0.",
+          "implementation": [
+            "engine: mills until a creature card or X cards reach the graveyard, then takes a creature"
+          ],
+          "engineTestIds": [
+            "cards/helm-of-obedience.test.ts::helm-of-obedience-finds-a-giant",
+            "jars-helms-and-halls.test.ts::helm-stops-at-x — Helm of Obedience: X noncreature cards end it, and the Helm stays",
+            "jars-helms-and-halls.test.ts::helm-x-not-zero — Helm of Obedience: X can’t be 0",
+            "jars-helms-and-halls.test.ts::helm-exiles-a-library — Helm of Obedience: with every card exiled instead, it never stops"
+          ],
+          "viewerScenarioIds": ["helm-of-obedience-finds-a-giant"]
+        }
+      ],
+      "gameplayAiScenarioIds": []
+    },
+    "62320290-ac8e-4f92-bb06-3368f66ae0a9": {
+      "name": "Keys to the House",
+      "oracleSha256": "57e98ee4469b942a16c0105e6b75b4c30edbbb29373454f90ddb0a9fdfc25dc2",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "{1}, {T}, Sacrifice this artifact: Search your library for a basic land card, reveal it, put it into your hand, then shuffle.",
+          "implementation": ["interpreter: a basic land card into hand"],
+          "engineTestIds": ["cards/keys-to-the-house.test.ts::keys-to-the-house-basic"],
+          "viewerScenarioIds": ["keys-to-the-house-basic"]
+        },
+        {
+          "oracleText": "{3}, {T}, Sacrifice this artifact: Lock or unlock a door of target Room you control. Activate only as a sorcery.",
+          "implementation": ["engine: lock or unlock a door of a Room"],
+          "engineTestIds": [
+            "cards/keys-to-the-house.test.ts::keys-to-the-house-unlocks-a-door",
+            "jars-helms-and-halls.test.ts::keys-lock-a-door — Keys to the House: locking the only open door leaves a Room without a name"
+          ],
+          "viewerScenarioIds": ["keys-to-the-house-unlocks-a-door"]
+        }
+      ],
+      "gameplayAiScenarioIds": []
+    },
+    "eb9c9a34-88a8-4afe-a053-806f6b29834f": {
+      "name": "Memory Jar",
+      "oracleSha256": "9df0c05a50d26babaa4dff79180b06b264bdf5de235fbc98ec96ffb68a1f44ba",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "{T}, Sacrifice this artifact: Each player exiles all cards from their hand face down and draws seven cards. At the beginning of the next end step, each player discards their hand and returns to their hand each card they exiled this way.",
+          "implementation": [
+            "engine: hands exiled face down, seven cards each, and the hands back at the next end step"
+          ],
+          "engineTestIds": [
+            "cards/memory-jar.test.ts::memory-jar-returns-hands",
+            "jars-helms-and-halls.test.ts::jar-everyone — Memory Jar: every player draws seven, and an empty hand comes back empty"
+          ],
+          "viewerScenarioIds": ["memory-jar-returns-hands"]
+        }
+      ],
+      "gameplayAiScenarioIds": []
+    },
+    "5ecf35b1-0bfd-4c60-a791-5a3b918dd630": {
+      "name": "Marshland Bloodcaster",
+      "oracleSha256": "3566c50e51e08b864e2818d340bdd0d296e4795667d5805aaf31734bca2ed95f",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "Flying",
+          "implementation": ["interpreter: flying"],
+          "engineTestIds": [],
+          "viewerScenarioIds": []
+        },
+        {
+          "oracleText": "{1}{B}, {T}: Rather than pay the mana cost of the next spell you cast this turn, you may pay life equal to that spell's mana value.",
+          "implementation": ["engine: the next spell may cost life equal to its mana value"],
+          "engineTestIds": [
+            "cards/marshland-bloodcaster.test.ts::marshland-bloodcaster-pays-life",
+            "jars-helms-and-halls.test.ts::bloodcaster-one-spell — Marshland Bloodcaster: only the next spell can be paid for with life",
+            "jars-helms-and-halls.test.ts::bloodcaster-life-short — Marshland Bloodcaster: a player can’t pay more life than they have"
+          ],
+          "viewerScenarioIds": ["marshland-bloodcaster-pays-life"]
+        }
+      ],
+      "gameplayAiScenarioIds": []
+    },
+    "d901e17f-a5f4-49d9-8a6d-ab771949af24": {
+      "name": "Dream Halls",
+      "oracleSha256": "07cde08332e14115f0757ccce52e7577777fe7198784863eb62e22e30950e979",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "Rather than pay the mana cost for a spell, its controller may discard a card that shares a color with that spell.",
+          "implementation": [
+            "engine: any player may discard a card sharing a color with a spell rather than pay its mana cost"
+          ],
+          "engineTestIds": [
+            "cards/dream-halls.test.ts::dream-halls-discard-to-cast",
+            "jars-helms-and-halls.test.ts::halls-needs-a-shared-color — Dream Halls: another color, a colorless spell and the spell itself can’t pay",
+            "jars-helms-and-halls.test.ts::halls-for-everyone — Dream Halls: an opponent can use it too"
+          ],
+          "viewerScenarioIds": ["dream-halls-discard-to-cast"]
+        }
+      ],
+      "gameplayAiScenarioIds": []
+    },
     "516101be-be39-4d84-8fee-d8a79930dd0a": {
       "name": "Sphinx of the Second Sun",
       "oracleSha256": "f87df7463be78a4122bee5fc86304441cf43c9e7be45f73105de43f8d2f65087",

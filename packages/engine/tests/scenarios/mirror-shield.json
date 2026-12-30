@@ -1,0 +1,122 @@
+{
+  "schemaVersion": 1,
+  "card": "Mirror Shield",
+  "supportCards": [
+    {
+      "name": "Scenario Bear",
+      "typeLine": "Creature — Bear",
+      "manaCost": "{1}",
+      "oracleText": "",
+      "power": "2",
+      "toughness": "2"
+    },
+    {
+      "name": "Scenario Viper",
+      "typeLine": "Creature — Snake",
+      "manaCost": "{1}{B}",
+      "oracleText": "Deathtouch",
+      "power": "1",
+      "toughness": "1"
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "mirror-shield-against-deathtouch",
+      "title": "Mirror Shield: turn the gaze back",
+      "clauses": [1],
+      "instructions": [
+        "Attack P2 with Scenario Bear, which has Mirror Shield. P2 blocks with Scenario Viper."
+      ],
+      "expectedOutcome": "Scenario Viper is destroyed before damage, and Scenario Bear survives.",
+      "seats": {
+        "P1": {
+          "battlefield": [
+            "Scenario Bear",
+            {
+              "card": "Mirror Shield",
+              "attachedTo": {
+                "player": "P1",
+                "card": "Scenario Bear"
+              }
+            }
+          ]
+        },
+        "P2": {
+          "battlefield": ["Scenario Viper"]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "Declare attackers",
+          "targets": ["P2"]
+        },
+        {
+          "player": "P2",
+          "choose": "Declare blockers",
+          "targets": ["Scenario Bear"]
+        }
+      ],
+      "expect": [
+        {
+          "zone": {
+            "player": "P2",
+            "zone": "graveyard",
+            "has": ["Scenario Viper"]
+          }
+        },
+        {
+          "zone": {
+            "player": "P1",
+            "zone": "battlefield",
+            "has": ["Scenario Bear"]
+          }
+        },
+        {
+          "life": {
+            "player": "P2",
+            "equals": 40
+          }
+        }
+      ],
+      "continue": {
+        "throughCombat": true,
+        "toPostcombatMain": true
+      }
+    },
+    {
+      "id": "mirror-shield-equip",
+      "title": "Mirror Shield: take it up",
+      "clauses": [2],
+      "instructions": ["Equip Mirror Shield to Scenario Bear."],
+      "expectedOutcome": "Scenario Bear is 2/4 and has hexproof.",
+      "seats": {
+        "P1": {
+          "battlefield": ["Scenario Bear", "Mirror Shield", "Plains", "Plains"]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/^Mirror Shield: Equip/",
+          "targets": ["Scenario Bear"]
+        }
+      ],
+      "expect": [
+        {
+          "stats": {
+            "card": "Scenario Bear",
+            "power": 2,
+            "toughness": 4
+          }
+        },
+        {
+          "keywords": {
+            "card": "Scenario Bear",
+            "has": ["hexproof"]
+          }
+        }
+      ]
+    }
+  ]
+}

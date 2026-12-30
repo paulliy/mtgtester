@@ -263,6 +263,7 @@ import { debug, emit } from '../log/log';
 import { takeInitiative, ventureIntoDungeon } from '../state/dungeons';
 import { isRingBearer, THE_RING } from '../state/ring';
 import { cardOption, plainOption, playerOption, presentedSource, valueOption } from '../present';
+import { millForCreature, setHandsAside, takeHandsBack, turnRoomDoor } from './table-acts';
 import { chooseCard, type ChooseCardSpec } from './choose';
 import { chooseDamageSource, runDamageModifiers } from './damage-modifiers';
 import { removeUpToCounters } from './chosen-counters';
@@ -276,7 +277,8 @@ import {
   queueVanishingSacrifice,
   applyCopy,
   applyCopyOfCard,
-  restoreCopyBeneath,
+  endCopyEffect,
+  removeEveryCounter,
   type ApplyCopyOptions,
   chooseTokenReplacementOrder,
   planTokenCreation,
@@ -708,17 +710,6 @@ export function findCardInAnyGraveyard(
 }
 
 /** Apply CR 701.15a/d: one player contributes at most one active goad requirement. */
-/** "Remove all counters from" one permanent: every kind of counter. */
-function removeEveryCounter(ctx: GameContext, permanent: EnginePermanent): void {
-  const time = counterCount(permanent.counters, 'time');
-  for (const [counter, count] of Object.entries(permanent.counters)) {
-    delete permanent.counters[counter];
-    if (count > 0) emit(ctx, 'removeCounter', { target: permanent.name, counter, count });
-  }
-  expireCounterBoundAttackRestrictions(permanent);
-  if (time > 0) queueVanishingSacrifice(ctx, permanent, time);
-}
-
 function addGoadRequirement(
   ctx: GameContext,
   perm: EnginePermanent,
@@ -2107,7 +2098,7 @@ function* replaceDrawWithDredge(ctx: GameContext, player: EnginePlayerState): Ga
 }
 
 /** Discard N cards, one controller choice at a time (CR 701.8a). */
-function* discardCards(
+export function* discardCards(
   ctx: GameContext,
   player: EnginePlayerState,
   count: number,
@@ -3268,7 +3259,7 @@ function* resolveSuspendPlay(
  * Put `count` time counters on an exiled card; "if it doesn't have suspend, it gains suspend"
  * (CR 702.62b: it is then suspended, so its owner's upkeep removes the counters).
  */
-function suspendExiledCard(ctx: GameContext, card: EngineCardObject, count: number): void {
+export function suspendExiledCard(ctx: GameContext, card: EngineCardObject, count: number): void {
   card.timeCounters = (card.timeCounters ?? 0) + count;
   if (ctx.defs.get(card.oracleId)?.suspend === undefined) card.gainedSuspend = true;
   emit(ctx, 'suspended', { player: card.ownerId, name: card.name, counters: card.timeCounters });
@@ -4828,8 +4819,21 @@ function* executeAbilityEffects(
                 ? player.id === named
                 : effect.who !== 'opponents' || player.id !== controller.id),
           );
-          for (const player of affected) prohibited[player.id] = ctx.state.turnNumber;
-          ctx.state.noncreatureSpellsProhibitedPlayers = prohibited;
+          if (effect.untilYourNextTurn === true)
+            (ctx.state.noncreatureSpellBans ??= []).push(
+              ...affected.map((player) => ({
+                playerId: player.id,
+                expires: {
+                  kind: 'untilNextTurn' as const,
+                  playerId: controller.id,
+                  setTurn: ctx.state.turnNumber,
+                },
+              })),
+            );
+          else {
+            for (const player of affected) prohibited[player.id] = ctx.state.turnNumber;
+            ctx.state.noncreatureSpellsProhibitedPlayers = prohibited;
+          }
           emit(ctx, 'spellCastingProhibited', {
             turn: ctx.state.turnNumber,
             players: affected.map((player) => player.id),
@@ -6706,6 +6710,22 @@ function* executeAbilityEffects(
         ) {
           const opponent = yield* chooseOpponentRecipient(ctx, source, controller.id, perm.name);
           if (opponent === null) break;
+          if (effect.recipientMay === true) {
+            const answer = yield {
+              decisionType: 'general' as const,
+              player: opponent,
+              prompt: `${source.name}: gain control of ${perm.name}?`,
+              options: [
+                plainOption({
+                  type: 'accept',
+                  description: `Gain control of ${perm.name}`,
+                  verb: `Gain control of ${perm.name}`,
+                }),
+                plainOption({ type: 'decline', description: 'Decline', verb: 'Decline' }),
+              ],
+            };
+            if (answer.index !== 0) break;
+          }
           newController = opponent;
         } else if (recipient !== undefined && 'targetPlayer' in recipient) {
           const recipientId = ref(recipient.targetPlayer);
@@ -7299,6 +7319,7 @@ function* executeAbilityEffects(
                 ).map((rule) =>
                   (rule.kind === 'castAsThoughFlash' ||
                     rule.kind === 'costReduction' ||
+                    rule.kind === 'castWithoutPayingManaCost' ||
                     rule.kind === 'spellsHaveCascade') &&
                   rule.nextMatchingSpell === true
                     ? {
@@ -8977,6 +8998,48 @@ function* executeAbilityEffects(
         for (const { player, cards } of picks) yield* drawCards(ctx, player, cards.length);
         break;
       }
+      case 'setHandsAside':
+        yield* setHandsAside(ctx, source, effect);
+        break;
+      case 'takeHandsBack':
+        yield* takeHandsBack(ctx, effect);
+        break;
+      case 'millForCreature': {
+        const targetId = ref(effect.target);
+        const milling = ctx.state.players.find((p) => p.id === targetId && !p.hasLost);
+        if (milling !== undefined)
+          yield* millForCreature(ctx, source, milling, amountOf(effect.atMost));
+        break;
+      }
+      case 'turnRoomDoor': {
+        const t = ref(effect.target);
+        const room = t === null ? undefined : findPermanent(ctx, t);
+        if (room !== undefined) yield* turnRoomDoor(ctx, source, room);
+        break;
+      }
+      case 'suspendCostObject': {
+        const card = ctx.state.exile.find((entry) => entry.id === scope.costObject?.copiable.id);
+        if (card !== undefined) suspendExiledCard(ctx, card, effect.timeCounters);
+        break;
+      }
+      case 'returnSourceAtNextCleanup':
+        ctx.state.delayedTriggers.push({
+          id: `dt-${ctx.state.nextObjectNum++}`,
+          sourceCardId: source.cardId,
+          sourceOracleId: source.oracleId as never,
+          controllerId: controller.id,
+          when: 'cleanupStep',
+          ability: {
+            kind: 'triggered',
+            targets: [],
+            effects: [{ op: 'returnToHand', target: 'triggerObject' }],
+            description: `Return ${source.name} to its owner's hand`,
+          },
+          targetId: source.cardId as never,
+          targetObjectId: source.id as never,
+          expiry: 'onFire',
+        });
+        break;
       case 'swapHandCardsWithLibraryTop': {
         const chosen = yield* chooseAnyFromHand(ctx, source, controller.id, 'exile');
         const exiled: EngineCardObject[] = [];
@@ -12828,6 +12891,9 @@ function* executeAbilityEffects(
         const options: ApplyCopyOptions = {
           ...effect,
           ...(effect.hasThisAbility === true ? thisCopyAbility(ctx, source, ability, effect) : {}),
+          ...(effect.op === 'becomeCopyOfTarget' && effect.untilNextTurn === true
+            ? { untilNextTurnOf: source.controllerId }
+            : {}),
         };
         // The copied permanent changes last, so that the others copy the values it had before.
         const others = copiers.filter((copier) => copier.cardId !== copied.cardId);
@@ -13304,7 +13370,12 @@ function* executeAbilityEffects(
           ctx,
           source,
           controller,
-          effect.filter,
+          effect.sharesTypeWithEachTapped === true
+            ? allOf(
+                effect.filter,
+                ...(scope.tappedTypes ?? [[]]).map((types) => anyOf(...types.map(ofSubtype))),
+              )
+            : effect.filter,
           {
             ...(effect.maxManaValue === undefined ? {} : { max: amountOf(effect.maxManaValue) }),
             ...(effect.exactManaValue === undefined
@@ -13326,10 +13397,19 @@ function* executeAbilityEffects(
             ? scope.eventPlayerId
             : effect.player === 'chosenOpponent'
               ? yield* chooseOpponentForSharedEffect(ctx, source, controller.id, 'to add mana')
-              : controller.id;
+              : effect.targetPlayer !== undefined
+                ? ref(effect.targetPlayer)
+                : controller.id;
         const recipient = ctx.state.players.find((player) => player.id === recipientId);
         if (recipient === undefined || recipient.hasLost) break;
-        yield* addManaFromAbility(ctx, source, recipient, effect, amountOf(effect.amount));
+        yield* addManaFromAbility(
+          ctx,
+          source,
+          recipient,
+          effect,
+          amountOf(effect.amount),
+          effect.targetPlayer === undefined ? recipient : controller,
+        );
         break;
       }
       case 'goad': {
@@ -17463,6 +17543,8 @@ function* addManaFromAbility(
   controller: EnginePlayerState,
   effect: Extract<Effect, { op: 'addMana' }>,
   amount: number,
+  /** Who chooses the color: the player who gets the mana, unless the ability's controller does. */
+  chooser: EnginePlayerState = controller,
 ): GameGen<void> {
   const palette = effect.colors === 'any' ? ALL_COLORS : effect.colors;
 
@@ -17509,7 +17591,7 @@ function* addManaFromAbility(
   if (effect.oneColor === true) {
     const outcome = yield {
       decisionType: 'general',
-      player: controller.id,
+      player: chooser.id,
       prompt: `${source.name}: choose the color of all ${amount} mana.`,
       options: palette.map((sym) => ({
         type: 'addMana',
@@ -19097,7 +19179,12 @@ function* replicateCopies(
     if (outcome.index !== 0) return false;
   }
   if (effect.oncePerTurn === true) taken.push(onceKey);
-  const count = aimed?.length ?? effect.count;
+  const count =
+    aimed?.length ??
+    (effect.perCommanderCast === true
+      ? effect.count *
+        Object.values(playerById(ctx, controllerId).commanderCastCount).reduce((a, b) => a + b, 0)
+      : effect.count);
   for (let copyIndex = 0; copyIndex < count; copyIndex++) {
     // "Copy that spell" with no "you may choose new targets": the copy has the original's
     // targets (CR 707.10, 707.10c).
@@ -19523,48 +19610,7 @@ export function endUntilEotEffects(ctx: GameContext): void {
     ...ctx.state.battlefield,
     ...(ctx.state.phasedOut ?? []).map((record) => record.permanent),
   ]) {
-    if (perm.copyUntilEot !== true || perm.copyOriginal === undefined) continue;
-    if (perm.copyBeneath !== undefined) {
-      restoreCopyBeneath(ctx, perm);
-      continue;
-    }
-    const original = perm.copyOriginal;
-    perm.oracleId = original.oracleId;
-    perm.name = original.name;
-    perm.typeLine = original.typeLine;
-    perm.oracleText = original.oracleText;
-    perm.manaCost = original.manaCost;
-    perm.power = original.power;
-    perm.toughness = original.toughness;
-    const def = ctx.defs.get(original.oracleId);
-    const face = perm.transformed ? def?.backFace : def;
-    if (face !== undefined) {
-      perm.name = face.name;
-      perm.typeLine = face.typeLine;
-      perm.power = face.power;
-      perm.toughness = face.toughness;
-      if (def?.backFace !== undefined) {
-        perm.oracleText = perm.transformed ? def.backFace.oracleText : def.backFace.frontOracleText;
-        perm.manaCost = (
-          perm.transformed ? def.backFace.manaCostText : def.backFace.frontManaCostText
-        ) as EnginePermanent['manaCost'];
-      }
-      if (face.cantBlock) perm.cantBlock = true;
-      else delete perm.cantBlock;
-      if (face.cantBeBlocked) perm.cantBeBlocked = true;
-      else delete perm.cantBeBlocked;
-    }
-    perm.timestamp = ctx.state.nextTimestamp++;
-    delete perm.copyOriginal;
-    delete perm.copyUntilEot;
-    delete perm.copyImageFace;
-    delete perm.copyAddTypes;
-    delete perm.copyAddSubtypes;
-    delete perm.copyAddKeywords;
-    delete perm.copyAddTriggers;
-    delete perm.copyRemoveSupertypes;
-    delete perm.copyAddSupertypes;
-    delete perm.copyNameOverride;
+    if (perm.copyUntilEot === true) endCopyEffect(ctx, perm);
   }
   for (const card of ctx.state.exile) {
     if (card.playableWhileExiled === true || card.playableUntilEndStepOf !== undefined) continue;
@@ -20010,8 +20056,16 @@ export interface CostPaymentFacts {
   /** How much of the mana came from Treasures (Forsworn Paladin). */
   treasureManaSpent?: number;
   costObject?: CostObject;
+  /** The creature types of each permanent a "tap two untapped …" cost tapped. */
+  tappedTypes?: readonly (readonly string[])[];
   /** What the creature returned for a Sneak cost was attacking. */
   returnedAttacker?: AttackedDefender;
+}
+
+function creatureTypesOf(ctx: GameContext, permanent: EnginePermanent): string[] {
+  return computeCharacteristics(ctx, permanent).subtypes.filter((subtype) =>
+    CREATURE_TYPE_BY_LOWER.has(subtype.toLowerCase()),
+  );
 }
 
 /** The scope fields recording the one permanent a sacrifice cost took, if it took one. */
@@ -20070,6 +20124,7 @@ function* payAbilityCostsNow(
   let stationPower: number | undefined;
   let sacrificed: SacrificedFacts | undefined;
   let costObject: CostObject | undefined;
+  const tappedTypes: string[][] = [];
   const sacrificedTypes = new Set<string>();
   for (const [costIndex, cost] of costs.entries()) {
     switch (cost.kind) {
@@ -20158,6 +20213,7 @@ function* payAbilityCostsNow(
           const chosen = options[outcome.index];
           if (chosen === undefined)
             throw new Error('engine bug: additional tap choice was invalid');
+          tappedTypes.push(creatureTypesOf(ctx, chosen));
           chosen.tapped = true;
           queueTriggersForObject(ctx, 'becomesTapped', chosen);
           emit(ctx, tapEvent, { name: chosen.name, cardId: chosen.cardId }, player.id);
@@ -20576,6 +20632,25 @@ function* payAbilityCostsNow(
         break;
       }
       case 'exileCardFromHand':
+        for (let paid = 0; paid < (cost.count ?? 1); paid++) {
+          const eligible = player.hand.filter((card) =>
+            selectMatches(cardZoneCandidate(ctx, card, player.id), cost.selector, costSource(perm)),
+          );
+          const chosen = yield* chooseCard(ctx, {
+            player: player.id,
+            prompt: `${perm.name}: choose a card in your hand to exile.`,
+            cards: eligible,
+            type: 'exile',
+            verb: 'Exile',
+          });
+          if (chosen === null) throw new Error('prepared exile cost became unpayable');
+          const candidate = cardZoneCandidate(ctx, chosen, player.id);
+          const moved = yield* moveObject(ctx, chosen, { zone: 'exile' });
+          emit(ctx, 'exile', { target: chosen.name, source: perm.name }, player.id);
+          if (moved?.zone === 'exile')
+            costObject = cardCostObject(moved as EngineCardObject, candidate);
+        }
+        break;
       case 'opponentGainsLife':
       case 'revealCardFromHand':
         throw new Error(`engine bug: ${cost.kind} is only supported for spell costs`);
@@ -20655,6 +20730,7 @@ function* payAbilityCostsNow(
     ...sacrificedFacts(sacrificed),
     ...(sacrificedTypes.size === 0 ? {} : { sacrificedCardTypes: sacrificedTypes.size }),
     ...(costObject === undefined ? {} : { costObject }),
+    ...(tappedTypes.length === 0 ? {} : { tappedTypes }),
   };
 }
 

@@ -1,0 +1,90 @@
+{
+  "schemaVersion": 1,
+  "card": "Thief of Blood",
+  "supportCards": [
+    {
+      "name": "Scenario Bear",
+      "typeLine": "Creature — Bear",
+      "manaCost": "{1}",
+      "oracleText": "",
+      "power": "2",
+      "toughness": "2"
+    },
+    {
+      "name": "Scenario Trinket",
+      "typeLine": "Artifact",
+      "manaCost": "{1}",
+      "oracleText": ""
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "thief-of-blood-takes-counters",
+      "title": "Thief of Blood: drain every counter",
+      "clauses": [1, 2],
+      "instructions": [
+        "Cast Thief of Blood while Scenario Bear has three +1/+1 counters and P2’s Scenario Trinket has two charge counters."
+      ],
+      "expectedOutcome": "Thief of Blood is 6/6, and Scenario Bear is 2/2.",
+      "seats": {
+        "P1": {
+          "hand": ["Thief of Blood"],
+          "battlefield": [
+            {
+              "card": "Scenario Bear",
+              "counters": {
+                "+1/+1": 3
+              }
+            },
+            "Swamp",
+            "Swamp",
+            "Swamp",
+            "Swamp",
+            "Swamp",
+            "Swamp"
+          ]
+        },
+        "P2": {
+          "battlefield": [
+            {
+              "card": "Scenario Trinket",
+              "counters": {
+                "charge": 2
+              }
+            }
+          ]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/^Cast Thief of Blood/"
+        }
+      ],
+      "expect": [
+        {
+          "stats": {
+            "card": "Thief of Blood",
+            "power": 6,
+            "toughness": 6
+          }
+        },
+        {
+          "stats": {
+            "card": "Scenario Bear",
+            "power": 2,
+            "toughness": 2
+          }
+        },
+        {
+          "counters": {
+            "card": "Scenario Trinket",
+            "counter": "charge",
+            "equals": 0,
+            "player": "P2"
+          }
+        }
+      ]
+    }
+  ]
+}

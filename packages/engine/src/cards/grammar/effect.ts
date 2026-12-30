@@ -8892,12 +8892,21 @@ function parseBecomesCopySentence(
     untilEot = true;
     object = object.slice(0, -' until end of turn'.length);
   }
+  const untilNextTurn = !untilEot && object.endsWith(' until your next turn');
+  if (untilNextTurn) {
+    if (!s.startsWith('target ')) return null;
+    object = object.slice(0, -' until your next turn'.length);
+  }
   const exceptions =
     m[3] === undefined
       ? {}
       : parseCopyExceptions(m[3], card, { activated: opts.quotedActivated ?? null });
   if (exceptions === null) return null;
-  const rider = { ...(untilEot ? { untilEot: true } : {}), ...exceptions };
+  const rider = {
+    ...(untilEot ? { untilEot: true } : {}),
+    ...(untilNextTurn ? { untilNextTurn: true } : {}),
+    ...exceptions,
+  };
   const subject = m[1] as string;
   const isSpell = card.types.includes('Instant') || card.types.includes('Sorcery');
   const self =

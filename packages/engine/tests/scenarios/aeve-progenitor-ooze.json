@@ -1,0 +1,46 @@
+{
+  "schemaVersion": 1,
+  "card": "Aeve, Progenitor Ooze",
+  "supportCards": [
+    {
+      "name": "Scenario Sprout",
+      "typeLine": "Sorcery",
+      "manaCost": "{G}",
+      "oracleText": "You gain 3 life."
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "aeve-storm-tokens",
+      "title": "Aeve, Progenitor Ooze: more ooze",
+      "clauses": [1, 2, 3],
+      "instructions": ["Cast Scenario Sprout, then Aeve."],
+      "expectedOutcome": "You have two Aeves: a 2/2 token and a 3/3 card.",
+      "seats": {
+        "P1": {
+          "hand": ["Scenario Sprout", "Aeve, Progenitor Ooze"],
+          "battlefield": ["Forest", "Forest", "Forest", "Forest", "Forest", "Forest"]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/^Cast Scenario Sprout/"
+        },
+        {
+          "player": "P1",
+          "choose": "/^Cast Aeve/"
+        }
+      ],
+      "expect": [
+        {
+          "zone": {
+            "player": "P1",
+            "zone": "battlefield",
+            "has": ["Aeve, Progenitor Ooze", "Aeve, Progenitor Ooze"]
+          }
+        }
+      ]
+    }
+  ]
+}

@@ -6,6 +6,7 @@ import type { CardDefinition } from '../cards/definition';
 import type { ParsedManaCost } from '../mana/cost';
 import { manaCostTextOf, subtractGeneric } from '../mana/cost';
 import { grantedSpellKeywords, spellCandidate, type SpellBeingCast } from '../state/queries';
+import { matchesSelector } from '../effects/continuous';
 import { evaluateValueIn } from '../effects/values';
 import { retraceCast } from '../cards/grammar/zone-grants';
 import type { EngineCardObject, EnginePlayerState, GameContext } from '../state/types';
@@ -60,8 +61,75 @@ export function withGrantedCasts(
   def: CardDefinition,
   casterId: PlayerId,
 ): CardDefinition {
-  if (card.zone === 'graveyard') return withGrantedGraveyardCasts(ctx, card, def);
-  if (def.types.includes('Land')) return def;
+  if (def.types.includes('Land') && card.zone !== 'graveyard') return def;
+  const counted = withCountedCosts(ctx, def, casterId);
+  const costed = withGrantedReplicate(ctx, card, counted, casterId);
+  return withGrantedAlternatives(ctx, card, withGrantedGraveyardCasts(ctx, card, costed), casterId);
+}
+
+/**
+ * A spell whose additional cost is half of what its caster controls, with that number worked out
+ * (CR 601.2f, before mana abilities are activated): half of nothing is no cost.
+ */
+export function withCountedCosts(
+  ctx: GameContext,
+  def: CardDefinition,
+  casterId: PlayerId,
+): CardDefinition {
+  const costs = def.spellAdditionalCosts;
+  if (costs?.some((cost) => cost.kind === 'sacrificeOther' && cost.halfRoundedUp) !== true)
+    return def;
+  return {
+    ...def,
+    spellAdditionalCosts: costs.flatMap((cost) => {
+      if (cost.kind !== 'sacrificeOther' || cost.halfRoundedUp !== true) return [cost];
+      const { halfRoundedUp: _half, ...rest } = cost;
+      const matching = ctx.state.battlefield.filter((permanent) =>
+        matchesSelector(ctx, permanent, cost.selector, { cardId: '', controllerId: casterId }),
+      );
+      const count = Math.ceil(matching.length / 2);
+      return count === 0 ? [] : [{ ...rest, count }];
+    }),
+  };
+}
+
+/**
+ * Prowl is a cost and no permission (CR 118.9, 702.76a): it can be paid for a card cast from a
+ * graveyard or library while something else lets it be cast from there.
+ */
+export function isProwlCost(alt: AlternativeCast): boolean {
+  return alt.mechanic === 'prowl' && alt.from === undefined;
+}
+
+/**
+ * Replicate for a spell a static gives it to, its cost equal to the spell's mana cost (Hatchery
+ * Sliver). A spell with no mana cost can't pay it (CR 118.6), and one with another optional cost
+ * keeps that one: in print only Hatchery Sliver itself has both, and its two costs are the same.
+ */
+export function withGrantedReplicate(
+  ctx: GameContext,
+  card: EngineCardObject,
+  def: CardDefinition,
+  casterId: PlayerId,
+): CardDefinition {
+  if (def.manaCost === null || def.optionalAdditionalCost !== undefined) return def;
+  return grantedSpellKeywords(ctx, casterId, { def, cardId: card.cardId }).some(
+    (grant) => grant.ability === 'replicate',
+  )
+    ? {
+        ...def,
+        optionalAdditionalCost: { mechanic: 'replicate', cost: def.manaCost, repeatable: true },
+      }
+    : def;
+}
+
+/** Warp for a card in hand, and prowl. */
+function withGrantedAlternatives(
+  ctx: GameContext,
+  card: EngineCardObject,
+  def: CardDefinition,
+  casterId: PlayerId,
+): CardDefinition {
   const granted: AlternativeCast[] = [
     ...(card.zone === 'hand' ? grantedWarpCosts(ctx, card) : []).map((manaCost) => ({
       kind: 'nonMana' as const,

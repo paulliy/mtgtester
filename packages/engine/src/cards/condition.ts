@@ -178,6 +178,11 @@ export type Condition =
   /** "If this permanent is attached to a creature" (reconfigure, CR 702.151a). */
   | { kind: 'sourceAttachedToCreature' }
   /**
+   * The creature the source is attached to is blocking, or blocked by, a creature matching
+   * `selector` (Sting, the Glinting Dagger).
+   */
+  | { kind: 'hostInCombatWith'; selector: Selector }
+  /**
    * Evolve's intervening-if (CR 702.100a): the creature that entered (last known information if
    * it left) has greater power or toughness than this creature, both being creatures (702.100c).
    */
@@ -468,10 +473,15 @@ export const anyOfConditions = (...of: Condition[]): Condition => ({ kind: 'anyO
  * A condition on the board that the layer engine answers itself, from the characteristics its pass
  * has produced so far (CR 613.8a), when it decides whether a continuous effect exists.
  */
-export type BoardCondition = Extract<Condition, { kind: 'countPermanents' | 'anOpponentControls' }>;
+export type BoardCondition = Extract<
+  Condition,
+  { kind: 'countPermanents' | 'anOpponentControls' | 'hostInCombatWith' }
+>;
 
 export function boardConditionOf(condition: Condition | undefined): BoardCondition | undefined {
-  return condition?.kind === 'countPermanents' || condition?.kind === 'anOpponentControls'
+  return condition?.kind === 'countPermanents' ||
+    condition?.kind === 'anOpponentControls' ||
+    condition?.kind === 'hostInCombatWith'
     ? condition
     : undefined;
 }
@@ -546,6 +556,7 @@ export function isChoiceCondition(condition: Condition): boolean {
     case 'evoked':
     case 'impended':
     case 'sourceAttachedToCreature':
+    case 'hostInCombatWith':
     case 'evolves':
     case 'castDuringYourMainPhase':
     case 'castFromGraveyard':
@@ -1222,6 +1233,17 @@ export function evaluateCondition(
         (candidate) =>
           candidate.id === source.objectId && candidate.castDuringOwnMainPhase === true,
       );
+    case 'hostInCombatWith': {
+      const source_ = ctx.state.battlefield.find((perm) => perm.cardId === source.cardId);
+      const host = ctx.state.battlefield.find((perm) => perm.id === source_?.attachedTo);
+      return (
+        host !== undefined &&
+        selectPermanents(ctx, condition.selector, source).some(
+          (perm) =>
+            perm.blockedByOrdered.includes(host.id) || host.blockedByOrdered.includes(perm.id),
+        )
+      );
+    }
     case 'sourceAttachedToCreature': {
       const attached = ctx.state.battlefield.find((perm) => perm.cardId === source.cardId);
       return ctx.state.battlefield.some(
