@@ -627,8 +627,16 @@ function effectExists(ctx: GameContext, work: WorkMap, effect: LayerEffect): boo
     );
     return count !== undefined && compare(count, condition.cmp, condition.n);
   }
-  // One opponent alone has to control that many, so the count is kept per player.
   const { source } = effect.applies;
+  if (condition.kind === 'hostInCombatWith') {
+    const hostId = source.attachedToCardId;
+    const host = hostId == null ? undefined : work.get(hostId)?.perm;
+    if (host === undefined) return false;
+    const fights = (perm: EnginePermanent): boolean =>
+      perm.blockedByOrdered.includes(host.id) || host.blockedByOrdered.includes(perm.id);
+    return countMatching(ctx, work, condition.selector, source, fights) > 0;
+  }
+  // One opponent alone has to control that many, so the count is kept per player.
   const perOpponent = new Map<PlayerId, number>();
   countMatching(ctx, work, condition.selector, source, ({ controllerId }) => {
     if (controllerId === source.controllerId) return false;

@@ -28,6 +28,7 @@ import {
   mayCastCommanderFromCommand,
   mayCastWarped,
   casualtyCosts,
+  isProwlCost,
   withGrantedCasts,
   alternativeManaCost,
 } from './permissions';
@@ -723,6 +724,8 @@ function* proposeCast(
     // So does a permission to cast it from the top of the library or a graveyard (CR 118.9);
     // that permission is checked against the selected spell face below.
     const zonePermissionAlternative =
+      ((payload.fromGraveyard === true || payload.fromLibraryTop === true) &&
+        isProwlCost(selectedAlternative)) ||
       (selectedAlternative.kind === 'bestow' &&
         (payload.fromLibraryTop === true ||
           (payload.fromGraveyard === true && !castsItselfFromGraveyard(ctx, obj, def)))) ||
@@ -1104,7 +1107,7 @@ function* proposeCast(
     const alt = selectedAlternative;
     if (alt?.kind !== 'nonMana') throw new Error('missing non-mana alternative cost');
     if (
-      (payload.fromGraveyard === true && alt.from !== 'graveyard') ||
+      (payload.fromGraveyard === true && alt.from !== 'graveyard' && !isProwlCost(alt)) ||
       (payload.fromGraveyard !== true && alt.from === 'graveyard')
     ) {
       throw new Error('graveyard alternative cost is not legal from this zone');

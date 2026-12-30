@@ -1,0 +1,60 @@
+{
+  "schemaVersion": 1,
+  "card": "Errant, Street Artist",
+  "supportCards": [
+    {
+      "name": "Scenario Sprout",
+      "typeLine": "Sorcery",
+      "manaCost": "{G}",
+      "oracleText": "You gain 3 life."
+    },
+    {
+      "name": "Scenario Echo",
+      "typeLine": "Instant",
+      "manaCost": "{U}",
+      "oracleText": "Copy target instant or sorcery spell you control. You may choose new targets for the copy."
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "errant-copies-a-copy",
+      "title": "Errant, Street Artist: forge the forgery",
+      "clauses": [1, 2, 3],
+      "instructions": [
+        "Cast Scenario Sprout, and copy it with Scenario Echo.",
+        "Then have Errant copy that copy."
+      ],
+      "expectedOutcome": "Three Scenario Sprouts resolve, so you’re at 49 life.",
+      "seats": {
+        "P1": {
+          "hand": ["Scenario Sprout", "Scenario Echo"],
+          "battlefield": ["Errant, Street Artist", "Forest", "Island", "Island", "Island"]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/^Cast Scenario Sprout/"
+        },
+        {
+          "player": "P1",
+          "choose": "/^Cast Scenario Echo/",
+          "targets": ["Scenario Sprout"]
+        },
+        {
+          "player": "P1",
+          "choose": "/^Errant, Street Artist: /",
+          "targets": ["Copy of Scenario Sprout"]
+        }
+      ],
+      "expect": [
+        {
+          "life": {
+            "player": "P1",
+            "equals": 49
+          }
+        }
+      ]
+    }
+  ]
+}

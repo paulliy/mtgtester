@@ -1,0 +1,72 @@
+{
+  "schemaVersion": 1,
+  "card": "Hatchery Sliver",
+  "supportCards": [
+    {
+      "name": "Scenario Sliver",
+      "typeLine": "Creature — Sliver",
+      "manaCost": "{1}",
+      "oracleText": "",
+      "power": "3",
+      "toughness": "3"
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "hatchery-sliver-gives-replicate",
+      "title": "Hatchery Sliver: a whole brood",
+      "clauses": [2],
+      "instructions": ["Cast Scenario Sliver, paying its replicate cost twice."],
+      "expectedOutcome": "You have three Scenario Slivers.",
+      "seats": {
+        "P1": {
+          "hand": ["Scenario Sliver"],
+          "battlefield": ["Hatchery Sliver", "Forest", "Forest", "Forest"]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/^Cast Scenario Sliver.*replicate 2/"
+        }
+      ],
+      "expect": [
+        {
+          "zone": {
+            "player": "P1",
+            "zone": "battlefield",
+            "has": ["Scenario Sliver", "Scenario Sliver", "Scenario Sliver"]
+          }
+        }
+      ]
+    },
+    {
+      "id": "hatchery-sliver-replicate",
+      "title": "Hatchery Sliver: copy itself",
+      "clauses": [1],
+      "instructions": ["Cast Hatchery Sliver, paying its replicate cost once."],
+      "expectedOutcome": "You have two Hatchery Slivers.",
+      "seats": {
+        "P1": {
+          "hand": ["Hatchery Sliver"],
+          "battlefield": ["Forest", "Forest", "Forest", "Forest"]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/^Cast Hatchery Sliver.*replicate 1/"
+        }
+      ],
+      "expect": [
+        {
+          "zone": {
+            "player": "P1",
+            "zone": "battlefield",
+            "has": ["Hatchery Sliver", "Hatchery Sliver"]
+          }
+        }
+      ]
+    }
+  ]
+}

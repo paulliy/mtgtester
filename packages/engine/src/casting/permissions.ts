@@ -5,7 +5,12 @@ import { allOf, ofType, powerAtLeast } from '../cards/selector';
 import type { CardDefinition } from '../cards/definition';
 import type { ParsedManaCost } from '../mana/cost';
 import { manaCostTextOf, subtractGeneric } from '../mana/cost';
-import { grantedSpellKeywords, spellCandidate, type SpellBeingCast } from '../state/queries';
+import {
+  canPlayFromZone,
+  grantedSpellKeywords,
+  spellCandidate,
+  type SpellBeingCast,
+} from '../state/queries';
 import { evaluateValueIn } from '../effects/values';
 import { retraceCast } from '../cards/grammar/zone-grants';
 import type { EngineCardObject, EnginePlayerState, GameContext } from '../state/types';
@@ -62,9 +67,15 @@ export function withGrantedCasts(
 ): CardDefinition {
   if (def.types.includes('Land') && card.zone !== 'graveyard') return def;
   const costed = withGrantedReplicate(ctx, card, def, casterId);
-  return card.zone === 'graveyard'
-    ? withGrantedGraveyardCasts(ctx, card, costed)
-    : withGrantedAlternatives(ctx, card, costed, casterId);
+  return withGrantedAlternatives(ctx, card, withGrantedGraveyardCasts(ctx, card, costed), casterId);
+}
+
+/**
+ * Prowl is a cost and no permission (CR 118.9, 702.76a): it can be paid for a card cast from a
+ * graveyard or library while something else lets it be cast from there.
+ */
+export function isProwlCost(alt: AlternativeCast): boolean {
+  return alt.mechanic === 'prowl' && alt.from === undefined;
 }
 
 /**

@@ -43,6 +43,7 @@
     "Aetherize": "3c515f80bbd6a29da8ec2ea11e6f7cedd25aaefc8124820c768c8983acf44648",
     "Aetherspouts": "e9fdf15040b36de302358c10ec5d475df068174c144c585e4b2aca553fcaa666",
     "Aetherworks Marvel": "4b4ead37bd8be62cbb692c14475ead91307cd0aef4fc4b4293a640bb1a8078dd",
+    "Aeve, Progenitor Ooze": "869202b01ad0e5cf56255fb0c14cd5b2a494ad4afeac34f63ebfb73343855f25",
     "Agate Instigator": "4d54fef84943f52147f72f699d0c2d22172b2498792ffa20be8799621ecc4d77",
     "Agatha of the Vile Cauldron": "7579586efb9e5803a854632d9c1c3471e799cfe0c5558ab379e734724f1cbb3f",
     "Agent of Erebos": "0d86b7f9e4f8279939f2ddef6000e6998e5b4668d738e6d1778eac6510295e64",
@@ -138,6 +139,7 @@
     "Archway of Innovation": "914f165e8306b0f36ac0476ff3bb661128d3a2d61e4fe9a926e91567820477de",
     "Arcum Dagsson": "8f2205c58a5957545743196e46a88f9fc5665835d89cb7c666c54132197adb97",
     "Ardenvale Tactician // Dizzying Swoop": "7237cbc8573c2438b73cf9f66ffec61e5e293680e778104f3cffa7e969563c8f",
+    "Arena": "6d1fa3620d863cc3b26a4f47fa645294bf93adab0c4ae6ae06e65ccfd2ee86fa",
     "Arena of Glory": "8043c413fe1a082b781d386df8e70c4f5b4150385ad61e4f2bba4a8c1b38bbd2",
     "Arid Archway": "8fae62e2b5d31a7ed2edac414d7d5b50dce5a1384f50d15c5a6977400b7ad46c",
     "Armored Skyhunter": "1efd23c5a6a2393adcc2ab4c4ae0514eb36fc0719a0ec6b04533dbf42dc4ef16",
@@ -507,6 +509,7 @@
     "Crypt Rats": "2dade64fb737c9f756d5d6d6ee7e38f03db042b92040c0b25404e574f1d0715f",
     "Cryptcaller Chariot": "029f96252a223b017105c159f8a15157a72b64e45939e7d0022a57cee0c0a764",
     "Cryptek": "0e2e938f02e241942dfec466a4126d540bde0e05bf063a6dcfadfec206b85666",
+    "Cryptic Gateway": "42a177707e0cbaa37df50b74961cad2950810cfe8fac55eb0f9d9241c4edd42b",
     "Cryptic Trilobite": "bf06526400e40f03e9b42c8a8b5570bf3316d20506091f2c4b91475eb026d0bc",
     "Cryptoplasm": "975a5cdd9afcd96a4bd7c37b4e64cbf468f0f4b5dbc8e996499bfe7a6a6ec2df",
     "Crystal Dragon // Rob the Hoard": "01325c8dd9bb53ff36a07f8d7adebb407a75f90fc3da63121683d0ba8f78fbab",
@@ -645,6 +648,7 @@
     "Djeru, With Eyes Open": "194bf1b939d804cb5d5a2e5480dc8e8e2a89b598ed823425475372bafa19ecb1",
     "Doc Ock's Tentacles": "917d9398d598cf54165fdf608ba25c79d2ef761f2aac07804923d08672411371",
     "Doctor Doom, Unrivaled": "56e8919c4404df7ca16817c8e032c89f1edbd651e5ac771a70905c14069e4ae4",
+    "Dog Umbra": "57f5f547b4c3693c18d5f5462e7e0f5d735d5dbfa69081f7d06d37d85118e936",
     "Dogged Detective": "a1908709ad271b80da7b762363dfaa1367240fd47704c4c3f0ad46518e9ef79a",
     "Dollhouse of Horrors": "0fac3e226880fe8a8aeb34e6ca4be759210ed6f3b0e23d317528042ef9074e74",
     "Dollmaker's Shop // Porcelain Gallery": "1c35524e7fddd802fb1b0914bd1b6b10a1548ca20a8eaae70c839e1401173412",
@@ -720,6 +724,7 @@
     "Dusk Rose Reliquary": "42dfedcd84eae8b21ab410f508dc02d8d2e88c2b1ccf86c8bca01ac81e63fc4d",
     "Dwarven Armorer": "0f12334e1ccd96aa93f7a3fdd27afadf4687588b9f76f35369f15f29ef8a08fc",
     "Dwarven Grunt": "2c4edb5af3638bd584f9826c32238825b7d3305966851d189a1cb5de110284fc",
+    "Dwarven Mauler": "e4e9d8804b758b39bbd4c7104ae8f542ac50c572a6c0c454a2f93d6e17e46dc7",
     "Dwarven Scorcher": "fe96c32b0827ce89af576d2d89cea67862daaaf8f231d195fa6b4e5275b5cd02",
     "Eagle of Deliverance": "e4eb36c1e7acd2f8c179dd9e40c310fe8db8390619bddbffec320865b9b463c0",
     "Eagle Vision": "eaf285d7068832fb6d78eca3ee3884a71b61145c7702a9208dfb2afb522c6924",
@@ -801,6 +806,7 @@
     "Epiphany at the Drownyard": "de5a017571dbce2178eb1424ecb0bccb2ddf1632df57c165db19d163c06cb089",
     "Eriette of the Charmed Apple": "427382fa2460cff57a7df369156701a3a2c58178f0cec4ef5d1bf7909f937023",
     "Errant and Giada": "7aa15e2810e4434d02438b30ccc12bbaffd747ec4bc9f42849eaa28b7f9b52a4",
+    "Errant, Street Artist": "5ecb1d8c5fd4276c81d7700a297f1a4bcf4af44a1d65913fa0cef1554c5b3fe2",
     "Erratic Portal": "2b475536a699050a9f7dac8b78ddaf80639270ccb7b147a8f1d688da7cf2bb39",
     "Eruth, Tormented Prophet": "908c72f65b442c885086d5667aa41966100c39e8792898663706b4f902c1f4cb",
     "Escape from Orthanc": "82bad50387182e151dbc5d48f8ed6425f58ad0068f66c6dd2790c931900048dd",
@@ -1139,6 +1145,7 @@
     "Haru, Hidden Talent": "52b85681647d9c67ad6677c983b76e8fe109ddb7a7d83a17c045e92f769607bd",
     "Haruspex": "91607feb629a339aeb5ca04ca6dd0793390f1b069443718456ff41f20dc3f97d",
     "Harvest Season": "3f013020bdf1351d15c88eff85e1030be7f07537aff30256a911ba95125b7c9f",
+    "Hatchery Sliver": "0400bd17f3b5432af10b15e3200292e10971a03205c2f22f69e464ff18917a11",
     "Hatchery Spider": "3d82e5de103a0cb7be8a6171e8b365ad4c902b49f1c7d91728b8f5398f233514",
     "Hate Mirage": "79f13de22d9a2a65f5b061add8b8e1ac04216faa7a4eee23b4951a07b3b9c4be",
     "Hateful Eidolon": "e7a12e590277e4c921c0476669518070e7a0b69b7d0050cdac1b521499b42c72",
@@ -1188,6 +1195,7 @@
     "Homing Sliver": "efebc49922274f002b8b0ba052a09c5c3d4b2f48814d57c12255acd125173795",
     "Honden of Night's Reach": "59239c07df95a38aec34578aee2d4bcff36348743d641299224f899c55164f44",
     "Hooded Hydra": "576562e4f5b294c5c4c48aa1437b3774af944aae580b5b30548a7511712585f3",
+    "Hope of Ghirapur": "356bdd6d9b1469168e2a48575a2958028d3268325ea8df2417de300acb4eb173",
     "Horde of Notions": "f749e274b6336c9206403433ad5a8e1e7b0ca886c50cbbb2af6db7d99a689f39",
     "Horizon Stone": "fc12621b235bdceaf7a9e440ffe1c815d1a05676a125beaff56a3d59c68a2189",
     "Horn of Greed": "3c8ea17f820712604bb05bf4852be5b0eaac2311f334de79dce9c0d6e4173807",
@@ -1568,6 +1576,7 @@
     "Mirror Entity": "addd8d49f16a139a2a67b2315597436fa0c0c6ec77b73db3234f867759bebcf0",
     "Mirror Gallery": "6d801581de8e51191e589c89e17275e4af6a00e7588d7b55e0a381164e554170",
     "Mirror of the Forebears": "271e48933217bedda29e5da74c3c636b14c32bebcdb624627477c92efed999d6",
+    "Mirror Shield": "c7be87e84a4bebd8054869ea30c5b83773dc82260c7b10f847c67992a1c752d8",
     "Mirrorform": "4fe6ac1231a5e3ee25618bf9d59cef0cd2c649172a9c9bdea1948cc49aabeb50",
     "Mirrorshell Crab": "e273498d2be7cbb97176ed7ee89008b51a7d35250851f41afd8e6052e21e13cf",
     "Misfortune Teller": "cbc0eec951e6eb897dc8011e6da219e1642e1da93efa7182088bdd911fd409a3",
@@ -1913,6 +1922,7 @@
     "Rabid Attack": "76ad0b49cf43cdb45841c7234fc887f1806ac0a195c5d09666b72097c38566fb",
     "Rabid Bite": "70193f9d92e000e0013b64336c06c4bf1f2b1616507d1bb329c6987b191e3817",
     "Radagast of Rhosgobel": "56a7d383dc614af2177d149e11436e8e1c7c10fd325e3d7633fc7fbfd6837bfc",
+    "Radiant Lotus": "405f122a5700ebfa073ab0b5320c45b6de5c4c8b3a7260f216ecf5204019f725",
     "Raffine, Scheming Seer": "5e8a16b23bcb996b7df2a8615af50b09ab616dd9a7a3d303a05b6c2974b43e32",
     "Raffine's Guidance": "44bdca5ef478f6340f60ac4c911274747431dab346b34c92e2d3c2c092759823",
     "Ragavan, Nimble Pilferer": "81603cf20aba624f8e0b93e53359993a31f047d317768f92676a51c5dd6f60dd",
@@ -2171,6 +2181,7 @@
     "Shanid, Sleepers' Scourge": "b9bbceb637ed48269b7593d69e9b25ee2169c87afeba6fe74bbcf0dd5d402c5b",
     "Shanna, Sisay's Legacy": "be30e80acedc68cd53c18c247fe2816c890d8ff2c2523baf34373e9f7ba8b565",
     "Shao Jun": "52b3f8dd07968ecc574aa3402a5acf7e9618c9842cf63c88776cb3833f3afa9a",
+    "Shapesharer": "b4efe5b1a558b5df97a90ac428cb12fe1304e8f66171dea162219bed76e91ffb",
     "Shard of the Nightbringer": "4c7f7779f494bcf3ef533a08cb6e5c2569a29f7845c354e2d31bb827a925ae3a",
     "Shard of the Void Dragon": "fd95a3c55790914954c24c7f1db5acb38bf6d3721993864206f3541446b7f389",
     "Shardmage's Rescue": "ab4cb801d158e51da19e5ca79982b2b5c78aed0b31edbc92bde2778272a62f64",
@@ -2327,6 +2338,7 @@
     "Stern Lesson": "1a2cbdf14040ea1f553ec46de5d2eb32e4022c18b924b80f42446ec3bf6997bc",
     "Stern Scolding": "4723f93dedaf30c3c400e809d2dd53d52b2324e02ab41e7c5ab337ffc885f83f",
     "Stiltzkin, Moogle Merchant": "0d79a2791bbb9273a0233f324677c632043361a3ad7beac1019501a9487a7232",
+    "Sting, the Glinting Dagger": "20f455aff293f405000250848405d5038fbe7b79d9f5f134820c5c166d8bab55",
     "Stinging Study": "9cea12e7834d7f5f5d5b9565b8e3f54d7d4ca7fef0abc8a34a6b7be0b2e8a0d7",
     "Stirring Hopesinger": "9586f0f58d1f2a501ff715b7581c0a781b08148acd84dad71c78091df38c7730",
     "Stoic Rebuttal": "890ed1505dda34bd2b3dd0f6dbbcdd0a7462cbb6365a93b49ab4530e7d24409e",
@@ -2469,6 +2481,7 @@
     "The Haunt of Hightower": "85b6c7f3a24a701a82b107aa6b27a0a07cc0796d83f3dcc13d7bedfbd6870e31",
     "The Jolly Balloon Man": "d4e25145e4b1339b27d839a395efcef8e0a62a7e95a5704e1bcaca50292a1529",
     "The Locust God": "1ebdd4e7675c5fb6bcf91221af19c37e51062aeb7bea227128e385440e8b9e28",
+    "The Lunar Whale": "8f466dcbc76cd569ff12aaab380cb0302fd68cbd82db37773289962955360427",
     "The Mindskinner": "e66aa26334ee0dbaacc214eefc061082936754bca47c221a552d885501308968",
     "The Mouth of Sauron": "99f839a26cd90368a1aaa90fdd850f840ea92434983b6b2b460e1f2b6aba2c1d",
     "The Mycosynth Gardens": "f7ba5d50ead828e45f295342f819f0d418053d28aafa1bbf0e7738b7dccc703f",
@@ -2493,6 +2506,7 @@
     "Theoretical Duplication": "e003a39fa77f7b1b0d8790dadc54004220527746d0cbe3c17f8e0e10dca9372c",
     "Thermopod": "1f0841fe77a284ca1a3391c2b1ea2b3bda16a75a31ab4d839743c062e807bbb8",
     "Thespian's Stage": "02740259af8bb90bc2e383f5af004f22c1e0f00dfd6311d5017e296ea11cccdb",
+    "Thief of Blood": "110b864d8cee6914f901911f32015e2bdac66916cc1e38e6a748b5be08c1d6da",
     "Thief of Sanity": "44352787996dea003a98385b5d1be63c2be3915a0495ff7de8a606115a9e5bf0",
     "Thirst for Knowledge": "e5b0481f98793fa6a04d92bea1c0fc2c88687b77a4342c8ded5393fe9b6fd222",
     "Thopter Assembly": "11623799d8e2a82c6eac7deb0c634b98b2fca8840d5b279dbbbb1169d8fc2300",
@@ -2517,6 +2531,7 @@
     "Thrumming Hivepool": "c2229525229cb5d60b0edcb3a627d9581b9c85929378ecfbc1b546b4160a4b55",
     "Thrumming Stone": "961270fd6c5b21fad9fadb20c074974fa17988e95b76448160677215feee07fa",
     "Thunderbreak Regent": "474f43d9d886bf106e263b10dd214cd579f62aa9dcd1e0e47df42c69b5a14657",
+    "Thunderclap Drake": "f9e580c37315d52c8dcc4799735fff6ecb03e936d3efbe5ad9e81d55a7c2ca4c",
     "Thunderfoot Baloth": "ad245d778eb6fdf24778c3037b47c0b0bb89e80346f64557ce250b39123fb23f",
     "Thunderherd Migration": "ea1994395b3e83e5dc0dd7edf5ca089d8d8333b0cc037e54517374309f7fdde7",
     "Thundering Raiju": "1a6ece670a6a8ee2d675c04f3fd031c0eacb628d98fdc69814d8dbbcadf770d6",
@@ -4548,6 +4563,38 @@
       "loyalty": null,
       "defense": null,
       "keywords": [],
+      "layout": "normal",
+      "commanderLegality": "legal",
+      "isBasicLand": false
+    },
+    "0400bd17f3b5432af10b15e3200292e10971a03205c2f22f69e464ff18917a11": {
+      "oracleId": "6227fb65-d7ef-4bc6-a076-9aa10941632c",
+      "scryfallId": "15d2737c-d8ef-4b03-9316-be3f61288d3c",
+      "name": "Hatchery Sliver",
+      "manaCost": "{1}{G}",
+      "cmc": 2,
+      "colors": [
+        "G"
+      ],
+      "colorIdentity": [
+        "G"
+      ],
+      "typeLine": "Creature — Sliver",
+      "supertypes": [],
+      "types": [
+        "Creature"
+      ],
+      "subtypes": [
+        "Sliver"
+      ],
+      "oracleText": "Replicate {1}{G} (When you cast this spell, copy it for each time you paid its replicate cost.)\nEach Sliver spell you cast has replicate. The replicate cost is equal to its mana cost. (A copy of a permanent spell becomes a token.)",
+      "power": "2",
+      "toughness": "2",
+      "loyalty": null,
+      "defense": null,
+      "keywords": [
+        "Replicate"
+      ],
       "layout": "normal",
       "commanderLegality": "legal",
       "isBasicLand": false
@@ -9248,6 +9295,38 @@
       "keywords": [
         "Flying",
         "Flash"
+      ],
+      "layout": "normal",
+      "commanderLegality": "legal",
+      "isBasicLand": false
+    },
+    "110b864d8cee6914f901911f32015e2bdac66916cc1e38e6a748b5be08c1d6da": {
+      "oracleId": "97d61346-bd53-4eb8-a920-6ae0382eb20d",
+      "scryfallId": "1625be56-a8e9-44f3-a213-b758bffd447f",
+      "name": "Thief of Blood",
+      "manaCost": "{4}{B}{B}",
+      "cmc": 6,
+      "colors": [
+        "B"
+      ],
+      "colorIdentity": [
+        "B"
+      ],
+      "typeLine": "Creature — Vampire",
+      "supertypes": [],
+      "types": [
+        "Creature"
+      ],
+      "subtypes": [
+        "Vampire"
+      ],
+      "oracleText": "Flying\nAs this creature enters, remove all counters from all permanents. This creature enters with a +1/+1 counter on it for each counter removed this way.",
+      "power": "1",
+      "toughness": "1",
+      "loyalty": null,
+      "defense": null,
+      "keywords": [
+        "Flying"
       ],
       "layout": "normal",
       "commanderLegality": "legal",
@@ -14193,6 +14272,36 @@
       "defense": null,
       "keywords": [
         "Flying"
+      ],
+      "layout": "normal",
+      "commanderLegality": "legal",
+      "isBasicLand": false
+    },
+    "20f455aff293f405000250848405d5038fbe7b79d9f5f134820c5c166d8bab55": {
+      "oracleId": "973c49a1-8425-40b9-8bdc-2c2434222314",
+      "scryfallId": "afbec7e7-f5b9-407e-bf96-2e088710e791",
+      "name": "Sting, the Glinting Dagger",
+      "manaCost": "{2}",
+      "cmc": 2,
+      "colors": [],
+      "colorIdentity": [],
+      "typeLine": "Legendary Artifact — Equipment",
+      "supertypes": [
+        "Legendary"
+      ],
+      "types": [
+        "Artifact"
+      ],
+      "subtypes": [
+        "Equipment"
+      ],
+      "oracleText": "Equipped creature gets +1/+1 and has haste.\nAt the beginning of each combat, untap equipped creature.\nEquipped creature has first strike as long as it's blocking or blocked by a Goblin or Orc.\nEquip {2}",
+      "power": null,
+      "toughness": null,
+      "loyalty": null,
+      "defense": null,
+      "keywords": [
+        "Equip"
       ],
       "layout": "normal",
       "commanderLegality": "legal",
@@ -21501,6 +21610,37 @@
       "commanderLegality": "legal",
       "isBasicLand": false
     },
+    "356bdd6d9b1469168e2a48575a2958028d3268325ea8df2417de300acb4eb173": {
+      "oracleId": "1a20e805-c80b-4710-917b-706d29ec395e",
+      "scryfallId": "6f4bcadd-7eff-4294-94d5-52482a734d5b",
+      "name": "Hope of Ghirapur",
+      "manaCost": "{1}",
+      "cmc": 1,
+      "colors": [],
+      "colorIdentity": [],
+      "typeLine": "Legendary Artifact Creature — Thopter",
+      "supertypes": [
+        "Legendary"
+      ],
+      "types": [
+        "Artifact",
+        "Creature"
+      ],
+      "subtypes": [
+        "Thopter"
+      ],
+      "oracleText": "Flying\nSacrifice Hope of Ghirapur: Until your next turn, target player who was dealt combat damage by Hope of Ghirapur this turn can't cast noncreature spells.",
+      "power": "1",
+      "toughness": "1",
+      "loyalty": null,
+      "defense": null,
+      "keywords": [
+        "Flying"
+      ],
+      "layout": "normal",
+      "commanderLegality": "legal",
+      "isBasicLand": false
+    },
     "3586ee18736c33528f0feace2e40aca09f603e25cd5390487c5630eab702e575": {
       "oracleId": "4325ae73-af43-4a7d-a552-9909f0dc77db",
       "scryfallId": "3b7573c2-484c-4b4e-9c26-0f005bd1daee",
@@ -25177,6 +25317,30 @@
       "commanderLegality": "legal",
       "isBasicLand": false
     },
+    "405f122a5700ebfa073ab0b5320c45b6de5c4c8b3a7260f216ecf5204019f725": {
+      "oracleId": "307be184-176a-40a8-944c-48aa00cfdd29",
+      "scryfallId": "be6dac83-39c2-40dc-a322-76a3ea4e7aee",
+      "name": "Radiant Lotus",
+      "manaCost": "{6}",
+      "cmc": 6,
+      "colors": [],
+      "colorIdentity": [],
+      "typeLine": "Artifact",
+      "supertypes": [],
+      "types": [
+        "Artifact"
+      ],
+      "subtypes": [],
+      "oracleText": "{T}, Sacrifice one or more artifacts: Choose a color. Target player adds three mana of the chosen color for each artifact sacrificed this way. (Activate only as an instant.)",
+      "power": null,
+      "toughness": null,
+      "loyalty": null,
+      "defense": null,
+      "keywords": [],
+      "layout": "normal",
+      "commanderLegality": "legal",
+      "isBasicLand": false
+    },
     "40738373fc9e704d693609a9ae64056c61dee808536573cbf2d43ab85d98048f": {
       "oracleId": "8d83dfb3-5662-4109-b465-bf5f257e58a5",
       "scryfallId": "dee1d595-a998-4652-931f-a1a72446f3a6",
@@ -25775,6 +25939,30 @@
       ],
       "subtypes": [],
       "oracleText": "For any number of opponents, destroy target nonland permanent that player controls.",
+      "power": null,
+      "toughness": null,
+      "loyalty": null,
+      "defense": null,
+      "keywords": [],
+      "layout": "normal",
+      "commanderLegality": "legal",
+      "isBasicLand": false
+    },
+    "42a177707e0cbaa37df50b74961cad2950810cfe8fac55eb0f9d9241c4edd42b": {
+      "oracleId": "abdc1c92-1434-47d3-abaa-debe047903b9",
+      "scryfallId": "c872e2b4-3ca9-4649-b863-17c0c4065f63",
+      "name": "Cryptic Gateway",
+      "manaCost": "{5}",
+      "cmc": 5,
+      "colors": [],
+      "colorIdentity": [],
+      "typeLine": "Artifact",
+      "supertypes": [],
+      "types": [
+        "Artifact"
+      ],
+      "subtypes": [],
+      "oracleText": "Tap two untapped creatures you control: You may put a creature card from your hand that shares a creature type with each creature tapped this way onto the battlefield.",
       "power": null,
       "toughness": null,
       "loyalty": null,
@@ -33057,6 +33245,39 @@
       "commanderLegality": "legal",
       "isBasicLand": false
     },
+    "57f5f547b4c3693c18d5f5462e7e0f5d735d5dbfa69081f7d06d37d85118e936": {
+      "oracleId": "e475c96f-6cf8-4139-92fd-f68ecaae4893",
+      "scryfallId": "8d4ba710-eddb-40ca-b2fe-0e4e778aab9c",
+      "name": "Dog Umbra",
+      "manaCost": "{1}{W}",
+      "cmc": 2,
+      "colors": [
+        "W"
+      ],
+      "colorIdentity": [
+        "W"
+      ],
+      "typeLine": "Enchantment — Aura",
+      "supertypes": [],
+      "types": [
+        "Enchantment"
+      ],
+      "subtypes": [
+        "Aura"
+      ],
+      "oracleText": "Flash\nEnchant creature\nAs long as another player controls enchanted creature, it can't attack or block. Otherwise, this Aura has umbra armor. (If enchanted creature would be destroyed, instead remove all damage from it and destroy this Aura.)",
+      "power": null,
+      "toughness": null,
+      "loyalty": null,
+      "defense": null,
+      "keywords": [
+        "Enchant",
+        "Flash"
+      ],
+      "layout": "normal",
+      "commanderLegality": "legal",
+      "isBasicLand": false
+    },
     "580591a396b098091348f72a7de5779bb9403d1185e6e4403d98bd7517317f8e": {
       "oracleId": "ee3d1f44-e0ca-4ce9-be76-4b675a115156",
       "scryfallId": "b362151e-4ad6-4ae9-91e5-0e4a69d53ca5",
@@ -35387,6 +35608,43 @@
       "defense": null,
       "keywords": [
         "Convoke"
+      ],
+      "layout": "normal",
+      "commanderLegality": "legal",
+      "isBasicLand": false
+    },
+    "5ecb1d8c5fd4276c81d7700a297f1a4bcf4af44a1d65913fa0cef1554c5b3fe2": {
+      "oracleId": "23e6df25-90db-42a4-8658-e592e67be15e",
+      "scryfallId": "61d23407-9fe0-4cbf-b4b5-bc1e132c36e4",
+      "name": "Errant, Street Artist",
+      "manaCost": "{U}",
+      "cmc": 1,
+      "colors": [
+        "U"
+      ],
+      "colorIdentity": [
+        "U"
+      ],
+      "typeLine": "Legendary Creature — Human Rogue",
+      "supertypes": [
+        "Legendary"
+      ],
+      "types": [
+        "Creature"
+      ],
+      "subtypes": [
+        "Human",
+        "Rogue"
+      ],
+      "oracleText": "Flash\nDefender, haste\n{1}{U}, {T}: Copy target spell you control that wasn't cast. You may choose new targets for the copy.",
+      "power": "0",
+      "toughness": "3",
+      "loyalty": null,
+      "defense": null,
+      "keywords": [
+        "Haste",
+        "Flash",
+        "Defender"
       ],
       "layout": "normal",
       "commanderLegality": "legal",
@@ -40096,6 +40354,32 @@
       "defense": null,
       "keywords": [
         "Flashback"
+      ],
+      "layout": "normal",
+      "commanderLegality": "legal",
+      "isBasicLand": false
+    },
+    "6d1fa3620d863cc3b26a4f47fa645294bf93adab0c4ae6ae06e65ccfd2ee86fa": {
+      "oracleId": "12326d23-1fb5-4084-a23a-d6e2c90ea36c",
+      "scryfallId": "e5b7afa9-e07a-4a84-a41f-7a8bc5c1d274",
+      "name": "Arena",
+      "manaCost": null,
+      "cmc": 0,
+      "colors": [],
+      "colorIdentity": [],
+      "typeLine": "Land",
+      "supertypes": [],
+      "types": [
+        "Land"
+      ],
+      "subtypes": [],
+      "oracleText": "{3}, {T}: Tap target creature you control and target creature of an opponent's choice they control. Those creatures fight each other. (Each deals damage equal to its power to the other.)",
+      "power": null,
+      "toughness": null,
+      "loyalty": null,
+      "defense": null,
+      "keywords": [
+        "Fight"
       ],
       "layout": "normal",
       "commanderLegality": "legal",
@@ -48650,6 +48934,40 @@
       "commanderLegality": "legal",
       "isBasicLand": false
     },
+    "869202b01ad0e5cf56255fb0c14cd5b2a494ad4afeac34f63ebfb73343855f25": {
+      "oracleId": "44600a74-9584-488b-a342-2fccd8fa7599",
+      "scryfallId": "dfe9b1b8-dffe-427d-be1e-2c6b8395bd54",
+      "name": "Aeve, Progenitor Ooze",
+      "manaCost": "{2}{G}{G}{G}",
+      "cmc": 5,
+      "colors": [
+        "G"
+      ],
+      "colorIdentity": [
+        "G"
+      ],
+      "typeLine": "Legendary Creature — Ooze",
+      "supertypes": [
+        "Legendary"
+      ],
+      "types": [
+        "Creature"
+      ],
+      "subtypes": [
+        "Ooze"
+      ],
+      "oracleText": "Storm (When you cast this spell, copy it for each spell cast before it this turn. Copies become tokens.)\nAeve isn't legendary if it's a token.\nAeve enters with a +1/+1 counter on it for each other Ooze you control.",
+      "power": "2",
+      "toughness": "2",
+      "loyalty": null,
+      "defense": null,
+      "keywords": [
+        "Storm"
+      ],
+      "layout": "normal",
+      "commanderLegality": "legal",
+      "isBasicLand": false
+    },
     "86c91344101208657ea625b356c6dee15438d8b22fe7e46eaf0ee2e37927d0c3": {
       "oracleId": "702d7b7b-7935-4cb2-9cd7-06f638f5405f",
       "scryfallId": "91844266-8b2f-421f-a944-544c51734e64",
@@ -51487,6 +51805,41 @@
         "Lifelink",
         "Mill",
         "Deathtouch"
+      ],
+      "layout": "normal",
+      "commanderLegality": "legal",
+      "isBasicLand": false
+    },
+    "8f466dcbc76cd569ff12aaab380cb0302fd68cbd82db37773289962955360427": {
+      "oracleId": "13b4aeac-4530-4e09-a547-548b4884bb2f",
+      "scryfallId": "ae875471-346c-4a76-b26f-b7205dad5b80",
+      "name": "The Lunar Whale",
+      "manaCost": "{3}{U}",
+      "cmc": 4,
+      "colors": [
+        "U"
+      ],
+      "colorIdentity": [
+        "U"
+      ],
+      "typeLine": "Legendary Artifact — Vehicle",
+      "supertypes": [
+        "Legendary"
+      ],
+      "types": [
+        "Artifact"
+      ],
+      "subtypes": [
+        "Vehicle"
+      ],
+      "oracleText": "Flying\nYou may look at the top card of your library any time.\nAs long as The Lunar Whale attacked this turn, you may play the top card of your library.\nCrew 1",
+      "power": "3",
+      "toughness": "5",
+      "loyalty": null,
+      "defense": null,
+      "keywords": [
+        "Flying",
+        "Crew"
       ],
       "layout": "normal",
       "commanderLegality": "legal",
@@ -64523,6 +64876,38 @@
       "commanderLegality": "legal",
       "isBasicLand": false
     },
+    "b4efe5b1a558b5df97a90ac428cb12fe1304e8f66171dea162219bed76e91ffb": {
+      "oracleId": "400c9fd8-c307-4b27-af6a-73e100717881",
+      "scryfallId": "e148481d-a969-40d9-9335-d0e06ad8245b",
+      "name": "Shapesharer",
+      "manaCost": "{1}{U}",
+      "cmc": 2,
+      "colors": [
+        "U"
+      ],
+      "colorIdentity": [
+        "U"
+      ],
+      "typeLine": "Creature — Shapeshifter",
+      "supertypes": [],
+      "types": [
+        "Creature"
+      ],
+      "subtypes": [
+        "Shapeshifter"
+      ],
+      "oracleText": "Changeling (This card is every creature type.)\n{2}{U}: Target Shapeshifter becomes a copy of target creature until your next turn.",
+      "power": "1",
+      "toughness": "1",
+      "loyalty": null,
+      "defense": null,
+      "keywords": [
+        "Changeling"
+      ],
+      "layout": "normal",
+      "commanderLegality": "legal",
+      "isBasicLand": false
+    },
     "b4f6e8e8015494bd390831cd145099e0304fedf68c38cb2d126d92bd082c1b63": {
       "oracleId": "93e38650-ce22-4ab9-b79d-cc7b6477c075",
       "scryfallId": "5363c881-443d-43df-afd8-f81e1a1741a2",
@@ -71196,6 +71581,34 @@
       "keywords": [
         "Crew",
         "Trample"
+      ],
+      "layout": "normal",
+      "commanderLegality": "legal",
+      "isBasicLand": false
+    },
+    "c7be87e84a4bebd8054869ea30c5b83773dc82260c7b10f847c67992a1c752d8": {
+      "oracleId": "57f2858e-5793-41fc-9bbb-1fdd3b99fe79",
+      "scryfallId": "e7624e84-93ce-4983-8624-ebc934cab67f",
+      "name": "Mirror Shield",
+      "manaCost": "{2}",
+      "cmc": 2,
+      "colors": [],
+      "colorIdentity": [],
+      "typeLine": "Artifact — Equipment",
+      "supertypes": [],
+      "types": [
+        "Artifact"
+      ],
+      "subtypes": [
+        "Equipment"
+      ],
+      "oracleText": "Equipped creature gets +0/+2 and has hexproof and \"Whenever a creature with deathtouch blocks or becomes blocked by this creature, destroy that creature.\"\nEquip {2} ({2}: Attach to target creature you control. Equip only as a sorcery.)",
+      "power": null,
+      "toughness": null,
+      "loyalty": null,
+      "defense": null,
+      "keywords": [
+        "Equip"
       ],
       "layout": "normal",
       "commanderLegality": "legal",
@@ -81230,6 +81643,37 @@
         "defense": null
       }
     },
+    "e4e9d8804b758b39bbd4c7104ae8f542ac50c572a6c0c454a2f93d6e17e46dc7": {
+      "oracleId": "70538676-2ffb-4cad-827e-b55e81088678",
+      "scryfallId": "bd0f0415-43af-4f5d-8999-853c5d42780d",
+      "name": "Dwarven Mauler",
+      "manaCost": "{R}",
+      "cmc": 1,
+      "colors": [
+        "R"
+      ],
+      "colorIdentity": [
+        "R"
+      ],
+      "typeLine": "Creature — Dwarf Warrior",
+      "supertypes": [],
+      "types": [
+        "Creature"
+      ],
+      "subtypes": [
+        "Dwarf",
+        "Warrior"
+      ],
+      "oracleText": "Equip abilities you activate that target this creature cost {2} less to activate.",
+      "power": "2",
+      "toughness": "1",
+      "loyalty": null,
+      "defense": null,
+      "keywords": [],
+      "layout": "normal",
+      "commanderLegality": "legal",
+      "isBasicLand": false
+    },
     "e4eb36c1e7acd2f8c179dd9e40c310fe8db8390619bddbffec320865b9b463c0": {
       "oracleId": "4446e59c-29f7-4722-92be-2625c1d3dab9",
       "scryfallId": "a4631187-9a5b-43d5-92d8-de6e609d2a03",
@@ -88967,6 +89411,38 @@
         "loyalty": null,
         "defense": null
       }
+    },
+    "f9e580c37315d52c8dcc4799735fff6ecb03e936d3efbe5ad9e81d55a7c2ca4c": {
+      "oracleId": "88d0a394-79e2-42ac-9a37-1a7b78231941",
+      "scryfallId": "313fed71-cfbe-4c83-9437-ac14b2cb159b",
+      "name": "Thunderclap Drake",
+      "manaCost": "{1}{U}",
+      "cmc": 2,
+      "colors": [
+        "U"
+      ],
+      "colorIdentity": [
+        "U"
+      ],
+      "typeLine": "Creature — Drake",
+      "supertypes": [],
+      "types": [
+        "Creature"
+      ],
+      "subtypes": [
+        "Drake"
+      ],
+      "oracleText": "Flying\nInstant and sorcery spells you cast cost {1} less to cast.\n{2}{U}, Sacrifice this creature: When you next cast an instant or sorcery spell this turn, copy it for each time you've cast your commander from the command zone this game. You may choose new targets for the copies.",
+      "power": "2",
+      "toughness": "1",
+      "loyalty": null,
+      "defense": null,
+      "keywords": [
+        "Flying"
+      ],
+      "layout": "normal",
+      "commanderLegality": "legal",
+      "isBasicLand": false
     },
     "f9f590659a10934fae819ca6689ad156e70165316b65a66a87b2bd1822f1a72d": {
       "oracleId": "c1909d70-d8f4-4c54-8587-0a910f123238",

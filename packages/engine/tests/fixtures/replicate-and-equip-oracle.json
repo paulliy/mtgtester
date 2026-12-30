@@ -1,0 +1,513 @@
+{
+  "schemaVersion": 1,
+  "source": "packages/server/fixtures/edhrec-pinned-oracle.json",
+  "pinnedAt": "2026-12-30",
+  "cards": [
+    {
+      "sha256": "869202b01ad0e5cf56255fb0c14cd5b2a494ad4afeac34f63ebfb73343855f25",
+      "card": {
+        "oracleId": "44600a74-9584-488b-a342-2fccd8fa7599",
+        "scryfallId": "dfe9b1b8-dffe-427d-be1e-2c6b8395bd54",
+        "name": "Aeve, Progenitor Ooze",
+        "manaCost": "{2}{G}{G}{G}",
+        "cmc": 5,
+        "colors": [
+          "G"
+        ],
+        "colorIdentity": [
+          "G"
+        ],
+        "typeLine": "Legendary Creature — Ooze",
+        "supertypes": [
+          "Legendary"
+        ],
+        "types": [
+          "Creature"
+        ],
+        "subtypes": [
+          "Ooze"
+        ],
+        "oracleText": "Storm (When you cast this spell, copy it for each spell cast before it this turn. Copies become tokens.)\nAeve isn't legendary if it's a token.\nAeve enters with a +1/+1 counter on it for each other Ooze you control.",
+        "power": "2",
+        "toughness": "2",
+        "loyalty": null,
+        "defense": null,
+        "keywords": [
+          "Storm"
+        ],
+        "layout": "normal",
+        "commanderLegality": "legal",
+        "isBasicLand": false
+      }
+    },
+    {
+      "sha256": "6d1fa3620d863cc3b26a4f47fa645294bf93adab0c4ae6ae06e65ccfd2ee86fa",
+      "card": {
+        "oracleId": "12326d23-1fb5-4084-a23a-d6e2c90ea36c",
+        "scryfallId": "e5b7afa9-e07a-4a84-a41f-7a8bc5c1d274",
+        "name": "Arena",
+        "manaCost": null,
+        "cmc": 0,
+        "colors": [],
+        "colorIdentity": [],
+        "typeLine": "Land",
+        "supertypes": [],
+        "types": [
+          "Land"
+        ],
+        "subtypes": [],
+        "oracleText": "{3}, {T}: Tap target creature you control and target creature of an opponent's choice they control. Those creatures fight each other. (Each deals damage equal to its power to the other.)",
+        "power": null,
+        "toughness": null,
+        "loyalty": null,
+        "defense": null,
+        "keywords": [
+          "Fight"
+        ],
+        "layout": "normal",
+        "commanderLegality": "legal",
+        "isBasicLand": false
+      }
+    },
+    {
+      "sha256": "42a177707e0cbaa37df50b74961cad2950810cfe8fac55eb0f9d9241c4edd42b",
+      "card": {
+        "oracleId": "abdc1c92-1434-47d3-abaa-debe047903b9",
+        "scryfallId": "c872e2b4-3ca9-4649-b863-17c0c4065f63",
+        "name": "Cryptic Gateway",
+        "manaCost": "{5}",
+        "cmc": 5,
+        "colors": [],
+        "colorIdentity": [],
+        "typeLine": "Artifact",
+        "supertypes": [],
+        "types": [
+          "Artifact"
+        ],
+        "subtypes": [],
+        "oracleText": "Tap two untapped creatures you control: You may put a creature card from your hand that shares a creature type with each creature tapped this way onto the battlefield.",
+        "power": null,
+        "toughness": null,
+        "loyalty": null,
+        "defense": null,
+        "keywords": [],
+        "layout": "normal",
+        "commanderLegality": "legal",
+        "isBasicLand": false
+      }
+    },
+    {
+      "sha256": "57f5f547b4c3693c18d5f5462e7e0f5d735d5dbfa69081f7d06d37d85118e936",
+      "card": {
+        "oracleId": "e475c96f-6cf8-4139-92fd-f68ecaae4893",
+        "scryfallId": "8d4ba710-eddb-40ca-b2fe-0e4e778aab9c",
+        "name": "Dog Umbra",
+        "manaCost": "{1}{W}",
+        "cmc": 2,
+        "colors": [
+          "W"
+        ],
+        "colorIdentity": [
+          "W"
+        ],
+        "typeLine": "Enchantment — Aura",
+        "supertypes": [],
+        "types": [
+          "Enchantment"
+        ],
+        "subtypes": [
+          "Aura"
+        ],
+        "oracleText": "Flash\nEnchant creature\nAs long as another player controls enchanted creature, it can't attack or block. Otherwise, this Aura has umbra armor. (If enchanted creature would be destroyed, instead remove all damage from it and destroy this Aura.)",
+        "power": null,
+        "toughness": null,
+        "loyalty": null,
+        "defense": null,
+        "keywords": [
+          "Enchant",
+          "Flash"
+        ],
+        "layout": "normal",
+        "commanderLegality": "legal",
+        "isBasicLand": false
+      }
+    },
+    {
+      "sha256": "e4e9d8804b758b39bbd4c7104ae8f542ac50c572a6c0c454a2f93d6e17e46dc7",
+      "card": {
+        "oracleId": "70538676-2ffb-4cad-827e-b55e81088678",
+        "scryfallId": "bd0f0415-43af-4f5d-8999-853c5d42780d",
+        "name": "Dwarven Mauler",
+        "manaCost": "{R}",
+        "cmc": 1,
+        "colors": [
+          "R"
+        ],
+        "colorIdentity": [
+          "R"
+        ],
+        "typeLine": "Creature — Dwarf Warrior",
+        "supertypes": [],
+        "types": [
+          "Creature"
+        ],
+        "subtypes": [
+          "Dwarf",
+          "Warrior"
+        ],
+        "oracleText": "Equip abilities you activate that target this creature cost {2} less to activate.",
+        "power": "2",
+        "toughness": "1",
+        "loyalty": null,
+        "defense": null,
+        "keywords": [],
+        "layout": "normal",
+        "commanderLegality": "legal",
+        "isBasicLand": false
+      }
+    },
+    {
+      "sha256": "5ecb1d8c5fd4276c81d7700a297f1a4bcf4af44a1d65913fa0cef1554c5b3fe2",
+      "card": {
+        "oracleId": "23e6df25-90db-42a4-8658-e592e67be15e",
+        "scryfallId": "61d23407-9fe0-4cbf-b4b5-bc1e132c36e4",
+        "name": "Errant, Street Artist",
+        "manaCost": "{U}",
+        "cmc": 1,
+        "colors": [
+          "U"
+        ],
+        "colorIdentity": [
+          "U"
+        ],
+        "typeLine": "Legendary Creature — Human Rogue",
+        "supertypes": [
+          "Legendary"
+        ],
+        "types": [
+          "Creature"
+        ],
+        "subtypes": [
+          "Human",
+          "Rogue"
+        ],
+        "oracleText": "Flash\nDefender, haste\n{1}{U}, {T}: Copy target spell you control that wasn't cast. You may choose new targets for the copy.",
+        "power": "0",
+        "toughness": "3",
+        "loyalty": null,
+        "defense": null,
+        "keywords": [
+          "Haste",
+          "Flash",
+          "Defender"
+        ],
+        "layout": "normal",
+        "commanderLegality": "legal",
+        "isBasicLand": false
+      }
+    },
+    {
+      "sha256": "0400bd17f3b5432af10b15e3200292e10971a03205c2f22f69e464ff18917a11",
+      "card": {
+        "oracleId": "6227fb65-d7ef-4bc6-a076-9aa10941632c",
+        "scryfallId": "15d2737c-d8ef-4b03-9316-be3f61288d3c",
+        "name": "Hatchery Sliver",
+        "manaCost": "{1}{G}",
+        "cmc": 2,
+        "colors": [
+          "G"
+        ],
+        "colorIdentity": [
+          "G"
+        ],
+        "typeLine": "Creature — Sliver",
+        "supertypes": [],
+        "types": [
+          "Creature"
+        ],
+        "subtypes": [
+          "Sliver"
+        ],
+        "oracleText": "Replicate {1}{G} (When you cast this spell, copy it for each time you paid its replicate cost.)\nEach Sliver spell you cast has replicate. The replicate cost is equal to its mana cost. (A copy of a permanent spell becomes a token.)",
+        "power": "2",
+        "toughness": "2",
+        "loyalty": null,
+        "defense": null,
+        "keywords": [
+          "Replicate"
+        ],
+        "layout": "normal",
+        "commanderLegality": "legal",
+        "isBasicLand": false
+      }
+    },
+    {
+      "sha256": "356bdd6d9b1469168e2a48575a2958028d3268325ea8df2417de300acb4eb173",
+      "card": {
+        "oracleId": "1a20e805-c80b-4710-917b-706d29ec395e",
+        "scryfallId": "6f4bcadd-7eff-4294-94d5-52482a734d5b",
+        "name": "Hope of Ghirapur",
+        "manaCost": "{1}",
+        "cmc": 1,
+        "colors": [],
+        "colorIdentity": [],
+        "typeLine": "Legendary Artifact Creature — Thopter",
+        "supertypes": [
+          "Legendary"
+        ],
+        "types": [
+          "Artifact",
+          "Creature"
+        ],
+        "subtypes": [
+          "Thopter"
+        ],
+        "oracleText": "Flying\nSacrifice Hope of Ghirapur: Until your next turn, target player who was dealt combat damage by Hope of Ghirapur this turn can't cast noncreature spells.",
+        "power": "1",
+        "toughness": "1",
+        "loyalty": null,
+        "defense": null,
+        "keywords": [
+          "Flying"
+        ],
+        "layout": "normal",
+        "commanderLegality": "legal",
+        "isBasicLand": false
+      }
+    },
+    {
+      "sha256": "c7be87e84a4bebd8054869ea30c5b83773dc82260c7b10f847c67992a1c752d8",
+      "card": {
+        "oracleId": "57f2858e-5793-41fc-9bbb-1fdd3b99fe79",
+        "scryfallId": "e7624e84-93ce-4983-8624-ebc934cab67f",
+        "name": "Mirror Shield",
+        "manaCost": "{2}",
+        "cmc": 2,
+        "colors": [],
+        "colorIdentity": [],
+        "typeLine": "Artifact — Equipment",
+        "supertypes": [],
+        "types": [
+          "Artifact"
+        ],
+        "subtypes": [
+          "Equipment"
+        ],
+        "oracleText": "Equipped creature gets +0/+2 and has hexproof and \"Whenever a creature with deathtouch blocks or becomes blocked by this creature, destroy that creature.\"\nEquip {2} ({2}: Attach to target creature you control. Equip only as a sorcery.)",
+        "power": null,
+        "toughness": null,
+        "loyalty": null,
+        "defense": null,
+        "keywords": [
+          "Equip"
+        ],
+        "layout": "normal",
+        "commanderLegality": "legal",
+        "isBasicLand": false
+      }
+    },
+    {
+      "sha256": "405f122a5700ebfa073ab0b5320c45b6de5c4c8b3a7260f216ecf5204019f725",
+      "card": {
+        "oracleId": "307be184-176a-40a8-944c-48aa00cfdd29",
+        "scryfallId": "be6dac83-39c2-40dc-a322-76a3ea4e7aee",
+        "name": "Radiant Lotus",
+        "manaCost": "{6}",
+        "cmc": 6,
+        "colors": [],
+        "colorIdentity": [],
+        "typeLine": "Artifact",
+        "supertypes": [],
+        "types": [
+          "Artifact"
+        ],
+        "subtypes": [],
+        "oracleText": "{T}, Sacrifice one or more artifacts: Choose a color. Target player adds three mana of the chosen color for each artifact sacrificed this way. (Activate only as an instant.)",
+        "power": null,
+        "toughness": null,
+        "loyalty": null,
+        "defense": null,
+        "keywords": [],
+        "layout": "normal",
+        "commanderLegality": "legal",
+        "isBasicLand": false
+      }
+    },
+    {
+      "sha256": "b4efe5b1a558b5df97a90ac428cb12fe1304e8f66171dea162219bed76e91ffb",
+      "card": {
+        "oracleId": "400c9fd8-c307-4b27-af6a-73e100717881",
+        "scryfallId": "e148481d-a969-40d9-9335-d0e06ad8245b",
+        "name": "Shapesharer",
+        "manaCost": "{1}{U}",
+        "cmc": 2,
+        "colors": [
+          "U"
+        ],
+        "colorIdentity": [
+          "U"
+        ],
+        "typeLine": "Creature — Shapeshifter",
+        "supertypes": [],
+        "types": [
+          "Creature"
+        ],
+        "subtypes": [
+          "Shapeshifter"
+        ],
+        "oracleText": "Changeling (This card is every creature type.)\n{2}{U}: Target Shapeshifter becomes a copy of target creature until your next turn.",
+        "power": "1",
+        "toughness": "1",
+        "loyalty": null,
+        "defense": null,
+        "keywords": [
+          "Changeling"
+        ],
+        "layout": "normal",
+        "commanderLegality": "legal",
+        "isBasicLand": false
+      }
+    },
+    {
+      "sha256": "20f455aff293f405000250848405d5038fbe7b79d9f5f134820c5c166d8bab55",
+      "card": {
+        "oracleId": "973c49a1-8425-40b9-8bdc-2c2434222314",
+        "scryfallId": "afbec7e7-f5b9-407e-bf96-2e088710e791",
+        "name": "Sting, the Glinting Dagger",
+        "manaCost": "{2}",
+        "cmc": 2,
+        "colors": [],
+        "colorIdentity": [],
+        "typeLine": "Legendary Artifact — Equipment",
+        "supertypes": [
+          "Legendary"
+        ],
+        "types": [
+          "Artifact"
+        ],
+        "subtypes": [
+          "Equipment"
+        ],
+        "oracleText": "Equipped creature gets +1/+1 and has haste.\nAt the beginning of each combat, untap equipped creature.\nEquipped creature has first strike as long as it's blocking or blocked by a Goblin or Orc.\nEquip {2}",
+        "power": null,
+        "toughness": null,
+        "loyalty": null,
+        "defense": null,
+        "keywords": [
+          "Equip"
+        ],
+        "layout": "normal",
+        "commanderLegality": "legal",
+        "isBasicLand": false
+      }
+    },
+    {
+      "sha256": "8f466dcbc76cd569ff12aaab380cb0302fd68cbd82db37773289962955360427",
+      "card": {
+        "oracleId": "13b4aeac-4530-4e09-a547-548b4884bb2f",
+        "scryfallId": "ae875471-346c-4a76-b26f-b7205dad5b80",
+        "name": "The Lunar Whale",
+        "manaCost": "{3}{U}",
+        "cmc": 4,
+        "colors": [
+          "U"
+        ],
+        "colorIdentity": [
+          "U"
+        ],
+        "typeLine": "Legendary Artifact — Vehicle",
+        "supertypes": [
+          "Legendary"
+        ],
+        "types": [
+          "Artifact"
+        ],
+        "subtypes": [
+          "Vehicle"
+        ],
+        "oracleText": "Flying\nYou may look at the top card of your library any time.\nAs long as The Lunar Whale attacked this turn, you may play the top card of your library.\nCrew 1",
+        "power": "3",
+        "toughness": "5",
+        "loyalty": null,
+        "defense": null,
+        "keywords": [
+          "Flying",
+          "Crew"
+        ],
+        "layout": "normal",
+        "commanderLegality": "legal",
+        "isBasicLand": false
+      }
+    },
+    {
+      "sha256": "110b864d8cee6914f901911f32015e2bdac66916cc1e38e6a748b5be08c1d6da",
+      "card": {
+        "oracleId": "97d61346-bd53-4eb8-a920-6ae0382eb20d",
+        "scryfallId": "1625be56-a8e9-44f3-a213-b758bffd447f",
+        "name": "Thief of Blood",
+        "manaCost": "{4}{B}{B}",
+        "cmc": 6,
+        "colors": [
+          "B"
+        ],
+        "colorIdentity": [
+          "B"
+        ],
+        "typeLine": "Creature — Vampire",
+        "supertypes": [],
+        "types": [
+          "Creature"
+        ],
+        "subtypes": [
+          "Vampire"
+        ],
+        "oracleText": "Flying\nAs this creature enters, remove all counters from all permanents. This creature enters with a +1/+1 counter on it for each counter removed this way.",
+        "power": "1",
+        "toughness": "1",
+        "loyalty": null,
+        "defense": null,
+        "keywords": [
+          "Flying"
+        ],
+        "layout": "normal",
+        "commanderLegality": "legal",
+        "isBasicLand": false
+      }
+    },
+    {
+      "sha256": "f9e580c37315d52c8dcc4799735fff6ecb03e936d3efbe5ad9e81d55a7c2ca4c",
+      "card": {
+        "oracleId": "88d0a394-79e2-42ac-9a37-1a7b78231941",
+        "scryfallId": "313fed71-cfbe-4c83-9437-ac14b2cb159b",
+        "name": "Thunderclap Drake",
+        "manaCost": "{1}{U}",
+        "cmc": 2,
+        "colors": [
+          "U"
+        ],
+        "colorIdentity": [
+          "U"
+        ],
+        "typeLine": "Creature — Drake",
+        "supertypes": [],
+        "types": [
+          "Creature"
+        ],
+        "subtypes": [
+          "Drake"
+        ],
+        "oracleText": "Flying\nInstant and sorcery spells you cast cost {1} less to cast.\n{2}{U}, Sacrifice this creature: When you next cast an instant or sorcery spell this turn, copy it for each time you've cast your commander from the command zone this game. You may choose new targets for the copies.",
+        "power": "2",
+        "toughness": "1",
+        "loyalty": null,
+        "defense": null,
+        "keywords": [
+          "Flying"
+        ],
+        "layout": "normal",
+        "commanderLegality": "legal",
+        "isBasicLand": false
+      }
+    }
+  ]
+}

@@ -1,0 +1,83 @@
+{
+  "schemaVersion": 1,
+  "card": "Cryptic Gateway",
+  "supportCards": [
+    {
+      "name": "Scenario Adept",
+      "typeLine": "Creature — Elf Wizard",
+      "manaCost": "{1}",
+      "oracleText": "",
+      "power": "1",
+      "toughness": "1"
+    },
+    {
+      "name": "Scenario Champion",
+      "typeLine": "Creature — Human Warrior",
+      "manaCost": "{1}",
+      "oracleText": "",
+      "power": "2",
+      "toughness": "2"
+    },
+    {
+      "name": "Scenario Ranger",
+      "typeLine": "Creature — Elf Warrior",
+      "manaCost": "{5}{G}{G}",
+      "oracleText": "",
+      "power": "6",
+      "toughness": "6"
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "cryptic-gateway-shared-type",
+      "title": "Cryptic Gateway: open the way for a cousin",
+      "clauses": [1],
+      "instructions": [
+        "Tap Scenario Adept and Scenario Champion for Cryptic Gateway.",
+        "Put Scenario Ranger, an Elf Warrior, onto the battlefield."
+      ],
+      "expectedOutcome": "Scenario Ranger is on the battlefield.",
+      "seats": {
+        "P1": {
+          "hand": ["Scenario Ranger"],
+          "battlefield": ["Cryptic Gateway", "Scenario Adept", "Scenario Champion"]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/^Cryptic Gateway: /"
+        },
+        {
+          "player": "P1",
+          "choose": "/Scenario Adept/"
+        },
+        {
+          "player": "P1",
+          "choose": "/Scenario Ranger/"
+        }
+      ],
+      "expect": [
+        {
+          "zone": {
+            "player": "P1",
+            "zone": "battlefield",
+            "has": ["Scenario Ranger"]
+          }
+        },
+        {
+          "tapped": {
+            "card": "Scenario Adept",
+            "equals": true
+          }
+        },
+        {
+          "tapped": {
+            "card": "Scenario Champion",
+            "equals": true
+          }
+        }
+      ]
+    }
+  ]
+}

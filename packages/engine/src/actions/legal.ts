@@ -25,6 +25,7 @@ import {
   mayCastWarped,
   casualtyCosts,
   casualtyLabel,
+  isProwlCost,
   withGrantedCasts,
 } from '../casting/permissions';
 import { legalTargetMenus, type TargetMenu } from '../targets/announcement';
@@ -2167,6 +2168,26 @@ function priorityOptions(ctx: GameContext, player: EnginePlayerState): EngineAct
       // permission applies, and which permanent-type budget it spends, is judged on the bestowed
       // Aura enchantment spell, not the creature card (CR 601.3e, 702.103b).
       for (const [index, alt] of (def.alternativeCasts ?? []).entries()) {
+        if (alt.kind === 'nonMana' && isProwlCost(alt)) {
+          if (
+            alt.condition !== undefined &&
+            !evaluateCondition(conditionCtx(), alt.condition, {
+              cardId: obj.cardId,
+              controllerId: player.id,
+            })
+          )
+            continue;
+          const start = options.length;
+          offerCast(
+            alternativeManaCost(ctx, player.id, obj.cardId, alt),
+            [...spellAdditionalCosts, ...(alt.costs ?? [])],
+            def,
+            { alternativeCast: alt.kind, altIndex: index },
+            ' (prowl)',
+          );
+          applyZonePermission(start, permission, separatelyCastableFromTop);
+          continue;
+        }
         if (
           alt.kind !== 'bestow' &&
           alt.kind !== 'adventure' &&
@@ -2296,7 +2317,7 @@ function priorityOptions(ctx: GameContext, player: EnginePlayerState): EngineAct
         if (fromCommand && alt.from === 'hand') continue;
         if (
           fromGraveyard
-            ? alt.from !== 'graveyard'
+            ? alt.from !== 'graveyard' && !(ownGraveyardCast && isProwlCost(alt))
             : alt.from === 'graveyard' || alt.from === 'exile'
         )
           continue;
@@ -2583,7 +2604,11 @@ function priorityOptions(ctx: GameContext, player: EnginePlayerState): EngineAct
       ) {
         continue;
       }
-      if (activated.timing === 'sorcery' && !sorcerySpeed && !(equipsAnytime && isEquip(activated.ability)))
+      if (
+        activated.timing === 'sorcery' &&
+        !sorcerySpeed &&
+        !(equipsAnytime && isEquip(activated.ability))
+      )
         continue;
       if (activated.timing === 'yourTurn' && !isActive) continue;
       // CR 602.5f — "activate only once each turn", tracked on the permanent.

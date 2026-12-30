@@ -469,10 +469,15 @@ export const anyOfConditions = (...of: Condition[]): Condition => ({ kind: 'anyO
  * A condition on the board that the layer engine answers itself, from the characteristics its pass
  * has produced so far (CR 613.8a), when it decides whether a continuous effect exists.
  */
-export type BoardCondition = Extract<Condition, { kind: 'countPermanents' | 'anOpponentControls' }>;
+export type BoardCondition = Extract<
+  Condition,
+  { kind: 'countPermanents' | 'anOpponentControls' | 'hostInCombatWith' }
+>;
 
 export function boardConditionOf(condition: Condition | undefined): BoardCondition | undefined {
-  return condition?.kind === 'countPermanents' || condition?.kind === 'anOpponentControls'
+  return condition?.kind === 'countPermanents' ||
+    condition?.kind === 'anOpponentControls' ||
+    condition?.kind === 'hostInCombatWith'
     ? condition
     : undefined;
 }

@@ -1571,8 +1571,7 @@ export function applyCopy(
   perm.timestamp = ctx.state.nextTimestamp++;
   perm.copyUntilEot = opts.untilEot === true;
   if (opts.untilNextTurnOf === undefined) delete perm.copyUntilNextTurn;
-  else
-    perm.copyUntilNextTurn = { playerId: opts.untilNextTurnOf, setTurn: ctx.state.turnNumber };
+  else perm.copyUntilNextTurn = { playerId: opts.untilNextTurnOf, setTurn: ctx.state.turnNumber };
 }
 
 /**
@@ -2121,7 +2120,9 @@ export function* moveObject(
     // One that may enter as a copy has its counters placed once that is decided, below.
     const mayEnterAsCopy = target.faceDown !== true && def.entersAsCopy !== undefined;
     const entryCounters =
-      target.faceDown === true || mayEnterAsCopy || def.devour === undefined
+      target.faceDown === true ||
+      mayEnterAsCopy ||
+      (def.devour === undefined && def.entersTakingCounters !== true)
         ? target.withCounters
         : withMoreCounters(
             target.withCounters,
