@@ -1,0 +1,43 @@
+{
+  "schemaVersion": 1,
+  "card": "The Prydwen, Steel Flagship",
+  "supportCards": [
+    {
+      "name": "Scenario Glass",
+      "typeLine": "Artifact",
+      "manaCost": "{2}",
+      "oracleText": "{T}: Add {C}."
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "the-prydwen-steel-flagship-knights",
+      "title": "The Prydwen, Steel Flagship: Knights grow when an artifact enters",
+      "clauses": [2],
+      "instructions": ["Cast Scenario Glass, a nontoken artifact."],
+      "expectedOutcome": "P1 creates a Human Knight that is 4/4 this turn.",
+      "seats": {
+        "P1": {
+          "hand": ["Scenario Glass"],
+          "battlefield": ["The Prydwen, Steel Flagship", "Plains", "Plains"]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/^Cast Scenario Glass/"
+        }
+      ],
+      "expect": [
+        {
+          "stats": {
+            "card": "Human Knight",
+            "power": 4,
+            "toughness": 4,
+            "player": "P1"
+          }
+        }
+      ]
+    }
+  ]
+}

@@ -91,6 +91,8 @@ export type Condition =
       /** "At least two more lands than you" (Isolated Watchtower); one more when absent. */
       by?: number;
     }
+  /** "If an opponent has at least four more cards in hand than you" (Teachings of the Archaics). */
+  | { kind: 'opponentHasMoreCardsInHand'; by: number }
   /**
    * "you control three or more lands with the same name" (Endless Atlas, Sceptre of Eternal
    * Glory): some single name is shared by at least `n` lands you control.
@@ -177,6 +179,11 @@ export type Condition =
   | { kind: 'impended' }
   /** "If this permanent is attached to a creature" (reconfigure, CR 702.151a). */
   | { kind: 'sourceAttachedToCreature' }
+  /**
+   * The creature the source is attached to is blocking, or blocked by, a creature matching
+   * `selector` (Sting, the Glinting Dagger).
+   */
+  | { kind: 'hostInCombatWith'; selector: Selector }
   /**
    * Evolve's intervening-if (CR 702.100a): the creature that entered (last known information if
    * it left) has greater power or toughness than this creature, both being creatures (702.100c).
@@ -468,10 +475,15 @@ export const anyOfConditions = (...of: Condition[]): Condition => ({ kind: 'anyO
  * A condition on the board that the layer engine answers itself, from the characteristics its pass
  * has produced so far (CR 613.8a), when it decides whether a continuous effect exists.
  */
-export type BoardCondition = Extract<Condition, { kind: 'countPermanents' | 'anOpponentControls' }>;
+export type BoardCondition = Extract<
+  Condition,
+  { kind: 'countPermanents' | 'anOpponentControls' | 'hostInCombatWith' }
+>;
 
 export function boardConditionOf(condition: Condition | undefined): BoardCondition | undefined {
-  return condition?.kind === 'countPermanents' || condition?.kind === 'anOpponentControls'
+  return condition?.kind === 'countPermanents' ||
+    condition?.kind === 'anOpponentControls' ||
+    condition?.kind === 'hostInCombatWith'
     ? condition
     : undefined;
 }
@@ -521,6 +533,7 @@ export function isChoiceCondition(condition: Condition): boolean {
       return isChoiceCondition(condition.of);
     case 'countPermanents':
     case 'opponentControlsMore':
+    case 'opponentHasMoreCardsInHand':
     case 'opponentCount':
     case 'anyPlayerLifeAtMost':
     case 'anOpponentControls':
@@ -546,6 +559,7 @@ export function isChoiceCondition(condition: Condition): boolean {
     case 'evoked':
     case 'impended':
     case 'sourceAttachedToCreature':
+    case 'hostInCombatWith':
     case 'evolves':
     case 'castDuringYourMainPhase':
     case 'castFromGraveyard':
@@ -740,6 +754,13 @@ export function evaluateCondition(
         return true;
       });
       return compare(inScope.length, condition.cmp, condition.n);
+    }
+    case 'opponentHasMoreCardsInHand': {
+      const mine =
+        ctx.state.players.find((player) => player.id === source.controllerId)?.hand.length ?? 0;
+      return opponentsOf(ctx, source.controllerId).some(
+        (opponent) => opponent.hand.length >= mine + condition.by,
+      );
     }
     case 'opponentControlsMore': {
       // Counted per opponent and compared against yours, so "more lands than you" stays a
@@ -1222,6 +1243,17 @@ export function evaluateCondition(
         (candidate) =>
           candidate.id === source.objectId && candidate.castDuringOwnMainPhase === true,
       );
+    case 'hostInCombatWith': {
+      const source_ = ctx.state.battlefield.find((perm) => perm.cardId === source.cardId);
+      const host = ctx.state.battlefield.find((perm) => perm.id === source_?.attachedTo);
+      return (
+        host !== undefined &&
+        selectPermanents(ctx, condition.selector, source).some(
+          (perm) =>
+            perm.blockedByOrdered.includes(host.id) || host.blockedByOrdered.includes(perm.id),
+        )
+      );
+    }
     case 'sourceAttachedToCreature': {
       const attached = ctx.state.battlefield.find((perm) => perm.cardId === source.cardId);
       return ctx.state.battlefield.some(

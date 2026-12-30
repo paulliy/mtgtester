@@ -1,0 +1,51 @@
+{
+  "schemaVersion": 1,
+  "card": "Vengeful Regrowth",
+  "supportCards": [],
+  "scenarios": [
+    {
+      "id": "vengeful-regrowth-plant-for-each",
+      "title": "Vengeful Regrowth: a Plant Warrior for each land",
+      "clauses": [1],
+      "instructions": ["Cast Vengeful Regrowth and return Plains and Island."],
+      "expectedOutcome": "Both lands return tapped, and P1 creates two 4/2 Plant Warriors.",
+      "seats": {
+        "P1": {
+          "hand": ["Vengeful Regrowth"],
+          "battlefield": ["Forest", "Forest", "Forest", "Forest", "Forest", "Forest"],
+          "graveyard": ["Plains", "Island"]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/^Cast Vengeful Regrowth/"
+        },
+        {
+          "player": "P1",
+          "choose": "/Plains/"
+        },
+        {
+          "player": "P1",
+          "choose": "/Island/"
+        }
+      ],
+      "expect": [
+        {
+          "zone": {
+            "player": "P1",
+            "zone": "battlefield",
+            "has": ["Plains", "Island"]
+          }
+        },
+        {
+          "zone": {
+            "player": "P1",
+            "zone": "battlefield",
+            "has": ["Plant Warrior", "Plant Warrior"]
+          }
+        }
+      ]
+    }
+  ]
+}

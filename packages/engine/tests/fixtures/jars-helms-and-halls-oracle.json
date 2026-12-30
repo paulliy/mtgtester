@@ -1,0 +1,469 @@
+{
+  "schemaVersion": 1,
+  "source": "packages/server/fixtures/edhrec-pinned-oracle.json",
+  "pinnedAt": "2026-12-30",
+  "cards": [
+    {
+      "sha256": "83c770b41d475369ddfbcedabc9334d798d5e86b902414c495adaaf4e1a82618",
+      "card": {
+        "oracleId": "1bf04a2a-7f96-412c-9d91-034bef26e1b6",
+        "scryfallId": "174ee9e7-8040-4b53-8d0d-177ce924521c",
+        "name": "Dread Linnorm // Scale Deflection",
+        "manaCost": "{6}{G}",
+        "cmc": 7,
+        "colors": [
+          "G"
+        ],
+        "colorIdentity": [
+          "G"
+        ],
+        "typeLine": "Creature — Snake Dragon",
+        "supertypes": [],
+        "types": [
+          "Creature"
+        ],
+        "subtypes": [
+          "Snake",
+          "Dragon"
+        ],
+        "oracleText": "This creature can't be blocked by creatures with power 3 or less.",
+        "power": "7",
+        "toughness": "6",
+        "loyalty": null,
+        "defense": null,
+        "keywords": [],
+        "layout": "adventure",
+        "commanderLegality": "legal",
+        "isBasicLand": false,
+        "backFace": {
+          "name": "Scale Deflection",
+          "typeLine": "Instant — Adventure",
+          "oracleText": "Put two +1/+1 counters on target creature and untap it. It gains hexproof until end of turn. (Then exile this card. You may cast the creature later from exile.)",
+          "manaCost": "{3}{G}",
+          "colors": [
+            "G"
+          ],
+          "power": null,
+          "toughness": null,
+          "loyalty": null,
+          "defense": null
+        }
+      }
+    },
+    {
+      "sha256": "07cde08332e14115f0757ccce52e7577777fe7198784863eb62e22e30950e979",
+      "card": {
+        "oracleId": "d901e17f-a5f4-49d9-8a6d-ab771949af24",
+        "scryfallId": "2c6606d1-619f-4cc9-8d5b-771c4b4d9615",
+        "name": "Dream Halls",
+        "manaCost": "{3}{U}{U}",
+        "cmc": 5,
+        "colors": [
+          "U"
+        ],
+        "colorIdentity": [
+          "U"
+        ],
+        "typeLine": "Enchantment",
+        "supertypes": [],
+        "types": [
+          "Enchantment"
+        ],
+        "subtypes": [],
+        "oracleText": "Rather than pay the mana cost for a spell, its controller may discard a card that shares a color with that spell.",
+        "power": null,
+        "toughness": null,
+        "loyalty": null,
+        "defense": null,
+        "keywords": [],
+        "layout": "normal",
+        "commanderLegality": "legal",
+        "isBasicLand": false
+      }
+    },
+    {
+      "sha256": "fcc138ee60f8e03b601b8f1a5c79b43979ddccc66bf8df3d3d4089bc36fb6e0a",
+      "card": {
+        "oracleId": "16cadebf-c484-41f8-9e38-5c2c528f5b54",
+        "scryfallId": "ec837c3e-a66f-43c0-adb4-4eefe7888cac",
+        "name": "Helm of Obedience",
+        "manaCost": "{4}",
+        "cmc": 4,
+        "colors": [],
+        "colorIdentity": [],
+        "typeLine": "Artifact",
+        "supertypes": [],
+        "types": [
+          "Artifact"
+        ],
+        "subtypes": [],
+        "oracleText": "{X}, {T}: Target opponent mills a card, then repeats this process until a creature card or X cards have been put into their graveyard this way, whichever comes first. If one or more creature cards were put into that graveyard this way, sacrifice this artifact and put one of them onto the battlefield under your control. X can't be 0.",
+        "power": null,
+        "toughness": null,
+        "loyalty": null,
+        "defense": null,
+        "keywords": [
+          "Mill"
+        ],
+        "layout": "normal",
+        "commanderLegality": "legal",
+        "isBasicLand": false
+      }
+    },
+    {
+      "sha256": "a8fca324a49f3f2488db7dbdee5f60479b4e74891a25553daddfafaf4af63f4b",
+      "card": {
+        "oracleId": "ad3f4ec9-9905-421b-98ed-78bb6fc9b450",
+        "scryfallId": "aa6c3c8a-aa35-46b3-8769-27b4244457b0",
+        "name": "Jhoira of the Ghitu",
+        "manaCost": "{1}{U}{R}",
+        "cmc": 3,
+        "colors": [
+          "R",
+          "U"
+        ],
+        "colorIdentity": [
+          "R",
+          "U"
+        ],
+        "typeLine": "Legendary Creature — Human Wizard",
+        "supertypes": [
+          "Legendary"
+        ],
+        "types": [
+          "Creature"
+        ],
+        "subtypes": [
+          "Human",
+          "Wizard"
+        ],
+        "oracleText": "{2}, Exile a nonland card from your hand: Put four time counters on the exiled card. If it doesn't have suspend, it gains suspend. (At the beginning of your upkeep, remove a time counter. When the last is removed, you may cast it without paying its mana cost. If it's a creature, it has haste.)",
+        "power": "2",
+        "toughness": "2",
+        "loyalty": null,
+        "defense": null,
+        "keywords": [],
+        "layout": "normal",
+        "commanderLegality": "legal",
+        "isBasicLand": false
+      }
+    },
+    {
+      "sha256": "57e98ee4469b942a16c0105e6b75b4c30edbbb29373454f90ddb0a9fdfc25dc2",
+      "card": {
+        "oracleId": "62320290-ac8e-4f92-bb06-3368f66ae0a9",
+        "scryfallId": "8c11a413-7f33-4b63-bdd9-e143e529f56d",
+        "name": "Keys to the House",
+        "manaCost": "{1}",
+        "cmc": 1,
+        "colors": [],
+        "colorIdentity": [],
+        "typeLine": "Artifact",
+        "supertypes": [],
+        "types": [
+          "Artifact"
+        ],
+        "subtypes": [],
+        "oracleText": "{1}, {T}, Sacrifice this artifact: Search your library for a basic land card, reveal it, put it into your hand, then shuffle.\n{3}, {T}, Sacrifice this artifact: Lock or unlock a door of target Room you control. Activate only as a sorcery.",
+        "power": null,
+        "toughness": null,
+        "loyalty": null,
+        "defense": null,
+        "keywords": [],
+        "layout": "normal",
+        "commanderLegality": "legal",
+        "isBasicLand": false
+      }
+    },
+    {
+      "sha256": "3566c50e51e08b864e2818d340bdd0d296e4795667d5805aaf31734bca2ed95f",
+      "card": {
+        "oracleId": "5ecf35b1-0bfd-4c60-a791-5a3b918dd630",
+        "scryfallId": "4db8bd3e-2554-40eb-8e6d-d2eb589d9344",
+        "name": "Marshland Bloodcaster",
+        "manaCost": "{4}{B}",
+        "cmc": 5,
+        "colors": [
+          "B"
+        ],
+        "colorIdentity": [
+          "B"
+        ],
+        "typeLine": "Creature — Vampire Warlock",
+        "supertypes": [],
+        "types": [
+          "Creature"
+        ],
+        "subtypes": [
+          "Vampire",
+          "Warlock"
+        ],
+        "oracleText": "Flying\n{1}{B}, {T}: Rather than pay the mana cost of the next spell you cast this turn, you may pay life equal to that spell's mana value.",
+        "power": "3",
+        "toughness": "5",
+        "loyalty": null,
+        "defense": null,
+        "keywords": [
+          "Flying"
+        ],
+        "layout": "normal",
+        "commanderLegality": "legal",
+        "isBasicLand": false
+      }
+    },
+    {
+      "sha256": "7129bcb5bb4a8491e34e6ed87ae6f60ffa8d9ded41dbc2bc67d9d05973ad8b50",
+      "card": {
+        "oracleId": "9eab87ff-82a0-4655-b6ea-00b27e882449",
+        "scryfallId": "b534b1cb-0cd7-4b8c-bb25-42207fcba209",
+        "name": "Master Chef",
+        "manaCost": "{2}{G}",
+        "cmc": 3,
+        "colors": [
+          "G"
+        ],
+        "colorIdentity": [
+          "G"
+        ],
+        "typeLine": "Legendary Enchantment — Background",
+        "supertypes": [
+          "Legendary"
+        ],
+        "types": [
+          "Enchantment"
+        ],
+        "subtypes": [
+          "Background"
+        ],
+        "oracleText": "Commander creatures you own have \"This creature enters with an additional +1/+1 counter on it\" and \"Other creatures you control enter with an additional +1/+1 counter on them.\"",
+        "power": null,
+        "toughness": null,
+        "loyalty": null,
+        "defense": null,
+        "keywords": [],
+        "layout": "normal",
+        "commanderLegality": "legal",
+        "isBasicLand": false
+      }
+    },
+    {
+      "sha256": "9df0c05a50d26babaa4dff79180b06b264bdf5de235fbc98ec96ffb68a1f44ba",
+      "card": {
+        "oracleId": "eb9c9a34-88a8-4afe-a053-806f6b29834f",
+        "scryfallId": "60b70b7f-6f24-4c00-947a-b109f302205b",
+        "name": "Memory Jar",
+        "manaCost": "{5}",
+        "cmc": 5,
+        "colors": [],
+        "colorIdentity": [],
+        "typeLine": "Artifact",
+        "supertypes": [],
+        "types": [
+          "Artifact"
+        ],
+        "subtypes": [],
+        "oracleText": "{T}, Sacrifice this artifact: Each player exiles all cards from their hand face down and draws seven cards. At the beginning of the next end step, each player discards their hand and returns to their hand each card they exiled this way.",
+        "power": null,
+        "toughness": null,
+        "loyalty": null,
+        "defense": null,
+        "keywords": [],
+        "layout": "normal",
+        "commanderLegality": "legal",
+        "isBasicLand": false
+      }
+    },
+    {
+      "sha256": "d8df190a39ab22ab622bfd1f1b415648c44ce4cfbbb2664f1d39e3abced3a71d",
+      "card": {
+        "oracleId": "529178e8-425e-4d59-948c-ca7d0663f6ff",
+        "scryfallId": "6353df1a-9a1b-41fd-985b-8c8acba36c23",
+        "name": "Mikey & Don, Party Planners",
+        "manaCost": "{2}{G/U}{G/U}",
+        "cmc": 4,
+        "colors": [
+          "G",
+          "U"
+        ],
+        "colorIdentity": [
+          "G",
+          "U"
+        ],
+        "typeLine": "Legendary Creature — Mutant Ninja Turtle",
+        "supertypes": [
+          "Legendary"
+        ],
+        "types": [
+          "Creature"
+        ],
+        "subtypes": [
+          "Mutant",
+          "Ninja",
+          "Turtle"
+        ],
+        "oracleText": "Ward {2}\nYou may look at the top card of your library any time.\nYou may play lands and cast Mutant, Ninja, or Turtle spells from the top of your library. If you cast a creature spell this way, that creature enters with an additional +1/+1 counter on it.",
+        "power": "3",
+        "toughness": "3",
+        "loyalty": null,
+        "defense": null,
+        "keywords": [
+          "Ward"
+        ],
+        "layout": "normal",
+        "commanderLegality": "legal",
+        "isBasicLand": false
+      }
+    },
+    {
+      "sha256": "8924c1477e94fbfcb5192f93ce2260d8963eb9e12df51525fa3812c40e8a7fd6",
+      "card": {
+        "oracleId": "9eaadbbc-818b-4c21-9d4b-1bba48504d38",
+        "scryfallId": "035438b1-f794-41e5-9e2b-bc5136766cd5",
+        "name": "Springjack Pasture",
+        "manaCost": null,
+        "cmc": 0,
+        "colors": [],
+        "colorIdentity": [],
+        "typeLine": "Land",
+        "supertypes": [],
+        "types": [
+          "Land"
+        ],
+        "subtypes": [],
+        "oracleText": "{T}: Add {C}.\n{4}, {T}: Create a 0/1 white Goat creature token.\n{T}, Sacrifice X Goats: Add X mana of any one color. You gain X life.",
+        "power": null,
+        "toughness": null,
+        "loyalty": null,
+        "defense": null,
+        "keywords": [],
+        "layout": "normal",
+        "commanderLegality": "legal",
+        "isBasicLand": false
+      }
+    },
+    {
+      "sha256": "a3b1cd797c995f0b4a7cf1a543d235311b60e2a6580ebd6bc4f0d434075bdb68",
+      "card": {
+        "oracleId": "6a4ee425-b3b8-487d-866c-9e2d73682466",
+        "scryfallId": "9979db80-83f6-41ed-aea2-0c222e923add",
+        "name": "Stardew Valley",
+        "manaCost": null,
+        "cmc": 0,
+        "colors": [],
+        "colorIdentity": [],
+        "typeLine": "Land",
+        "supertypes": [],
+        "types": [
+          "Land"
+        ],
+        "subtypes": [],
+        "oracleText": "{T}: Add {C}.\n{2}, {T}, Tap an untapped creature you control: Create a Food token.\n{3}, {T}: Choose target permanent you control. Draw a card, then another player of your choice may gain control of that permanent. Activate only as a sorcery.",
+        "power": null,
+        "toughness": null,
+        "loyalty": null,
+        "defense": null,
+        "keywords": [
+          "Food"
+        ],
+        "layout": "normal",
+        "commanderLegality": "legal",
+        "isBasicLand": false
+      }
+    },
+    {
+      "sha256": "de77d924e6d62b1771684f47f46bef3a5d9b114f33f684e164f0a2cd67881607",
+      "card": {
+        "oracleId": "b71c3c1e-f927-4192-ac3a-cf6a442ffd00",
+        "scryfallId": "704b3385-bd73-4479-9579-4d9e38711529",
+        "name": "Tectonic Split",
+        "manaCost": "{4}{G}{G}",
+        "cmc": 6,
+        "colors": [
+          "G"
+        ],
+        "colorIdentity": [
+          "G"
+        ],
+        "typeLine": "Enchantment",
+        "supertypes": [],
+        "types": [
+          "Enchantment"
+        ],
+        "subtypes": [],
+        "oracleText": "As an additional cost to cast this spell, sacrifice half the lands you control, rounded up.\nHexproof\nLands you control have \"{T}: Add three mana of any one color.\"",
+        "power": null,
+        "toughness": null,
+        "loyalty": null,
+        "defense": null,
+        "keywords": [
+          "Hexproof"
+        ],
+        "layout": "normal",
+        "commanderLegality": "legal",
+        "isBasicLand": false
+      }
+    },
+    {
+      "sha256": "a5f2556349dbea86dfd0a30e7ebcd1cbba3fab2c89a2034a62515a370ca00e2b",
+      "card": {
+        "oracleId": "c6792d9f-8b74-43c4-814f-ba4adab2fdea",
+        "scryfallId": "397facec-f473-45a5-a4ce-02cb56e7bfab",
+        "name": "Thawing Glaciers",
+        "manaCost": null,
+        "cmc": 0,
+        "colors": [],
+        "colorIdentity": [],
+        "typeLine": "Land",
+        "supertypes": [],
+        "types": [
+          "Land"
+        ],
+        "subtypes": [],
+        "oracleText": "This land enters tapped.\n{1}, {T}: Search your library for a basic land card, put that card onto the battlefield tapped, then shuffle. Return this land to its owner's hand at the beginning of the next cleanup step.",
+        "power": null,
+        "toughness": null,
+        "loyalty": null,
+        "defense": null,
+        "keywords": [],
+        "layout": "normal",
+        "commanderLegality": "legal",
+        "isBasicLand": false
+      }
+    },
+    {
+      "sha256": "9fab72b6b7ef9714eeb7e732ba553075d082e40c457ade0ff6c2ec883948f61e",
+      "card": {
+        "oracleId": "a1602bd0-f346-43cf-86ec-1dd300a7f2ed",
+        "scryfallId": "7ca93b31-d6ec-4265-b2ff-d46090086f07",
+        "name": "Thundermane Dragon",
+        "manaCost": "{3}{R}",
+        "cmc": 4,
+        "colors": [
+          "R"
+        ],
+        "colorIdentity": [
+          "R"
+        ],
+        "typeLine": "Creature — Dragon",
+        "supertypes": [],
+        "types": [
+          "Creature"
+        ],
+        "subtypes": [
+          "Dragon"
+        ],
+        "oracleText": "Flying\nYou may look at the top card of your library any time.\nYou may cast creature spells with power 4 or greater from the top of your library. If you cast a creature spell this way, it gains haste until end of turn.",
+        "power": "4",
+        "toughness": "4",
+        "loyalty": null,
+        "defense": null,
+        "keywords": [
+          "Flying"
+        ],
+        "layout": "normal",
+        "commanderLegality": "legal",
+        "isBasicLand": false
+      }
+    }
+  ]
+}

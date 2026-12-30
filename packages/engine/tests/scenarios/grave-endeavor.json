@@ -1,0 +1,61 @@
+{
+  "schemaVersion": 1,
+  "card": "Grave Endeavor",
+  "supportCards": [
+    {
+      "name": "Scenario Bear",
+      "typeLine": "Creature — Bear",
+      "manaCost": "{1}",
+      "power": "2",
+      "toughness": "2"
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "grave-endeavor-counters-and-drain",
+      "title": "Grave Endeavor: counters from one, a drain from the other",
+      "clauses": [1],
+      "instructions": ["Cast Grave Endeavor. The dice show 1 and 2. Choose 2."],
+      "expectedOutcome": "Scenario Bear returns with two +1/+1 counters, each opponent loses 1 life and P1 gains 1 life.",
+      "seats": {
+        "P1": {
+          "hand": ["Grave Endeavor"],
+          "battlefield": ["Swamp", "Swamp", "Swamp", "Swamp", "Swamp", "Swamp", "Swamp"],
+          "graveyard": ["Scenario Bear"]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/^Cast Grave Endeavor/"
+        },
+        {
+          "player": "P1",
+          "choose": "/^Choose 2/"
+        }
+      ],
+      "expect": [
+        {
+          "counters": {
+            "card": "Scenario Bear",
+            "counter": "+1/+1",
+            "equals": 2,
+            "player": "P1"
+          }
+        },
+        {
+          "life": {
+            "player": "P2",
+            "equals": 39
+          }
+        },
+        {
+          "life": {
+            "player": "P1",
+            "equals": 41
+          }
+        }
+      ]
+    }
+  ]
+}

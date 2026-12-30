@@ -44,6 +44,15 @@ function parseEffects(
       },
       { op: 'eachPlayerDraws', scope: 'all', count: constant(1) },
     ];
+  // Springjack Pasture: X is how many were sacrificed.
+  if (
+    effect === 'add x mana of any one color. you gain x life' &&
+    costs.some((cost) => cost.kind === 'sacrificeOther' && cost.countIsX === true)
+  )
+    return [
+      { op: 'addMana', amount: X, colors: 'any', oneColor: true },
+      { op: 'gainLife', amount: X },
+    ];
   const shown = effect.match(
     /^reveal any number of ([a-z]+) cards in your hand\. add \{c\}\{c\} for each card revealed this way$/,
   );
@@ -91,7 +100,12 @@ export function parseEffectManaAbility(
   if (costs === null) return null;
   if (
     hasPermanentOnlyCost(
-      costs.filter((cost) => cost.kind !== 'exilePermanent' && !isManualManaCost(cost)),
+      costs.filter(
+        (cost) =>
+          cost.kind !== 'exilePermanent' &&
+          !(cost.kind === 'sacrificeOther' && cost.countIsX === true) &&
+          !isManualManaCost(cost),
+      ),
     )
   )
     return null;

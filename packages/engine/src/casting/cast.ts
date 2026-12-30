@@ -28,12 +28,15 @@ import {
   mayCastCommanderFromCommand,
   mayCastWarped,
   casualtyCosts,
+  isProwlCost,
   withGrantedCasts,
   alternativeManaCost,
 } from './permissions';
 
 import { evaluateValueIn } from '../effects/values';
 import { emit, debug } from '../log/log';
+import { playerOption } from '../present';
+import { opponentsOf } from '../state/queries';
 import { anyTypeCost } from '../mana/cost';
 import type { ParsedManaCost } from '../mana/cost';
 import {
@@ -59,6 +62,7 @@ import {
 import {
   castFromLibraryTopCandidates,
   libraryTopCastCosts,
+  libraryTopCastGets,
   castingSpellsBlockedFor,
   convokeSourcesFor,
   manaSourcesFor,
@@ -327,6 +331,36 @@ function countedTargetName(ctx: GameContext, id: ObjectId): string {
   return entry === undefined ? id : `${entry.description} (on the stack)`;
 }
 
+const controls = (ctx: GameContext, playerId: PlayerId, id: ObjectId): boolean =>
+  ctx.state.battlefield.some((perm) => perm.id === id && perm.controllerId === playerId);
+
+/** The opponent, among those with a legal target of their own, who will choose it. */
+function* opponentWithTarget(
+  ctx: GameContext,
+  playerId: PlayerId,
+  sourceName: string,
+  legal: readonly ObjectId[],
+): GameGen<PlayerId> {
+  const able = opponentsOf(ctx, playerId).filter((player) =>
+    legal.some((id) => controls(ctx, player.id, id)),
+  );
+  const outcome = yield {
+    decisionType: 'general',
+    player: playerId,
+    prompt: `${sourceName}: choose an opponent to pick the target`,
+    options: able.map((player) =>
+      playerOption(player.id, player.id, {
+        type: 'choosePlayer',
+        description: `${player.id} picks the target`,
+        verb: 'Choose',
+      }),
+    ),
+  };
+  const chosen = able[outcome.index];
+  if (chosen === undefined) throw new Error('invalid opponent choice');
+  return chosen.id;
+}
+
 export function* chooseCountTargets(
   ctx: GameContext,
   ability: Ability,
@@ -367,22 +401,29 @@ export function* chooseCountTargets(
         : evaluateValueIn(ctx, divided.total, { controllerId: playerId, sourceCardId, x });
     const maximum = Math.min(bounds.max, total ?? Infinity);
     const picked: ObjectId[] = [];
+    const legal = computeTargetOptions(
+      ctx,
+      spec,
+      playerId,
+      source,
+      undefined,
+      ordinaryTargets,
+      sourceCardId,
+    );
+    // Arena: an opponent the controller picks chooses among their own permanents.
+    const chooserId =
+      spec.opponentChooses === true
+        ? yield* opponentWithTarget(ctx, playerId, sourceName, legal)
+        : playerId;
     for (let index = 0; index < maximum; index++) {
       const candidates = withinGroupLimits(
         ctx,
         spec,
         picked,
-        computeTargetOptions(
-          ctx,
-          spec,
-          playerId,
-          source,
-          undefined,
-          ordinaryTargets,
-          sourceCardId,
-        ).filter(
+        legal.filter(
           (id) =>
             !picked.includes(id) &&
+            (chooserId === playerId || controls(ctx, chooserId, id)) &&
             countTargetsCanComplete(
               ctx,
               ability,
@@ -408,7 +449,7 @@ export function* chooseCountTargets(
         );
       const outcome = yield {
         decisionType: 'general',
-        player: playerId,
+        player: chooserId,
         prompt: `Choose target ${picked.length + 1} for ${ability.description ?? sourceName}`,
         options: [
           ...candidates.map((id) => ({
@@ -690,6 +731,8 @@ function* proposeCast(
     // So does a permission to cast it from the top of the library or a graveyard (CR 118.9);
     // that permission is checked against the selected spell face below.
     const zonePermissionAlternative =
+      ((payload.fromGraveyard === true || payload.fromLibraryTop === true) &&
+        isProwlCost(selectedAlternative)) ||
       (selectedAlternative.kind === 'bestow' &&
         (payload.fromLibraryTop === true ||
           (payload.fromGraveyard === true && !castsItselfFromGraveyard(ctx, obj, def)))) ||
@@ -866,6 +909,11 @@ function* proposeCast(
     (costlyPermissions.length > 0 || payload.libraryTopPermission !== undefined)
   )
     throw new Error('missing or unknown library-top permission');
+  // Read now: the card leaves the library as it's announced.
+  const libraryTopGets =
+    resolutionPermission === undefined && payload.fromLibraryTop === true && !lifeFromLibraryTop
+      ? libraryTopCastGets(ctx, player.id, permissionSpell, costlyPermission)
+      : undefined;
   if (payload.zoneBudgetType !== undefined && consumeZonePermission === undefined) {
     throw new Error('unexpected permanent-type budget choice');
   }
@@ -1069,6 +1117,7 @@ function* proposeCast(
     )
       throw new Error('a spell cast without paying its mana cost has X=0');
     cost = alternativeCost.cost;
+    castingAdditionalCosts = [...castingAdditionalCosts, ...alternativeCost.costs];
     if (facePaidOtherwise) {
       if (selectedAlternative?.ability === undefined)
         throw new Error('alternative spell face has no executable ability');
@@ -1078,7 +1127,7 @@ function* proposeCast(
     const alt = selectedAlternative;
     if (alt?.kind !== 'nonMana') throw new Error('missing non-mana alternative cost');
     if (
-      (payload.fromGraveyard === true && alt.from !== 'graveyard') ||
+      (payload.fromGraveyard === true && alt.from !== 'graveyard' && !isProwlCost(alt)) ||
       (payload.fromGraveyard !== true && alt.from === 'graveyard')
     ) {
       throw new Error('graveyard alternative cost is not legal from this zone');
@@ -1174,7 +1223,7 @@ function* proposeCast(
   }
   if (optional !== undefined) {
     for (let i = 0; i < optionalCostCount; i++)
-      castingAdditionalCosts.push({ kind: 'mana', cost: optional.cost });
+      castingAdditionalCosts.push({ kind: 'mana', cost: withX(optional.cost, payload.x ?? 0) });
   }
   // "<A> or <B>" as an additional cost: the choice announced with the spell (CR 601.2b).
   castingAdditionalCosts.push(
@@ -1372,7 +1421,7 @@ function* proposeCast(
   }
   // On the spell, not its ability: a copy was not cast with that mana (Cavern of Souls).
   if (manaPayment.spellCantBeCountered) spellEntry.cantBeCountered = true;
-  if (manaPayment.spellHaste !== undefined) {
+  if (manaPayment.spellHaste !== undefined && spellEntry.grantHasteOnResolution !== 'permanent') {
     spellEntry.grantHasteOnResolution = manaPayment.spellHaste;
     spellEntry.hasteTimestamp = s.nextTimestamp++;
   }
@@ -1469,6 +1518,11 @@ function* proposeCast(
     ...(warped ? { warped: true } : {}),
     ...(casualtyPaid > 0 ? { casualtyPaid } : {}),
     ...(zonePermissionGains === undefined ? {} : { permanentGains: zonePermissionGains }),
+    ...(libraryTopGets === undefined
+      ? {}
+      : 'haste' in libraryTopGets
+        ? { grantHasteOnResolution: true as const, hasteTimestamp: s.nextTimestamp++ }
+        : { entersWithCounters: { [libraryTopGets.counter]: 1 } }),
     ...(returnedAttacker === undefined ? {} : { sneakAttack: returnedAttacker }),
     ...(resolutionPermission === undefined &&
     payload.fromExile !== true &&

@@ -1,0 +1,62 @@
+{
+  "schemaVersion": 1,
+  "card": "Olivia, Mobilized for War",
+  "supportCards": [
+    {
+      "name": "Scenario Bear",
+      "typeLine": "Creature — Bear",
+      "manaCost": "{G}",
+      "power": "2",
+      "toughness": "2"
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "olivia-mobilized-for-war-discard-to-grow",
+      "title": "Olivia, Mobilized for War: a counter, haste and Vampire",
+      "clauses": [2],
+      "instructions": ["Cast Scenario Bear and discard Island."],
+      "expectedOutcome": "Scenario Bear is 3/3 with haste.",
+      "seats": {
+        "P1": {
+          "hand": ["Scenario Bear", "Island"],
+          "battlefield": ["Olivia, Mobilized for War", "Forest"]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/^Cast Scenario Bear/"
+        },
+        {
+          "player": "P1",
+          "choose": "/^(Yes|Use|Cast (?!no )|Pay|Copy|Exile|Put)/"
+        }
+      ],
+      "expect": [
+        {
+          "stats": {
+            "card": "Scenario Bear",
+            "power": 3,
+            "toughness": 3,
+            "player": "P1"
+          }
+        },
+        {
+          "keywords": {
+            "card": "Scenario Bear",
+            "player": "P1",
+            "has": ["haste"]
+          }
+        },
+        {
+          "zone": {
+            "player": "P1",
+            "zone": "graveyard",
+            "has": ["Island"]
+          }
+        }
+      ]
+    }
+  ]
+}

@@ -804,6 +804,8 @@ function* applyPriorityActionBody(
         player.id,
         perm,
         activated,
+        undefined,
+        targets[0],
       )(announcedMana);
       let reductionLeft = announcedMana.generic - reducedMana.generic;
       const oneManaCost = activated.costs.filter((c) => c.kind === 'mana').length === 1;

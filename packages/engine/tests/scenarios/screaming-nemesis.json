@@ -1,0 +1,60 @@
+{
+  "schemaVersion": 1,
+  "card": "Screaming Nemesis",
+  "supportCards": [
+    {
+      "name": "Scenario Shock",
+      "typeLine": "Instant",
+      "manaCost": "{R}",
+      "oracleText": "Scenario Shock deals 2 damage to any target."
+    },
+    {
+      "name": "Scenario Gift",
+      "typeLine": "Sorcery",
+      "manaCost": "{1}",
+      "oracleText": "Target player gains 3 life."
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "screaming-nemesis-no-life-gain",
+      "title": "Screaming Nemesis: damaged players can’t gain life",
+      "clauses": [2],
+      "instructions": [
+        "Cast Scenario Shock on Screaming Nemesis and send the damage to P2. Then cast Scenario Gift on P2."
+      ],
+      "expectedOutcome": "P2 takes 2 damage and gains no life, so P2 stays at 38.",
+      "seats": {
+        "P1": {
+          "hand": ["Scenario Shock", "Scenario Gift"],
+          "battlefield": ["Screaming Nemesis", "Mountain", "Mountain"]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/^Cast Scenario Shock/",
+          "targets": ["Screaming Nemesis"]
+        },
+        {
+          "player": "P1",
+          "choose": "/^Targets for Screaming/",
+          "targets": ["P2"]
+        },
+        {
+          "player": "P1",
+          "choose": "/^Cast Scenario Gift/",
+          "targets": ["P2"]
+        }
+      ],
+      "expect": [
+        {
+          "life": {
+            "player": "P2",
+            "equals": 38
+          }
+        }
+      ]
+    }
+  ]
+}

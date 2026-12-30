@@ -1,0 +1,76 @@
+{
+  "schemaVersion": 1,
+  "card": "Tectonic Split",
+  "supportCards": [
+    {
+      "name": "Scenario Tide",
+      "typeLine": "Sorcery",
+      "manaCost": "{4}{U}{U}",
+      "oracleText": "You gain 3 life."
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "tectonic-split-half-the-lands",
+      "title": "Tectonic Split: crack the earth",
+      "clauses": [1, 3],
+      "instructions": [
+        "Cast Tectonic Split with seven lands, sacrificing four of them.",
+        "Cast Scenario Tide with two of the three that are left."
+      ],
+      "expectedOutcome": "You have three lands, and you’re at 43 life.",
+      "seats": {
+        "P1": {
+          "hand": ["Tectonic Split", "Scenario Tide"],
+          "battlefield": [
+            "Forest",
+            "Forest",
+            "Forest",
+            "Mountain",
+            "Mountain",
+            "Mountain",
+            "Mountain"
+          ]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/^Cast Tectonic Split/"
+        },
+        {
+          "player": "P1",
+          "choose": "/Forest/"
+        },
+        {
+          "player": "P1",
+          "choose": "/Forest/"
+        },
+        {
+          "player": "P1",
+          "choose": "/Forest/"
+        },
+        {
+          "player": "P1",
+          "choose": "/Mountain/"
+        }
+      ],
+      "expect": [
+        {
+          "zone": {
+            "player": "P1",
+            "zone": "graveyard",
+            "has": ["Forest", "Forest", "Forest"]
+          }
+        },
+        {
+          "zone": {
+            "player": "P1",
+            "zone": "battlefield",
+            "has": ["Tectonic Split", "Mountain", "Mountain", "Mountain"]
+          }
+        }
+      ]
+    }
+  ]
+}

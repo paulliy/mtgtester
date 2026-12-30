@@ -33,7 +33,9 @@ export type GrantedSpellKeyword =
   | { ability: 'ripple'; cards: number }
   | { ability: 'demonstrate' }
   | { ability: 'casualty'; power: number }
-  | { ability: 'prowl'; cost: ParsedManaCost };
+  | { ability: 'prowl'; cost: ParsedManaCost }
+  /** "The replicate cost is equal to its mana cost" (Hatchery Sliver). */
+  | { ability: 'replicate' };
 
 /**
  * An event an extra-trigger static can name. `castsOrCopiesSpell` is its controller casting or
@@ -246,6 +248,15 @@ export type RuleStatic =
       allPlayers?: true;
       /** "… and as though they had flash" (Aluren): only when cast for this cost. */
       asThoughFlash?: true;
+      /**
+       * Something other than mana is paid: "discard a card that shares a color with that spell"
+       * (Dream Halls), which a colorless spell can't use, or "pay life equal to that spell's mana
+       * value" (Marshland Bloodcaster).
+       */
+      paidWith?: 'discardSharingColor' | 'lifeEqualToManaValue';
+      /** "The next spell you cast this turn": gone once its controller has cast one more. */
+      nextMatchingSpell?: true;
+      afterSpells?: number;
     }
   /**
    * CR 103.6a: a Leyline begins the game on the battlefield. Gemstone Caverns adds conditions and
@@ -323,6 +334,11 @@ export type RuleStatic =
   /** "Spells you cast cost {1} less to cast" (Temur Battlecrier) / Eminence (The Ur-Dragon). */
   | {
       kind: 'costReduction';
+      /**
+       * "Equip abilities you activate that target this creature cost {2} less" (Dwarven Mauler):
+       * only an equip ability whose target matches this.
+       */
+      equipTarget?: Selector;
       /** Generic-mana amount to reduce by. A `Value` so a dynamic count (Temur Battlecrier's
        * "for each creature you control with power 4 or greater") is expressed the same way a
        * fixed {1} (Eminence) is. */
@@ -485,6 +501,11 @@ export type RuleStatic =
       lifeInsteadOfMana?: true;
       /** "… by sacrificing a nonland permanent in addition to paying their other costs" (Into the Pit). */
       extraCosts?: AbilityCost[];
+      /**
+       * "If you cast a creature spell this way, it gains haste until end of turn" (Thundermane
+       * Dragon) or "that creature enters with an additional +1/+1 counter on it" (Mikey & Don).
+       */
+      creatureSpellGets?: { haste: true } | { counter: string };
     }
   /** Private permission to look, without revealing the library top to other players. */
   | { kind: 'lookTopLibrary' }
@@ -530,6 +551,8 @@ export type RuleStatic =
       anyManaAbility?: true;
       add:
         | { kind: 'fixed'; units: ManaUnit[] }
+        /** "An additional {G} for each Elf on the battlefield" (Elvish Guidance). */
+        | { kind: 'forEach'; unit: ManaUnit; count: Value }
         | { kind: 'oneOfProducedTypes' }
         /** Caged Sun: one more mana of the source's chosen color, when that color is produced. */
         | { kind: 'chosenColorIfProduced' }

@@ -1,0 +1,62 @@
+{
+  "schemaVersion": 1,
+  "card": "Vendilion Clique",
+  "supportCards": [
+    {
+      "name": "Scenario Salve",
+      "typeLine": "Sorcery",
+      "manaCost": "{1}",
+      "oracleText": "You gain 3 life."
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "vendilion-clique-bottom-then-draw",
+      "title": "Vendilion Clique: a card from their hand to the bottom",
+      "clauses": [3],
+      "instructions": ["Cast Vendilion Clique and choose P2's Scenario Salve."],
+      "expectedOutcome": "Scenario Salve goes to the bottom of P2's library, and P2 draws Plains.",
+      "seats": {
+        "P1": {
+          "hand": ["Vendilion Clique"],
+          "battlefield": ["Island", "Island", "Island"]
+        },
+        "P2": {
+          "hand": ["Scenario Salve"],
+          "libraryTop": ["Plains"]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/^Cast Vendilion Clique/"
+        },
+        {
+          "player": "P1",
+          "choose": "/^Targets for Vendilion/",
+          "targets": ["P2"]
+        },
+        {
+          "player": "P1",
+          "choose": "/Scenario Salve/"
+        }
+      ],
+      "expect": [
+        {
+          "zone": {
+            "player": "P2",
+            "zone": "hand",
+            "has": ["Plains"]
+          }
+        },
+        {
+          "zone": {
+            "player": "P2",
+            "zone": "library",
+            "has": ["Scenario Salve"]
+          }
+        }
+      ]
+    }
+  ]
+}

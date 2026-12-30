@@ -152,7 +152,10 @@ describe('searchLibraryAnyNumber primitive contract', () => {
   });
 
   it('every reference it reads or writes resolves (effect-reference-contracts)', () => {
-    expect(EFFECT_REFERENCE_CONTRACTS.searchLibraryAnyNumber).toEqual({});
+    // The card in a graveyard whose name the found cards share (Secret Salvage).
+    expect(EFFECT_REFERENCE_CONTRACTS.searchLibraryAnyNumber).toEqual({
+      sameNameAs: { domains: ['graveyard'], selection: 'ordinary', optional: true },
+    });
   });
 
   it('its capability tag matches what the executor supports', () => {

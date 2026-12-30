@@ -1,0 +1,126 @@
+{
+  "schemaVersion": 1,
+  "card": "Sting, the Glinting Dagger",
+  "supportCards": [
+    {
+      "name": "Scenario Bear",
+      "typeLine": "Creature — Bear",
+      "manaCost": "{1}",
+      "oracleText": "",
+      "power": "2",
+      "toughness": "2"
+    },
+    {
+      "name": "Scenario Goblin",
+      "typeLine": "Creature — Goblin",
+      "manaCost": "{1}",
+      "oracleText": "",
+      "power": "3",
+      "toughness": "3"
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "sting-against-goblins",
+      "title": "Sting, the Glinting Dagger: it glows near goblins",
+      "clauses": [1, 3],
+      "instructions": [
+        "Attack P2 with Scenario Bear, which has Sting. P2 blocks with Scenario Goblin."
+      ],
+      "expectedOutcome": "First strike kills Scenario Goblin, and Scenario Bear survives.",
+      "seats": {
+        "P1": {
+          "battlefield": [
+            "Scenario Bear",
+            {
+              "card": "Sting, the Glinting Dagger",
+              "attachedTo": {
+                "player": "P1",
+                "card": "Scenario Bear"
+              }
+            }
+          ]
+        },
+        "P2": {
+          "battlefield": ["Scenario Goblin"]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "Declare attackers",
+          "targets": ["P2"]
+        },
+        {
+          "player": "P2",
+          "choose": "Declare blockers",
+          "targets": ["Scenario Bear"]
+        }
+      ],
+      "expect": [
+        {
+          "zone": {
+            "player": "P2",
+            "zone": "graveyard",
+            "has": ["Scenario Goblin"]
+          }
+        },
+        {
+          "zone": {
+            "player": "P1",
+            "zone": "battlefield",
+            "has": ["Scenario Bear"]
+          }
+        }
+      ],
+      "continue": {
+        "throughCombat": true,
+        "toPostcombatMain": true
+      }
+    },
+    {
+      "id": "sting-untaps-for-combat",
+      "title": "Sting, the Glinting Dagger: always ready",
+      "clauses": [2, 4],
+      "instructions": ["Equip Sting to the tapped Scenario Bear, then go to combat and attack P2."],
+      "expectedOutcome": "Scenario Bear untaps as combat begins, so P2 is at 37 life.",
+      "seats": {
+        "P1": {
+          "battlefield": [
+            {
+              "card": "Scenario Bear",
+              "tapped": true
+            },
+            "Sting, the Glinting Dagger",
+            "Plains",
+            "Plains"
+          ]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/^Sting, the Glinting Dagger: Equip/",
+          "targets": ["Scenario Bear"]
+        },
+        {
+          "player": "P1",
+          "choose": "Declare attackers",
+          "targets": ["P2"]
+        }
+      ],
+      "expect": [
+        {
+          "life": {
+            "player": "P2",
+            "equals": 37
+          }
+        }
+      ],
+      "continue": {
+        "throughCombat": true,
+        "toPostcombatMain": true
+      }
+    }
+  ]
+}

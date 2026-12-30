@@ -380,6 +380,7 @@ export function takesOneObject(costs: unknown): boolean {
       'exilePermanent',
       'exileCardsFromGraveyard',
       'discardCard',
+      'exileCardFromHand',
     ].includes(String(cost?.kind)),
   );
   return taking.length === 1 && (taking[0]?.count ?? 1) === 1 && taking[0]?.countIsX !== true;

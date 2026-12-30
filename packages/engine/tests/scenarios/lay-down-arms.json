@@ -1,0 +1,69 @@
+{
+  "schemaVersion": 1,
+  "card": "Lay Down Arms",
+  "supportCards": [
+    {
+      "name": "Scenario Bear",
+      "typeLine": "Creature — Bear",
+      "manaCost": "{1}",
+      "power": "2",
+      "toughness": "2"
+    },
+    {
+      "name": "Scenario Ogre",
+      "typeLine": "Creature — Ogre",
+      "manaCost": "{3}",
+      "power": "4",
+      "toughness": "4"
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "lay-down-arms-plains-limit",
+      "title": "Lay Down Arms: limited by your Plains",
+      "clauses": [1],
+      "instructions": [
+        "Cast Lay Down Arms with two Plains. It can target Scenario Bear (mana value 1), but not Scenario Ogre (3)."
+      ],
+      "expectedOutcome": "Scenario Bear is exiled, and P2 gains 3 life.",
+      "seats": {
+        "P1": {
+          "hand": ["Lay Down Arms"],
+          "battlefield": ["Plains", "Plains"]
+        },
+        "P2": {
+          "battlefield": ["Scenario Bear", "Scenario Ogre"]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/^Cast Lay Down Arms/",
+          "targets": ["Scenario Bear"]
+        }
+      ],
+      "expect": [
+        {
+          "zone": {
+            "player": "P2",
+            "zone": "exile",
+            "has": ["Scenario Bear"]
+          }
+        },
+        {
+          "life": {
+            "player": "P2",
+            "equals": 43
+          }
+        },
+        {
+          "zone": {
+            "player": "P2",
+            "zone": "battlefield",
+            "has": ["Scenario Ogre"]
+          }
+        }
+      ]
+    }
+  ]
+}

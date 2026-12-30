@@ -1,0 +1,56 @@
+{
+  "schemaVersion": 1,
+  "card": "From Father to Son",
+  "supportCards": [
+    {
+      "name": "Scenario Van",
+      "typeLine": "Artifact — Vehicle",
+      "manaCost": "{2}",
+      "power": "3",
+      "toughness": "3",
+      "oracleText": "Crew 1"
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "from-father-to-son-flashback-battlefield",
+      "title": "From Father to Son: onto the battlefield with flashback",
+      "clauses": [1, 2],
+      "instructions": ["Cast From Father to Son from your graveyard with flashback."],
+      "expectedOutcome": "Scenario Van is put onto the battlefield.",
+      "seats": {
+        "P1": {
+          "battlefield": ["Plains", "Plains", "Plains", "Plains", "Plains", "Plains", "Plains"],
+          "graveyard": ["From Father to Son"],
+          "libraryTop": ["Scenario Van"]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/From Father to Son/"
+        },
+        {
+          "player": "P1",
+          "choose": "/Scenario Van/"
+        }
+      ],
+      "expect": [
+        {
+          "zone": {
+            "player": "P1",
+            "zone": "battlefield",
+            "has": ["Scenario Van"]
+          }
+        },
+        {
+          "zone": {
+            "player": "P1",
+            "zone": "exile",
+            "has": ["From Father to Son"]
+          }
+        }
+      ]
+    }
+  ]
+}

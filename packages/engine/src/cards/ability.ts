@@ -80,6 +80,11 @@ export type AbilityCost =
       count?: number;
       /** "Sacrifice X Treasures" (Grim Hireling): X announced as the ability is activated. */
       countIsX?: true;
+      /**
+       * "Sacrifice half the lands you control, rounded up" (Tectonic Split): a spell's cost, whose
+       * `count` is worked out as the cast begins (`withCountedCosts`).
+       */
+      halfRoundedUp?: true;
       allowSelf?: boolean;
       onlyCardId?: string;
     }
@@ -780,6 +785,11 @@ export interface TargetSpec {
    * budget on a `count` slot: each further choice must fit what the earlier ones left.
    */
   totalManaValueAtMost?: number;
+  /**
+   * "Target creature with mana value less than or equal to the number of Plains you control" (Lay
+   * Down Arms): read as the target is chosen and again on resolution (CR 608.2b).
+   */
+  manaValueAtMost?: Value;
   /** "Any number of target creature cards with total power 10 or less" (Reunion of the House). */
   totalPowerAtMost?: number;
   /** "Up to six target creature cards with different names" (Behold the Sinister Six!). */
@@ -824,6 +834,15 @@ export interface TargetSpec {
    * cannot read tapped-ness (see selector.ts), so it lives on the target spec.
    */
   tapState?: 'untapped' | 'tapped';
+  /** "Target player who was dealt combat damage by ~ this turn" (Hope of Ghirapur). */
+  dealtCombatDamageBySource?: true;
+  /** "Target spell you control that wasn't cast" (Errant, Street Artist): a copy (CR 707.10). */
+  spellWasntCast?: true;
+  /**
+   * "Target creature of an opponent's choice they control" (Arena): the ability's controller picks
+   * an opponent, who picks the target among their own permanents. On a `count` slot of exactly one.
+   */
+  opponentChooses?: true;
 }
 
 /**
@@ -1114,6 +1133,8 @@ export type Effect =
       /** "With total mana value 6 or less" (Protean Hulk). */
       maxTotalManaValue?: number;
       destination: SearchDestination;
+      /** "with the same name as that card" (Secret Salvage). */
+      sameNameAs?: EffectRef;
       /** "for up to three creature cards" (Congregation at Dawn): read as the search begins. */
       max?: Value;
       /** Each found card is shown to every player (CR 701.16a). */
@@ -1457,6 +1478,8 @@ export type Effect =
        * "if the creature you control has trample" (Ram Through, CR 120.4a).
        */
       excessToController?: 'always' | 'ifTrample';
+      /** "If a player is dealt damage this way, they can't gain life for the rest of the game." */
+      noLifeGainForRestOfGame?: true;
     }
   /**
    * "deals N damage to target opponent unless that player sacrifices a creature of their
@@ -1518,6 +1541,8 @@ export type Effect =
       player?: EffectRef;
       /** "… can't cast noncreature spells this turn" (Permission Denied). */
       noncreature?: true;
+      /** "Until your next turn, …" (Hope of Ghirapur). Read only with `noncreature`. */
+      untilYourNextTurn?: true;
     }
   | { op: 'controllerHexproofUntilEot' }
   | { op: 'exileSpellAndPlot'; target: EffectRef }
@@ -1589,7 +1614,14 @@ export type Effect =
    * new counters divided on resolution among permanents its controller controls. Every permanent
    * chosen gets at least one, so choosing none is the only way to place fewer than `total`.
    */
-  | { op: 'distributeCounters'; counter: string; total: Value; selector: Selector }
+  | {
+      op: 'distributeCounters';
+      counter: string;
+      total: Value;
+      selector: Selector;
+      /** "Among … creatures and/or Vehicles target player controls" (Invoke Justice). */
+      controlledBy?: EffectRef;
+    }
   | { op: 'mayPayLifeForTriggerPowerAndCounter' }
   | { op: 'vindictiveLichModes' }
   | { op: 'returnExiledAttachedCard' }
@@ -1765,7 +1797,7 @@ export type Effect =
   /** "You may cast an instant or sorcery spell … from your graveyard" (Sword of Once and Future). */
   | {
       op: 'castOneFree';
-      from: 'yourGraveyard' | 'eventPlayersHand';
+      from: 'yourGraveyard' | 'anyGraveyard' | 'eventPlayersHand' | 'yourHand';
       filter?: Selector;
       castBelow?: Value;
       exileInstead?: true;
@@ -1833,6 +1865,14 @@ export type Effect =
    */
   /** Smokestack: "that player sacrifices a permanent … for each soot counter". */
   | { op: 'eventPlayerSacrificesPermanents'; count: Value | number }
+  /** "That player sacrifices a creature of their choice. If the player can't, …" (Wasitora). */
+  | { op: 'eventPlayerSacrificesCreatureOrElse'; otherwise: Effect[] }
+  /** "Sacrifice this enchantment. If you do, …" (Standstill): only when it was sacrificed. */
+  | { op: 'sacrificeSourceThen'; then: Effect[] }
+  /** "… to that player or a planeswalker that player controls", the controller's choice (CR 608.2d). */
+  | { op: 'damageEventPlayerOrPlaneswalker'; amount: Value }
+  /** "Deals damage to each of those creatures" about the attackers declared (Lightmine Field). */
+  | { op: 'damageAttackGroup'; amount: Value }
   /**
    * "Each player searches their library for a basic land card, puts it onto the battlefield, then
    * shuffles" (Field of Ruin), "Target player searches …" (Fertilid): each searcher, in APNAP
@@ -2044,6 +2084,11 @@ export type Effect =
       copyTargets?: 'source' | 'createdToken';
       /** "Except the copy isn't legendary" (The Sixth Doctor). */
       exceptNonLegendary?: true;
+      /**
+       * "Copy it for each time you've cast your commander from the command zone this game"
+       * (Thunderclap Drake): counted as the ability resolves.
+       */
+      perCommanderCast?: true;
     }
   /**
    * "When you next cast a [filter] spell this turn, [ability]" (Galvanic Iteration): a delayed
@@ -2106,6 +2151,8 @@ export type Effect =
   | {
       op: 'replicateCopies';
       count: number;
+      /** That many for each time the controller has cast a commander from the command zone. */
+      perCommanderCast?: true;
       /** Who makes the copies, when it isn't the ability's controller (Hive Mind, Bonus Round). */
       copiers?: PlayerId[];
       /** "Except the copy isn't legendary" (The Sixth Doctor). */
@@ -2291,6 +2338,39 @@ export type Effect =
    */
   | { op: 'lockXThen'; x: Value; then: Effect[] }
   /**
+   * "Roll two d6 and choose one result" (Valiant Endeavor): in `then`, `dieRolled` is the chosen
+   * result and X is the other.
+   */
+  | { op: 'rollTwoChooseOne'; sides: number; then: Effect[] }
+  /**
+   * "Exile all other spells and counter all abilities" (Summary Dismissal), "counter all spells
+   * your opponents control …" (Glen Elendra's Answer), "for each spell and ability your opponents
+   * control, counter it unless its controller pays {4}" (Whirlwind Denial).
+   */
+  | {
+      op: 'clearStack';
+      whose: 'all' | 'opponents';
+      exileSpells?: true;
+      unlessPays?: ParsedManaCost;
+      /** "Create a … token for each spell and ability countered this way." */
+      tokenEach?: TokenSpec;
+    }
+  /** "Return the top creature card of your graveyard to the battlefield" (Shallow Grave). */
+  | { op: 'returnTopCreatureCard'; stay: TemporaryStay }
+  /** "Return any number of cards with different mana values from your graveyard" (Seasons Past). */
+  | { op: 'returnDifferentManaValues' }
+  /** "Exile all cards from all hands and graveyards" (Worldfire). */
+  | { op: 'exileHandsAndGraveyards' }
+  /** "Put two cards from your hand both on top of your library or both on the bottom" (Dream Cache). */
+  | { op: 'handCardsTopOrBottom'; count: number }
+  /**
+   * "If it has mana value 3 or less, you may put it onto the battlefield. If you don't, put it into
+   * your hand" (Cosmic Rebirth), about a target card in a graveyard.
+   */
+  | { op: 'battlefieldOrHand'; target: EffectRef; maxManaValue: number }
+  /** "Exile the top card of each player's library. Until …, you may play those cards" (Lidless Gaze). */
+  | ({ op: 'exileTopsToPlay' } & ExilePlayTerms)
+  /**
    * The top `count` cards in two piles, one for your hand and the other for your graveyard (Fact or
    * Fiction, CR 700.3): `separator` makes the piles and the other player chooses. `faceDown`: the
    * cards aren't revealed, and the chooser sees only one pile (Riddles in the Dark).
@@ -2332,6 +2412,29 @@ export type Effect =
    * any order" (Scroll Rack).
    */
   | { op: 'swapHandCardsWithLibraryTop' }
+  /**
+   * "Each player exiles all cards from their hand face down and draws seven cards. At the beginning
+   * of the next end step, each player discards their hand and returns to their hand each card they
+   * exiled this way" (Memory Jar).
+   */
+  | { op: 'setHandsAside'; draw: number }
+  /** Its delayed half, naming the exiled objects. Engine-built only. */
+  | { op: 'takeHandsBack'; objectIds: string[] }
+  /**
+   * "Target opponent mills a card, then repeats this process until a creature card or [atMost] cards
+   * have been put into their graveyard this way …. sacrifice this artifact and put one of them onto
+   * the battlefield under your control" (Helm of Obedience).
+   */
+  | { op: 'millForCreature'; target: number; atMost: Value }
+  /** "Lock or unlock a door of target Room you control" (Keys to the House). */
+  | { op: 'turnRoomDoor'; target: EffectRef }
+  /**
+   * "Put four time counters on the exiled card. If it doesn't have suspend, it gains suspend"
+   * (Jhoira of the Ghitu): the card its cost exiled, while it's still that object.
+   */
+  | { op: 'suspendCostObject'; timeCounters: number }
+  /** "Return this land to its owner's hand at the beginning of the next cleanup step" (Thawing Glaciers). */
+  | { op: 'returnSourceAtNextCleanup' }
   /** "Double the amount of each type of unspent mana you have" (Doubling Cube, CR 701.10f). */
   | { op: 'doubleUnspentMana' }
   /**
@@ -2374,6 +2477,16 @@ export type Effect =
       ways: AvoidWay[];
       loses?: Value;
       otherwise?: Effect[];
+    }
+  /**
+   * "Any player may pay 5 life. If a player does, …" (Dash Hopes), "any opponent may have it deal 4
+   * damage to them …" (Vexing Devil): each is asked in turn order, and `then` runs once.
+   */
+  | {
+      op: 'playersMayPayThen';
+      who: 'any' | 'opponents';
+      pays: { life: number } | 'halfLife' | { damage: number };
+      then: Effect[];
     }
   /** "Any player may have ~ deal 5 damage to them. If no one does, …" (Browbeat). */
   | {
@@ -2470,6 +2583,8 @@ export type Effect =
        * resolution (Wishclaw Talisman searches and shuffles before the gift).
        */
       recipient?: { targetPlayer: number } | { chooseOpponent: true };
+      /** "Then another player of your choice may gain control" (Stardew Valley): that player is asked. */
+      recipientMay?: true;
       /** "If they do, you draw a card" (Stiltzkin): only if the permanent changed hands. */
       ifChanged?: Effect[];
     }
@@ -2605,6 +2720,8 @@ export type Effect =
       tapped?: true;
       /** What each becomes as it enters: "It's a black Zombie in addition to its other … types". */
       becomes?: CharacteristicChange[];
+      /** "Exile those creatures at the beginning of your next upkeep" (Rally the Ancestors). */
+      exileAtYourNextUpkeep?: true;
       /** "… with mana value X [or less]" (Immortal Servitude, Ascend from Avernus). */
       minManaValue?: Value;
       maxManaValue?: Value;
@@ -2614,7 +2731,13 @@ export type Effect =
    * Fortress): the card is chosen as the effect resolves, after any earlier mill in the same
    * ability, from the cards then in your graveyard. Mandatory when one matches.
    */
-  | { op: 'returnOneFromYourGraveyardToBattlefield'; filter: Selector; tapped?: true }
+  | {
+      op: 'returnOneFromYourGraveyardToBattlefield';
+      filter: Selector;
+      tapped?: true;
+      /** "… with a number of +1/+1 counters on it equal to that result" (Grave Endeavor). */
+      arrivesWith?: { counter: string; count: Value };
+    }
   /** As above, into hands: `scope: 'all'` returns each card to its owner's hand. */
   | { op: 'graveyardToHandEach'; filter: Selector; scope?: 'you' | 'all' }
   | { op: 'unearth' }
@@ -2790,6 +2913,18 @@ export type Effect =
   /** `atRandom`: "look at a card at random in target player's hand" (Urza's Bauble). */
   | { op: 'lookAtHand'; target: EffectRef; atRandom?: true }
   /**
+   * "You may choose a nonland card from it. If you do, …" (Vendilion Clique, Oildeep Gearhulk),
+   * "you may exile a nonland card from it until ~ leaves the battlefield" (Deep-Cavern Bat), or
+   * "reveals their hand. You may cast …" (Mindclaw Shaman, `reveal`).
+   */
+  | {
+      op: 'takeFromHand';
+      target: EffectRef;
+      reveal?: true;
+      filter?: Selector;
+      take: 'exileUntilSourceLeaves' | 'discardThenDraw' | 'bottomThenDraw' | 'castFree';
+    }
+  /**
    * "Look at the top card of target player's library" (Mishra's Bauble): the controller keeps
    * knowing it while it stays on top and nothing shuffles that library.
    */
@@ -2913,7 +3048,8 @@ export type Effect =
    * "Target player gains 3 life" / "Its controller gains 4 life" (Nature's Claim): a player other
    * than the ability's controller gains life (CR 119.10).
    */
-  | { op: 'gainLifeTarget'; target: EffectRef; amount: Value }
+  /** `onlyOpponent`: "each opponent attacking that player does the same" (Curse of Vitality). */
+  | { op: 'gainLifeTarget'; target: EffectRef; amount: Value; onlyOpponent?: true }
   /** Cascade — reveal until a lower-mana-value nonland, then optionally cast it for free. */
   | { op: 'cascade' }
   /** Rebound's optional next-upkeep cast from exile. */
@@ -3168,7 +3304,10 @@ export type Effect =
    * targeting caused the trigger. Bound to `counterStackObject` as the trigger is queued.
    */
   /** `unlessPays`: "… unless its controller pays {2}" (Diffusion Sliver). */
-  | { op: 'counterTriggeringObject'; unlessPays?: ParsedManaCost }
+  /** `unlessDiscards`: "… unless its controller discards a card" (Reality Smasher). */
+  | { op: 'counterTriggeringObject'; unlessPays?: ParsedManaCost; unlessDiscards?: true }
+  /** "Counter Dash Hopes" in the spell's own cast trigger: the spell it is an ability of. */
+  | { op: 'counterSourceSpell' }
   | { op: 'counterStackObject'; stackObjectId: string }
   /** Equip (CR 702.6): attach the ability's source to the target permanent. */
   | { op: 'attachSelfTo'; target: EffectRef }
@@ -3279,6 +3418,9 @@ export type Effect =
       opponentsOnly?: true;
       /** "Its controller may create …" (Brood Sliver): that player chooses as this resolves. */
       optional?: true;
+      tapped?: true;
+      /** "The token is goaded for the rest of the game" (Nettling Nuisance), by the controller. */
+      goadedForRestOfGame?: true;
     }
   /**
    * "For each creature destroyed this way, its controller creates a 4/4 … token" (Descent of the
@@ -3298,6 +3440,8 @@ export type Effect =
       perOpponent?: number;
       /** "For each creature …": only those that were creatures as they left. */
       creature?: true;
+      /** "… creates two 1/1 red Goblin creature tokens" for each (Mogg Infestation). */
+      tokensPerObject?: number;
       spec: TokenSpec;
       creator: 'you' | 'controller';
     }
@@ -3404,6 +3548,8 @@ export type Effect =
       target: EffectRef;
       ref: EffectRef;
       untilEot?: boolean;
+      /** "… until your next turn" (Shapesharer). */
+      untilNextTurn?: boolean;
     } & CopyExceptions)
   /**
    * "Each other creature you control becomes a copy of that creature" (Naga Fleshcrafter,
@@ -3496,7 +3642,13 @@ export type Effect =
    * spell would be put into your graveyard, exile it instead." (Torrential Gearhulk): cast during
    * resolution (CR 608.2g); `exileInstead` is the replacement on the spell it makes.
    */
-  | { op: 'castTargetFromGraveyardFree'; target: EffectRef; exileInstead?: true; optional?: true }
+  /** `'instantOrSorcery'`: only such a spell is exiled instead (Scholar of the Lost Trove). */
+  | {
+      op: 'castTargetFromGraveyardFree';
+      target: EffectRef;
+      exileInstead?: true | 'instantOrSorcery';
+      optional?: true;
+    }
   /**
    * "Target instant or sorcery card in your graveyard gains flashback until end of turn. The
    * flashback cost is equal to its mana cost." (Snapcaster Mage, CR 702.34).
@@ -3576,6 +3728,8 @@ export type Effect =
       attacking?: true;
       /** "… and attach this Equipment to it" (Deathrender): the source to the card put there. */
       attachSource?: true;
+      /** "… that shares a creature type with each creature tapped this way" (Cryptic Gateway). */
+      sharesTypeWithEachTapped?: true;
       /** "A land card from your hand or graveyard" (Dread Tiller). */
       orGraveyard?: true;
       /** What the rest of the ability says about each card it put there (Sneak Attack). */
@@ -3763,6 +3917,16 @@ export type Effect =
   /** Untap both groups, then freeze both current creature sets and swap control with haste. */
   | { op: 'swapCreatureControlUntilEot'; target: number }
   | { op: 'exileTargetGraveyardAndBuffIfCreature'; targetSlot: number }
+  /**
+   * "Exile [up to one] target card from a graveyard. If a creature card is exiled this way, …"
+   * (Raven Eagle, Deathgorge Scavenger): `target`, or `targetSlot` for "up to one".
+   */
+  | {
+      op: 'exileCardThenByType';
+      target?: EffectRef;
+      targetSlot?: number;
+      branches: { filter: Selector; effects: Effect[] }[];
+    }
   | {
       op: 'pumpTargetPlayerCreaturesUntilEot';
       targetSlot: number;
@@ -3959,6 +4123,8 @@ export type Effect =
        * `chosenOpponent`: an opponent chosen as the ability resolves (Victory Chimes).
        */
       player?: 'eventPlayer' | 'chosenOpponent';
+      /** "Target player adds …" (Radiant Lotus), the color chosen by this ability's controller. */
+      targetPlayer?: EffectRef;
     }
   | {
       op: 'registerDelayedTrigger';
@@ -4789,6 +4955,8 @@ export type Effect =
       addTypes?: string[];
       /** "… to the battlefield tapped". */
       tapped?: true;
+      /** "Create that many 4/2 … tokens" (Vengeful Regrowth): one for each card returned. */
+      tokenEach?: TokenSpec;
     }
   /** "Return up to N target … cards from your graveyard to your hand": each chosen card still there. */
   | { op: 'graveyardToHandEachChosen'; targetSlot: number }
@@ -5223,6 +5391,8 @@ export type TriggerHead =
       objectIsDamaged?: true;
       /** `blockedByCreature`: "by a creature without flanking" (CR 702.25a). */
       blockerWithoutKeyword?: KeywordAbility;
+      /** `blocks`, `blockedByCreature`: the other creature has this keyword (Mirror Shield). */
+      opposingKeyword?: KeywordAbility;
       /** `dealsCombatDamageToPlayer`: only damage to the player this Aura enchants (a Curse). */
       toEnchantedPlayer?: true;
       /**
@@ -5286,6 +5456,8 @@ export type TriggerHead =
       forMana?: true;
       /** `dealtDamage`: noncombat damage only (Smaug the Impenetrable). */
       noncombat?: true;
+      /** `dealtDamage`: combat damage only (Wall of Essence). */
+      combat?: true;
       /** `dies`: it was dealt damage this turn by the watching permanent (Predator Ooze). */
       damagedBySourceThisTurn?: true;
       /** `putIntoGraveyardFromAnywhere`: only cards that came from this zone (Dreadhound). */
@@ -5319,6 +5491,11 @@ export type TriggerHead =
       castFrom?: 'graveyard' | 'notHand' | 'hand' | 'exile' | 'yourGraveyard' | 'yourLibrary';
       /** Magecraft's "cast or copy": also fires once for each copy put on the stack (CR 707.10). */
       orCopies?: true;
+      /**
+       * "With mana value equal to the number of charge counters on ~" (Chalice of the Void): the
+       * counters as the spell is cast, never rechecked.
+       */
+      manaValueIsCounters?: string;
       /** "a spell that shares a creature type with this creature" (Folk Hero): both as they are now. */
       sharesCreatureType?: true;
     }
@@ -5327,7 +5504,15 @@ export type TriggerHead =
    * `beginningOfCombat` is CR 507.1's begin combat step, queued the same way.
    */
   | {
-      when: 'upkeep' | 'endStep' | 'untapStep' | 'drawStep' | 'beginningOfCombat' | 'endOfCombat';
+      when:
+        | 'upkeep'
+        | 'endStep'
+        | 'untapStep'
+        | 'drawStep'
+        | 'beginningOfCombat'
+        | 'endOfCombat'
+        /** CR 514: only delayed triggers use it (Thawing Glaciers). */
+        | 'cleanupStep';
       /**
        * `'enchanted'`: only the step of the player this Aura enchants ("at the beginning of enchanted
        * opponent's end step", Tenuous Truce); the event player is that player.
@@ -5340,6 +5525,11 @@ export type TriggerHead =
    * BOTH precombat and postcombat main, unlike the single-step triggers above.
    */
   | { when: 'mainPhase'; player: 'you' | 'each' | 'enchanted' }
+  /**
+   * A state trigger (CR 603.8): "When ~ has no ice counters on it" (Dark Depths). It triggers as
+   * soon as `state` is true, and not again while that ability is waiting or on the stack.
+   */
+  | { when: 'stateIs'; state: Condition }
   /**
    * "At the beginning of your first main phase" (Black Market Connections) — the PRECOMBAT main
    * only, so it is a separate event from `mainPhase`, which deliberately fires at both.

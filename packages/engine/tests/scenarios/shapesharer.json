@@ -1,0 +1,48 @@
+{
+  "schemaVersion": 1,
+  "card": "Shapesharer",
+  "supportCards": [
+    {
+      "name": "Scenario Giant",
+      "typeLine": "Creature — Giant",
+      "manaCost": "{2}{G}{G}",
+      "oracleText": "",
+      "power": "5",
+      "toughness": "5"
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "shapesharer-borrows-a-form",
+      "title": "Shapesharer: borrow a bigger body",
+      "clauses": [1, 2],
+      "instructions": ["Activate Shapesharer, targeting itself and Scenario Giant."],
+      "expectedOutcome": "Shapesharer is a Scenario Giant until your next turn.",
+      "seats": {
+        "P1": {
+          "battlefield": ["Shapesharer", "Island", "Island", "Island"]
+        },
+        "P2": {
+          "battlefield": ["Scenario Giant"]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/^Shapesharer: /",
+          "targets": ["Shapesharer", "Scenario Giant"]
+        }
+      ],
+      "expect": [
+        {
+          "zone": {
+            "player": "P1",
+            "zone": "battlefield",
+            "has": ["Scenario Giant"],
+            "lacks": ["Shapesharer"]
+          }
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,112 @@
+{
+  "schemaVersion": 1,
+  "card": "Keys to the House",
+  "supportCards": [
+    {
+      "name": "Scenario Goat",
+      "typeLine": "Creature — Goat",
+      "manaCost": "{1}",
+      "oracleText": "",
+      "power": "0",
+      "toughness": "1"
+    },
+    {
+      "name": "Scenario Ogre",
+      "typeLine": "Creature — Ogre",
+      "manaCost": "{1}",
+      "oracleText": "",
+      "power": "4",
+      "toughness": "4"
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "keys-to-the-house-basic",
+      "title": "Keys to the House: find your way",
+      "clauses": [1],
+      "instructions": ["Sacrifice Keys to the House and find Forest."],
+      "expectedOutcome": "Forest is in your hand.",
+      "seats": {
+        "P1": {
+          "battlefield": ["Keys to the House", "Wastes"],
+          "libraryTop": ["Forest"]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/^Keys to the House: .*Search/"
+        },
+        {
+          "player": "P1",
+          "choose": "/Forest/"
+        }
+      ],
+      "expect": [
+        {
+          "zone": {
+            "player": "P1",
+            "zone": "hand",
+            "has": ["Forest"]
+          }
+        }
+      ]
+    },
+    {
+      "id": "keys-to-the-house-unlocks-a-door",
+      "title": "Keys to the House: open every door",
+      "clauses": [2],
+      "instructions": [
+        "Cast Dollmaker’s Shop.",
+        "Sacrifice Keys to the House to unlock Porcelain Gallery."
+      ],
+      "expectedOutcome": "You control two creatures, so Porcelain Gallery makes each of them 2/2.",
+      "seats": {
+        "P1": {
+          "hand": ["Dollmaker's Shop // Porcelain Gallery"],
+          "battlefield": [
+            "Keys to the House",
+            "Scenario Goat",
+            "Scenario Ogre",
+            "Plains",
+            "Plains",
+            "Plains",
+            "Plains",
+            "Plains"
+          ]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/^Cast .*Dollmaker's Shop/"
+        },
+        {
+          "player": "P1",
+          "choose": "/^Keys to the House: .*Lock/",
+          "targets": ["Dollmaker's Shop"]
+        },
+        {
+          "player": "P1",
+          "choose": "/Unlock Porcelain Gallery/"
+        }
+      ],
+      "expect": [
+        {
+          "stats": {
+            "card": "Scenario Goat",
+            "power": 2,
+            "toughness": 2
+          }
+        },
+        {
+          "stats": {
+            "card": "Scenario Ogre",
+            "power": 2,
+            "toughness": 2
+          }
+        }
+      ]
+    }
+  ]
+}

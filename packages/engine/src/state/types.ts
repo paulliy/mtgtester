@@ -300,6 +300,8 @@ export type CopyLayer = Partial<
     | 'copyRemoveSupertypes'
     | 'copyAddSupertypes'
     | 'copyNameOverride'
+    | 'copyUntilNextTurn'
+    | 'copyBeneath'
   >
 >;
 
@@ -509,6 +511,8 @@ export interface EnginePermanent extends PermanentState, EngineObject, CastRecor
   };
   /** Cleanup restores temporary copy effects; permanent copies omit this flag. */
   copyUntilEot?: boolean;
+  /** "Until your next turn" (Shapesharer): the copy ends as that player's next turn begins. */
+  copyUntilNextTurn?: { playerId: PlayerId; setTurn: number };
   /** Printing face inherited by a copy of one exposed face, independently of physical turns. */
   copyImageFace?: 'front' | 'back';
   copyAddTypes?: string[];
@@ -530,8 +534,8 @@ export interface EnginePermanent extends PermanentState, EngineObject, CastRecor
    * Sarkhan, Soul Aflame). */
   copyNameOverride?: string;
   /**
-   * The lasting copy effect an until-end-of-turn one was applied over (a Cryptoplasm already
-   * copying something): its values are back when the later effect ends (CR 613.2a, 514.2).
+   * The longer copy effect a temporary one was applied over (a Cryptoplasm already copying
+   * something): its values are back when the later effect ends (CR 613.2a, 514.2).
    */
   copyBeneath?: CopyLayer;
   /**
@@ -795,6 +799,8 @@ export interface EngineStackObject extends StackObject {
   casualtyPaid?: number;
   /** What the permanent this spell becomes has gained (Serra Paragon, The Eighth Doctor). */
   permanentGains?: NonNullable<Extract<RuleStatic, { kind: 'playFromZone' }>['permanentGains']>;
+  /** Counters its creature enters with (`castFromZone.creatureSpellGets`). */
+  entersWithCounters?: Record<string, number>;
   /** The original hand-cast carried Rebound and should be exiled after resolving. */
   reboundPending?: boolean;
   /**
@@ -1318,12 +1324,16 @@ export interface EngineState extends GameState {
   damageCantBePreventedTurn?: number;
   /** "Players can't gain life this turn" (Skullcrack): the turn it applies to (CR 119.7). */
   lifeGainProhibitedTurn?: number;
+  /** Players who can't gain life for the rest of the game (Screaming Nemesis). */
+  lifeGainProhibitedPlayers?: PlayerId[];
   /** The "legend rule" doesn't apply to this player's permanents until the turn ends. */
   legendRuleOffTurn?: Record<PlayerId, number>;
   /** Players who can't cast spells this turn, by the turn it applies to (Silence). */
   spellsProhibitedPlayers?: Record<PlayerId, number>;
   /** The same for noncreature spells only (Permission Denied). */
   noncreatureSpellsProhibitedPlayers?: Record<PlayerId, number>;
+  /** Players who can't cast noncreature spells until a player's next turn (Hope of Ghirapur). */
+  noncreatureSpellBans?: { playerId: PlayerId; expires: EffectExpiry }[];
   /** Players whose next spell this turn can't be countered, by the turn it applies to. */
   nextSpellUncounterable?: Record<PlayerId, number>;
   /** "The next instant or sorcery spell you cast this turn can't be countered" (Overmaster). */
@@ -1388,7 +1398,13 @@ export interface EngineState extends GameState {
    */
   exiledUntilLeaves: Record<
     CardId,
-    { cardId: CardId; controllerId: PlayerId; objectId?: ObjectId }[]
+    {
+      cardId: CardId;
+      controllerId: PlayerId;
+      objectId?: ObjectId;
+      /** Exiled from a hand, so it returns there (Deep-Cavern Bat); otherwise the battlefield. */
+      returnTo?: 'hand';
+    }[]
   >;
   /**
    * Which players were dealt COMBAT damage by each source THIS TURN, keyed by source card id

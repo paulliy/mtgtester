@@ -1,0 +1,50 @@
+{
+  "schemaVersion": 1,
+  "card": "Monkey Cage",
+  "supportCards": [
+    {
+      "name": "Scenario Hulk",
+      "typeLine": "Creature — Beast",
+      "manaCost": "{2}{G}",
+      "power": "4",
+      "toughness": "4"
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "monkey-cage-mana-value-monkeys",
+      "title": "Monkey Cage: as many Monkeys as its mana value",
+      "clauses": [1],
+      "instructions": ["Cast Scenario Hulk, mana value 3."],
+      "expectedOutcome": "Monkey Cage is sacrificed, and P1 creates three 2/2 Monkeys.",
+      "seats": {
+        "P1": {
+          "hand": ["Scenario Hulk"],
+          "battlefield": ["Monkey Cage", "Forest", "Forest", "Forest"]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/^Cast Scenario Hulk/"
+        }
+      ],
+      "expect": [
+        {
+          "zone": {
+            "player": "P1",
+            "zone": "battlefield",
+            "has": ["Monkey", "Monkey", "Monkey"]
+          }
+        },
+        {
+          "zone": {
+            "player": "P1",
+            "zone": "graveyard",
+            "has": ["Monkey Cage"]
+          }
+        }
+      ]
+    }
+  ]
+}

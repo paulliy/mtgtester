@@ -1,0 +1,51 @@
+{
+  "schemaVersion": 1,
+  "card": "See the Truth",
+  "supportCards": [],
+  "scenarios": [
+    {
+      "id": "see-the-truth-one-of-three",
+      "title": "See the Truth: one card from your hand cast",
+      "clauses": [1],
+      "instructions": ["Cast See the Truth from your hand and take Island."],
+      "expectedOutcome": "Island is in P1's hand. Plains and Swamp are on the bottom of the library.",
+      "seats": {
+        "P1": {
+          "hand": ["See the Truth"],
+          "battlefield": ["Island", "Island"],
+          "libraryTop": ["Plains", "Forest", "Swamp"]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/^Cast See the Truth/"
+        },
+        {
+          "player": "P1",
+          "choose": "/Forest/"
+        },
+        {
+          "player": "P1",
+          "choose": "Keep the current bottom order"
+        }
+      ],
+      "expect": [
+        {
+          "zone": {
+            "player": "P1",
+            "zone": "hand",
+            "has": ["Forest"]
+          }
+        },
+        {
+          "zone": {
+            "player": "P1",
+            "zone": "library",
+            "has": ["Plains", "Swamp"]
+          }
+        }
+      ]
+    }
+  ]
+}

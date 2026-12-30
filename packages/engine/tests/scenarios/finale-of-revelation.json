@@ -1,0 +1,43 @@
+{
+  "schemaVersion": 1,
+  "card": "Finale of Revelation",
+  "supportCards": [],
+  "scenarios": [
+    {
+      "id": "finale-of-revelation-draw-x",
+      "title": "Finale of Revelation: draws X cards",
+      "clauses": [1, 2],
+      "instructions": ["Cast Finale of Revelation with X = 2."],
+      "expectedOutcome": "P1 draws Plains and Swamp, and Finale of Revelation is exiled.",
+      "seats": {
+        "P1": {
+          "hand": ["Finale of Revelation"],
+          "battlefield": ["Island", "Island", "Island", "Island"],
+          "libraryTop": ["Plains", "Swamp"]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/Cast Finale of Revelation.*X ?= ?2\\b/"
+        }
+      ],
+      "expect": [
+        {
+          "zone": {
+            "player": "P1",
+            "zone": "hand",
+            "has": ["Plains", "Swamp"]
+          }
+        },
+        {
+          "zone": {
+            "player": "P1",
+            "zone": "exile",
+            "has": ["Finale of Revelation"]
+          }
+        }
+      ]
+    }
+  ]
+}

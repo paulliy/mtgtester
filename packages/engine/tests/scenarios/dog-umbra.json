@@ -1,0 +1,116 @@
+{
+  "schemaVersion": 1,
+  "card": "Dog Umbra",
+  "supportCards": [
+    {
+      "name": "Scenario Ruin",
+      "typeLine": "Instant",
+      "manaCost": "{B}",
+      "oracleText": "Destroy target creature."
+    },
+    {
+      "name": "Scenario Ogre",
+      "typeLine": "Creature — Ogre",
+      "manaCost": "{1}",
+      "oracleText": "",
+      "power": "4",
+      "toughness": "4"
+    },
+    {
+      "name": "Scenario Bear",
+      "typeLine": "Creature — Bear",
+      "manaCost": "{1}",
+      "oracleText": "",
+      "power": "2",
+      "toughness": "2"
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "dog-umbra-armor",
+      "title": "Dog Umbra: a loyal guardian",
+      "clauses": [3],
+      "instructions": ["Cast Scenario Ruin on your own Scenario Ogre, which has Dog Umbra."],
+      "expectedOutcome": "Scenario Ogre survives, and Dog Umbra is in your graveyard.",
+      "seats": {
+        "P1": {
+          "hand": ["Scenario Ruin"],
+          "battlefield": [
+            "Scenario Ogre",
+            {
+              "card": "Dog Umbra",
+              "attachedTo": {
+                "player": "P1",
+                "card": "Scenario Ogre"
+              }
+            },
+            "Swamp"
+          ]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/^Cast Scenario Ruin/",
+          "targets": ["Scenario Ogre"]
+        }
+      ],
+      "expect": [
+        {
+          "zone": {
+            "player": "P1",
+            "zone": "battlefield",
+            "has": ["Scenario Ogre"]
+          }
+        },
+        {
+          "zone": {
+            "player": "P1",
+            "zone": "graveyard",
+            "has": ["Dog Umbra"]
+          }
+        }
+      ]
+    },
+    {
+      "id": "dog-umbra-holds-a-blocker",
+      "title": "Dog Umbra: hold the blocker back",
+      "clauses": [1, 2, 3],
+      "instructions": ["Cast Dog Umbra on P2’s Scenario Ogre, then attack P2 with Scenario Bear."],
+      "expectedOutcome": "Scenario Ogre can’t block, so P2 is at 38 life.",
+      "seats": {
+        "P1": {
+          "hand": ["Dog Umbra"],
+          "battlefield": ["Scenario Bear", "Plains", "Plains"]
+        },
+        "P2": {
+          "battlefield": ["Scenario Ogre"]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/^Cast Dog Umbra/",
+          "targets": ["Scenario Ogre"]
+        },
+        {
+          "player": "P1",
+          "choose": "Declare attackers",
+          "targets": ["P2"]
+        }
+      ],
+      "expect": [
+        {
+          "life": {
+            "player": "P2",
+            "equals": 38
+          }
+        }
+      ],
+      "continue": {
+        "throughCombat": true,
+        "toPostcombatMain": true
+      }
+    }
+  ]
+}

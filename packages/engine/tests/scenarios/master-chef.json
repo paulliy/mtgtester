@@ -1,0 +1,66 @@
+{
+  "schemaVersion": 1,
+  "card": "Master Chef",
+  "supportCards": [
+    {
+      "name": "Scenario Leader",
+      "typeLine": "Legendary Creature — Human",
+      "manaCost": "{2}{G}",
+      "oracleText": "",
+      "power": "3",
+      "toughness": "3"
+    },
+    {
+      "name": "Scenario Bear",
+      "typeLine": "Creature — Bear",
+      "manaCost": "{1}",
+      "oracleText": "",
+      "power": "2",
+      "toughness": "2"
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "master-chef-feeds-the-party",
+      "title": "Master Chef: everyone gets seconds",
+      "clauses": [1],
+      "instructions": ["Cast Scenario Leader, your commander, then Scenario Bear."],
+      "expectedOutcome": "Scenario Leader is 4/4, and Scenario Bear is 3/3.",
+      "commanders": {
+        "P1": ["Scenario Leader"]
+      },
+      "seats": {
+        "P1": {
+          "hand": ["Scenario Bear"],
+          "battlefield": ["Master Chef", "Forest", "Forest", "Forest", "Forest"]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/^Cast Scenario Leader/"
+        },
+        {
+          "player": "P1",
+          "choose": "/^Cast Scenario Bear/"
+        }
+      ],
+      "expect": [
+        {
+          "stats": {
+            "card": "Scenario Leader",
+            "power": 4,
+            "toughness": 4
+          }
+        },
+        {
+          "stats": {
+            "card": "Scenario Bear",
+            "power": 3,
+            "toughness": 3
+          }
+        }
+      ]
+    }
+  ]
+}

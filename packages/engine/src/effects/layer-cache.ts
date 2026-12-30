@@ -541,6 +541,8 @@ function foldGameState(ctx: GameContext, includeGameState: boolean): void {
       feedString(s.monarchPlayerId);
     }
     feed(s.eliminatedPlayers.length);
+    // Which creature blocks which, for "blocking or blocked by a Goblin" (Sting).
+    for (const perm of s.battlefield) for (const id of perm.blockedByOrdered) feedString(id);
     feed(s.creaturesDiedThisTurn + 0x10000);
     feed(s.declareAttackersReachedThisTurn === true ? 1 : 0);
     feed(Object.keys(s.modifiedCreatureDiedThisTurn ?? {}).length);
