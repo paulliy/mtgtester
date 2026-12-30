@@ -62378,7 +62378,10 @@
             "interpreter: every spell its controller casts has ripple 4"
           ],
           "engineTestIds": [
-            "cards/thrumming-stone.test.ts::thrumming-stone-ripple"
+            "cards/thrumming-stone.test.ts::thrumming-stone-ripple",
+            "granted-casting.test.ts::ripple-same-name — Thrumming Stone: only cards with the spell’s name can be cast",
+            "granted-casting.test.ts::ripple-again — Thrumming Stone: a spell cast by ripple ripples too",
+            "granted-casting.test.ts::ripple-yours-only — Thrumming Stone: an opponent’s spells have no ripple"
           ],
           "viewerScenarioIds": [
             "thrumming-stone-ripple"
@@ -62398,7 +62401,10 @@
             "interpreter: creature spells its controller casts have demonstrate"
           ],
           "engineTestIds": [
-            "cards/silverquill-lecturer.test.ts::silverquill-lecturer-demonstrate"
+            "cards/silverquill-lecturer.test.ts::silverquill-lecturer-demonstrate",
+            "granted-casting.test.ts::demonstrate-declined — Silverquill Lecturer: with no copy for you, no opponent copies it",
+            "granted-casting.test.ts::demonstrate-order — Silverquill Lecturer: the opponent’s copy resolves first, then yours",
+            "granted-casting.test.ts::demonstrate-creatures-only — Silverquill Lecturer: a sorcery has no demonstrate"
           ],
           "viewerScenarioIds": [
             "silverquill-lecturer-demonstrate"
@@ -62430,7 +62436,10 @@
             "interpreter: instant and sorcery spells its controller casts have casualty 1"
           ],
           "engineTestIds": [
-            "cards/silverquill-the-disputant.test.ts::silverquill-the-disputant-casualty"
+            "cards/silverquill-the-disputant.test.ts::silverquill-the-disputant-casualty",
+            "granted-casting.test.ts::casualty-one-creature — Silverquill, the Disputant: one creature is sacrificed for one copy",
+            "granted-casting.test.ts::casualty-power — Silverquill, the Disputant: a creature with power 0 can’t pay for it",
+            "granted-casting.test.ts::casualty-optional — Silverquill, the Disputant: without it there’s no copy, and creature spells don’t have it"
           ],
           "viewerScenarioIds": [
             "silverquill-the-disputant-casualty"
@@ -62462,7 +62471,10 @@
             "interpreter: Dinosaur spells its controller casts have prowl {2}{R}"
           ],
           "engineTestIds": [
-            "cards/hunting-velociraptor.test.ts::hunting-velociraptor-prowl"
+            "cards/hunting-velociraptor.test.ts::hunting-velociraptor-prowl",
+            "granted-casting.test.ts::prowl-type — Hunting Velociraptor: the damage has to come from a creature sharing a type",
+            "granted-casting.test.ts::prowl-creature-gone — Hunting Velociraptor: it still works once the creature that dealt the damage is gone",
+            "granted-casting.test.ts::prowl-no-damage — Hunting Velociraptor: before combat damage there’s no prowl cost"
           ],
           "viewerScenarioIds": [
             "hunting-velociraptor-prowl"
@@ -62482,7 +62494,10 @@
             "interpreter: Vampire creature cards its controller discards have madness for their mana cost"
           ],
           "engineTestIds": [
-            "cards/falkenrath-gorger.test.ts::falkenrath-gorger-madness"
+            "cards/falkenrath-gorger.test.ts::falkenrath-gorger-madness",
+            "granted-casting.test.ts::gorger-gone — Falkenrath Gorger: the card can still be cast after the Gorger leaves",
+            "granted-casting.test.ts::gorger-two-costs — Falkenrath Gorger: a Vampire with its own madness lets you pick which to use",
+            "granted-casting.test.ts::gorger-vampires-you-own — Falkenrath Gorger: other creatures, and opponents’ Vampires, have no madness"
           ],
           "viewerScenarioIds": [
             "falkenrath-gorger-madness"
@@ -62502,7 +62517,9 @@
             "interpreter: Sliver cards in every hand have slivercycling {3}"
           ],
           "engineTestIds": [
-            "cards/homing-sliver.test.ts::homing-sliver-grants"
+            "cards/homing-sliver.test.ts::homing-sliver-grants",
+            "granted-casting.test.ts::homing-every-hand — Homing Sliver: an opponent’s Slivers have it too",
+            "granted-casting.test.ts::homing-slivers-only — Homing Sliver: a card that isn’t a Sliver can’t be slivercycled, or found"
           ],
           "viewerScenarioIds": [
             "homing-sliver-grants"
@@ -62534,7 +62551,8 @@
             "interpreter: nonland cards in its controller’s hand have miracle {0}"
           ],
           "engineTestIds": [
-            "cards/molecule-man.test.ts::molecule-man-miracle"
+            "cards/molecule-man.test.ts::molecule-man-miracle",
+            "granted-casting.test.ts::molecule-man-lands-and-later-draws — Molecule Man: a land has no miracle, nor does the turn’s second card"
           ],
           "viewerScenarioIds": [
             "molecule-man-miracle"
@@ -62566,7 +62584,8 @@
             "interpreter: enchantment cards in its controller’s hand have miracle for their mana cost less {4}"
           ],
           "engineTestIds": [
-            "cards/aminatou-veil-piercer.test.ts::aminatou-miracle"
+            "cards/aminatou-veil-piercer.test.ts::aminatou-miracle",
+            "granted-casting.test.ts::aminatou-reduction — Aminatou, Veil Piercer: {4} takes off only generic mana"
           ],
           "viewerScenarioIds": [
             "aminatou-miracle"
@@ -62598,7 +62617,8 @@
             "interpreter: artifact cards and red creature cards in its controller’s hand have warp {2}{R}"
           ],
           "engineTestIds": [
-            "cards/tannuk-steadfast-second.test.ts::tannuk-warp"
+            "cards/tannuk-steadfast-second.test.ts::tannuk-warp",
+            "granted-casting.test.ts::tannuk-red-or-artifact — Tannuk, Steadfast Second: red creatures have warp, and others don’t"
           ],
           "viewerScenarioIds": [
             "tannuk-warp"
@@ -62631,7 +62651,10 @@
           ],
           "engineTestIds": [
             "cards/serra-paragon.test.ts::serra-paragon-cast",
-            "cards/serra-paragon.test.ts::serra-paragon-land"
+            "cards/serra-paragon.test.ts::serra-paragon-land",
+            "granted-casting.test.ts::serra-paragon-once — Serra Paragon: one land or spell each turn, of mana value 3 or less",
+            "granted-casting.test.ts::serra-paragon-your-turn — Serra Paragon: not on an opponent’s turn",
+            "granted-casting.test.ts::serra-paragon-bounce — Serra Paragon: returned to hand and cast again, it no longer has the ability"
           ],
           "viewerScenarioIds": [
             "serra-paragon-cast",
@@ -62664,7 +62687,8 @@
             "interpreter: once each of its controller’s turns, a historic land or historic permanent spell from the graveyard, which is exiled if it would leave the battlefield"
           ],
           "engineTestIds": [
-            "cards/the-eighth-doctor.test.ts::the-eighth-doctor-historic"
+            "cards/the-eighth-doctor.test.ts::the-eighth-doctor-historic",
+            "granted-casting.test.ts::eighth-doctor-historic — The Eighth Doctor: only historic cards, and even a bounce exiles them"
           ],
           "viewerScenarioIds": [
             "the-eighth-doctor-historic"
@@ -62696,7 +62720,8 @@
             "interpreter: once each of its controller’s turns, an artifact or Human spell with mana value at most its quest counters from the graveyard"
           ],
           "engineTestIds": [
-            "cards/arcade-gannon.test.ts::arcade-gannon-quest"
+            "cards/arcade-gannon.test.ts::arcade-gannon-quest",
+            "granted-casting.test.ts::arcade-gannon-limit — Arcade Gannon: artifact and Human spells up to the quest counters, once a turn"
           ],
           "viewerScenarioIds": [
             "arcade-gannon-quest"
@@ -62716,7 +62741,8 @@
             "interpreter: once each of its controller’s turns, an instant or sorcery spell from hand without paying its mana cost"
           ],
           "engineTestIds": [
-            "cards/zaffai-and-the-tempests.test.ts::zaffai-free-spell"
+            "cards/zaffai-and-the-tempests.test.ts::zaffai-free-spell",
+            "granted-casting.test.ts::zaffai-limits — Zaffai and the Tempests: one instant or sorcery, on your own turn"
           ],
           "viewerScenarioIds": [
             "zaffai-free-spell"
