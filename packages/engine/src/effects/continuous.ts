@@ -1214,6 +1214,8 @@ function applyOpTo(
         if (!chars.types.includes('Kindred') && !chars.types.includes('Tribal'))
           chars.subtypes = chars.subtypes.filter((subtype) => !CREATURE_TYPES.includes(subtype));
       }
+      if (op.removeSupertypes !== undefined)
+        chars.supertypes = chars.supertypes.filter((t) => !op.removeSupertypes?.includes(t));
       for (const t of op.addSupertypes ?? [])
         if (!chars.supertypes.includes(t)) chars.supertypes.push(t);
       for (const t of op.addTypes ?? []) if (!chars.types.includes(t)) chars.types.push(t);

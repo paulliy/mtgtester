@@ -6,7 +6,7 @@
  */
 
 import type { OracleCard } from '@mtg/shared';
-import type { Effect, TriggerHead } from '../ability';
+import type { KeywordAbility, Effect, TriggerHead } from '../ability';
 import { parseManaCost } from '../../mana/cost';
 import {
   allOf,
@@ -183,6 +183,24 @@ export function parseEventFormHead(
         (when) => ({ when, subject: one.subject, objectIsOpposing: true }) as TriggerHead,
       ),
       body: head.body,
+    };
+  }
+  // "Whenever a creature with deathtouch blocks or becomes blocked by this creature" (Mirror Shield):
+  // this creature's own block events, whose "that creature" is the other one.
+  const opposing = line.match(
+    /^whenever a creature with ([a-z ]+) blocks or becomes blocked by (?:~|this creature), (.*)$/,
+  );
+  if (opposing !== null) {
+    const keyword = opposing[1] as KeywordAbility;
+    if (!['deathtouch', 'flying', 'first strike', 'trample'].includes(keyword)) return null;
+    return {
+      heads: (['blocks', 'blockedByCreature'] as const).map((when) => ({
+        when,
+        subject: { kind: 'self' },
+        objectIsOpposing: true,
+        opposingKeyword: keyword,
+      })),
+      body: opposing[2] as string,
     };
   }
   // "When ~ enters and at the beginning of your upkeep, mill a card" (Old Rutstein).

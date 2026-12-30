@@ -33,7 +33,9 @@ export type GrantedSpellKeyword =
   | { ability: 'ripple'; cards: number }
   | { ability: 'demonstrate' }
   | { ability: 'casualty'; power: number }
-  | { ability: 'prowl'; cost: ParsedManaCost };
+  | { ability: 'prowl'; cost: ParsedManaCost }
+  /** "The replicate cost is equal to its mana cost" (Hatchery Sliver). */
+  | { ability: 'replicate' };
 
 /**
  * An event an extra-trigger static can name. `castsOrCopiesSpell` is its controller casting or
@@ -323,6 +325,11 @@ export type RuleStatic =
   /** "Spells you cast cost {1} less to cast" (Temur Battlecrier) / Eminence (The Ur-Dragon). */
   | {
       kind: 'costReduction';
+      /**
+       * "Equip abilities you activate that target this creature cost {2} less" (Dwarven Mauler):
+       * only an equip ability whose target matches this.
+       */
+      equipTarget?: Selector;
       /** Generic-mana amount to reduce by. A `Value` so a dynamic count (Temur Battlecrier's
        * "for each creature you control with power 4 or greater") is expressed the same way a
        * fixed {1} (Eminence) is. */

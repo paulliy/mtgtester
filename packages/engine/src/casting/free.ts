@@ -29,7 +29,7 @@ import {
 } from '../state/queries';
 import type { EngineCardObject, GameContext } from '../state/types';
 import { castSpell } from './cast';
-import { casualtyCosts, casualtyLabel } from './permissions';
+import { casualtyCosts, casualtyLabel, withGrantedReplicate } from './permissions';
 import { evaluateCondition } from '../cards/condition';
 import { selectedSpellDefinition } from '../cards/spell-faces';
 import type { CardDefinition } from '../cards/definition';
@@ -67,7 +67,12 @@ function legalFreeCastSelections(
   manaInstead?: ParsedManaCost,
 ): FreeCastSelection[] {
   const player = ctx.state.players.find((candidate) => candidate.id === controllerId);
-  const def = getDefByOracleId(ctx, card.oracleId, card.name);
+  const def = withGrantedReplicate(
+    ctx,
+    card,
+    getDefByOracleId(ctx, card.oracleId, card.name),
+    controllerId,
+  );
   requireModeled(def, 'configuring a free cast');
   if (
     player === undefined ||
@@ -188,7 +193,7 @@ function legalFreeCastSelections(
             ...(manaInstead === undefined ? [] : [{ kind: 'mana' as const, cost: manaInstead }]),
           ];
           for (let i = 0; i < optionalCostCount; i++)
-            costs.push({ kind: 'mana', cost: optional!.cost });
+            costs.push({ kind: 'mana', cost: withX(optional!.cost, 0) });
           costs.push(...casualties.slice(0, casualtyPaid));
           const commanderTax =
             card.zone === 'command' ? 2 * (previewPlayer.commanderCastCount[card.cardId] ?? 0) : 0;

@@ -2621,7 +2621,8 @@ export function castingSpellsBlockedFor(
   if (
     definition !== undefined &&
     !definition.types.includes('Creature') &&
-    ctx.state.noncreatureSpellsProhibitedPlayers?.[playerId] === ctx.state.turnNumber
+    (ctx.state.noncreatureSpellsProhibitedPlayers?.[playerId] === ctx.state.turnNumber ||
+      ctx.state.noncreatureSpellBans?.some((ban) => ban.playerId === playerId) === true)
   )
     return true;
   // A legendary sorcery can be cast only while its caster controls a legendary creature or
@@ -2718,6 +2719,14 @@ export function ruleStaticView(ctx: GameContext, entry: RuleStaticEntry): Select
   };
 }
 
+/** An equip ability (CR 702.6a), whichever creatures it may be attached to. */
+export function isEquip(ability: Ability): boolean {
+  return (
+    /(?:^|— )equip\b/i.test(ability.description ?? '') &&
+    ability.effects.some((effect) => effect.op === 'attachSelfTo')
+  );
+}
+
 /**
  * Like `costReductionFor`, but for ACTIVATING an ability of `permanent` — "Boast abilities you
  * activate cost {1} less to activate for each Dragon you control" (Dragonkin Berserker),
@@ -2730,8 +2739,10 @@ export function activationCostReductionFor(
   controllerId: PlayerId,
   permanent: EnginePermanent,
   /** Its facts a reduction may name; a mana ability (CR 605.1a) has neither. */
-  ability: Partial<Pick<ActivatedAbility, 'boast' | 'costReduction' | 'powerUp'>>,
+  ability: Partial<Pick<ActivatedAbility, 'ability' | 'boast' | 'costReduction' | 'powerUp'>>,
   statics: readonly RuleStaticEntry[] = gatherRuleStatics(ctx),
+  /** The creature an equip ability targets, for a reduction that reads it (Dwarven Mauler). */
+  equipTargetId?: ObjectId,
 ): (cost: ParsedManaCost) => ParsedManaCost {
   let generic = 0;
   /** "This effect can't reduce the mana in that cost to less than one mana": amount and floor. */
@@ -2744,6 +2755,17 @@ export function activationCostReductionFor(
     // `handActivationCost`.
     if (rule.graveyardAbilities === true || rule.cyclingOnly === true) continue;
     if (rule.boastOnly === true && ability.boast !== true) continue;
+    if (rule.equipTarget !== undefined) {
+      const target =
+        equipTargetId === undefined || ability.ability === undefined || !isEquip(ability.ability)
+          ? undefined
+          : findPermanent(ctx, equipTargetId);
+      if (
+        target === undefined ||
+        !matchesSelector(ctx, target, rule.equipTarget, ruleStaticView(ctx, entry))
+      )
+        continue;
+    }
     if (rule.filter !== undefined) {
       // An "of the chosen type" filter reads the REDUCTION SOURCE's own recorded choice.
       const chosenOption = ctx.state.battlefield.find(

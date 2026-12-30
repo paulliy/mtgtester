@@ -128,6 +128,8 @@ export interface ValueScope {
   sacrificedCardTypes?: number;
   /** The one object a cost of this ability took, as it last was: see `CostObject`. */
   costObject?: CostObject;
+  /** The creature types of each creature a cost of this ability tapped (Cryptic Gateway). */
+  tappedTypes?: readonly (readonly string[])[];
   /** Player involved in the firing event (for that-player-controlled targets). */
   eventPlayerId?: PlayerId;
   /**

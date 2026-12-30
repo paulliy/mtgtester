@@ -297,6 +297,8 @@ export type CopyLayer = Partial<
     | 'copyRemoveSupertypes'
     | 'copyAddSupertypes'
     | 'copyNameOverride'
+    | 'copyUntilNextTurn'
+    | 'copyBeneath'
   >
 >;
 
@@ -506,6 +508,8 @@ export interface EnginePermanent extends PermanentState, EngineObject, CastRecor
   };
   /** Cleanup restores temporary copy effects; permanent copies omit this flag. */
   copyUntilEot?: boolean;
+  /** "Until your next turn" (Shapesharer): the copy ends as that player's next turn begins. */
+  copyUntilNextTurn?: { playerId: PlayerId; setTurn: number };
   /** Printing face inherited by a copy of one exposed face, independently of physical turns. */
   copyImageFace?: 'front' | 'back';
   copyAddTypes?: string[];
@@ -527,8 +531,8 @@ export interface EnginePermanent extends PermanentState, EngineObject, CastRecor
    * Sarkhan, Soul Aflame). */
   copyNameOverride?: string;
   /**
-   * The lasting copy effect an until-end-of-turn one was applied over (a Cryptoplasm already
-   * copying something): its values are back when the later effect ends (CR 613.2a, 514.2).
+   * The longer copy effect a temporary one was applied over (a Cryptoplasm already copying
+   * something): its values are back when the later effect ends (CR 613.2a, 514.2).
    */
   copyBeneath?: CopyLayer;
   /**
@@ -1313,6 +1317,8 @@ export interface EngineState extends GameState {
   spellsProhibitedPlayers?: Record<PlayerId, number>;
   /** The same for noncreature spells only (Permission Denied). */
   noncreatureSpellsProhibitedPlayers?: Record<PlayerId, number>;
+  /** Players who can't cast noncreature spells until a player's next turn (Hope of Ghirapur). */
+  noncreatureSpellBans?: { playerId: PlayerId; expires: EffectExpiry }[];
   /** Players whose next spell this turn can't be countered, by the turn it applies to. */
   nextSpellUncounterable?: Record<PlayerId, number>;
   /** "The next instant or sorcery spell you cast this turn can't be countered" (Overmaster). */

@@ -824,6 +824,15 @@ export interface TargetSpec {
    * cannot read tapped-ness (see selector.ts), so it lives on the target spec.
    */
   tapState?: 'untapped' | 'tapped';
+  /** "Target player who was dealt combat damage by ~ this turn" (Hope of Ghirapur). */
+  dealtCombatDamageBySource?: true;
+  /** "Target spell you control that wasn't cast" (Errant, Street Artist): a copy (CR 707.10). */
+  spellWasntCast?: true;
+  /**
+   * "Target creature of an opponent's choice they control" (Arena): the ability's controller picks
+   * an opponent, who picks the target among their own permanents. On a `count` slot of exactly one.
+   */
+  opponentChooses?: true;
 }
 
 /**
@@ -1461,6 +1470,8 @@ export type Effect =
       player?: EffectRef;
       /** "… can't cast noncreature spells this turn" (Permission Denied). */
       noncreature?: true;
+      /** "Until your next turn, …" (Hope of Ghirapur). Read only with `noncreature`. */
+      untilYourNextTurn?: true;
     }
   | { op: 'controllerHexproofUntilEot' }
   | { op: 'exileSpellAndPlot'; target: EffectRef }
@@ -1877,6 +1888,11 @@ export type Effect =
       by?: 'caster' | 'otherPlayers';
       /** "Except the copy isn't legendary" (The Sixth Doctor). */
       exceptNonLegendary?: true;
+      /**
+       * "Copy it for each time you've cast your commander from the command zone this game"
+       * (Thunderclap Drake): counted as the ability resolves.
+       */
+      perCommanderCast?: true;
     }
   /**
    * "When you next cast a [filter] spell this turn, [ability]" (Galvanic Iteration): a delayed
@@ -1930,6 +1946,8 @@ export type Effect =
   | {
       op: 'replicateCopies';
       count: number;
+      /** That many for each time the controller has cast a commander from the command zone. */
+      perCommanderCast?: true;
       /** Who makes the copies, when it isn't the ability's controller (Hive Mind, Bonus Round). */
       copiers?: PlayerId[];
       /** "Except the copy isn't legendary" (The Sixth Doctor). */
@@ -3269,6 +3287,8 @@ export type Effect =
       target: EffectRef;
       ref: EffectRef;
       untilEot?: boolean;
+      /** "… until your next turn" (Shapesharer). */
+      untilNextTurn?: boolean;
     } & CopyExceptions)
   /**
    * "Each other creature you control becomes a copy of that creature" (Naga Fleshcrafter,
@@ -3441,6 +3461,8 @@ export type Effect =
       attacking?: true;
       /** "… and attach this Equipment to it" (Deathrender): the source to the card put there. */
       attachSource?: true;
+      /** "… that shares a creature type with each creature tapped this way" (Cryptic Gateway). */
+      sharesTypeWithEachTapped?: true;
       /** What the rest of the ability says about each card it put there (Sneak Attack). */
       stay?: TemporaryStay;
     }
@@ -3821,6 +3843,8 @@ export type Effect =
        * `chosenOpponent`: an opponent chosen as the ability resolves (Victory Chimes).
        */
       player?: 'eventPlayer' | 'chosenOpponent';
+      /** "Target player adds …" (Radiant Lotus), the color chosen by this ability's controller. */
+      targetPlayer?: EffectRef;
     }
   | {
       op: 'registerDelayedTrigger';
@@ -5068,6 +5092,8 @@ export type TriggerHead =
       objectIsDamaged?: true;
       /** `blockedByCreature`: "by a creature without flanking" (CR 702.25a). */
       blockerWithoutKeyword?: KeywordAbility;
+      /** `blocks`, `blockedByCreature`: the other creature has this keyword (Mirror Shield). */
+      opposingKeyword?: KeywordAbility;
       /** `dealsCombatDamageToPlayer`: only damage to the player this Aura enchants (a Curse). */
       toEnchantedPlayer?: true;
       /**

@@ -34,6 +34,8 @@ import {
 
 import { evaluateValueIn } from '../effects/values';
 import { emit, debug } from '../log/log';
+import { playerOption } from '../present';
+import { opponentsOf } from '../state/queries';
 import { anyTypeCost } from '../mana/cost';
 import type { ParsedManaCost } from '../mana/cost';
 import {
@@ -323,6 +325,36 @@ function countedTargetName(ctx: GameContext, id: ObjectId): string {
   return entry === undefined ? id : `${entry.description} (on the stack)`;
 }
 
+const controls = (ctx: GameContext, playerId: PlayerId, id: ObjectId): boolean =>
+  ctx.state.battlefield.some((perm) => perm.id === id && perm.controllerId === playerId);
+
+/** The opponent, among those with a legal target of their own, who will choose it. */
+function* opponentWithTarget(
+  ctx: GameContext,
+  playerId: PlayerId,
+  sourceName: string,
+  legal: readonly ObjectId[],
+): GameGen<PlayerId> {
+  const able = opponentsOf(ctx, playerId).filter((player) =>
+    legal.some((id) => controls(ctx, player.id, id)),
+  );
+  const outcome = yield {
+    decisionType: 'general',
+    player: playerId,
+    prompt: `${sourceName}: choose an opponent to pick the target`,
+    options: able.map((player) =>
+      playerOption(player.id, player.id, {
+        type: 'choosePlayer',
+        description: `${player.id} picks the target`,
+        verb: 'Choose',
+      }),
+    ),
+  };
+  const chosen = able[outcome.index];
+  if (chosen === undefined) throw new Error('invalid opponent choice');
+  return chosen.id;
+}
+
 export function* chooseCountTargets(
   ctx: GameContext,
   ability: Ability,
@@ -363,22 +395,29 @@ export function* chooseCountTargets(
         : evaluateValueIn(ctx, divided.total, { controllerId: playerId, sourceCardId, x });
     const maximum = Math.min(bounds.max, total ?? Infinity);
     const picked: ObjectId[] = [];
+    const legal = computeTargetOptions(
+      ctx,
+      spec,
+      playerId,
+      source,
+      undefined,
+      ordinaryTargets,
+      sourceCardId,
+    );
+    // Arena: an opponent the controller picks chooses among their own permanents.
+    const chooserId =
+      spec.opponentChooses === true
+        ? yield* opponentWithTarget(ctx, playerId, sourceName, legal)
+        : playerId;
     for (let index = 0; index < maximum; index++) {
       const candidates = withinGroupLimits(
         ctx,
         spec,
         picked,
-        computeTargetOptions(
-          ctx,
-          spec,
-          playerId,
-          source,
-          undefined,
-          ordinaryTargets,
-          sourceCardId,
-        ).filter(
+        legal.filter(
           (id) =>
             !picked.includes(id) &&
+            (chooserId === playerId || controls(ctx, chooserId, id)) &&
             countTargetsCanComplete(
               ctx,
               ability,
@@ -404,7 +443,7 @@ export function* chooseCountTargets(
         );
       const outcome = yield {
         decisionType: 'general',
-        player: playerId,
+        player: chooserId,
         prompt: `Choose target ${picked.length + 1} for ${ability.description ?? sourceName}`,
         options: [
           ...candidates.map((id) => ({
@@ -1161,7 +1200,7 @@ function* proposeCast(
   }
   if (optional !== undefined) {
     for (let i = 0; i < optionalCostCount; i++)
-      castingAdditionalCosts.push({ kind: 'mana', cost: optional.cost });
+      castingAdditionalCosts.push({ kind: 'mana', cost: withX(optional.cost, payload.x ?? 0) });
   }
   // "<A> or <B>" as an additional cost: the choice announced with the spell (CR 601.2b).
   castingAdditionalCosts.push(

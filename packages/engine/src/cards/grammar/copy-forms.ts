@@ -14,7 +14,7 @@ import { mergeForms } from './pile-forms';
 import { parseSpellFilter, parseSubject, parseTargetClause, type SlotAllocator } from './subject';
 
 const COPY_FORMS: readonly RegExp[] = [
-  /\b(copy it for each other instant and sorcery spell you've cast before it this turn)\. (You may choose new targets for the copies)(?=\.|$)/i,
+  /\b(copy it for each (?:other instant and sorcery spell you've cast before it this turn|time you've cast your commander from the command zone this game))\. (You may choose new targets for the copies)(?=\.|$)/i,
   /\b(each other player copies that spell)\. (Each of those players may choose new targets for their copy)(?=\.|$)/i,
   /\b(when you next cast an instant or sorcery spell this turn, copy that spell X times)\. (You may choose new targets for the copies)(?=\.|$)/i,
   /\b(copy target instant or sorcery spell, except that the copy is red)\. (You may choose new targets for the copy)(?=\.|$)/i,
@@ -59,7 +59,7 @@ function parseSpellCopies(
       return [{ op: 'copyCastSpell', keepTargets: true, exceptNonLegendary: true }];
   }
   const next = s.match(
-    /^when you next cast an? (.+? spell) this turn, copy that spell x times; you may choose new targets for the copies$/,
+    /^when you next cast an? (.+? spell) this turn, copy (?:that spell x times|(it for each time you've cast your commander from the command zone this game)); you may choose new targets for the copies$/,
   );
   if (next !== null) {
     const filter = parseSpellFilter(next[1] as string, card);
@@ -73,8 +73,15 @@ function parseSpellCopies(
               kind: 'triggered',
               optional: false,
               targets: [],
-              effects: [{ op: 'copyCastSpell', times: { kind: 'xValue' } }],
-              description: 'Copy that spell X times. You may choose new targets for the copies.',
+              effects: [
+                next[2] === undefined
+                  ? { op: 'copyCastSpell', times: { kind: 'xValue' } }
+                  : { op: 'copyCastSpell', perCommanderCast: true },
+              ],
+              description:
+                next[2] === undefined
+                  ? 'Copy that spell X times. You may choose new targets for the copies.'
+                  : "Copy that spell for each time you've cast your commander from the command zone this game. You may choose new targets for the copies.",
             },
           },
         ];

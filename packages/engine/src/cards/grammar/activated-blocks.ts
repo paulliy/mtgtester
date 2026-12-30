@@ -86,6 +86,77 @@ const CONSTRUCTS_YOU_CONTROL: Value = {
 };
 
 const BLOCKS: readonly (readonly [RegExp, Block])[] = [
+  // Hope of Ghirapur.
+  [
+    /^until your next turn, target player who was dealt combat damage by ~ this turn can't cast noncreature spells$/,
+    (_m, slot) => [
+      {
+        op: 'prohibitSpellsThisTurn',
+        player: slot({ kind: 'player', dealtCombatDamageBySource: true }),
+        noncreature: true,
+        untilYourNextTurn: true,
+      },
+    ],
+  ],
+  // Radiant Lotus: X is how many artifacts were sacrificed.
+  [
+    /^choose a color\. target player adds (\w+) mana of the chosen color for each artifact sacrificed this way$/,
+    (m, slot) => {
+      const each = parseAmount(m[1] as string);
+      return each === null
+        ? null
+        : [
+            {
+              op: 'addMana',
+              amount: { kind: 'times', of: { kind: 'xValue' }, n: each },
+              colors: 'any',
+              oneColor: true,
+              targetPlayer: slot({ kind: 'player' }),
+            },
+          ];
+    },
+  ],
+  // Arena.
+  [
+    /^tap target creature you control and target creature of an opponent's choice they control\. those creatures fight each other$/,
+    (_m, slot) => {
+      const mine = slot({ kind: 'creature', controller: 'you' });
+      const theirs = slot({
+        kind: 'creature',
+        controller: 'opponent',
+        count: { min: 1, max: 1 },
+        opponentChooses: true,
+      });
+      return [
+        { op: 'tapTarget', target: mine },
+        { op: 'tapEachChosen', targetSlot: theirs },
+        { op: 'fightUpToOne', first: mine, secondSlot: theirs },
+      ];
+    },
+  ],
+  // Cryptic Gateway.
+  [
+    /^you may put a creature card from your hand that shares a creature type with each creature tapped this way onto the battlefield$/,
+    () => [
+      {
+        op: 'handToBattlefield',
+        filter: ofType('Creature'),
+        count: 'one',
+        sharesTypeWithEachTapped: true,
+      },
+    ],
+  ],
+  // Errant, Street Artist.
+  [
+    /^copy target spell you control that wasn't cast(?:\.|;) you may choose new targets for the copy$/,
+    (_m, slot) => [
+      {
+        op: 'copyTargetSpell',
+        target: slot({ kind: 'spell', controller: 'you', spellWasntCast: true }),
+        newTargets: true,
+      },
+    ],
+  ],
   // Urban Retreat: the ability functions only from the hand.
   [
     /^put this card from your hand onto the battlefield$/,

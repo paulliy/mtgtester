@@ -404,6 +404,7 @@ const conditionShapes = {
   evoked: {},
   impended: {},
   sourceAttachedToCreature: {},
+  hostInCombatWith: { selector: selector },
   evolves: {},
   castDuringYourMainPhase: {},
   castFromGraveyard: {},

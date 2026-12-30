@@ -232,6 +232,7 @@ export function validateTriggerHead(value: unknown, path: string, issues: Author
           'subjectControllerIsEventPlayer',
           'objectIsDamaged',
           'blockerWithoutKeyword',
+          'opposingKeyword',
           'toEnchantedPlayer',
           'withOtherAttackers',
           'alone',
@@ -521,6 +522,16 @@ export function validateTriggerHead(value: unknown, path: string, issues: Author
       issues.push({
         path: `${path}.blockerWithoutKeyword`,
         message: 'a keyword the blocker lacks requires a blockedByCreature event',
+      });
+    if (
+      head['opposingKeyword'] !== undefined &&
+      (typeof head['opposingKeyword'] !== 'string' ||
+        head['objectIsOpposing'] !== true ||
+        !['blocks', 'blockedByCreature'].includes(head['when'] as string))
+    )
+      issues.push({
+        path: `${path}.opposingKeyword`,
+        message: 'a keyword of the opposing creature requires a block event that names it',
       });
     if (head['oncePerTurn'] !== undefined && head['oncePerTurn'] !== true)
       issues.push({ path: `${path}.oncePerTurn`, message: 'once each turn is a flag' });

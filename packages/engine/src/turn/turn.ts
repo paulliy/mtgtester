@@ -21,6 +21,7 @@ import { TurnEndedSignal } from '../signals';
 import {
   additionalTypedTriggerCopies,
   discardCard,
+  endCopiesUntilNextTurn,
   expireRegenerationShields,
   graveyardWatchers,
   playerById,
@@ -174,6 +175,12 @@ function* untapStep(ctx: GameContext, skipped: boolean): GameGen<void> {
     }
   }
 
+  // "Until your next turn" copies (Shapesharer), on phased-out permanents too.
+  for (const perm of [
+    ...ctx.state.battlefield,
+    ...(ctx.state.phasedOut ?? []).map((record) => record.permanent),
+  ])
+    endCopiesUntilNextTurn(ctx, perm, ap.id);
   delete ap.noMaximumHandSizeUntilNextTurn;
   // "Until your next turn" (Kardur) ends as that player's next turn begins.
   if (ctx.state.attackRequirements !== undefined)
@@ -189,6 +196,14 @@ function* untapStep(ctx: GameContext, skipped: boolean): GameGen<void> {
     ctx.state.effects = ctx.state.effects.filter(
       (entry) =>
         entry.expires?.kind !== 'untilNextTurn' ||
+        entry.expires.playerId !== ap.id ||
+        entry.expires.setTurn >= ctx.state.turnNumber,
+    );
+
+  if (ctx.state.noncreatureSpellBans !== undefined)
+    ctx.state.noncreatureSpellBans = ctx.state.noncreatureSpellBans.filter(
+      (entry) =>
+        entry.expires.kind !== 'untilNextTurn' ||
         entry.expires.playerId !== ap.id ||
         entry.expires.setTurn >= ctx.state.turnNumber,
     );

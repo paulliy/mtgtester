@@ -111,6 +111,7 @@ import {
   splitActivation,
 } from './grammar/cost';
 import { manaForAnyPlayer, parseEffectManaAbility } from './grammar/effect-mana';
+import { parseHostStaticLine } from './grammar/host-statics';
 import {
   ANTHEM_RE,
   actsOnlyOnSource,
@@ -1803,6 +1804,9 @@ function parseActivatedLineForController(line: string, card: OracleCard): Activa
   const upTo = lower.match(/^([^:]*\bsacrifice )up to (\w+) ([a-z]+s:.+)$/);
   const maxX = upTo === null ? null : parseAmount(upTo[2] as string);
   if (upTo !== null && maxX !== null) lower = `${upTo[1] as string}x ${upTo[3] as string}`;
+  // "Sacrifice one or more artifacts" (Radiant Lotus): X is how many, at least one.
+  const oneOrMore = lower.match(/^([^:]*\bsacrifice )one or more ([a-z]+s:.+)$/);
+  if (oneOrMore !== null) lower = `${oneOrMore[1] as string}x ${oneOrMore[2] as string}`;
   // "Spend only black mana on X" (Crypt Rats).
   const xMana = lower.match(/^(.+)\. spend only (white|blue|black|red|green) mana on x$/);
   if (xMana !== null) lower = xMana[1] as string;
@@ -2071,7 +2075,7 @@ function parseActivatedLineForController(line: string, card: OracleCard): Activa
     costs,
     timing,
     ...(oncePerTurn ? { oncePerTurn: true } : {}),
-    ...(nonzeroX === null ? {} : { minX: 1 }),
+    ...(nonzeroX === null && oneOrMore === null ? {} : { minX: 1 }),
     ...(maxX === null ? {} : { maxX }),
     ...(condition === undefined ? {} : { condition }),
     ...(fromGraveyard ? { zone: 'graveyard' as const } : {}),
@@ -3980,6 +3984,18 @@ function combatBans(ban: string, filter: Selector): RuleStatic[] {
  * discounted (Heartstone).
  */
 function parseActivationDiscount(lower: string, card: OracleCard): RuleStatic[] | null {
+  const equips = lower.match(
+    /^equip abilities you activate that target (?:~|this creature) cost \{(\d+)\} less to activate$/,
+  );
+  if (equips !== null)
+    return [
+      {
+        kind: 'costReduction',
+        appliesTo: 'activate',
+        equipTarget: SELF,
+        amount: constant(Number(equips[1])),
+      },
+    ];
   const cycling = lower.match(/^cycling abilities you activate cost \{(\d+)\} less to activate$/);
   if (cycling !== null)
     return [
@@ -4080,6 +4096,16 @@ function parseGrantedSpellKeyword(lower: string, card: OracleCard): RuleStatic[]
       grants = { ability: 'prowl', cost };
     }
     return [{ kind: 'spellsHaveKeyword', ...(filter === ANY_SPELL ? {} : { filter }), grants }];
+  }
+  // Hatchery Sliver.
+  const replicates = lower.match(
+    /^each (.*?spell) you cast has replicate\. the replicate cost is equal to its mana cost$/,
+  );
+  if (replicates !== null) {
+    const filter = parseSpellFilter(replicates[1] as string, card);
+    return filter === null
+      ? null
+      : [{ kind: 'spellsHaveKeyword', filter, grants: { ability: 'replicate' } }];
   }
   if (lower === 'spend only mana produced by creatures to cast this spell')
     return [{ kind: 'onlyCreatureMana' }];
@@ -5340,6 +5366,19 @@ function parseLimitedZonePermission(lower: string, card: OracleCard): RuleStatic
       ...(once[4] === undefined ? {} : { exileAfter: true }),
     };
   }
+  // The Lunar Whale.
+  if (lower === 'as long as ~ attacked this turn, you may play the top card of your library')
+    return {
+      kind: 'playFromZone',
+      zone: 'libraryTop',
+      condition: {
+        kind: 'countPermanents',
+        selector: allOf(SELF, { kind: 'attackedThisTurn' }),
+        scope: 'all',
+        cmp: '>=',
+        n: 1,
+      },
+    };
   const gated = lower.match(
     /^as long as (.+), you may (?:play (lands)|cast (.+ spells)) from (your graveyard|the top of your library)$/,
   );
@@ -6068,6 +6107,7 @@ function interpretOracleCard(card: OracleCard): CardDefinition {
   let faceDownVariant: CardDefinition['faceDownVariant'];
   let toxic = 0;
   let devour: number | undefined;
+  let entersTakingCounters = false;
   let doesntUntapDuringUntapStep = false;
   let asTurnedFaceUpCounters: Record<string, number> | undefined;
   let shuffleIntoLibraryInsteadOfGraveyard = false;
@@ -7352,6 +7392,15 @@ function interpretOracleCard(card: OracleCard): CardDefinition {
         continue;
       }
     }
+    // Thief of Blood.
+    if (
+      /^as this creature enters, remove all counters from all permanents\. (?:~|this creature) enters with a \+1\/\+1 counter on it for each counter removed this way$/.test(
+        lower,
+      )
+    ) {
+      entersTakingCounters = true;
+      continue;
+    }
     // "~ doesn't untap during your untap step" (Grim Monolith, CR 502.3).
     if (
       /^(?:~|this (?:artifact|creature|land|permanent)) doesn't untap during your untap step$/.test(
@@ -7917,7 +7966,7 @@ function interpretOracleCard(card: OracleCard): CardDefinition {
       }
     }
     {
-      const block = parseBlockRestrictionLine(lower, card);
+      const block = parseHostStaticLine(lower) ?? parseBlockRestrictionLine(lower, card);
       if (block !== null) {
         staticEffects.push(...block.statics);
         ruleStatics.push(...block.rules);
@@ -9111,6 +9160,7 @@ function interpretOracleCard(card: OracleCard): CardDefinition {
       ...(vanishing > 0 ? { vanishing } : {}),
       ...(toxic > 0 ? { toxic } : {}),
       ...(devour === undefined ? {} : { devour }),
+      ...(entersTakingCounters ? { entersTakingCounters: true as const } : {}),
       ...(doesntUntapDuringUntapStep ? { doesntUntapDuringUntapStep: true } : {}),
       ...(faceDownVariant !== undefined && morphCost !== undefined ? { faceDownVariant } : {}),
       ...(asTurnedFaceUpCounters !== undefined ? { asTurnedFaceUpCounters } : {}),

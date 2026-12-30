@@ -60,8 +60,42 @@ export function withGrantedCasts(
   def: CardDefinition,
   casterId: PlayerId,
 ): CardDefinition {
-  if (card.zone === 'graveyard') return withGrantedGraveyardCasts(ctx, card, def);
-  if (def.types.includes('Land')) return def;
+  if (def.types.includes('Land') && card.zone !== 'graveyard') return def;
+  const costed = withGrantedReplicate(ctx, card, def, casterId);
+  return card.zone === 'graveyard'
+    ? withGrantedGraveyardCasts(ctx, card, costed)
+    : withGrantedAlternatives(ctx, card, costed, casterId);
+}
+
+/**
+ * Replicate for a spell a static gives it to, its cost equal to the spell's mana cost (Hatchery
+ * Sliver). A spell with no mana cost can't pay it (CR 118.6), and one with another optional cost
+ * keeps that one: in print only Hatchery Sliver itself has both, and its two costs are the same.
+ */
+export function withGrantedReplicate(
+  ctx: GameContext,
+  card: EngineCardObject,
+  def: CardDefinition,
+  casterId: PlayerId,
+): CardDefinition {
+  if (def.manaCost === null || def.optionalAdditionalCost !== undefined) return def;
+  return grantedSpellKeywords(ctx, casterId, { def, cardId: card.cardId }).some(
+    (grant) => grant.ability === 'replicate',
+  )
+    ? {
+        ...def,
+        optionalAdditionalCost: { mechanic: 'replicate', cost: def.manaCost, repeatable: true },
+      }
+    : def;
+}
+
+/** Warp for a card in hand, and prowl. */
+function withGrantedAlternatives(
+  ctx: GameContext,
+  card: EngineCardObject,
+  def: CardDefinition,
+  casterId: PlayerId,
+): CardDefinition {
   const granted: AlternativeCast[] = [
     ...(card.zone === 'hand' ? grantedWarpCosts(ctx, card) : []).map((manaCost) => ({
       kind: 'nonMana' as const,
