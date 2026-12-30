@@ -619,6 +619,33 @@ export function searchPayment(
   const nothingLeaves = !ownAbilities.some((ability) =>
     ability.costs?.some((cost) => cost.kind === 'sacrificeSelf' || cost.kind === 'sacrificeOther'),
   );
+  const needsTap = (ability: ManaAbilitySpec): boolean =>
+    ability.costs === undefined || ability.costs.some((cost) => cost.kind === 'tap');
+  const readsOwnCounters = (amount: ManaAbilitySpec['amount']): boolean =>
+    amount !== undefined &&
+    (amount.kind === 'plus' ? readsOwnCounters(amount.of) : amount.kind === 'countersOnSelf');
+  /**
+   * The payer's mana abilities, without the amounts a counter put on a source by its own rider
+   * cannot move. "{T}: Put a charge counter on this. Add X mana, where X is the number of charge
+   * counters on this" (Empowered Autogenerator) reads only the permanent the rider has just
+   * tapped, so where both the reader and every ability that puts the counter need a {T}, no
+   * activation left in the payment reads it. Without this one Autogenerator at the table dropped
+   * every bound, and Relic of Legends beside it halted the game (random deck 3017).
+   */
+  const readersOfCounter = (counter: string): ManaAbilitySpec[] =>
+    ownAbilities.every(
+      (ability) =>
+        needsTap(ability) ||
+        !(ability.onActivate ?? []).some(
+          (effect) => effect.op === 'putCounters' && effect.counter === counter,
+        ),
+    )
+      ? ownAbilities.map((ability) => {
+          if (!needsTap(ability) || !readsOwnCounters(ability.amount)) return ability;
+          const { amount: _amount, ...rest } = ability;
+          return rest;
+        })
+      : ownAbilities;
   /**
    * A rider that only puts counters nothing in this payment reads on its own source, or gives life
    * to the opponents, whose life no payment of this player's spends or reads.
@@ -627,7 +654,7 @@ export function searchPayment(
     premise &&
     (effect.op === 'eachOpponentGainsLife' ||
       (effect.op === 'putCounters' &&
-        counterIsInert(effect.counter, definitionsInPlay(ctx), ownAbilities)));
+        counterIsInert(effect.counter, definitionsInPlay(ctx), readersOfCounter(effect.counter))));
   // A source's own power ("add an amount of {G} equal to its power", Marwyn) is as fixed under the
   // same premise, unless a cost takes counters off a permanent or a rider puts some on.
   const countersStay = !ownAbilities.some(
@@ -640,7 +667,8 @@ export function searchPayment(
     // "Add {C} for each charge counter on this" (Everflowing Chalice): nothing that leaves takes
     // counters off another permanent. Without this one Chalice dropped every bound, and beside a
     // Springleaf Drum an unpayable spell halted the game.
-    ((amount.kind === 'countersOnSelf' && countersStay) ||
+    ((amount.kind === 'plus' && fixedAmount(amount.of)) ||
+      (amount.kind === 'countersOnSelf' && countersStay) ||
       (nothingLeaves &&
         ((amount.kind === 'countPermanents' && stableSelector(amount.selector)) ||
           // "Your devotion to that color" (Nyx Lotus) reads the printed mana costs of the
@@ -828,7 +856,7 @@ export function searchPayment(
         (ability.amount === undefined ||
           (ability.amount.kind === 'countPermanents' && stableSelector(ability.amount.selector)) ||
           ability.amount.kind === 'devotionTo' ||
-          ((ability.amount.kind === 'powerOfSource' || ability.amount.kind === 'countersOnSelf') &&
+          ((ability.amount.kind === 'powerOfSource' || readsOwnCounters(ability.amount)) &&
             countersStay)),
     );
   // The life the colored bound lets a pay-life source spend: what the payer has beyond the spell's
