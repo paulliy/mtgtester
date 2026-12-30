@@ -1181,6 +1181,10 @@ describe('review fixes', () => {
     expect(answers('Chain of Smog', 1, 0)).toBe(1);
     // An emptied player lets it end, or two of them could pass it back and forth.
     expect(answers('Chain of Smog', 0, 5)).toBe(1);
+    // Without card knowledge every Chain ends there.
+    expect(
+      decide(offer('Chain of Smog'), hands(0, 0), new Rng('a'), { fixes: ['chainStop'] }).actionId,
+    ).toBe(1);
     // Any other Chain is copied as before.
     expect(answers('Chain of Smog', 1, 5)).toBe(answers('Chain Lightning', 1, 5));
   });

@@ -1618,7 +1618,10 @@ function canStopTapping(ctx: PolicyContext): boolean {
  */
 function chainIsSpent(ctx: PolicyContext): boolean {
   const name = /^(?:Copy of )*(.+): copy this spell\?$/.exec(ctx.request.prompt)?.[1];
-  if (traitsFor(ctx, name)?.freeDiscardChain !== true) return false;
+  if (name === undefined) return false;
+  // A bot without card knowledge cannot tell which Chain this is, so it ends any of them here.
+  const traits = traitsFor(ctx, name);
+  if (traits !== undefined && traits.freeDiscardChain !== true) return false;
   return ctx.view.hand.length === 0 || ctx.view.opponents.every((o) => o.handSize === 0);
 }
 
