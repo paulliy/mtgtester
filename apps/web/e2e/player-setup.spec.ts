@@ -67,6 +67,34 @@ test('a refused start shows its whole reason on a phone', async ({ page, browser
   await abandon(page);
 });
 
+test('a new game asks before it ends the one in progress', async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.goto('/');
+  const start = page.getByRole('button', { name: 'Start game' });
+  await expect(page.getByText('A game is still in progress.')).toHaveCount(0);
+  await start.click();
+  await expect(page).toHaveURL(/\/game$/);
+  await expect(page.getByText(/Turn \d+/).first()).toBeVisible({ timeout: 60_000 });
+
+  // Back on a phone hides the ruler, so the way back to the game stands beside Start.
+  await page.goBack();
+  await start.click();
+  const question = page.getByRole('alertdialog', { name: 'Start a new game?' });
+  await question.getByRole('button', { name: 'Cancel' }).click();
+  await expect(question).toHaveCount(0);
+  await expect(page).toHaveURL(/\/$/);
+  await page.getByRole('link', { name: 'Return to game' }).click();
+  await expect(page).toHaveURL(/\/game$/);
+
+  await page.goBack();
+  await start.click();
+  await question.getByRole('button', { name: 'Start new game' }).click();
+  await expect(page).toHaveURL(/\/game$/);
+  await expect(page.getByText(/Turn \d+/).first()).toBeVisible({ timeout: 60_000 });
+
+  await abandon(page);
+});
+
 test('a modeled deck from a seat deck menu fills that seat and starts', async ({ page }) => {
   await page.goto('/');
   const preview = page.getByLabel('Matchup preview');

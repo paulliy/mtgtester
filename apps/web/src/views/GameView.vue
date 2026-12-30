@@ -581,6 +581,43 @@ const roundLabel = computed(() => {
     min-height: 28px;
   }
 }
+/* An upright phone is too narrow for two seats side by side, which left each board a card-high
+   strip. The seats stack at the height of what they hold and the page scrolls, with the playback
+   controls held at the bottom. A very full board still scrolls inside its own seat. */
+@media (max-width: 760px) and (min-height: 560.02px) {
+  .game {
+    height: auto;
+    min-height: 100%;
+  }
+  .seats {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: none;
+    grid-auto-rows: auto;
+    align-content: start;
+    height: auto;
+  }
+  .seats :deep(.seat) {
+    height: auto;
+    max-height: none;
+    min-height: 0;
+  }
+  .seats :deep(.battlefield-grid) {
+    flex: none;
+    max-height: 24rem;
+  }
+  /* Game info stays on screen however far down the seats you were when it opened. */
+  .info-panel {
+    position: sticky;
+    top: 0.6rem;
+    align-self: start;
+    height: calc(100dvh - 11rem);
+  }
+  .game > .controls-slot {
+    position: sticky;
+    bottom: 0;
+    z-index: 22;
+  }
+}
 /* A phone on its side is too short for two rows of seats: they keep a readable height and the
    page scrolls, with the playback controls held at the bottom. */
 @media (max-height: 560px) {
