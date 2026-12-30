@@ -29,6 +29,7 @@ type ReferenceField =
   | 'ownedBy'
   | 'relativeToPlayer'
   | 'damageTarget'
+  | 'pumpPerCard'
   | 'exceptTarget'
   | 'forPlayer';
 type EffectContracts = {
@@ -209,7 +210,11 @@ export const EFFECT_REFERENCE_CONTRACTS = {
   exchangeChosenLifeTotals: { targetSlot: many(player) },
   doubleLifeTotal: { target: player },
   setLifeTotal: { target: optionalRef(player) },
-  revealUntil: { target: optionalRef(player), damageTarget: optionalRef(damage) },
+  revealUntil: {
+    target: optionalRef(player),
+    damageTarget: optionalRef(damage),
+    pumpPerCard: optionalRef(permanent),
+  },
   tombBladeHit: { target: player },
   emptyLibraryCreatureOrLose: {},
   exileResolvingSpell: {},
@@ -384,6 +389,14 @@ export const EFFECT_REFERENCE_CONTRACTS = {
   reflexiveTrigger: {},
   sacrificeSourceThenReflexive: {},
   maySacrificeThenReflexive: {},
+  giveUpThenReflexive: {},
+  takesDamageOr: { target: player },
+  revealTopOpponentsMayBin: {},
+  putRandomMissingCounter: {},
+  flipCoinEachOpponent: {},
+  destroyRandomOfChosen: {},
+  opponentsMayTapThen: {},
+  eventPlayerChoosesReturn: {},
   exileDepartedSourceThen: {},
   exileSelfFromGraveyardThen: {},
   mayPayManaThenReflexive: {},
@@ -539,6 +552,9 @@ export const EFFECT_REFERENCE_CONTRACTS = {
   returnToHand: { target: spellOrPermanent },
   returnOneToHand: {},
   sacrificeSelfUnless: {},
+  grantEmbalmUntilEot: { target: graveyard },
+  grantEscapeUntilEotEach: {},
+  castFromGraveyardByForagingUntilEot: {},
   handToBattlefield: {},
   lookAtTopN: {},
   destroyEach: massLimits,

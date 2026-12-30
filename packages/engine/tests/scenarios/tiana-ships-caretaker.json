@@ -1,0 +1,63 @@
+{
+  "schemaVersion": 1,
+  "card": "Tiana, Ship's Caretaker",
+  "supportCards": [
+    {
+      "name": "Scenario Blade",
+      "typeLine": "Artifact — Equipment",
+      "manaCost": "{1}",
+      "oracleText": "Equipped creature gets +1/+0.\nEquip {1}"
+    },
+    {
+      "name": "Scenario Shatter",
+      "typeLine": "Instant",
+      "manaCost": "{1}",
+      "oracleText": "Destroy target artifact."
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "tiana-ships-caretaker-equipment-returns",
+      "title": "Tiana, Ship's Caretaker: back to hand at the end step",
+      "clauses": [2],
+      "instructions": ["Destroy your Scenario Blade with Scenario Shatter."],
+      "expectedOutcome": "Scenario Blade returns to P1's hand at the end step.",
+      "continue": {
+        "throughCombat": true,
+        "toPostcombatMain": true,
+        "toEndStep": true
+      },
+      "seats": {
+        "P1": {
+          "hand": ["Scenario Shatter"],
+          "battlefield": ["Tiana, Ship's Caretaker", "Scenario Blade", "Mountain"]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/^Cast Scenario Shatter/",
+          "targets": ["Scenario Blade"]
+        },
+        {
+          "player": "P1",
+          "choose": "/^(Yes|Use|Pay|Copy|Exile|Put|Add|Do|Return|Sacrifice|Look)/"
+        },
+        {
+          "player": "P1",
+          "choose": "Declare attackers",
+          "targets": ["__no_attack__"]
+        }
+      ],
+      "expect": [
+        {
+          "zone": {
+            "player": "P1",
+            "zone": "hand",
+            "has": ["Scenario Blade"]
+          }
+        }
+      ]
+    }
+  ]
+}

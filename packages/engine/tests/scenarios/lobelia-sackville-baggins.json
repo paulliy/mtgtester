@@ -1,0 +1,68 @@
+{
+  "schemaVersion": 1,
+  "card": "Lobelia Sackville-Baggins",
+  "supportCards": [
+    {
+      "name": "Scenario Ogre",
+      "typeLine": "Creature — Ogre",
+      "manaCost": "{3}",
+      "power": "4",
+      "toughness": "4"
+    },
+    {
+      "name": "Scenario Doom",
+      "typeLine": "Instant",
+      "manaCost": "{1}",
+      "oracleText": "Destroy target creature."
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "lobelia-sackville-baggins-treasures-for-power",
+      "title": "Lobelia Sackville-Baggins: Treasures equal to its power",
+      "clauses": [3],
+      "instructions": ["Destroy P2's Scenario Ogre, then cast Lobelia and exile it."],
+      "expectedOutcome": "Scenario Ogre is exiled, and P1 creates four Treasures.",
+      "seats": {
+        "P1": {
+          "hand": ["Lobelia Sackville-Baggins", "Scenario Doom"],
+          "battlefield": ["Swamp", "Swamp", "Swamp", "Swamp"]
+        },
+        "P2": {
+          "battlefield": ["Scenario Ogre"]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/^Cast Scenario Doom/",
+          "targets": ["Scenario Ogre"]
+        },
+        {
+          "player": "P1",
+          "choose": "Pass priority"
+        },
+        {
+          "player": "P1",
+          "choose": "/^Cast Lobelia Sackville-Baggins/"
+        }
+      ],
+      "expect": [
+        {
+          "zone": {
+            "player": "P2",
+            "zone": "exile",
+            "has": ["Scenario Ogre"]
+          }
+        },
+        {
+          "zone": {
+            "player": "P1",
+            "zone": "battlefield",
+            "has": ["Treasure", "Treasure", "Treasure", "Treasure"]
+          }
+        }
+      ]
+    }
+  ]
+}

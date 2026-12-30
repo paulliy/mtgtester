@@ -19,7 +19,7 @@ import { captureResolutionTargets } from '../targets/resolution';
 import { emit, debug } from '../log/log';
 import {
   atResolutionDepth,
-  createTokens,
+  createTokensThatMayDevour,
   forgetLibraryTop,
   makePermanent,
   chooseEnteringCounterTotals,
@@ -191,7 +191,7 @@ function* resolveTop(ctx: GameContext): GameGen<void> {
       (player) => player.id === top.giftRecipientId && !player.hasLost,
     );
     if (recipient !== undefined) {
-      if (gift === 'treasure') createTokens(ctx, TREASURE, 1, recipient.id);
+      if (gift === 'treasure') yield* createTokensThatMayDevour(ctx, TREASURE, 1, recipient.id);
       else if (gift === 'card') yield* drawCards(ctx, recipient, 1);
       else if (gift === 'extraTurn') {
         // Keep `extraTurnIds` aligned with the queue (see `GameState.extraTurnIds`).

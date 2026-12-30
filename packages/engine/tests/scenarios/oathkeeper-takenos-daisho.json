@@ -1,0 +1,72 @@
+{
+  "schemaVersion": 1,
+  "card": "Oathkeeper, Takeno's Daisho",
+  "supportCards": [
+    {
+      "name": "Scenario Samurai",
+      "typeLine": "Creature — Samurai",
+      "manaCost": "{1}",
+      "power": "2",
+      "toughness": "2"
+    },
+    {
+      "name": "Scenario Doom",
+      "typeLine": "Instant",
+      "manaCost": "{1}",
+      "oracleText": "Destroy target creature."
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "oathkeeper-takenos-daisho-samurai-returns",
+      "title": "Oathkeeper, Takeno's Daisho: the Samurai comes back",
+      "clauses": [2],
+      "instructions": ["Equip Scenario Samurai, then destroy it with Scenario Doom."],
+      "expectedOutcome": "Scenario Samurai returns to the battlefield.",
+      "seats": {
+        "P1": {
+          "hand": ["Scenario Doom"],
+          "battlefield": [
+            "Oathkeeper, Takeno's Daisho",
+            "Scenario Samurai",
+            "Swamp",
+            "Swamp",
+            "Swamp"
+          ]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/Equip/",
+          "targets": ["Scenario Samurai"]
+        },
+        {
+          "player": "P1",
+          "choose": "Pass priority"
+        },
+        {
+          "player": "P1",
+          "choose": "/^Cast Scenario Doom/",
+          "targets": ["Scenario Samurai"]
+        }
+      ],
+      "expect": [
+        {
+          "zone": {
+            "player": "P1",
+            "zone": "battlefield",
+            "has": ["Scenario Samurai"]
+          }
+        },
+        {
+          "zone": {
+            "player": "P1",
+            "zone": "graveyard",
+            "has": ["Scenario Doom"]
+          }
+        }
+      ]
+    }
+  ]
+}

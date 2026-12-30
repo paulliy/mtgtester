@@ -1,0 +1,62 @@
+{
+  "schemaVersion": 1,
+  "card": "Reservoir Kraken",
+  "supportCards": [
+    {
+      "name": "Scenario Bear",
+      "typeLine": "Creature — Bear",
+      "manaCost": "{1}",
+      "power": "2",
+      "toughness": "2"
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "reservoir-kraken-taps-for-a-fish",
+      "title": "Reservoir Kraken: an opponent taps a creature",
+      "clauses": [2],
+      "instructions": ["At the beginning of combat, P2 taps Scenario Bear."],
+      "expectedOutcome": "Reservoir Kraken becomes tapped, and P1 creates a 1/1 Fish that can't be blocked.",
+      "continue": {
+        "throughCombat": true
+      },
+      "seats": {
+        "P1": {
+          "battlefield": ["Reservoir Kraken"]
+        },
+        "P2": {
+          "battlefield": ["Scenario Bear"]
+        }
+      },
+      "script": [
+        {
+          "player": "P2",
+          "choose": "/Scenario Bear/"
+        }
+      ],
+      "expect": [
+        {
+          "tapped": {
+            "card": "Reservoir Kraken",
+            "player": "P1",
+            "equals": true
+          }
+        },
+        {
+          "tapped": {
+            "card": "Scenario Bear",
+            "player": "P2",
+            "equals": true
+          }
+        },
+        {
+          "zone": {
+            "player": "P1",
+            "zone": "battlefield",
+            "has": ["Fish"]
+          }
+        }
+      ]
+    }
+  ]
+}

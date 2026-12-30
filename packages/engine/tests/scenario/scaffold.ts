@@ -221,6 +221,8 @@ interface Draft {
   eventPlayer?: Seat;
   /** The one token an earlier effect created, for "put a counter on it". */
   createdToken?: string;
+  /** P1 first casts BAIT, the spell this one counters. */
+  bait?: boolean;
   /** What the card gives the creature it is attached to, when that is all constant. */
   attachedBonus?: { power: number; toughness: number; keywords: KeywordAbility[] } | undefined;
 }
@@ -551,6 +553,41 @@ function addEffect(
           ? `P1 draws exactly ${n} card${n === 1 ? '' : 's'}`
           : `P1 mills exactly ${n} card${n === 1 ? '' : 's'}`,
       );
+      return null;
+    }
+    case 'counter': {
+      // P1 counters a free creature spell of its own.
+      const { op: _op, target, exileIfCountered, counteredTo, ...riders } = e;
+      if (Object.values(riders).some((rider) => rider !== undefined))
+        return 'a counter effect with a rider';
+      if (targetSlot(target)?.spec.kind !== 'spell') return 'a counter without a spell target';
+      if (counteredTo !== undefined && counteredTo !== 'hand')
+        return 'a counter that puts the spell into a library';
+      draft.bait = true;
+      draft.support.set(BAIT.name, BAIT);
+      draft.seats.P1.hand = [...(draft.seats.P1.hand ?? []), BAIT.name];
+      draft.slotChoice.set(target as number, BAIT.name);
+      const zone = counteredTo ?? (exileIfCountered === true ? 'exile' : 'graveyard');
+      draft.expect.push({ zone: { player: 'P1', zone, has: [BAIT.name] } });
+      draft.expect.push({ zone: { player: 'P1', zone: 'battlefield', lacks: [BAIT.name] } });
+      draft.outcome.push(`${BAIT.name} is countered and goes to P1's ${zone}`);
+      return null;
+    }
+    case 'discardEachPlayer': {
+      // Each player who discards holds exactly one card.
+      const { op: _op, scope, count, ...riders } = e;
+      if (Object.values(riders).some((rider) => rider !== undefined))
+        return 'a discard for each player with a rider';
+      if (amountOf(count as Value) !== 1) return 'a discard of several cards';
+      if (scope !== 'opponents') return 'a discard P1 takes part in';
+      for (const seat of ['P2', 'P3', 'P4'] as const) {
+        const scrap = `Scaffold Scrap ${seat}`;
+        draft.support.set(scrap, creatureSpec(scrap, 1));
+        (draft.seats[seat].hand ??= []).push(scrap);
+        draft.choices.push(`Discard ${scrap}`);
+        draft.expect.push({ zone: { player: seat, zone: 'graveyard', has: [scrap] } });
+      }
+      draft.outcome.push('each opponent discards its one card');
       return null;
     }
     case 'discard': {
@@ -1611,10 +1648,14 @@ function recordScript(
       // A graveyard card a primer returns ("return target creature card from your graveyard").
       for (const card of player.graveyard) map.set(card.id, card.name);
     }
+    if (draft.bait === true)
+      for (const item of state.stack)
+        if (item.description.startsWith(BAIT.name)) map.set(item.id, BAIT.name);
     return map;
   };
   const steps: ScenarioStep[] = [];
   let started = intent.byTurn === true;
+  let baited = draft.bait !== true;
   for (let count = 0; count < 200; count++) {
     const step = engine.advance();
     // A prepared position ends its game once its priority window closes (no `continue`).
@@ -1628,6 +1669,17 @@ function recordScript(
     const stackEmpty = engine.getState().stack.length === 0;
     if (request.decisionType === 'priority') {
       if (started && stackEmpty && intent.byTurn !== true) return steps;
+      if (!started && !baited && request.decidingPlayer === 'P1') {
+        const cast = request.legalActions.find(
+          (action) =>
+            action.type === 'castSpell' && action.description.startsWith(`Cast ${BAIT.name}`),
+        );
+        if (cast === undefined) return NOT_OFFERED;
+        steps.push({ player: 'P1', choose: `/^${escapeRegex(cast.description)}$/` });
+        engine.submit({ requestId: request.requestId, actionId: cast.id });
+        baited = true;
+        continue;
+      }
       if (!started && request.decidingPlayer === 'P1') {
         const actions = request.legalActions.filter((action) =>
           intent.match(action.description, action.type),
@@ -2233,6 +2285,15 @@ const WATCHERS: Watcher[] = [
   },
 ];
 
+/** The free creature spell a counterspell draft counters. */
+const BAIT: SupportCardSpec = {
+  name: 'Scaffold Bait',
+  typeLine: 'Creature — Fish',
+  manaCost: '{0}',
+  power: '1',
+  toughness: '1',
+};
+
 /** The removal spell a dies-trigger draft casts on the card. */
 const SNUFF: SupportCardSpec = {
   name: 'Scaffold Snuff',
@@ -2361,6 +2422,8 @@ function draftPart(
   for (const slot of slots)
     if (!draft.slotChoice.has(slot)) return { gap: `target slot ${slot + 1} is used by no effect` };
 
+  if (draft.bait === true && part.start !== 'cast' && part.start !== 'activate')
+    return { gap: 'a counter outside a spell or activated ability' };
   if ((draft.copiesOfWatched ?? 0) > 0 && part.start !== 'watch')
     return { gap: 'a token copy of a trigger object no watcher places' };
   const isPermanent = !definition.types.some((type) => type === 'Instant' || type === 'Sorcery');
@@ -2385,6 +2448,7 @@ function draftPart(
             scenarioPattern(`/^Cast ${escapeRegex(card.name)} \\(/`)(description) &&
             (part.mode === undefined || description.endsWith(` — ${part.mode.description}`)),
         };
+    if (draft.bait === true) instructions.push(`Cast ${BAIT.name}, and hold priority.`);
     instructions.push(
       `${isLand ? 'Play' : 'Cast'} ${card.name}${draft.slotChoice.size > 0 ? ` targeting ${[...draft.slotChoice.values()].join(' and ')}` : ''}, and let it resolve.`,
     );

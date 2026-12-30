@@ -3,6 +3,7 @@ import { readScopeToken, withReadScope } from '../effects/layer-cache';
 import { playerLifeLocked } from './phasing';
 import {
   offBattlefieldSubtypes,
+  offBattlefieldSupertypes,
   offBattlefieldTypes,
   printedSubtypes,
 } from './off-battlefield-types';
@@ -495,7 +496,7 @@ export function cardZoneCandidate(
     controllerId: ownerId,
     // "Creature cards you own that aren't on the battlefield" (Biotransference).
     types: offBattlefieldTypes(ctx, def.types, card.ownerId),
-    supertypes: def.supertypes,
+    supertypes: offBattlefieldSupertypes(ctx, def, card.ownerId, card.zone),
     subtypes: offBattlefieldSubtypes(ctx, def, card.ownerId),
     colors: def.colors,
     power: def.power ?? 0,

@@ -1,0 +1,77 @@
+{
+  "schemaVersion": 1,
+  "card": "Golbez, Crystal Collector",
+  "supportCards": [
+    {
+      "name": "Scenario Ogre",
+      "typeLine": "Creature — Ogre",
+      "manaCost": "{3}",
+      "power": "4",
+      "toughness": "4"
+    },
+    {
+      "name": "Scenario Trinket",
+      "typeLine": "Artifact",
+      "manaCost": "{1}",
+      "oracleText": "{T}: Add {C}."
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "golbez-crystal-collector-eight-artifacts",
+      "title": "Golbez, Crystal Collector: life equal to its power",
+      "clauses": [2],
+      "instructions": ["Go to your end step with eight artifacts, and return Scenario Ogre."],
+      "expectedOutcome": "Scenario Ogre returns to P1's hand, and each opponent loses 4 life.",
+      "continue": {
+        "throughCombat": true,
+        "toPostcombatMain": true,
+        "toEndStep": true
+      },
+      "seats": {
+        "P1": {
+          "battlefield": [
+            "Golbez, Crystal Collector",
+            "Scenario Trinket",
+            "Scenario Trinket",
+            "Scenario Trinket",
+            "Scenario Trinket",
+            "Scenario Trinket",
+            "Scenario Trinket",
+            "Scenario Trinket",
+            "Scenario Trinket"
+          ],
+          "graveyard": ["Scenario Ogre"]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "Declare attackers",
+          "targets": ["__no_attack__"]
+        }
+      ],
+      "expect": [
+        {
+          "zone": {
+            "player": "P1",
+            "zone": "hand",
+            "has": ["Scenario Ogre"]
+          }
+        },
+        {
+          "life": {
+            "player": "P2",
+            "equals": 36
+          }
+        },
+        {
+          "life": {
+            "player": "P4",
+            "equals": 36
+          }
+        }
+      ]
+    }
+  ]
+}

@@ -24,7 +24,12 @@ export type PreventionFollowUp =
   /**
    * "… and remove a +1/+1 counter from it" (Undergrowth Champion), or that many (Ugin's Conjurant).
    */
-  | { do: 'removePlusOneCounters'; count: 1 | 'prevented' }
+  | {
+      do: 'removePlusOneCounters';
+      count: 1 | 'prevented';
+      /** "… then give each player a rad counter for each +1/+1 counter removed" (Bloatfly Swarm). */
+      thenRadEach?: true;
+    }
   /** "When damage is prevented this way, this creature deals that much damage to any other target." */
   | { do: 'triggerPreventedDamage' };
 
@@ -509,6 +514,12 @@ export type RuleStatic =
     }
   /** Private permission to look, without revealing the library top to other players. */
   | { kind: 'lookTopLibrary' }
+  /**
+   * "You may cast Dinosaur creature spells from among cards you own exiled with this creature. If
+   * you cast a spell this way, that creature enters with a finality counter on it" (Intrepid
+   * Paleontologist).
+   */
+  | { kind: 'castOwnExiledWithSource'; filter: Selector; entersWithCounter: string }
   /** "You may play lands from the top of your library/your graveyard." */
   | {
       kind: 'playFromZone';
@@ -579,6 +590,10 @@ export type RuleStatic =
       unlessType?: string;
       addTypes: string[];
       creatureTypes?: 'all' | 'chosen';
+      /** The chosen type replaces their creature types (Conspiracy). */
+      replaces?: true;
+      /** "Land cards in your library are basic" (Rootpath Purifier): there, and only there. */
+      libraryBasic?: true;
     }
   /**
    * "Each nonland card in your hand without foretell has foretell. Its foretell cost is equal to
@@ -724,6 +739,18 @@ export type RuleStatic =
       when: 'token' | 'Creature' | 'Artifact' | 'Treasure' | 'Food' | 'Clue';
       how: 'plusOne' | 'plusEach' | 'instead';
       token: TokenSpec;
+    }
+  /**
+   * "If you would create one or more tokens, you may instead create that many <tokens> or that many
+   * <tokens>" (Jinnie Fay), or that many copies of a creature you choose other than the source
+   * (Esix) or of the equipped creature (Mirrormind Crown), CR 614.1a. `first`: only the first time
+   * its controller would create tokens each turn, or during each of their own turns.
+   */
+  | {
+      kind: 'mayCreateTokensInstead';
+      alternatives?: TokenSpec[];
+      copying?: 'anotherCreature' | 'equippedCreature';
+      first?: 'eachTurn' | 'yourTurns';
     }
   /** A CR 616 replacement for counters placed on a matching permanent. */
   | {

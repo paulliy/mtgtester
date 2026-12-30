@@ -1,0 +1,55 @@
+{
+  "schemaVersion": 1,
+  "card": "Rootpath Purifier",
+  "supportCards": [
+    {
+      "name": "Scenario Survey",
+      "typeLine": "Sorcery",
+      "manaCost": "{G}",
+      "oracleText": "Search your library for a basic land card, reveal it, put it into your hand, then shuffle."
+    },
+    {
+      "name": "Scenario Depths",
+      "typeLine": "Land",
+      "oracleText": "{T}: Add {C}."
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "rootpath-purifier-finds-a-nonbasic",
+      "title": "Rootpath Purifier: every land is basic",
+      "clauses": [1],
+      "instructions": [
+        "Cast Scenario Survey, which searches for a basic land card.",
+        "Find Scenario Depths."
+      ],
+      "expectedOutcome": "Scenario Depths is in your hand.",
+      "seats": {
+        "P1": {
+          "hand": ["Scenario Survey"],
+          "battlefield": ["Rootpath Purifier", "Forest"],
+          "libraryTop": ["Scenario Depths"]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/^Cast Scenario Survey/"
+        },
+        {
+          "player": "P1",
+          "choose": "/Scenario Depths/"
+        }
+      ],
+      "expect": [
+        {
+          "zone": {
+            "player": "P1",
+            "zone": "hand",
+            "has": ["Scenario Depths"]
+          }
+        }
+      ]
+    }
+  ]
+}

@@ -388,16 +388,22 @@ function gatherEffects(ctx: GameContext): LayerEffect[] {
       }
       // "Is the chosen type in addition to its other types" (Roaming Throne): the concrete type
       // lives on the permanent, so it is resolved here as well.
-      if ('addChosenSubtype' in s.op && s.op.addChosenSubtype === true) {
+      if (
+        s.op.layer === 4 &&
+        (s.op.addChosenSubtype === true || s.op.setChosenCreatureSubtype === true)
+      ) {
         if (source.chosenOption === undefined) continue;
-        const { addChosenSubtype: _chosen, ...rest } = s.op;
+        const { addChosenSubtype: adds, setChosenCreatureSubtype: _sets, ...rest } = s.op;
         out.push({
           applies: {
             kind: 'selector',
             selector: s.affects,
             source: { cardId: source.cardId, controllerId: source.controllerId },
           },
-          op: { ...rest, addSubtypes: [...(rest.addSubtypes ?? []), source.chosenOption] },
+          op:
+            adds === true
+              ? { ...rest, addSubtypes: [...(rest.addSubtypes ?? []), source.chosenOption] }
+              : { ...rest, setCreatureSubtypes: [source.chosenOption] },
           timestamp: source.timestamp,
           ...(boardCondition !== undefined ? { condition: boardCondition } : {}),
         });

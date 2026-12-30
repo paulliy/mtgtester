@@ -1,0 +1,82 @@
+{
+  "schemaVersion": 1,
+  "card": "The Grim Captain's Locker",
+  "supportCards": [
+    {
+      "name": "Scenario Brute",
+      "typeLine": "Creature — Ogre",
+      "manaCost": "{3}",
+      "oracleText": "",
+      "power": "4",
+      "toughness": "4"
+    },
+    {
+      "name": "Scenario Relic",
+      "typeLine": "Artifact",
+      "manaCost": "{2}",
+      "oracleText": ""
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "grim-captains-locker-lets-one-escape",
+      "title": "The Grim Captain’s Locker: back from the depths",
+      "clauses": [2],
+      "instructions": [
+        "Activate the second ability of The Grim Captain’s Locker.",
+        "Cast Scenario Brute from your graveyard for its escape cost, exiling the four Scenario Relics."
+      ],
+      "expectedOutcome": "Scenario Brute is on the battlefield, and the four relics are in exile.",
+      "seats": {
+        "P1": {
+          "battlefield": ["The Grim Captain's Locker", "Swamp", "Swamp", "Swamp", "Swamp"],
+          "graveyard": [
+            "Scenario Brute",
+            "Scenario Relic",
+            "Scenario Relic",
+            "Scenario Relic",
+            "Scenario Relic"
+          ]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/^The Grim Captain.s Locker: .*[Ee]scape/"
+        },
+        {
+          "player": "P1",
+          "choose": "/^Cast Scenario Brute/"
+        },
+        {
+          "player": "P1",
+          "choose": "/^Exile Scenario Relic/"
+        },
+        {
+          "player": "P1",
+          "choose": "/^Exile Scenario Relic/"
+        },
+        {
+          "player": "P1",
+          "choose": "/^Exile Scenario Relic/"
+        }
+      ],
+      "expect": [
+        {
+          "zone": {
+            "player": "P1",
+            "zone": "battlefield",
+            "has": ["Scenario Brute"]
+          }
+        },
+        {
+          "zone": {
+            "player": "P1",
+            "zone": "exile",
+            "has": ["Scenario Relic", "Scenario Relic", "Scenario Relic", "Scenario Relic"]
+          }
+        }
+      ]
+    }
+  ]
+}

@@ -1347,7 +1347,11 @@ function visit(value: unknown, path: string, issues: AuthoringIssue[], scope?: S
       `${path}.target`,
       {
         domains:
-          valueKind === 'manaValueOfTarget' ? ['permanent', 'spell', 'graveyard'] : ['permanent'],
+          valueKind === 'manaValueOfTarget'
+            ? ['permanent', 'spell', 'graveyard']
+            : valueKind === 'powerOfTarget'
+              ? ['permanent', 'graveyard']
+              : ['permanent'],
         selection: 'ordinary',
       },
       owningScope,
@@ -1923,6 +1927,13 @@ function nestedScope(
   if (mana.length > 0) return { ...(owningScope ?? { targets: [] }), providedScopeFields: mana };
   // "That player" in a villainous choice is whoever faces it.
   if (key === 'options' && record['op'] === 'villainousChoice' && owningScope !== undefined)
+    return { ...owningScope, eventPlayer: true };
+  // "For each flip you lose, ~ deals 3 damage to that player" (Mutalith Vortex Beast).
+  if (
+    (key === 'onWin' || key === 'onLose') &&
+    record['op'] === 'flipCoinEachOpponent' &&
+    owningScope !== undefined
+  )
     return { ...owningScope, eventPlayer: true };
   if (key === 'then' && ENERGY_PAYMENT_OPS.has(String(record['op'])) && owningScope !== undefined)
     return {

@@ -129,6 +129,7 @@ import { parseCopyForm } from './copy-forms';
 import { ASKS_BY_ITSELF_RE, parseRepeatSentence } from './repeat-forms';
 import { parseAnswerSentence } from './answer-forms';
 import { parseSpellFormSentence } from './spell-forms';
+import { parseTriggerFormBody, parseTriggerFormCondition } from './trigger-forms';
 import { readTokenAbility } from './token-abilities';
 import { parseBorrowedSentence } from './borrowed-forms';
 import { parseEchoSentence } from './echo-forms';
@@ -136,6 +137,7 @@ import { CHOICE_IS_DECLINE_RE, parseTotalSentence } from './total-forms';
 import { parseGroupTargets, parseMomentSentence, parseTurnabout } from './moment-forms';
 import { parseForageBlock, parseSacrificeForPowerBlock, parseShareSentence } from './share-forms';
 import { parseGroupSentence } from './group-forms';
+import { parseOptionalTargetSentence } from './optional-target-forms';
 import { markSpellX, parsePileSentence } from './pile-forms';
 import { bindX, parseForEachCount, rewriteEqualTo, scaleByCount } from './amount-forms';
 import {
@@ -785,17 +787,20 @@ export function parseTokenCopyExceptions(text: string, card: OracleCard): TokenC
   // Only these reach a token's copiable values; any other exception stays unread.
   const carried: ReadonlySet<string> = new Set([
     'removeSupertypes',
+    'addSupertypes',
     'addTypes',
     'addSubtypes',
     'addKeywords',
     'addTriggers',
   ]);
   if (Object.keys(more).some((field) => !carried.has(field))) return null;
+  if (more.addSupertypes?.some((type) => type !== 'Legendary') === true) return null;
   const addTypes = [...(out.addTypes ?? []), ...(more.addTypes ?? [])];
   const addSubtypes = [...(out.addSubtypes ?? []), ...(more.addSubtypes ?? [])];
   return {
     ...out,
     ...(more.removeSupertypes?.includes('Legendary') === true ? { exceptNonLegendary: true } : {}),
+    ...(more.addSupertypes === undefined ? {} : { exceptLegendary: true as const }),
     ...(addTypes.length > 0 ? { addTypes } : {}),
     ...(addSubtypes.length > 0 ? { addSubtypes } : {}),
     ...(more.addKeywords === undefined ? {} : { addKeywords: more.addKeywords }),
@@ -7155,7 +7160,10 @@ export function parseTriggerLine(line: string, card: OracleCard): Ability[] | nu
     body = iff[2] as string;
   } else if (iff !== null) {
     const event = parseEventCondition(iff[1] as string, heads, card);
-    const parsed = event?.condition ?? parseConditionClause(iff[1] as string, card);
+    const parsed =
+      event?.condition ??
+      parseConditionClause(iff[1] as string, card) ??
+      parseTriggerFormCondition(iff[1] as string, heads, card);
     if (parsed === null) return null;
     if (event !== null) heads = event.heads;
     condition = parsed;
@@ -7272,6 +7280,35 @@ export function parseTriggerLine(line: string, card: OracleCard): Ability[] | nu
   // when it goes on the stack, after this one has resolved.
   let reflexive: Effect[] | null = null;
   let reflexiveThen: Ability | undefined;
+  const form = fromGraveyard
+    ? null
+    : parseTriggerFormBody(body, {
+        card,
+        heads,
+        line: lower,
+        sentence: (text, alloc, more) => parseEffectSentence(text, alloc, card, more),
+        condition: (text) => parseConditionClause(text, card),
+        reflexive: (text, xBound) => parseReflexiveAbility(text, card, xBound),
+      });
+  if (form !== null) {
+    if (doOnceEachTurn && form.optional !== true) return null;
+    return heads.map((head) => ({
+      kind: 'triggered' as const,
+      trigger: {
+        ...head,
+        ...(condition === undefined ? {} : { condition }),
+        ...(eventCondition === undefined ? {} : { eventCondition }),
+      } as TriggerSpec,
+      optional: form.optional === true,
+      targets: form.targets,
+      effects: form.effects,
+      ...(triggersOncePerTurn ? { triggersOncePerTurn: true as const } : {}),
+      ...(doOnceEachTurn ? { doOnceEachTurn: true as const } : {}),
+      description: line,
+    }));
+  }
+  // "Transform her" (Casal), about the card itself.
+  body = body.replace(/\. if you do, transform (?:her|him)(?=\.?$)/, '. if you do, transform ~');
   {
     const m = body
       // "You may sacrifice another creature. When you do, ~ deals damage equal to that creature's
@@ -8037,6 +8074,8 @@ export function parseEffectSentence(
       parseEffectSentence(text, args[1], args[2], { ...args[3], ...more }),
     );
   if (moment !== null) return moment;
+  const optional = parseOptionalTargetSentence(plain, args[3] ?? {});
+  if (optional !== null) return optional;
   const lower = args[0].toLowerCase().replace(/’/g, "'");
   // "Its controller investigates" (Fateful Absence): that player creates a Clue (CR 701.16a).
   if (/^its controller investigates\.?$/.test(lower))

@@ -70,7 +70,7 @@ export function artifactToken(spec: {
 }): TokenSpec {
   const token: TokenSpec = {
     name: spec.name,
-    typeLine: `Artifact — ${spec.subtypes.join(' ')}`,
+    typeLine: ['Artifact', ...(spec.subtypes.length > 0 ? ['—'] : []), ...spec.subtypes].join(' '),
     types: ['Artifact'],
     subtypes: spec.subtypes,
     colors: spec.colors ?? [],

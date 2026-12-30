@@ -6,6 +6,8 @@
 
 import type { Ability, ActivatedAbility, Effect } from '../ability';
 import type { StaticEffect } from '../continuous-types';
+import type { RuleStatic } from '../rule-statics';
+import { allOf, OTHER, YOURS, type Selector } from '../selector';
 
 /**
  * Make the ability that exiles remember what it exiled, so the return finds exactly those cards
@@ -17,6 +19,9 @@ export function linkExileAndReturn(triggers: Ability[]): boolean {
     ability.effects.some((effect) => effect.op === 'returnExiledWithSource'),
   );
   if (returns.length === 0) return true;
+  // Champion: its own exile already remembers the card (CR 702.72c).
+  if (returns.length === 1 && triggers.some((ability) => ability.effects.some(champions)))
+    return true;
   const exiling = triggers.filter((ability) =>
     ability.effects.some((effect) => effect.op === 'exile'),
   );
@@ -39,8 +44,10 @@ export function linkExileAndReturn(triggers: Ability[]): boolean {
 export function linkExiledWithSource(
   activated: ActivatedAbility[],
   statics: readonly StaticEffect[],
+  rules: readonly RuleStatic[],
 ): boolean {
   if (
+    !rules.some(({ kind }) => kind === 'castOwnExiledWithSource') &&
     !activated.some(({ ability }) => ability.effects.some(returnsExiled)) &&
     !statics.some(({ condition }) => condition?.kind === 'cardTypesExiledWithSourceAtLeast')
   )
@@ -61,6 +68,41 @@ export function linkExiledWithSource(
     activated[index] = { ...entry, ability: { ...entry.ability, effects } };
   }
   return linked;
+}
+
+const champions = (effect: Effect): boolean =>
+  effect.op === 'sacrificeSelfUnless' && effect.action === 'exileWithSource';
+
+/**
+ * Champion (CR 702.72a): "When this permanent enters, sacrifice it unless you exile another
+ * [object] you control" and "When this permanent leaves the battlefield, return the exiled card
+ * to the battlefield under its owner's control".
+ */
+export function championTriggers(object: Selector, description: string): Ability[] {
+  return [
+    {
+      kind: 'triggered',
+      trigger: { when: 'enters', subject: { kind: 'self' } },
+      optional: false,
+      targets: [],
+      effects: [
+        {
+          op: 'sacrificeSelfUnless',
+          action: 'exileWithSource',
+          selector: allOf(object, YOURS, OTHER),
+        },
+      ],
+      description,
+    },
+    {
+      kind: 'triggered',
+      trigger: { when: 'leavesBattlefield', subject: { kind: 'self' } },
+      optional: false,
+      targets: [],
+      effects: [{ op: 'returnExiledWithSource' }],
+      description: `${description} (the exiled card returns)`,
+    },
+  ];
 }
 
 const returnsExiled = (effect: Effect): boolean => effect.op === 'returnExiledWithSource';

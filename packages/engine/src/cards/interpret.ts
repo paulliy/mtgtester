@@ -50,17 +50,22 @@ import type {
 import { transformDefinition } from '../testing/definition-transform';
 import { cachedDefinition } from './definition-cache';
 import { DECAYED_TRIGGER, FLANKING_TRIGGER, SELF_SUBJECT } from './ability';
-import type { Ability, Effect, KeywordAbility, TargetSpec } from './ability';
+import type { Ability, Effect, KeywordAbility, TargetSpec, TokenSpec } from './ability';
 import {
   linkExiledAbilities,
   parseAffinity,
   parseHasAllActivatedAbilities,
 } from './grammar/ability-gifts';
 import { parseActivatedBlock } from './grammar/activated-blocks';
-import { linkExileAndReturn, linkExiledWithSource } from './grammar/linked-abilities';
+import {
+  championTriggers,
+  linkExileAndReturn,
+  linkExiledWithSource,
+} from './grammar/linked-abilities';
 import { parseEntersAsCopy } from './grammar/copy';
 import {
   cyclingAbility,
+  embalmAbility,
   encoreAbility,
   parseZoneGrant,
   typecyclingAbility,
@@ -352,6 +357,12 @@ function substituteSelfName(text: string, name: string, legendary: boolean): str
   if (shortAt > 0) {
     const short = name.slice(0, shortAt);
     if (out.includes(short)) out = out.replace(new RegExp(`\\b${escape(short)}\\b`, 'g'), '~');
+  } else if (name.includes(' ')) {
+    // "When Lobelia enters" (Lobelia Sackville-Baggins): the first name alone, where a trigger
+    // uses it as one.
+    const first = escape(name.slice(0, name.indexOf(' ')));
+    if (new RegExp(`\\bWhen(?:ever)? ${first} (?:enters|attacks|dies|deals|or|and)\\b`).test(out))
+      out = out.replace(new RegExp(`\\b${first}\\b`, 'g'), '~');
   }
   return out.replace(SELF_REFERENCE_RE, '~');
 }
@@ -2183,6 +2194,32 @@ function parseStaticLine(lower: string, card: OracleCard): StaticEffect[] | null
  * and toughness 10/10 and are Giants in addition to their other types" (Raised by Giants).
  */
 function parseCharacteristicStatic(lower: string, card: OracleCard): StaticEffect[] | null {
+  // 'Each non-Equipment artifact and non-Aura enchantment you control with mana value 4 or greater
+  // is a 4/4 Elemental creature in addition to its other types and has indestructible, haste, and
+  // "Whenever this creature …"' (Bello, Bard of the Brambles).
+  const animates = lower.match(
+    /^each non-equipment artifact and non-aura enchantment you control with mana value (\d+) or greater (is an? .+ in addition to its other types and has .+), and "(.+)"$/,
+  );
+  if (animates !== null) {
+    const changes = parseCharacteristicPredicates(
+      (animates[2] as string).replace(/, (?=[a-z ]+$)/, ' and '),
+    );
+    const quoted = parseQuotedGrant(animates[3] as string, card, card.name);
+    if (changes === null || changes.some((change) => change.live === true) || quoted === null)
+      return null;
+    const affects = allOf(
+      YOURS,
+      anyOf(
+        allOf(ofType('Artifact'), not(ofSubtype('Equipment'))),
+        allOf(ofType('Enchantment'), not(ofSubtype('Aura'))),
+      ),
+      { kind: 'manaValueAtLeast', n: Number(animates[1]) },
+    );
+    return [
+      ...changes.map(({ op }) => ({ affects, op })),
+      ...quoted.map((op) => ({ affects, op })),
+    ];
+  }
   const m = lower
     .replace(/\. it (has|loses|is) /g, ' and $1 ')
     .match(
@@ -2222,7 +2259,10 @@ function parseCharacteristicStatic(lower: string, card: OracleCard): StaticEffec
  * defining ability (layer 7a) can't be conditional (CR 604.3), so that shape is refused too.
  */
 function parseConditionalStaticLine(lower: string, card: OracleCard): StaticEffect[] | null {
-  const m = lower.match(/^as long as (.+?), (.+)$/);
+  // "During your turn, each non-Equipment artifact …" (Bello, Bard of the Brambles).
+  const m = lower
+    .replace(/^during your turn, (?=each non-)/, "as long as it's your turn, ")
+    .match(/^as long as (.+?), (.+)$/);
   if (m === null) return null;
   const body = (m[2] as string).replace(
     /^this (?:creature|artifact|enchantment|land|vehicle|equipment|permanent) /,
@@ -3227,6 +3267,45 @@ function parseCastAsThoughFlash(lower: string, card: OracleCard): RuleStatic[] |
  * instead create a Food token and a Treasure token" (Bilbo), which adds one for each.
  */
 function parseTokenCreationReplacement(lower: string, card: OracleCard): RuleStatic[] | null {
+  const instead = lower.match(
+    /^(as long as this equipment is attached to a creature, )?(?:if|(the first time)) you would create one or more tokens(?: (each turn|during each of your turns))?, you may instead (.+)$/,
+  );
+  if (instead !== null) {
+    const [, attached, firstTime, when, what] = instead;
+    if ((firstTime === undefined) !== (when === undefined)) return null;
+    const first =
+      when === undefined
+        ? {}
+        : { first: when === 'each turn' ? ('eachTurn' as const) : ('yourTurns' as const) };
+    const base = { kind: 'mayCreateTokensInstead' as const, ...first };
+    if (what === 'create that many tokens that are copies of equipped creature')
+      return attached === undefined ? null : [{ ...base, copying: 'equippedCreature' }];
+    if (attached !== undefined) return null;
+    if (
+      what ===
+      'choose a creature other than ~ and create that many tokens that are copies of that creature'
+    )
+      return [{ ...base, copying: 'anotherCreature' }];
+    // "Create that many 2/2 green Cat creature tokens with haste or that many 3/1 …" (Jinnie Fay).
+    const kinds = /^create that many (.+)$/.exec(what as string)?.[1]?.split(' or that many ');
+    const specs = (kinds ?? []).map((face) => {
+      const [made, ...more] =
+        parseCreateTokenSentence(`create a ${face.replace(/\btokens\b/, 'token')}`, card, {}) ?? [];
+      return made?.op === 'createToken' && made.tapped !== true && more.length === 0
+        ? made.spec
+        : null;
+    });
+    if (
+      specs.length === 0 ||
+      specs.some(
+        (spec) =>
+          spec === null ||
+          [spec.power, spec.toughness].some((value) => typeof value === 'object' && value !== null),
+      )
+    )
+      return null;
+    return [{ ...base, alternatives: specs as TokenSpec[] }];
+  }
   const WATCHED = {
     '': 'token',
     creature: 'Creature',
@@ -3287,8 +3366,18 @@ function parseTypesInEveryZone(
   lower: string,
   choseCreatureType: boolean,
 ): { battlefield: StaticEffect; elsewhere: RuleStatic[] } | null {
+  if (lower === 'lands you control and land cards in your library are basic')
+    return {
+      battlefield: {
+        affects: allOf(ofType('Land'), YOURS),
+        op: { layer: 4, addSupertypes: ['Basic'] },
+      },
+      elsewhere: [
+        { kind: 'alsoTypesOffBattlefield', ifType: 'Land', addTypes: [], libraryBasic: true },
+      ],
+    };
   const m = lower.match(
-    /^(creature|nonland permanent)s you control are (every creature type|the chosen type in addition to their other types|artifacts in addition to their other types)\. the same is true for (creature|permanent) spells you control and (creature|nonland permanent) cards you own that aren't on the battlefield$/,
+    /^(creature|nonland permanent)s you control are (every creature type|the chosen type|the chosen type in addition to their other types|artifacts in addition to their other types)\. the same is true for (creature|permanent) spells you control and (creature|nonland permanent) cards you own that aren't on the battlefield$/,
   );
   if (m === null) return null;
   const creatures = m[1] === 'creature';
@@ -3297,7 +3386,13 @@ function parseTypesInEveryZone(
   const change = what.startsWith('every')
     ? { op: { layer: 4, addAllCreatureTypes: true } as const, creatureTypes: 'all' as const }
     : what.startsWith('the chosen')
-      ? { op: { layer: 4, addChosenSubtype: true } as const, creatureTypes: 'chosen' as const }
+      ? what === 'the chosen type'
+        ? {
+            op: { layer: 4, setChosenCreatureSubtype: true } as const,
+            creatureTypes: 'chosen' as const,
+            replaces: true as const,
+          }
+        : { op: { layer: 4, addChosenSubtype: true } as const, creatureTypes: 'chosen' as const }
       : { op: { layer: 4, addTypes: ['Artifact'] }, addTypes: ['Artifact'] };
   // Only a creature has creature types, and the chosen one has to have been chosen.
   if ('creatureTypes' in change && !creatures) return null;
@@ -3316,6 +3411,7 @@ function parseTypesInEveryZone(
       ...(creatures ? {} : { unlessType: 'Land' }),
       addTypes: 'addTypes' in change ? change.addTypes : [],
       ...('creatureTypes' in change ? { creatureTypes: change.creatureTypes } : {}),
+      ...('replaces' in change ? { replaces: true as const } : {}),
     })),
   };
 }
@@ -3647,7 +3743,7 @@ function parseDamagePrevention(lower: string, card: OracleCard): RuleStatic[] | 
     ];
   // Undergrowth Champion and Ugin's Conjurant.
   const shed = lower.match(
-    /^if damage would be dealt to (?:~|this creature) while it has a \+1\/\+1 counter on it, prevent that damage and remove (a|that many) \+1\/\+1 counters? from (?:~|this creature|it)$/,
+    /^if damage would be dealt to (?:~|this creature) while it has a \+1\/\+1 counter on it, prevent that damage(?: and|,) remove (a|that many) \+1\/\+1 counters? from (?:~|this creature|it)(, then give each player a rad counter for each \+1\/\+1 counter removed this way)?$/,
   );
   if (shed !== null)
     return [
@@ -3655,7 +3751,11 @@ function parseDamagePrevention(lower: string, card: OracleCard): RuleStatic[] | 
         kind: 'preventDamage',
         recipientFilter: SELF,
         whileCounter: '+1/+1',
-        andThen: { do: 'removePlusOneCounters', count: shed[1] === 'a' ? 1 : 'prevented' },
+        andThen: {
+          do: 'removePlusOneCounters',
+          count: shed[1] === 'a' ? 1 : 'prevented',
+          ...(shed[2] === undefined ? {} : { thenRadEach: true as const }),
+        },
       },
     ];
   // Phyrexian Vindicator.
@@ -5440,6 +5540,19 @@ function parseRuleStaticLine(lower: string, card: OracleCard): RuleStatic[] | nu
  * lets a land be played (CR 305.1), so a cast filter leaves lands out.
  */
 function parseLimitedZonePermission(lower: string, card: OracleCard): RuleStatic | null {
+  const exiledWithIt = lower.match(
+    /^you may cast (.+ spells) from among cards you own exiled with this creature\. if you cast a spell this way, that creature enters with an? (\w+) counter on it\.?$/,
+  );
+  if (exiledWithIt !== null) {
+    const filter = parseZoneCastFilter(exiledWithIt[1] as string, card);
+    return filter === null
+      ? null
+      : {
+          kind: 'castOwnExiledWithSource',
+          filter,
+          entersWithCounter: exiledWithIt[2] as string,
+        };
+  }
   const gaining = parseGainingZonePermission(lower, card);
   if (gaining !== null) return gaining;
   const once = lower.match(
@@ -7069,6 +7182,18 @@ function interpretOracleCard(card: OracleCard): CardDefinition {
         }
       }
     }
+    // Champion (CR 702.72a): sacrificed unless another one is exiled, which comes back later.
+    {
+      const m = lower.match(/^champion an? (\w+)$/);
+      const subtype =
+        m === null || m[1] === 'creature' ? null : resolveSubtype(m[1] as string, card);
+      if (m !== null && (m[1] === 'creature' || subtype !== null)) {
+        triggers.push(
+          ...championTriggers(subtype === null ? ofType('Creature') : ofSubtype(subtype), line),
+        );
+        continue;
+      }
+    }
     // Decayed (CR 702.147a): the keyword stops blocks, and its other half is a trigger.
     if (lower === 'decayed' && card.types.includes('Creature')) {
       if (!keywords.includes('decayed')) keywords.push('decayed');
@@ -8484,25 +8609,7 @@ function interpretOracleCard(card: OracleCard): CardDefinition {
       if (m && card.types.includes('Creature')) {
         const cost = parseManaCost((m[2] as string).toUpperCase() as never);
         if (cost.cost !== null && cost.unsupportedSymbols.length === 0) {
-          const eternalize = m[1] === 'eternalize';
-          activatedAbilities.push({
-            costs: [{ kind: 'mana', cost: cost.cost }, { kind: 'exileSelfFromGraveyard' }],
-            timing: 'sorcery',
-            zone: 'graveyard',
-            ability: {
-              kind: 'activated',
-              targets: [],
-              effects: [
-                {
-                  op: 'createTokenCopyOfSourceCard',
-                  setColors: [eternalize ? 'B' : 'W'],
-                  addSubtypes: ['Zombie'],
-                  ...(eternalize ? { basePower: 4, baseToughness: 4 } : {}),
-                },
-              ],
-              description: line,
-            },
-          });
+          activatedAbilities.push(embalmAbility(m[1] as 'embalm' | 'eternalize', cost.cost, line));
           continue;
         }
       }
@@ -9233,7 +9340,7 @@ function interpretOracleCard(card: OracleCard): CardDefinition {
     reasons.push('unrecognized rules text: "return the exiled card" (no single linked exile)');
   if (
     !linkExiledAbilities(staticEffects, activatedAbilities) ||
-    !linkExiledWithSource(activatedAbilities, staticEffects)
+    !linkExiledWithSource(activatedAbilities, staticEffects, ruleStatics)
   )
     reasons.push('unrecognized rules text: "cards exiled with it" (nothing it does exiles them)');
   // An authored override may implement lines the grammar cannot read (ADR 0010). It clears

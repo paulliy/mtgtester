@@ -1,0 +1,44 @@
+{
+  "schemaVersion": 1,
+  "card": "Obzedat, Ghost Council",
+  "supportCards": [],
+  "scenarios": [
+    {
+      "id": "obzedat-ghost-council-away-until-upkeep",
+      "title": "Obzedat, Ghost Council: back at your next upkeep",
+      "clauses": [2],
+      "instructions": ["At your end step, exile Obzedat."],
+      "expectedOutcome": "Obzedat is in exile until P1's next upkeep.",
+      "continue": {
+        "throughCombat": true,
+        "toPostcombatMain": true,
+        "toEndStep": true
+      },
+      "seats": {
+        "P1": {
+          "battlefield": ["Obzedat, Ghost Council"]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "Declare attackers",
+          "targets": ["__no_attack__"]
+        },
+        {
+          "player": "P1",
+          "choose": "/^(Yes|Use|Pay|Copy|Exile|Put|Add|Do|Return|Sacrifice|Look)/"
+        }
+      ],
+      "expect": [
+        {
+          "zone": {
+            "player": "P1",
+            "zone": "exile",
+            "has": ["Obzedat, Ghost Council"]
+          }
+        }
+      ]
+    }
+  ]
+}

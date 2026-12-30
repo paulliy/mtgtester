@@ -22,6 +22,7 @@ import {
   castsItselfFromGraveyard,
   discardedThisTurn,
   mayCastCommanderFromCommand,
+  castWithExiler,
   mayCastWarped,
   casualtyCosts,
   casualtyLabel,
@@ -2367,7 +2368,8 @@ function priorityOptions(ctx: GameContext, player: EnginePlayerState): EngineAct
                   ? ' (evoke)'
                   : alt.impended === true
                     ? ' (impending)'
-                    : ` (${alt.mechanic ?? 'alternate cost'})`,
+                    : // Each way to forage is its own choice, so it's named (Osteomancer Adept).
+                      ` (${alt.mechanic ?? (alt.entersWithCounter === undefined ? 'alternate cost' : alt.description)})`,
               0,
               instantSpeed || alt.instantTiming === true,
             );
@@ -2514,6 +2516,7 @@ function priorityOptions(ctx: GameContext, player: EnginePlayerState): EngineAct
       (obj.ownerId === player.id && obj.onAdventure === true) ||
       obj.playableUntilEotBy === player.id ||
       mayCastWarped(ctx, obj, player.id) ||
+      castWithExiler(ctx, obj, player.id) !== undefined ||
       // A prepared permanent's prepare-spell copy (CR 722.3c).
       preparedCopyHolder(ctx, obj)?.controllerId === player.id ||
       (obj.ownerId === player.id &&

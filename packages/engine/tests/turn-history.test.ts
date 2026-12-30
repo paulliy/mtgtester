@@ -131,8 +131,12 @@ describe('turn history conditions', () => {
       selector: { kind: 'type', value: 'Planeswalker' },
       n: 1,
     });
-    // "another Human entered": a record cannot tell the source itself apart, so it stays unmodeled.
-    expect(interpretCard(pinned('Éowyn, Shieldmaiden')).modeled).toBe(false);
+    // "another Human entered" leaves out the source's own entry.
+    expect(conditionOf('Éowyn, Shieldmaiden')).toMatchObject({
+      kind: 'turnHistoryCount',
+      event: 'entered',
+      n: 1,
+    });
   });
 
   it('turn-history-entered — tokens and moved cards count for their controller, and leaving later does not erase them', () => {

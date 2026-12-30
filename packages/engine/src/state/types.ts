@@ -39,6 +39,7 @@ import type {
 import type {
   Ability,
   ActivatedAbility,
+  AlternativeCast,
   CardDefinition,
   KeywordAbility,
 } from '../cards/definition';
@@ -1308,6 +1309,8 @@ export interface EngineState extends GameState {
   /** Combat-damage replacement shields used by Darkness-style effects this turn. */
   combatDamagePrevention: {
     all: boolean;
+    /** "That other creatures would deal" (Haze Frog): all of it but what this object deals. */
+    exceptSources?: ObjectId[];
     players: Record<PlayerId, boolean>;
     tokenSpecs?: Record<PlayerId, import('../cards/ability').TokenSpec>;
   };
@@ -1456,6 +1459,10 @@ export interface EngineState extends GameState {
   temporaryFlashback?: Record<CardId, true>;
   /** Graveyard cards their owner may cast this turn (Emry). Cleared as `temporaryFlashback` is. */
   graveyardCastThisTurn?: Record<CardId, true | 'exileAfter'>;
+  /** Ways to cast graveyard cards that they have until end of turn (The Grim Captain's Locker). */
+  temporaryGraveyardCasts?: Record<CardId, AlternativeCast[]>;
+  /** "You may cast creature spells from your graveyard by foraging" (Osteomancer Adept), this turn. */
+  forageCastsThisTurn?: { playerId: PlayerId; filter: Selector; entersWithCounter: string }[];
 }
 
 /** Everything the engine's flow code operates on. `defs` is immutable per game. */

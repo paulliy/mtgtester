@@ -1,0 +1,76 @@
+{
+  "schemaVersion": 1,
+  "card": "Loamcrafter Faun",
+  "supportCards": [
+    {
+      "name": "Scenario Bear",
+      "typeLine": "Creature — Bear",
+      "manaCost": "{1}",
+      "power": "2",
+      "toughness": "2"
+    },
+    {
+      "name": "Scenario Ogre",
+      "typeLine": "Creature — Ogre",
+      "manaCost": "{3}",
+      "power": "4",
+      "toughness": "4"
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "loamcrafter-faun-lands-for-permanents",
+      "title": "Loamcrafter Faun: one card for each land",
+      "clauses": [1],
+      "instructions": [
+        "Cast Loamcrafter Faun, discard two lands, then return Scenario Bear and Scenario Ogre."
+      ],
+      "expectedOutcome": "Both creature cards return to P1's hand, and the lands are in the graveyard.",
+      "seats": {
+        "P1": {
+          "hand": ["Loamcrafter Faun", "Plains", "Island"],
+          "battlefield": ["Forest", "Forest", "Forest"],
+          "graveyard": ["Scenario Bear", "Scenario Ogre", "Swamp"]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/^Cast Loamcrafter Faun/"
+        },
+        {
+          "player": "P1",
+          "choose": "/Plains/"
+        },
+        {
+          "player": "P1",
+          "choose": "/Island/"
+        },
+        {
+          "player": "P1",
+          "choose": "/Scenario Bear/"
+        },
+        {
+          "player": "P1",
+          "choose": "/Scenario Ogre/"
+        }
+      ],
+      "expect": [
+        {
+          "zone": {
+            "player": "P1",
+            "zone": "hand",
+            "has": ["Scenario Bear", "Scenario Ogre"]
+          }
+        },
+        {
+          "zone": {
+            "player": "P1",
+            "zone": "graveyard",
+            "has": ["Plains", "Island", "Swamp"]
+          }
+        }
+      ]
+    }
+  ]
+}

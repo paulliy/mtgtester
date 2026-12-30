@@ -1,3 +1,4 @@
+import { mostSharingCreatureType } from './trigger-forms';
 import { eventObjectFacts, sourceObjectFacts, targetObjectFacts } from '../cards/source-identity';
 import { counterCount } from '../state/counters';
 import { assertNever } from '../utils/assert-never';
@@ -410,6 +411,8 @@ export function evaluateValueIn(ctx: GameContext, value: Value, scope: ValueScop
       return Math.max(0, value.n - (scope.x ?? 0));
     case 'creaturesThatConvoked':
       return scope.sourceCastState?.convoked ?? 0;
+    case 'mostSharingCreatureType':
+      return mostSharingCreatureType(ctx, scope.controllerId);
     case 'mostOnePlayerControls': {
       const counts = new Map<string, number>();
       for (const perm of scopedPermanents(ctx, scope, value.selector, 'all'))
@@ -644,7 +647,11 @@ export function evaluateValueIn(ctx: GameContext, value: Value, scope: ValueScop
           : value.target === 'triggerObject'
             ? eventObjectFacts(ctx, scope)
             : targetObjectFacts(ctx, scope, value.target);
-      return (value.kind === 'powerOfTarget' ? facts?.power : facts?.toughness) ?? 0;
+      // "That card's power" (Golbez), about a card targeted in a graveyard.
+      const card = typeof value.target === 'number' ? scope.targetCandidates?.[value.target] : null;
+      return value.kind === 'powerOfTarget'
+        ? (facts?.power ?? card?.power ?? 0)
+        : (facts?.toughness ?? card?.toughness ?? 0);
     }
     case 'lifeGainedThisTurn':
       return ctx.state.lifeGainedThisTurn[scope.controllerId] ?? 0;

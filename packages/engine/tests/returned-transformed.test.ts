@@ -89,6 +89,8 @@ const support = [
   spell('Lab Sprout', 'Sorcery', '{G}', 'You gain 3 life.'),
   spell('Lab Tide', 'Sorcery', '{1}{U}', 'You gain 3 life.'),
   spell('Lab Ruin', 'Instant', '{B}', 'Destroy target creature.'),
+  spell('Lab Smash', 'Instant', '{R}', 'Destroy target artifact.'),
+  spell('Lab Nought', 'Sorcery', '{0}', 'You gain 3 life.'),
   spell('Lab Raze', 'Sorcery', '{B}', 'Destroy target creature.'),
   spell('Lab Cascade', 'Sorcery', '{3}{G}', 'Cascade\nYou gain 1 life.'),
   spell('Lab Salve', 'Sorcery', '{G}', 'Remove all counters from target creature.'),
@@ -453,6 +455,23 @@ describe('cards from hand, library and graveyard', () => {
         inZone('P1', 'graveyard', { has: ['Lab Sprout'] }),
       ],
     });
+  });
+
+  it('well-needs-its-coin — Wishing Well: no counter put on it, nothing to cast', () => {
+    const without = (cast: boolean) => () =>
+      play(well, {
+        seats: board([well, 'Mountain'], ['Lab Smash'], {
+          graveyard: ['Lab Nought'],
+        }),
+        script: [
+          p1('/^Wishing Well: /'),
+          p1('/^Cast Lab Smash/', [well]),
+          ...(cast ? [p1('/^Cast Lab Nought/')] : []),
+        ],
+        expect: [life('P1', 40), inZone('P1', 'graveyard', { has: [well, 'Lab Nought'] })],
+      });
+    without(false)();
+    expect(without(true)).toThrow(/unused step/);
   });
 
   it('rift-buries-it — Underdark Rift: beneath as many cards as the die says', () => {
