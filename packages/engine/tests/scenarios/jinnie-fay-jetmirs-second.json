@@ -13,9 +13,7 @@
     {
       "id": "jinnie-fay-dogs-instead",
       "title": "Jinnie Fay: dogs instead of soldiers",
-      "clauses": [
-        1
-      ],
+      "clauses": [1],
       "instructions": [
         "Cast Scenario Rally, which would create two Soldiers.",
         "Create Dog tokens instead."
@@ -23,13 +21,8 @@
       "expectedOutcome": "You have two 3/1 Dogs and no Soldiers.",
       "seats": {
         "P1": {
-          "hand": [
-            "Scenario Rally"
-          ],
-          "battlefield": [
-            "Jinnie Fay, Jetmir's Second",
-            "Plains"
-          ]
+          "hand": ["Scenario Rally"],
+          "battlefield": ["Jinnie Fay, Jetmir's Second", "Plains"]
         }
       },
       "script": [
@@ -47,13 +40,8 @@
           "zone": {
             "player": "P1",
             "zone": "battlefield",
-            "has": [
-              "Dog",
-              "Dog"
-            ],
-            "lacks": [
-              "Soldier"
-            ]
+            "has": ["Dog", "Dog"],
+            "lacks": ["Soldier"]
           }
         }
       ]

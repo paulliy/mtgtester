@@ -13,12 +13,8 @@
     {
       "id": "adagia-copies-a-relic",
       "title": "Adagia: one more relic",
-      "clauses": [
-        4
-      ],
-      "instructions": [
-        "Activate Adagia, targeting Scenario Relic."
-      ],
+      "clauses": [4],
+      "instructions": ["Activate Adagia, targeting Scenario Relic."],
       "expectedOutcome": "You have Scenario Relic and a legendary token copy of it.",
       "seats": {
         "P1": {
@@ -41,9 +37,7 @@
         {
           "player": "P1",
           "choose": "/token/",
-          "targets": [
-            "Scenario Relic"
-          ]
+          "targets": ["Scenario Relic"]
         }
       ],
       "expect": [
@@ -51,10 +45,7 @@
           "zone": {
             "player": "P1",
             "zone": "battlefield",
-            "has": [
-              "Scenario Relic",
-              "Scenario Relic"
-            ]
+            "has": ["Scenario Relic", "Scenario Relic"]
           }
         },
         {

@@ -13,12 +13,8 @@
     {
       "id": "bello-wakes-an-engine",
       "title": "Bello: the furniture attacks",
-      "clauses": [
-        1
-      ],
-      "instructions": [
-        "Attack P2 with Scenario Engine."
-      ],
+      "clauses": [1],
+      "instructions": ["Attack P2 with Scenario Engine."],
       "expectedOutcome": "P2 is at 36 life, and you drew a card.",
       "seats": {
         "P1": {
@@ -35,9 +31,7 @@
         {
           "player": "P1",
           "choose": "Declare attackers",
-          "targets": [
-            "P2"
-          ]
+          "targets": ["P2"]
         }
       ],
       "expect": [
@@ -50,10 +44,7 @@
         {
           "keywords": {
             "card": "Scenario Engine",
-            "has": [
-              "indestructible",
-              "haste"
-            ]
+            "has": ["indestructible", "haste"]
           }
         },
         {

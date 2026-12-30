@@ -13,13 +13,8 @@
     {
       "id": "inspirit-charges-a-relic",
       "title": "Inspirit: power up",
-      "clauses": [
-        2
-      ],
-      "instructions": [
-        "Go to combat and target Scenario Relic.",
-        "Put two charge counters on it."
-      ],
+      "clauses": [2],
+      "instructions": ["Go to combat and target Scenario Relic.", "Put two charge counters on it."],
       "expectedOutcome": "Scenario Relic has two charge counters.",
       "seats": {
         "P1": {

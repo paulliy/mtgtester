@@ -18,9 +18,7 @@
     {
       "id": "rootpath-purifier-finds-a-nonbasic",
       "title": "Rootpath Purifier: every land is basic",
-      "clauses": [
-        1
-      ],
+      "clauses": [1],
       "instructions": [
         "Cast Scenario Survey, which searches for a basic land card.",
         "Find Scenario Depths."
@@ -28,16 +26,9 @@
       "expectedOutcome": "Scenario Depths is in your hand.",
       "seats": {
         "P1": {
-          "hand": [
-            "Scenario Survey"
-          ],
-          "battlefield": [
-            "Rootpath Purifier",
-            "Forest"
-          ],
-          "libraryTop": [
-            "Scenario Depths"
-          ]
+          "hand": ["Scenario Survey"],
+          "battlefield": ["Rootpath Purifier", "Forest"],
+          "libraryTop": ["Scenario Depths"]
         }
       },
       "script": [
@@ -55,9 +46,7 @@
           "zone": {
             "player": "P1",
             "zone": "hand",
-            "has": [
-              "Scenario Depths"
-            ]
+            "has": ["Scenario Depths"]
           }
         }
       ]

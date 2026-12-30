@@ -13,13 +13,8 @@
     {
       "id": "synthesizer-labship-launches-an-engine",
       "title": "Synthesizer Labship: engine, lift off",
-      "clauses": [
-        2
-      ],
-      "instructions": [
-        "Go to combat and target Scenario Engine.",
-        "Attack P2 with it."
-      ],
+      "clauses": [2],
+      "instructions": ["Go to combat and target Scenario Engine.", "Attack P2 with it."],
       "expectedOutcome": "P2 is at 38 life.",
       "seats": {
         "P1": {
@@ -42,9 +37,7 @@
         {
           "player": "P1",
           "choose": "Declare attackers",
-          "targets": [
-            "P2"
-          ]
+          "targets": ["P2"]
         }
       ],
       "expect": [

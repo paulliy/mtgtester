@@ -13,18 +13,12 @@
     {
       "id": "bloatfly-swarm-spreads-radiation",
       "title": "Bloatfly Swarm: don’t swat it",
-      "clauses": [
-        3
-      ],
-      "instructions": [
-        "Cast Scenario Scorch on your own Bloatfly Swarm."
-      ],
+      "clauses": [3],
+      "instructions": ["Cast Scenario Scorch on your own Bloatfly Swarm."],
       "expectedOutcome": "Bloatfly Swarm has two +1/+1 counters left, and each player got three rad counters.",
       "seats": {
         "P1": {
-          "hand": [
-            "Scenario Scorch"
-          ],
+          "hand": ["Scenario Scorch"],
           "battlefield": [
             {
               "card": "Bloatfly Swarm",
@@ -40,9 +34,7 @@
         {
           "player": "P1",
           "choose": "/^Cast Scenario Scorch/",
-          "targets": [
-            "Bloatfly Swarm"
-          ]
+          "targets": ["Bloatfly Swarm"]
         }
       ],
       "expect": [

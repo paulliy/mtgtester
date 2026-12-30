@@ -29,19 +29,12 @@
     {
       "id": "conspiracy-makes-elves",
       "title": "Conspiracy: everyone’s an Elf",
-      "clauses": [
-        1,
-        2
-      ],
-      "instructions": [
-        "Cast Conspiracy and choose Elf."
-      ],
+      "clauses": [1, 2],
+      "instructions": ["Cast Conspiracy and choose Elf."],
       "expectedOutcome": "Scenario Bear is 3/3, because Scenario Banner gives Elves you control +1/+1.",
       "seats": {
         "P1": {
-          "hand": [
-            "Conspiracy"
-          ],
+          "hand": ["Conspiracy"],
           "battlefield": [
             "Scenario Bear",
             "Scenario Banner",

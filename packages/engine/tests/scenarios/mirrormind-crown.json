@@ -21,9 +21,7 @@
     {
       "id": "mirrormind-crown-copies-the-wearer",
       "title": "Mirrormind Crown: copies of the wearer",
-      "clauses": [
-        1
-      ],
+      "clauses": [1],
       "instructions": [
         "Cast Scenario Rally, which would create two Soldiers.",
         "Create copies of Scenario Titan, the equipped creature, instead."
@@ -31,9 +29,7 @@
       "expectedOutcome": "You have three Scenario Titans.",
       "seats": {
         "P1": {
-          "hand": [
-            "Scenario Rally"
-          ],
+          "hand": ["Scenario Rally"],
           "battlefield": [
             "Scenario Titan",
             {
@@ -62,14 +58,8 @@
           "zone": {
             "player": "P1",
             "zone": "battlefield",
-            "has": [
-              "Scenario Titan",
-              "Scenario Titan",
-              "Scenario Titan"
-            ],
-            "lacks": [
-              "Soldier"
-            ]
+            "has": ["Scenario Titan", "Scenario Titan", "Scenario Titan"],
+            "lacks": ["Soldier"]
           }
         }
       ]

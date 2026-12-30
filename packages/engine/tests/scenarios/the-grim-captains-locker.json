@@ -21,9 +21,7 @@
     {
       "id": "grim-captains-locker-lets-one-escape",
       "title": "The Grim Captain’s Locker: back from the depths",
-      "clauses": [
-        2
-      ],
+      "clauses": [2],
       "instructions": [
         "Activate the second ability of The Grim Captain’s Locker.",
         "Cast Scenario Brute from your graveyard for its escape cost, exiling the four Scenario Relics."
@@ -31,13 +29,7 @@
       "expectedOutcome": "Scenario Brute is on the battlefield, and the four relics are in exile.",
       "seats": {
         "P1": {
-          "battlefield": [
-            "The Grim Captain's Locker",
-            "Swamp",
-            "Swamp",
-            "Swamp",
-            "Swamp"
-          ],
+          "battlefield": ["The Grim Captain's Locker", "Swamp", "Swamp", "Swamp", "Swamp"],
           "graveyard": [
             "Scenario Brute",
             "Scenario Relic",
@@ -74,21 +66,14 @@
           "zone": {
             "player": "P1",
             "zone": "battlefield",
-            "has": [
-              "Scenario Brute"
-            ]
+            "has": ["Scenario Brute"]
           }
         },
         {
           "zone": {
             "player": "P1",
             "zone": "exile",
-            "has": [
-              "Scenario Relic",
-              "Scenario Relic",
-              "Scenario Relic",
-              "Scenario Relic"
-            ]
+            "has": ["Scenario Relic", "Scenario Relic", "Scenario Relic", "Scenario Relic"]
           }
         }
       ]

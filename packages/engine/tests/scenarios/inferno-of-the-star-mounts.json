@@ -6,9 +6,7 @@
     {
       "id": "inferno-reaches-twenty-power",
       "title": "Inferno of the Star Mounts: a natural twenty",
-      "clauses": [
-        3
-      ],
+      "clauses": [3],
       "instructions": [
         "Activate Inferno of the Star Mounts, whose power is 19.",
         "Target P2 with the 20 damage."
@@ -35,9 +33,7 @@
         {
           "player": "P1",
           "choose": "/^Targets for/",
-          "targets": [
-            "P2"
-          ]
+          "targets": ["P2"]
         }
       ],
       "expect": [

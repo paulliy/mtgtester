@@ -6,22 +6,14 @@
     {
       "id": "helm-of-kaldra-calls-the-avatar",
       "title": "Helm of Kaldra: the avatar assembled",
-      "clauses": [
-        1,
-        2
-      ],
+      "clauses": [1, 2],
       "instructions": [
         "Activate Helm of Kaldra, with Sword of Kaldra and Shield of Kaldra in play."
       ],
       "expectedOutcome": "Kaldra is 9/9 with first strike, trample, haste and indestructible.",
       "seats": {
         "P1": {
-          "battlefield": [
-            "Helm of Kaldra",
-            "Sword of Kaldra",
-            "Shield of Kaldra",
-            "Wastes"
-          ]
+          "battlefield": ["Helm of Kaldra", "Sword of Kaldra", "Shield of Kaldra", "Wastes"]
         }
       },
       "script": [
@@ -41,12 +33,7 @@
         {
           "keywords": {
             "card": "Kaldra",
-            "has": [
-              "first strike",
-              "trample",
-              "haste",
-              "indestructible"
-            ]
+            "has": ["first strike", "trample", "haste", "indestructible"]
           }
         }
       ]

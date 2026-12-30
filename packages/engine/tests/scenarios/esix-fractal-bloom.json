@@ -21,9 +21,7 @@
     {
       "id": "esix-copies-a-titan",
       "title": "Esix, Fractal Bloom: soldiers grow into titans",
-      "clauses": [
-        2
-      ],
+      "clauses": [2],
       "instructions": [
         "Cast Scenario Rally, which would create two Soldiers.",
         "Create copies of Scenario Titan instead."
@@ -31,14 +29,8 @@
       "expectedOutcome": "You have three Scenario Titans.",
       "seats": {
         "P1": {
-          "hand": [
-            "Scenario Rally"
-          ],
-          "battlefield": [
-            "Esix, Fractal Bloom",
-            "Scenario Titan",
-            "Plains"
-          ]
+          "hand": ["Scenario Rally"],
+          "battlefield": ["Esix, Fractal Bloom", "Scenario Titan", "Plains"]
         }
       },
       "script": [
@@ -56,14 +48,8 @@
           "zone": {
             "player": "P1",
             "zone": "battlefield",
-            "has": [
-              "Scenario Titan",
-              "Scenario Titan",
-              "Scenario Titan"
-            ],
-            "lacks": [
-              "Soldier"
-            ]
+            "has": ["Scenario Titan", "Scenario Titan", "Scenario Titan"],
+            "lacks": ["Soldier"]
           }
         }
       ]

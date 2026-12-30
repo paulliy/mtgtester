@@ -15,26 +15,13 @@
     {
       "id": "wrens-run-packmaster-champions-an-elf",
       "title": "Wren’s Run Packmaster: champion of the pack",
-      "clauses": [
-        1
-      ],
-      "instructions": [
-        "Cast Wren’s Run Packmaster.",
-        "Exile Scenario Elf to champion it."
-      ],
+      "clauses": [1],
+      "instructions": ["Cast Wren’s Run Packmaster.", "Exile Scenario Elf to champion it."],
       "expectedOutcome": "Wren’s Run Packmaster is on the battlefield, and Scenario Elf is in exile.",
       "seats": {
         "P1": {
-          "hand": [
-            "Wren's Run Packmaster"
-          ],
-          "battlefield": [
-            "Scenario Elf",
-            "Forest",
-            "Forest",
-            "Forest",
-            "Forest"
-          ]
+          "hand": ["Wren's Run Packmaster"],
+          "battlefield": ["Scenario Elf", "Forest", "Forest", "Forest", "Forest"]
         }
       },
       "script": [
@@ -52,18 +39,14 @@
           "zone": {
             "player": "P1",
             "zone": "battlefield",
-            "has": [
-              "Wren's Run Packmaster"
-            ]
+            "has": ["Wren's Run Packmaster"]
           }
         },
         {
           "zone": {
             "player": "P1",
             "zone": "exile",
-            "has": [
-              "Scenario Elf"
-            ]
+            "has": ["Scenario Elf"]
           }
         }
       ]

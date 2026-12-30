@@ -45,7 +45,9 @@ export function parseOptionalTargetSentence(
       changes[1] !== undefined,
       allocCount,
     );
-    return targetSlot === null ? null : [
+    return targetSlot === null
+      ? null
+      : [
           {
             op: 'forEachChosen',
             targetSlot,

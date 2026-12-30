@@ -15,10 +15,7 @@
     {
       "id": "intrepid-paleontologist-digs-up-a-raptor",
       "title": "Intrepid Paleontologist: dig it up",
-      "clauses": [
-        2,
-        3
-      ],
+      "clauses": [2, 3],
       "instructions": [
         "Activate Intrepid Paleontologist, targeting Scenario Raptor in your graveyard.",
         "Cast Scenario Raptor from exile."
@@ -26,25 +23,15 @@
       "expectedOutcome": "Scenario Raptor is on the battlefield with a finality counter.",
       "seats": {
         "P1": {
-          "battlefield": [
-            "Intrepid Paleontologist",
-            "Forest",
-            "Forest",
-            "Forest",
-            "Forest"
-          ],
-          "graveyard": [
-            "Scenario Raptor"
-          ]
+          "battlefield": ["Intrepid Paleontologist", "Forest", "Forest", "Forest", "Forest"],
+          "graveyard": ["Scenario Raptor"]
         }
       },
       "script": [
         {
           "player": "P1",
           "choose": "/^Intrepid Paleontologist: /",
-          "targets": [
-            "Scenario Raptor"
-          ]
+          "targets": ["Scenario Raptor"]
         },
         {
           "player": "P1",
