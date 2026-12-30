@@ -422,6 +422,17 @@ const STAYING_COST_KINDS: ReadonlySet<AbilityCost['kind']> = new Set<AbilityCost
   'sacrificeOther',
 ]);
 
+/**
+ * "{2}: Add one mana of any color" (Energy Refractor): no {T}, so it repeats, and its whole price is
+ * generic mana, which no life can pay. Returns that price, or null
+ * for any other ability.
+ */
+function converterPrice(costs: readonly AbilityCost[] | undefined): number | null {
+  if (costs === undefined || costs.length !== 1 || costs[0]!.kind !== 'mana') return null;
+  const { cost } = costs[0]!;
+  return totalPips(cost) === cost.generic ? cost.generic : null;
+}
+
 /** A selector that matches nothing but creatures. */
 function requiresCreature(selector: Selector): boolean {
   if (selector.kind === 'allOf') return selector.of.some(requiresCreature);
@@ -799,7 +810,9 @@ export function searchPayment(
         (ability.condition === undefined ||
           (gatesHold && gateCannotOpenDuringPayment(ability.condition))) &&
         (ability.costs === undefined ||
-          (ability.costs.some(needsActivation) && ability.costs.every(keeps))) &&
+          (ability.costs.some(needsActivation) && ability.costs.every(keeps)) ||
+          // Each use pays at least what it makes, checked on the listed source in `visit`.
+          (!strict && converterPrice(ability.costs) !== null)) &&
         (ability.onActivate ?? []).every(
           (effect) =>
             effect.op === 'gainLife' || effect.op === 'damageController' || inertRider(effect),
@@ -1075,13 +1088,28 @@ export function searchPayment(
           ceilingUnits(source, amountCannotRise, fixedCondition, conditionCannotStart),
         )
       : [];
-    if (bounded && ceilings.every((units) => units !== null)) {
+    // A converter ("{2}: Add one mana of any color") never leaves more mana than it found, however
+    // often it runs, so it adds nothing to the capacity. One made to give more than it takes (a
+    // cost reduction) has no bound. Without this one Energy Refractor dropped every bound, and an
+    // unpayable spell with 20 permanents in play took 15 seconds (random deck 3331).
+    const prices = bounded
+      ? availableSources.map((source, index) => {
+          const price = converterPrice(source.costs);
+          return price !== null && price < (ceilings[index]?.length ?? 0) ? NaN : price;
+        })
+      : [];
+    if (
+      bounded &&
+      ceilings.every((units) => units !== null) &&
+      !prices.some((price) => Number.isNaN(price))
+    ) {
       // Alternative abilities of one permanent count at the most any one makes. A sacrifice source
       // with no {T} is different: each copy `manaSourcesFor` lists is one more creature it can
       // sacrifice (or one more group it can tap, Heritage Druid), so its copies add up.
       const alternatives = new Map<string, number>();
       const repeats = new Map<string, number>();
       for (const [index, source] of availableSources.entries()) {
+        if (prices[index] !== null) continue;
         const units = ceilings[index]!.length;
         if (
           (source.sacrifices !== undefined || source.taps !== undefined) &&
@@ -1093,12 +1121,31 @@ export function searchPayment(
       const capacity =
         [...alternatives.values()].reduce((sum, count) => sum + count, 0) +
         [...repeats.values()].reduce((sum, count) => sum + count, 0);
-      if (payer.manaEntries.length + capacity < totalPips(cost) - lifePips) return null;
+      const converters = availableSources.flatMap((_source, index) =>
+        prices[index] === null ? [] : [{ price: prices[index]!, makes: ceilings[index]!.length }],
+      );
+      // A colored pip that the pool and the other sources cannot make must come out of a converter,
+      // and each use loses the difference between its price and what it makes.
+      let lost = 0;
+      if (converters.length > 0 && lifePips === 0) {
+        let missing = 0;
+        for (const [color, needed] of Object.entries(cost.colored)) {
+          let able = payer.manaEntries.filter((entry) => entry.symbol === color).length;
+          for (const [index, units] of ceilings.entries())
+            if (prices[index] === null)
+              able += units!.filter((unit) => (unit as readonly string[]).includes(color)).length;
+          missing += Math.max(0, needed - able);
+        }
+        const uses = Math.ceil(missing / Math.max(1, ...converters.map(({ makes }) => makes)));
+        lost = uses * Math.min(...converters.map(({ price, makes }) => price - makes));
+      }
+      if (payer.manaEntries.length + capacity < totalPips(cost) - lifePips + lost) return null;
       // The same bound with colors: each source at its ceiling, a dynamic one making any type.
       // Nothing an activation does can beat that, so if the static solver cannot pay from it,
       // no order of activations can, and the search would only exhaust its budget proving so.
       if (
         lifePips === 0 &&
+        converters.length === 0 &&
         !staticSolverIncomplete(availableSources, payer.manaEntries) &&
         planPayment(
           cost,

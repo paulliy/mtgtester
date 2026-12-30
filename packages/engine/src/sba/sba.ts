@@ -1207,7 +1207,7 @@ function* pushTriggerOnStack(ctx: GameContext, trigger: PendingTrigger): GameGen
     ...Object.values(countTargets).flat(),
   ];
   queueWardTriggers(ctx, trigger.controllerId, id, allTargets);
-  queueBecomesTargetedTriggers(ctx, trigger.controllerId, allTargets, 'ability');
+  queueBecomesTargetedTriggers(ctx, trigger.controllerId, allTargets, 'ability', [], id);
   noteCrime(ctx, trigger.controllerId, allTargets);
   emit(ctx, 'triggerOnStack', { source: trigger.sourceName, description }, trigger.controllerId);
   debug(ctx, 'stack', `trigger on stack: ${trigger.sourceName} — ${description}`);

@@ -967,6 +967,55 @@ describe('a counted amount', () => {
     expect(search(ctx, parseManaCost('{2}{W}').cost!, true)).not.toEqual({ plan: null });
   });
 
+  const refractor = () =>
+    artifact(
+      'Energy Refractor',
+      'When this artifact enters, draw a card.\n{2}: Add one mana of any color.',
+    );
+
+  it('stateful-planner-converter — "{2}: Add one mana of any color" adds nothing to the bound (random deck 3331)', () => {
+    const ctx = board((c) => {
+      for (let i = 0; i < 9; i++) spawn(c, 'P1', forest());
+      spawn(c, 'P1', orchard());
+      spawn(c, 'P1', refractor());
+    });
+    const started = performance.now();
+    // Ten mana: too many pips, then a color only the Refractor makes, at two mana for each.
+    expect(search(ctx, parseManaCost('{11}').cost!, true)).toEqual({ plan: null });
+    expect(search(ctx, parseManaCost('{6}{B}{B}{B}').cost!, true)).toEqual({ plan: null });
+    expect(performance.now() - started).toBeLessThan(5_000);
+  }, 30_000);
+
+  it('stateful-planner-converter-agrees — both searches agree beside a converter', () => {
+    const boards = [
+      (c: GameContext) => {
+        for (let i = 0; i < 4; i++) spawn(c, 'P1', forest());
+      },
+      (c: GameContext) => {
+        spawn(c, 'P1', orchard());
+        spawn(c, 'P1', treasure());
+        for (let i = 0; i < 2; i++) spawn(c, 'P1', plains());
+      },
+    ];
+    for (const lands of boards) {
+      const ctx = board((c) => {
+        lands(c);
+        spawn(c, 'P1', refractor());
+      });
+      for (const cost of [
+        ...COSTS,
+        '{4}',
+        '{5}',
+        '{B}{B}',
+        '{2}{B}',
+        '{3}{B}',
+        '{G}{G}{B}',
+        '{B}{R}',
+      ])
+        agree(ctx, cost);
+    }
+  }, 30_000);
+
   it('stateful-planner-new-bounds-agree — on small boards both searches agree on every cost', () => {
     for (const extra of [fetters, wurm, autogenerator]) {
       const ctx = board((c) => {

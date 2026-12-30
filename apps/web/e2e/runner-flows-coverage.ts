@@ -11273,6 +11273,17 @@ export function coverageFlows(h: Helpers): Record<string, Flow> {
       await passStackUntil(page, inZone(page, 'P2', 'Graveyard', 'Scenario Bolt'));
       await passStackUntil(page, permanent(page, 'P1', 'Scenario Bear'));
     },
+    'kira-great-glass-spinner-counters-trigger': async (page) => {
+      await castOnly(page, 'Scenario Sparker');
+      const bear = permanent(page, 'P1', 'Scenario Bear').first();
+      await passStackUntil(page, bear.and(page.locator('.targetable')));
+      await bear.click();
+      if (await visibleSoon(confirmButton(page))) await confirmButton(page).click();
+      await passStackUntil(page, logLine(page, /Kira, Great Glass-Spinner|counter that spell/));
+      await settled(page);
+      await expect(permanent(page, 'P1', 'Scenario Bear')).toHaveCount(1);
+      await expect(permanent(page, 'P1', 'Scenario Sparker')).toHaveCount(1);
+    },
     'tale-of-katara-and-toph-tap': async (page) => {
       await activateNamed(page, 'Scenario Tapper', /gain 3/);
       await passStackUntil(
