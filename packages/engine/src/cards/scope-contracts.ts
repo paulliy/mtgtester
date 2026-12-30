@@ -15,6 +15,7 @@ export type ScopeField =
   | 'spellManaValue'
   | 'spellColorCount'
   | 'manaSpent'
+  | 'artifactManaSpent'
   | 'treasureManaSpent'
   | 'snowManaSpent'
   | 'colorsOfManaSpent'
@@ -87,6 +88,7 @@ export const VALUE_SCOPE_NEEDS: Record<Value['kind'], ScopeField | null> = {
   spellColorCount: 'spellColorCount',
   manaValueOfOtherSpellsCastThisTurn: null,
   manaSpent: 'manaSpent',
+  artifactManaSpent: 'artifactManaSpent',
   treasureManaSpent: 'treasureManaSpent',
   snowManaSpent: 'snowManaSpent',
   colorsOfManaSpent: 'colorsOfManaSpent',

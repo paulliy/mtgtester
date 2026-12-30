@@ -16094,6 +16094,174 @@ export function coverageFlows(h: Helpers): Record<string, Flow> {
       await expect(inZone(page, 'P1', 'Exile', 'Scenario Mend')).toHaveCount(1);
     },
     // END75
+    'golden-guardian-becomes-a-land': async (page) => {
+      await startActivation(page, 'Golden Guardian', /fights/);
+      await permanent(page, 'P1', 'Scenario Titan').first().click();
+      if (await visibleSoon(confirmButton(page))) await confirmButton(page).click();
+      await passStackUntil(page, permanent(page, 'P1', 'Gold-Forge Garrison'));
+      // Mana buttons cover this small tile, so the ability is picked from the list.
+      const golem = page
+        .locator('.playable-now')
+        .getByRole('button', { name: /Golem|Gold-Forge/ })
+        .first();
+      await passUntil(page, golem);
+      await golem.click();
+      if (await visibleSoon(confirmButton(page))) await confirmButton(page).click();
+      await passStackUntil(page, permanent(page, 'P1', 'Golem'));
+      await expect(tapBadge(page, 'P1', 'Gold-Forge Garrison')).toHaveCount(1);
+    },
+    'tithing-blade-crafts-with-a-creature': async (page) => {
+      await startActivation(page, 'Tithing Blade', /graveyard/);
+      if (await visibleSoon(confirmButton(page))) await confirmButton(page).click();
+      await passStackUntil(page, permanent(page, 'P1', 'Consuming Sepulcher'));
+      await passStackUntil(page, inZone(page, 'P1', 'Exile', 'Scenario Bear'));
+    },
+    'journey-to-eternity-both-return': async (page) => {
+      await castTargeting(page, 'Scenario Ruin', ['P1', 'Scenario Bear']);
+      await passStackUntil(page, permanent(page, 'P1', 'Atzal, Cave of Eternity'));
+      await passStackUntil(page, permanent(page, 'P1', 'Scenario Bear'));
+      await expect(tapBadge(page, 'P1', 'Atzal, Cave of Eternity')).toHaveCount(0);
+    },
+    'zack-fair-hands-on-the-sword': async (page) => {
+      await startActivation(page, 'Zack Fair', /indestructible/);
+      await permanent(page, 'P1', 'Scenario Bear').first().click();
+      if (await visibleSoon(confirmButton(page))) await confirmButton(page).click();
+      await passStackUntil(page, powerToughness(page, 'P1', 'Scenario Bear', '5/5'));
+      await expect(keyword(page, 'P1', 'Scenario Bear', 'indestructible')).toHaveCount(1);
+    },
+    'gilraen-returns-it-later': async (page) => {
+      await startActivation(page, 'Gilraen, Dúnedain Protector', /Exile/);
+      await permanent(page, 'P1', 'Scenario Bear').first().click();
+      if (await visibleSoon(confirmButton(page))) await confirmButton(page).click();
+      await passStackUntil(page, page.getByRole('button', { name: /next end step/ }).first());
+      await page
+        .getByRole('button', { name: /next end step/ })
+        .first()
+        .click();
+      await passUntil(page, keyword(page, 'P1', 'Scenario Bear', 'lifelink'));
+      await expect(keyword(page, 'P1', 'Scenario Bear', 'vigilance')).toHaveCount(1);
+    },
+    'eladamri-reveals-from-hand': async (page) => {
+      await startActivation(page, 'Eladamri, Korvecdal', /Reveal/);
+      if (await visibleSoon(confirmButton(page))) await confirmButton(page).click();
+      await passStackUntil(
+        page,
+        permanent(page, 'P1', 'Scenario Bear')
+          .and(page.locator('.actionable, .targetable'))
+          .first(),
+      );
+      await chooseOnBoard(page, 'Scenario Bear');
+      await passStackUntil(page, cardChoice(page, 'Scenario Titan', 'Reveal'));
+      await cardChoice(page, 'Scenario Titan', 'Reveal').click();
+      await passStackUntil(page, permanent(page, 'P1', 'Scenario Titan'));
+      await expect(tapBadge(page, 'P1', 'Scenario Bear')).toHaveCount(1);
+    },
+    'conduit-of-worlds-one-spell': async (page) => {
+      const source = permanent(page, 'P1', 'Conduit of Worlds').first();
+      await passUntil(page, source.and(actionable(page)));
+      await source.click();
+      if (!(await visibleSoon(confirmButton(page))))
+        await page.locator('.source-actions .source-action-row button').first().click();
+      await inZone(page, 'P1', 'Graveyard', 'Scenario Bear').click();
+      if (await visibleSoon(confirmButton(page))) await confirmButton(page).click();
+      await passStackUntil(page, page.getByRole('button', { name: /^Cast$/ }).first());
+      await page
+        .getByRole('button', { name: /^Cast$/ })
+        .first()
+        .click();
+      await passStackUntil(page, permanent(page, 'P1', 'Scenario Bear'));
+      await expect(hand(page, 'Scenario Growth').and(actionable(page))).toHaveCount(0);
+    },
+    'gogo-mimics-twice': async (page) => {
+      await activateOnly(page, 'Scenario Mender');
+      await passUntil(page, page.locator('.stack li').filter({ hasText: /Scenario Mender/ }));
+      const gogo = permanent(page, 'P1', 'Gogo, Master of Mimicry').first();
+      await passUntil(page, gogo.and(actionable(page)));
+      await gogo.click();
+      const row = page.locator('.source-actions .x-group').first();
+      await row.getByRole('spinbutton').fill('2');
+      await row.getByRole('button').click();
+      if (await visibleSoon(page.locator('.stack li.targetable, .stack li button').first()))
+        await page.locator('.stack li.targetable, .stack li button').first().click();
+      if (await visibleSoon(confirmButton(page))) await confirmButton(page).click();
+      await passStackUntil(page, life(page, 'P1').filter({ hasText: '46' }));
+    },
+    'coin-of-mastery-counts-artifact-mana': async (page) => {
+      await castOnly(page, 'Scenario Golem');
+      await passStackUntil(page, powerToughness(page, 'P1', 'Scenario Golem', '6/6'));
+    },
+    'nexos-pays-for-x': async (page) => {
+      await castWithX(page, 'Scenario Serpent', 2);
+      await passStackUntil(page, powerToughness(page, 'P1', 'Scenario Serpent', '3/3'));
+    },
+    'axebane-ferox-evidence': async (page) => {
+      await passUntil(page, inZone(page, 'P1', 'Graveyard', 'Axebane Ferox'));
+      await expect(inZone(page, 'P2', 'Exile', 'Scenario Titan')).toBeVisible();
+    },
+    'wishing-well-second-coin': async (page) => {
+      await activateOnly(page, 'Wishing Well');
+      await passStackUntil(page, page.getByRole('button', { name: /^Cast$/ }).first());
+      await page
+        .getByRole('button', { name: /^Cast$/ })
+        .first()
+        .click();
+      await passStackUntil(page, life(page, 'P1').filter({ hasText: '43' }));
+      await passStackUntil(page, inZone(page, 'P1', 'Exile', 'Scenario Current'));
+    },
+    'minas-morgul-makes-a-wraith': async (page) => {
+      await startActivation(page, 'Minas Morgul, Dark Fortress', /shadow/);
+      await permanent(page, 'P1', 'Scenario Bear').first().click();
+      if (await visibleSoon(confirmButton(page))) await confirmButton(page).click();
+      await passStackUntil(page, keyword(page, 'P1', 'Scenario Bear', 'shadow'));
+      await passStackUntil(
+        page,
+        permanent(page, 'P1', 'Scenario Bear').locator('.counters').filter({ hasText: 'shadow' }),
+      );
+    },
+    'tarmogoyf-nest-hatches': async (page) => {
+      await startActivation(page, 'Mountain', /Tarmogoyf/);
+      if (await visibleSoon(confirmButton(page))) await confirmButton(page).click();
+      await passStackUntil(page, powerToughness(page, 'P1', 'Tarmogoyf', '3/4'));
+    },
+    'scholar-of-new-horizons-catches-up': async (page) => {
+      await startActivation(page, 'Scholar of New Horizons', /Search|Plains/);
+      if (await visibleSoon(confirmButton(page))) await confirmButton(page).click();
+      await passStackUntil(page, cardChoice(page, 'Plains', 'Put into your hand').first());
+      await cardChoice(page, 'Plains', 'Put into your hand').first().click();
+      await passStackUntil(
+        page,
+        page.getByRole('button', { name: /^Put onto battlefield/ }).first(),
+      );
+      await page
+        .getByRole('button', { name: /^Put onto battlefield/ })
+        .first()
+        .click();
+      await passStackUntil(page, permanent(page, 'P1', 'Plains'));
+      await expect(tapBadge(page, 'P1', 'Plains')).toHaveCount(1);
+    },
+    'hidetsugu-exiles-a-titan': async (page) => {
+      await startActivation(page, 'Hidetsugu, Devouring Chaos', /Exile the top/);
+      if (await visibleSoon(confirmButton(page))) await confirmButton(page).click();
+      await passStackUntil(page, page.getByRole('button', { name: /Confirm|P2/ }).first());
+      await page.locator('.opponent[data-seat="P2"] > header').click();
+      if (await visibleSoon(confirmButton(page))) await confirmButton(page).click();
+      await passStackUntil(page, life(page, 'P2').filter({ hasText: '35' }));
+      await passStackUntil(page, inZone(page, 'P1', 'Exile', 'Scenario Titan'));
+    },
+    'endless-whispers-changes-sides': async (page) => {
+      await castTargeting(page, 'Scenario Ruin', ['P1', 'Scenario Bear']);
+      await passStackUntil(
+        page,
+        page
+          .locator(
+            '.opponent[data-seat="P2"].targetable, .opponent[data-seat="P2"] .targetable, .opponent[data-seat="P2"] > header',
+          )
+          .first(),
+      );
+      await page.locator('.opponent[data-seat="P2"] > header').click();
+      if (await visibleSoon(confirmButton(page))) await confirmButton(page).click();
+      await passUntil(page, permanent(page, 'P2', 'Scenario Bear'));
+    },
     // BEGIN76
     'darksteel-reactor-twentieth-counter': async (page) => {
       const yes = page.getByRole('button', { name: /^(Yes|Use|Copy)/ }).first();

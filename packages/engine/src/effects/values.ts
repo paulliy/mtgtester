@@ -462,6 +462,8 @@ export function evaluateValueIn(ctx: GameContext, value: Value, scope: ValueScop
       return scopeFact(scope, 'spellColorCount');
     case 'manaSpent':
       return scopeFact(scope, 'manaSpent');
+    case 'artifactManaSpent':
+      return scopeFact(scope, 'artifactManaSpent');
     case 'treasureManaSpent':
       return scopeFact(scope, 'treasureManaSpent');
     case 'snowManaSpent':

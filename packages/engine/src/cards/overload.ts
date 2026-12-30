@@ -17,6 +17,7 @@ const abilityFields = {
   triggersOncePerTurn: 'unsupported',
   doOnceEachTurn: 'unsupported',
   targetsX: 'unsupported',
+  cantBeCopied: 'copy',
 } satisfies Record<keyof Ability, FieldRole>;
 const targetFields = {
   random: 'unsupported',

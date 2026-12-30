@@ -1,0 +1,77 @@
+{
+  "schemaVersion": 1,
+  "card": "Eladamri, Korvecdal",
+  "supportCards": [
+    {
+      "name": "Scenario Bear",
+      "typeLine": "Creature — Bear",
+      "manaCost": "{1}",
+      "oracleText": "",
+      "power": "2",
+      "toughness": "2"
+    },
+    {
+      "name": "Scenario Ogre",
+      "typeLine": "Creature — Ogre",
+      "manaCost": "{1}",
+      "oracleText": "",
+      "power": "4",
+      "toughness": "4"
+    },
+    {
+      "name": "Scenario Titan",
+      "typeLine": "Creature — Giant",
+      "manaCost": "{5}",
+      "oracleText": "",
+      "power": "5",
+      "toughness": "5"
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "eladamri-reveals-from-hand",
+      "title": "Eladamri: a warrior from the wings",
+      "clauses": [3],
+      "instructions": [
+        "Activate Eladamri, tapping Scenario Bear and Scenario Ogre.",
+        "Reveal Scenario Titan from your hand."
+      ],
+      "expectedOutcome": "Scenario Titan is on the battlefield.",
+      "seats": {
+        "P1": {
+          "hand": ["Scenario Titan"],
+          "battlefield": ["Eladamri, Korvecdal", "Scenario Bear", "Scenario Ogre", "Forest"]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/^Eladamri.*: /"
+        },
+        {
+          "player": "P1",
+          "choose": "/Scenario Bear/"
+        },
+        {
+          "player": "P1",
+          "choose": "/^Reveal Scenario Titan/"
+        }
+      ],
+      "expect": [
+        {
+          "zone": {
+            "player": "P1",
+            "zone": "battlefield",
+            "has": ["Scenario Titan"]
+          }
+        },
+        {
+          "tapped": {
+            "card": "Scenario Bear",
+            "equals": true
+          }
+        }
+      ]
+    }
+  ]
+}

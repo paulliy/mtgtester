@@ -326,6 +326,49 @@ export interface MoveDestination {
   becomes?: CharacteristicChange[];
   /** Battlefield only: the Room door its spell was cast as, unlocked as it enters (CR 709.5d). */
   unlockedDoor?: RoomDoor;
+  /**
+   * Battlefield only: "return it to the battlefield transformed" (CR 712.14a): it enters with its
+   * back face up. A card with no such face doesn't move at all (`canEnterTransformed`).
+   */
+  transformed?: true;
+}
+
+/** Whether this card can be put onto the battlefield transformed (CR 712.14a). */
+export function canEnterTransformed(ctx: GameContext, obj: EngineObject): boolean {
+  const back = getDefByOracleId(ctx, obj.oracleId, obj.name).backFace;
+  return back !== undefined && !back.types.some((type) => type === 'Instant' || type === 'Sorcery');
+}
+
+/**
+ * What a card entering transformed is as it enters: its back face, and none of the front's own
+ * as-enters replacements or choices (CR 614.12).
+ */
+function enteringBackFace(def: CardDefinition): CardDefinition {
+  if (def.backFace === undefined) return def;
+  const kept = Object.fromEntries(
+    Object.entries(def).filter(
+      ([key]) => !/^(?:enters|devour)/.test(key) || key === 'entersTapped' || key === 'backFace',
+    ),
+  ) as unknown as CardDefinition;
+  return { ...kept, ...def.backFace };
+}
+
+/** Give a permanent the name, cost and size of the face it now shows. */
+function showFace(perm: EnginePermanent, def: CardDefinition): void {
+  if (def.backFace === undefined) return;
+  const face = perm.transformed ? def.backFace : def;
+  perm.name = face.name;
+  perm.typeLine = face.typeLine;
+  perm.oracleText = perm.transformed ? def.backFace.oracleText : def.backFace.frontOracleText;
+  perm.manaCost = (
+    perm.transformed ? def.backFace.manaCostText : def.backFace.frontManaCostText
+  ) as EnginePermanent['manaCost'];
+  perm.power = face.power;
+  perm.toughness = face.toughness;
+  if (face.cantBlock === true) perm.cantBlock = true;
+  else delete perm.cantBlock;
+  if (face.cantBeBlocked === true) perm.cantBeBlocked = true;
+  else delete perm.cantBeBlocked;
 }
 
 /**
@@ -908,11 +951,13 @@ export function makePermanent(
    */
   counterChoice?: EnteringCounterChoice,
 ): EnginePermanent {
-  const def = selectedPermanentDefinition(
+  const printed = selectedPermanentDefinition(
     getDefByOracleId(ctx, obj.oracleId, obj.name),
     obj.face,
     obj.unlockedDoors,
   );
+  const transformed = obj.entersTransformed === true && printed.backFace !== undefined;
+  const def = transformed ? enteringBackFace(printed) : printed;
   const landFace = mdfcLandFaceFor(ctx, obj);
   // Planeswalkers/battles enter with their printed loyalty/defense (CR 306.5b, 310.6).
   const counters: Record<string, number> = {};
@@ -938,6 +983,7 @@ export function makePermanent(
       : {}),
     // Mana from a Treasure spent to cast it: none when it was not cast, or cast without any.
     treasureManaSpent: (obj as EngineCardObject).treasureManaSpentToCast ?? 0,
+    artifactManaSpent: (obj as EngineCardObject).artifactManaSpentToCast ?? 0,
     colorsOfManaSpent: (obj as EngineCardObject).colorsOfManaSpentToCast ?? 0,
     // How the spell that becomes it was cast (impending's time counters, CR 702.176a): the spell
     // has left the stack, and the permanent isn't on the battlefield yet.
@@ -1024,7 +1070,7 @@ export function makePermanent(
         controllerId: entry.controllerId,
       }),
   );
-  return {
+  const entered: EnginePermanent = {
     ...reincarnate(ctx, obj, 'battlefield'),
     // A face-down permanent has no name (CR 708.2a): every event, prompt and view that names it
     // reads this, so its identity reaches no other player. The definition keeps the real one.
@@ -1034,7 +1080,7 @@ export function makePermanent(
     zone: 'battlefield',
     controllerId,
     defaultControllerId: controllerId,
-    transformed: false,
+    transformed,
     tapped:
       externallyTapped ||
       (entersTappedOverride ?? (faceDown ? false : (landFace?.entersTapped ?? def.entersTapped))),
@@ -1067,6 +1113,8 @@ export function makePermanent(
       ? { wasKicked: true, kicked: true }
       : {}),
   };
+  if (transformed) showFace(entered, printed);
+  return entered;
 }
 
 /** Every attacker a creature is blocking: one, or more when it can block additional creatures. */
@@ -1326,21 +1374,7 @@ export function transformPermanent(ctx: GameContext, perm: EnginePermanent): boo
   perm.transformed = !perm.transformed;
   perm.transformations = (perm.transformations ?? 0) + 1;
   // A copy effect continues to apply when the physical DFC turns over (CR 712.20).
-  if (perm.copyOriginal === undefined) {
-    const face = perm.transformed ? def.backFace : def;
-    perm.name = face.name;
-    perm.typeLine = face.typeLine;
-    perm.oracleText = perm.transformed ? def.backFace.oracleText : def.backFace.frontOracleText;
-    perm.manaCost = (
-      perm.transformed ? def.backFace.manaCostText : def.backFace.frontManaCostText
-    ) as EnginePermanent['manaCost'];
-    perm.power = face.power;
-    perm.toughness = face.toughness;
-    if (face.cantBlock === true) perm.cantBlock = true;
-    else delete perm.cantBlock;
-    if (face.cantBeBlocked === true) perm.cantBeBlocked = true;
-    else delete perm.cantBeBlocked;
-  }
+  if (perm.copyOriginal === undefined) showFace(perm, def);
 
   emit(ctx, 'transform', {
     cardId: perm.cardId,
@@ -1626,6 +1660,8 @@ function* putEntryCountersAfterCopy(
   announcedX: number,
   /** Mana from Treasures spent to cast it, which another permanent's rule may count (Kalain). */
   treasureManaSpent: number,
+  /** The same for artifact sources (Coin of Mastery). */
+  artifactManaSpent: number,
 ): GameGen<void> {
   const totals: Record<string, number> = { ...own };
   const add = (counter: string, count: number) => {
@@ -1635,6 +1671,7 @@ function* putEntryCountersAfterCopy(
     controllerId: perm.controllerId,
     sourceCardId: perm.cardId,
     treasureManaSpent,
+    artifactManaSpent,
     notYetEntered: new Set([...(ctx.enteringTogether ?? []), perm.cardId]),
   };
   const amountOf = (value: number | Value, x: number): number =>
@@ -1949,6 +1986,7 @@ export function* moveObject(
     !canBeSacrificed(ctx, obj as EnginePermanent)
   )
     return obj;
+  if (dest.transformed === true && !canEnterTransformed(ctx, obj)) return null;
   let target: MoveDestination = dest;
   if (
     obj.zone === 'stack' &&
@@ -2014,7 +2052,7 @@ export function* moveObject(
   if (from === 'battlefield')
     rememberLeavingSourceTraits(ctx, obj as EnginePermanent, target.lastKnownFacts);
 
-  if (target.zone === 'battlefield' && !target.faceDown) {
+  if (target.zone === 'battlefield' && !target.faceDown && target.transformed !== true) {
     const def = getDefByOracleId(ctx, obj.oracleId, obj.name);
     if (def.subtypes.includes('Aura')) {
       const enchant = def.spellAbility?.targets[0];
@@ -2093,11 +2131,12 @@ export function* moveObject(
     // the permanent exists, so it is never momentarily tapped-then-untapped — and because the
     // condition may be a choice ("you may pay 2 life"), it is resolved here, in the generator.
     const unlockedDoors = target.unlockedDoor === undefined ? undefined : [target.unlockedDoor];
-    const def = selectedPermanentDefinition(
+    const printed = selectedPermanentDefinition(
       getDefByOracleId(ctx, obj.oracleId, obj.name),
       target.face ?? obj.face,
       unlockedDoors,
     );
+    const def = target.transformed === true ? enteringBackFace(printed) : printed;
     const landFace =
       target.face === 'back'
         ? def.alternativeCasts?.find((alt) => alt.kind === 'mdfc')?.landFace
@@ -2123,10 +2162,11 @@ export function* moveObject(
     }
     if (target.entersTapped === true) entersTappedOverride = true;
     const incoming =
-      target.face !== 'back' && unlockedDoors === undefined
+      target.face !== 'back' && unlockedDoors === undefined && target.transformed !== true
         ? obj
         : {
             ...obj,
+            ...(target.transformed === true ? { entersTransformed: true as const } : {}),
             ...(target.face === 'back' ? { face: 'back' as const } : {}),
             ...(unlockedDoors === undefined ? {} : { unlockedDoors }),
           };
@@ -2298,6 +2338,7 @@ export function* moveObject(
         ],
         (obj as EngineCardObject).announcedX ?? 0,
         (obj as EngineCardObject).treasureManaSpentToCast ?? 0,
+        (obj as EngineCardObject).artifactManaSpentToCast ?? 0,
       );
     }
     if (copyConfigs.length > 0) {

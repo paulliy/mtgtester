@@ -33,7 +33,9 @@ export type WardCost =
   /** "Ward—Sacrifice a creature" (Vein Ripper): a permanent the payer controls. */
   | { kind: 'sacrifice'; filter: Selector; noun: string }
   /** "Ward—Discard a card" (Scavenger Regent). */
-  | { kind: 'discard' };
+  | { kind: 'discard' }
+  /** "Ward—Collect evidence 4" (Axebane Ferox, CR 701.59a). */
+  | { kind: 'evidence'; amount: number };
 
 /**
  * One component of an activation cost (CR 602.1b). A cost is a *list* of these, all paid
@@ -378,7 +380,13 @@ export type PaymentPurpose =
       spellDefinition?: import('./definition').CardDefinition;
     }
   /** Activating an ability of a permanent. */
-  | { kind: 'activateAbility'; sourceOracleId: string; aid?: ManaPaymentAid }
+  | {
+      kind: 'activateAbility';
+      sourceOracleId: string;
+      aid?: ManaPaymentAid;
+      /** The activation cost contains {X} (Nexos). */
+      xInCost?: true;
+    }
   /**
    * Anything else that charges mana — a ward tax, the companion {3}, an equip cost paid as part
    * of an activation the engine did not model as one. NO restricted mana may pay for this: an
@@ -416,6 +424,8 @@ export interface ManaRestriction {
   notFromHand?: true;
   /** "… without {X} in its mana cost" (Titans' Nest). */
   withoutXInCost?: true;
+  /** "Only on costs that contain {X}" (Nexos), a spell's or an activated ability's. */
+  withXInCost?: true;
   /** Printed text, for prompts and the event log. */
   description: string;
 }
@@ -568,6 +578,8 @@ export interface ManaEntry {
   hasteWhen?: ManaHasteGrant;
   /** This mana was produced by a permanent with the Treasure subtype. */
   fromTreasure?: true;
+  /** An artifact made this mana (Coin of Mastery). */
+  fromArtifact?: true;
   /** A snow permanent made this mana (CR 107.4h): it can pay {S}. */
   snow?: true;
   /** A creature on the battlefield made this mana (Myr Superion). */
@@ -2112,7 +2124,7 @@ export type Effect =
    * "Copy target triggered ability you control twice. You may choose new targets for the
    * copies." (Mister Fantastic, CR 707.10).
    */
-  | { op: 'copyTargetAbility'; target: EffectRef; count: number; newTargets?: true }
+  | { op: 'copyTargetAbility'; target: EffectRef; count: Value | number; newTargets?: true }
   /**
    * "Create a token that's a copy of one of them" (Twilight Diviner): the controller chooses one
    * permanent of the aggregate group that fired this trigger. One that has left the battlefield
@@ -2428,6 +2440,44 @@ export type Effect =
   | { op: 'millForCreature'; target: number; atMost: Value }
   /** "Lock or unlock a door of target Room you control" (Keys to the House). */
   | { op: 'turnRoomDoor'; target: EffectRef }
+  /**
+   * "Put target … into its owner's library just beneath the top X cards of that library" (Underdark
+   * Rift).
+   */
+  | { op: 'putBeneathLibraryTop'; target: EffectRef; above: Value }
+  /**
+   * "Put ~'s counters on that creature and attach an Equipment that was attached to ~ to that
+   * creature" (Zack Fair): what the departed source last had.
+   */
+  | { op: 'passOnCountersAndEquipment'; target: EffectRef }
+  /**
+   * "Exile … You may return that card to the battlefield under its owner's control. If you don't, at
+   * the beginning of the next end step, return that card … with a vigilance counter and a lifelink
+   * counter on it" (Gilraen).
+   */
+  | { op: 'exileThenReturnNowOrLater'; target: EffectRef; laterCounters: string[] }
+  /**
+   * "Reveal a card from your hand or the top card of your library. If you reveal a creature card
+   * this way, put it onto the battlefield" (Eladamri).
+   */
+  | { op: 'revealOneToBattlefield'; cardType: string }
+  /**
+   * "If you haven't cast a spell this turn, you may cast that card. If you do, you can't cast
+   * additional spells this turn" (Conduit of Worlds): the target card, for its mana cost.
+   */
+  | { op: 'castFromGraveyardAsOnlySpell'; target: EffectRef }
+  /** Craft (CR 702.167a): return the card its cost exiled transformed under its owner's control. */
+  | { op: 'returnCraftedSource' }
+  /**
+   * "For as long as that creature has a shadow counter on it, it's a Wraith in addition to its other
+   * types" (Minas Morgul): the effect ends for good once the counter is gone (CR 611.2b).
+   */
+  | { op: 'addSubtypeWhileCounter'; target: EffectRef; counter: string; subtype: string }
+  /**
+   * "That player puts this card from its owner's graveyard onto the battlefield under their control
+   * at the beginning of the next end step" (Endless Whispers).
+   */
+  | { op: 'giveDepartedSourceAtNextEndStep'; target: EffectRef }
   /**
    * "Put four time counters on the exiled card. If it doesn't have suspend, it gains suspend"
    * (Jhoira of the Ghitu): the card its cost exiled, while it's still that object.
@@ -2817,6 +2867,8 @@ export type Effect =
       objectIds: string[];
       tapped?: true;
       withCounter?: string;
+      /** "With a vigilance counter and a lifelink counter on it" (Gilraen). */
+      withCounters?: string[];
       /** "Those creatures gain haste until end of turn" (Legion's Initiative). */
       haste?: true;
     }
@@ -4535,6 +4587,8 @@ export type Effect =
       op: 'blinkTarget';
       target: EffectRef;
       returnUnder?: 'owner' | 'you';
+      /** "Return it to the battlefield transformed" (Conqueror's Galleon). */
+      transformed?: true;
       /** "…with a +1/+1 counter on it" (Daydream): on it as it enters (CR 614.1c). */
       withCounter?: string;
     }
@@ -4871,6 +4925,8 @@ export type Effect =
   | {
       op: 'returnDiedTriggerObject';
       returnUnder: 'owner' | 'sourceController';
+      /** "Return it to the battlefield transformed" (Golden Guardian). */
+      transformed?: true;
       tapped?: true;
       counter?: string;
       /** "It has flying and is an Angel in addition to its other types" (Valkyrie's Call). */
@@ -4922,6 +4978,8 @@ export type Effect =
       under?: 'owner';
       tapped?: true;
       attachTo?: 'triggerObject';
+      /** "Return this card to the battlefield transformed" (Journey to Eternity). */
+      transformed?: true;
     }
   /** The delayed half of the next-end-step returns: the remembered graveyard card. */
   | {
@@ -4934,6 +4992,8 @@ export type Effect =
       tapped?: true;
       /** The permanent it must enter attached to; gone or illegal, it stays put (CR 303.4i). */
       attachToObjectId?: string;
+      /** The player who puts it onto the battlefield under their control (Endless Whispers). */
+      underPlayerId?: string;
     }
   /**
    * "Return the chosen cards to the battlefield tapped" (Victimize): every graveyard card chosen
@@ -5182,6 +5242,11 @@ export interface SearchDestination {
    * card the search may find has its own kind.
    */
   filter?: Selector;
+  /**
+   * Hand only: "If an opponent controls more lands than you, you may put that card onto the
+   * battlefield tapped" (Scholar of New Horizons), decided once the card is found.
+   */
+  battlefieldTappedIf?: Condition;
 }
 
 /**
@@ -5761,6 +5826,8 @@ export interface Ability {
    * and again as the ability resolves (`bindTargetsX`).
    */
   targetsX?: Value;
+  /** "This ability can't be copied" (Gogo, Master of Mimicry). */
+  cantBeCopied?: true;
 }
 
 /**

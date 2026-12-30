@@ -107,6 +107,7 @@ import {
   FOOD,
   GOLD,
   JUNK,
+  TARMOGOYF,
   LANDER,
   MAP,
   MUTAGEN,
@@ -549,6 +550,7 @@ export const PREDEFINED_TOKENS: Record<string, TokenSpec> = {
   map: MAP,
   junk: JUNK,
   powerstone: POWERSTONE,
+  tarmogoyf: TARMOGOYF,
   vibranium: VIBRANIUM,
 };
 
@@ -1365,6 +1367,10 @@ export function parseManaSpendClause(clause: string, card: OracleCard): ManaRest
 
   if (clause === 'cast a spell from anywhere other than your hand')
     return { purposes: ['castSpell'], notFromHand: true, description };
+
+  // "Spend this mana only on costs that contain {X}" (Nexos).
+  if (clause === 'on costs that contain {x}')
+    return { purposes: ['castSpell', 'activateAbility'], withXInCost: true, description };
 
   // "cast a spell that's one or more colors without {X} in its mana cost" (Titans' Nest).
   if (clause === "cast a spell that's one or more colors without {x} in its mana cost")
@@ -4466,7 +4472,7 @@ function parseEffectSentenceUntraced(
   // creature it is attached to dying (which puts an Aura in the graveyard, CR 704.5m).
   {
     const m = s.match(
-      /^return this card (from your graveyard )?to the battlefield( attached to that creature)?( at the beginning of the next end step)?$/,
+      /^return this card (from your graveyard )?to the battlefield( attached to that creature| transformed under your control)?( at the beginning of the next end step)?$/,
     );
     if (
       m !== null &&
@@ -4482,10 +4488,49 @@ function parseEffectSentenceUntraced(
           op: 'returnDepartedSourceToBattlefield',
           ...(m[1] !== undefined ? { fromYourGraveyard: true as const } : {}),
           ...(m[3] !== undefined ? { delay: 'nextEndStep' as const } : {}),
-          ...(m[2] !== undefined ? { attachTo: 'triggerObject' as const } : {}),
+          ...(m[2] === ' attached to that creature' ? { attachTo: 'triggerObject' as const } : {}),
+          // "… transformed under your control" (Journey to Eternity).
+          ...(m[2]?.startsWith(' transformed') === true ? { transformed: true as const } : {}),
         },
       ];
   }
+  // Conqueror's Galleon.
+  if (
+    opts.selfSubject === true &&
+    s ===
+      'exile it at end of combat, then return it to the battlefield transformed under your control'
+  )
+    return [
+      {
+        op: 'registerDelayedTrigger',
+        when: 'endOfCombat',
+        expiry: 'onFire',
+        target: 'source',
+        sameObject: true,
+        ability: {
+          kind: 'triggered',
+          targets: [],
+          effects: [
+            {
+              op: 'blinkTarget',
+              target: 'triggerObject',
+              returnUnder: 'you',
+              transformed: true,
+            },
+          ],
+          description: 'Exile it, then return it to the battlefield transformed',
+        },
+      },
+    ];
+  // Endless Whispers: the card the dying creature became, given away at the next end step.
+  if (
+    opts.departedSelf === true &&
+    s ===
+      "target opponent puts this card from its owner's graveyard onto the battlefield under their control at the beginning of the next end step"
+  )
+    return [
+      { op: 'giveDepartedSourceAtNextEndStep', target: alloc('player', undefined, 'opponent') },
+    ];
   // "... return that card to the battlefield under its owner's control at the beginning of the
   // next end step" (Resurrection Orb). Only the owner's form: Marchesa's "under your control"
   // twin carries a +1/+1-counter subject her reviewed override models.

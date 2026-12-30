@@ -139,6 +139,8 @@ import {
   hasOwnRuleStatic,
   raisedToMinimum,
   spellCostAsSpent,
+  activationPurpose,
+  costsContainX,
 } from '../state/queries';
 import { spellManaValue, faceDownSpellOracleId } from '../state/objects';
 import type {
@@ -2657,10 +2659,11 @@ function priorityOptions(ctx: GameContext, player: EnginePlayerState): EngineAct
         ...paymentAidSources(ctx, player.id, paymentAidOf(activated.costs)),
       ];
       const usable = spendsSelf ? helped.filter((s) => s.cardId !== perm.cardId) : helped;
-      const allows = allowanceFor(ctx, player.id, {
-        kind: 'activateAbility',
-        sourceOracleId: perm.oracleId,
-      });
+      const allows = allowanceFor(
+        ctx,
+        player.id,
+        activationPurpose(perm.oracleId, activated.costs),
+      );
       const reduceActivation = activationCostReductionFor(
         ctx,
         player.id,
@@ -2859,10 +2862,11 @@ function priorityOptions(ctx: GameContext, player: EnginePlayerState): EngineAct
       if (activated.zone !== 'hand') continue;
       if (activated.timing === 'sorcery' && !sorcerySpeed) continue;
       if (activated.timing === 'yourTurn' && !isActive) continue;
-      const allows = allowanceFor(ctx, player.id, {
-        kind: 'activateAbility',
-        sourceOracleId: card.oracleId,
-      });
+      const allows = allowanceFor(
+        ctx,
+        player.id,
+        activationPurpose(card.oracleId, activated.costs),
+      );
       // A card being enumerated is by definition still in hand, so `discardSelf` is always
       // payable; ninjutsu's return cost needs an unblocked attacker you control. Anything else
       // has no payment branch in `apply.ts` and must not be offered.
@@ -2964,10 +2968,11 @@ function priorityOptions(ctx: GameContext, player: EnginePlayerState): EngineAct
         })
       )
         continue;
-      const allows = allowanceFor(ctx, player.id, {
-        kind: 'activateAbility',
-        sourceOracleId: card.oracleId,
-      });
+      const allows = allowanceFor(
+        ctx,
+        player.id,
+        activationPurpose(card.oracleId, activated.costs),
+      );
       const manaCost = graveyardActivationCost(ctx, card, activated);
       // Costs besides mana and exiling the card itself (Cauldron Familiar's "Sacrifice a Food")
       // are planned jointly with the mana, as a spell's are: a cost that planner can't pay is
@@ -2982,6 +2987,7 @@ function priorityOptions(ctx: GameContext, player: EnginePlayerState): EngineAct
             sourceOracleId: card.oracleId,
             sourceIsCommander: card.isCommander,
             activation: true,
+            ...(costsContainX(activated.costs) ? { xInCost: true as const } : {}),
           }) === null
         )
           continue;

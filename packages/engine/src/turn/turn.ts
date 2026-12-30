@@ -85,6 +85,8 @@ export function expireDepartedPlayerEffects(ctx: GameContext): void {
     s.attackLifeTaxes = s.attackLifeTaxes.filter((entry) => !ends(entry.expires));
   if (s.blockRestrictions !== undefined)
     s.blockRestrictions = s.blockRestrictions.filter((entry) => !ends(entry.expires));
+  if (s.noncreatureSpellBans !== undefined)
+    s.noncreatureSpellBans = s.noncreatureSpellBans.filter((entry) => !ends(entry.expires));
   s.effects = s.effects.filter((entry) => entry.expires === undefined || !ends(entry.expires));
   for (const perm of [...s.battlefield, ...(s.phasedOut ?? []).map((record) => record.permanent)]) {
     if (perm.goadedBy === undefined) continue;

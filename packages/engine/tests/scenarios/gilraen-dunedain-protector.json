@@ -1,0 +1,56 @@
+{
+  "schemaVersion": 1,
+  "card": "Gilraen, Dúnedain Protector",
+  "supportCards": [
+    {
+      "name": "Scenario Bear",
+      "typeLine": "Creature — Bear",
+      "manaCost": "{1}",
+      "oracleText": "",
+      "power": "2",
+      "toughness": "2"
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "gilraen-returns-it-later",
+      "title": "Gilraen: hope kept for later",
+      "clauses": [1],
+      "instructions": [
+        "Activate Gilraen, targeting Scenario Bear.",
+        "Choose not to return it right away, then continue to the next turn."
+      ],
+      "expectedOutcome": "Scenario Bear is back with a vigilance counter and a lifelink counter.",
+      "seats": {
+        "P1": {
+          "battlefield": ["Gilraen, Dúnedain Protector", "Scenario Bear", "Plains", "Plains"]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/^Gilraen.*: /",
+          "targets": ["Scenario Bear"]
+        },
+        {
+          "player": "P1",
+          "choose": "/next end step/"
+        }
+      ],
+      "expect": [
+        {
+          "keywords": {
+            "card": "Scenario Bear",
+            "has": ["vigilance", "lifelink"]
+          }
+        }
+      ],
+      "continue": {
+        "throughPrecombatMains": 1
+      },
+      "end": {
+        "turn": 5
+      }
+    }
+  ]
+}

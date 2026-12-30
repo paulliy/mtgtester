@@ -85,6 +85,8 @@ export interface ValueScope {
   manaSpent?: number;
   /** Mana produced by Treasure permanents that was spent to cast the entering spell. */
   treasureManaSpent?: number;
+  /** Mana from artifact sources spent to cast the entering spell (Coin of Mastery). */
+  artifactManaSpent?: number;
   /** Mana from snow permanents that was spent to cast this spell ("for each {S} spent"). */
   snowManaSpent?: number;
   /** How many colors of mana were spent to cast this spell (converge, sunburst). */
@@ -213,6 +215,7 @@ export type TriggerScope = Pick<
   | 'spellColorCount'
   | 'manaSpent'
   | 'treasureManaSpent'
+  | 'artifactManaSpent'
   | 'snowManaSpent'
   | 'colorsOfManaSpent'
   | 'eventPlayerId'
@@ -434,6 +437,8 @@ export type Value =
   | { kind: 'manaValueOfOtherSpellsCastThisTurn' }
   | { kind: 'manaSpent' }
   | { kind: 'treasureManaSpent' }
+  /** "Each mana from an artifact source spent to cast it" (Coin of Mastery). */
+  | { kind: 'artifactManaSpent' }
   /** "The amount of {S} spent to cast this spell" (Graven Lore), CR 107.4h. */
   | { kind: 'snowManaSpent' }
   /** "The number of colors of mana spent to cast this spell" (Painful Truths, Pentad Prism). */
@@ -695,6 +700,7 @@ export function isDynamicValue(value: Value): boolean {
     case 'spellManaValue':
     case 'spellColorCount':
     case 'manaSpent':
+    case 'artifactManaSpent':
     case 'treasureManaSpent':
     case 'snowManaSpent':
     case 'colorsOfManaSpent':
@@ -919,6 +925,7 @@ export function needsScope(value: Value): boolean {
     case 'spellManaValue':
     case 'spellColorCount':
     case 'manaSpent':
+    case 'artifactManaSpent':
     case 'treasureManaSpent':
     case 'snowManaSpent':
     case 'colorsOfManaSpent':
@@ -1257,6 +1264,7 @@ export function evaluateValue(ctx: GameContext, value: Value, scope?: LayerValue
     case 'spellManaValue':
     case 'spellColorCount':
     case 'manaSpent':
+    case 'artifactManaSpent':
     case 'treasureManaSpent':
     case 'snowManaSpent':
     case 'colorsOfManaSpent':

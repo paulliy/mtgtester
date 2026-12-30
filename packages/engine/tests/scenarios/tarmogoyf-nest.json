@@ -1,0 +1,61 @@
+{
+  "schemaVersion": 1,
+  "card": "Tarmogoyf Nest",
+  "supportCards": [
+    {
+      "name": "Scenario Growth",
+      "typeLine": "Sorcery",
+      "manaCost": "{1}{G}",
+      "oracleText": "You gain 3 life."
+    },
+    {
+      "name": "Scenario Golem",
+      "typeLine": "Artifact Creature — Golem",
+      "manaCost": "{4}",
+      "oracleText": "",
+      "power": "4",
+      "toughness": "4"
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "tarmogoyf-nest-hatches",
+      "title": "Tarmogoyf Nest: what’s in the graveyard",
+      "clauses": [2],
+      "instructions": ["Activate the enchanted Mountain to create a Tarmogoyf token."],
+      "expectedOutcome": "Tarmogoyf is 3/4, for the sorcery, artifact and creature cards in your graveyard.",
+      "seats": {
+        "P1": {
+          "battlefield": [
+            "Forest",
+            "Forest",
+            "Mountain",
+            {
+              "card": "Tarmogoyf Nest",
+              "attachedTo": {
+                "player": "P1",
+                "card": "Mountain"
+              }
+            }
+          ],
+          "graveyard": ["Scenario Growth", "Scenario Golem"]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/Create a Tarmogoyf token/"
+        }
+      ],
+      "expect": [
+        {
+          "stats": {
+            "card": "Tarmogoyf",
+            "power": 3,
+            "toughness": 4
+          }
+        }
+      ]
+    }
+  ]
+}
