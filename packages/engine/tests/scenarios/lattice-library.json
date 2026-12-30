@@ -1,0 +1,67 @@
+{
+  "schemaVersion": 1,
+  "card": "Lattice Library",
+  "supportCards": [
+    {
+      "name": "Scenario Surge",
+      "typeLine": "Sorcery",
+      "manaCost": "{X}{1}",
+      "oracleText": "You gain X life."
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "lattice-library-fractals",
+      "title": "Lattice Library: a Fractal for the first {X} spell",
+      "clauses": [2],
+      "instructions": [
+        "Cast Scenario Surge with X = 1, with two study counters on Lattice Library."
+      ],
+      "expectedOutcome": "P1 creates a Fractal with two +1/+1 counters.",
+      "seats": {
+        "P1": {
+          "hand": ["Scenario Surge"],
+          "battlefield": [
+            {
+              "card": "Lattice Library",
+              "counters": {
+                "study": 2
+              }
+            },
+            "Forest",
+            "Forest"
+          ]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/Cast Scenario Surge.*X ?= ?1\\b/"
+        }
+      ],
+      "expect": [
+        {
+          "zone": {
+            "player": "P1",
+            "zone": "battlefield",
+            "has": ["Fractal"]
+          }
+        },
+        {
+          "stats": {
+            "card": "Fractal",
+            "power": 2,
+            "toughness": 2,
+            "player": "P1"
+          }
+        },
+        {
+          "life": {
+            "player": "P1",
+            "equals": 41
+          }
+        }
+      ]
+    }
+  ]
+}

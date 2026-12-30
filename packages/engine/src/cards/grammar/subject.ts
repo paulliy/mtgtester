@@ -1476,8 +1476,9 @@ function parseTargetClauseUntraced(
         : { kind: 'powerAtMostSource', strict: true };
     return { ...rest, filter: rest.filter === undefined ? which : allOf(rest.filter, which) };
   }
-  // "creature you control without flying" (Salvation Swan).
-  const lacking = cleaned.match(/^(.+ you control) without ([a-z ]+)$/);
+  // "creature you control without flying" (Salvation Swan), "attacking creature without flying"
+  // (Goblin Kaboomist).
+  const lacking = cleaned.match(/^(.+ you control|attacking creature) without ([a-z ]+)$/);
   if (lacking !== null) {
     const rest = parseTargetClauseUntraced(lacking[1] as string);
     const keyword = lacking[2] as KeywordAbility;

@@ -1,0 +1,49 @@
+{
+  "schemaVersion": 1,
+  "card": "Roar of Resistance",
+  "supportCards": [
+    {
+      "name": "Scenario Bear",
+      "typeLine": "Creature — Bear",
+      "manaCost": "{1}",
+      "power": "2",
+      "toughness": "2"
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "roar-of-resistance-attacking-opponents",
+      "title": "Roar of Resistance: +2/+0 for attackers",
+      "clauses": [2],
+      "instructions": ["Attack P2 with Scenario Bear and pay {1}{R}."],
+      "expectedOutcome": "Scenario Bear gets +2/+0, so P2 loses 4 life.",
+      "continue": {
+        "throughCombat": true
+      },
+      "seats": {
+        "P1": {
+          "battlefield": ["Roar of Resistance", "Scenario Bear", "Mountain", "Mountain"]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "Declare attackers",
+          "targets": ["P2"]
+        },
+        {
+          "player": "P1",
+          "choose": "/^(Yes|Pay)/"
+        }
+      ],
+      "expect": [
+        {
+          "life": {
+            "player": "P2",
+            "equals": 36
+          }
+        }
+      ]
+    }
+  ]
+}

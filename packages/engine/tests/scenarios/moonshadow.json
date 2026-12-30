@@ -1,0 +1,51 @@
+{
+  "schemaVersion": 1,
+  "card": "Moonshadow",
+  "supportCards": [
+    {
+      "name": "Scenario Rummage",
+      "typeLine": "Sorcery",
+      "manaCost": "{1}",
+      "oracleText": "Discard a card, then draw a card."
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "moonshadow-loses-a-counter",
+      "title": "Moonshadow: a permanent card in your graveyard",
+      "clauses": [3],
+      "instructions": ["Discard Plains to Scenario Rummage, with Moonshadow on the battlefield."],
+      "expectedOutcome": "One -1/-1 counter is removed: Moonshadow has five and is a 2/2.",
+      "seats": {
+        "P1": {
+          "hand": ["Scenario Rummage", "Plains"],
+          "battlefield": ["Moonshadow", "Swamp"]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/^Cast Scenario Rummage/"
+        }
+      ],
+      "expect": [
+        {
+          "counters": {
+            "card": "Moonshadow",
+            "counter": "-1/-1",
+            "equals": 5,
+            "player": "P1"
+          }
+        },
+        {
+          "stats": {
+            "card": "Moonshadow",
+            "power": 2,
+            "toughness": 2,
+            "player": "P1"
+          }
+        }
+      ]
+    }
+  ]
+}

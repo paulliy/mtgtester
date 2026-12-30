@@ -13,9 +13,10 @@ import { cardMutants, mutate } from './operators';
 /**
  * Events one engine step may emit under a mutant before the game halts. A mutant can loop
  * forever (a once-each-turn token trigger that now retriggers on its own token); the halt makes
- * that run a crash, which is not a kill. No unmutated draft comes near it.
+ * that run a crash, which is not a kill. No unmutated draft comes near it. A tenth of the old
+ * budget: every card's kills stayed the same, and a looping mutant stops ten times sooner.
  */
-const MUTANT_STEP_WORK = 50_000;
+const MUTANT_STEP_WORK = 5_000;
 /**
  * New objects a mutant run may create. Some loops create tokens without a log entry, which the
  * step budget never sees (Mechan Assembler without "only once each turn" ran forever).
