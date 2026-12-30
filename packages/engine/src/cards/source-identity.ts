@@ -199,6 +199,16 @@ export function lastKnownCopiable(
   return copiable === undefined ? undefined : copiedStandIn(copiable);
 }
 
+/** The same for a target that was a permanent and has left the battlefield. */
+export function lastKnownTargetCopiable(
+  ctx: GameContext,
+  scope: ValueScope,
+  slot: number,
+): EnginePermanent | undefined {
+  const copiable = targetObjectFacts(ctx, scope, slot)?.copiable;
+  return copiable === undefined ? undefined : copiedStandIn(copiable);
+}
+
 /** A stand-in permanent with only the copiable fields, which only the copy readers may see. */
 export function copiedStandIn(copiable: CopiableState): EnginePermanent {
   return {

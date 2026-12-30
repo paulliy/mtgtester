@@ -1,0 +1,71 @@
+{
+  "schemaVersion": 1,
+  "card": "Coalition Relic",
+  "supportCards": [
+    {
+      "name": "Scenario Tome",
+      "typeLine": "Sorcery",
+      "manaCost": "{U}{B}",
+      "oracleText": "Draw three cards."
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "coalition-relic-charge-mana",
+      "title": "Coalition Relic: a mana of any color per counter",
+      "clauses": [3],
+      "instructions": [
+        "Start your turn with two charge counters on Coalition Relic. Add {U} and {B}, then cast Scenario Tome."
+      ],
+      "expectedOutcome": "The counters are gone, and Scenario Tome draws three cards.",
+      "turn": {
+        "player": "P4"
+      },
+      "continue": {
+        "throughPrecombatMains": 1
+      },
+      "seats": {
+        "P1": {
+          "hand": ["Scenario Tome"],
+          "battlefield": [
+            {
+              "card": "Coalition Relic",
+              "counters": {
+                "charge": 2
+              },
+              "tapped": true
+            }
+          ],
+          "libraryTop": ["Plains", "Swamp", "Forest"]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/allowed: \\{U\\}/"
+        },
+        {
+          "player": "P1",
+          "choose": "/^Cast Scenario Tome/"
+        }
+      ],
+      "expect": [
+        {
+          "counters": {
+            "card": "Coalition Relic",
+            "counter": "charge",
+            "equals": 0,
+            "player": "P1"
+          }
+        },
+        {
+          "zone": {
+            "player": "P1",
+            "zone": "hand",
+            "has": ["Plains", "Swamp", "Forest"]
+          }
+        }
+      ]
+    }
+  ]
+}

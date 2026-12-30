@@ -1,0 +1,65 @@
+{
+  "schemaVersion": 1,
+  "card": "Powerbalance",
+  "supportCards": [
+    {
+      "name": "Scenario Study",
+      "typeLine": "Instant",
+      "manaCost": "{1}",
+      "oracleText": "Draw a card."
+    },
+    {
+      "name": "Scenario Salve",
+      "typeLine": "Sorcery",
+      "manaCost": "{1}",
+      "oracleText": "You gain 3 life."
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "powerbalance-same-value",
+      "title": "Powerbalance: the same mana value",
+      "clauses": [1],
+      "instructions": [
+        "P2 casts Scenario Study. Reveal Scenario Salve, which has the same mana value."
+      ],
+      "expectedOutcome": "P1 casts Scenario Salve for free and gains 3 life.",
+      "turn": {
+        "player": "P2"
+      },
+      "seats": {
+        "P1": {
+          "battlefield": ["Powerbalance"],
+          "libraryTop": ["Scenario Salve"]
+        },
+        "P2": {
+          "hand": ["Scenario Study"],
+          "battlefield": ["Swamp"],
+          "libraryTop": ["Island"]
+        }
+      },
+      "script": [
+        {
+          "player": "P2",
+          "choose": "/^Cast Scenario Study/"
+        },
+        {
+          "player": "P1",
+          "choose": "/^(Yes|Use|Cast (?!no )|Pay|Copy|Exile|Put)/"
+        },
+        {
+          "player": "P1",
+          "choose": "/^(Yes|Use|Cast (?!no )|Pay|Copy|Exile|Put)/"
+        }
+      ],
+      "expect": [
+        {
+          "life": {
+            "player": "P1",
+            "equals": 43
+          }
+        }
+      ]
+    }
+  ]
+}

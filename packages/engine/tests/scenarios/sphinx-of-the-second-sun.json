@@ -1,0 +1,64 @@
+{
+  "schemaVersion": 1,
+  "card": "Sphinx of the Second Sun",
+  "supportCards": [
+    {
+      "name": "Scenario Curio",
+      "typeLine": "Artifact",
+      "manaCost": "{0}",
+      "oracleText": "{T}: Add {C}."
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "sphinx-of-the-second-sun-second-beginning",
+      "title": "Sphinx of the Second Sun: an additional beginning phase",
+      "clauses": [2],
+      "instructions": [
+        "Go to your postcombat main phase with Sphinx of the Second Sun and a tapped Scenario Curio."
+      ],
+      "expectedOutcome": "A second beginning phase follows: Scenario Curio untaps and P1 draws a card.",
+      "continue": {
+        "throughCombat": true,
+        "toPostcombatMain": true,
+        "toEndStep": true
+      },
+      "seats": {
+        "P1": {
+          "battlefield": [
+            "Sphinx of the Second Sun",
+            {
+              "card": "Scenario Curio",
+              "tapped": true
+            }
+          ],
+          "libraryTop": ["Island", "Plains"]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "Declare attackers",
+          "targets": ["__no_attack__"]
+        }
+      ],
+      "expect": [
+        {
+          "zone": {
+            "player": "P1",
+            "zone": "hand",
+            "has": ["Island"],
+            "lacks": ["Plains"]
+          }
+        },
+        {
+          "tapped": {
+            "card": "Scenario Curio",
+            "player": "P1",
+            "equals": false
+          }
+        }
+      ]
+    }
+  ]
+}

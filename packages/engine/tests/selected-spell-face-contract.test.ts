@@ -806,6 +806,10 @@ describe('independent selected spell face contracts', () => {
     'Ferocious Werefox // Guard Change',
     // Batch 71 reads "gain indestructible until your next turn"; tests/batch71.test.ts casts it.
     'Karvanista, Loyal Lupari // Lupari Shield',
+    // Batch 75 reads "Exile target creature card … you may cast that card" and "until your next
+    // end step"; tests/batch75.test.ts casts both faces.
+    'Questing Druid // Seek the Beast',
+    'Tlincalli Hunter // Retrieve Prey',
   ];
 
   it.each(

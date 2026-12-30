@@ -1,0 +1,57 @@
+{
+  "schemaVersion": 1,
+  "card": "Planetarium of Wan Shi Tong",
+  "supportCards": [
+    {
+      "name": "Scenario Salve",
+      "typeLine": "Sorcery",
+      "manaCost": "{1}",
+      "oracleText": "You gain 3 life."
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "planetarium-of-wan-shi-tong-after-scry",
+      "title": "Planetarium of Wan Shi Tong: casts the top card after a scry",
+      "clauses": [1, 2],
+      "instructions": ["Scry 2 with Planetarium of Wan Shi Tong and keep Scenario Salve on top."],
+      "expectedOutcome": "P1 casts Scenario Salve from the top for free and gains 3 life.",
+      "seats": {
+        "P1": {
+          "battlefield": ["Planetarium of Wan Shi Tong", "Island"],
+          "libraryTop": ["Scenario Salve", "Swamp"]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/Planetarium/"
+        },
+        {
+          "player": "P1",
+          "choose": "/top/i"
+        },
+        {
+          "player": "P1",
+          "choose": "/top/i"
+        },
+        {
+          "player": "P1",
+          "choose": "Keep the current top order"
+        },
+        {
+          "player": "P1",
+          "choose": "/^(Yes|Use|Cast (?!no )|Pay|Copy|Exile|Put)/"
+        }
+      ],
+      "expect": [
+        {
+          "life": {
+            "player": "P1",
+            "equals": 43
+          }
+        }
+      ]
+    }
+  ]
+}

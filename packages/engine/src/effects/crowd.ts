@@ -40,6 +40,7 @@ import type {
   GameContext,
 } from '../state/types';
 import { chooseCard } from './choose';
+import { offBattlefieldCandidate } from '../targets/legality';
 import { computeCharacteristics, matchesSelector } from './continuous';
 import { revealCard } from './library-reveal';
 import { drawCards, gainLife, loseLife, payManaCost, type EffectSource } from './resolve';
@@ -322,7 +323,8 @@ export function* revealCreatureForLife(ctx: GameContext, source: EffectSource): 
   const top = player.library[0];
   if (top === undefined) return;
   revealCard(ctx, player.id, top);
-  const candidate = cardZoneCandidate(ctx, top, player.id);
+  // A "*" is worked out in the library too (CR 604.3).
+  const candidate = offBattlefieldCandidate(ctx, top, player.id);
   if (!candidate.types.includes('Creature')) return;
   yield* gainLife(ctx, player, Math.max(0, candidate.toughness ?? 0));
   const lost = Math.max(0, candidate.power ?? 0);

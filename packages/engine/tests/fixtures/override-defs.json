@@ -11002,41 +11002,6 @@
     "compose": "append"
   },
   {
-    "oracleId": "3405c8a9-a8d6-4b45-9b64-94141076603b",
-    "name": "Wavebreak Hippocamp",
-    "handledLines": [
-      "Whenever you cast your first spell during each opponent's turn, draw a card."
-    ],
-    "def": {
-      "triggers": [
-        {
-          "description": "Whenever you cast your first spell during each opponent's turn, draw a card.",
-          "effects": [
-            {
-              "count": {
-                "kind": "const",
-                "n": 1
-              },
-              "op": "draw"
-            }
-          ],
-          "kind": "triggered",
-          "optional": false,
-          "targets": [],
-          "trigger": {
-            "caster": "you",
-            "condition": {
-              "kind": "notYourTurn"
-            },
-            "ordinal": 1,
-            "when": "castsSpell"
-          }
-        }
-      ]
-    },
-    "compose": "append"
-  },
-  {
     "oracleId": "3437d504-bf62-4c27-b15f-f6330182ff7e",
     "name": "The World Tree",
     "handledLines": [
@@ -31195,49 +31160,6 @@
           }
         ]
       }
-    },
-    "compose": "append"
-  },
-  {
-    "oracleId": "9ee50bae-47c4-4ae7-a82b-f2a0b366df35",
-    "name": "Nymris, Oona's Trickster",
-    "handledLines": [
-      "Whenever you cast your first spell during each opponent's turn, look at the top two cards of your library. Put one of those cards into your hand and the other into your graveyard."
-    ],
-    "def": {
-      "triggers": [
-        {
-          "description": "Whenever you cast your first spell during each opponent's turn, look at the top two cards of your library. Put one of those cards into your hand and the other into your graveyard.",
-          "effects": [
-            {
-              "count": 2,
-              "mayPut": {
-                "destination": {
-                  "zone": "hand"
-                },
-                "filter": {
-                  "kind": "allOf",
-                  "of": []
-                },
-                "required": true
-              },
-              "op": "lookAtTopN",
-              "rest": "graveyard"
-            }
-          ],
-          "kind": "triggered",
-          "optional": false,
-          "targets": [],
-          "trigger": {
-            "caster": "you",
-            "condition": {
-              "kind": "notYourTurn"
-            },
-            "ordinal": 1,
-            "when": "castsSpell"
-          }
-        }
-      ]
     },
     "compose": "append"
   },
@@ -82406,49 +82328,6 @@
     "compose": "append"
   },
   {
-    "oracleId": "oracle-nymris-oona-s-trickster",
-    "name": "Nymris, Oona's Trickster",
-    "handledLines": [
-      "Whenever you cast your first spell during each opponent's turn, look at the top two cards of your library. Put one of those cards into your hand and the other into your graveyard."
-    ],
-    "def": {
-      "triggers": [
-        {
-          "description": "Whenever you cast your first spell during each opponent's turn, look at the top two cards of your library. Put one of those cards into your hand and the other into your graveyard.",
-          "effects": [
-            {
-              "count": 2,
-              "mayPut": {
-                "destination": {
-                  "zone": "hand"
-                },
-                "filter": {
-                  "kind": "allOf",
-                  "of": []
-                },
-                "required": true
-              },
-              "op": "lookAtTopN",
-              "rest": "graveyard"
-            }
-          ],
-          "kind": "triggered",
-          "optional": false,
-          "targets": [],
-          "trigger": {
-            "caster": "you",
-            "condition": {
-              "kind": "notYourTurn"
-            },
-            "ordinal": 1,
-            "when": "castsSpell"
-          }
-        }
-      ]
-    },
-    "compose": "append"
-  },
-  {
     "oracleId": "oracle-oakhollow-village",
     "name": "Oakhollow Village",
     "handledLines": [
@@ -101540,41 +101419,6 @@
         "kind": "spell",
         "targets": []
       }
-    },
-    "compose": "append"
-  },
-  {
-    "oracleId": "oracle-wavebreak-hippocamp",
-    "name": "Wavebreak Hippocamp",
-    "handledLines": [
-      "Whenever you cast your first spell during each opponent's turn, draw a card."
-    ],
-    "def": {
-      "triggers": [
-        {
-          "description": "Whenever you cast your first spell during each opponent's turn, draw a card.",
-          "effects": [
-            {
-              "count": {
-                "kind": "const",
-                "n": 1
-              },
-              "op": "draw"
-            }
-          ],
-          "kind": "triggered",
-          "optional": false,
-          "targets": [],
-          "trigger": {
-            "caster": "you",
-            "condition": {
-              "kind": "notYourTurn"
-            },
-            "ordinal": 1,
-            "when": "castsSpell"
-          }
-        }
-      ]
     },
     "compose": "append"
   },

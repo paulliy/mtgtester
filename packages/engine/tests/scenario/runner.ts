@@ -29,10 +29,18 @@ const pool = JSON.parse(
   readFileSync(new URL('../../../server/fixtures/coverage-oracle.json', import.meta.url), 'utf8'),
 ) as OracleCard[];
 
+/** The first basic land of each name. The mutation runs look one up for every game they build. */
+const basics = new Map(
+  pool
+    .filter((card) => card.isBasicLand)
+    .reverse()
+    .map((card) => [card.name, card]),
+);
+
 /** Pinned cards by name, then the committed pool for basics. Throws on a name neither holds. */
 export function resolveScenarioCard(name: string): OracleCard {
   if (pinStore.has(name)) return pinStore.get(name);
-  const basic = pool.find((card) => card.name === name && card.isBasicLand);
+  const basic = basics.get(name);
   if (basic !== undefined) return basic;
   throw new Error(
     `"${name}" is neither pinned nor a basic land; pin it with bun run pin-store add`,

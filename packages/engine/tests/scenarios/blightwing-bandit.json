@@ -1,0 +1,60 @@
+{
+  "schemaVersion": 1,
+  "card": "Blightwing Bandit",
+  "supportCards": [
+    {
+      "name": "Scenario Study",
+      "typeLine": "Instant",
+      "manaCost": "{1}",
+      "oracleText": "Draw a card."
+    },
+    {
+      "name": "Scenario Mend",
+      "typeLine": "Instant",
+      "manaCost": "{1}",
+      "oracleText": "You gain 1 life."
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "blightwing-bandit-on-their-turn",
+      "title": "Blightwing Bandit: the first spell on their turn",
+      "clauses": [2],
+      "instructions": [
+        "On P2's turn, cast Scenario Study. Exile Scenario Mend from the top of P2's library, then cast it."
+      ],
+      "expectedOutcome": "P1 gains 1 life.",
+      "turn": {
+        "player": "P2"
+      },
+      "seats": {
+        "P1": {
+          "hand": ["Scenario Study"],
+          "battlefield": ["Blightwing Bandit", "Swamp", "Swamp"],
+          "libraryTop": ["Island"]
+        },
+        "P2": {
+          "libraryTop": ["Scenario Mend"]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/^Cast Scenario Study/"
+        },
+        {
+          "player": "P1",
+          "choose": "/^Cast Scenario Mend/"
+        }
+      ],
+      "expect": [
+        {
+          "life": {
+            "player": "P1",
+            "equals": 41
+          }
+        }
+      ]
+    }
+  ]
+}

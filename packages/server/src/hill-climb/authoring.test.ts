@@ -85,5 +85,7 @@ describe('hill-climb gate: authoring metrics against the committed baseline', ()
     const comparison = compareReports(quick, current);
     expect(comparison.failures).toEqual([]);
     expect(comparison.rows.filter((row) => row.id.startsWith('authoring.'))).toHaveLength(6);
-  }, 120_000);
+    // One game per mutant of every card with a scenario file (1,575 cards and growing): about 100
+    // seconds on a fast machine, and a full-suite worker shares its CPU.
+  }, 300_000);
 });

@@ -1,0 +1,94 @@
+{
+  "schemaVersion": 1,
+  "card": "Vastwood Hydra",
+  "supportCards": [
+    {
+      "name": "Scenario Doom",
+      "typeLine": "Instant",
+      "manaCost": "{1}",
+      "oracleText": "Destroy target creature."
+    },
+    {
+      "name": "Scenario Bear",
+      "typeLine": "Creature — Bear",
+      "manaCost": "{G}",
+      "power": "2",
+      "toughness": "2"
+    },
+    {
+      "name": "Scenario Ogre",
+      "typeLine": "Creature — Ogre",
+      "manaCost": "{2}{R}",
+      "power": "3",
+      "toughness": "3"
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "vastwood-hydra-distribute",
+      "title": "Vastwood Hydra: distribute its counters",
+      "clauses": [2],
+      "instructions": [
+        "Cast Scenario Doom on Vastwood Hydra, which has three +1/+1 counters. Put two on Scenario Bear and one on Scenario Ogre."
+      ],
+      "expectedOutcome": "Scenario Bear is 4/4 and Scenario Ogre is 4/4.",
+      "seats": {
+        "P1": {
+          "hand": ["Scenario Doom"],
+          "battlefield": [
+            {
+              "card": "Vastwood Hydra",
+              "counters": {
+                "+1/+1": 3
+              }
+            },
+            "Scenario Bear",
+            "Scenario Ogre",
+            "Swamp"
+          ]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/^Cast Scenario Doom/",
+          "targets": ["Vastwood Hydra"]
+        },
+        {
+          "player": "P1",
+          "choose": "/^(Yes|Use|Cast|Pay|Copy|Exile|Put|Add|Do)/"
+        },
+        {
+          "player": "P1",
+          "choose": "/Scenario Bear/"
+        },
+        {
+          "player": "P1",
+          "choose": "/Scenario Bear/"
+        },
+        {
+          "player": "P1",
+          "choose": "/Scenario Ogre/"
+        }
+      ],
+      "expect": [
+        {
+          "stats": {
+            "card": "Scenario Bear",
+            "power": 4,
+            "toughness": 4,
+            "player": "P1"
+          }
+        },
+        {
+          "stats": {
+            "card": "Scenario Ogre",
+            "power": 4,
+            "toughness": 4,
+            "player": "P1"
+          }
+        }
+      ]
+    }
+  ]
+}

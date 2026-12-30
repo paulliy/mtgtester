@@ -1,0 +1,51 @@
+{
+  "schemaVersion": 1,
+  "card": "Descendants' Path",
+  "supportCards": [
+    {
+      "name": "Scenario Bear",
+      "typeLine": "Creature — Bear",
+      "manaCost": "{G}",
+      "power": "2",
+      "toughness": "2"
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "descendants-path-shared-type",
+      "title": "Descendants' Path: a creature sharing a type",
+      "clauses": [1],
+      "instructions": [
+        "Start your turn with Scenario Bear in play and another on top of your library."
+      ],
+      "expectedOutcome": "P1 casts the second Scenario Bear for free.",
+      "turn": {
+        "player": "P4"
+      },
+      "continue": {
+        "throughPrecombatMains": 1
+      },
+      "seats": {
+        "P1": {
+          "battlefield": ["Descendants' Path", "Scenario Bear"],
+          "libraryTop": ["Scenario Bear", "Island"]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/^(Yes|Use|Cast (?!no )|Pay|Copy|Exile|Put)/"
+        }
+      ],
+      "expect": [
+        {
+          "zone": {
+            "player": "P1",
+            "zone": "battlefield",
+            "has": ["Scenario Bear", "Scenario Bear"]
+          }
+        }
+      ]
+    }
+  ]
+}

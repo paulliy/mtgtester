@@ -236,8 +236,8 @@
       }
     },
     {
-      "id": "host-of-the-hereafter",
-      "name": "Host of the Hereafter",
+      "id": "scuzzback-scrounger",
+      "name": "Scuzzback Scrounger",
       "expected": "same",
       "origin": "pilot chunk audit: correct",
       "def": {
@@ -245,125 +245,227 @@
           {
             "kind": "triggered",
             "trigger": {
-              "when": "dies",
-              "subject": {
-                "kind": "permanent",
-                "selector": {
-                  "kind": "anyOf",
-                  "of": [
-                    {
-                      "kind": "self"
-                    },
-                    {
-                      "kind": "allOf",
-                      "of": [
-                        {
-                          "kind": "other"
-                        },
-                        {
-                          "kind": "controller",
-                          "who": "you"
-                        },
-                        {
-                          "kind": "type",
-                          "value": "Creature"
-                        }
-                      ]
-                    }
-                  ]
-                }
-              },
-              "condition": {
-                "kind": "triggerObjectMatches",
-                "selector": {
-                  "kind": "hasAnyCounter"
-                }
-              }
+              "when": "precombatMain",
+              "player": "you"
             },
-            "optional": false,
-            "targets": [
-              {
-                "kind": "creature",
-                "count": {
-                  "min": 0,
-                  "max": 1
-                },
-                "controller": "you"
-              }
-            ],
+            "optional": true,
+            "targets": [],
             "effects": [
               {
-                "op": "transferCountersFromTriggerObjectToChosenCreatures",
-                "targetSlot": 0
+                "op": "conditionalEffect",
+                "condition": {
+                  "kind": "countPermanents",
+                  "selector": {
+                    "kind": "allOf",
+                    "of": [
+                      {
+                        "kind": "type",
+                        "value": "Creature"
+                      },
+                      {
+                        "kind": "controller",
+                        "who": "you"
+                      }
+                    ]
+                  },
+                  "scope": "you",
+                  "cmp": ">=",
+                  "n": 1
+                },
+                "then": [
+                  {
+                    "op": "createToken",
+                    "spec": {
+                      "name": "Treasure",
+                      "typeLine": "Artifact — Treasure",
+                      "types": ["Artifact"],
+                      "subtypes": ["Treasure"],
+                      "colors": [],
+                      "power": null,
+                      "toughness": null,
+                      "manaAbilities": [
+                        {
+                          "units": [["W", "U", "B", "R", "G"]],
+                          "costs": [
+                            {
+                              "kind": "tap"
+                            },
+                            {
+                              "kind": "sacrificeSelf"
+                            }
+                          ]
+                        }
+                      ]
+                    },
+                    "count": {
+                      "kind": "const",
+                      "n": 1
+                    }
+                  }
+                ],
+                "else": []
+              },
+              {
+                "op": "putCountersOnCreatureOfChoice",
+                "counter": "-1/-1",
+                "count": 1
               }
             ],
-            "description": "Whenever this creature or another creature you control dies, if it had counters on it, put its counters on up to one target creature you control."
+            "description": "At the beginning of your first main phase, you may blight 1. If you do, create a Treasure token."
           }
         ]
       }
     },
     {
-      "id": "host-of-the-hereafter~widen-target-n-to-its-kind-drop-controller-",
-      "name": "Host of the Hereafter",
+      "id": "scuzzback-scrounger~flip-optional-to-false",
+      "name": "Scuzzback Scrounger",
       "expected": "different",
-      "origin": "broken variant of the pilot chunk audit's correct patch: triggers[0]: widen target 0 to its kind (drop controller)",
+      "origin": "broken variant of the pilot chunk audit's correct patch: triggers[0]: flip optional to false",
       "def": {
         "triggers": [
           {
             "kind": "triggered",
             "trigger": {
-              "when": "dies",
+              "when": "precombatMain",
+              "player": "you"
+            },
+            "targets": [],
+            "effects": [
+              {
+                "op": "conditionalEffect",
+                "condition": {
+                  "kind": "countPermanents",
+                  "selector": {
+                    "kind": "allOf",
+                    "of": [
+                      {
+                        "kind": "type",
+                        "value": "Creature"
+                      },
+                      {
+                        "kind": "controller",
+                        "who": "you"
+                      }
+                    ]
+                  },
+                  "scope": "you",
+                  "cmp": ">=",
+                  "n": 1
+                },
+                "then": [
+                  {
+                    "op": "createToken",
+                    "spec": {
+                      "name": "Treasure",
+                      "typeLine": "Artifact — Treasure",
+                      "types": ["Artifact"],
+                      "subtypes": ["Treasure"],
+                      "colors": [],
+                      "power": null,
+                      "toughness": null,
+                      "manaAbilities": [
+                        {
+                          "units": [["W", "U", "B", "R", "G"]],
+                          "costs": [
+                            {
+                              "kind": "tap"
+                            },
+                            {
+                              "kind": "sacrificeSelf"
+                            }
+                          ]
+                        }
+                      ]
+                    },
+                    "count": {
+                      "kind": "const",
+                      "n": 1
+                    }
+                  }
+                ],
+                "else": []
+              },
+              {
+                "op": "putCountersOnCreatureOfChoice",
+                "counter": "-1/-1",
+                "count": 1
+              }
+            ],
+            "description": "At the beginning of your first main phase, you may blight 1. If you do, create a Treasure token."
+          }
+        ]
+      }
+    },
+    {
+      "id": "dream-thief-s-bandana",
+      "name": "Dream-Thief's Bandana",
+      "expected": "same",
+      "origin": "pilot chunk audit: correct",
+      "def": {
+        "triggers": [
+          {
+            "kind": "triggered",
+            "trigger": {
+              "when": "dealsCombatDamageToPlayer",
               "subject": {
                 "kind": "permanent",
                 "selector": {
-                  "kind": "anyOf",
-                  "of": [
-                    {
-                      "kind": "self"
-                    },
-                    {
-                      "kind": "allOf",
-                      "of": [
-                        {
-                          "kind": "other"
-                        },
-                        {
-                          "kind": "controller",
-                          "who": "you"
-                        },
-                        {
-                          "kind": "type",
-                          "value": "Creature"
-                        }
-                      ]
-                    }
-                  ]
-                }
-              },
-              "condition": {
-                "kind": "triggerObjectMatches",
-                "selector": {
-                  "kind": "hasAnyCounter"
+                  "kind": "attachedToSource"
                 }
               }
             },
             "optional": false,
-            "targets": [
-              {
-                "kind": "creature",
-                "count": {
-                  "min": 0,
-                  "max": 1
-                }
-              }
-            ],
+            "targets": [],
             "effects": [
               {
-                "op": "transferCountersFromTriggerObjectToChosenCreatures",
-                "targetSlot": 0
+                "op": "exileFaceDownPlayable",
+                "library": "eventPlayer",
+                "from": {
+                  "look": 1,
+                  "rest": "bottomRandom"
+                },
+                "castOnly": false,
+                "anyType": true
               }
             ],
-            "description": "Whenever this creature or another creature you control dies, if it had counters on it, put its counters on up to one target creature you control."
+            "description": "Whenever equipped creature deals combat damage to a player, look at the top card of their library, then exile it face down. For as long as it remains exiled, you may play it, and mana of any type can be spent to cast that spell."
+          }
+        ]
+      }
+    },
+    {
+      "id": "dream-thief-s-bandana~flip-optional-to-true",
+      "name": "Dream-Thief's Bandana",
+      "expected": "different",
+      "origin": "broken variant of the pilot chunk audit's correct patch: triggers[0]: flip optional to true",
+      "def": {
+        "triggers": [
+          {
+            "kind": "triggered",
+            "trigger": {
+              "when": "dealsCombatDamageToPlayer",
+              "subject": {
+                "kind": "permanent",
+                "selector": {
+                  "kind": "attachedToSource"
+                }
+              }
+            },
+            "optional": true,
+            "targets": [],
+            "effects": [
+              {
+                "op": "exileFaceDownPlayable",
+                "library": "eventPlayer",
+                "from": {
+                  "look": 1,
+                  "rest": "bottomRandom"
+                },
+                "castOnly": false,
+                "anyType": true
+              }
+            ],
+            "description": "Whenever equipped creature deals combat damage to a player, look at the top card of their library, then exile it face down. For as long as it remains exiled, you may play it, and mana of any type can be spent to cast that spell."
           }
         ]
       }
@@ -419,10 +521,10 @@
       }
     },
     {
-      "id": "gatewatch-beacon~flip-optional-to-false",
+      "id": "gatewatch-beacon~drop-trigger-condition",
       "name": "Gatewatch Beacon",
       "expected": "different",
-      "origin": "broken variant of the pilot chunk audit's correct patch: triggers[0]: flip optional to false",
+      "origin": "broken variant of the pilot chunk audit's correct patch: triggers[0]: drop trigger condition",
       "def": {
         "triggers": [
           {
@@ -444,14 +546,9 @@
                     }
                   ]
                 }
-              },
-              "condition": {
-                "kind": "sourceHasCounters",
-                "counter": "loyalty",
-                "cmp": ">=",
-                "n": 1
               }
             },
+            "optional": true,
             "targets": [],
             "effects": [
               {
@@ -537,10 +634,10 @@
       }
     },
     {
-      "id": "prompto-argentum~flip-optional-to-true",
+      "id": "prompto-argentum~const-n-n",
       "name": "Prompto Argentum",
       "expected": "different",
-      "origin": "broken variant of the pilot chunk audit's correct patch: triggers[0]: flip optional to true",
+      "origin": "broken variant of the pilot chunk audit's correct patch: triggers[0].trigger.condition.right: const 4 + 1",
       "def": {
         "triggers": [
           {
@@ -563,11 +660,11 @@
                 "cmp": ">=",
                 "right": {
                   "kind": "const",
-                  "n": 4
+                  "n": 5
                 }
               }
             },
-            "optional": true,
+            "optional": false,
             "targets": [],
             "effects": [
               {
@@ -720,7 +817,7 @@
       "id": "goblin-kaboomist~const-n-n",
       "name": "Goblin Kaboomist",
       "expected": "different",
-      "origin": "broken variant of the pilot chunk audit's correct patch: triggers[0].effects[0].count: const 1 + 1",
+      "origin": "broken variant of the pilot chunk audit's correct patch: triggers[0].effects[0].count: const 1 - 1",
       "def": {
         "triggers": [
           {
@@ -736,7 +833,7 @@
                 "op": "createToken",
                 "count": {
                   "kind": "const",
-                  "n": 2
+                  "n": 0
                 },
                 "spec": {
                   "name": "Land Mine",
@@ -869,10 +966,10 @@
       }
     },
     {
-      "id": "vincent-vengeful-atoner~drop-trigger-condition",
+      "id": "vincent-vengeful-atoner~drop-effect-n",
       "name": "Vincent, Vengeful Atoner",
       "expected": "different",
-      "origin": "broken variant of the pilot chunk audit's correct patch: triggers[0]: drop trigger condition",
+      "origin": "broken variant of the pilot chunk audit's correct patch: triggers[0]: drop effect 0",
       "def": {
         "triggers": [
           {
@@ -881,18 +978,22 @@
               "when": "dealsCombatDamageToPlayer",
               "subject": {
                 "kind": "self"
+              },
+              "condition": {
+                "kind": "compareValues",
+                "left": {
+                  "kind": "powerOfSource"
+                },
+                "cmp": ">=",
+                "right": {
+                  "kind": "const",
+                  "n": 7
+                }
               }
             },
             "optional": false,
             "targets": [],
-            "effects": [
-              {
-                "op": "damageEachOtherOpponent",
-                "amount": {
-                  "kind": "damageDealt"
-                }
-              }
-            ],
+            "effects": [],
             "description": "Chaos — Whenever Vincent deals combat damage to an opponent, it deals that much damage to each other opponent if Vincent's power is 7 or greater."
           }
         ]
@@ -1236,7 +1337,7 @@
       "id": "bello-bard-of-the-brambles~const-n-n",
       "name": "Bello, Bard of the Brambles",
       "expected": "different",
-      "origin": "broken variant of the pilot chunk audit's correct patch: staticEffects[1].op.power: const 4 - 1",
+      "origin": "broken variant of the pilot chunk audit's correct patch: staticEffects[1].op.power: const 4 + 1",
       "def": {
         "staticEffects": [
           {
@@ -1355,7 +1456,7 @@
               "sublayer": "b",
               "power": {
                 "kind": "const",
-                "n": 3
+                "n": 5
               },
               "toughness": {
                 "kind": "const",
@@ -1594,10 +1695,10 @@
       }
     },
     {
-      "id": "aether-membrane~drop-effect-n",
+      "id": "aether-membrane~flip-optional-to-true",
       "name": "Aether Membrane",
       "expected": "different",
-      "origin": "broken variant of the pilot chunk audit's correct patch: triggers[0]: drop effect 0",
+      "origin": "broken variant of the pilot chunk audit's correct patch: triggers[0]: flip optional to true",
       "def": {
         "triggers": [
           {
@@ -1608,9 +1709,13 @@
                 "kind": "self"
               }
             },
-            "optional": false,
+            "optional": true,
             "targets": [],
-            "effects": [],
+            "effects": [
+              {
+                "op": "returnBlockedCreatureAtEndOfCombat"
+              }
+            ],
             "description": "Whenever this creature blocks a creature, return that creature to its owner's hand at end of combat."
           }
         ]
@@ -1863,10 +1968,10 @@
       }
     },
     {
-      "id": "dragon-egg~flip-optional-to-true",
+      "id": "dragon-egg~const-n-n",
       "name": "Dragon Egg",
       "expected": "different",
-      "origin": "broken variant of the pilot chunk audit's correct patch: triggers[0]: flip optional to true",
+      "origin": "broken variant of the pilot chunk audit's correct patch: triggers[0].effects[0].count: const 1 - 1",
       "def": {
         "triggers": [
           {
@@ -1877,7 +1982,7 @@
                 "kind": "self"
               }
             },
-            "optional": true,
+            "optional": false,
             "targets": [],
             "effects": [
               {
@@ -1930,7 +2035,7 @@
                 },
                 "count": {
                   "kind": "const",
-                  "n": 1
+                  "n": 0
                 }
               }
             ],
@@ -2123,94 +2228,6 @@
               }
             ],
             "description": "Share Intelligence — Whenever Sergeant John Benton deals combat damage to a player, you and that player each draw that many cards."
-          }
-        ]
-      }
-    },
-    {
-      "id": "curator-s-ward",
-      "name": "Curator's Ward",
-      "expected": "same",
-      "origin": "pilot chunk audit: correct",
-      "def": {
-        "triggers": [
-          {
-            "kind": "triggered",
-            "trigger": {
-              "when": "leavesBattlefield",
-              "subject": {
-                "kind": "permanent",
-                "selector": {
-                  "kind": "attachedToSource"
-                }
-              },
-              "condition": {
-                "kind": "triggerObjectMatches",
-                "selector": {
-                  "kind": "anyOf",
-                  "of": [
-                    {
-                      "kind": "type",
-                      "value": "Artifact"
-                    },
-                    {
-                      "kind": "supertype",
-                      "value": "Legendary"
-                    },
-                    {
-                      "kind": "subtype",
-                      "value": "Saga"
-                    }
-                  ]
-                }
-              }
-            },
-            "optional": false,
-            "targets": [],
-            "effects": [
-              {
-                "op": "draw",
-                "count": {
-                  "kind": "const",
-                  "n": 2
-                }
-              }
-            ],
-            "description": "When enchanted permanent leaves the battlefield, if it was historic, draw two cards."
-          }
-        ]
-      }
-    },
-    {
-      "id": "curator-s-ward~drop-trigger-condition",
-      "name": "Curator's Ward",
-      "expected": "different",
-      "origin": "broken variant of the pilot chunk audit's correct patch: triggers[0]: drop trigger condition",
-      "def": {
-        "triggers": [
-          {
-            "kind": "triggered",
-            "trigger": {
-              "when": "leavesBattlefield",
-              "subject": {
-                "kind": "permanent",
-                "selector": {
-                  "kind": "attachedToSource"
-                }
-              }
-            },
-            "optional": false,
-            "targets": [],
-            "effects": [
-              {
-                "op": "draw",
-                "count": {
-                  "kind": "const",
-                  "n": 2
-                }
-              }
-            ],
-            "description": "When enchanted permanent leaves the battlefield, if it was historic, draw two cards."
           }
         ]
       }

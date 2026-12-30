@@ -90,6 +90,7 @@ export type CountSlotAllocator = (
     | 'totalPowerAtMost'
     | 'differentNames'
     | 'equalToughness'
+    | 'graveyardOwnerScope'
   >,
 ) => number;
 
@@ -891,7 +892,11 @@ function parseMassSubjectUntraced(phrase: string, card: OracleCard): Selector | 
  * "permanent card" means "any of the six permanent card types", not a single `ofType`.
  */
 /** CR 700.6: artifacts, legendaries and Sagas. */
-const HISTORIC: Selector = anyOf(ofType('Artifact'), ofSupertype('Legendary'), ofSubtype('Saga'));
+export const HISTORIC: Selector = anyOf(
+  ofType('Artifact'),
+  ofSupertype('Legendary'),
+  ofSubtype('Saga'),
+);
 
 /**
  * "… with mana value X [or less]", where X is what the ability's own cost announced. The activated

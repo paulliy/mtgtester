@@ -463,12 +463,23 @@ function parseCounterGroup(s: string, card: OracleCard): Effect[] | null {
       ];
 }
 
-/** "Create a Clue token, a Food token, and a Treasure token" (Fae Offering). */
+/**
+ * "Create a Clue token, a Food token, and a Treasure token" (Fae Offering), "create a 3/3 colorless
+ * Phyrexian Wurm artifact creature token with deathtouch and a … token with lifelink" (Wurmcoil
+ * Engine): different tokens in one creation event.
+ */
 function parseTokenList(s: string, sentence: Sentence): Effect[] | null {
-  const m = s.match(/^create (an? \w+ token(?:, an? \w+ token)+), and (an? \w+ token)$/);
-  if (m === null) return null;
+  if (!s.startsWith('create ') || /["']|\bcop(?:y|ies)\b/.test(s)) return null;
+  const items = s
+    .slice('create '.length)
+    .split(/(?:, and|,| and) (?=(?:an?|x|two|three|four) [^,]+? tokens?\b)/);
+  if (
+    items.length < 2 ||
+    !items.every((item) => /^(?:an?|x|two|three|four) .* tokens?\b/.test(item))
+  )
+    return null;
   const made: Extract<Effect, { op: 'createToken' }>[] = [];
-  for (const item of [...(m[1] as string).split(', '), m[2] as string]) {
+  for (const item of items) {
     const [one, ...more] = sentence(`create ${item}`) ?? [];
     if (one?.op !== 'createToken' || more.length > 0) return null;
     if (one.tapped === true || one.powerOverride !== undefined) return null;

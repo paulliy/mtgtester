@@ -1397,16 +1397,25 @@ function addEffect(
       const n = amountOf(e['count'] as Value);
       if (n === null || n === 0) return 'tokens of a non-constant count';
       const spec = e['spec'] as { name: string };
-      draft.expect.push({
-        event: { type: 'tokenCreated', payload: escapeRegex(`"${spec.name}`), count: n },
-      });
-      draft.expect.push({
-        zone: { player: 'P1', zone: 'battlefield', has: Array<string>(n).fill(spec.name) },
-      });
-      if (n === 1) draft.createdToken = spec.name;
-      if (e['tapped'] === true)
-        draft.outcome.push(`P1 creates ${n} tapped ${spec.name} token${n === 1 ? '' : 's'}`);
-      else draft.outcome.push(`P1 creates ${n} ${spec.name} token${n === 1 ? '' : 's'}`);
+      // Tokens the same instruction makes beside these (Wurmcoil Engine's second Wurm).
+      const made = new Map([[spec.name, n]]);
+      for (const other of (e['together'] ?? []) as { spec: { name: string }; count: Value }[]) {
+        const more = amountOf(other.count);
+        if (more === null || more === 0) return 'tokens of a non-constant count';
+        made.set(other.spec.name, (made.get(other.spec.name) ?? 0) + more);
+      }
+      for (const [name, total] of made) {
+        draft.expect.push({
+          event: { type: 'tokenCreated', payload: escapeRegex(`"${name}`), count: total },
+        });
+        draft.expect.push({
+          zone: { player: 'P1', zone: 'battlefield', has: Array<string>(total).fill(name) },
+        });
+        draft.outcome.push(
+          `P1 creates ${total} ${e['tapped'] === true ? 'tapped ' : ''}${name} token${total === 1 ? '' : 's'}`,
+        );
+      }
+      if (n === 1 && made.size === 1 && made.get(spec.name) === 1) draft.createdToken = spec.name;
       return null;
     }
     case 'createTokenForPlayer': {
