@@ -62,7 +62,7 @@ import {
   subtractGeneric,
   totalPips,
 } from '../mana/cost';
-import { orderByKeepValue } from '../mana/tap-preference';
+import { orderByKeepValue, spentLast } from '../mana/tap-preference';
 import type {
   DamageKeyword,
   EngineCardObject,
@@ -1866,10 +1866,13 @@ function manaSources(
   const preferred =
     order === 'board'
       ? sources
-      : orderByKeepValue(
-          sources,
+      : spentLast(
+          orderByKeepValue(
+            sources,
+            (cardId) => tierByCard.get(cardId) ?? 0,
+            () => otherManaDemand(ctx, playerId),
+          ),
           (cardId) => tierByCard.get(cardId) ?? 0,
-          () => otherManaDemand(ctx, playerId),
         );
   const boardSources = preferred.flatMap((source) => {
     if (source.costs.every((cost) => ['tap', 'mana', 'exertSelf'].includes(cost.kind)))
