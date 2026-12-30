@@ -1008,6 +1008,35 @@ describe('a counted amount', () => {
     },
   );
 
+  it('stateful-planner-weather-maker — counters a source removes from itself keep the bound (random deck 3826)', () => {
+    const maker = () =>
+      artifact(
+        'Weather Maker',
+        '{T}: Add one mana of any color.\n{T}, Remove two charge counters from this artifact: Add {C}{C}.',
+      );
+    const treasures = (count: number, counters: number) =>
+      board((c) => {
+        const perm = spawn(c, 'P1', maker());
+        if (counters > 0) perm.counters = { charge: counters };
+        for (let i = 0; i < count; i++) spawn(c, 'P1', treasure());
+      });
+    const before = engineWork();
+    expect(search(treasures(4, 0), parseManaCost('{6}').cost!, true)).toEqual({ plan: null });
+    expect(engineWorkSince(before).manaPlannerStates).toBeLessThan(20);
+    // Both searches agree on small boards, with and without the counters to spend.
+    for (const counters of [0, 1, 2, 4])
+      for (const cost of ['{2}{U}', '{3}', '{4}', '{5}', '{2}{U}{B}']) {
+        const [now, was] = [true, false].map((current) =>
+          search(treasures(2, counters), parseManaCost(cost).cost!, current),
+        );
+        expect([counters, cost, 'plan' in now! && now.plan !== null]).toEqual([
+          counters,
+          cost,
+          'plan' in was! && was.plan !== null,
+        ]);
+      }
+  }, 30_000);
+
   const refractor = () =>
     artifact(
       'Energy Refractor',

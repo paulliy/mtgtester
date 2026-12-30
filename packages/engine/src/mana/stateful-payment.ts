@@ -666,7 +666,7 @@ export function searchPayment(
   const nothingLeaves = !ownAbilities.some((ability) =>
     ability.costs?.some((cost) => cost.kind === 'sacrificeSelf' || cost.kind === 'sacrificeOther'),
   );
-  const needsTap = (ability: ManaAbilitySpec): boolean =>
+  const needsTap = (ability: Pick<ManaAbilitySpec, 'costs'>): boolean =>
     ability.costs === undefined || ability.costs.some((cost) => cost.kind === 'tap');
   const readsOwnCounters = (amount: ManaAbilitySpec['amount']): boolean =>
     amount !== undefined &&
@@ -821,8 +821,31 @@ export function searchPayment(
   // (`energyAvailable` is in `PAYMENT_STATE_KINDS`, so no gate or static in play reads it), and a
   // source the payer cannot afford now is not listed and stays unaffordable; counting it would
   // only overestimate.
+  // "{T}, Remove two charge counters from this: Add {C}{C}" (Weather Maker): the counters leave the
+  // permanent that has just tapped and none come back (a rider that puts one is not inert beside a
+  // cost that removes it), so an ability short of counters now stays short. It is fixed while
+  // nothing else reads that counter; a cost with no {T} (Gemstone Array) repeats and is refused by
+  // `needsActivation`. Without this one Weather Maker dropped the bound, and an unpayable {6} from
+  // five mana took 35 seconds (random deck 3826).
+  const removesOnlyItsOwn = (counter: string): boolean =>
+    premise &&
+    counterIsInert(
+      counter,
+      definitionsInPlay(ctx),
+      ownAbilities.map(({ costs, ...ability }) => ({
+        ...ability,
+        ...(costs === undefined
+          ? {}
+          : {
+              costs: costs.filter((c) => !(c.kind === 'removeCounters' && needsTap({ costs }))),
+            }),
+      })),
+    );
   const keepsCapacity = (cost: AbilityCost): boolean =>
     cost.kind === 'tap' ||
+    (cost.kind === 'removeCounters' &&
+      typeof cost.count === 'number' &&
+      removesOnlyItsOwn(cost.counter)) ||
     cost.kind === 'mana' ||
     // Exerting only changes the next untap step, which no payment reaches.
     cost.kind === 'exertSelf' ||
