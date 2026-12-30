@@ -1,0 +1,133 @@
+{
+  "schemaVersion": 1,
+  "card": "Aminatou, Veil Piercer",
+  "supportCards": [
+    {
+      "name": "Scenario Insight",
+      "typeLine": "Sorcery",
+      "manaCost": "{U}",
+      "oracleText": "Draw a card."
+    },
+    {
+      "name": "Scenario Banner",
+      "typeLine": "Enchantment",
+      "manaCost": "{4}{W}",
+      "oracleText": "Creatures you control get +1/+1."
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "aminatou-miracle",
+      "title": "Aminatou: an enchantment for {W}",
+      "clauses": [
+        2
+      ],
+      "instructions": [
+        "Cast Scenario Insight, and cast the Scenario Banner you draw for its miracle cost."
+      ],
+      "expectedOutcome": "Scenario Banner is on the battlefield, so Aminatou is 3/5.",
+      "seats": {
+        "P1": {
+          "hand": [
+            "Scenario Insight"
+          ],
+          "battlefield": [
+            "Aminatou, Veil Piercer",
+            "Island",
+            "Plains"
+          ],
+          "libraryTop": [
+            "Scenario Banner"
+          ]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/^Cast Scenario Insight/"
+        },
+        {
+          "player": "P1",
+          "choose": "/Reveal/"
+        },
+        {
+          "player": "P1",
+          "choose": "/^Cast Scenario Banner/"
+        }
+      ],
+      "expect": [
+        {
+          "zone": {
+            "player": "P1",
+            "zone": "battlefield",
+            "has": [
+              "Scenario Banner"
+            ]
+          }
+        },
+        {
+          "stats": {
+            "card": "Aminatou, Veil Piercer",
+            "power": 3,
+            "toughness": 5
+          }
+        }
+      ]
+    },
+    {
+      "id": "aminatou-surveil",
+      "title": "Aminatou: look ahead",
+      "clauses": [
+        1
+      ],
+      "instructions": [
+        "On your next upkeep, put Island into your graveyard and keep Swamp on top."
+      ],
+      "expectedOutcome": "Island is in your graveyard, and Swamp is still in your library.",
+      "seats": {
+        "P1": {
+          "battlefield": [
+            "Aminatou, Veil Piercer"
+          ],
+          "libraryTop": [
+            "Island",
+            "Swamp"
+          ]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/^Put Island/"
+        },
+        {
+          "player": "P1",
+          "choose": "/^Keep Swamp/"
+        }
+      ],
+      "expect": [
+        {
+          "zone": {
+            "player": "P1",
+            "zone": "graveyard",
+            "has": [
+              "Island"
+            ]
+          }
+        },
+        {
+          "zone": {
+            "player": "P1",
+            "zone": "library",
+            "has": [
+              "Swamp"
+            ]
+          }
+        }
+      ],
+      "continue": {
+        "throughUpkeeps": 4
+      }
+    }
+  ]
+}

@@ -44,6 +44,11 @@ export interface ParsedManaCost {
   phyrexian?: Color[];
   /** Number of {S} pips, each payable with one mana of any type from a snow source (CR 107.4h). */
   snow?: number;
+  /**
+   * Trinisphere on a cost with Phyrexian pips: the mana this must still come to once the pips
+   * paid with life are taken out, topped up with generic mana.
+   */
+  minimumMana?: number;
   /** Internal casting permission: colored pips may be paid with mana of any color. */
   spendAsAnyColor?: true;
   /** "Spend only mana produced by creatures to cast this spell" (Myr Superion). */
@@ -652,6 +657,10 @@ function planPaymentWith(
           colored,
         };
         delete resolvedCost.phyrexian;
+        if (resolvedCost.minimumMana !== undefined) {
+          resolvedCost.generic += Math.max(0, resolvedCost.minimumMana - totalPips(resolvedCost));
+          delete resolvedCost.minimumMana;
+        }
         const plan = planPaymentWith(
           resolvedCost,
           poolEntries,

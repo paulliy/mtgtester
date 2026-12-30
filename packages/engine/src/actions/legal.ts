@@ -23,6 +23,8 @@ import {
   discardedThisTurn,
   mayCastCommanderFromCommand,
   mayCastWarped,
+  casualtyCosts,
+  casualtyLabel,
   withGrantedCasts,
 } from '../casting/permissions';
 import { legalTargetMenus, type TargetMenu } from '../targets/announcement';
@@ -182,6 +184,8 @@ export type PriorityActionPayload =
       optionalCostCount?: number;
       /** Which of `spellAdditionalCostChoices` the caster pays (CR 601.2b). */
       additionalCostChoice?: number;
+      /** How many of the spell's casualty costs are paid (CR 702.153a; see `casualtyCosts`). */
+      casualtyPaid?: number;
       /** The permanent whose costly permission a library-top cast uses (`libraryTopCastCosts`). */
       libraryTopPermission?: string;
       alternativeCast?:
@@ -1731,14 +1735,30 @@ function priorityOptions(ctx: GameContext, player: EnginePlayerState): EngineAct
                         `mode ${mode + 1}`,
                     )
                     .join('; ');
-            for (const optionalCostCount of optionalCounts) {
+            // Casualty (CR 702.153a): each instance is an additional cost to pay or not.
+            const casualties = casualtyCosts(castCtx, player.id, {
+              def: castingDef,
+              cardId: obj.cardId,
+            });
+            const announcements = optionalCounts.flatMap((optionalCostCount) =>
+              [0, ...casualties.keys()].map((_, casualtyPaid) => ({
+                optionalCostCount,
+                casualtyPaid,
+              })),
+            );
+            for (const { optionalCostCount, casualtyPaid } of announcements) {
               const optionalCosts: AbilityCost[] = [];
               if (optional !== undefined) {
                 for (let i = 0; i < optionalCostCount; i++) {
                   optionalCosts.push({ kind: 'mana', cost: optional.cost });
                 }
               }
-              const additionalCosts = [...spellAdditionalCosts, ...modeCosts, ...optionalCosts];
+              const additionalCosts = [
+                ...spellAdditionalCosts,
+                ...modeCosts,
+                ...optionalCosts,
+                ...casualties.slice(0, casualtyPaid),
+              ];
               const fullCostAt = (increase: number): ParsedManaCost =>
                 reduce(addGeneric(addManaCosts(cost, manaPortionOf(additionalCosts)), increase), x);
               const taxesTargets = gatherRuleStatics(castCtx).some(
@@ -1857,6 +1877,7 @@ function priorityOptions(ctx: GameContext, player: EnginePlayerState): EngineAct
                     (xSymbols > 0 || announcesAdditionalX ? ` with X=${x}` : '') +
                     (modeLabel !== undefined ? ` — ${modeLabel}` : '') +
                     optionalLabel +
+                    (casualtyPaid > 0 ? ` — ${casualtyLabel(casualtyPaid)}` : '') +
                     (fromCommand
                       ? ` from the command zone${tax > 0 ? `, commander tax {${tax}}` : ''}`
                       : '') +
@@ -1888,6 +1909,7 @@ function priorityOptions(ctx: GameContext, player: EnginePlayerState): EngineAct
                         }
                       : {}),
                     ...(optionalCostCount > 0 ? { optionalCostCount } : {}),
+                    ...(casualtyPaid > 0 ? { casualtyPaid } : {}),
                     ...(reductionSlot !== undefined ? { targetReductionSlot: reductionSlot } : {}),
                     ...(targeted.length > 0 ? { targetReductionAmount: discount } : {}),
                     ...(increases.length > 1 ? { targetingIncrease: increase } : {}),
@@ -1938,11 +1960,18 @@ function priorityOptions(ctx: GameContext, player: EnginePlayerState): EngineAct
                     ...(tax > 0 ? { commanderTax: tax } : {}),
                     ...(xSymbols > 0 || announcesAdditionalX ? { x } : {}),
                     ...(modeLabel !== undefined ? { modeLabel } : {}),
-                    ...(variant.additionalCostChoice !== undefined
+                    ...(variant.additionalCostChoice !== undefined || casualtyPaid > 0
                       ? {
-                          additionalCostLabel:
-                            castingDef.spellAdditionalCostChoices?.[variant.additionalCostChoice]
-                              ?.description,
+                          additionalCostLabel: [
+                            ...(variant.additionalCostChoice === undefined
+                              ? []
+                              : [
+                                  castingDef.spellAdditionalCostChoices?.[
+                                    variant.additionalCostChoice
+                                  ]?.description,
+                                ]),
+                            ...(casualtyPaid > 0 ? [casualtyLabel(casualtyPaid)] : []),
+                          ].join(', '),
                         }
                       : {}),
                     ...(optionalCostCount > 0
@@ -2068,7 +2097,21 @@ function priorityOptions(ctx: GameContext, player: EnginePlayerState): EngineAct
         start: number,
         zonePermission: { budgetTypes?: string[] } | null,
         separatelyCastable: boolean,
+        face?: CardDefinition,
       ): void => {
+        // An X counts toward the spell's mana value (CR 202.3e), so each X has its own answer.
+        const budgetsAt = (x: number): string[] =>
+          (x === 0
+            ? zonePermission
+            : playFromZonePermission(
+                ctx,
+                player.id,
+                obj,
+                fromGraveyard ? 'graveyard' : 'libraryTop',
+                face,
+                x,
+              )
+          )?.budgetTypes ?? [];
         if (zonePermission === null && !separatelyCastable) {
           options.splice(start);
         } else if (zonePermission?.budgetTypes !== undefined) {
@@ -2079,6 +2122,7 @@ function priorityOptions(ctx: GameContext, player: EnginePlayerState): EngineAct
                 PriorityActionPayload,
                 { kind: 'castSpell' }
               >;
+              if (!budgetsAt(castPayload.x ?? 0).includes(budgetType)) continue;
               options.push({
                 ...option,
                 description: `${option.description} (using ${zoneBudgetLabel(budgetType)} permission)`,
@@ -2136,6 +2180,7 @@ function priorityOptions(ctx: GameContext, player: EnginePlayerState): EngineAct
           ),
           fromLibraryTop &&
             castFromLibraryTopCandidates(ctx, player.id, face).some((card) => card.id === obj.id),
+          face,
         );
       }
     }

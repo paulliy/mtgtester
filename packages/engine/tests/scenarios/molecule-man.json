@@ -1,0 +1,72 @@
+{
+  "schemaVersion": 1,
+  "card": "Molecule Man",
+  "supportCards": [
+    {
+      "name": "Scenario Insight",
+      "typeLine": "Sorcery",
+      "manaCost": "{U}",
+      "oracleText": "Draw a card."
+    },
+    {
+      "name": "Scenario Giant",
+      "typeLine": "Creature — Giant",
+      "manaCost": "{2}{G}{G}",
+      "oracleText": "",
+      "power": "5",
+      "toughness": "5"
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "molecule-man-miracle",
+      "title": "Molecule Man: a miracle for nothing",
+      "clauses": [
+        1
+      ],
+      "instructions": [
+        "Cast Scenario Insight, and cast the Scenario Giant you draw for {0}."
+      ],
+      "expectedOutcome": "Scenario Giant is on the battlefield.",
+      "seats": {
+        "P1": {
+          "hand": [
+            "Scenario Insight"
+          ],
+          "battlefield": [
+            "Molecule Man",
+            "Island"
+          ],
+          "libraryTop": [
+            "Scenario Giant"
+          ]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/^Cast Scenario Insight/"
+        },
+        {
+          "player": "P1",
+          "choose": "/Reveal/"
+        },
+        {
+          "player": "P1",
+          "choose": "/^Cast Scenario Giant/"
+        }
+      ],
+      "expect": [
+        {
+          "zone": {
+            "player": "P1",
+            "zone": "battlefield",
+            "has": [
+              "Scenario Giant"
+            ]
+          }
+        }
+      ]
+    }
+  ]
+}

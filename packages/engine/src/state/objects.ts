@@ -17,6 +17,8 @@ import {
   canBeSacrificed,
   isModified,
   playersInApnapOrder,
+  grantedSpellKeywords,
+  type PermanentGains,
 } from './queries';
 /**
  * Object identity and zone movement (CR 400.7, brief §5.2). A card changing zones becomes
@@ -4531,6 +4533,32 @@ export function* discardCard(
   return !hidden;
 }
 
+/**
+ * "If you do, it gains …" (Serra Paragon, The Eighth Doctor): the permanent a land play or spell
+ * became has it for as long as it's this object.
+ */
+export function applyPermanentGains(
+  ctx: GameContext,
+  perm: EnginePermanent,
+  gains: PermanentGains,
+): void {
+  if ('exileIfLeaves' in gains) {
+    perm.exileIfLeavesBattlefield = true;
+    return;
+  }
+  ctx.state.effects.push({
+    id: `eff-${ctx.state.nextObjectNum++}`,
+    sourceId: perm.cardId,
+    description: `${perm.name} gained an ability`,
+    targetCardIds: [perm.cardId],
+    targetObjectIds: [perm.id],
+    kind: 'changeCharacteristics',
+    changes: [{ op: { layer: 6, addTrigger: gains.addTrigger } }],
+    duration: 'permanent',
+    timestamp: ctx.state.nextTimestamp++,
+  });
+}
+
 /** Which of a card's madness or miracle costs applies, picked by its owner when it has several. */
 export function* chooseKeywordCost(
   card: EngineCardObject,
@@ -6334,6 +6362,47 @@ export function queueKeywordCastTriggers(ctx: GameContext, spell: EngineStackObj
           ],
           description: `${spell.description}: Storm (${Math.max(0, before)})`,
         },
+      });
+  }
+  const keywordTrigger = (name: string, effect: Effect): void => {
+    ctx.state.pendingTriggers.push({
+      controllerId: spell.controllerId,
+      sourceCardId: spell.sourceCardId,
+      sourceOracleId: spell.sourceOracleId,
+      sourceName: spell.description,
+      ability: {
+        kind: 'triggered',
+        targets: [],
+        effects: [effect],
+        description: `${spell.description}: ${name}`,
+      },
+    });
+  };
+  // Casualty (CR 702.153a): "When you cast this spell, if a casualty cost was paid for it, copy it."
+  for (let i = 0; i < (spell.casualtyPaid ?? 0); i++)
+    keywordTrigger('Casualty', {
+      op: 'replicateCopies',
+      count: 1,
+      spell: castSpellSnapshot(ctx, spell, def),
+    });
+  for (const grant of grantedSpellKeywords(ctx, spell.controllerId, {
+    def,
+    cardId: spell.sourceCardId,
+  })) {
+    if (grant.ability === 'ripple')
+      keywordTrigger(`Ripple ${grant.cards}`, {
+        op: 'ripple',
+        cards: grant.cards,
+        name: spell.description,
+      });
+    // Demonstrate (CR 702.144a).
+    if (grant.ability === 'demonstrate')
+      keywordTrigger('Demonstrate', {
+        op: 'replicateCopies',
+        count: 1,
+        optional: true,
+        opponentCopiesToo: true,
+        spell: castSpellSnapshot(ctx, spell, def),
       });
   }
   const cascadeCount =

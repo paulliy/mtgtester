@@ -62,6 +62,7 @@ import {
   cyclingAbility,
   encoreAbility,
   parseZoneGrant,
+  typecyclingAbility,
   retraceCast,
   scavengeAbility,
   unearthAbility,
@@ -156,7 +157,7 @@ import {
   splitFlashbackDiscount,
 } from './grammar/casting-options';
 import type { ContinuousOp, ProtectionQuality, StaticEffect } from './continuous-types';
-import type { RuleStatic } from './rule-statics';
+import type { GrantedSpellKeyword, RuleStatic } from './rule-statics';
 import type { Selector } from './selector';
 import {
   CHOSEN_SUBTYPE,
@@ -3288,6 +3289,24 @@ function parseTypesInEveryZone(
  * or less, where X is …" (As Foretold).
  */
 function parseAlternativeCostStatic(lower: string, card: OracleCard): RuleStatic[] | null {
+  // Zaffai and the Tempests.
+  const once = lower.match(
+    /^once (each turn|during each of your turns), you may cast (an? .+ spell) from your hand without paying its mana cost$/,
+  );
+  if (once !== null) {
+    const filter = parseSpellFilter(once[2] as string, card);
+    return filter === null || filter === ANY_SPELL
+      ? null
+      : [
+          {
+            kind: 'castWithoutPayingManaCost',
+            filter,
+            from: 'hand',
+            oncePerTurn: true,
+            ...(once[1] === 'each turn' ? {} : { yourTurnOnly: true as const }),
+          },
+        ];
+  }
   const without = lower.match(
     /^(you|any player) may cast (.+? spells|spells)( with mana value \d+ or (?:less|greater))?( from your hand)? without paying their mana costs( and as though they had flash)?$/,
   );
@@ -4043,6 +4062,24 @@ function parseGrantedSpellKeyword(lower: string, card: OracleCard): RuleStatic[]
   if (minimum !== null && minimum[1] === minimum[2]) {
     const mana = parseAmount(minimum[1] as string);
     return mana === null ? null : [{ kind: 'spellsCostAtLeast', minimumMana: mana }];
+  }
+  // Thrumming Stone, Silverquill Lecturer, Silverquill the Disputant, Hunting Velociraptor.
+  const granted = lower.match(
+    /^(?:(.*?spells) you cast have|each (.*?spell) you cast has) (?:(ripple|casualty) (\d+)|(demonstrate)|prowl ((?:\{[^}]+\})+))$/,
+  );
+  if (granted !== null) {
+    const filter = parseSpellFilter((granted[1] ?? granted[2]) as string, card);
+    if (filter === null) return null;
+    let grants: GrantedSpellKeyword;
+    if (granted[3] === 'ripple') grants = { ability: 'ripple', cards: Number(granted[4]) };
+    else if (granted[3] === 'casualty') grants = { ability: 'casualty', power: Number(granted[4]) };
+    else if (granted[5] !== undefined) grants = { ability: 'demonstrate' };
+    else {
+      const { cost, unsupportedSymbols } = parseManaCost((granted[6] as string).toUpperCase());
+      if (cost === null || unsupportedSymbols.length > 0) return null;
+      grants = { ability: 'prowl', cost };
+    }
+    return [{ kind: 'spellsHaveKeyword', ...(filter === ANY_SPELL ? {} : { filter }), grants }];
   }
   if (lower === 'spend only mana produced by creatures to cast this spell')
     return [{ kind: 'onlyCreatureMana' }];
@@ -5286,6 +5323,8 @@ function parseRuleStaticLine(lower: string, card: OracleCard): RuleStatic[] | nu
  * lets a land be played (CR 305.1), so a cast filter leaves lands out.
  */
 function parseLimitedZonePermission(lower: string, card: OracleCard): RuleStatic | null {
+  const gaining = parseGainingZonePermission(lower, card);
+  if (gaining !== null) return gaining;
   const once = lower.match(
     /^once (each turn|during each of your turns), you may cast (an? .+) from (your graveyard|the top of your library)(\. if a spell cast this way would be put into your graveyard, exile it instead)?$/,
   );
@@ -5314,6 +5353,72 @@ function parseLimitedZonePermission(lower: string, card: OracleCard): RuleStatic
     zone: gated[4] === 'your graveyard' ? 'graveyard' : 'libraryTop',
     filter: gated[2] !== undefined ? filter : allOf(filter, not(ofType('Land'))),
     condition,
+  };
+}
+
+/**
+ * "Once during each of your turns, you may play a <land> or cast a <permanent spell> from your
+ * graveyard. If you do, it gains <…>" (Serra Paragon, The Eighth Doctor), and "… you may cast an
+ * artifact or Human spell from your graveyard with mana value less than or equal to the number of
+ * quest counters on ~" (Arcade Gannon).
+ */
+function parseGainingZonePermission(lower: string, card: OracleCard): RuleStatic | null {
+  const base = {
+    kind: 'playFromZone' as const,
+    zone: 'graveyard' as const,
+    yourTurnOnly: true,
+    oncePerTurn: true as const,
+  };
+  const bounded = lower.match(
+    /^once during each of your turns, you may cast (an? .+ spell) from your graveyard with mana value less than or equal to (the number of .+)$/,
+  );
+  if (bounded !== null) {
+    const filter = parseZoneCastFilter(bounded[1] as string, card);
+    const maxManaValue = parseDynamicCountValue(bounded[2] as string, card);
+    if (filter === null || maxManaValue === null) return null;
+    return { ...base, filter: allOf(filter, not(ofType('Land'))), maxManaValue };
+  }
+  const either = lower.match(
+    /^once during each of your turns, you may play an? (land|historic land)(?: from your graveyard)? or cast an? (historic )?permanent spell(?: with mana value (\d+) or less)? from your graveyard\. if you do, it gains "?(.+?)"?$/,
+  );
+  if (either === null) return null;
+  const permanent = anyOf(
+    ...['Artifact', 'Battle', 'Creature', 'Enchantment', 'Planeswalker'].map((type) =>
+      ofType(type),
+    ),
+  );
+  const historic = parseCardFilterPhrase('historic', card);
+  if (historic === null) return null;
+  const land = either[1] === 'land' ? ofType('Land') : allOf(ofType('Land'), historic);
+  const spell = allOf(
+    permanent,
+    not(ofType('Land')),
+    ...(either[2] === undefined ? [] : [historic]),
+    ...(either[3] === undefined
+      ? []
+      : [{ kind: 'manaValueAtMost' as const, n: Number(either[3]) }]),
+  );
+  const gained = (either[4] as string).replace(/\.$/, '');
+  if (
+    gained ===
+    'if this permanent would leave the battlefield, exile it instead of putting it anywhere else'
+  )
+    return { ...base, filter: anyOf(land, spell), permanentGains: { exileIfLeaves: true } };
+  // "…, exile it and <effect>" (Serra Paragon): the permanent's own card, wherever it is by then.
+  const exiles = gained.match(/^(when .+?, )exile it and (.+)$/);
+  if (exiles === null) return null;
+  const [trigger, ...rest] = parseTriggerLine(`${exiles[1]}${exiles[2]}`, card) ?? [];
+  if (trigger === undefined || rest.length > 0 || trigger.trigger === undefined) return null;
+  return {
+    ...base,
+    filter: anyOf(land, spell),
+    permanentGains: {
+      addTrigger: {
+        ...trigger,
+        effects: [{ op: 'exileDepartedSourceThen', then: [] }, ...trigger.effects],
+        description: `${gained.charAt(0).toUpperCase()}${gained.slice(1)}.`,
+      },
+    },
   };
 }
 
@@ -5727,7 +5832,7 @@ function parseKeywordAlternative(lower: string): AlternativeCast | null {
   const text = m[2]!.toUpperCase();
   const cost = parseManaCost(text as never);
   if (cost.cost === null || cost.unsupportedSymbols.length > 0) return null;
-  const mechanic = m[1] as Exclude<NonNullable<AlternativeCast['mechanic']>, 'flash'>;
+  const mechanic = m[1] as Exclude<NonNullable<AlternativeCast['mechanic']>, 'flash' | 'prowl'>;
   const base = { kind: 'nonMana' as const, manaCost: cost.cost, mechanic };
   switch (mechanic) {
     case 'warp':
@@ -8030,38 +8135,9 @@ function interpretOracleCard(card: OracleCard): CardDefinition {
     {
       const m = lower.match(/^(basic land|[a-z]+)cycling ((?:\{[^}]+\})+)(?:\s*\(.*\))?\.?$/i);
       if (m) {
-        const typeOrSubtype = m[1] as string;
         const cost = parseManaCost((m[2] as string).toUpperCase() as never);
         if (cost.cost !== null) {
-          const cap = typeOrSubtype.charAt(0).toUpperCase() + typeOrSubtype.slice(1).toLowerCase();
-          const filter =
-            cap === 'Basic land'
-              ? allOf(ofType('Land'), ofSupertype('Basic'))
-              : cap === 'Land'
-                ? ofType('Land')
-                : ofSubtype(cap);
-          activatedAbilities.push({
-            costs: [{ kind: 'mana', cost: cost.cost }, { kind: 'discardSelf' }],
-            timing: 'any',
-            zone: 'hand',
-            ability: {
-              kind: 'activated',
-              targets: [],
-              // CR 702.29a: typecycling's search reveals the found card. A search for a card
-              // with a stated quality may always find nothing (CR 701.19b).
-              effects: [
-                {
-                  op: 'searchLibrary',
-                  filter,
-                  destinations: [{ zone: 'hand' }],
-                  reveal: true,
-                  allowFailToFind: true,
-                },
-                { op: 'shuffle' },
-              ],
-              description: line,
-            },
-          });
+          activatedAbilities.push(typecyclingAbility(m[1] as string, cost.cost, line));
           continue;
         }
       }

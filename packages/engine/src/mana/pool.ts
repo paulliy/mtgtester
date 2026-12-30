@@ -73,7 +73,13 @@ export function drainPool(
   becomesColorless = false,
 ): void {
   if (becomesColorless) {
-    holder.manaEntries = holder.manaEntries.map((entry) => ({ ...entry, symbol: 'C' as const }));
+    // Mana that isn't lost at this step's end (Savage Ventmaw's) isn't replaced, so it keeps its color.
+    holder.manaEntries = holder.manaEntries.map((entry) => {
+      const { persistent, ...mana } = entry;
+      return !includePersistent && (persistent === true || persistent === 'combat')
+        ? entry
+        : { ...mana, symbol: 'C' as const };
+    });
     resync(holder);
     return;
   }

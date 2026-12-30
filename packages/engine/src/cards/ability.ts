@@ -1936,6 +1936,11 @@ export type Effect =
       exceptNonLegendary?: true;
       /** "You may copy it": the controller decides on resolution. */
       optional?: true;
+      /**
+       * Demonstrate (CR 702.144a): "If you do, choose an opponent to also copy it." Read only with
+       * `optional`.
+       */
+      opponentCopiesToo?: true;
       /** "Do this only once each turn": at most one resolution per source object per turn. */
       oncePerTurn?: true;
       /** The copies keep the original's targets: no "you may choose new targets" (CR 707.10c). */
@@ -2471,6 +2476,12 @@ export type Effect =
    * while it is still in its owner's hand.
    */
   | { op: 'miracleCast'; cost: ParsedManaCost }
+  /**
+   * Ripple's trigger (CR 702.60a): "you may reveal the top N cards of your library. If you do, you
+   * may cast any of those cards with the same name as this spell without paying their mana costs,
+   * then put all revealed cards not cast this way on the bottom of your library in any order."
+   */
+  | { op: 'ripple'; cards: number; name: string }
   /**
    * A delayed "sacrifice them" / "exile the tokens" for a group of tokens one effect created
    * (mobilize, myriad): one trigger for the whole group, acting on the members still on the

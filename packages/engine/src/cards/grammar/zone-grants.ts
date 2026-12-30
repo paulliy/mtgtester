@@ -7,9 +7,9 @@ import type { OracleCard } from '@mtg/shared';
 import { parseManaCost, type ParsedManaCost } from '../../mana/cost';
 import type { ActivatedAbility, AlternativeCast } from '../ability';
 import type { RuleStatic } from '../rule-statics';
-import { allOf, anyOf, ofType, type Selector } from '../selector';
+import { allOf, anyOf, ofSubtype, ofSupertype, ofType, type Selector } from '../selector';
 import { constant } from '../value';
-import { parseSearchFilter } from './subject';
+import { parseCardFilterPhrase, parseSearchFilter } from './subject';
 
 /** Cycling (CR 702.29a): "{cost}, Discard this card: Draw a card." */
 export function cyclingAbility(cost: ParsedManaCost, description: string): ActivatedAbility {
@@ -21,6 +21,45 @@ export function cyclingAbility(cost: ParsedManaCost, description: string): Activ
       kind: 'activated',
       targets: [],
       effects: [{ op: 'draw', count: constant(1) }],
+      description,
+    },
+  };
+}
+
+/**
+ * Typecycling (CR 702.29e): "{cost}, Discard this card: Search your library for a <type> card,
+ * reveal it, put it into your hand, then shuffle." A search for a card with a stated quality may
+ * always find nothing (CR 701.19b).
+ */
+export function typecyclingAbility(
+  typeOrSubtype: string,
+  cost: ParsedManaCost,
+  description: string,
+): ActivatedAbility {
+  const word = typeOrSubtype.charAt(0).toUpperCase() + typeOrSubtype.slice(1).toLowerCase();
+  const filter =
+    word === 'Basic land'
+      ? allOf(ofType('Land'), ofSupertype('Basic'))
+      : word === 'Land'
+        ? ofType('Land')
+        : ofSubtype(word);
+  return {
+    costs: [{ kind: 'mana', cost }, { kind: 'discardSelf' }],
+    timing: 'any',
+    zone: 'hand',
+    ability: {
+      kind: 'activated',
+      targets: [],
+      effects: [
+        {
+          op: 'searchLibrary',
+          filter,
+          destinations: [{ zone: 'hand' }],
+          reveal: true,
+          allowFailToFind: true,
+        },
+        { op: 'shuffle' },
+      ],
       description,
     },
   };
@@ -95,8 +134,10 @@ function printedCost(text: string): ParsedManaCost | null {
 
 /** "creature card", "merfolk and druid cards", "creature card … that's a cleric, rogue, and/or wizard". */
 function cardFilter(noun: string, among: string | undefined, card: OracleCard): Selector | null {
-  const one = (text: string): Selector | null =>
-    parseSearchFilter(text.trim().replace(/ ?cards?$/, '') + ' card', card);
+  const one = (text: string): Selector | null => {
+    const single = `${text.trim().replace(/ ?cards?$/, '')} card`;
+    return parseSearchFilter(single, card) ?? parseCardFilterPhrase(single, card);
+  };
   const either = (words: string[]): Selector | null => {
     const filters = words.map(one);
     if (filters.some((filter) => filter === null)) return null;
@@ -109,14 +150,25 @@ function cardFilter(noun: string, among: string | undefined, card: OracleCard): 
 }
 
 const GRANT_RE =
-  /^(during your turn, )?(?:each )?(.+? cards?) in your (hand|graveyard)(?: that's an? (.+?))? ha(?:s|ve) (.+)$/;
+  /^(during your turn, )?(?:each )?(.+? cards?) in (your|each player's) (hand|graveyard)(?: that's an? (.+?))? ha(?:s|ve) (.+)$/;
 
 /** "[During your turn, ][each] <cards> in your hand/graveyard has/have <keyword>". */
 export function parseZoneGrant(lower: string, card: OracleCard): RuleStatic[] | null {
-  const m = GRANT_RE.exec(lower.replace(/\.$/, ''));
+  const text = lower.replace(/\.$/, '');
+  // Falkenrath Gorger. Madness only ever acts on a discard, which is always from a hand.
+  const madness =
+    /^each (.+? card) you own that isn't on the battlefield has madness\. the madness cost is equal to its mana cost$/.exec(
+      text,
+    );
+  if (madness !== null) {
+    const cards = cardFilter(madness[1] as string, undefined, card);
+    if (cards === null) return null;
+    return [{ kind: 'cardsInZoneHave', zone: 'hand', filter: cards, grant: { kind: 'madness' } }];
+  }
+  const m = GRANT_RE.exec(text);
   if (m === null) return null;
-  const zone = m[3] as 'hand' | 'graveyard';
-  const filter = cardFilter(m[2] as string, m[4], card);
+  const zone = m[4] as 'hand' | 'graveyard';
+  const filter = cardFilter(m[2] as string, m[5], card);
   if (filter === null) return null;
   const rule = (grant: Extract<RuleStatic, { kind: 'cardsInZoneHave' }>['grant']): RuleStatic[] => [
     {
@@ -124,10 +176,11 @@ export function parseZoneGrant(lower: string, card: OracleCard): RuleStatic[] | 
       zone,
       filter,
       ...(m[1] === undefined ? {} : { yourTurnOnly: true as const }),
+      ...(m[3] === 'your' ? {} : { everyPlayer: true as const }),
       grant,
     },
   ];
-  const keyword = m[5] as string;
+  const keyword = m[6] as string;
   const priced = /^(cycling|unearth) ((?:\{[^}]+\})+)$/.exec(keyword);
   if (priced !== null) {
     const cost = printedCost(priced[2] as string);
@@ -137,7 +190,24 @@ export function parseZoneGrant(lower: string, card: OracleCard): RuleStatic[] | 
       priced[1] === 'cycling' ? cyclingAbility(cost, label) : unearthAbility(cost, label);
     return rule({ kind: 'activated', activatedAbility });
   }
-  if (zone !== 'graveyard') return null;
+  if (zone === 'hand') {
+    const given = /^(warp|miracle|([a-z]+)cycling) ((?:\{[^}]+\})+)$/.exec(keyword);
+    if (given !== null) {
+      const cost = printedCost(given[3] as string);
+      if (cost === null) return null;
+      if (given[1] === 'warp') return rule({ kind: 'warp', cost });
+      if (given[1] === 'miracle') return rule({ kind: 'miracle', cost });
+      const word = given[2] as string;
+      const label = `${word.charAt(0).toUpperCase()}${word.slice(1)}cycling ${(given[3] as string).toUpperCase()}`;
+      return rule({
+        kind: 'activated',
+        activatedAbility: typecyclingAbility(word, cost, label),
+      });
+    }
+    const reduced =
+      /^miracle\. its miracle cost is equal to its mana cost reduced by \{(\d+)\}$/.exec(keyword);
+    return reduced === null ? null : rule({ kind: 'miracle', reducedBy: Number(reduced[1]) });
+  }
   switch (keyword) {
     case 'retrace':
       return rule({ kind: 'retrace' });

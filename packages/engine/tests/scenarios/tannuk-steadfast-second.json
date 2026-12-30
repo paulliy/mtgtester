@@ -1,0 +1,79 @@
+{
+  "schemaVersion": 1,
+  "card": "Tannuk, Steadfast Second",
+  "supportCards": [
+    {
+      "name": "Scenario Golem",
+      "typeLine": "Artifact Creature — Golem",
+      "manaCost": "{4}",
+      "oracleText": "",
+      "power": "4",
+      "toughness": "4"
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "tannuk-warp",
+      "title": "Tannuk: warp in, strike, warp out",
+      "clauses": [
+        1,
+        2
+      ],
+      "instructions": [
+        "Cast Scenario Golem for its warp cost, then attack P2 with it and end your turn."
+      ],
+      "expectedOutcome": "P2 is at 36 life, and Scenario Golem is in exile.",
+      "seats": {
+        "P1": {
+          "hand": [
+            "Scenario Golem"
+          ],
+          "battlefield": [
+            "Tannuk, Steadfast Second",
+            "Mountain",
+            "Mountain",
+            "Mountain"
+          ]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/^Cast Scenario Golem/"
+        },
+        {
+          "player": "P1",
+          "choose": "Declare attackers",
+          "targets": [
+            "__no_attack__",
+            "P2"
+          ]
+        }
+      ],
+      "expect": [
+        {
+          "life": {
+            "player": "P2",
+            "equals": 36
+          }
+        },
+        {
+          "zone": {
+            "player": "P1",
+            "zone": "exile",
+            "has": [
+              "Scenario Golem"
+            ]
+          }
+        }
+      ],
+      "continue": {
+        "throughCombat": true,
+        "throughPrecombatMains": 1
+      },
+      "end": {
+        "turn": 5
+      }
+    }
+  ]
+}

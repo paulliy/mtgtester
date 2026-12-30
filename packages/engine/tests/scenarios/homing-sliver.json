@@ -1,0 +1,131 @@
+{
+  "schemaVersion": 1,
+  "card": "Homing Sliver",
+  "supportCards": [
+    {
+      "name": "Scenario Sliver",
+      "typeLine": "Creature — Sliver",
+      "manaCost": "{1}",
+      "oracleText": "",
+      "power": "3",
+      "toughness": "3"
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "homing-sliver-grants",
+      "title": "Homing Sliver: trade one Sliver for another",
+      "clauses": [
+        1
+      ],
+      "instructions": [
+        "Activate slivercycling on Scenario Sliver in your hand and find Homing Sliver."
+      ],
+      "expectedOutcome": "The second Homing Sliver is in your hand, and Scenario Sliver is in your graveyard.",
+      "seats": {
+        "P1": {
+          "hand": [
+            "Scenario Sliver"
+          ],
+          "battlefield": [
+            "Homing Sliver",
+            "Wastes",
+            "Wastes",
+            "Wastes"
+          ],
+          "libraryTop": [
+            "Island",
+            "Homing Sliver"
+          ]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/^Scenario Sliver/"
+        },
+        {
+          "player": "P1",
+          "choose": "/Homing Sliver/"
+        }
+      ],
+      "expect": [
+        {
+          "zone": {
+            "player": "P1",
+            "zone": "hand",
+            "has": [
+              "Homing Sliver"
+            ]
+          }
+        },
+        {
+          "zone": {
+            "player": "P1",
+            "zone": "graveyard",
+            "has": [
+              "Scenario Sliver"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "homing-sliver-cycles",
+      "title": "Homing Sliver: slivercycling",
+      "clauses": [
+        2
+      ],
+      "instructions": [
+        "Activate Homing Sliver’s own slivercycling from your hand and find Scenario Sliver."
+      ],
+      "expectedOutcome": "Scenario Sliver is in your hand.",
+      "seats": {
+        "P1": {
+          "hand": [
+            "Homing Sliver"
+          ],
+          "battlefield": [
+            "Wastes",
+            "Wastes",
+            "Wastes"
+          ],
+          "libraryTop": [
+            "Island",
+            "Scenario Sliver"
+          ]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/Homing Sliver/"
+        },
+        {
+          "player": "P1",
+          "choose": "/Scenario Sliver/"
+        }
+      ],
+      "expect": [
+        {
+          "zone": {
+            "player": "P1",
+            "zone": "hand",
+            "has": [
+              "Scenario Sliver"
+            ]
+          }
+        },
+        {
+          "zone": {
+            "player": "P1",
+            "zone": "graveyard",
+            "has": [
+              "Homing Sliver"
+            ]
+          }
+        }
+      ]
+    }
+  ]
+}

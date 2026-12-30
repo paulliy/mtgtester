@@ -1,10 +1,11 @@
 import type { PlayerId } from '@mtg/shared';
 import { evaluateCondition } from '../cards/condition';
-import type { AlternativeCast } from '../cards/ability';
+import type { AbilityCost, AlternativeCast } from '../cards/ability';
+import { allOf, ofType, powerAtLeast } from '../cards/selector';
 import type { CardDefinition } from '../cards/definition';
 import type { ParsedManaCost } from '../mana/cost';
 import { manaCostTextOf, subtractGeneric } from '../mana/cost';
-import { grantedSpellKeywords, spellCandidate } from '../state/queries';
+import { grantedSpellKeywords, spellCandidate, type SpellBeingCast } from '../state/queries';
 import { evaluateValueIn } from '../effects/values';
 import { retraceCast } from '../cards/grammar/zone-grants';
 import type { EngineCardObject, EnginePlayerState, GameContext } from '../state/types';
@@ -70,7 +71,7 @@ export function withGrantedCasts(
       description: `Warp ${manaCostTextOf(manaCost)}`,
     })),
     ...grantedSpellKeywords(ctx, casterId, { def, cardId: card.cardId }).flatMap((grant) =>
-      grant.keyword === 'prowl' && prowled(ctx, casterId, def)
+      grant.ability === 'prowl' && prowled(ctx, casterId, def)
         ? [
             {
               kind: 'nonMana' as const,
@@ -217,4 +218,28 @@ export function alternativeManaCost(
   if (discount === undefined) return manaCost;
   const amount = evaluateValueIn(ctx, discount, { controllerId: playerId, sourceCardId: cardId });
   return subtractGeneric(manaCost, Math.max(0, amount));
+}
+
+/**
+ * What each casualty ability statics give `spell` asks for (CR 702.153a): "As an additional cost to
+ * cast this spell, you may sacrifice a creature with power N or greater." The lowest N comes first,
+ * so paying some of them is paying the easiest ones.
+ */
+export function casualtyCosts(
+  ctx: GameContext,
+  casterId: PlayerId,
+  spell: SpellBeingCast,
+): AbilityCost[] {
+  return grantedSpellKeywords(ctx, casterId, spell)
+    .flatMap((grant) => (grant.ability === 'casualty' ? [grant.power] : []))
+    .sort((a, b) => a - b)
+    .map((power) => ({
+      kind: 'sacrificeOther',
+      selector: allOf(ofType('Creature'), powerAtLeast(power)),
+      allowSelf: true,
+    }));
+}
+
+export function casualtyLabel(paid: number): string {
+  return paid === 1 ? 'casualty' : `casualty paid ${paid} times`;
 }

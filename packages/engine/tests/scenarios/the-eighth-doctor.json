@@ -1,0 +1,97 @@
+{
+  "schemaVersion": 1,
+  "card": "The Eighth Doctor",
+  "supportCards": [
+    {
+      "name": "Scenario Relic",
+      "typeLine": "Artifact",
+      "manaCost": "{2}",
+      "oracleText": ""
+    },
+    {
+      "name": "Scenario Smash",
+      "typeLine": "Instant",
+      "manaCost": "{R}",
+      "oracleText": "Destroy target artifact."
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "the-eighth-doctor-historic",
+      "title": "The Eighth Doctor: a relic from the past",
+      "clauses": [
+        1,
+        2
+      ],
+      "instructions": [
+        "Cast The Eighth Doctor, then cast the milled Scenario Relic and cast Scenario Smash on it."
+      ],
+      "expectedOutcome": "Scenario Relic is in exile, and the other milled cards are in your graveyard.",
+      "seats": {
+        "P1": {
+          "hand": [
+            "The Eighth Doctor",
+            "Scenario Smash"
+          ],
+          "battlefield": [
+            "Plains",
+            "Island",
+            "Mountain",
+            "Mountain",
+            "Mountain",
+            "Mountain",
+            "Mountain",
+            "Mountain",
+            "Mountain"
+          ],
+          "libraryTop": [
+            "Scenario Relic",
+            "Swamp",
+            "Forest"
+          ]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/^Cast The Eighth Doctor/"
+        },
+        {
+          "player": "P1",
+          "choose": "/^Cast Scenario Relic/"
+        },
+        {
+          "player": "P1",
+          "choose": "/^Cast Scenario Smash/",
+          "targets": [
+            "Scenario Relic"
+          ]
+        }
+      ],
+      "expect": [
+        {
+          "zone": {
+            "player": "P1",
+            "zone": "exile",
+            "has": [
+              "Scenario Relic"
+            ]
+          }
+        },
+        {
+          "zone": {
+            "player": "P1",
+            "zone": "graveyard",
+            "has": [
+              "Swamp",
+              "Forest"
+            ],
+            "lacks": [
+              "Scenario Relic"
+            ]
+          }
+        }
+      ]
+    }
+  ]
+}

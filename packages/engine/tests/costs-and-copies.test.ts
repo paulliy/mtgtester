@@ -88,6 +88,7 @@ const support = [
   spell('Lab Study', 'Sorcery', '{U}', 'Draw a card.'),
   spell('Lab Growth', 'Sorcery', '{1}{G}', 'You gain 3 life.'),
   spell('Lab Feast', 'Sorcery', '{3}{G}', 'You gain 3 life.'),
+  spell('Lab Jab', 'Instant', '{R/P}', 'Lab Jab deals 1 damage to target player.'),
   spell('Lab Cinder', 'Instant', '{R}', 'Lab Cinder deals 2 damage to target player.'),
   spell(
     'Lab Scout',
@@ -257,6 +258,19 @@ describe('costs', () => {
       script: [p1('/^Cast Lab Growth/'), p1('/^Cast Lab Cub/')],
     });
     refused('Trinisphere', { ...free(2), expect: [] });
+  });
+
+  it('trinisphere-phyrexian — Trinisphere: a Phyrexian symbol paid with life isn’t mana, so three mana are still needed', () => {
+    const jab = (lands: string[]) => ({
+      seats: { P1: { battlefield: ['Trinisphere', ...lands], hand: ['Lab Jab'] } },
+      script: [p1('/^Cast Lab Jab/', ['P2'])],
+    });
+    refused('Trinisphere', { ...jab(many('Forest', 2)), expect: [] });
+    play('Trinisphere', { ...jab(many('Forest', 3)), expect: [life('P1', 38), life('P2', 39)] });
+    play('Trinisphere', {
+      ...jab(['Forest', 'Forest', 'Mountain']),
+      expect: [life('P1', 40), life('P2', 39)],
+    });
   });
 
   it('trinisphere-tapped — Trinisphere: it does nothing while tapped', () => {
@@ -547,5 +561,16 @@ describe('combat, exile and mana', () => {
     play('Horizon Stone', later(['Horizon Stone'], 'Lab Bear'));
     refused('Horizon Stone', later(['Horizon Stone'], 'Lab Scout'));
     refused('Horizon Stone', later([], 'Lab Bear'));
+  });
+
+  it('horizon-stone-kept-mana — Horizon Stone: mana that wouldn’t be lost yet keeps its color', () => {
+    // Savage Ventmaw's attack trigger adds three red and three green mana that last the turn.
+    play('Horizon Stone', {
+      manualMana: ['P1'],
+      seats: { P1: { battlefield: ['Horizon Stone', 'Savage Ventmaw'], hand: ['Lab Growth'] } },
+      script: [p1('Declare attackers', ['P2']), p1('/^Cast Lab Growth/')],
+      ...throughCombat,
+      expect: [life('P2', 36), life('P1', 43)],
+    });
   });
 });

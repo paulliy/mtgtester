@@ -24,6 +24,7 @@ import {
   exileUntilThenCastFree,
   exileTopCountingColor,
   lookAtTopCastOneFree,
+  resolveRipple,
   revealCreatureOrBottom,
   bottomCards,
   revealTopPutOntoBattlefield,
@@ -2562,7 +2563,8 @@ function* paySpellAdditionalCostsNow(
             throw new Error('engine bug: spell additional sacrifice choice was invalid');
           const permanent = chosen as EnginePermanent;
           // Its last known power and toughness, for "the sacrificed creature's power" (CR 608.2h).
-          if (count === 1) sacrificed = sacrificedFactsOf(ctx, permanent);
+          // The spell's own cost comes before an added casualty cost, so the first one stands.
+          if (count === 1) sacrificed ??= sacrificedFactsOf(ctx, permanent);
           emit(ctx, 'sacrifice', { name: permanent.name, cardId: permanent.cardId }, player.id);
           yield* moveObject(ctx, permanent, { zone: 'graveyard', reason: 'sacrifice' });
         }
@@ -10866,8 +10868,20 @@ function* executeAbilityEffects(
       }
       case 'replicateCopies': {
         for (const copierId of effect.copiers ?? [controller.id])
-          if (!playerById(ctx, copierId).hasLost)
-            yield* replicateCopies(ctx, copierId, effect, source);
+          if (!playerById(ctx, copierId).hasLost) {
+            const copied = yield* replicateCopies(ctx, copierId, effect, source);
+            if (!copied || effect.opponentCopiesToo !== true) continue;
+            const opponent = yield* chooseOpponentForSharedEffect(
+              ctx,
+              source,
+              copierId,
+              'to copy it too',
+            );
+            if (opponent !== null) {
+              const { optional: _decided, ...copy } = effect;
+              yield* replicateCopies(ctx, opponent, copy, source);
+            }
+          }
         break;
       }
       case 'copyCastSpell':
@@ -11146,6 +11160,14 @@ function* executeAbilityEffects(
         else setCounterCount(self.counters, 'time', present - 1);
         emit(ctx, 'removeCounter', { target: self.name, counter: 'time', count: 1 });
         queueVanishingSacrifice(ctx, self, present);
+        break;
+      }
+      case 'ripple': {
+        const left = yield* resolveRipple(ctx, source, controller.id, effect.cards, effect.name);
+        const ordered = yield* orderForLibrary(ctx, source, controller, left, 'bottom');
+        // zone-mutation: reorders the library in place: the revealed cards go back to its bottom, and nothing changes zone
+        controller.library = controller.library.filter((card) => !left.includes(card));
+        controller.library.push(...ordered);
         break;
       }
       case 'miracleCast':
@@ -18764,12 +18786,13 @@ function* copyAbilityOnStack(
   return copy;
 }
 
+/** Make the copies. False when none was made: it can't be copied, or its controller declined. */
 function* replicateCopies(
   ctx: GameContext,
   controllerId: PlayerId,
   effect: Extract<Effect, { op: 'replicateCopies' }>,
   source: EffectSource,
-): GameGen<void> {
+): GameGen<boolean> {
   const original = ctx.state.stack.find(
     (entry) => entry.id === effect.spell.stackObjectId && entry.kind === 'spell',
   );
@@ -18778,14 +18801,14 @@ function* replicateCopies(
       ? (effect.spell.definition ?? getDefByOracleId(ctx, effect.spell.oracleId, effect.spell.name))
       : spellDefinitionOf(ctx, original);
   const ability = original?.ability ?? effect.spell.ability ?? def.spellAbility;
-  if (ability === null || ability === undefined) return;
+  if (ability === null || ability === undefined) return false;
   // "This spell can't be copied" (Display of Power).
-  if (def.cantBeCopied === true) return;
+  if (def.cantBeCopied === true) return false;
   // "Do this only once each turn" (Cosmic Crucible): keyed by the source object, so a new object
   // of the same card may copy again (CR 400.7).
   const onceKey = `${source.id ?? source.cardId}:copyCastSpell`;
   const taken = (ctx.state.onceEachTurnActionsTaken ??= []);
-  if (effect.oncePerTurn === true && taken.includes(onceKey)) return;
+  if (effect.oncePerTurn === true && taken.includes(onceKey)) return false;
   if (effect.optional === true) {
     const outcome = yield {
       decisionType: 'general',
@@ -18796,7 +18819,7 @@ function* replicateCopies(
         { type: 'decline', description: "Don't copy it" },
       ],
     };
-    if (outcome.index !== 0) return;
+    if (outcome.index !== 0) return false;
   }
   if (effect.oncePerTurn === true) taken.push(onceKey);
   const originalTargets = original?.targets ?? (effect.spell.targets as ObjectId[]);
@@ -18854,6 +18877,7 @@ function* replicateCopies(
     queueBecomesTargetedTriggers(ctx, controllerId, allTargets, 'spell', def.types);
     queueSpellCopyTriggers(ctx, copy);
   }
+  return true;
 }
 
 function* searchLibraryCastFree(

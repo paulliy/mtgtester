@@ -786,6 +786,10 @@ export interface EngineStackObject extends StackObject {
    * returned unblocked attacker was attacking when the cost was paid (CR 702.49c).
    */
   ninjutsu?: NinjutsuEntry;
+  /** How many casualty costs were paid (CR 702.153a): each one copies the spell as it's cast. */
+  casualtyPaid?: number;
+  /** What the permanent this spell becomes has gained (Serra Paragon, The Eighth Doctor). */
+  permanentGains?: NonNullable<Extract<RuleStatic, { kind: 'playFromZone' }>['permanentGains']>;
   /** The original hand-cast carried Rebound and should be exiled after resolving. */
   reboundPending?: boolean;
   /**

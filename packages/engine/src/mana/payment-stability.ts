@@ -647,6 +647,7 @@ const RULES_IRRELEVANT_TO_PRODUCTION: ReadonlySet<string> = new Set([
   'maximumHandSizeReduced',
   'assignsDamageByToughness',
   'spellsHaveCascade',
+  'spellsHaveKeyword',
   'spellsHaveSplitSecond',
   'flipsTwoCoins',
   'playersCantSearch',

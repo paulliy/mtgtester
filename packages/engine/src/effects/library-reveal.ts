@@ -481,6 +481,75 @@ export function* lookAtTopCastOneFree(
   );
 }
 
+/**
+ * Ripple N (CR 702.60a), for a spell named `name`. A split card has both halves' names (CR 709.4a);
+ * any other card has only its front face's off the stack. Returns the revealed cards still in the
+ * library, which go to its bottom.
+ */
+export function* resolveRipple(
+  ctx: GameContext,
+  source: EffectSource,
+  controllerId: PlayerId,
+  count: number,
+  name: string,
+): GameGen<EngineCardObject[]> {
+  const player = playerById(ctx, controllerId);
+  if (player.library.length === 0) return [];
+  const decision = yield {
+    decisionType: 'general',
+    player: controllerId,
+    prompt: `${source.name}: reveal the top ${count} cards of your library?`,
+    options: [
+      plainOption({
+        type: 'accept',
+        description: `Reveal the top ${count} cards`,
+        verb: 'Reveal',
+        role: 'affirm',
+      }),
+      plainOption({
+        type: 'decline',
+        description: "Don't reveal them",
+        verb: 'Decline',
+        role: 'decline',
+      }),
+    ],
+  };
+  if (decision.index !== 0) return [];
+  const revealed = player.library.slice(0, count);
+  for (const card of revealed)
+    emit(ctx, 'revealCard', { player: controllerId, name: card.name }, controllerId);
+  const spellNames = name.split(' // ');
+  const namedAlike = (card: EngineCardObject): boolean => {
+    const faces = card.name.split(' // ');
+    const split = getDefByOracleId(ctx, card.oracleId, card.name).alternativeCasts?.some(
+      (alternative) => alternative.kind === 'split',
+    );
+    return (split === true ? faces : faces.slice(0, 1)).some((face) => spellNames.includes(face));
+  };
+  for (;;) {
+    const castable = revealed.filter(
+      (card) =>
+        player.library.includes(card) &&
+        namedAlike(card) &&
+        freeCardIsCastable(ctx, card, controllerId),
+    );
+    const chosen = yield* chooseCard(ctx, {
+      player: controllerId,
+      cards: castable,
+      type: 'castFree',
+      verb: 'Cast for free',
+      describe: (card) => `Cast ${card.name} without paying its mana cost`,
+      prompt: `${source.name}: you may cast the revealed cards with the same name.`,
+      decline: { type: 'stopCasting', description: 'Cast no more of them', verb: 'Done' },
+    });
+    if (chosen === null) break;
+    yield* resolveFreeCard(ctx, chosen, controllerId);
+    // A cast that couldn't be finished would be offered forever.
+    if (player.library.includes(chosen)) break;
+  }
+  return revealed.filter((card) => player.library.includes(card));
+}
+
 /** "Target opponent exiles the top X cards of their library": the cards of one color among them. */
 export function* exileTopCountingColor(
   ctx: GameContext,

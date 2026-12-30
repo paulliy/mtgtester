@@ -30,10 +30,10 @@ export type PreventionFollowUp =
 
 /** A keyword ability a static gives to spells as they're cast (`spellsHaveKeyword`). */
 export type GrantedSpellKeyword =
-  | { keyword: 'ripple'; cards: number }
-  | { keyword: 'demonstrate' }
-  | { keyword: 'casualty'; power: number }
-  | { keyword: 'prowl'; cost: ParsedManaCost };
+  | { ability: 'ripple'; cards: number }
+  | { ability: 'demonstrate' }
+  | { ability: 'casualty'; power: number }
+  | { ability: 'prowl'; cost: ParsedManaCost };
 
 /**
  * An event an extra-trigger static can name. `castsOrCopiesSpell` is its controller casting or
@@ -511,7 +511,7 @@ export type RuleStatic =
        * graveyard from the battlefield, …" (Serra Paragon), or that it's exiled instead of leaving
        * the battlefield (The Eighth Doctor). Read only with `oncePerTurn`, as `exileAfter` is.
        */
-      permanentGains?: { trigger: Ability } | { exileIfLeaves: true };
+      permanentGains?: { addTrigger: Ability } | { exileIfLeaves: true };
       /** "As long as an opponent controls more lands than you, …" (Verge Rangers). */
       condition?: Condition;
     }

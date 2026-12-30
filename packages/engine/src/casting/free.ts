@@ -29,6 +29,7 @@ import {
 } from '../state/queries';
 import type { EngineCardObject, GameContext } from '../state/types';
 import { castSpell } from './cast';
+import { casualtyCosts, casualtyLabel } from './permissions';
 import { evaluateCondition } from '../cards/condition';
 import { selectedSpellDefinition } from '../cards/spell-faces';
 import type { CardDefinition } from '../cards/definition';
@@ -44,6 +45,8 @@ interface FreeCastSelection {
   optionalCostCount: number;
   /** The "<A> or <B>" additional cost paid (CR 601.2b), when the spell has one. */
   additionalCostChoice?: number;
+  /** How many casualty costs are paid (CR 702.153a). */
+  casualtyPaid: number;
   targets: Map<number, ObjectId>;
 }
 
@@ -160,7 +163,17 @@ function legalFreeCastSelections(
       const choiceIndexes: Array<number | undefined> = definition.spellAdditionalCostChoices?.map(
         (_, index) => index,
       ) ?? [undefined];
-      for (const additionalCostChoice of choiceIndexes)
+      const casualties = casualtyCosts(preview, controllerId, {
+        def: definition,
+        cardId: card.cardId,
+      });
+      const announcements = choiceIndexes.flatMap((additionalCostChoice) =>
+        [0, ...casualties.keys()].map((_, casualtyPaid) => ({
+          additionalCostChoice,
+          casualtyPaid,
+        })),
+      );
+      for (const { additionalCostChoice, casualtyPaid } of announcements)
         for (
           let optionalCostCount = 0;
           optionalCostCount <=
@@ -176,6 +189,7 @@ function legalFreeCastSelections(
           ];
           for (let i = 0; i < optionalCostCount; i++)
             costs.push({ kind: 'mana', cost: optional!.cost });
+          costs.push(...casualties.slice(0, casualtyPaid));
           const commanderTax =
             card.zone === 'command' ? 2 * (previewPlayer.commanderCastCount[card.cardId] ?? 0) : 0;
           const manaAt = (chosen: readonly ObjectId[]): ParsedManaCost => {
@@ -236,6 +250,7 @@ function legalFreeCastSelections(
                 ...variant,
                 ...(modes === undefined ? {} : { modes }),
                 optionalCostCount,
+                casualtyPaid,
                 ...(additionalCostChoice === undefined ? {} : { additionalCostChoice }),
                 targets,
               });
@@ -300,6 +315,7 @@ function freeCastXChoices(
           other.alternativeCast === selection.alternativeCast &&
           other.altIndex === selection.altIndex &&
           other.optionalCostCount === selection.optionalCostCount &&
+          other.casualtyPaid === selection.casualtyPaid &&
           other.additionalCostChoice === selection.additionalCostChoice &&
           other.modes?.join() === selection.modes?.join() &&
           [...selection.targets].every(([slot, id]) => other.targets.get(slot) === id),
@@ -384,7 +400,8 @@ export function* resolveFreeCard(
           : ` — ${selection.definition.optionalAdditionalCost?.mechanic} ${selection.optionalCostCount}`) +
         (selection.additionalCostChoice === undefined
           ? ''
-          : ` — ${selection.definition.spellAdditionalCostChoices?.[selection.additionalCostChoice]?.description}`),
+          : ` — ${selection.definition.spellAdditionalCostChoices?.[selection.additionalCostChoice]?.description}`) +
+        (selection.casualtyPaid === 0 ? '' : ` — ${casualtyLabel(selection.casualtyPaid)}`),
       ...(selection.targets.size === 0
         ? {}
         : { targets: [...selection.targets].map(([slot, id]) => ({ slot, options: [id] })) }),
@@ -436,6 +453,7 @@ export function* resolveFreeCard(
       ...(selection.additionalCostChoice === undefined
         ? {}
         : { additionalCostChoice: selection.additionalCostChoice }),
+      ...(selection.casualtyPaid === 0 ? {} : { casualtyPaid: selection.casualtyPaid }),
       ...(selection.definition.manaCost?.x !== undefined || selection.definition.announcesX === true
         ? { x }
         : {}),

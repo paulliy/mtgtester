@@ -1,4 +1,4 @@
-import { paymentAidOf } from '../state/queries';
+import { paymentAidOf, type PermanentGains } from '../state/queries';
 import { zoneActivatedAbilities } from '../state/zone-grants';
 import { bindAnnouncedX } from '../cards/selector';
 import { bindActivationTargets } from '../effects/targets-x';
@@ -63,6 +63,7 @@ import {
   queuePlayerTriggersForEvent,
   queueTriggersForObject,
   unlockRoomDoor,
+  applyPermanentGains,
 } from '../state/objects';
 import {
   activatingAbilitiesBlockedFor,
@@ -296,8 +297,9 @@ function* applyPriorityActionBody(
           playedAs,
         );
       }
+      let gains: PermanentGains | undefined;
       if (payload.fromGraveyard === true) {
-        consumePlayFromZonePermission(
+        gains = consumePlayFromZonePermission(
           ctx,
           player,
           obj,
@@ -320,6 +322,8 @@ function* applyPriorityActionBody(
         controllerId: player.id,
         ...(mdfc?.kind === 'mdfc' ? { face: 'back' as const } : {}),
       });
+      if (gains !== undefined && played !== null && played.zone === 'battlefield')
+        applyPermanentGains(ctx, played as EnginePermanent, gains);
       queueLandPlayed(ctx, player.id, played, from);
       return;
     }

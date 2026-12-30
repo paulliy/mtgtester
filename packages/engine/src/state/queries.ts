@@ -2930,6 +2930,8 @@ export function playFromZonePermission(
   zone: 'libraryTop' | 'graveyard',
   /** The spell the card would be cast as (a bestowed Aura), when that differs (CR 601.3e). */
   spellDefinition?: CardDefinition,
+  /** The X announced for it, part of the spell's mana value (CR 202.3e). */
+  x = 0,
 ): {
   budgetTypes?: string[];
   exilesAfter?: string[];
@@ -2944,7 +2946,17 @@ export function playFromZonePermission(
     getDefByOracleId(ctx, card.oracleId, card.name).mayhemPlay === true
   )
     return {};
-  const candidate = spellZoneCandidate(ctx, card, playerId, spellDefinition);
+  const candidate = {
+    ...spellZoneCandidate(ctx, card, playerId, spellDefinition),
+    ...(x === 0
+      ? {}
+      : {
+          manaValue: spellManaValue(
+            spellDefinition ?? getDefByOracleId(ctx, card.oracleId, card.name),
+            x,
+          ),
+        }),
+  };
   const source: SelectorSource = { cardId: '', controllerId: playerId };
   const matching = gatherRuleStatics(ctx).filter((entry) => {
     if (entry.static.kind !== 'playFromZone' || entry.static.zone !== zone) return false;
@@ -2961,7 +2973,7 @@ export function playFromZonePermission(
       return false;
     if (
       entry.static.maxManaValue !== undefined &&
-      candidate.manaValue >
+      (candidate.manaValue ?? 0) >
         evaluateValueIn(ctx, entry.static.maxManaValue, {
           controllerId: entry.controllerId,
           sourceCardId: entry.sourceCardId,
@@ -3083,6 +3095,9 @@ export function raisedToMinimum(ctx: GameContext, cost: ParsedManaCost): ParsedM
         : 0,
     ),
   );
+  // A Phyrexian pip paid with life isn't mana, so how much is missing waits for that choice.
+  if ((cost.phyrexian?.length ?? 0) > 0)
+    return minimum > 0 ? { ...cost, minimumMana: minimum } : cost;
   const missing = minimum - totalPips(cost);
   return missing > 0 ? addGeneric(cost, missing) : cost;
 }
