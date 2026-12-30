@@ -21,6 +21,7 @@ export const SOURCE_FILES = [
   'packages/engine/src/effects/library-search.ts',
   'packages/engine/src/effects/library-takes.ts',
   'packages/engine/src/effects/lethal-damage.ts',
+  'packages/engine/src/effects/table-acts.ts',
   'packages/engine/src/effects/table-choices.ts',
   'packages/engine/src/effects/votes.ts',
   'packages/engine/src/effects/per-player.ts',
