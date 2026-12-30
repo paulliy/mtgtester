@@ -119,6 +119,7 @@ import {
   stackAbilitySnapshot,
   exertPermanent,
   untapPermanent,
+  chooseKeywordCost,
 } from '../state/objects';
 import {
   costSource,
@@ -222,6 +223,7 @@ import {
 } from '../mana/cost';
 import { withoutReserved } from '../mana/activation';
 import type { ParsedManaCost, PaymentPlan } from '../mana/cost';
+import { miracleCostsOf } from '../state/zone-grants';
 import type { SpellPaymentChoice } from '../mana/spell-payment';
 import { addMana, removeMana, selectEntriesToSpend } from '../mana/pool';
 import type {
@@ -1084,9 +1086,18 @@ export function* dealDamageToPlayer(
     if (facts?.types.includes('Creature') && facts.supertypes.includes('Legendary'))
       ((ctx.state.turnHistory ??= {}).combatDamagedByLegendaryCreature ??= {})[target.id] = true;
   }
-  // Freerunning (CR 702.173a) reads the source as it dealt the damage.
+  // Freerunning (CR 702.173a) and prowl (CR 702.76a) read the source as it dealt the damage.
   if (opts.combat) {
     const dealer = ctx.state.battlefield.find((permanent) => permanent.id === source.id);
+    if (dealer !== undefined) {
+      const types = computeCharacteristics(ctx, dealer).subtypes.filter((subtype) =>
+        CREATURE_TYPES.includes(subtype),
+      );
+      const seen = ((ctx.state.turnHistory ??= {}).combatDamageCreatureTypes ??= {});
+      seen[source.controllerId] = [
+        ...new Set([...(seen[source.controllerId] ?? []), ...types]),
+      ].sort();
+    }
     if (
       opts.sourceIsCommander ||
       (dealer !== undefined &&
@@ -1995,8 +2006,9 @@ function* offerMiracleReveal(
   player: EnginePlayerState,
   drawn: EngineCardObject,
 ): GameGen<void> {
-  const cost = ctx.defs.get(drawn.oracleId)?.miracle;
-  if (cost === undefined || !player.hand.includes(drawn)) return;
+  if (!player.hand.includes(drawn)) return;
+  const cost = yield* chooseKeywordCost(drawn, player.id, 'miracle', miracleCostsOf(ctx, drawn));
+  if (cost === undefined) return;
   const outcome = yield {
     decisionType: 'general' as const,
     player: player.id,
@@ -2019,7 +2031,7 @@ function* offerMiracleReveal(
     ability: {
       kind: 'triggered',
       targets: [],
-      effects: [{ op: 'miracleCast' }],
+      effects: [{ op: 'miracleCast', cost }],
       description: `Miracle ${manaCostTextOf(cost)} — cast it for its miracle cost`,
     },
     scope: { triggerObjectId: drawn.id },
@@ -3226,13 +3238,13 @@ function* resolveMadnessCast(
   ctx: GameContext,
   objectId: string | undefined,
   controllerId: PlayerId,
+  /** Set as the card was discarded: it holds even if the card has lost madness (Falkenrath Gorger). */
+  cost: ParsedManaCost,
 ): GameGen<void> {
   const card = ctx.state.exile.find((candidate) => candidate.id === objectId);
   if (card === undefined) return;
-  const cost = ctx.defs.get(card.oracleId)?.madness;
   const owner = card.ownerId;
   if (
-    cost !== undefined &&
     owner === controllerId &&
     freeCardIsCastable(ctx, card, owner, Infinity, 0, undefined, cost)
   ) {
@@ -3277,13 +3289,13 @@ function* resolveMiracleCast(
   ctx: GameContext,
   objectId: string | undefined,
   controllerId: PlayerId,
+  /** Set as the card was revealed. */
+  cost: ParsedManaCost,
 ): GameGen<void> {
   const owner = ctx.state.players.find((player) => player.id === controllerId);
   const card = owner?.hand.find((candidate) => candidate.id === objectId);
   if (owner === undefined || card === undefined) return;
-  const cost = ctx.defs.get(card.oracleId)?.miracle;
-  if (cost === undefined || !freeCardIsCastable(ctx, card, owner.id, Infinity, 0, undefined, cost))
-    return;
+  if (!freeCardIsCastable(ctx, card, owner.id, Infinity, 0, undefined, cost)) return;
   const outcome = yield {
     decisionType: 'general' as const,
     player: owner.id,
@@ -10876,7 +10888,7 @@ function* executeAbilityEffects(
         yield* resolveSuspendPlay(ctx, scope.triggerObjectId, controller.id);
         break;
       case 'madnessCast':
-        yield* resolveMadnessCast(ctx, scope.triggerObjectId, controller.id);
+        yield* resolveMadnessCast(ctx, scope.triggerObjectId, controller.id, effect.cost);
         break;
       case 'fabricate': {
         // CR 702.123a: counters only on the permanent that entered, still on the battlefield;
@@ -10973,7 +10985,7 @@ function* executeAbilityEffects(
         break;
       }
       case 'miracleCast':
-        yield* resolveMiracleCast(ctx, scope.triggerObjectId, controller.id);
+        yield* resolveMiracleCast(ctx, scope.triggerObjectId, controller.id, effect.cost);
         break;
       case 'searchLibrary': {
         const destinations =

@@ -1,3 +1,4 @@
+import { madnessCostsOf } from './zone-grants';
 import { withReadScope } from '../effects/layer-cache';
 import { copyData } from './copy-data';
 import { EngineBudgetError } from '../errors';
@@ -4460,7 +4461,9 @@ export function* discardCard(
   // Madness (CR 702.35a): "If a player would discard this card, that player discards it, but
   // exiles it instead of putting it into their graveyard." It is still a discard.
   const toLibrary = hidden || revealedToTop;
-  const madness = toLibrary ? undefined : ctx.defs.get(card.oracleId)?.madness;
+  const madness = toLibrary
+    ? undefined
+    : yield* chooseKeywordCost(card, card.ownerId, 'madness', madnessCostsOf(ctx, card));
   // "If a spell or ability an opponent controls causes you to discard this card, put it onto the
   // battlefield instead" (Wilt-Leaf Liege).
   const enters =
@@ -4521,13 +4524,33 @@ export function* discardCard(
       ability: {
         kind: 'triggered',
         targets: [],
-        effects: [{ op: 'madnessCast' }],
+        effects: [{ op: 'madnessCast', cost: madness }],
         description: `Madness ${manaCostTextOf(madness)} — cast it for its madness cost`,
       },
       scope: { triggerObjectId: discarded.id },
     });
   }
   return !hidden;
+}
+
+/** Which of a card's madness or miracle costs applies, picked by its owner when it has several. */
+export function* chooseKeywordCost(
+  card: EngineCardObject,
+  playerId: PlayerId,
+  keyword: 'madness' | 'miracle',
+  costs: readonly ParsedManaCost[],
+): GameGen<ParsedManaCost | undefined> {
+  if (costs.length < 2) return costs[0];
+  const outcome = yield {
+    decisionType: 'general',
+    player: playerId,
+    prompt: `${card.name} has ${keyword} more than once: choose the one to use.`,
+    options: costs.map((cost) => ({
+      type: 'chooseOption',
+      description: `Use ${keyword} ${manaCostTextOf(cost)}`,
+    })),
+  };
+  return costs[outcome.index];
 }
 
 /**

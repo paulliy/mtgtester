@@ -27,7 +27,7 @@ import {
   discardedThisTurn,
   mayCastCommanderFromCommand,
   mayCastWarped,
-  withGrantedGraveyardCasts,
+  withGrantedCasts,
   alternativeManaCost,
 } from './permissions';
 
@@ -257,7 +257,7 @@ function validatePlayFromZonePermission(
   zone: 'libraryTop' | 'graveyard',
   chosenBudgetType: string | undefined,
   spellDefinition?: CardDefinition,
-): { budgetType?: string; exileAfter?: true } {
+): { budgetType?: string; exileAfter?: true; gains?: PermanentGains } {
   const permission = playFromZonePermission(ctx, player.id, card, zone, spellDefinition);
   if (permission === null) throw new Error(`play from ${zone} is not legal`);
   if (permission.budgetTypes === undefined) {
@@ -270,6 +270,9 @@ function validatePlayFromZonePermission(
   return {
     budgetType: chosenBudgetType,
     ...(permission.exilesAfter?.includes(chosenBudgetType) === true ? { exileAfter: true } : {}),
+    ...(permission.gains?.[chosenBudgetType] === undefined
+      ? {}
+      : { gains: permission.gains[chosenBudgetType] }),
   };
 }
 
@@ -567,7 +570,12 @@ function* proposeCast(
   ) {
     throw new Error('command-zone casting permission is not legal');
   }
-  const def = withGrantedGraveyardCasts(ctx, obj, getDefByOracleId(ctx, obj.oracleId, obj.name));
+  const def = withGrantedCasts(
+    ctx,
+    obj,
+    getDefByOracleId(ctx, obj.oracleId, obj.name),
+    player.id,
+  );
   requireModeled(def, 'casting a spell');
   if (
     resolutionPermission === undefined &&
@@ -1098,7 +1106,7 @@ function* proposeCast(
     if (alt.ability === undefined)
       throw new Error('alternative spell face has no executable ability');
     // A split half cast with a granted flashback (Snapcaster Mage) is the only half offered from
-    // a graveyard (`withGrantedGraveyardCasts`); it is exiled as it leaves the stack (CR 702.34a).
+    // a graveyard (`withGrantedCasts`); it is exiled as it leaves the stack (CR 702.34a).
     exileOnResolution = alt.kind === 'split' && alt.from === 'graveyard';
     abilityDef = printedSpellDef;
   } else {
@@ -1115,7 +1123,13 @@ function* proposeCast(
   if (airbendCast) cost = AIRBEND_COST;
   // "Toughness X or less" (Finale of Eternity) is measured against the X announced here.
   abilityDef = bindSpellX(abilityDef, payload.x ?? 0);
-  if ((payload.x ?? 0) > 0 && (cost.x ?? 0) === 0 && abilityDef.announcesX !== true)
+  if (
+    (payload.x ?? 0) > 0 &&
+    (cost.x ?? 0) === 0 &&
+    abilityDef.announcesX !== true &&
+    // An {X} in a cost paid instead of the mana cost is already in that cost (`resolveFreeCard`).
+    resolutionPermission?.manaInstead === undefined
+  )
     throw new Error('this spell does not announce X');
   cost = withX(
     addGeneric(

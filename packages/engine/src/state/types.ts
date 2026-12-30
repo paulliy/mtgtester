@@ -1628,6 +1628,11 @@ export interface TurnHistory {
    * player (freerunning, CR 702.173a).
    */
   assassinOrCommanderDamagedPlayer?: Record<PlayerId, true>;
+  /**
+   * The creature types of everything a player controlled as it dealt combat damage to a player
+   * (prowl, CR 702.76a), under that player.
+   */
+  combatDamageCreatureTypes?: Record<PlayerId, string[]>;
   /** The players each permanent has dealt damage to, by the permanent's object id. */
   damagedPlayers?: Record<ObjectId, PlayerId[]>;
   /** The damage each source has dealt, under the player who controlled it then (Dragon Cultist). */

@@ -3,11 +3,12 @@ import { evaluateCondition } from '../cards/condition';
 import type { AlternativeCast } from '../cards/ability';
 import type { CardDefinition } from '../cards/definition';
 import type { ParsedManaCost } from '../mana/cost';
-import { subtractGeneric } from '../mana/cost';
+import { manaCostTextOf, subtractGeneric } from '../mana/cost';
+import { grantedSpellKeywords, spellCandidate } from '../state/queries';
 import { evaluateValueIn } from '../effects/values';
 import { retraceCast } from '../cards/grammar/zone-grants';
 import type { EngineCardObject, EnginePlayerState, GameContext } from '../state/types';
-import { grantedGraveyardCast } from '../state/zone-grants';
+import { grantedGraveyardCast, grantedWarpCosts } from '../state/zone-grants';
 
 /** CR 903.8: ordinary command-zone casting permission belongs to the designated owner. */
 export function mayCastCommanderFromCommand(
@@ -49,10 +50,54 @@ export function castsItselfFromExile(card: EngineCardObject, def: CardDefinition
 }
 
 /**
- * A graveyard card's definition with the ways to cast it that effects give it there: flashback,
- * then retrace for a card a static gives it to (Deeproot Historian; CR 702.81a).
+ * A card's definition with the ways to cast it that effects give it where it is: flashback and
+ * retrace in a graveyard, warp in a hand (Tannuk), and prowl anywhere (Hunting Velociraptor).
  */
-export function withGrantedGraveyardCasts(
+export function withGrantedCasts(
+  ctx: GameContext,
+  card: EngineCardObject,
+  def: CardDefinition,
+  casterId: PlayerId,
+): CardDefinition {
+  if (card.zone === 'graveyard') return withGrantedGraveyardCasts(ctx, card, def);
+  if (def.types.includes('Land')) return def;
+  const granted: AlternativeCast[] = [
+    ...(card.zone === 'hand' ? grantedWarpCosts(ctx, card) : []).map((manaCost) => ({
+      kind: 'nonMana' as const,
+      from: 'hand' as const,
+      manaCost,
+      mechanic: 'warp' as const,
+      description: `Warp ${manaCostTextOf(manaCost)}`,
+    })),
+    ...grantedSpellKeywords(ctx, casterId, { def, cardId: card.cardId }).flatMap((grant) =>
+      grant.keyword === 'prowl' && prowled(ctx, casterId, def)
+        ? [
+            {
+              kind: 'nonMana' as const,
+              manaCost: grant.cost,
+              mechanic: 'prowl' as const,
+              description: `Prowl ${manaCostTextOf(grant.cost)}`,
+            },
+          ]
+        : [],
+    ),
+  ];
+  if (granted.length === 0) return def;
+  return { ...def, alternativeCasts: [...(def.alternativeCasts ?? []), ...granted] };
+}
+
+/**
+ * Prowl's condition (CR 702.76a): a source its caster controlled, with any of the spell's creature
+ * types as it dealt the damage, dealt combat damage to a player this turn.
+ */
+function prowled(ctx: GameContext, casterId: PlayerId, def: CardDefinition): boolean {
+  const types = ctx.state.turnHistory?.combatDamageCreatureTypes?.[casterId] ?? [];
+  if (types.length === 0) return false;
+  return spellCandidate(ctx, casterId, def, '').subtypes.some((type) => types.includes(type));
+}
+
+/** Flashback, then retrace for a card a static gives it to (Deeproot Historian; CR 702.81a). */
+function withGrantedGraveyardCasts(
   ctx: GameContext,
   card: EngineCardObject,
   def: CardDefinition,

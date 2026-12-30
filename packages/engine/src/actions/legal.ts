@@ -23,7 +23,7 @@ import {
   discardedThisTurn,
   mayCastCommanderFromCommand,
   mayCastWarped,
-  withGrantedGraveyardCasts,
+  withGrantedCasts,
 } from '../casting/permissions';
 import { legalTargetMenus, type TargetMenu } from '../targets/announcement';
 import { planSpellPayment } from '../mana/spell-payment';
@@ -1121,7 +1121,7 @@ function priorityOptions(ctx: GameContext, player: EnginePlayerState): EngineAct
   ): void => {
     if (fromCommand && !mayCastCommanderFromCommand(player, obj)) return;
     const printedDef = getDefByOracleId(ctx, obj.oracleId, obj.name);
-    const def = fromGraveyard ? withGrantedGraveyardCasts(ctx, obj, printedDef) : printedDef;
+    const def = withGrantedCasts(ctx, obj, printedDef, player.id);
     let paymentCtx = ctx;
     let paymentPlayer = player;
     let paymentSources = sources;

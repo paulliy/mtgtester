@@ -18,6 +18,7 @@ import type { AbilityCost } from '../cards/ability';
 import type { GameGen } from '../decisions';
 import { addGeneric, manaCostTextOf, subtractColored, subtractGeneric } from '../mana/cost';
 import type { ParsedManaCost } from '../mana/cost';
+import { withX } from '../mana/cost';
 import { planSpellPayment } from '../mana/spell-payment';
 import {
   getDefByOracleId,
@@ -278,8 +279,35 @@ function freeCastXChoices(
   controllerId: PlayerId,
   selection: FreeCastSelection,
   lifeCost: number,
+  manaInstead: ParsedManaCost | undefined,
 ): number[] {
   const definition = selection.definition;
+  // An {X} in the cost paid instead (a miracle cost made from the mana cost) is announced too.
+  if ((manaInstead?.x ?? 0) > 0) {
+    const affordable = [0];
+    for (let x = 1; ; x++) {
+      const same = legalFreeCastSelections(
+        ctx,
+        card,
+        controllerId,
+        Infinity,
+        lifeCost,
+        undefined,
+        withX(manaInstead!, x),
+      ).some(
+        (other) =>
+          other.definition.name === definition.name &&
+          other.alternativeCast === selection.alternativeCast &&
+          other.altIndex === selection.altIndex &&
+          other.optionalCostCount === selection.optionalCostCount &&
+          other.additionalCostChoice === selection.additionalCostChoice &&
+          other.modes?.join() === selection.modes?.join() &&
+          [...selection.targets].every(([slot, id]) => other.targets.get(slot) === id),
+      );
+      if (!same) return affordable;
+      affordable.push(x);
+    }
+  }
   if (definition.announcesX !== true || definition.manaCost?.x !== undefined) return [0];
   const player = ctx.state.players.find((candidate) => candidate.id === controllerId)!;
   const costs: AbilityCost[] = [
@@ -371,7 +399,7 @@ export function* resolveFreeCard(
     throw new Error('invalid free-cast target response');
   }
   const player = ctx.state.players.find((candidate) => candidate.id === controllerId)!;
-  const xChoices = freeCastXChoices(ctx, card, controllerId, selection, lifeCost);
+  const xChoices = freeCastXChoices(ctx, card, controllerId, selection, lifeCost, manaInstead);
   let x = 0;
   if (xChoices.length > 1 || (xChoices[0] ?? 0) > 0) {
     const choice = yield {
@@ -417,7 +445,7 @@ export function* resolveFreeCard(
       card,
       withoutManaCost: true,
       ...(lifeCost > 0 ? { lifeCost } : {}),
-      ...(manaInstead === undefined ? {} : { manaInstead }),
+      ...(manaInstead === undefined ? {} : { manaInstead: withX(manaInstead, x) }),
       ...(exileIfGraveyardFromStack === true ? { exileIfGraveyardFromStack: true } : {}),
     },
   );
