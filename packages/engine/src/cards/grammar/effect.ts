@@ -133,6 +133,7 @@ import { CHOICE_IS_DECLINE_RE, parseTotalSentence } from './total-forms';
 import { parseGroupTargets, parseMomentSentence, parseTurnabout } from './moment-forms';
 import { parseForageBlock, parseSacrificeForPowerBlock, parseShareSentence } from './share-forms';
 import { parseGroupSentence } from './group-forms';
+import { parseOptionalTargetSentence } from './optional-target-forms';
 import { markSpellX, parsePileSentence } from './pile-forms';
 import { bindX, parseForEachCount, rewriteEqualTo, scaleByCount } from './amount-forms';
 import {
@@ -782,17 +783,20 @@ export function parseTokenCopyExceptions(text: string, card: OracleCard): TokenC
   // Only these reach a token's copiable values; any other exception stays unread.
   const carried: ReadonlySet<string> = new Set([
     'removeSupertypes',
+    'addSupertypes',
     'addTypes',
     'addSubtypes',
     'addKeywords',
     'addTriggers',
   ]);
   if (Object.keys(more).some((field) => !carried.has(field))) return null;
+  if (more.addSupertypes?.some((type) => type !== 'Legendary') === true) return null;
   const addTypes = [...(out.addTypes ?? []), ...(more.addTypes ?? [])];
   const addSubtypes = [...(out.addSubtypes ?? []), ...(more.addSubtypes ?? [])];
   return {
     ...out,
     ...(more.removeSupertypes?.includes('Legendary') === true ? { exceptNonLegendary: true } : {}),
+    ...(more.addSupertypes === undefined ? {} : { exceptLegendary: true as const }),
     ...(addTypes.length > 0 ? { addTypes } : {}),
     ...(addSubtypes.length > 0 ? { addSubtypes } : {}),
     ...(more.addKeywords === undefined ? {} : { addKeywords: more.addKeywords }),
@@ -7945,6 +7949,8 @@ export function parseEffectSentence(
       parseEffectSentence(text, args[1], args[2], { ...args[3], ...more }),
     );
   if (moment !== null) return moment;
+  const optional = parseOptionalTargetSentence(plain, args[3] ?? {});
+  if (optional !== null) return optional;
   const lower = args[0].toLowerCase().replace(/’/g, "'");
   // "Its controller investigates" (Fateful Absence): that player creates a Clue (CR 701.16a).
   if (/^its controller investigates\.?$/.test(lower))

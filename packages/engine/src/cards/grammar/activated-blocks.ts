@@ -27,6 +27,7 @@ import {
 } from '../selector';
 import { takesOneObject } from '../source-identity';
 import { FAERIE_ROGUE_1_1, TREASURE } from '../tokens';
+import { parseManaCost } from '../../mana/cost';
 import { constant, type Value } from '../value';
 
 import { parseDynamicCountValue } from './amount';
@@ -64,6 +65,12 @@ const whenCostObject = (selector: Selector, then: Effect[], otherwise: Effect[])
   then,
   else: otherwise,
 });
+
+/** A name read off the lowercased line, in the card's own capitals. */
+function printedName(name: string, card: OracleCard): string {
+  const at = card.oracleText.toLowerCase().indexOf(name);
+  return at < 0 ? name : card.oracleText.slice(at, at + name.length);
+}
 
 const thisTurn = (rule: RuleStatic): Effect[] => [
   { op: 'thisTurnAbility', abilities: [], ruleStatics: [rule] },
@@ -731,6 +738,121 @@ const BLOCKS: readonly (readonly [RegExp, Block])[] = [
             graveyardOwnerSlot: first,
             filter: ofType('Artifact'),
           }),
+        },
+      ];
+    },
+  ],
+  // Inferno of the Star Mounts.
+  [
+    new RegExp(
+      `^${SELF} gets \\+1/\\+0 until end of turn\\. when its power becomes (\\d+) this way, it deals (\\d+) damage to any target$`,
+    ),
+    (m) => [
+      { op: 'pumpUntilEot', target: 'source', power: 1, toughness: 0 },
+      {
+        op: 'conditionalEffect',
+        condition: {
+          kind: 'compareValues',
+          left: { kind: 'powerOfSource' },
+          cmp: '==',
+          right: constant(Number(m[1])),
+        },
+        then: [
+          {
+            op: 'reflexiveTrigger',
+            then: {
+              kind: 'triggered',
+              targets: [{ kind: 'anyTarget' }],
+              effects: [{ op: 'dealDamage', target: 0, amount: constant(Number(m[2])) }],
+              description: `It deals ${m[2] as string} damage to any target`,
+            },
+          },
+        ],
+        else: [],
+      },
+    ],
+  ],
+  // Cursecloth Wrappings.
+  [
+    /^target creature card in your graveyard gains embalm until end of turn\. the embalm cost is equal to its mana cost$/,
+    (_m, slot) => [
+      {
+        op: 'grantEmbalmUntilEot',
+        target: slot({
+          kind: 'cardInGraveyard',
+          graveyardOwnerScope: 'controller',
+          filter: ofType('Creature'),
+        }),
+      },
+    ],
+  ],
+  // The Grim Captain's Locker.
+  [
+    /^until end of turn, each creature card in your graveyard gains "escape—((?:\{[^}]+\})+), exile (\w+) other cards from your graveyard\."?"?$/,
+    (m) => {
+      const { cost, unsupportedSymbols } = parseManaCost((m[1] as string).toUpperCase());
+      const exileOthers = parseAmount(m[2] as string);
+      return cost === null || unsupportedSymbols.length > 0 || exileOthers === null
+        ? null
+        : [{ op: 'grantEscapeUntilEotEach', selector: ofType('Creature'), cost, exileOthers }];
+    },
+  ],
+  // Osteomancer Adept.
+  [
+    /^until end of turn, you may cast creature spells from your graveyard by foraging in addition to paying their other costs\. if you cast a spell this way, that creature enters with a finality counter on it$/,
+    () => [
+      {
+        op: 'castFromGraveyardByForagingUntilEot',
+        filter: ofType('Creature'),
+        entersWithCounter: 'finality',
+      },
+    ],
+  ],
+  // Helm of Kaldra.
+  [
+    /^if you control equipment named (.+), (.+), and (.+), create kaldra, a legendary 4\/4 colorless avatar creature token\. attach those equipment to it$/,
+    (m, _slot, card) => {
+      const names = m
+        .slice(1, 4)
+        .map((name) => (name === '~' ? card.name : printedName(name, card)));
+      const equipment = (name: string): Selector =>
+        allOf({ kind: 'name', value: name }, ofSubtype('Equipment'), YOURS);
+      return [
+        {
+          op: 'conditionalEffect',
+          condition: {
+            kind: 'allOf',
+            of: names.map((name) => ({
+              kind: 'countPermanents',
+              selector: equipment(name),
+              scope: 'you',
+              cmp: '>=',
+              n: 1,
+            })),
+          },
+          then: [
+            {
+              op: 'createToken',
+              spec: {
+                name: 'Kaldra',
+                typeLine: 'Token Creature — Avatar',
+                types: ['Creature'],
+                subtypes: ['Avatar'],
+                colors: [],
+                power: 4,
+                toughness: 4,
+                legendary: true,
+              },
+              count: constant(1),
+            },
+            // The effect names every Equipment with those names, however many there are.
+            {
+              op: 'attach',
+              what: { matching: anyOf(...names.map(equipment)) },
+              to: 'createdToken',
+            },
+          ],
+          else: [],
         },
       ];
     },

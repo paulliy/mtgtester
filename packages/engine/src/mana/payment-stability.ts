@@ -675,6 +675,7 @@ const RULES_IRRELEVANT_TO_PRODUCTION: ReadonlySet<string> = new Set([
   'opponentNonHandSpellCostIncrease',
   'opponentsAttackWithAll',
   'playFromZone',
+  'castOwnExiledWithSource',
   'additionalLandDrops',
   'counterPlacementReplacement',
   // Damage modifiers change only how much damage is dealt. No source's production reads damage,
@@ -733,6 +734,7 @@ const RULES_IRRELEVANT_TO_PRODUCTION: ReadonlySet<string> = new Set([
   'otherPermanentsEnterTapped',
   'tokenCountMultiplier',
   'tokenCreationReplacement',
+  'mayCreateTokensInstead',
   // Another way to pay for a spell, which no mana source reads.
   'castWithoutPayingManaCost',
   'untapDuringOthersUntapSteps',

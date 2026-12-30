@@ -1079,6 +1079,9 @@ const effectExpressions = {
   returnToHand: {},
   returnOneToHand: { selector: selector },
   sacrificeSelfUnless: { selector: selector },
+  grantEmbalmUntilEot: {},
+  grantEscapeUntilEotEach: { selector: selector },
+  castFromGraveyardByForagingUntilEot: { filter: selector },
   handToBattlefield: {
     filter: selector,
     maxManaValue: optional(numberValue),

@@ -2098,6 +2098,8 @@ export function* moveObject(
     if (ctx.state.temporaryFlashback !== undefined) delete ctx.state.temporaryFlashback[obj.cardId];
     if (ctx.state.graveyardCastThisTurn !== undefined)
       delete ctx.state.graveyardCastThisTurn[obj.cardId];
+    if (ctx.state.temporaryGraveyardCasts !== undefined)
+      delete ctx.state.temporaryGraveyardCasts[obj.cardId];
   }
 
   if (from === 'battlefield' && target.zone === 'graveyard') {
@@ -3142,7 +3144,86 @@ export interface TokenGroup {
   withCounters?: Record<string, number>;
 }
 
-export function tokenReplacementsFor(ctx: GameContext, controllerId: PlayerId): TokenReplacement[] {
+/** A "you may instead create" static of `controllerId` that applies to a creation event now. */
+interface TokenAlternative {
+  id: string;
+  sourceCardId: string;
+  /** What it offers, by the id `chooseTokenAlternatives` returns for each. */
+  offers: { id: string; label: string; spec: () => TokenSpec }[];
+}
+
+function tokenAlternativesFor(ctx: GameContext, controllerId: PlayerId): TokenAlternative[] {
+  const out: TokenAlternative[] = [];
+  for (const [index, entry] of gatherRuleStatics(ctx).entries()) {
+    const rule = entry.static;
+    if (rule.kind !== 'mayCreateTokensInstead' || entry.controllerId !== controllerId) continue;
+    if (rule.first === 'yourTurns' && ctx.state.currentTurnPlayer !== controllerId) continue;
+    if (rule.first !== undefined && ctx.state.createdTokenThisTurn[controllerId] === true) continue;
+    const id = `may:${entry.sourceCardId}:${index}`;
+    const offers: TokenAlternative['offers'] = (rule.alternatives ?? []).map((spec, option) => ({
+      id: `${id}:${option}`,
+      label: `${spec.name} tokens`,
+      spec: () => spec,
+    }));
+    if (rule.copying !== undefined) {
+      const source = ctx.state.battlefield.find((perm) => perm.cardId === entry.sourceCardId);
+      for (const perm of ctx.state.battlefield) {
+        if (rule.copying === 'anotherCreature' ? perm === source : perm.id !== source?.attachedTo)
+          continue;
+        if (!computeCharacteristics(ctx, perm).types.includes('Creature')) continue;
+        offers.push({
+          id: `${id}:${perm.id}`,
+          label: `copies of ${perm.name}`,
+          spec: () => tokenSpecCopying(ctx, perm, false),
+        });
+      }
+    }
+    if (offers.length > 0) out.push({ id, sourceCardId: entry.sourceCardId, offers });
+  }
+  return out;
+}
+
+/** Ask for each "you may instead create" whether to, and which tokens; the chosen offers' ids. */
+function* chooseTokenAlternatives(
+  ctx: GameContext,
+  controllerId: PlayerId,
+  label: string,
+): GameGen<string[]> {
+  const chosen: string[] = [];
+  for (const alternative of withReadScope(ctx, () => tokenAlternativesFor(ctx, controllerId))) {
+    const source = ctx.state.battlefield.find((perm) => perm.cardId === alternative.sourceCardId);
+    const outcome = yield {
+      decisionType: 'general',
+      player: controllerId,
+      prompt: `${source?.name ?? 'Replacement'}: create other tokens instead of ${label}?`,
+      options: [
+        plainOption({
+          type: 'decline',
+          description: `Create ${label}`,
+          verb: `Create ${label}`,
+          role: 'decline',
+        }),
+        ...alternative.offers.map((offer) =>
+          plainOption({
+            type: 'tokenReplacement',
+            description: `Create that many ${offer.label} instead`,
+            verb: `Create ${offer.label}`,
+          }),
+        ),
+      ],
+    };
+    const offer = alternative.offers[outcome.index - 1];
+    if (offer !== undefined) chosen.push(offer.id);
+  }
+  return chosen;
+}
+
+/** `order` also names the "you may instead create" offers its controller took. */
+export function tokenReplacementsFor(
+  ctx: GameContext,
+  controllerId: PlayerId,
+  order: readonly string[] = [],
+): TokenReplacement[] {
   const replacements: TokenReplacement[] = [];
   const perCard = new Map<string, number>();
   const nextId = (cardId: string): string => {
@@ -3181,6 +3262,18 @@ export function tokenReplacementsFor(ctx: GameContext, controllerId: PlayerId): 
       );
     }
   }
+  if (order.some((id) => id.startsWith('may:')))
+    for (const { sourceCardId, offers } of tokenAlternativesFor(ctx, controllerId)) {
+      const taken = offers.find(({ id }) => order.includes(id));
+      if (taken !== undefined)
+        replacements.push({
+          id: taken.id,
+          sourceCardId,
+          kind: 'instead',
+          spec: taken.spec(),
+          requires: 'token',
+        });
+    }
   return replacements;
 }
 
@@ -3370,13 +3463,17 @@ function planTokenCreationIn(
   controllerId: PlayerId,
   order?: readonly string[],
 ): TokenGroup[] {
-  return replaceTokenEvent(initial, tokenReplacementsFor(ctx, controllerId), (applicable) => {
-    for (const id of order ?? []) {
-      const chosen = applicable.find((replacement) => replacement.id === id);
-      if (chosen !== undefined) return chosen;
-    }
-    return defaultTokenReplacement(applicable);
-  });
+  return replaceTokenEvent(
+    initial,
+    tokenReplacementsFor(ctx, controllerId, order),
+    (applicable) => {
+      for (const id of order ?? []) {
+        const chosen = applicable.find((replacement) => replacement.id === id);
+        if (chosen !== undefined) return chosen;
+      }
+      return defaultTokenReplacement(applicable);
+    },
+  );
 }
 
 /**
@@ -3407,9 +3504,10 @@ function* chooseTokenEventOrder(
   const label = initial.every(({ spec }) => spec.name === first.spec.name)
     ? `${total} ${first.spec.name} token${total === 1 ? '' : 's'}`
     : `${total} tokens`;
-  const all = withReadScope(ctx, () => tokenReplacementsFor(ctx, controllerId));
+  const taken = yield* chooseTokenAlternatives(ctx, controllerId, label);
+  const all = withReadScope(ctx, () => tokenReplacementsFor(ctx, controllerId, taken));
   // Doublers and "one of each" give the same tokens in any order.
-  if (all.length < 2 || !all.some((r) => r.kind === 'add' || r.kind === 'instead')) return chosen;
+  if (all.length < 2 || !all.some((r) => r.kind === 'add' || r.kind === 'instead')) return taken;
   const outcomeAfter = (groups: readonly TokenGroup[], first: TokenReplacement): string => {
     const rest = all.filter((r) => r !== first && !chosen.includes(r.id));
     let next = applyTokenReplacement(groups, first);
@@ -3456,7 +3554,7 @@ function* chooseTokenEventOrder(
     groups = applyTokenReplacement(groups, next);
     pending = pending.filter((r) => r !== next);
   }
-  return asked.length === 0 ? [] : chosen;
+  return asked.length === 0 ? taken : chosen;
 }
 
 /**
@@ -3630,7 +3728,7 @@ function plannedTokens(
   return withReadScope(ctx, () =>
     replaceTokenEvent(
       [{ spec, count, named: true }],
-      tokenReplacementsFor(ctx, controllerId).filter(({ kind }) => kind !== 'multiply'),
+      tokenReplacementsFor(ctx, controllerId, order).filter(({ kind }) => kind !== 'multiply'),
       defaultTokenReplacement,
     ),
   );
@@ -3776,8 +3874,9 @@ function* attachedTokenGroups(
 export function* createTokensThatMayDevour(
   ...args: Parameters<typeof createTokens>
 ): GameGen<EnginePermanent[]> {
-  const [ctx, spec, count, controllerId, entersTapped = false, multiplied = false, order] = args;
+  const [ctx, spec, count, controllerId, entersTapped = false, multiplied = false] = args;
   if (count <= 0) return [];
+  const order = args[6] ?? (yield* chooseTokenReplacementOrder(ctx, spec, count, controllerId));
   const planned = plannedTokens(ctx, spec, count, controllerId, multiplied, order);
   const attached = yield* attachedTokenGroups(ctx, planned, controllerId);
   const groups = yield* devouringTokenGroups(ctx, attached, controllerId);

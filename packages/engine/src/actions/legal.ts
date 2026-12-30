@@ -22,6 +22,7 @@ import {
   castsItselfFromGraveyard,
   discardedThisTurn,
   mayCastCommanderFromCommand,
+  castWithExiler,
   mayCastWarped,
   casualtyCosts,
   casualtyLabel,
@@ -2514,6 +2515,7 @@ function priorityOptions(ctx: GameContext, player: EnginePlayerState): EngineAct
       (obj.ownerId === player.id && obj.onAdventure === true) ||
       obj.playableUntilEotBy === player.id ||
       mayCastWarped(ctx, obj, player.id) ||
+      castWithExiler(ctx, obj, player.id) !== undefined ||
       // A prepared permanent's prepare-spell copy (CR 722.3c).
       preparedCopyHolder(ctx, obj)?.controllerId === player.id ||
       (obj.ownerId === player.id &&

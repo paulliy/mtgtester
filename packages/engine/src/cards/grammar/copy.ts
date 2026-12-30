@@ -233,6 +233,11 @@ export function parseCopyExceptions(
       }
       continue;
     }
+    // "Except it's legendary" (Adagia, Windswept Bastion).
+    if (clause === 'is legendary') {
+      addSupertypes.push('Legendary');
+      continue;
+    }
     if (clause === "isn't legendary") {
       removeSupertypes.push('Legendary');
       continue;

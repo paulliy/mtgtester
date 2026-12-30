@@ -22,6 +22,7 @@ export const SOURCE_FILES = [
   'packages/engine/src/effects/library-takes.ts',
   'packages/engine/src/effects/lethal-damage.ts',
   'packages/engine/src/effects/lone-acts.ts',
+  'packages/engine/src/cards/grammar/optional-target-forms.ts',
   'packages/engine/src/effects/table-acts.ts',
   'packages/engine/src/effects/table-choices.ts',
   'packages/engine/src/effects/votes.ts',

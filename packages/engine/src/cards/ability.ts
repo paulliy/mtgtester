@@ -242,6 +242,8 @@ export interface AlternativeCast {
    * offered only when it couldn't be cast at this time otherwise.
    */
   mechanic?: 'warp' | 'mayhem' | 'freerunning' | 'web-slinging' | 'sneak' | 'flash' | 'prowl';
+  /** "If you cast a spell this way, that creature enters with a finality counter on it." */
+  entersWithCounter?: string;
   /** The spell can be cast this way only with X this high or lower (Silver Scrutiny). */
   maxX?: number;
   /** "This spell costs {X} less to cast this way" (Visions of Glory): generic mana taken off. */
@@ -1050,6 +1052,8 @@ export interface TokenCopyFields {
   /** Who creates it, when not you: "that creature's controller creates …" (Bramble Sovereign). */
   forPlayer?: EffectRef;
   exceptNonLegendary?: boolean;
+  /** "Except it's legendary" (Adagia, Windswept Bastion). */
+  exceptLegendary?: true;
   addTypes?: string[];
   /** "it's a Spirit in addition to its other types". */
   addSubtypes?: string[];
@@ -3297,7 +3301,8 @@ export type Effect =
    */
   | {
       op: 'attach';
-      what: 'source' | 'triggerObject';
+      /** `matching`: "attach those Equipment to it" (Helm of Kaldra), each one its owner's pick. */
+      what: 'source' | 'triggerObject' | { matching: Selector };
       to: 'triggerObject' | 'createdToken';
       requireAura?: true;
       optional?: true;
@@ -3604,6 +3609,27 @@ export type Effect =
    * flashback cost is equal to its mana cost." (Snapcaster Mage, CR 702.34).
    */
   | { op: 'grantFlashbackUntilEot'; target: EffectRef }
+  /**
+   * "Target creature card in your graveyard gains embalm until end of turn. The embalm cost is
+   * equal to its mana cost" (Cursecloth Wrappings, CR 702.128a).
+   */
+  | { op: 'grantEmbalmUntilEot'; target: EffectRef }
+  /**
+   * "Until end of turn, each creature card in your graveyard gains "Escape—{3}{B}, Exile four
+   * other cards from your graveyard"" (The Grim Captain's Locker): the cards there now (CR 611.2c).
+   */
+  | {
+      op: 'grantEscapeUntilEotEach';
+      selector: Selector;
+      cost: ParsedManaCost;
+      exileOthers: number;
+    }
+  /**
+   * "Until end of turn, you may cast creature spells from your graveyard by foraging in addition
+   * to paying their other costs. If you cast a spell this way, that creature enters with a
+   * finality counter on it" (Osteomancer Adept).
+   */
+  | { op: 'castFromGraveyardByForagingUntilEot'; filter: Selector; entersWithCounter: string }
   /** "Each instant and sorcery card in your graveyard gains flashback …" (Past in Flames). */
   | { op: 'grantFlashbackUntilEotEach'; selector: Selector }
   /** "Put target card from your graveyard on the bottom of your library" (Mistveil Plains). */
@@ -3632,8 +3658,14 @@ export type Effect =
    * "…unless you tap an untapped permanent you control" (Command Bridge). The controller chooses
    * on resolution: return (or tap) one matching permanent, or let the source be sacrificed. Doing
    * it is optional even when possible, and with no matching permanent the source is sacrificed.
+   * `exileWithSource` is champion's "unless you exile another Elf you control" (CR 702.72a), the
+   * card linked to the source for `returnExiledWithSource`.
    */
-  | { op: 'sacrificeSelfUnless'; action: 'returnToHand' | 'tap'; selector: Selector }
+  | {
+      op: 'sacrificeSelfUnless';
+      action: 'returnToHand' | 'tap' | 'exileWithSource';
+      selector: Selector;
+    }
   /**
    * "Put a/any number of `<filter>` cards from your hand onto the battlefield" — Broodcaller
    * Scourge's single bounded pick and Last March of the Ents' unbounded "any number" share one
