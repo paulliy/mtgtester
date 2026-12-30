@@ -160,8 +160,6 @@ const counters = (card: string, counter: string, equals: number) => ({
 });
 const board = (battlefield: unknown[], hand: string[] = [], rest = {}) =>
   ({ P1: { battlefield, hand, ...rest } }) as Play['seats'];
-const versus = (mine: unknown[], theirs: unknown[], hand: string[] = []) =>
-  ({ ...board(mine, hand), P2: { battlefield: theirs } }) as Play['seats'];
 const nextTurn = {
   continue: { throughCombat: true, toPostcombatMain: true, toEndStep: true, throughNextTurn: true },
 } as const;

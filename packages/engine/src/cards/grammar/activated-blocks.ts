@@ -26,7 +26,7 @@ import {
   type Selector,
 } from '../selector';
 import { takesOneObject } from '../source-identity';
-import { FAERIE_ROGUE_1_1, TREASURE } from '../tokens';
+import { creatureToken, FAERIE_ROGUE_1_1, TREASURE } from '../tokens';
 import { parseManaCost } from '../../mana/cost';
 import { constant, type Value } from '../value';
 
@@ -834,16 +834,14 @@ const BLOCKS: readonly (readonly [RegExp, Block])[] = [
           then: [
             {
               op: 'createToken',
-              spec: {
+              spec: creatureToken({
                 name: 'Kaldra',
-                typeLine: 'Token Creature — Avatar',
-                types: ['Creature'],
                 subtypes: ['Avatar'],
                 colors: [],
                 power: 4,
                 toughness: 4,
                 legendary: true,
-              },
+              }),
               count: constant(1),
             },
             // The effect names every Equipment with those names, however many there are.
