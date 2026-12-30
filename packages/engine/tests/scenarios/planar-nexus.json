@@ -1,0 +1,99 @@
+{
+  "schemaVersion": 1,
+  "card": "Planar Nexus",
+  "supportCards": [
+    {
+      "name": "Scenario Merfolk",
+      "typeLine": "Creature — Merfolk",
+      "manaCost": "{1}{U}",
+      "oracleText": "",
+      "power": "2",
+      "toughness": "2"
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "planar-nexus-any-color",
+      "title": "Planar Nexus: any color",
+      "clauses": [2, 3],
+      "instructions": ["Cast Scenario Merfolk with Planar Nexus and two Wastes."],
+      "expectedOutcome": "Scenario Merfolk is on the battlefield.",
+      "seats": {
+        "P1": {
+          "hand": ["Scenario Merfolk"],
+          "battlefield": ["Planar Nexus", "Wastes", "Wastes"]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/^Cast Scenario Merfolk/"
+        }
+      ],
+      "expect": [
+        {
+          "zone": {
+            "player": "P1",
+            "zone": "battlefield",
+            "has": ["Scenario Merfolk"]
+          }
+        },
+        {
+          "tapped": {
+            "card": "Planar Nexus",
+            "equals": true
+          }
+        }
+      ]
+    },
+    {
+      "id": "planar-nexus-desert",
+      "title": "Planar Nexus: it’s a Desert",
+      "clauses": [1],
+      "instructions": [
+        "Activate Lazotep Quarry with X=2, sacrificing Planar Nexus, on Scenario Merfolk in your graveyard."
+      ],
+      "expectedOutcome": "You have a 4/4 Scenario Merfolk token, and Lazotep Quarry is still on the battlefield.",
+      "seats": {
+        "P1": {
+          "battlefield": ["Lazotep Quarry", "Planar Nexus", "Wastes", "Wastes", "Wastes", "Wastes"],
+          "graveyard": ["Scenario Merfolk"]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/X=2/",
+          "targets": ["Scenario Merfolk"]
+        },
+        {
+          "player": "P1",
+          "choose": "/^Sacrifice Planar Nexus/"
+        }
+      ],
+      "expect": [
+        {
+          "stats": {
+            "card": "Scenario Merfolk",
+            "power": 4,
+            "toughness": 4
+          }
+        },
+        {
+          "zone": {
+            "player": "P1",
+            "zone": "graveyard",
+            "has": ["Planar Nexus"]
+          }
+        },
+        {
+          "zone": {
+            "player": "P1",
+            "zone": "battlefield",
+            "has": ["Lazotep Quarry"]
+          }
+        }
+      ]
+    }
+  ]
+}

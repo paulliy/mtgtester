@@ -23,7 +23,9 @@ import {
   discardedThisTurn,
   mayCastCommanderFromCommand,
   mayCastWarped,
-  withGrantedGraveyardCasts,
+  casualtyCosts,
+  casualtyLabel,
+  withGrantedCasts,
 } from '../casting/permissions';
 import { legalTargetMenus, type TargetMenu } from '../targets/announcement';
 import { planSpellPayment } from '../mana/spell-payment';
@@ -126,11 +128,13 @@ import {
   abilityOfPermanent,
   targetingFromDefinition,
   preparedCopyHolder,
+  activatesOnlyOnce,
   activationCostReductionFor,
   unblockedAttackersOf,
   lifeBudget,
   castMatchingSpellThisTurn,
   hasOwnRuleStatic,
+  raisedToMinimum,
   spellCostAsSpent,
 } from '../state/queries';
 import { spellManaValue, faceDownSpellOracleId } from '../state/objects';
@@ -180,6 +184,8 @@ export type PriorityActionPayload =
       optionalCostCount?: number;
       /** Which of `spellAdditionalCostChoices` the caster pays (CR 601.2b). */
       additionalCostChoice?: number;
+      /** How many of the spell's casualty costs are paid (CR 702.153a; see `casualtyCosts`). */
+      casualtyPaid?: number;
       /** The permanent whose costly permission a library-top cast uses (`libraryTopCastCosts`). */
       libraryTopPermission?: string;
       alternativeCast?:
@@ -1119,7 +1125,7 @@ function priorityOptions(ctx: GameContext, player: EnginePlayerState): EngineAct
   ): void => {
     if (fromCommand && !mayCastCommanderFromCommand(player, obj)) return;
     const printedDef = getDefByOracleId(ctx, obj.oracleId, obj.name);
-    const def = fromGraveyard ? withGrantedGraveyardCasts(ctx, obj, printedDef) : printedDef;
+    const def = withGrantedCasts(ctx, obj, printedDef, player.id);
     let paymentCtx = ctx;
     let paymentPlayer = player;
     let paymentSources = sources;
@@ -1333,11 +1339,14 @@ function priorityOptions(ctx: GameContext, player: EnginePlayerState): EngineAct
         cardId: obj.cardId,
       });
       const unreduced = addGeneric(FACE_DOWN_COST, increase);
-      const cost = subtractGeneric(
-        faceDownReduction.colored === undefined
-          ? unreduced
-          : subtractColored(unreduced, faceDownReduction.colored),
-        faceDownReduction.generic,
+      const cost = raisedToMinimum(
+        ctx,
+        subtractGeneric(
+          faceDownReduction.colored === undefined
+            ? unreduced
+            : subtractColored(unreduced, faceDownReduction.colored),
+          faceDownReduction.generic,
+        ),
       );
       // Convoke or improvise granted to the vanilla face-down spell helps pay (Inspiring Statuary).
       const faceDownDef = getDefByOracleId(ctx, faceDownId, 'face-down spell');
@@ -1726,14 +1735,30 @@ function priorityOptions(ctx: GameContext, player: EnginePlayerState): EngineAct
                         `mode ${mode + 1}`,
                     )
                     .join('; ');
-            for (const optionalCostCount of optionalCounts) {
+            // Casualty (CR 702.153a): each instance is an additional cost to pay or not.
+            const casualties = casualtyCosts(castCtx, player.id, {
+              def: castingDef,
+              cardId: obj.cardId,
+            });
+            const announcements = optionalCounts.flatMap((optionalCostCount) =>
+              [0, ...casualties.keys()].map((_, casualtyPaid) => ({
+                optionalCostCount,
+                casualtyPaid,
+              })),
+            );
+            for (const { optionalCostCount, casualtyPaid } of announcements) {
               const optionalCosts: AbilityCost[] = [];
               if (optional !== undefined) {
                 for (let i = 0; i < optionalCostCount; i++) {
                   optionalCosts.push({ kind: 'mana', cost: optional.cost });
                 }
               }
-              const additionalCosts = [...spellAdditionalCosts, ...modeCosts, ...optionalCosts];
+              const additionalCosts = [
+                ...spellAdditionalCosts,
+                ...modeCosts,
+                ...optionalCosts,
+                ...casualties.slice(0, casualtyPaid),
+              ];
               const fullCostAt = (increase: number): ParsedManaCost =>
                 reduce(addGeneric(addManaCosts(cost, manaPortionOf(additionalCosts)), increase), x);
               const taxesTargets = gatherRuleStatics(castCtx).some(
@@ -1852,6 +1877,7 @@ function priorityOptions(ctx: GameContext, player: EnginePlayerState): EngineAct
                     (xSymbols > 0 || announcesAdditionalX ? ` with X=${x}` : '') +
                     (modeLabel !== undefined ? ` — ${modeLabel}` : '') +
                     optionalLabel +
+                    (casualtyPaid > 0 ? ` — ${casualtyLabel(casualtyPaid)}` : '') +
                     (fromCommand
                       ? ` from the command zone${tax > 0 ? `, commander tax {${tax}}` : ''}`
                       : '') +
@@ -1883,6 +1909,7 @@ function priorityOptions(ctx: GameContext, player: EnginePlayerState): EngineAct
                         }
                       : {}),
                     ...(optionalCostCount > 0 ? { optionalCostCount } : {}),
+                    ...(casualtyPaid > 0 ? { casualtyPaid } : {}),
                     ...(reductionSlot !== undefined ? { targetReductionSlot: reductionSlot } : {}),
                     ...(targeted.length > 0 ? { targetReductionAmount: discount } : {}),
                     ...(increases.length > 1 ? { targetingIncrease: increase } : {}),
@@ -1933,11 +1960,18 @@ function priorityOptions(ctx: GameContext, player: EnginePlayerState): EngineAct
                     ...(tax > 0 ? { commanderTax: tax } : {}),
                     ...(xSymbols > 0 || announcesAdditionalX ? { x } : {}),
                     ...(modeLabel !== undefined ? { modeLabel } : {}),
-                    ...(variant.additionalCostChoice !== undefined
+                    ...(variant.additionalCostChoice !== undefined || casualtyPaid > 0
                       ? {
-                          additionalCostLabel:
-                            castingDef.spellAdditionalCostChoices?.[variant.additionalCostChoice]
-                              ?.description,
+                          additionalCostLabel: [
+                            ...(variant.additionalCostChoice === undefined
+                              ? []
+                              : [
+                                  castingDef.spellAdditionalCostChoices?.[
+                                    variant.additionalCostChoice
+                                  ]?.description,
+                                ]),
+                            ...(casualtyPaid > 0 ? [casualtyLabel(casualtyPaid)] : []),
+                          ].join(', '),
                         }
                       : {}),
                     ...(optionalCostCount > 0
@@ -2063,7 +2097,21 @@ function priorityOptions(ctx: GameContext, player: EnginePlayerState): EngineAct
         start: number,
         zonePermission: { budgetTypes?: string[] } | null,
         separatelyCastable: boolean,
+        face?: CardDefinition,
       ): void => {
+        // An X counts toward the spell's mana value (CR 202.3e), so each X has its own answer.
+        const budgetsAt = (x: number): string[] =>
+          (x === 0
+            ? zonePermission
+            : playFromZonePermission(
+                ctx,
+                player.id,
+                obj,
+                fromGraveyard ? 'graveyard' : 'libraryTop',
+                face,
+                x,
+              )
+          )?.budgetTypes ?? [];
         if (zonePermission === null && !separatelyCastable) {
           options.splice(start);
         } else if (zonePermission?.budgetTypes !== undefined) {
@@ -2074,6 +2122,7 @@ function priorityOptions(ctx: GameContext, player: EnginePlayerState): EngineAct
                 PriorityActionPayload,
                 { kind: 'castSpell' }
               >;
+              if (!budgetsAt(castPayload.x ?? 0).includes(budgetType)) continue;
               options.push({
                 ...option,
                 description: `${option.description} (using ${zoneBudgetLabel(budgetType)} permission)`,
@@ -2131,6 +2180,7 @@ function priorityOptions(ctx: GameContext, player: EnginePlayerState): EngineAct
           ),
           fromLibraryTop &&
             castFromLibraryTopCandidates(ctx, player.id, face).some((card) => card.id === obj.id),
+          face,
         );
       }
     }
@@ -2509,8 +2559,9 @@ function priorityOptions(ctx: GameContext, player: EnginePlayerState): EngineAct
         perm.activationsThisTurn.includes(index)
       )
         continue;
-      // CR 702.177: an exhaust ability can be activated only once for this object, ever.
-      if (activated.exhaust === true && perm.exhaustedAbilities?.includes(index) === true) continue;
+      // CR 702.177, 702.193: an exhaust or power-up ability is activated only once by this object.
+      if (activatesOnlyOnce(activated) && perm.exhaustedAbilities?.includes(index) === true)
+        continue;
       // CR 606.3 — a loyalty ability (one with a loyalty cost) may be activated only if no
       // loyalty ability of this permanent has already been activated this turn. The restriction
       // is on the *permanent*, not the specific ability, so any prior activation this turn
@@ -2562,7 +2613,8 @@ function priorityOptions(ctx: GameContext, player: EnginePlayerState): EngineAct
         );
         xChoices.push(...[...values].sort((a, b) => a - b).filter(payableAt));
       } else if (xSymbols === 0) {
-        for (let x = activated.minX ?? 0; payableAt(x); x++) xChoices.push(x);
+        const most = activated.maxX ?? Infinity;
+        for (let x = activated.minX ?? 0; x <= most && payableAt(x); x++) xChoices.push(x);
       } else {
         for (let x = activated.minX ?? 0; ; x++) {
           if (!canPay(reducedWithX(x), player.manaEntries, usable, allows, lifeBudget(ctx, player)))

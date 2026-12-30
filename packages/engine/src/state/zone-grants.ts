@@ -2,7 +2,7 @@
 import type { ActivatedAbility } from '../cards/ability';
 import { encoreAbility, scavengeAbility } from '../cards/grammar/zone-grants';
 import type { RuleStatic } from '../cards/rule-statics';
-import { emptyCost } from '../mana/cost';
+import { emptyCost, manaCostTextOf, subtractGeneric, type ParsedManaCost } from '../mana/cost';
 import { selectMatches } from '../cards/selector';
 import { cardZoneCandidate, gatherRuleStatics, getDefByOracleId, spellPower } from './queries';
 import { spellManaValue } from './objects';
@@ -17,7 +17,7 @@ function grantsFor(
 ): ZoneGrant[] {
   return gatherRuleStatics(ctx).flatMap(({ static: rule, controllerId, sourceCardId }) => {
     if (rule.kind !== 'cardsInZoneHave' || rule.zone !== zone) return [];
-    if (controllerId !== card.ownerId) return [];
+    if (controllerId !== card.ownerId && rule.everyPlayer !== true) return [];
     if (rule.yourTurnOnly === true && ctx.state.currentTurnPlayer !== controllerId) return [];
     const candidate = cardZoneCandidate(ctx, card, card.ownerId);
     return selectMatches(candidate, rule.filter, { cardId: sourceCardId, controllerId })
@@ -56,8 +56,12 @@ export function zoneActivatedAbilities(
         return [
           encoreAbility({ ...emptyCost(), generic: spellManaValue(def, undefined) }, 'Encore'),
         ];
+      // Not activated abilities: ways to cast the card, or what happens as it's drawn or discarded.
       case 'flashback':
       case 'retrace':
+      case 'madness':
+      case 'miracle':
+      case 'warp':
         return [];
     }
   });
@@ -75,4 +79,52 @@ export function grantedGraveyardCast(
   kind: 'flashback' | 'retrace',
 ): boolean {
   return grantsFor(ctx, card, 'graveyard').some((grant) => grant.kind === kind);
+}
+
+/** The costs in `costs`, each different one once. */
+function distinctCosts(costs: (ParsedManaCost | null | undefined)[]): ParsedManaCost[] {
+  const found = new Map<string | null, ParsedManaCost>();
+  for (const cost of costs)
+    if (cost !== null && cost !== undefined && !found.has(manaCostTextOf(cost)))
+      found.set(manaCostTextOf(cost), cost);
+  return [...found.values()];
+}
+
+/**
+ * The madness costs of a card being discarded from its owner's hand: its own, then those statics
+ * give it (Falkenrath Gorger). A card discarded with several is exiled by the one its owner picks.
+ */
+export function madnessCostsOf(ctx: GameContext, card: EngineCardObject): ParsedManaCost[] {
+  const def = ctx.defs.get(card.oracleId);
+  return distinctCosts([
+    def?.madness,
+    ...grantsFor(ctx, card, 'hand').map((grant) =>
+      grant.kind === 'madness' ? def?.manaCost : null,
+    ),
+  ]);
+}
+
+/**
+ * The miracle costs of a card just drawn: its own, then those statics give it. A card with no mana
+ * cost has none that is worked out from its mana cost (CR 118.6).
+ */
+export function miracleCostsOf(ctx: GameContext, card: EngineCardObject): ParsedManaCost[] {
+  const def = ctx.defs.get(card.oracleId);
+  return distinctCosts([
+    def?.miracle,
+    ...grantsFor(ctx, card, 'hand').map((grant) => {
+      if (grant.kind !== 'miracle') return null;
+      if ('cost' in grant) return grant.cost;
+      return def === undefined || def.manaCost === null
+        ? null
+        : subtractGeneric(def.manaCost, grant.reducedBy);
+    }),
+  ]);
+}
+
+/** The warp costs statics give a card in its owner's hand (Tannuk, CR 702.185a). */
+export function grantedWarpCosts(ctx: GameContext, card: EngineCardObject): ParsedManaCost[] {
+  return distinctCosts(
+    grantsFor(ctx, card, 'hand').map((grant) => (grant.kind === 'warp' ? grant.cost : null)),
+  );
 }

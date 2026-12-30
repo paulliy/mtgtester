@@ -1,0 +1,82 @@
+{
+  "schemaVersion": 1,
+  "card": "Horizon Stone",
+  "supportCards": [
+    {
+      "name": "Scenario Bear",
+      "typeLine": "Creature — Bear",
+      "manaCost": "{1}",
+      "oracleText": "",
+      "power": "2",
+      "toughness": "2"
+    },
+    {
+      "name": "Scenario Brute",
+      "typeLine": "Creature — Ogre",
+      "manaCost": "{3}",
+      "oracleText": "",
+      "power": "4",
+      "toughness": "4"
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "horizon-stone-keeps-mana",
+      "title": "Horizon Stone: save mana for later",
+      "clauses": [1],
+      "instructions": [
+        "Tap three Forests for mana in your first main phase. Attack P2 with Scenario Bear, then cast Scenario Brute after combat."
+      ],
+      "expectedOutcome": "P2 is at 38 life, and Scenario Brute is on the battlefield.",
+      "manualMana": ["P1"],
+      "seats": {
+        "P1": {
+          "hand": ["Scenario Brute"],
+          "battlefield": ["Horizon Stone", "Scenario Bear", "Forest", "Forest", "Forest"]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/^Forest/"
+        },
+        {
+          "player": "P1",
+          "choose": "/^Forest/"
+        },
+        {
+          "player": "P1",
+          "choose": "/^Forest/"
+        },
+        {
+          "player": "P1",
+          "choose": "Declare attackers",
+          "targets": ["P2"]
+        },
+        {
+          "player": "P1",
+          "choose": "/^Cast Scenario Brute/"
+        }
+      ],
+      "expect": [
+        {
+          "life": {
+            "player": "P2",
+            "equals": 38
+          }
+        },
+        {
+          "zone": {
+            "player": "P1",
+            "zone": "battlefield",
+            "has": ["Scenario Brute"]
+          }
+        }
+      ],
+      "continue": {
+        "throughCombat": true,
+        "toPostcombatMain": true
+      }
+    }
+  ]
+}

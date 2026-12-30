@@ -1,0 +1,100 @@
+{
+  "schemaVersion": 1,
+  "card": "Human Torch, Johnny Storm",
+  "supportCards": [
+    {
+      "name": "Scenario Insight",
+      "typeLine": "Sorcery",
+      "manaCost": "{U}",
+      "oracleText": "Draw a card."
+    },
+    {
+      "name": "Scenario Hero",
+      "typeLine": "Creature — Human Hero",
+      "manaCost": "{1}",
+      "oracleText": "",
+      "power": "2",
+      "toughness": "2"
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "human-torch-power-up",
+      "title": "Human Torch: power up right away",
+      "clauses": [1, 3],
+      "instructions": ["Cast Human Torch, then activate his power-up ability with the lands left."],
+      "expectedOutcome": "He’s a 5/5 with flying. His mana cost came off, so seven lands were enough.",
+      "seats": {
+        "P1": {
+          "hand": ["Human Torch, Johnny Storm"],
+          "battlefield": [
+            "Mountain",
+            "Mountain",
+            "Mountain",
+            "Mountain",
+            "Mountain",
+            "Mountain",
+            "Mountain"
+          ]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/^Cast Human Torch/"
+        },
+        {
+          "player": "P1",
+          "choose": "/^Human Torch/"
+        }
+      ],
+      "expect": [
+        {
+          "stats": {
+            "card": "Human Torch, Johnny Storm",
+            "power": 5,
+            "toughness": 5
+          }
+        },
+        {
+          "keywords": {
+            "card": "Human Torch, Johnny Storm",
+            "has": ["flying"]
+          }
+        }
+      ]
+    },
+    {
+      "id": "human-torch-draw",
+      "title": "Human Torch: burn on each draw",
+      "clauses": [2],
+      "instructions": ["Cast Scenario Insight with Scenario Hero in play, and target P3."],
+      "expectedOutcome": "P3 is at 39 life.",
+      "seats": {
+        "P1": {
+          "hand": ["Scenario Insight"],
+          "battlefield": ["Human Torch, Johnny Storm", "Scenario Hero", "Island"]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/^Cast Scenario Insight/"
+        },
+        {
+          "player": "P1",
+          "choose": "Targets for Human Torch, Johnny Storm",
+          "targets": ["P3"]
+        }
+      ],
+      "expect": [
+        {
+          "life": {
+            "player": "P3",
+            "equals": 39
+          }
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,122 @@
+{
+  "schemaVersion": 1,
+  "card": "Osgir, the Reconstructor",
+  "supportCards": [
+    {
+      "name": "Scenario Trinket",
+      "typeLine": "Artifact",
+      "manaCost": "{1}",
+      "oracleText": ""
+    },
+    {
+      "name": "Scenario Golem",
+      "typeLine": "Artifact Creature — Golem",
+      "manaCost": "{4}",
+      "oracleText": "",
+      "power": "4",
+      "toughness": "4"
+    },
+    {
+      "name": "Scenario Bear",
+      "typeLine": "Creature — Bear",
+      "manaCost": "{1}",
+      "oracleText": "",
+      "power": "2",
+      "toughness": "2"
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "osgir-two-copies",
+      "title": "Osgir: copy an artifact from your graveyard",
+      "clauses": [3],
+      "instructions": ["Activate Osgir with X=1, exiling Scenario Trinket from your graveyard."],
+      "expectedOutcome": "You have two Scenario Trinket tokens, and the card is in exile.",
+      "seats": {
+        "P1": {
+          "battlefield": ["Osgir, the Reconstructor", "Mountain"],
+          "graveyard": ["Scenario Trinket"]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/X=1/"
+        }
+      ],
+      "expect": [
+        {
+          "zone": {
+            "player": "P1",
+            "zone": "battlefield",
+            "has": ["Scenario Trinket", "Scenario Trinket"]
+          }
+        },
+        {
+          "zone": {
+            "player": "P1",
+            "zone": "exile",
+            "has": ["Scenario Trinket"]
+          }
+        },
+        {
+          "tapped": {
+            "card": "Osgir, the Reconstructor",
+            "equals": true
+          }
+        }
+      ]
+    },
+    {
+      "id": "osgir-pump",
+      "title": "Osgir: sacrifice an artifact to attack harder",
+      "clauses": [1, 2],
+      "instructions": [
+        "Activate Osgir’s {1} ability on Osgir, sacrificing Scenario Trinket, then attack P2."
+      ],
+      "expectedOutcome": "P2 is at 34 life, and Osgir is still untapped.",
+      "seats": {
+        "P1": {
+          "battlefield": ["Osgir, the Reconstructor", "Scenario Trinket", "Mountain"]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/gets \\+2/",
+          "targets": ["Osgir, the Reconstructor"]
+        },
+        {
+          "player": "P1",
+          "choose": "Declare attackers",
+          "targets": ["P2"]
+        }
+      ],
+      "expect": [
+        {
+          "life": {
+            "player": "P2",
+            "equals": 34
+          }
+        },
+        {
+          "tapped": {
+            "card": "Osgir, the Reconstructor",
+            "equals": false
+          }
+        },
+        {
+          "zone": {
+            "player": "P1",
+            "zone": "graveyard",
+            "has": ["Scenario Trinket"]
+          }
+        }
+      ],
+      "continue": {
+        "throughCombat": true,
+        "toPostcombatMain": true
+      }
+    }
+  ]
+}

@@ -1,0 +1,64 @@
+{
+  "schemaVersion": 1,
+  "card": "Sidewinder Sliver",
+  "supportCards": [
+    {
+      "name": "Scenario Sliver",
+      "typeLine": "Creature — Sliver",
+      "manaCost": "{1}",
+      "oracleText": "",
+      "power": "3",
+      "toughness": "3"
+    },
+    {
+      "name": "Scenario Guard",
+      "typeLine": "Creature — Soldier",
+      "manaCost": "{1}",
+      "oracleText": "",
+      "power": "1",
+      "toughness": "6"
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "sidewinder-sliver-flanking",
+      "title": "Sidewinder Sliver: flanking",
+      "clauses": [1],
+      "instructions": ["Attack P2 with Scenario Sliver. P2 blocks with Scenario Guard."],
+      "expectedOutcome": "Scenario Guard is 0/5, so it deals no damage.",
+      "seats": {
+        "P1": {
+          "battlefield": ["Sidewinder Sliver", "Scenario Sliver"]
+        },
+        "P2": {
+          "battlefield": ["Scenario Guard"]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "Declare attackers",
+          "targets": ["__no_attack__", "P2"]
+        },
+        {
+          "player": "P2",
+          "choose": "Declare blockers",
+          "targets": ["Scenario Sliver"]
+        }
+      ],
+      "expect": [
+        {
+          "stats": {
+            "card": "Scenario Guard",
+            "power": 0,
+            "toughness": 5
+          }
+        }
+      ],
+      "continue": {
+        "throughCombat": true,
+        "toPostcombatMain": true
+      }
+    }
+  ]
+}

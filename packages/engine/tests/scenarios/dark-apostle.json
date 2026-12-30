@@ -1,0 +1,65 @@
+{
+  "schemaVersion": 1,
+  "card": "Dark Apostle",
+  "supportCards": [
+    {
+      "name": "Scenario Cub",
+      "typeLine": "Creature — Bear",
+      "manaCost": "{1}",
+      "oracleText": "",
+      "power": "2",
+      "toughness": "2"
+    },
+    {
+      "name": "Scenario Growth",
+      "typeLine": "Sorcery",
+      "manaCost": "{1}{G}",
+      "oracleText": "You gain 3 life."
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "dark-apostle-cascade",
+      "title": "Dark Apostle: a gift of cascade",
+      "clauses": [1],
+      "instructions": ["Activate Dark Apostle, then cast Scenario Growth."],
+      "expectedOutcome": "Scenario Growth cascades into Scenario Cub, and you’re at 43 life.",
+      "seats": {
+        "P1": {
+          "hand": ["Scenario Growth"],
+          "battlefield": ["Dark Apostle", "Forest", "Forest", "Forest", "Forest", "Forest"],
+          "libraryTop": ["Island", "Scenario Cub"]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/^Dark Apostle/"
+        },
+        {
+          "player": "P1",
+          "choose": "/^Cast Scenario Growth/"
+        },
+        {
+          "player": "P1",
+          "choose": "/^Cast Scenario Cub without paying/"
+        }
+      ],
+      "expect": [
+        {
+          "zone": {
+            "player": "P1",
+            "zone": "battlefield",
+            "has": ["Scenario Cub"]
+          }
+        },
+        {
+          "life": {
+            "player": "P1",
+            "equals": 43
+          }
+        }
+      ]
+    }
+  ]
+}

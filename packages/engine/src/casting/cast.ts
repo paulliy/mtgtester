@@ -27,7 +27,8 @@ import {
   discardedThisTurn,
   mayCastCommanderFromCommand,
   mayCastWarped,
-  withGrantedGraveyardCasts,
+  casualtyCosts,
+  withGrantedCasts,
   alternativeManaCost,
 } from './permissions';
 
@@ -67,12 +68,14 @@ import {
   hasInstantTiming,
   alternativeCostPermissions,
   playFromZonePermission,
+  type PermanentGains,
   wardCostOf,
   requireModeled,
   targetingFromDefinition,
   preparedCopyHolder,
   spellDefinitionOf,
   wardIsSilenced,
+  raisedToMinimum,
   spellCostAsSpent,
 } from '../state/queries';
 import type {
@@ -256,8 +259,10 @@ function validatePlayFromZonePermission(
   zone: 'libraryTop' | 'graveyard',
   chosenBudgetType: string | undefined,
   spellDefinition?: CardDefinition,
-): { budgetType?: string; exileAfter?: true } {
-  const permission = playFromZonePermission(ctx, player.id, card, zone, spellDefinition);
+  /** The X announced, part of the spell's mana value (CR 202.3e). */
+  x = 0,
+): { budgetType?: string; exileAfter?: true; gains?: PermanentGains } {
+  const permission = playFromZonePermission(ctx, player.id, card, zone, spellDefinition, x);
   if (permission === null) throw new Error(`play from ${zone} is not legal`);
   if (permission.budgetTypes === undefined) {
     if (chosenBudgetType !== undefined) throw new Error('unexpected permanent-type budget choice');
@@ -269,6 +274,9 @@ function validatePlayFromZonePermission(
   return {
     budgetType: chosenBudgetType,
     ...(permission.exilesAfter?.includes(chosenBudgetType) === true ? { exileAfter: true } : {}),
+    ...(permission.gains?.[chosenBudgetType] === undefined
+      ? {}
+      : { gains: permission.gains[chosenBudgetType] }),
   };
 }
 
@@ -280,8 +288,8 @@ export function consumePlayFromZonePermission(
   chosenBudgetType: string | undefined,
   /** The face it is played as (an MDFC's land face), when that differs (CR 712.12). */
   playedAs?: CardDefinition,
-): void {
-  const { budgetType } = validatePlayFromZonePermission(
+): PermanentGains | undefined {
+  const { budgetType, gains } = validatePlayFromZonePermission(
     ctx,
     player,
     card,
@@ -293,6 +301,7 @@ export function consumePlayFromZonePermission(
     player.playFromZoneTypeUsesThisTurn[budgetType] =
       (player.playFromZoneTypeUsesThisTurn[budgetType] ?? 0) + 1;
   }
+  return gains;
 }
 
 /**
@@ -566,7 +575,7 @@ function* proposeCast(
   ) {
     throw new Error('command-zone casting permission is not legal');
   }
-  const def = withGrantedGraveyardCasts(ctx, obj, getDefByOracleId(ctx, obj.oracleId, obj.name));
+  const def = withGrantedCasts(ctx, obj, getDefByOracleId(ctx, obj.oracleId, obj.name), player.id);
   requireModeled(def, 'casting a spell');
   if (
     resolutionPermission === undefined &&
@@ -783,6 +792,7 @@ function* proposeCast(
   let consumeZonePermission: 'libraryTop' | 'graveyard' | undefined;
   /** Cast under a permission that exiles the spell rather than put it into a graveyard (Kess). */
   let zonePermissionExiles = false;
+  let zonePermissionGains: PermanentGains | undefined;
   // Zone permissions inspect all characteristics of the selected spell face (CR 601.3e).
   const permissionSpell = printedSpellDef;
   if (
@@ -792,15 +802,17 @@ function* proposeCast(
     // A card's own "you may cast this card from your graveyard" needs no outside permission.
     !castsItselfFromGraveyard(ctx, obj, printedSpellDef)
   ) {
-    zonePermissionExiles =
-      validatePlayFromZonePermission(
-        ctx,
-        player,
-        obj,
-        'graveyard',
-        payload.zoneBudgetType,
-        permissionSpell,
-      ).exileAfter === true;
+    const permission = validatePlayFromZonePermission(
+      ctx,
+      player,
+      obj,
+      'graveyard',
+      payload.zoneBudgetType,
+      permissionSpell,
+      payload.x ?? 0,
+    );
+    zonePermissionExiles = permission.exileAfter === true;
+    zonePermissionGains = permission.gains;
     consumeZonePermission = 'graveyard';
   }
   const lifeFromLibraryTop = payload.alternativeCast === 'libraryTopLife';
@@ -825,6 +837,7 @@ function* proposeCast(
           'libraryTop',
           payload.zoneBudgetType,
           permissionSpell,
+          payload.x ?? 0,
         ).exileAfter === true;
       consumeZonePermission = 'libraryTop';
     } else if (
@@ -1097,7 +1110,7 @@ function* proposeCast(
     if (alt.ability === undefined)
       throw new Error('alternative spell face has no executable ability');
     // A split half cast with a granted flashback (Snapcaster Mage) is the only half offered from
-    // a graveyard (`withGrantedGraveyardCasts`); it is exiled as it leaves the stack (CR 702.34a).
+    // a graveyard (`withGrantedCasts`); it is exiled as it leaves the stack (CR 702.34a).
     exileOnResolution = alt.kind === 'split' && alt.from === 'graveyard';
     abilityDef = printedSpellDef;
   } else {
@@ -1114,7 +1127,13 @@ function* proposeCast(
   if (airbendCast) cost = AIRBEND_COST;
   // "Toughness X or less" (Finale of Eternity) is measured against the X announced here.
   abilityDef = bindSpellX(abilityDef, payload.x ?? 0);
-  if ((payload.x ?? 0) > 0 && (cost.x ?? 0) === 0 && abilityDef.announcesX !== true)
+  if (
+    (payload.x ?? 0) > 0 &&
+    (cost.x ?? 0) === 0 &&
+    abilityDef.announcesX !== true &&
+    // An {X} in a cost paid instead of the mana cost is already in that cost (`resolveFreeCard`).
+    resolutionPermission?.manaInstead === undefined
+  )
     throw new Error('this spell does not announce X');
   cost = withX(
     addGeneric(
@@ -1148,6 +1167,13 @@ function* proposeCast(
   castingAdditionalCosts.push(
     ...additionalCostChoiceCosts(abilityDef, payload.additionalCostChoice),
   );
+  const casualtyPaid = payload.casualtyPaid ?? 0;
+  const casualties =
+    casualtyPaid === 0
+      ? []
+      : casualtyCosts(ctx, player.id, { def: printedSpellDef, cardId: obj.cardId });
+  if (casualtyPaid > casualties.length) throw new Error('invalid casualty count');
+  castingAdditionalCosts.push(...casualties.slice(0, casualtyPaid));
   const ability = resolveCastAbility(
     abilityDef,
     selectedModes,
@@ -1428,6 +1454,8 @@ function* proposeCast(
     ...(evoked ? { evoked: true } : {}),
     ...(impended ? { impended: true } : {}),
     ...(warped ? { warped: true } : {}),
+    ...(casualtyPaid > 0 ? { casualtyPaid } : {}),
+    ...(zonePermissionGains === undefined ? {} : { permanentGains: zonePermissionGains }),
     ...(returnedAttacker === undefined ? {} : { sneakAttack: returnedAttacker }),
     ...(resolutionPermission === undefined &&
     payload.fromExile !== true &&
@@ -1512,9 +1540,12 @@ function* castFaceDown(
     generic:
       3 + spellCostIncreaseFor(ctx, player.id, 'hand', { def: faceDownDef, cardId: obj.cardId }),
   };
-  const cost = subtractGeneric(
-    reduction.colored === undefined ? base : subtractColored(base, reduction.colored),
-    reduction.generic,
+  const cost = raisedToMinimum(
+    ctx,
+    subtractGeneric(
+      reduction.colored === undefined ? base : subtractColored(base, reduction.colored),
+      reduction.generic,
+    ),
   );
   // Granted convoke or improvise (Chief Engineer, Inspiring Statuary) covers a face-down spell too.
   const aided = spellHasConvoke(ctx, player.id, faceDownDef)

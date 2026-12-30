@@ -1,0 +1,82 @@
+{
+  "schemaVersion": 1,
+  "card": "Keen-Eyed Curator",
+  "supportCards": [
+    {
+      "name": "Scenario Bear",
+      "typeLine": "Creature — Bear",
+      "manaCost": "{1}",
+      "oracleText": "",
+      "power": "2",
+      "toughness": "2"
+    },
+    {
+      "name": "Scenario Trinket",
+      "typeLine": "Artifact",
+      "manaCost": "{1}",
+      "oracleText": ""
+    },
+    {
+      "name": "Scenario Insight",
+      "typeLine": "Sorcery",
+      "manaCost": "{U}",
+      "oracleText": "Draw a card."
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "keen-eyed-curator-four-types",
+      "title": "Keen-Eyed Curator: a full collection",
+      "clauses": [1, 2],
+      "instructions": [
+        "Activate Keen-Eyed Curator four times, exiling each card in P2’s graveyard."
+      ],
+      "expectedOutcome": "It’s a 7/7 with trample.",
+      "seats": {
+        "P1": {
+          "battlefield": ["Keen-Eyed Curator", "Wastes", "Wastes", "Wastes", "Wastes"]
+        },
+        "P2": {
+          "graveyard": ["Scenario Bear", "Scenario Trinket", "Scenario Insight", "Forest"]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/^Keen-Eyed Curator/",
+          "targets": ["Scenario Bear"]
+        },
+        {
+          "player": "P1",
+          "choose": "/^Keen-Eyed Curator/",
+          "targets": ["Scenario Trinket"]
+        },
+        {
+          "player": "P1",
+          "choose": "/^Keen-Eyed Curator/",
+          "targets": ["Scenario Insight"]
+        },
+        {
+          "player": "P1",
+          "choose": "/^Keen-Eyed Curator/",
+          "targets": ["Forest"]
+        }
+      ],
+      "expect": [
+        {
+          "stats": {
+            "card": "Keen-Eyed Curator",
+            "power": 7,
+            "toughness": 7
+          }
+        },
+        {
+          "keywords": {
+            "card": "Keen-Eyed Curator",
+            "has": ["trample"]
+          }
+        }
+      ]
+    }
+  ]
+}

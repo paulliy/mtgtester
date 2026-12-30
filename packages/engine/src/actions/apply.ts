@@ -1,4 +1,4 @@
-import { paymentAidOf } from '../state/queries';
+import { paymentAidOf, type PermanentGains } from '../state/queries';
 import { zoneActivatedAbilities } from '../state/zone-grants';
 import { bindAnnouncedX } from '../cards/selector';
 import { bindActivationTargets } from '../effects/targets-x';
@@ -63,9 +63,11 @@ import {
   queuePlayerTriggersForEvent,
   queueTriggersForObject,
   unlockRoomDoor,
+  applyPermanentGains,
 } from '../state/objects';
 import {
   activatingAbilitiesBlockedFor,
+  activatesOnlyOnce,
   activationCostReductionFor,
   manaSourcesFor,
   colorsOf,
@@ -158,6 +160,7 @@ function* payActivationCosts(
   const spendsSource = costs.some(
     (cost) => cost.kind === 'tap' || cost.kind === 'sacrificeSelf' || cost.kind === 'exileSelf',
   );
+  let treasureManaSpent = 0;
   const payMana = function* (): GameGen<void> {
     if (totalPips(mana) > 0) {
       // The purpose must match the one `computePriorityOptions` used to decide affordability, or
@@ -173,7 +176,7 @@ function* payActivationCosts(
         !spendsSource &&
         manaSourcesFor(ctx, player.id).some((source) => source.cardId === perm.cardId) &&
         activationManaSources(ctx, player, perm, costs, mana, announcedX, [perm.cardId]) !== null;
-      yield* payManaCost(
+      const paid = yield* payManaCost(
         ctx,
         player,
         mana,
@@ -186,6 +189,7 @@ function* payActivationCosts(
         // The source itself too, when this cost taps it or takes it off the battlefield.
         new Set([...(reserved?.objectIds ?? tappedForCost()), ...(spendsSource ? [perm.id] : [])]),
       );
+      treasureManaSpent = paid.treasureManaSpent;
     }
   };
   if (paysManaBeforeSacrifice) yield* payMana();
@@ -211,7 +215,9 @@ function* payActivationCosts(
   if (!paysManaBeforeSacrifice) {
     yield* payMana();
   }
-  return paymentScope;
+  return costs.some((cost) => cost.kind === 'mana')
+    ? { ...paymentScope, treasureManaSpent }
+    : paymentScope;
 }
 
 /**
@@ -291,8 +297,9 @@ function* applyPriorityActionBody(
           playedAs,
         );
       }
+      let gains: PermanentGains | undefined;
       if (payload.fromGraveyard === true) {
-        consumePlayFromZonePermission(
+        gains = consumePlayFromZonePermission(
           ctx,
           player,
           obj,
@@ -315,6 +322,8 @@ function* applyPriorityActionBody(
         controllerId: player.id,
         ...(mdfc?.kind === 'mdfc' ? { face: 'back' as const } : {}),
       });
+      if (gains !== undefined && played !== null && played.zone === 'battlefield')
+        applyPermanentGains(ctx, played as EnginePermanent, gains);
       queueLandPlayed(ctx, player.id, played, from);
       return;
     }
@@ -667,8 +676,11 @@ function* applyPriorityActionBody(
       ) {
         throw new Error('activated ability condition is not met');
       }
-      if (activated.exhaust === true && perm.exhaustedAbilities?.includes(payload.index) === true) {
-        throw new Error('this exhaust ability has already been activated');
+      if (
+        activatesOnlyOnce(activated) &&
+        perm.exhaustedAbilities?.includes(payload.index) === true
+      ) {
+        throw new Error('this ability can be activated only once, and it already has been');
       }
 
       // CR 601.2b/602.2b: a modal ability's mode was announced by the option itself, before
@@ -785,11 +797,18 @@ function* applyPriorityActionBody(
       // The reduction applies once to the TOTAL mana cost with X announced (CR 601.2f), the way
       // `computePriorityOptions` priced it — spread across mana components, never applied twice.
       const announcedMana = withX(manaPortionOf(activated.costs), payload.x ?? 0);
-      let reductionLeft =
-        announcedMana.generic -
-        activationCostReductionFor(ctx, player.id, perm, activated)(announcedMana).generic;
+      const reducedMana = activationCostReductionFor(
+        ctx,
+        player.id,
+        perm,
+        activated,
+      )(announcedMana);
+      let reductionLeft = announcedMana.generic - reducedMana.generic;
+      const oneManaCost = activated.costs.filter((c) => c.kind === 'mana').length === 1;
       const costsToPay = costsAtX(activated.costs, payload.x ?? 0).map((c) => {
         if (c.kind !== 'mana') return c;
+        // Power-up takes off colored mana too, and has a single mana cost.
+        if (activated.powerUp === true && oneManaCost) return { ...c, cost: reducedMana };
         const announced = withX(c.cost, payload.x ?? 0);
         const reduced = subtractGeneric(announced, reductionLeft);
         reductionLeft -= announced.generic - reduced.generic;
@@ -803,6 +822,9 @@ function* applyPriorityActionBody(
       if (Object.keys(paymentScope).length > 0) {
         stackEntry.triggerScope = { ...stackEntry.triggerScope, ...paymentScope };
       }
+      // "Sacrifice up to three permanents" with none sacrificed: no card types among them.
+      if (activated.maxX !== undefined && payload.x === 0)
+        stackEntry.triggerScope = { ...stackEntry.triggerScope, sacrificedCardTypes: 0 };
       // Recorded at ANNOUNCEMENT (CR 602.5f/606.3), not on resolution: the restriction is on
       // activating, so countering the ability does not give the activation back. A loyalty
       // ability is recorded even when `oncePerTurn` was left unset on its definition (e.g. a
@@ -811,7 +833,7 @@ function* applyPriorityActionBody(
       if (activated.oncePerTurn === true || activated.costs.some((c) => c.kind === 'loyalty')) {
         perm.activationsThisTurn.push(payload.index);
       }
-      if (activated.exhaust === true) {
+      if (activatesOnlyOnce(activated)) {
         perm.exhaustedAbilities = [...(perm.exhaustedAbilities ?? []), payload.index];
       }
       // A mana ability doesn't use the stack and can't be responded to (CR 605.3b).

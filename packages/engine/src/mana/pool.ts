@@ -66,7 +66,23 @@ export function removeMana(holder: ManaPoolHolder, entries: readonly ManaEntry[]
  * phases end" (Klauth). Cleanup at end of turn drops it like anything else, which
  * `emptyManaPools(ctx, { includePersistent: true })` expresses.
  */
-export function drainPool(holder: ManaPoolHolder, includePersistent: boolean): void {
+export function drainPool(
+  holder: ManaPoolHolder,
+  includePersistent: boolean,
+  /** Horizon Stone: the mana that would be lost stays as colorless mana, with its restrictions. */
+  becomesColorless = false,
+): void {
+  if (becomesColorless) {
+    // Mana that isn't lost at this step's end (Savage Ventmaw's) isn't replaced, so it keeps its color.
+    holder.manaEntries = holder.manaEntries.map((entry) => {
+      const { persistent, ...mana } = entry;
+      return !includePersistent && (persistent === true || persistent === 'combat')
+        ? entry
+        : { ...mana, symbol: 'C' as const };
+    });
+    resync(holder);
+    return;
+  }
   holder.manaEntries = includePersistent
     ? []
     : holder.manaEntries.filter((e) => e.persistent === true || e.persistent === 'combat');

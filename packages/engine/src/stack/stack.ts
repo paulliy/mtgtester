@@ -30,6 +30,7 @@ import {
   enterAsOthersMakeIt,
   recordEnteredHistory,
   stackObjectDepth,
+  applyPermanentGains,
 } from '../state/objects';
 import { roomDoorOf } from '../cards/spell-faces';
 import { spellDefinitionOf, spellHasLifelink, stackSourceTraits } from '../state/queries';
@@ -329,6 +330,8 @@ export function* finishSpellCard(ctx: GameContext, spell: EngineStackObject): Ga
     if (moved !== null && moved.zone === 'battlefield') {
       applyDash(ctx, spell, moved);
       applyWarp(ctx, spell, moved);
+      if (spell.permanentGains !== undefined)
+        applyPermanentGains(ctx, moved as EnginePermanent, spell.permanentGains);
       if (spell.sneakAttack !== undefined)
         attackWhatTheReturnedCreatureAttacked(ctx, moved as EnginePermanent, spell.sneakAttack);
     }
