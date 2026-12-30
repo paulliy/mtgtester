@@ -51443,6 +51443,818 @@
         }
       ],
       "gameplayAiScenarioIds": []
+    },
+    "77b24f10-93af-44b9-af78-3a2f5ab32251": {
+      "name": "Shakedown Heavy",
+      "oracleSha256": "60c48edd3d2d312392544df55323bbe5c47824f5872760cbee157a6b111d23e7",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "Menace",
+          "implementation": ["interpreter: other printed line"],
+          "engineTestIds": [],
+          "viewerScenarioIds": []
+        },
+        {
+          "oracleText": "Whenever this creature attacks, defending player may have you draw a card. If they do, untap this creature and remove it from combat.",
+          "implementation": [
+            "interpreter: the defending player lets you draw (grammar/total-forms.ts)"
+          ],
+          "engineTestIds": [
+            "cards/shakedown-heavy.test.ts::shakedown-heavy-they-let-you",
+            "batch73.test.ts::shakedown-heavy-declined"
+          ],
+          "viewerScenarioIds": ["shakedown-heavy-they-let-you"]
+        }
+      ],
+      "gameplayAiScenarioIds": []
+    },
+    "afcb21bb-aeb3-4024-9ce1-68ba7fb64b2d": {
+      "name": "Witch-king, Bringer of Ruin",
+      "oracleSha256": "924f9f8818f51bf6d00220da30f82beb5844746eea5ef2c6129a771577e79055",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "Flying",
+          "implementation": ["interpreter: other printed line"],
+          "engineTestIds": [],
+          "viewerScenarioIds": []
+        },
+        {
+          "oracleText": "Whenever Witch-king attacks, defending player sacrifices a creature with the least power among creatures they control.",
+          "implementation": ["interpreter: the least power (grammar/total-forms.ts)"],
+          "engineTestIds": [
+            "cards/witch-king-bringer-of-ruin.test.ts::witch-king-bringer-of-ruin-least-power"
+          ],
+          "viewerScenarioIds": ["witch-king-bringer-of-ruin-least-power"]
+        }
+      ],
+      "gameplayAiScenarioIds": []
+    },
+    "38a3e144-93ad-497b-9b29-7040b6f337e1": {
+      "name": "Guild Summit",
+      "oracleSha256": "2aa79060e9b5c304d051c0fd77ac17724bddd980e11b2f3fb3b339dc321e70b6",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "When this enchantment enters, you may tap any number of untapped Gates you control. Draw a card for each Gate tapped this way.",
+          "implementation": ["interpreter: a card for each Gate tapped (grammar/total-forms.ts)"],
+          "engineTestIds": ["cards/guild-summit.test.ts::guild-summit-tap-two-gates"],
+          "viewerScenarioIds": ["guild-summit-tap-two-gates"]
+        },
+        {
+          "oracleText": "Whenever a Gate you control enters, draw a card.",
+          "implementation": ["interpreter: other printed line"],
+          "engineTestIds": [],
+          "viewerScenarioIds": []
+        }
+      ],
+      "gameplayAiScenarioIds": []
+    },
+    "2f24637d-8d8e-49de-b229-4cdb97595ed7": {
+      "name": "Beatrix, Loyal General",
+      "oracleSha256": "fc998b7348935c6653e0b5e0a15f1130c4c02bfb836689deb10167c1db131524",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "Vigilance (Attacking doesn't cause this creature to tap.)",
+          "implementation": ["interpreter: other printed line"],
+          "engineTestIds": [],
+          "viewerScenarioIds": []
+        },
+        {
+          "oracleText": "At the beginning of combat on your turn, you may attach any number of Equipment you control to target creature you control.",
+          "implementation": ["interpreter: any number of Equipment (grammar/total-forms.ts)"],
+          "engineTestIds": [
+            "cards/beatrix-loyal-general.test.ts::beatrix-loyal-general-two-equipment"
+          ],
+          "viewerScenarioIds": ["beatrix-loyal-general-two-equipment"]
+        }
+      ],
+      "gameplayAiScenarioIds": []
+    },
+    "e40c66cf-0a4a-4833-98bf-c685d35b9309": {
+      "name": "Bounty Board",
+      "oracleSha256": "cfb9b6cf7aed652a9063b75a045d143933eaa9c0b4a49edef235b5908cc8f99b",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "{T}: Add one mana of any color.",
+          "implementation": ["interpreter: other printed line"],
+          "engineTestIds": [],
+          "viewerScenarioIds": []
+        },
+        {
+          "oracleText": "{1}, {T}: Put a bounty counter on target creature. Activate only as a sorcery.",
+          "implementation": ["interpreter: other printed line"],
+          "engineTestIds": [],
+          "viewerScenarioIds": []
+        },
+        {
+          "oracleText": "Whenever a creature with a bounty counter on it dies, each of its controller's opponents draws a card and gains 2 life.",
+          "implementation": ["interpreter: its controller’s opponents (grammar/total-forms.ts)"],
+          "engineTestIds": ["cards/bounty-board.test.ts::bounty-board-marked-creature"],
+          "viewerScenarioIds": ["bounty-board-marked-creature"]
+        }
+      ],
+      "gameplayAiScenarioIds": []
+    },
+    "769c511c-37ce-4a9d-85f8-1ba91c2daf82": {
+      "name": "Havoc Eater",
+      "oracleSha256": "94c29e27156cb8419ee001ff63c4c3d0a0da2cbe6ea07f817766e82ca540baf4",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "Flying",
+          "implementation": ["interpreter: other printed line"],
+          "engineTestIds": [],
+          "viewerScenarioIds": []
+        },
+        {
+          "oracleText": "When this creature enters, for each opponent, goad up to one target creature that opponent controls. Put X +1/+1 counters on this creature, where X is the total power of creatures goaded this way.",
+          "implementation": ["interpreter: counters for the power goaded (grammar/total-forms.ts)"],
+          "engineTestIds": ["cards/havoc-eater.test.ts::havoc-eater-total-power"],
+          "viewerScenarioIds": ["havoc-eater-total-power"]
+        }
+      ],
+      "gameplayAiScenarioIds": []
+    },
+    "e352f5b9-6406-4914-bc79-f24608be6bc9": {
+      "name": "Tasha's Hideous Laughter",
+      "oracleSha256": "6020ae8a4b193c7a8eaa0cce8417dc427c78e0450f9adc2ec6d58ed77e06730d",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "Each opponent exiles cards from the top of their library until that player has exiled cards with total mana value 20 or greater.",
+          "implementation": ["interpreter: until 20 mana value (grammar/total-forms.ts)"],
+          "engineTestIds": [
+            "cards/tashas-hideous-laughter.test.ts::tashas-hideous-laughter-twenty-in-all"
+          ],
+          "viewerScenarioIds": ["tashas-hideous-laughter-twenty-in-all"]
+        }
+      ],
+      "gameplayAiScenarioIds": []
+    },
+    "9f95027a-5f04-48b4-99a0-8913be3a520a": {
+      "name": "Selective Obliteration",
+      "oracleSha256": "99d8c127fc6c4af765a0733c2e2ee78b271941ace1d2de616662e1bb63fcb75a",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "Each player chooses a color. Then exile each permanent unless it's colorless or it's only the color its controller chose.",
+          "implementation": ["interpreter: the color each player chose (grammar/total-forms.ts)"],
+          "engineTestIds": [
+            "cards/selective-obliteration.test.ts::selective-obliteration-chosen-color"
+          ],
+          "viewerScenarioIds": ["selective-obliteration-chosen-color"]
+        }
+      ],
+      "gameplayAiScenarioIds": []
+    },
+    "5674f6ae-ed5d-441e-a534-b5dd415165fd": {
+      "name": "Eerie Ultimatum",
+      "oracleSha256": "622ec22ce1cc778b5d03499ab00e4fd378eb2dc3c1bd7ba331f9901b4770ef67",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "Return any number of permanent cards with different names from your graveyard to the battlefield.",
+          "implementation": ["interpreter: different names (grammar/total-forms.ts)"],
+          "engineTestIds": ["cards/eerie-ultimatum.test.ts::eerie-ultimatum-one-of-each-name"],
+          "viewerScenarioIds": ["eerie-ultimatum-one-of-each-name"]
+        }
+      ],
+      "gameplayAiScenarioIds": []
+    },
+    "721eb5a2-d7cf-4db0-8013-ef3f596c52a5": {
+      "name": "Doomsday",
+      "oracleSha256": "6fa201925029836a05f67dddeddb9b10e318b32246a9a5694aa6773cbc97006c",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "Search your library and graveyard for five cards and exile the rest. Put the chosen cards on top of your library in any order. You lose half your life, rounded up.",
+          "implementation": ["interpreter: five cards from two zones (grammar/total-forms.ts)"],
+          "engineTestIds": ["cards/doomsday.test.ts::doomsday-five-cards"],
+          "viewerScenarioIds": ["doomsday-five-cards"]
+        }
+      ],
+      "gameplayAiScenarioIds": []
+    },
+    "b259f4e4-04a9-40e0-85e9-34b4b74ee388": {
+      "name": "Minds Aglow",
+      "oracleSha256": "21e9bab3f8cf91afeafd77dd07132daca276dd8c02a950a00c48045796b2fece",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "Join forces — Starting with you, each player may pay any amount of mana. Each player draws X cards, where X is the total amount of mana paid this way.",
+          "implementation": ["interpreter: the total paid (grammar/total-forms.ts)"],
+          "engineTestIds": [
+            "cards/minds-aglow.test.ts::minds-aglow-everyone-pays",
+            "batch73.test.ts::minds-aglow-nobody"
+          ],
+          "viewerScenarioIds": ["minds-aglow-everyone-pays"]
+        }
+      ],
+      "gameplayAiScenarioIds": []
+    },
+    "0c1e2bb8-0629-466c-b435-c4c71cdc755d": {
+      "name": "Sapling of Colfenor",
+      "oracleSha256": "f797332f78bf00460775f5bc0098f7c520dddad6c2e964f02662148803d62431",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "Indestructible",
+          "implementation": ["interpreter: other printed line"],
+          "engineTestIds": [],
+          "viewerScenarioIds": []
+        },
+        {
+          "oracleText": "Whenever Sapling of Colfenor attacks, reveal the top card of your library. If it's a creature card, you gain life equal to that card's toughness, lose life equal to its power, then put it into your hand.",
+          "implementation": ["interpreter: gain toughness, lose power (grammar/total-forms.ts)"],
+          "engineTestIds": [
+            "cards/sapling-of-colfenor.test.ts::sapling-of-colfenor-toughness-less-power"
+          ],
+          "viewerScenarioIds": ["sapling-of-colfenor-toughness-less-power"]
+        }
+      ],
+      "gameplayAiScenarioIds": []
+    },
+    "2283729c-11db-471c-9f63-46092c97bd00": {
+      "name": "Hex Magic",
+      "oracleSha256": "fab6415cc67558436157d4221e95c0b7f15f0f15ee8e5f607df3c9d3ec24a44e",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "Exile all the cards from your hand, then draw that many cards. Until the end of your next turn, you may play cards exiled this way.",
+          "implementation": ["interpreter: play what you exiled (grammar/total-forms.ts)"],
+          "engineTestIds": ["cards/hex-magic.test.ts::hex-magic-exile-the-hand"],
+          "viewerScenarioIds": ["hex-magic-exile-the-hand"]
+        }
+      ],
+      "gameplayAiScenarioIds": []
+    },
+    "158db438-52ba-4c30-b7bf-d1c4f76da917": {
+      "name": "Sphinx's Tutelage",
+      "oracleSha256": "a6a4608901d461db9159b33e687421a989911181384fca4cba8e22f17fc50e19",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "Whenever you draw a card, target opponent mills two cards. If two nonland cards that share a color were milled this way, repeat this process.",
+          "implementation": [
+            "interpreter: nonland cards that share a color (grammar/total-forms.ts)"
+          ],
+          "engineTestIds": ["cards/sphinxs-tutelage.test.ts::sphinxs-tutelage-shared-color"],
+          "viewerScenarioIds": ["sphinxs-tutelage-shared-color"]
+        },
+        {
+          "oracleText": "{5}{U}: Draw a card, then discard a card.",
+          "implementation": ["interpreter: other printed line"],
+          "engineTestIds": [],
+          "viewerScenarioIds": []
+        }
+      ],
+      "gameplayAiScenarioIds": []
+    },
+    "acc842a4-26e8-435a-b717-c1043b581ff8": {
+      "name": "Overmaster",
+      "oracleSha256": "9b3930793dd04ec4b4bcdd8b82481d957267a77cadcc73a43e4ba7698183e290",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "The next instant or sorcery spell you cast this turn can't be countered.",
+          "implementation": [
+            "interpreter: the next one can’t be countered (grammar/total-forms.ts)"
+          ],
+          "engineTestIds": ["cards/overmaster.test.ts::overmaster-next-sorcery"],
+          "viewerScenarioIds": ["overmaster-next-sorcery"]
+        },
+        {
+          "oracleText": "Draw a card.",
+          "implementation": ["interpreter: other printed line"],
+          "engineTestIds": [],
+          "viewerScenarioIds": []
+        }
+      ],
+      "gameplayAiScenarioIds": []
+    },
+    "892c8fd1-9553-4ced-84ec-9fc35c314c76": {
+      "name": "Grave Betrayal",
+      "oracleSha256": "33c923bb5fdc3e4f764cd9b13432af14d3558533c95c669005f79a8ec3a8d723",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "Whenever a creature you don't control dies, return it to the battlefield under your control with an additional +1/+1 counter on it at the beginning of the next end step. That creature is a black Zombie in addition to its other colors and types.",
+          "implementation": ["interpreter: back as a black Zombie (grammar/total-forms.ts)"],
+          "engineTestIds": ["cards/grave-betrayal.test.ts::grave-betrayal-black-zombie"],
+          "viewerScenarioIds": ["grave-betrayal-black-zombie"]
+        }
+      ],
+      "gameplayAiScenarioIds": []
+    },
+    "2a9783c5-084b-4cd3-b7fa-ae9d7fed51d1": {
+      "name": "Come Back Wrong",
+      "oracleSha256": "3ebbe66e805f42122c6a952344b86d98ffe0caf17d8b36a292d6d8393204864e",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "Destroy target creature. If a creature card is put into a graveyard this way, return it to the battlefield under your control. Sacrifice it at the beginning of your next end step.",
+          "implementation": ["interpreter: return it under your control (grammar/total-forms.ts)"],
+          "engineTestIds": ["cards/come-back-wrong.test.ts::come-back-wrong-steal-the-card"],
+          "viewerScenarioIds": ["come-back-wrong-steal-the-card"]
+        }
+      ],
+      "gameplayAiScenarioIds": []
+    },
+    "3be3d7e6-7860-438a-b8c8-ef154c18c163": {
+      "name": "Arid Archway",
+      "oracleSha256": "8fae62e2b5d31a7ed2edac414d7d5b50dce5a1384f50d15c5a6977400b7ad46c",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "This land enters tapped.",
+          "implementation": ["interpreter: other printed line"],
+          "engineTestIds": [],
+          "viewerScenarioIds": []
+        },
+        {
+          "oracleText": "When this land enters, return a land you control to its owner's hand. If another Desert was returned this way, surveil 1. (Look at the top card of your library. You may put it into your graveyard.)",
+          "implementation": ["interpreter: another Desert (grammar/total-forms.ts)"],
+          "engineTestIds": ["cards/arid-archway.test.ts::arid-archway-another-desert"],
+          "viewerScenarioIds": ["arid-archway-another-desert"]
+        },
+        {
+          "oracleText": "{T}: Add {C}{C}.",
+          "implementation": ["interpreter: other printed line"],
+          "engineTestIds": [],
+          "viewerScenarioIds": []
+        }
+      ],
+      "gameplayAiScenarioIds": []
+    },
+    "0236ad13-d8e4-49b4-b397-fe2f6136665d": {
+      "name": "Astarion's Thirst",
+      "oracleSha256": "8dd2e65749c874d28545f8344f2654a4fdd0d7204cf993c096fe9b57e9345d83",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "Exile target creature. Put X +1/+1 counters on a commander creature you control, where X is the power of the creature exiled this way.",
+          "implementation": ["interpreter: counters for your commander (grammar/total-forms.ts)"],
+          "engineTestIds": ["cards/astarions-thirst.test.ts::astarions-thirst-your-commander"],
+          "viewerScenarioIds": ["astarions-thirst-your-commander"]
+        }
+      ],
+      "gameplayAiScenarioIds": []
+    },
+    "826a0db6-195a-4697-9bd6-f544b279e3cf": {
+      "name": "Betor, Kin to All",
+      "oracleSha256": "d024435ca3384aafbdd871160c129e2870d29f5dfc2d26b0a29f1a22e906e29e",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "Flying",
+          "implementation": ["interpreter: other printed line"],
+          "engineTestIds": [],
+          "viewerScenarioIds": []
+        },
+        {
+          "oracleText": "At the beginning of your end step, if creatures you control have total toughness 10 or greater, draw a card. Then if creatures you control have total toughness 20 or greater, untap each creature you control. Then if creatures you control have total toughness 40 or greater, each opponent loses half their life, rounded up.",
+          "implementation": ["interpreter: 40 toughness in all (grammar/total-forms.ts)"],
+          "engineTestIds": [
+            "cards/betor-kin-to-all.test.ts::betor-kin-to-all-all-three-steps",
+            "batch73.test.ts::betor-first-step-only"
+          ],
+          "viewerScenarioIds": ["betor-kin-to-all-all-three-steps"]
+        }
+      ],
+      "gameplayAiScenarioIds": []
+    },
+    "786baa29-afd4-40f0-95c8-920a972b9175": {
+      "name": "Kari Zev, Skyship Raider",
+      "oracleSha256": "06810eea71d381739824a8b8c7ef1b9f7f2e18d09db7bf2060eba3e8b67669c5",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "First strike, menace",
+          "implementation": ["interpreter: other printed line"],
+          "engineTestIds": [],
+          "viewerScenarioIds": []
+        },
+        {
+          "oracleText": "Whenever Kari Zev attacks, create Ragavan, a legendary 2/1 red Monkey creature token. Ragavan enters tapped and attacking. Exile that token at end of combat.",
+          "implementation": ["interpreter: Ragavan attacks, then leaves (grammar/total-forms.ts)"],
+          "engineTestIds": [
+            "cards/kari-zev-skyship-raider.test.ts::kari-zev-skyship-raider-ragavan"
+          ],
+          "viewerScenarioIds": ["kari-zev-skyship-raider-ragavan"]
+        }
+      ],
+      "gameplayAiScenarioIds": []
+    },
+    "f5479d4f-bc4b-4452-a944-41be623f8367": {
+      "name": "Teferi's Time Twist",
+      "oracleSha256": "757fde7fe03b8c9ea63e283448971d9b53b6abb46fec67f80e68065310549250",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "Exile target permanent you control. Return that card to the battlefield under its owner's control at the beginning of the next end step. If it enters as a creature, it enters with an additional +1/+1 counter on it.",
+          "implementation": ["interpreter: a creature gets a counter (grammar/total-forms.ts)"],
+          "engineTestIds": [
+            "cards/teferis-time-twist.test.ts::teferis-time-twist-extra-counter",
+            "batch73.test.ts::teferis-time-twist-artifact"
+          ],
+          "viewerScenarioIds": ["teferis-time-twist-extra-counter"]
+        }
+      ],
+      "gameplayAiScenarioIds": []
+    },
+    "1e080c7d-102c-4d28-bcb9-62b36d400d13": {
+      "name": "Rundvelt Hordemaster",
+      "oracleSha256": "db45d638b7e053d2b0aa25100200d976c0d330b9da2545dca0b26fa29c4d8111",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "Other Goblins you control get +1/+1.",
+          "implementation": ["interpreter: other printed line"],
+          "engineTestIds": [],
+          "viewerScenarioIds": []
+        },
+        {
+          "oracleText": "Whenever this creature or another Goblin you control dies, exile the top card of your library. If it's a Goblin creature card, you may cast that card until the end of your next turn.",
+          "implementation": ["interpreter: cast an exiled Goblin (grammar/total-forms.ts)"],
+          "engineTestIds": [
+            "cards/rundvelt-hordemaster.test.ts::rundvelt-hordemaster-goblin-card",
+            "batch73.test.ts::rundvelt-other-card"
+          ],
+          "viewerScenarioIds": ["rundvelt-hordemaster-goblin-card"]
+        }
+      ],
+      "gameplayAiScenarioIds": []
+    },
+    "d8d5d0a4-9a56-404c-b459-a37dc5ae6bc1": {
+      "name": "Botanical Brawler",
+      "oracleSha256": "5bbdb7544321b9ea47674eb93580c748ab8d860a0ddbd4779f87fef171105338",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "Trample",
+          "implementation": ["interpreter: other printed line"],
+          "engineTestIds": [],
+          "viewerScenarioIds": []
+        },
+        {
+          "oracleText": "This creature enters with two +1/+1 counters on it.",
+          "implementation": ["interpreter: other printed line"],
+          "engineTestIds": [],
+          "viewerScenarioIds": []
+        },
+        {
+          "oracleText": "Whenever one or more +1/+1 counters are put on another permanent you control, if it's the first time +1/+1 counters have been put on that permanent this turn, put a +1/+1 counter on this creature.",
+          "implementation": ["interpreter: only the first time each turn (grammar/total-forms.ts)"],
+          "engineTestIds": ["cards/botanical-brawler.test.ts::botanical-brawler-first-time-only"],
+          "viewerScenarioIds": ["botanical-brawler-first-time-only"]
+        }
+      ],
+      "gameplayAiScenarioIds": []
+    },
+    "741e4f32-0587-40fa-a73d-5bcf66b52348": {
+      "name": "Wall of Frost",
+      "oracleSha256": "1e3c8ab862fd9aef6bc47b834880e86a657471a3771e9d1ffb391147b0bcd1eb",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "Defender",
+          "implementation": ["interpreter: other printed line"],
+          "engineTestIds": [],
+          "viewerScenarioIds": []
+        },
+        {
+          "oracleText": "Whenever this creature blocks a creature, that creature doesn't untap during its controller's next untap step.",
+          "implementation": ["interpreter: the creature it blocked (grammar/total-forms.ts)"],
+          "engineTestIds": ["cards/wall-of-frost.test.ts::wall-of-frost-blocked-stays-tapped"],
+          "viewerScenarioIds": ["wall-of-frost-blocked-stays-tapped"]
+        }
+      ],
+      "gameplayAiScenarioIds": []
+    },
+    "0fac3187-9b86-4854-854b-a4c203526a64": {
+      "name": "Expand the Sphere",
+      "oracleSha256": "4e890ebc83c7fcfd5ea2dfb54a1bb56dffad55abd1aef780ef53429a30c07a9c",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "Look at the top six cards of your library. Put up to two land cards from among them onto the battlefield tapped and the rest on the bottom of your library in a random order. If you put fewer than two lands onto the battlefield this way, proliferate a number of times equal to the difference. (Choose any number of permanents and/or players, then give each another counter of each kind already there.)",
+          "implementation": [
+            "interpreter: proliferate for the difference (grammar/total-forms.ts)"
+          ],
+          "engineTestIds": ["cards/expand-the-sphere.test.ts::expand-the-sphere-one-short"],
+          "viewerScenarioIds": ["expand-the-sphere-one-short"]
+        }
+      ],
+      "gameplayAiScenarioIds": []
+    },
+    "db8b4869-f898-40ad-bbad-62390a02d1b1": {
+      "name": "Stargaze",
+      "oracleSha256": "df8fbd7c275804b96b398513c34fbb61145f4520a92d68a65722633a5896f194",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "Look at twice X cards from the top of your library. Put X cards from among them into your hand and the rest into your graveyard. You lose X life.",
+          "implementation": ["interpreter: X of twice X cards (grammar/total-forms.ts)"],
+          "engineTestIds": ["cards/stargaze.test.ts::stargaze-twice-x"],
+          "viewerScenarioIds": ["stargaze-twice-x"]
+        }
+      ],
+      "gameplayAiScenarioIds": []
+    },
+    "f1ea7dc5-01cb-4780-947c-08ea9324c52f": {
+      "name": "Reckless Handling",
+      "oracleSha256": "9b2a7a9ea2cf11c1d7c73ffbb879660fb1984f063933d90464e21b98bdd68db7",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "Search your library for an artifact card, reveal it, put it into your hand, shuffle, then discard a card at random. If an artifact card was discarded this way, Reckless Handling deals 2 damage to each opponent.",
+          "implementation": [
+            "interpreter: an artifact discarded at random (grammar/total-forms.ts)"
+          ],
+          "engineTestIds": [
+            "cards/reckless-handling.test.ts::reckless-handling-artifact-discarded"
+          ],
+          "viewerScenarioIds": ["reckless-handling-artifact-discarded"]
+        }
+      ],
+      "gameplayAiScenarioIds": []
+    },
+    "5f56a303-b3da-41df-a959-7823a87ee60c": {
+      "name": "Mathemagics",
+      "oracleSha256": "a782e3c155358f7c1a3e407e43d523fb4a25c1cba84f15532dd2f41af8796e3c",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "Target player draws 2ˣ cards. (2⁰ = 1, 2¹ = 2, 2² = 4, 2³ = 8, 2⁴ = 16, 2⁵ = 32, and so on.)",
+          "implementation": ["interpreter: 2 to the power of X (grammar/total-forms.ts)"],
+          "engineTestIds": ["cards/mathemagics.test.ts::mathemagics-two-to-the-x"],
+          "viewerScenarioIds": ["mathemagics-two-to-the-x"]
+        }
+      ],
+      "gameplayAiScenarioIds": []
+    },
+    "2cdbaa4e-8907-49dc-9fa9-0df70db3bf23": {
+      "name": "Coalstoke Gearhulk",
+      "oracleSha256": "812d7e027bbc3277e0c273c30224bc9ad0498571467cd077520b320c19dd778a",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "Menace, deathtouch",
+          "implementation": ["interpreter: other printed line"],
+          "engineTestIds": [],
+          "viewerScenarioIds": []
+        },
+        {
+          "oracleText": "When this creature enters, put target creature card with mana value 4 or less from a graveyard onto the battlefield under your control with a finality counter on it. That creature gains menace, deathtouch, and haste. At the beginning of your next end step, exile that creature.",
+          "implementation": ["interpreter: a creature for the turn (grammar/total-forms.ts)"],
+          "engineTestIds": [
+            "cards/coalstoke-gearhulk.test.ts::coalstoke-gearhulk-borrowed-attacker"
+          ],
+          "viewerScenarioIds": ["coalstoke-gearhulk-borrowed-attacker"]
+        }
+      ],
+      "gameplayAiScenarioIds": []
+    },
+    "c6f76fa7-095e-4bfe-a38c-5c4531880880": {
+      "name": "Curse of Verbosity",
+      "oracleSha256": "69f02ec047ef497d890e6550903e3bf555b6e1ac0873a907b3795c445e6ca83e",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "Enchant player",
+          "implementation": ["interpreter: other printed line"],
+          "engineTestIds": [],
+          "viewerScenarioIds": []
+        },
+        {
+          "oracleText": "Whenever enchanted player is attacked, you draw a card. Each opponent attacking that player does the same.",
+          "implementation": ["interpreter: one card when you attack (grammar/total-forms.ts)"],
+          "engineTestIds": ["cards/curse-of-verbosity.test.ts::curse-of-verbosity-your-attack"],
+          "viewerScenarioIds": ["curse-of-verbosity-your-attack"]
+        }
+      ],
+      "gameplayAiScenarioIds": []
+    },
+    "67aa946d-e694-494e-ba0c-44880d5bc03e": {
+      "name": "Captain America, Living Legend",
+      "oracleSha256": "3a73795b36bae6660428178cb34b69549581eb32a99c38182328f38bf7e9b8f5",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "Vigilance",
+          "implementation": ["interpreter: other printed line"],
+          "engineTestIds": [],
+          "viewerScenarioIds": []
+        },
+        {
+          "oracleText": "Whenever a creature you control becomes tapped during your turn, if it's the first time that creature has become tapped this turn, untap it.",
+          "implementation": ["interpreter: untap after attacking (grammar/total-forms.ts)"],
+          "engineTestIds": [
+            "cards/captain-america-living-legend.test.ts::captain-america-living-legend-first-tap",
+            "batch73.test.ts::captain-america-second-tap"
+          ],
+          "viewerScenarioIds": ["captain-america-living-legend-first-tap"]
+        }
+      ],
+      "gameplayAiScenarioIds": []
+    },
+    "1b9f9f5b-8712-4f00-90cb-1b7b9970eccc": {
+      "name": "Sevinne's Reclamation",
+      "oracleSha256": "ea978adc19e2a860bc8e903b7440f7dc78f8398647b5f4a6472946c7687f8f4f",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "Return target permanent card with mana value 3 or less from your graveyard to the battlefield. If this spell was cast from a graveyard, you may copy this spell and may choose a new target for the copy.",
+          "implementation": ["interpreter: copied from the graveyard (grammar/total-forms.ts)"],
+          "engineTestIds": [
+            "cards/sevinnes-reclamation.test.ts::sevinnes-reclamation-from-the-graveyard",
+            "batch73.test.ts::sevinnes-reclamation-from-hand"
+          ],
+          "viewerScenarioIds": ["sevinnes-reclamation-from-the-graveyard"]
+        },
+        {
+          "oracleText": "Flashback {4}{W} (You may cast this card from your graveyard for its flashback cost. Then exile it.)",
+          "implementation": ["interpreter: copied from the graveyard (grammar/total-forms.ts)"],
+          "engineTestIds": [
+            "cards/sevinnes-reclamation.test.ts::sevinnes-reclamation-from-the-graveyard",
+            "batch73.test.ts::sevinnes-reclamation-from-hand"
+          ],
+          "viewerScenarioIds": ["sevinnes-reclamation-from-the-graveyard"]
+        }
+      ],
+      "gameplayAiScenarioIds": []
+    },
+    "eea18c55-8695-4ba1-9b38-3e7638692f5f": {
+      "name": "Saw in Half",
+      "oracleSha256": "244904bf9e0132a69e7fc4eae4cc0701c2aa34c5b6df4a5673b30cb6e87fb587",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "Destroy target creature. If that creature dies this way, its controller creates two tokens that are copies of that creature, except their power is half that creature's power and their toughness is half that creature's toughness. Round up each time.",
+          "implementation": ["interpreter: two half-size copies (grammar/total-forms.ts)"],
+          "engineTestIds": [
+            "cards/saw-in-half.test.ts::saw-in-half-two-halves",
+            "batch73.test.ts::saw-in-half-exiled"
+          ],
+          "viewerScenarioIds": ["saw-in-half-two-halves"]
+        }
+      ],
+      "gameplayAiScenarioIds": []
+    },
+    "473da1b6-232b-4428-a66d-30262246b47a": {
+      "name": "Emeria Shepherd",
+      "oracleSha256": "8872b364935fd65dfef9ec46c2dd68b6bb16ba2b572d5f3d51ab5de7e41779ee",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "Flying",
+          "implementation": ["interpreter: other printed line"],
+          "engineTestIds": [],
+          "viewerScenarioIds": []
+        },
+        {
+          "oracleText": "Landfall — Whenever a land you control enters, you may return target nonland permanent card from your graveyard to your hand. If that land is a Plains, you may return that nonland permanent card to the battlefield instead.",
+          "implementation": [
+            "interpreter: onto the battlefield with a Plains (grammar/total-forms.ts)"
+          ],
+          "engineTestIds": ["cards/emeria-shepherd.test.ts::emeria-shepherd-plains-instead"],
+          "viewerScenarioIds": ["emeria-shepherd-plains-instead"]
+        }
+      ],
+      "gameplayAiScenarioIds": []
+    },
+    "88075828-a76e-412d-b738-182f50e3a133": {
+      "name": "Demonic Junker",
+      "oracleSha256": "263780ab5818d1b2d05380c9326a3037f389feceebd24e07ad5635d9e43e2156",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "Affinity for artifacts (This spell costs {1} less to cast for each artifact you control.)",
+          "implementation": ["interpreter: other printed line"],
+          "engineTestIds": [],
+          "viewerScenarioIds": []
+        },
+        {
+          "oracleText": "When this Vehicle enters, for each player, destroy up to one target creature that player controls. If a creature you controlled was destroyed this way, put two +1/+1 counters on this Vehicle.",
+          "implementation": ["interpreter: one of yours destroyed (grammar/total-forms.ts)"],
+          "engineTestIds": [
+            "cards/demonic-junker.test.ts::demonic-junker-one-of-yours",
+            "batch73.test.ts::demonic-junker-theirs-only"
+          ],
+          "viewerScenarioIds": ["demonic-junker-one-of-yours"]
+        },
+        {
+          "oracleText": "Crew 2",
+          "implementation": ["interpreter: other printed line"],
+          "engineTestIds": [],
+          "viewerScenarioIds": []
+        }
+      ],
+      "gameplayAiScenarioIds": []
+    },
+    "d9fd4ff3-5ada-40f4-b949-6fe65624a0c4": {
+      "name": "Lorthos, the Tidemaker",
+      "oracleSha256": "23eab539a16b15b0e414da207909d122f1ba431e6ade504462c6ba6242eb940a",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "Whenever Lorthos attacks, you may pay {8}. If you do, tap up to eight target permanents. Those permanents don't untap during their controllers' next untap steps.",
+          "implementation": ["interpreter: they stay tapped (grammar/total-forms.ts)"],
+          "engineTestIds": ["cards/lorthos-the-tidemaker.test.ts::lorthos-the-tidemaker-frozen"],
+          "viewerScenarioIds": ["lorthos-the-tidemaker-frozen"]
+        }
+      ],
+      "gameplayAiScenarioIds": []
+    },
+    "1de1b591-a73f-4974-b507-8c63e07a0868": {
+      "name": "Thassa's Oracle",
+      "oracleSha256": "394d4bd21db27511e71a7b776b299222497254a80bed6ab1ca9166eaaa2a3692",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "When this creature enters, look at the top X cards of your library, where X is your devotion to blue. Put up to one of them on top of your library and the rest on the bottom of your library in a random order. If X is greater than or equal to the number of cards in your library, you win the game. (Each {U} in the mana costs of permanents you control counts toward your devotion to blue.)",
+          "implementation": ["interpreter: look at devotion many (grammar/total-forms.ts)"],
+          "engineTestIds": [
+            "cards/thassas-oracle.test.ts::thassas-oracle-devotion-dig",
+            "batch73.test.ts::thassas-oracle-wins"
+          ],
+          "viewerScenarioIds": ["thassas-oracle-devotion-dig"]
+        }
+      ],
+      "gameplayAiScenarioIds": []
+    },
+    "4c05b382-58ab-4a2d-a81c-408ea273b6b6": {
+      "name": "Dreadhorde Arcanist",
+      "oracleSha256": "5c2c0c6caa52523107648723c0cd7347c0af025a6430456d3752b47bcf06c10c",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "Trample",
+          "implementation": ["interpreter: other printed line"],
+          "engineTestIds": [],
+          "viewerScenarioIds": []
+        },
+        {
+          "oracleText": "Whenever this creature attacks, you may cast target instant or sorcery card with mana value less than or equal to this creature's power from your graveyard without paying its mana cost. If that spell would be put into your graveyard, exile it instead.",
+          "implementation": ["interpreter: mana value up to its power (grammar/total-forms.ts)"],
+          "engineTestIds": ["cards/dreadhorde-arcanist.test.ts::dreadhorde-arcanist-power-one"],
+          "viewerScenarioIds": ["dreadhorde-arcanist-power-one"]
+        }
+      ],
+      "gameplayAiScenarioIds": []
+    },
+    "6ec2794f-db1a-4448-a75e-ed7aff565378": {
+      "name": "Geosurge",
+      "oracleSha256": "217eb99341b3ab6a0778a1ae1dc370a948371c080bcb25f6b1640d6426b4fd35",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "Add {R}{R}{R}{R}{R}{R}{R}. Spend this mana only to cast artifact or creature spells.",
+          "implementation": [
+            "interpreter: only artifact or creature spells (grammar/total-forms.ts)"
+          ],
+          "engineTestIds": ["cards/geosurge.test.ts::geosurge-creature-only"],
+          "viewerScenarioIds": ["geosurge-creature-only"]
+        }
+      ],
+      "gameplayAiScenarioIds": []
+    },
+    "fbdffef0-9119-4650-9f92-58e8a664db6f": {
+      "name": "Goblin Traprunner",
+      "oracleSha256": "83bfc445a7ee91a8892178c15e4409ecdb4b22e8327a510823e62a0062d8a556",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "Whenever this creature attacks, flip three coins. For each flip you win, create a 1/1 red Goblin creature token that's tapped and attacking.",
+          "implementation": ["interpreter: a Goblin for each win (grammar/total-forms.ts)"],
+          "engineTestIds": [
+            "cards/goblin-traprunner.test.ts::goblin-traprunner-three-flips",
+            "batch73.test.ts::goblin-traprunner-wins"
+          ],
+          "viewerScenarioIds": ["goblin-traprunner-three-flips"]
+        }
+      ],
+      "gameplayAiScenarioIds": []
+    },
+    "fa3335be-80b1-49d7-9809-5bef13be79f4": {
+      "name": "Armory Automaton",
+      "oracleSha256": "d1e101096316a34744e72f077ec3c4025a5d118fc24256623423f774ddfd0be5",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "Whenever this creature enters or attacks, you may attach any number of target Equipment to it. (Control of the Equipment doesn't change.)",
+          "implementation": [
+            "interpreter: target Equipment, whoever controls it (grammar/total-forms.ts)"
+          ],
+          "engineTestIds": ["cards/armory-automaton.test.ts::armory-automaton-any-equipment"],
+          "viewerScenarioIds": ["armory-automaton-any-equipment"]
+        }
+      ],
+      "gameplayAiScenarioIds": []
     }
   }
 }

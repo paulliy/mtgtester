@@ -1,0 +1,67 @@
+{
+  "schemaVersion": 1,
+  "card": "Tasha's Hideous Laughter",
+  "supportCards": [
+    {
+      "name": "Scenario Colossus",
+      "typeLine": "Creature — Giant",
+      "manaCost": "{5}{G}",
+      "power": "6",
+      "toughness": "6"
+    },
+    {
+      "name": "Scenario Ogre",
+      "typeLine": "Creature — Ogre",
+      "manaCost": "{2}{R}",
+      "power": "3",
+      "toughness": "3"
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "tashas-hideous-laughter-twenty-in-all",
+      "title": "Tasha's Hideous Laughter: until 20 mana value",
+      "clauses": [1],
+      "instructions": [
+        "Cast Tasha's Hideous Laughter. P2's library starts with four Scenario Colossus, which cost 6 each."
+      ],
+      "expectedOutcome": "P2 exiles all four (24 in all). The next card, Scenario Ogre, stays.",
+      "seats": {
+        "P1": {
+          "hand": ["Tasha's Hideous Laughter"],
+          "battlefield": ["Island", "Island", "Island"]
+        },
+        "P2": {
+          "libraryTop": [
+            "Scenario Colossus",
+            "Scenario Colossus",
+            "Scenario Colossus",
+            "Scenario Colossus",
+            "Scenario Ogre"
+          ]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/^Cast Tasha's Hideous Laughter/"
+        }
+      ],
+      "expect": [
+        {
+          "zone": {
+            "player": "P2",
+            "zone": "exile",
+            "has": [
+              "Scenario Colossus",
+              "Scenario Colossus",
+              "Scenario Colossus",
+              "Scenario Colossus"
+            ],
+            "lacks": ["Scenario Ogre"]
+          }
+        }
+      ]
+    }
+  ]
+}

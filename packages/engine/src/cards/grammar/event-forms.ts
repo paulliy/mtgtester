@@ -28,6 +28,7 @@ import { mergeForms } from './pile-forms';
 import {
   parseCardFilterPhrase,
   parseSearchFilter,
+  parseSpellFilter,
   parseSubject,
   type SlotAllocator,
 } from './subject';
@@ -143,6 +144,47 @@ export function parseEventFormHead(
       ],
       body: attacksYou[2] as string,
     };
+  // "Whenever a creature you control becomes tapped during your turn, if it's the first time that
+  // creature has become tapped this turn" (Captain America, Living Legend).
+  const firstTap = line.match(
+    /^(whenever [^,]+? becomes tapped) during your turn, if it's the first time that [a-z]+ has become tapped this turn, (.*)$/,
+  );
+  if (firstTap !== null) {
+    const head = plain(`${firstTap[1] as string}, ${firstTap[2] as string}`);
+    if (head === null || !head.heads.every((one) => one.when === 'becomesTapped')) return null;
+    return {
+      heads: head.heads.map((one) => ({ ...one, firstTapOnYourTurn: true }) as TriggerHead),
+      body: head.body,
+    };
+  }
+  // "Whenever you cast a spell that's white, blue, black, or red" (Questing Druid).
+  const colored = line.match(
+    /^whenever you cast (an? spell that's [a-z]+(?:, [a-z]+)*, or [a-z]+), (.*)$/,
+  );
+  const colors = colored === null ? null : parseSpellFilter(colored[1] as string, card);
+  if (colored !== null && colors !== null)
+    return {
+      heads: [{ when: 'castsSpell', caster: 'you', filter: colors }],
+      body: colored[2] as string,
+    };
+  // "Whenever this creature blocks a creature" (Wall of Frost), "whenever equipped creature blocks
+  // or becomes blocked by a creature" (Barrow-Blade): once for each, and "that creature" is it.
+  const blocks = line.match(
+    /^whenever (.+?) (blocks|becomes blocked by|blocks or becomes blocked by) a creature, (.*)$/,
+  );
+  if (blocks !== null) {
+    const head = plain(`whenever ${blocks[1] as string} blocks, ${blocks[3] as string}`);
+    const [one, ...more] = head?.heads ?? [];
+    if (head === null || one?.when !== 'blocks' || more.length > 0) return null;
+    const events = (blocks[2] as string).startsWith('blocks') ? ['blocks'] : [];
+    if ((blocks[2] as string).includes('blocked')) events.push('blockedByCreature');
+    return {
+      heads: events.map(
+        (when) => ({ when, subject: one.subject, objectIsOpposing: true }) as TriggerHead,
+      ),
+      body: head.body,
+    };
+  }
   // "When ~ enters and at the beginning of your upkeep, mill a card" (Old Rutstein).
   const both = line.match(/^(when ~ enters) and (at the beginning of your upkeep), (.*)$/);
   if (both !== null) {

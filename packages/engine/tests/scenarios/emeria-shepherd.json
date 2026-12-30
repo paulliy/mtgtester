@@ -1,0 +1,52 @@
+{
+  "schemaVersion": 1,
+  "card": "Emeria Shepherd",
+  "supportCards": [
+    {
+      "name": "Scenario Ogre",
+      "typeLine": "Creature — Ogre",
+      "manaCost": "{2}{R}",
+      "power": "3",
+      "toughness": "3"
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "emeria-shepherd-plains-instead",
+      "title": "Emeria Shepherd: onto the battlefield with a Plains",
+      "clauses": [2],
+      "instructions": ["Play Plains, target Scenario Ogre and return it to the battlefield."],
+      "expectedOutcome": "Scenario Ogre enters the battlefield.",
+      "seats": {
+        "P1": {
+          "hand": ["Plains"],
+          "battlefield": ["Emeria Shepherd"],
+          "graveyard": ["Scenario Ogre"]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/Play Plains/"
+        },
+        {
+          "player": "P1",
+          "choose": "/^(Yes|Use)/"
+        },
+        {
+          "player": "P1",
+          "choose": "Return it to the battlefield"
+        }
+      ],
+      "expect": [
+        {
+          "zone": {
+            "player": "P1",
+            "zone": "battlefield",
+            "has": ["Scenario Ogre"]
+          }
+        }
+      ]
+    }
+  ]
+}

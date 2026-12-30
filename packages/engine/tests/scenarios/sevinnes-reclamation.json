@@ -1,0 +1,67 @@
+{
+  "schemaVersion": 1,
+  "card": "Sevinne's Reclamation",
+  "supportCards": [
+    {
+      "name": "Scenario Bear",
+      "typeLine": "Creature — Bear",
+      "manaCost": "{G}",
+      "power": "2",
+      "toughness": "2"
+    },
+    {
+      "name": "Scenario Glass",
+      "typeLine": "Artifact",
+      "manaCost": "{2}",
+      "oracleText": "{T}: Add {C}."
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "sevinnes-reclamation-from-the-graveyard",
+      "title": "Sevinne's Reclamation: copied from the graveyard",
+      "clauses": [1, 2],
+      "instructions": [
+        "Cast Sevinne's Reclamation from your graveyard on Scenario Bear. Copy it and choose Scenario Glass."
+      ],
+      "expectedOutcome": "Both return to the battlefield, and Sevinne's Reclamation is exiled.",
+      "seats": {
+        "P1": {
+          "battlefield": ["Plains", "Plains", "Plains", "Plains", "Plains"],
+          "graveyard": ["Sevinne's Reclamation", "Scenario Bear", "Scenario Glass"]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/^Cast Sevinne's Reclamation/",
+          "targets": ["Scenario Bear"]
+        },
+        {
+          "player": "P1",
+          "choose": "/^Copy/"
+        },
+        {
+          "player": "P1",
+          "choose": "/Scenario Glass/"
+        }
+      ],
+      "expect": [
+        {
+          "zone": {
+            "player": "P1",
+            "zone": "battlefield",
+            "has": ["Scenario Bear", "Scenario Glass"]
+          }
+        },
+        {
+          "zone": {
+            "player": "P1",
+            "zone": "exile",
+            "has": ["Sevinne's Reclamation"]
+          }
+        }
+      ]
+    }
+  ]
+}

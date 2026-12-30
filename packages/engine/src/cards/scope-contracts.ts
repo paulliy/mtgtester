@@ -46,6 +46,7 @@ export const VALUE_SCOPE_NEEDS: Record<Value['kind'], ScopeField | null> = {
   negate: null,
   times: null,
   half: null,
+  powerOfTwo: null,
   sum: null,
   cardsDiscardedThisTurn: null,
   countPermanents: null,

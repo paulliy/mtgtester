@@ -78,17 +78,21 @@ export function* eachPlayerLosesFraction(
 ): GameGen<void> {
   const share = (whole: number): number =>
     Math[effect.round === 'up' ? 'ceil' : 'floor'](Math.max(0, whole) / effect.divisor);
+  const affected = (): EnginePlayerState[] =>
+    playersInApnapOrder(ctx).filter(
+      (player) =>
+        effect.scope === undefined ||
+        (effect.scope === 'you') === (player.id === source.controllerId),
+    );
   for (const part of effect.parts) {
     if (part === 'life') {
-      const losses = playersInApnapOrder(ctx).map(
-        (player) => [player, share(player.life)] as const,
-      );
+      const losses = affected().map((player) => [player, share(player.life)] as const);
       for (const [player, amount] of losses) if (amount > 0) loseLife(ctx, player, amount);
       continue;
     }
     if (part === 'hand') {
       const discards: [EnginePlayerState, EngineCardObject[]][] = [];
-      for (const player of playersInApnapOrder(ctx))
+      for (const player of affected())
         discards.push([
           player,
           yield* pickSeveral(ctx, player, player.hand, share(player.hand.length), {
@@ -103,7 +107,7 @@ export function* eachPlayerLosesFraction(
       continue;
     }
     const sacrificed: EnginePermanent[] = [];
-    for (const player of playersInApnapOrder(ctx)) {
+    for (const player of affected()) {
       const pool = ctx.state.battlefield.filter(
         (perm) => perm.controllerId === player.id && matchesSelector(ctx, perm, part, source),
       );
@@ -209,10 +213,28 @@ export function* returnDestroyedCard(
           verb: 'Return',
         });
   if (card === null) return;
-  yield* moveObjects(ctx, [card], {
+  const [returned] = yield* moveObjects(ctx, [card], {
     zone: 'battlefield',
     controllerId: source.controllerId,
     ...(effect.becomes === undefined ? {} : { becomes: effect.becomes }),
+  });
+  if (effect.sacrificeAtYourNextEndStep !== true || returned?.zone !== 'battlefield') return;
+  ctx.state.delayedTriggers.push({
+    id: `dt-${ctx.state.nextObjectNum++}`,
+    sourceCardId: source.cardId,
+    sourceOracleId: source.oracleId as never,
+    controllerId: source.controllerId,
+    targetId: returned.cardId,
+    targetObjectId: returned.id,
+    when: 'endStep',
+    player: 'you',
+    ability: {
+      kind: 'triggered',
+      targets: [],
+      effects: [{ op: 'sacrifice', target: 'triggerObject' }],
+      description: `Sacrifice ${returned.name}`,
+    },
+    expiry: 'onFire',
   });
 }
 

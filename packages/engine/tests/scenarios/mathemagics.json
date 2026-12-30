@@ -1,0 +1,38 @@
+{
+  "schemaVersion": 1,
+  "card": "Mathemagics",
+  "supportCards": [],
+  "scenarios": [
+    {
+      "id": "mathemagics-two-to-the-x",
+      "title": "Mathemagics: 2 to the power of X",
+      "clauses": [1],
+      "instructions": ["Cast Mathemagics for X = 1 on P1."],
+      "expectedOutcome": "P1 draws two cards.",
+      "seats": {
+        "P1": {
+          "hand": ["Mathemagics"],
+          "battlefield": ["Island", "Island", "Island", "Island"],
+          "libraryTop": ["Plains", "Swamp", "Forest"]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/^Cast Mathemagics.*X ?= ?1/",
+          "targets": ["P1"]
+        }
+      ],
+      "expect": [
+        {
+          "zone": {
+            "player": "P1",
+            "zone": "hand",
+            "has": ["Plains", "Swamp"],
+            "lacks": ["Forest"]
+          }
+        }
+      ]
+    }
+  ]
+}

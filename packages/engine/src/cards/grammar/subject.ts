@@ -1218,6 +1218,14 @@ function parseSpellFilterUntraced(phrase: string, card: OracleCard): Selector | 
     return rest === null ? null : rest === ANY_SPELL ? CHOSEN_SUBTYPE : allOf(rest, CHOSEN_SUBTYPE);
   }
 
+  // "a spell that's white, blue, black, or red" (Questing Druid).
+  const colored = phrase.match(/^an? spell that's ([a-z]+(?:, [a-z]+)*,? or [a-z]+)$/);
+  if (colored !== null) {
+    const colors = (colored[1] as string).split(/,? or |, /).map((word) => COLOR_WORDS[word]);
+    return colors.some((color) => color === undefined)
+      ? null
+      : anyOf(...colors.map((color) => ofColor(color as never)));
+  }
   const noun = phrase.replace(/ spells?$/, '').replace(/^an? /, '');
   // "spells" reaches here bare when a qualifier was stripped off the front of it ("spells of the
   // chosen type" -> "spells"); the ` spells?$` strip above needs a leading space and leaves it.
@@ -1892,6 +1900,18 @@ export function parseTriggerSubject(
     if (rest !== null) result = allOf(ofSupertype('Legendary'), rest);
   }
   if (result === null) {
+    // "a creature you don't control" (Grave Betrayal): an opponent controls it.
+    const theirs = args[0].match(/^(.+) you don't control$/);
+    if (theirs !== null)
+      result = parseTriggerSubjectUntraced(`${theirs[1] as string} an opponent controls`, args[1]);
+  }
+  if (result === null) {
+    // "a creature with a bounty counter on it" (Bounty Board).
+    const counted = args[0].match(/^(.+?) with an? ([a-z]+) counter on it$/);
+    const held = counted === null ? null : parseTriggerSubjectUntraced(counted[1]!, args[1]);
+    if (held !== null) result = allOf(held, hasCounter(counted![2]!));
+  }
+  if (result === null) {
     // "a creature you control that's enchanted or equipped" (Reyav), "a creature you control with
     // mana value 5 or greater" (Doc Ock's Tentacles).
     const m = args[0].match(
@@ -1936,7 +1956,13 @@ export function parseCardFilterPhrase(
 export function parseSearchFilter(
   ...args: Parameters<typeof parseSearchFilterUntraced>
 ): ReturnType<typeof parseSearchFilterUntraced> {
-  const result = parseSearchFilterUntraced(...args);
+  let result = parseSearchFilterUntraced(...args);
+  if (result === null) {
+    // "a colorless creature card" (Sanctum of Ugin).
+    const m = args[0].match(/^an? colorless (.+)$/);
+    const rest = m === null ? null : parseSearchFilterUntraced(`a ${m[1] as string}`, args[1]);
+    if (rest !== null) result = allOf(IS_COLORLESS, rest);
+  }
   if (result === null) noteSlotFailure('card filter', args[0]);
   return result;
 }

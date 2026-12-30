@@ -1,0 +1,57 @@
+{
+  "schemaVersion": 1,
+  "card": "Stargaze",
+  "supportCards": [],
+  "scenarios": [
+    {
+      "id": "stargaze-twice-x",
+      "title": "Stargaze: X of twice X cards",
+      "clauses": [1, 2, 3],
+      "instructions": ["Cast Stargaze for X = 2. Put Island and Mountain into your hand."],
+      "expectedOutcome": "Plains and Forest go to the graveyard, and P1 loses 2 life.",
+      "seats": {
+        "P1": {
+          "hand": ["Stargaze"],
+          "battlefield": ["Swamp", "Swamp", "Swamp", "Swamp"],
+          "libraryTop": ["Island", "Plains", "Mountain", "Forest"]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/^Cast Stargaze.*X ?= ?2/"
+        },
+        {
+          "player": "P1",
+          "choose": "/Island/"
+        },
+        {
+          "player": "P1",
+          "choose": "/Mountain/"
+        }
+      ],
+      "expect": [
+        {
+          "life": {
+            "player": "P1",
+            "equals": 38
+          }
+        },
+        {
+          "zone": {
+            "player": "P1",
+            "zone": "hand",
+            "has": ["Island", "Mountain"]
+          }
+        },
+        {
+          "zone": {
+            "player": "P1",
+            "zone": "graveyard",
+            "has": ["Plains", "Forest"]
+          }
+        }
+      ]
+    }
+  ]
+}

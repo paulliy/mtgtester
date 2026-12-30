@@ -9098,46 +9098,6 @@
     "compose": "append"
   },
   {
-    "oracleId": "29f1484c-91b6-436a-a6be-3ab8b58c0fc1",
-    "name": "Veteran Beastrider",
-    "handledLines": [
-      "At the beginning of your end step, untap each creature you control."
-    ],
-    "def": {
-      "triggers": [
-        {
-          "description": "At the beginning of your end step, untap each creature you control.",
-          "effects": [
-            {
-              "op": "untapEach",
-              "selector": {
-                "kind": "allOf",
-                "of": [
-                  {
-                    "kind": "controller",
-                    "who": "you"
-                  },
-                  {
-                    "kind": "type",
-                    "value": "Creature"
-                  }
-                ]
-              }
-            }
-          ],
-          "kind": "triggered",
-          "optional": false,
-          "targets": [],
-          "trigger": {
-            "player": "you",
-            "when": "endStep"
-          }
-        }
-      ]
-    },
-    "compose": "append"
-  },
-  {
     "oracleId": "2a838818-d590-4374-9a63-d9e6381a0f0d",
     "name": "Cloud Key",
     "handledLines": [
@@ -100075,46 +100035,6 @@
         }
       ]
     }
-  },
-  {
-    "oracleId": "oracle-veteran-beastrider",
-    "name": "Veteran Beastrider",
-    "handledLines": [
-      "At the beginning of your end step, untap each creature you control."
-    ],
-    "def": {
-      "triggers": [
-        {
-          "description": "At the beginning of your end step, untap each creature you control.",
-          "effects": [
-            {
-              "op": "untapEach",
-              "selector": {
-                "kind": "allOf",
-                "of": [
-                  {
-                    "kind": "controller",
-                    "who": "you"
-                  },
-                  {
-                    "kind": "type",
-                    "value": "Creature"
-                  }
-                ]
-              }
-            }
-          ],
-          "kind": "triggered",
-          "optional": false,
-          "targets": [],
-          "trigger": {
-            "player": "you",
-            "when": "endStep"
-          }
-        }
-      ]
-    },
-    "compose": "append"
   },
   {
     "oracleId": "oracle-vicious-rumors",

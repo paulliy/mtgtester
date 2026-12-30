@@ -1,0 +1,95 @@
+{
+  "schemaVersion": 1,
+  "card": "Bounty Board",
+  "supportCards": [
+    {
+      "name": "Scenario Bear",
+      "typeLine": "Creature — Bear",
+      "manaCost": "{G}",
+      "power": "2",
+      "toughness": "2"
+    },
+    {
+      "name": "Scenario Doom",
+      "typeLine": "Instant",
+      "manaCost": "{1}",
+      "oracleText": "Destroy target creature."
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "bounty-board-marked-creature",
+      "title": "Bounty Board: its controller’s opponents",
+      "clauses": [3],
+      "instructions": ["Cast Scenario Doom on P2's Scenario Bear, which has a bounty counter."],
+      "expectedOutcome": "P1, P3 and P4 each draw a card and gain 2 life. P2 gets nothing.",
+      "seats": {
+        "P1": {
+          "hand": ["Scenario Doom"],
+          "battlefield": ["Bounty Board", "Swamp"],
+          "libraryTop": ["Island"]
+        },
+        "P2": {
+          "battlefield": [
+            {
+              "card": "Scenario Bear",
+              "counters": {
+                "bounty": 1
+              }
+            }
+          ]
+        },
+        "P3": {
+          "libraryTop": ["Plains"]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/^Cast Scenario Doom/",
+          "targets": ["Scenario Bear"]
+        }
+      ],
+      "expect": [
+        {
+          "life": {
+            "player": "P1",
+            "equals": 42
+          }
+        },
+        {
+          "life": {
+            "player": "P2",
+            "equals": 40
+          }
+        },
+        {
+          "life": {
+            "player": "P3",
+            "equals": 42
+          }
+        },
+        {
+          "life": {
+            "player": "P4",
+            "equals": 42
+          }
+        },
+        {
+          "zone": {
+            "player": "P1",
+            "zone": "hand",
+            "has": ["Island"]
+          }
+        },
+        {
+          "zone": {
+            "player": "P3",
+            "zone": "hand",
+            "has": ["Plains"]
+          }
+        }
+      ]
+    }
+  ]
+}

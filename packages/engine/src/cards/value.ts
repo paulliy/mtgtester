@@ -104,7 +104,13 @@ export interface ValueScope {
   /** The permanents a `destroyEach` before this branch of the resolution destroyed. */
   destroyedIds?: ObjectId[];
   /** What a `destroyEach` earlier in this same resolution destroyed, as last known. */
-  destroyedThisWay?: Array<{ controllerId: PlayerId; token: boolean; creature: boolean }>;
+  destroyedThisWay?: Array<{
+    controllerId: PlayerId;
+    token: boolean;
+    creature: boolean;
+    /** It reached no graveyard: something else replaced its death (CR 614.1a). */
+    replaced?: true;
+  }>;
   /** What the latest discard of this resolution discarded. */
   discardedThisWay?: Array<{ cardId: string; types: string[]; manaValue: number }>;
   /** What the latest exiling effect of this resolution exiled. */
@@ -259,7 +265,14 @@ export type Value =
   /** Named counters the event's player has, such as rad counters (Vexing Radgull). */
   | { kind: 'eventPlayerCounters'; counter: string }
   /** The card types, or greatest mana value, among cards discarded earlier in this resolution. */
-  | { kind: 'discardedThisWay'; measure: 'cardTypes' | 'greatestManaValue' }
+  | {
+      kind: 'discardedThisWay';
+      /** `ofType`: how many had the card type `type` (Reckless Handling). */
+      measure: 'cardTypes' | 'greatestManaValue' | 'ofType';
+      type?: string;
+    }
+  /** "2ˣ" (Mathemagics). */
+  | { kind: 'powerOfTwo'; of: Value }
   /** "For each card you've discarded this turn" (Change of Fortune). */
   | { kind: 'cardsDiscardedThisTurn' }
   /** "Half the number of Zombies you control, rounded down" (Endless Ranks of the Dead). */
@@ -435,7 +448,14 @@ export type Value =
    * ("creatures you controlled that were destroyed this way", Kaya's Wrath) or nontoken ones
    * (Blood Money), as they last existed on the battlefield (CR 608.2h).
    */
-  | { kind: 'destroyedThisWay'; controlledByYou?: true; nontoken?: true; creature?: true }
+  | {
+      kind: 'destroyedThisWay';
+      controlledByYou?: true;
+      nontoken?: true;
+      creature?: true;
+      /** "If that creature **dies** this way" (Saw in Half): not one exiled instead. */
+      died?: true;
+    }
   /**
    * "The number of [creature] cards exiled this way" (Sunfall, Crypt Incursion): what the latest
    * exiling effect of this resolution exiled.
@@ -558,6 +578,9 @@ export type Value =
   | { kind: 'countersOnTriggerObject'; counter: string };
 
 /** The zones `countCardsInZone` counts, one player's cards at a time. */
+/** 2 to the `n`th power, capped far above anything a game can count to. */
+export const powerOfTwo = (n: number): number => 2 ** Math.min(30, Math.max(0, n));
+
 export type CountedZone = 'graveyard' | 'hand' | 'library' | 'exileAndGraveyard';
 
 /**
@@ -621,6 +644,7 @@ export function isDynamicValue(value: Value): boolean {
     case 'negate':
     case 'times':
     case 'half':
+    case 'powerOfTwo':
       return isDynamicValue(value.of);
     case 'sum':
       return isDynamicValue(value.of) || isDynamicValue(value.addend);
@@ -745,6 +769,7 @@ export function layerEvaluable(value: Value): boolean {
     case 'negate':
     case 'times':
     case 'half':
+    case 'powerOfTwo':
       return layerEvaluable(value.of);
     case 'sum':
       return layerEvaluable(value.of) && layerEvaluable(value.addend);
@@ -805,6 +830,7 @@ export function manaAmountEvaluable(value: Value): boolean {
     case 'negate':
     case 'times':
     case 'half':
+    case 'powerOfTwo':
       return manaAmountEvaluable(value.of);
     case 'sum':
       return manaAmountEvaluable(value.of) && manaAmountEvaluable(value.addend);
@@ -841,6 +867,7 @@ export function needsScope(value: Value): boolean {
     case 'negate':
     case 'times':
     case 'half':
+    case 'powerOfTwo':
       return needsScope(value.of);
     case 'sum':
       return needsScope(value.of) || needsScope(value.addend);
@@ -1066,6 +1093,8 @@ export function evaluateValue(ctx: GameContext, value: Value, scope?: LayerValue
       return evaluateValue(ctx, value.of, scope) * value.n;
     case 'half':
       return halfOf(evaluateValue(ctx, value.of, scope), value.round, value.by);
+    case 'powerOfTwo':
+      return powerOfTwo(evaluateValue(ctx, value.of, scope));
     case 'sum':
       return combined(
         evaluateValue(ctx, value.of, scope),
