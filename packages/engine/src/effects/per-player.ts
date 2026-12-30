@@ -9,7 +9,7 @@ import { selectMatches } from '../cards/selector';
 import type { GameGen } from '../decisions';
 import { noop } from '../exits';
 import type { ObjectId } from '@mtg/shared';
-import { plainOption, playerOption } from '../present';
+import { plainOption, playerOption, pickOf } from '../present';
 import {
   createTokenGroups,
   discardCard,
@@ -56,7 +56,7 @@ function* pickSeveral<T extends EngineCardObject | EnginePermanent>(
   while (chosen.length < count) {
     const card = yield* chooseCard<T>(ctx, {
       player: player.id,
-      prompt: `${ask.prompt} (${chosen.length + 1} of ${count})`,
+      prompt: `${ask.prompt}${pickOf(chosen.length, count)}`,
       cards: cards.filter((candidate) => !chosen.includes(candidate)),
       type: ask.type,
       verb: ask.verb,

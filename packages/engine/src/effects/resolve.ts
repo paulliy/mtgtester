@@ -288,6 +288,7 @@ import {
   playerOption,
   presentedSource,
   valueOption,
+  pickOf,
 } from '../present';
 import { millForCreature, setHandsAside, takeHandsBack, turnRoomDoor } from './table-acts';
 import { chooseCard, type ChooseCardSpec } from './choose';
@@ -2151,7 +2152,7 @@ export function* discardCards(
       canDiscard === undefined
         ? yield* chooseCard(ctx, {
             player: player.id,
-            prompt: `Discard a card (${i + 1} of ${count}).`,
+            prompt: `Discard a card${pickOf(i, count)}.`,
             cards,
             type: 'discard',
             verb: 'Discard',
@@ -2178,7 +2179,7 @@ export function* putFromHandOnLibraryTop(
   for (let i = 0; i < limit; i++) {
     const chosen = yield* chooseCard(ctx, {
       player: player.id,
-      prompt: `Put a card from your hand on top (${i + 1} of ${limit}).`,
+      prompt: `Put a card from your hand on top${pickOf(i, limit)}.`,
       cards: player.hand,
       type: 'putFromHand',
       verb: 'Put on top',
@@ -2892,6 +2893,17 @@ export function* placeCountersOn(
     counter,
     count,
   );
+}
+
+/**
+ * What an "unless you pay" prompt says is at stake. A keyword's own label (Echo {1}{R}) or a Pact's
+ * name doesn't say, so the two costly outcomes are spelled out.
+ */
+function unpaidOutcome(then: readonly Effect[]): string {
+  const only = then.length === 1 ? then[0] : undefined;
+  if (only?.op === 'loseGame') return 'or lose the game';
+  if (only?.op === 'sacrifice' && only.target === 'source') return 'or sacrifice it';
+  return 'to stop its effect';
 }
 
 /** "1 +1/+1 counter", "3 charge counters". */
@@ -5384,7 +5396,7 @@ function* executeAbilityEffects(
             });
             const card = yield* chooseCard(ctx, {
               player: player.id,
-              prompt: `${source.name}: search for a basic land (${search + 1} of ${searches.get(player.id)})`,
+              prompt: `${source.name}: search for a basic land${pickOf(search, searches.get(player.id) ?? 1)}`,
               cards: candidates,
               type: 'search',
               verb: 'Find',
@@ -7689,7 +7701,7 @@ function* executeAbilityEffects(
             if (available.length === 0) break;
             const card = yield* chooseCard(ctx, {
               player: player.id,
-              prompt: `Discard a card (${i + 1} of ${count}).`,
+              prompt: `Discard a card${pickOf(i, count)}.`,
               cards: available,
               type: 'discard',
               verb: 'Discard',
@@ -7931,7 +7943,7 @@ function* executeAbilityEffects(
                 ? available[ctx.rng.nextInt(available.length)]
                 : yield* chooseCard(ctx, {
                     player: player.id,
-                    prompt: `Discard a card (${index + 1} of ${chosenCount}).`,
+                    prompt: `Discard a card${pickOf(index, chosenCount)}.`,
                     cards: available,
                     type: 'discard',
                     verb: 'Discard',
@@ -9465,7 +9477,7 @@ function* executeAbilityEffects(
             prompt:
               count === 1
                 ? `${source.name}: discard a card`
-                : `${source.name}: discard ${count} cards (${index + 1} of ${count})`,
+                : `${source.name}: discard ${count} cards${pickOf(index, count)}`,
             cards: controller.hand.filter((entry) => !chosenIds.includes(entry.id)),
             type: 'discard',
             verb: 'Discard',
@@ -9569,7 +9581,7 @@ function* executeAbilityEffects(
             }
             const chosen = yield* chooseCard(ctx, {
               player: player.id,
-              prompt: `${source.name}: choose a ${effect.filter === 'creature' ? 'creature' : 'permanent'} to sacrifice (${i + 1} of ${count})`,
+              prompt: `${source.name}: choose a ${effect.filter === 'creature' ? 'creature' : 'permanent'} to sacrifice${pickOf(i, count)}`,
               cards: candidates,
               type: 'sacrifice',
               verb: 'Sacrifice',
@@ -9706,7 +9718,7 @@ function* executeAbilityEffects(
           }
           const chosen = yield* chooseCard(ctx, {
             player: player.id,
-            prompt: `${source.name}: choose a permanent to sacrifice (${i + 1} of ${count})`,
+            prompt: `${source.name}: choose a permanent to sacrifice${pickOf(i, count)}`,
             cards: candidates,
             type: 'sacrifice',
             verb: 'Sacrifice',
@@ -9858,7 +9870,7 @@ function* executeAbilityEffects(
             if (candidates.length === 0) continue;
             const chosen = yield* chooseCard(ctx, {
               player: player.id,
-              prompt: `${source.name}: choose a permanent to keep (${index + 1} of ${effect.keep.length})`,
+              prompt: `${source.name}: choose a permanent to keep${pickOf(index, effect.keep.length)}`,
               cards: candidates,
               type: 'choose',
               verb: 'Keep',
@@ -15309,7 +15321,7 @@ function* executeAbilityEffects(
           const outcome = yield {
             decisionType: 'general' as const,
             player: payer.id,
-            prompt: source.name + ': pay ' + costDescription + ' to stop its effect?',
+            prompt: `${source.name}: pay ${costDescription} ${unpaidOutcome(effect.then)}?`,
             options: [
               { type: 'payCost', description: 'Pay ' + costDescription },
               { type: 'decline', description: "Don't pay " + costDescription },
@@ -17316,7 +17328,7 @@ function* executeAbilityEffects(
         while (kept.size < Math.min(keep, controller.hand.length)) {
           const card = yield* chooseCard(ctx, {
             player: controller.id,
-            prompt: `${source.name}: choose a card to keep (${kept.size + 1} of ${keep})`,
+            prompt: `${source.name}: choose a card to keep${pickOf(kept.size, keep)}`,
             cards: controller.hand.filter((entry) => !kept.has(entry.id)),
             type: 'keep',
             verb: 'Keep',
@@ -17633,7 +17645,7 @@ function* executeAbilityEffects(
           if (candidates.length === 0) break;
           const card = yield* chooseCard(ctx, {
             player: controller.id,
-            prompt: `${source.name}: choose a card in your hand drawn this turn (${i + 1} of ${count})`,
+            prompt: `${source.name}: choose a card in your hand drawn this turn${pickOf(i, count)}`,
             cards: candidates,
             type: 'chooseCard',
             verb: 'Choose',
@@ -17943,7 +17955,7 @@ function* payCumulativeUpkeep(
               yield {
                 decisionType: 'general' as const,
                 player: payer.id,
-                prompt: `${source.name}: choose an opponent to gain 1 life (${i + 1} of ${times})`,
+                prompt: `${source.name}: choose an opponent to gain 1 life${pickOf(i, times)}`,
                 options: gainers.map((player) =>
                   plainOption({
                     type: 'choosePlayer',
@@ -17967,8 +17979,8 @@ function* payCumulativeUpkeep(
     const card = yield* chooseCard(ctx, {
       player: payer.id,
       prompt: sacrificing
-        ? `${source.name}: choose a creature to sacrifice (${i + 1} of ${times})`
-        : `${source.name}: choose a creature to put a +1/+1 counter on (${i + 1} of ${times})`,
+        ? `${source.name}: choose a creature to sacrifice${pickOf(i, times)}`
+        : `${source.name}: choose a creature to put a +1/+1 counter on${pickOf(i, times)}`,
       cards: sacrificing ? mine.filter((perm) => !chosen.includes(perm)) : theirs,
       type: sacrificing ? 'sacrifice' : 'chooseCreature',
       verb: sacrificing ? 'Sacrifice' : 'Choose',

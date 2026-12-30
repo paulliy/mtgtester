@@ -27,6 +27,11 @@ export function counted(count: number, noun: string): string {
   return `${count} ${noun}${count === 1 ? '' : 's'}`;
 }
 
+/** " (2 of 3)" after a prompt that repeats, and nothing when one pick is all there is. */
+export function pickOf(index: number, count: number): string {
+  return count === 1 ? '' : ` (${index + 1} of ${count})`;
+}
+
 /** Which pick of a cost this is: "a permanent" when one is all it takes, else "permanent 2 of 3". */
 export function costPick(index: number, count: number, noun: string): string {
   return count === 1 ? `a ${noun}` : `${noun} ${index + 1} of ${count}`;
