@@ -1,0 +1,62 @@
+{
+  "schemaVersion": 1,
+  "card": "Inspirit, Flagship Vessel",
+  "supportCards": [
+    {
+      "name": "Scenario Relic",
+      "typeLine": "Artifact",
+      "manaCost": "{2}",
+      "oracleText": ""
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "inspirit-charges-a-relic",
+      "title": "Inspirit: power up",
+      "clauses": [
+        2
+      ],
+      "instructions": [
+        "Go to combat and target Scenario Relic.",
+        "Put two charge counters on it."
+      ],
+      "expectedOutcome": "Scenario Relic has two charge counters.",
+      "seats": {
+        "P1": {
+          "battlefield": [
+            {
+              "card": "Inspirit, Flagship Vessel",
+              "counters": {
+                "charge": 1
+              }
+            },
+            "Scenario Relic"
+          ]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/^Target Scenario Relic/"
+        },
+        {
+          "player": "P1",
+          "choose": "/charge/"
+        }
+      ],
+      "expect": [
+        {
+          "counters": {
+            "card": "Scenario Relic",
+            "counter": "charge",
+            "equals": 2
+          }
+        }
+      ],
+      "continue": {
+        "throughCombat": true,
+        "toPostcombatMain": true
+      }
+    }
+  ]
+}

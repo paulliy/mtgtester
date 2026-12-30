@@ -1,0 +1,72 @@
+{
+  "schemaVersion": 1,
+  "card": "Bello, Bard of the Brambles",
+  "supportCards": [
+    {
+      "name": "Scenario Engine",
+      "typeLine": "Artifact",
+      "manaCost": "{4}",
+      "oracleText": ""
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "bello-wakes-an-engine",
+      "title": "Bello: the furniture attacks",
+      "clauses": [
+        1
+      ],
+      "instructions": [
+        "Attack P2 with Scenario Engine."
+      ],
+      "expectedOutcome": "P2 is at 36 life, and you drew a card.",
+      "seats": {
+        "P1": {
+          "battlefield": [
+            {
+              "card": "Bello, Bard of the Brambles",
+              "tapped": true
+            },
+            "Scenario Engine"
+          ]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "Declare attackers",
+          "targets": [
+            "P2"
+          ]
+        }
+      ],
+      "expect": [
+        {
+          "life": {
+            "player": "P2",
+            "equals": 36
+          }
+        },
+        {
+          "keywords": {
+            "card": "Scenario Engine",
+            "has": [
+              "indestructible",
+              "haste"
+            ]
+          }
+        },
+        {
+          "event": {
+            "type": "draw",
+            "count": 1
+          }
+        }
+      ],
+      "continue": {
+        "throughCombat": true,
+        "toPostcombatMain": true
+      }
+    }
+  ]
+}

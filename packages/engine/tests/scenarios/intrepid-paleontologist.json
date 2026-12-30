@@ -1,0 +1,65 @@
+{
+  "schemaVersion": 1,
+  "card": "Intrepid Paleontologist",
+  "supportCards": [
+    {
+      "name": "Scenario Raptor",
+      "typeLine": "Creature — Dinosaur",
+      "manaCost": "{1}{G}",
+      "oracleText": "",
+      "power": "3",
+      "toughness": "3"
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "intrepid-paleontologist-digs-up-a-raptor",
+      "title": "Intrepid Paleontologist: dig it up",
+      "clauses": [
+        2,
+        3
+      ],
+      "instructions": [
+        "Activate Intrepid Paleontologist, targeting Scenario Raptor in your graveyard.",
+        "Cast Scenario Raptor from exile."
+      ],
+      "expectedOutcome": "Scenario Raptor is on the battlefield with a finality counter.",
+      "seats": {
+        "P1": {
+          "battlefield": [
+            "Intrepid Paleontologist",
+            "Forest",
+            "Forest",
+            "Forest",
+            "Forest"
+          ],
+          "graveyard": [
+            "Scenario Raptor"
+          ]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/^Intrepid Paleontologist: /",
+          "targets": [
+            "Scenario Raptor"
+          ]
+        },
+        {
+          "player": "P1",
+          "choose": "/^Cast Scenario Raptor/"
+        }
+      ],
+      "expect": [
+        {
+          "counters": {
+            "card": "Scenario Raptor",
+            "counter": "finality",
+            "equals": 1
+          }
+        }
+      ]
+    }
+  ]
+}

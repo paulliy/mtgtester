@@ -1,0 +1,62 @@
+{
+  "schemaVersion": 1,
+  "card": "Jinnie Fay, Jetmir's Second",
+  "supportCards": [
+    {
+      "name": "Scenario Rally",
+      "typeLine": "Sorcery",
+      "manaCost": "{W}",
+      "oracleText": "Create two 1/1 white Soldier creature tokens."
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "jinnie-fay-dogs-instead",
+      "title": "Jinnie Fay: dogs instead of soldiers",
+      "clauses": [
+        1
+      ],
+      "instructions": [
+        "Cast Scenario Rally, which would create two Soldiers.",
+        "Create Dog tokens instead."
+      ],
+      "expectedOutcome": "You have two 3/1 Dogs and no Soldiers.",
+      "seats": {
+        "P1": {
+          "hand": [
+            "Scenario Rally"
+          ],
+          "battlefield": [
+            "Jinnie Fay, Jetmir's Second",
+            "Plains"
+          ]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/^Cast Scenario Rally/"
+        },
+        {
+          "player": "P1",
+          "choose": "/Dog/"
+        }
+      ],
+      "expect": [
+        {
+          "zone": {
+            "player": "P1",
+            "zone": "battlefield",
+            "has": [
+              "Dog",
+              "Dog"
+            ],
+            "lacks": [
+              "Soldier"
+            ]
+          }
+        }
+      ]
+    }
+  ]
+}

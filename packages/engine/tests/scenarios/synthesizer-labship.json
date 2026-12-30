@@ -1,0 +1,71 @@
+{
+  "schemaVersion": 1,
+  "card": "Synthesizer Labship",
+  "supportCards": [
+    {
+      "name": "Scenario Engine",
+      "typeLine": "Artifact",
+      "manaCost": "{4}",
+      "oracleText": ""
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "synthesizer-labship-launches-an-engine",
+      "title": "Synthesizer Labship: engine, lift off",
+      "clauses": [
+        2
+      ],
+      "instructions": [
+        "Go to combat and target Scenario Engine.",
+        "Attack P2 with it."
+      ],
+      "expectedOutcome": "P2 is at 38 life.",
+      "seats": {
+        "P1": {
+          "battlefield": [
+            {
+              "card": "Synthesizer Labship",
+              "counters": {
+                "charge": 2
+              }
+            },
+            "Scenario Engine"
+          ]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/^Target Scenario Engine/"
+        },
+        {
+          "player": "P1",
+          "choose": "Declare attackers",
+          "targets": [
+            "P2"
+          ]
+        }
+      ],
+      "expect": [
+        {
+          "life": {
+            "player": "P2",
+            "equals": 38
+          }
+        },
+        {
+          "stats": {
+            "card": "Scenario Engine",
+            "power": 2,
+            "toughness": 2
+          }
+        }
+      ],
+      "continue": {
+        "throughCombat": true,
+        "toPostcombatMain": true
+      }
+    }
+  ]
+}

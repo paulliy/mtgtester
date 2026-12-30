@@ -220,9 +220,10 @@ const BLOCKS: readonly (readonly [RegExp, Block])[] = [
       `^put a coin counter on ${SELF}\\. when you do, you may cast target instant or sorcery card with mana value equal to the number of coin counters on ${SELF} from your graveyard without paying its mana cost, exiling it if it would be put into your graveyard$`,
     ),
     () => [
-      { op: 'putCounters', target: 'source', counter: 'coin', count: 1 },
       {
-        op: 'reflexiveTrigger',
+        op: 'putCountersOnSourceThenReflexive',
+        counter: 'coin',
+        count: 1,
         then: {
           kind: 'triggered',
           targets: [

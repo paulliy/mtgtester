@@ -1,0 +1,60 @@
+{
+  "schemaVersion": 1,
+  "card": "Inferno of the Star Mounts",
+  "supportCards": [],
+  "scenarios": [
+    {
+      "id": "inferno-reaches-twenty-power",
+      "title": "Inferno of the Star Mounts: a natural twenty",
+      "clauses": [
+        3
+      ],
+      "instructions": [
+        "Activate Inferno of the Star Mounts, whose power is 19.",
+        "Target P2 with the 20 damage."
+      ],
+      "expectedOutcome": "P2 is at 20 life.",
+      "seats": {
+        "P1": {
+          "battlefield": [
+            {
+              "card": "Inferno of the Star Mounts",
+              "counters": {
+                "+1/+1": 13
+              }
+            },
+            "Mountain"
+          ]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/^Inferno of the Star Mounts: /"
+        },
+        {
+          "player": "P1",
+          "choose": "/^Targets for/",
+          "targets": [
+            "P2"
+          ]
+        }
+      ],
+      "expect": [
+        {
+          "life": {
+            "player": "P2",
+            "equals": 20
+          }
+        },
+        {
+          "stats": {
+            "card": "Inferno of the Star Mounts",
+            "power": 20,
+            "toughness": 19
+          }
+        }
+      ]
+    }
+  ]
+}

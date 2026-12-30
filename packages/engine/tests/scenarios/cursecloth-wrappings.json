@@ -1,0 +1,73 @@
+{
+  "schemaVersion": 1,
+  "card": "Cursecloth Wrappings",
+  "supportCards": [
+    {
+      "name": "Scenario Brute",
+      "typeLine": "Creature — Ogre",
+      "manaCost": "{3}",
+      "oracleText": "",
+      "power": "4",
+      "toughness": "4"
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "cursecloth-embalms-an-ogre",
+      "title": "Cursecloth Wrappings: wrapped up",
+      "clauses": [
+        1,
+        2
+      ],
+      "instructions": [
+        "Activate Cursecloth Wrappings, targeting Scenario Brute in your graveyard.",
+        "Embalm Scenario Brute for its mana cost."
+      ],
+      "expectedOutcome": "A Zombie token copy of Scenario Brute is 5/5, and the card is in exile.",
+      "seats": {
+        "P1": {
+          "battlefield": [
+            "Cursecloth Wrappings",
+            "Swamp",
+            "Swamp",
+            "Swamp"
+          ],
+          "graveyard": [
+            "Scenario Brute"
+          ]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/^Cursecloth Wrappings: /",
+          "targets": [
+            "Scenario Brute"
+          ]
+        },
+        {
+          "player": "P1",
+          "choose": "/^Scenario Brute \\(graveyard\\)/"
+        }
+      ],
+      "expect": [
+        {
+          "stats": {
+            "card": "Scenario Brute",
+            "power": 5,
+            "toughness": 5
+          }
+        },
+        {
+          "zone": {
+            "player": "P1",
+            "zone": "exile",
+            "has": [
+              "Scenario Brute"
+            ]
+          }
+        }
+      ]
+    }
+  ]
+}

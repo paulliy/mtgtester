@@ -2368,7 +2368,8 @@ function priorityOptions(ctx: GameContext, player: EnginePlayerState): EngineAct
                   ? ' (evoke)'
                   : alt.impended === true
                     ? ' (impending)'
-                    : ` (${alt.mechanic ?? 'alternate cost'})`,
+                    : // Each way to forage is its own choice, so it's named (Osteomancer Adept).
+                      ` (${alt.mechanic ?? (alt.entersWithCounter === undefined ? 'alternate cost' : alt.description)})`,
               0,
               instantSpeed || alt.instantTiming === true,
             );

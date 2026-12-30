@@ -1,0 +1,73 @@
+{
+  "schemaVersion": 1,
+  "card": "Bloatfly Swarm",
+  "supportCards": [
+    {
+      "name": "Scenario Scorch",
+      "typeLine": "Sorcery",
+      "manaCost": "{R}",
+      "oracleText": "Scenario Scorch deals 3 damage to target creature."
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "bloatfly-swarm-spreads-radiation",
+      "title": "Bloatfly Swarm: don’t swat it",
+      "clauses": [
+        3
+      ],
+      "instructions": [
+        "Cast Scenario Scorch on your own Bloatfly Swarm."
+      ],
+      "expectedOutcome": "Bloatfly Swarm has two +1/+1 counters left, and each player got three rad counters.",
+      "seats": {
+        "P1": {
+          "hand": [
+            "Scenario Scorch"
+          ],
+          "battlefield": [
+            {
+              "card": "Bloatfly Swarm",
+              "counters": {
+                "+1/+1": 5
+              }
+            },
+            "Mountain"
+          ]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/^Cast Scenario Scorch/",
+          "targets": [
+            "Bloatfly Swarm"
+          ]
+        }
+      ],
+      "expect": [
+        {
+          "counters": {
+            "card": "Bloatfly Swarm",
+            "counter": "+1/+1",
+            "equals": 2
+          }
+        },
+        {
+          "stats": {
+            "card": "Bloatfly Swarm",
+            "power": 2,
+            "toughness": 2
+          }
+        },
+        {
+          "event": {
+            "type": "counters",
+            "payload": "\"counter\":\"rad\",\"added\":3",
+            "count": 4
+          }
+        }
+      ]
+    }
+  ]
+}
