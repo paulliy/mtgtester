@@ -5,12 +5,7 @@ import { allOf, ofType, powerAtLeast } from '../cards/selector';
 import type { CardDefinition } from '../cards/definition';
 import type { ParsedManaCost } from '../mana/cost';
 import { manaCostTextOf, subtractGeneric } from '../mana/cost';
-import {
-  canPlayFromZone,
-  grantedSpellKeywords,
-  spellCandidate,
-  type SpellBeingCast,
-} from '../state/queries';
+import { grantedSpellKeywords, spellCandidate, type SpellBeingCast } from '../state/queries';
 import { evaluateValueIn } from '../effects/values';
 import { retraceCast } from '../cards/grammar/zone-grants';
 import type { EngineCardObject, EnginePlayerState, GameContext } from '../state/types';

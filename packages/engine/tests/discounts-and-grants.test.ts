@@ -110,18 +110,11 @@ const onBoard = (has: string[], lacks: string[] = []) => ({
   zone: { player: 'P1', zone: 'battlefield', has, lacks },
 });
 
-const REFUSED = ['Dwarven Mauler'];
-const MODELED = fixture.cards
-  .map(({ card: pin }) => pin.name)
-  .filter((name) => !REFUSED.includes(name));
+const MODELED = fixture.cards.map(({ card: pin }) => pin.name);
 
 describe('discounts and granted spell keywords', () => {
   it.each(MODELED)('%s parses with no unread line', (name) => {
     expect(interpretCard(pinned(name)).unmodeledReasons).toEqual([]);
-  });
-
-  it.each(REFUSED)('%s keeps its unread line explicit', (name) => {
-    expect(interpretCard(pinned(name)).unmodeledReasons).not.toEqual([]);
   });
 
   it('discount-floor-one-mana — Training Grounds twice: {3} never drops below one mana', () => {
