@@ -158,6 +158,8 @@ export interface BlockRestrictionEntry {
    */
   attackerIds?: ObjectId[];
   onlyBy?: import('../cards/selector').Selector;
+  /** Detained (CR 701.29): the activated abilities of `objectIds` can't be activated either. */
+  detained?: true;
   sourceCardId?: string;
   expires: EffectExpiry;
 }
@@ -277,7 +279,11 @@ export type ControlChangeDuration =
    * exact source is on the battlefield attached to this permanent and has the ability. Kept in
    * step by `syncAttachedControl`, which also moves it to the source's current controller.
    */
-  | { kind: 'whileAttachedSource'; sourceObjectId: ObjectId };
+  | { kind: 'whileAttachedSource'; sourceObjectId: ObjectId }
+  /** "Until the end of your next turn": over in that turn's cleanup step (CR 514.2). */
+  | { kind: 'untilEndOfNextTurn'; playerId: PlayerId; setTurn: number }
+  /** "For as long as it has a shield counter on it" (CR 611.2b). */
+  | { kind: 'whileCounter'; counter: string };
 
 /** One recorded control-changing effect, timestamped so ordering and expiry stay decidable. */
 export interface ControlChange {
@@ -615,6 +621,8 @@ export interface EngineCardObject extends EngineObject, CastRecord {
   artifactManaSpentToCast?: number;
   /** How many colors of mana were spent to cast it (sunburst, CR 702.44a). */
   colorsOfManaSpentToCast?: number;
+  blackManaSpentToCast?: number;
+  desertManaSpentToCast?: number;
   /** Creatures tapped for convoke to cast this card, retained until it enters. */
   creaturesConvokedToCast?: number;
   /**
@@ -622,6 +630,8 @@ export interface EngineCardObject extends EngineObject, CastRecord {
    * permission counts only in a turn its player attacked with a match.
    */
   playableIfAttackedWith?: Selector;
+  /** "For as long as you control ~" (Lightning, Security Sergeant): this permanent. */
+  playableWhileControlling?: ObjectId;
   /** The permanents tapped to convoke it (Lethal Scheme). */
   convokedByIds?: ObjectId[];
   /** The subtypes of those that have left since, as they last were (CR 608.2h). */
@@ -853,6 +863,17 @@ export interface EngineStackObject extends StackObject {
   permanentSpellCopy?: { oracleText: string; manaCost: string | null };
   /** Flashback/Escape-style casts exile the spell after resolution or fizzle. */
   exileOnResolution?: boolean;
+  /** Cipher: the creature its card is encoded on once exiled (CR 702.99a). */
+  encodeOn?: ObjectId;
+  /** Feather: exiled as it resolves, then returned to hand by this player's delayed trigger. */
+  returnsAfterResolving?: { controllerId: PlayerId; cardId: CardId; oracleId: OracleId };
+  /** Torgal: counters the permanent also enters with, counted as it enters. */
+  entersWithMore?: {
+    counter: string;
+    count: import('../cards/value').Value;
+    controllerId: PlayerId;
+    sourceCardId: CardId;
+  }[];
   /** An effect made this spell uncounterable (Vexing Shusher, Mistrise Village). */
   cantBeCountered?: true;
   /** This spell was announced for its Escape cost. */
@@ -886,7 +907,13 @@ export interface EngineEmblem {
    * Its source is the source of the ability that made it (CR 603.7d-e), kept here. A rule for
    * the turn ("you may cast creature spells this turn as though they had flash") is held the same way.
    */
-  thisTurn?: { sourceCardId: CardId; sourceObjectId?: string; sourceOracleId: OracleId };
+  thisTurn?: {
+    sourceCardId: CardId;
+    sourceObjectId?: string;
+    sourceOracleId: OracleId;
+    /** It ends as its controller's next turn begins instead (Don't Move). */
+    untilYourNextTurn?: true;
+  };
 }
 /** What "skips their next …" can name. */
 export type SkippedPart = 'untapStep' | 'drawStep' | 'mainPhase' | 'combatPhase' | 'turn';
@@ -1044,6 +1071,8 @@ export interface UntilEotEffect extends ContinuousEffect {
   whileCounter?: string;
   /** It ends once this object isn't on the battlefield (The Wondrous Wasp). */
   whileSourceObjectId?: ObjectId;
+  /** With it, "for as long as you control ~" (Aegis Angel): this player must control the source. */
+  whileSourceControllerId?: PlayerId;
   kind:
     | 'ptDelta'
     | 'grantKeyword'
@@ -1327,6 +1356,12 @@ export interface EngineState extends GameState {
   upkeepsThisTurn?: number;
   /** Upkeep steps still to come right after this one, or after the untap step (CR 500.8). */
   additionalUpkeeps?: number;
+  /** The players each player attacked on their latest turn, and on the one before (O-Kagachi). */
+  attackedOnOwnTurns?: Record<PlayerId, { latest: PlayerId[]; before: PlayerId[] }>;
+  /** End steps begun this turn: "the first end step of the turn" (Y'shtola Rhul). */
+  endStepsThisTurn?: number;
+  /** End steps still to come right after this one (CR 500.8). */
+  additionalEndSteps?: number;
   /** Life each player gained this turn, summed over every gain event (CR 119.10). */
   lifeGainedThisTurn: Record<PlayerId, number>;
   /** Whether each player has created a token THIS TURN (Idol of Oblivion). Reset at untap step. */
@@ -1618,6 +1653,10 @@ export interface GameContext {
    * as one `dealsDamage` event per source when it closes (CR 603.2c).
    */
   damageDealtBatch?: Map<ObjectId, { permanent: EnginePermanent; amount: number }>;
+  /** Open with it: the instruction the run began with, which names this one damage event. */
+  damageRun?: number;
+  /** Open while an effect asks how much excess damage each creature is dealt by it. */
+  excessDealt?: Map<ObjectId, number>;
   /** Open while a combat damage step deals its damage, all of it at once (CR 510.2). */
   combatDamageEvent?: object;
   /**
@@ -1809,6 +1848,16 @@ export interface TurnHistory {
   countersPutOn?: Record<ObjectId, true>;
   /** A nonland permanent left the battlefield, or a spell was warped (void). */
   voidHappened?: true;
+  /** Artifacts put into graveyards from the battlefield. */
+  artifactsToGraveyards?: number;
+  /** Permanents, tokens too, put into graveyards from the battlefield (gravestorm). */
+  permanentsToGraveyards?: number;
+  /** Cards put into each player's graveyard from their hand or library. */
+  cardsToGraveyardFromHandOrLibrary?: Record<PlayerId, number>;
+  /** The total power of each attack a player declared, in order (Desert Were-Worm). */
+  attackPowers?: Record<PlayerId, number[]>;
+  /** The +1/+1 counters each player put on creatures they controlled (Iridescent Hornbeetle). */
+  plusCountersOnOwnCreatures?: Record<PlayerId, number>;
   /** Players who committed a crime (CR 700.13). */
   committedCrime?: Record<PlayerId, true>;
 }

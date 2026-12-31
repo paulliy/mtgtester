@@ -3,6 +3,7 @@ import { eventObjectFacts, sourceObjectFacts, targetObjectFacts } from '../cards
 import { counterCount } from '../state/counters';
 import { assertNever } from '../utils/assert-never';
 import { EngineInvariantError } from '../errors';
+import type { PlayerId } from '@mtg/shared';
 import type { ScopeField } from '../cards/scope-contracts';
 /**
  * Resolution-time `Value` evaluation — the half that reads *current* characteristics.
@@ -20,6 +21,7 @@ import {
   halfOf,
   powerOfTwo,
   lifeBelowStarting,
+  turnTally,
   type Value,
   type ValueScope,
 } from '../cards/value';
@@ -198,6 +200,10 @@ export function evaluateValueIn(ctx: GameContext, value: Value, scope: ValueScop
           ? discarded.filter((fact) => fact.types.includes(value.type ?? '')).length
           : Math.max(0, ...discarded.map((fact) => fact.manaValue));
     }
+    case 'turnTally':
+      return turnTally(ctx, value.tally, scope.controllerId as PlayerId);
+    case 'plusCountersYouPutOnYours':
+      return ctx.state.turnHistory?.plusCountersOnOwnCreatures?.[scope.controllerId] ?? 0;
     case 'cardsDiscardedThisTurn':
       return (
         ctx.state.players.find((p) => p.id === scope.controllerId)?.discardedCardsThisTurn ?? 0
@@ -487,6 +493,10 @@ export function evaluateValueIn(ctx: GameContext, value: Value, scope: ValueScop
       return scopeFact(scope, 'snowManaSpent');
     case 'colorsOfManaSpent':
       return scopeFact(scope, 'colorsOfManaSpent');
+    case 'blackManaSpent':
+      return scopeFact(scope, 'blackManaSpent');
+    case 'desertManaSpent':
+      return scopeFact(scope, 'desertManaSpent');
     case 'energyPaid':
       return scopeFact(scope, 'energyPaid');
     case 'dieRolled':

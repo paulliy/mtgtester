@@ -50,10 +50,12 @@ import {
 } from './trigger-rites';
 import { resolveTriggerDeed } from './trigger-deeds';
 import { resolveTriggerGambit } from './trigger-gambits';
+import { resolveCreatureAct } from './creature-acts';
 import { resolveTriggerMove } from './trigger-moves';
 import { resolveSorceryAct, type ActTools } from './sorcery-acts';
 import { resolveSorceryBoard } from './sorcery-boards';
 import { resolveSorceryCast } from './sorcery-casts';
+import { resolveSorceryRite } from './sorcery-rites';
 import { resolveSorceryGame } from './sorcery-games';
 import { colorsOf, resolveTriggerFeat } from './trigger-feats';
 import { PROTECTED_CARD_TYPES, type ProtectionQuality } from '../cards/continuous-types';
@@ -231,6 +233,7 @@ import { ALL_COLORS } from '@mtg/shared';
 import { abilityModeSelections } from '../actions/ability-modes';
 import type { RuleStatic } from '../cards/rule-statics';
 import type {
+  CopyAdditions,
   AttackRequirementSpec,
   CharacteristicChange,
   CopyExceptions,
@@ -796,7 +799,7 @@ export function findCardInAnyGraveyard(
 }
 
 /** Apply CR 701.15a/d: one player contributes at most one active goad requirement. */
-function addGoadRequirement(
+export function addGoadRequirement(
   ctx: GameContext,
   perm: EnginePermanent,
   goaderId: PlayerId,
@@ -1062,6 +1065,8 @@ export function* dealDamageToCreature(
   target.dealtDamageTurn = ctx.state.turnNumber;
   noteDamageBySource(ctx, source, amount, { permanentId: target.id });
   if (!opts.combat) ctx.damagedThisWay?.add(target.id);
+  if (amount > neededToKill)
+    ctx.excessDealt?.set(target.id, (ctx.excessDealt.get(target.id) ?? 0) + amount - neededToKill);
   if (source.id !== undefined && target.damagedByThisTurn?.includes(source.id) !== true)
     (target.damagedByThisTurn ??= []).push(source.id);
   // Infect and wither (CR 702.90c, 702.80a) deal damage to a creature as -1/-1 counters.
@@ -1084,10 +1089,16 @@ export function* dealDamageToCreature(
       },
     ]);
   // A combat step queues its own hits, one for each source, once they have all been dealt.
-  if (!opts.combat)
+  if (!opts.combat) {
     queueTriggersForEvent(ctx, 'dealtDamageBySource', [
       { permanent: target, amount, playerId: source.controllerId },
     ]);
+    const dealer = source.id === undefined ? undefined : findPermanent(ctx, source.id);
+    if (dealer !== undefined && isCreaturePermanent(ctx, target))
+      queueTriggersForEvent(ctx, 'dealsDamageToCreature', [
+        { permanent: dealer, amount, damaged: target },
+      ]);
+  }
   if (!opts.combat) noteNoncombatDamageDealt(ctx, source, amount);
   emit(ctx, 'damage', {
     source: source.name,
@@ -2043,7 +2054,7 @@ function grantProtection(
 }
 
 /** Take a time counter off a suspended card; losing the last one lets its owner play it. */
-function removeSuspendCounter(ctx: GameContext, card: EngineCardObject): void {
+export function removeSuspendCounter(ctx: GameContext, card: EngineCardObject): void {
   const ownerId = card.ownerId;
   card.timeCounters = (card.timeCounters ?? 0) - 1;
   emit(
@@ -3315,6 +3326,14 @@ function resolveControlChangeDuration(
           }
         : null;
     }
+    case 'untilEndOfYourNextTurn':
+      return {
+        kind: 'untilEndOfNextTurn',
+        playerId: source.controllerId,
+        setTurn: ctx.state.turnNumber,
+      };
+    case 'whileItHasShieldCounter':
+      return { kind: 'whileCounter', counter: 'shield' };
     default:
       // Omitted means permanent.
       return { kind: 'permanent' };
@@ -4344,6 +4363,7 @@ function* executeAbilityEffects(
     damageDealtBatch = undefined;
     delete ctx.lifelinkBatch;
     delete ctx.damageDealtBatch;
+    delete ctx.damageRun;
     yield* flushLifelinkBatch(ctx, batch);
     if (dealt !== undefined) flushDamageDealtBatch(ctx, dealt);
   };
@@ -4383,6 +4403,7 @@ function* executeAbilityEffects(
         ctx.lifelinkBatch = lifelinkBatch;
         damageDealtBatch = new Map();
         ctx.damageDealtBatch = damageDealtBatch;
+        ctx.damageRun = (ctx.state.instructionNum ?? 0) + 1;
       }
     } else yield* closeLifelinkBatch();
     enterOp(ctx, source.name, effect.op);
@@ -5123,6 +5144,43 @@ function* executeAbilityEffects(
           chooseNewTargets: (spell) =>
             chooseNewStackTargets(ctx, spell, spell.controllerId, source.name),
           damaged: scope.triggerObjectId ?? scope.eventPlayerId,
+        });
+        break;
+      case 'additionalEndStep':
+      case 'attachChosenThenReflexive':
+      case 'destroyThenAmass':
+      case 'detainEach':
+      case 'eachPlayerGetsGoadedToken':
+      case 'exileCreatedWhenSourceLeaves':
+      case 'exileTopPlayableWhileControlled':
+      case 'grantAbilityWhileCounter':
+      case 'grantKeywordWhileYouControl':
+      case 'moreCountersOnCastSpell':
+      case 'returnAfterResolving':
+      case 'returnCardToHand':
+      case 'revealToHandOrBattlefield':
+      case 'sacrificeCreatedUnlessEnergy':
+      case 'sacrificeUnlessEnergy':
+      case 'shuffleExiledIntoLibrary':
+      case 'takeManifestLeftover':
+        yield* resolveCreatureAct(ctx, source, controller, effect, {
+          run: (effects, more) =>
+            executeAbility(
+              ctx,
+              more?.as === undefined ? source : { ...source, controllerId: more.as as PlayerId },
+              { ...ability, effects },
+              targets,
+              triggerObjectCardId,
+              extraScope,
+              countTargets,
+              divisionAmounts,
+            ),
+          ref,
+          amount: amountOf,
+          source: sourcePermanent,
+          permanents: legalChosenPermanents,
+          created: createdSoFar,
+          eventGroup: scope.eventGroupIds ?? [],
         });
         break;
       case 'borrowCreatureToAttack':
@@ -7931,6 +7989,7 @@ function* executeAbilityEffects(
             sourceCardId: source.cardId,
             ...(source.id === undefined ? {} : { sourceObjectId: source.id }),
             sourceOracleId: source.oracleId as never,
+            ...(effect.untilYourNextTurn === true ? { untilYourNextTurn: true as const } : {}),
           },
         });
         break;
@@ -10382,6 +10441,16 @@ function* executeAbilityEffects(
       case 'copyExiledOnDamage':
       case 'castCopyOfExiled':
         yield* resolveSorceryCast(ctx, source, controller, effect, sorceryTools());
+        break;
+      case 'cipherEncode':
+      case 'cloakChosenFromTop':
+      case 'copyOntoLandsOfType':
+      case 'exileForLibraryKin':
+      case 'fightForExcess':
+      case 'manifestGraveyardPile':
+      case 'timeTravel':
+      case 'topCreatureForTheTurn':
+        yield* resolveSorceryRite(ctx, source, controller, effect, sorceryTools());
         break;
       case 'returnThenAttach':
       case 'payEnergyToReturn':
@@ -15751,10 +15820,24 @@ function* executeAbilityEffects(
           faceDown: true,
           manifested: true,
         });
+        let leftoverId: ObjectId | undefined;
         for (const card of looked)
-          if (card !== chosen && player.library.includes(card))
-            yield* moveObject(ctx, card, { zone: 'graveyard' });
+          if (card !== chosen && player.library.includes(card)) {
+            const moved = yield* moveObject(ctx, card, { zone: 'graveyard' });
+            if (moved?.zone === 'graveyard') leftoverId = moved.id;
+          }
         emit(ctx, 'manifestDread', { player: player.id, source: source.name }, player.id);
+        queuePlayerTriggersForEvent(
+          ctx,
+          'manifestsDread',
+          player.id,
+          undefined,
+          undefined,
+          undefined,
+          undefined,
+          undefined,
+          leftoverId === undefined ? {} : { leftoverId },
+        );
         break;
       }
       case 'manifestTopForTargetController': {
@@ -19136,9 +19219,10 @@ export function* flushDamageReflections(ctx: GameContext): GameGen<void> {
   if (ctx.state.damageReflections.length === 0) return;
   // Reflected damage is its own damage event, so its lifelink is not summed into an open batch.
   const batch = ctx.lifelinkBatch;
-  const dealtBatch = ctx.damageDealtBatch;
+  const { damageDealtBatch: dealtBatch, damageRun } = ctx;
   delete ctx.lifelinkBatch;
   delete ctx.damageDealtBatch;
+  delete ctx.damageRun;
   while (ctx.state.damageReflections.length > 0) {
     const reflection = ctx.state.damageReflections.shift()!;
     ctx.state.damageChain = reflection.chain;
@@ -19152,6 +19236,7 @@ export function* flushDamageReflections(ctx: GameContext): GameGen<void> {
   }
   if (batch !== undefined) ctx.lifelinkBatch = batch;
   if (dealtBatch !== undefined) ctx.damageDealtBatch = dealtBatch;
+  if (damageRun !== undefined) ctx.damageRun = damageRun;
 }
 
 /**
@@ -20645,7 +20730,7 @@ function* copySpellOnStack(
   controllerId: PlayerId,
   sourceName: string,
   newTargets: boolean,
-  exception: { exceptNonLegendary?: true; setColors?: Color[] } = {},
+  exception: { exceptNonLegendary?: true; setColors?: Color[]; copyAlso?: CopyAdditions } = {},
 ): GameGen<EngineStackObject | undefined> {
   if (original.kind !== 'spell' || original.ability === null || original.castInProgress)
     return undefined;
@@ -21422,6 +21507,8 @@ export function* payManaCost(
   artifactManaSpent: number;
   snowManaSpent: number;
   colorsOfManaSpent: number;
+  blackManaSpent: number;
+  desertManaSpent: number;
   manaSpent: number;
   /** Creatures tapped for convoke: each paid one mana of the cost (CR 702.51a). */
   creaturesConvoked: number;
@@ -21504,7 +21591,9 @@ export function* payManaCost(
     if (perm === undefined) throw new Error('engine bug: payment source vanished');
     // Read before the cost is paid: a Treasure's cost sacrifices it, so by the time its mana is
     // added the permanent is gone and its subtypes are unreadable.
-    const fromTreasure = computeCharacteristics(ctx, perm).subtypes.includes('Treasure');
+    const { subtypes } = computeCharacteristics(ctx, perm);
+    const fromTreasure = subtypes.includes('Treasure');
+    const fromDesert = subtypes.includes('Desert');
     const fromArtifact = computeCharacteristics(ctx, perm).types.includes('Artifact');
     const lastKnownTraits = combatDamageTraits(ctx, perm);
     // The mana half of the activation cost (CR 601.2h — costs are paid before the ability does
@@ -21667,6 +21756,7 @@ export function* payManaCost(
         : { uncounterableWhen: source.uncounterableWhen }),
       ...(source.hasteWhen === undefined ? {} : { hasteWhen: source.hasteWhen }),
       ...(fromTreasure ? { fromTreasure: true as const } : {}),
+      ...(fromDesert ? { fromDesert: true as const } : {}),
       ...(fromArtifact ? { fromArtifact: true as const } : {}),
       ...(source.snow === true ? { snow: true as const } : {}),
       ...(source.creature === true ? { creature: true as const } : {}),
@@ -21775,6 +21865,9 @@ export function* payManaCost(
         .filter((entry) => entry.convoked !== true && entry.symbol !== 'C')
         .map((entry) => entry.symbol),
     ).size,
+    blackManaSpent: spent.filter((entry) => entry.convoked !== true && entry.symbol === 'B').length,
+    desertManaSpent: spent.filter((entry) => entry.fromDesert === true && entry.convoked !== true)
+      .length,
     manaSpent,
     creaturesConvoked: spent.filter((entry) => entry.convoked === true).length,
     convokedByIds,

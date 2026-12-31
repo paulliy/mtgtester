@@ -1,4 +1,4 @@
-import type { ObjectId } from '@mtg/shared';
+import type { ObjectId, PlayerId } from '@mtg/shared';
 import type { Ability } from '../cards/ability';
 import { evaluateValueIn } from '../effects/values';
 import type { GameContext } from '../state/types';
@@ -8,6 +8,9 @@ import { dividedOver } from './division';
 import { targetCandidates, withinGroupLimits } from './legality';
 
 export type CountedTargetChoices = Readonly<Record<number, readonly ObjectId[]>>;
+
+const livingOpponents = (ctx: GameContext, playerId: PlayerId): number =>
+  ctx.state.turnOrder.filter((id) => id !== playerId).length;
 
 /**
  * Prove the still-required count minima and a whole payment completion together. Each count
@@ -32,7 +35,13 @@ export function countTargetsCanComplete(
     const entry = slots[index];
     if (entry === undefined) return payable(choices);
     const { spec, slot } = entry;
-    const bounds = countBounds(spec, context.x ?? 0);
+    const counted = countBounds(spec, context.x ?? 0);
+    // "For each opponent, … target permanent that player controls" (Blatant Thievery) requires a
+    // target from every one of them, or the spell can't be cast (CR 601.2c).
+    const bounds =
+      spec.oneFromEach === true
+        ? { ...counted, min: livingOpponents(ctx, context.controllerId) }
+        : counted;
     const picked = [...(prefix[slot] ?? [])];
     const division = dividedOver(ability, slot);
     const maximum = Math.min(

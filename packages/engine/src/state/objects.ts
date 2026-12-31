@@ -13,6 +13,7 @@ import {
   attackedPlaneswalker,
   keptCastChoices,
   playsWithHandRevealed,
+  spellCandidate,
   spellDefinitionOf,
   canBeSacrificed,
   isModified,
@@ -678,6 +679,14 @@ export function refreshControlEffects(
       }
       case 'untilEndOfTurn':
         return !(opts?.expireEndOfTurn ?? false);
+      case 'untilEndOfNextTurn':
+        return !(
+          opts?.expireEndOfTurn === true &&
+          entry.duration.playerId === ctx.state.currentTurnPlayer &&
+          entry.duration.setTurn < ctx.state.turnNumber
+        );
+      case 'whileCounter':
+        return counterCount(perm.counters, entry.duration.counter) > 0;
     }
   });
   if (surviving.length === 0) delete perm.controlChanges;
@@ -1029,6 +1038,8 @@ export function makePermanent(
     treasureManaSpent: (obj as EngineCardObject).treasureManaSpentToCast ?? 0,
     artifactManaSpent: (obj as EngineCardObject).artifactManaSpentToCast ?? 0,
     colorsOfManaSpent: (obj as EngineCardObject).colorsOfManaSpentToCast ?? 0,
+    blackManaSpent: (obj as EngineCardObject).blackManaSpentToCast ?? 0,
+    desertManaSpent: (obj as EngineCardObject).desertManaSpentToCast ?? 0,
     // How the spell that becomes it was cast (impending's time counters, CR 702.176a): the spell
     // has left the stack, and the permanent isn't on the battlefield yet.
     sourceCastState: enteringCastState(obj),
@@ -5384,13 +5395,23 @@ export function departedPermanent(facts: ObjectFacts): EnginePermanent {
 
 /** Remember who put a counter on a creature this turn (Lasting Tarfire). */
 function notePutCounters(ctx: GameContext, subjects: TriggerEventSubject[]): void {
-  for (const { permanent, playerId, counterKinds } of subjects) {
+  for (const { permanent, playerId, counterKinds, counterCounts } of subjects) {
     if (
       playerId !== undefined &&
       counterKinds?.includes('+1/+1') === true &&
       permanent.plusCountersPutByThisTurn?.includes(playerId) !== true
     )
       (permanent.plusCountersPutByThisTurn ??= []).push(playerId);
+    const plus = counterCounts?.['+1/+1'];
+    if (
+      plus !== undefined &&
+      playerId !== undefined &&
+      permanent.controllerId === playerId &&
+      computeCharacteristics(ctx, permanent).types.includes('Creature')
+    ) {
+      const put = ((ctx.state.turnHistory ??= {}).plusCountersOnOwnCreatures ??= {});
+      put[playerId] = (put[playerId] ?? 0) + Math.max(0, plus.after - plus.before);
+    }
     if (playerId === undefined || ctx.state.putCounterOnCreatureThisTurn?.includes(playerId))
       continue;
     if (computeCharacteristics(ctx, permanent).types.includes('Creature'))
@@ -6724,6 +6745,12 @@ function bindTriggeringStackObject(ability: Ability, stackObjectId: string | und
   };
 }
 
+const BOUND_TO_SPELL: ReadonlySet<Effect['op']> = new Set([
+  'suspendCastSpell',
+  'returnAfterResolving',
+  'moreCountersOnCastSpell',
+]);
+
 /** Bind a cast trigger's `copyCastSpell` effects to the spell that was cast. */
 function bindCastSpell(ctx: GameContext, unbound: Ability, spell: EngineStackObject): Ability {
   const triggering = bindTriggeringStackObject(unbound, spell.id);
@@ -6745,11 +6772,15 @@ function bindCastSpell(ctx: GameContext, unbound: Ability, spell: EngineStackObj
               : effect,
           ),
         }
-      : triggering.effects.some(({ op }) => op === 'suspendCastSpell')
+      : triggering.effects.some(({ op }) => BOUND_TO_SPELL.has(op))
         ? {
             ...triggering,
             effects: triggering.effects.map((effect) =>
-              effect.op === 'suspendCastSpell' ? { ...effect, stackObjectId: spell.id } : effect,
+              effect.op === 'suspendCastSpell' ||
+              effect.op === 'returnAfterResolving' ||
+              effect.op === 'moreCountersOnCastSpell'
+                ? { ...effect, stackObjectId: spell.id }
+                : effect,
             ),
           }
         : triggering;
@@ -6791,6 +6822,7 @@ function bindCastSpell(ctx: GameContext, unbound: Ability, spell: EngineStackObj
                         .filter((id) => id !== spell.controllerId),
               }),
           ...(effect.exceptNonLegendary === true ? { exceptNonLegendary: true as const } : {}),
+          ...(effect.copyAlso === undefined ? {} : { copyAlso: effect.copyAlso }),
           ...(effect.optional === true ? { optional: true as const } : {}),
           ...(effect.oncePerTurn === true ? { oncePerTurn: true as const } : {}),
           ...(effect.keepTargets === true ? { keepTargets: true as const } : {}),
@@ -6925,6 +6957,15 @@ export function queueKeywordCastTriggers(ctx: GameContext, spell: EngineStackObj
     def,
     cardId: spell.sourceCardId,
   })) {
+    // Gravestorm (CR 702.69a): a copy for each permanent put into a graveyard this turn.
+    if (grant.ability === 'gravestorm') {
+      const buried = ctx.state.turnHistory?.permanentsToGraveyards ?? 0;
+      keywordTrigger(`Gravestorm (${buried})`, {
+        op: 'replicateCopies',
+        count: buried,
+        spell: castSpellSnapshot(ctx, spell, def),
+      });
+    }
     if (grant.ability === 'ripple')
       keywordTrigger(`Ripple ${grant.cards}`, {
         op: 'ripple',
@@ -7049,7 +7090,8 @@ export function* movePermanentsTogether(
     buried?.add(perm.id);
   }
   // Revolt, for each permanent of the event (`queueLeaveBattlefieldTriggers` does the single moves).
-  for (const perm of permanents) recordLeftBattlefield(ctx, perm);
+  for (const perm of permanents)
+    recordLeftBattlefield(ctx, perm, destinations.get(perm.id) === 'graveyard');
   const pendingStart = ctx.state.pendingTriggers.length;
   if (reason === 'sacrifice') {
     for (const permanent of permanents) recordSacrifice(ctx, permanent);
@@ -7112,7 +7154,7 @@ function queueLeaveBattlefieldTriggers(ctx: GameContext, obj: EngineObject, to: 
   const perm = obj as EnginePermanent;
   if (perm.controllerId === undefined) return;
   // Revolt: "if a permanent left the battlefield under your control this turn".
-  recordLeftBattlefield(ctx, perm);
+  recordLeftBattlefield(ctx, perm, to === 'graveyard');
   // "leaves the battlefield" — for any destination, read with last-known information.
   queueTriggersForEvent(ctx, 'leavesBattlefield', [{ permanent: perm, toZone: to }]);
   // "dies" means battlefield → graveyard (CR 700.4). The pre-move battlefield object
@@ -7204,7 +7246,13 @@ export function recordAttackedHistory(
 }
 
 /** Revolt: "if a permanent left the battlefield under your control this turn". */
-function recordLeftBattlefield(ctx: GameContext, perm: EnginePermanent): void {
+function recordLeftBattlefield(ctx: GameContext, perm: EnginePermanent, buried: boolean): void {
+  if (buried) {
+    const history = (ctx.state.turnHistory ??= {});
+    history.permanentsToGraveyards = (history.permanentsToGraveyards ?? 0) + 1;
+    if (computeCharacteristics(ctx, perm).types.includes('Artifact'))
+      history.artifactsToGraveyards = (history.artifactsToGraveyards ?? 0) + 1;
+  }
   ((ctx.state.turnHistory ??= {}).permanentLeftBattlefield ??= {})[perm.controllerId] = true;
   // Void: as it last existed on the battlefield (CR 603.10a).
   if (
@@ -7244,6 +7292,10 @@ function recordGraveyardHistory(ctx: GameContext, card: EngineObject, from: Zone
   if (from === to) return;
   if (from === 'graveyard') recordCardLeftGraveyard(ctx, card.ownerId);
   if (to !== 'graveyard') return;
+  if (from === 'hand' || from === 'library') {
+    const counts = ((ctx.state.turnHistory ??= {}).cardsToGraveyardFromHandOrLibrary ??= {});
+    counts[card.ownerId] = (counts[card.ownerId] ?? 0) + 1;
+  }
   // The printed card types; a card a test registers no definition for falls back to its own
   // front-face type line.
   const types =
@@ -7788,6 +7840,8 @@ export function queuePlayerTriggersForEvent(
     | 'countersSpell'
     | 'proliferates'
     | 'surveils'
+    | 'discovers'
+    | 'manifestsDread'
     | 'damagePreventedToPlayer'
     | 'playerDealtDamage'
     | 'commitsCrime'
@@ -7811,6 +7865,8 @@ export function queuePlayerTriggersForEvent(
     land?: { permanent: EnginePermanent; from: Zone };
     /** `expends`: the player's total mana spent this turn before and after this payment. */
     expended?: { before: number; after: number };
+    /** `manifestsDread`: the card put into the graveyard. */
+    leftoverId?: ObjectId;
     /** `rollsDice`: what each die that counts shows, before any modifier (CR 706.2). */
     naturals?: readonly number[];
   } = {},
@@ -7918,7 +7974,11 @@ export function queuePlayerTriggersForEvent(
       sourceOracleId: watcher.oracleId,
       sourceName: watcher.name,
       ability,
-      scope: { eventPlayerId, ...(amount !== undefined ? { damageDealt: amount } : {}) },
+      scope: {
+        eventPlayerId,
+        ...(amount !== undefined ? { damageDealt: amount } : {}),
+        ...(facts.leftoverId === undefined ? {} : { eventGroupIds: [facts.leftoverId] }),
+      },
     });
     debug(ctx, 'stack', `${when} trigger queued: ${watcher.name}`);
   };
@@ -7974,6 +8034,61 @@ export function queuePlayerTriggersForEvent(
           const event = eventFor(ability, watcher);
           if (event !== null) queue(ability, watcher, event.eventPlayerId);
         }
+      }
+    }
+  });
+}
+
+/**
+ * `becomesTargeted` heads that also watch their controller (Unsettled Mariner) or their
+ * controller's spells (Surrak, Elusive Hunter): targets that are no permanents.
+ */
+export function queueOtherTargetedTriggers(
+  ctx: GameContext,
+  sourceControllerId: PlayerId,
+  targets: readonly ObjectId[],
+  stackId: ObjectId,
+): void {
+  const players = ctx.state.players.filter(({ id }) => targets.includes(id as never));
+  const spells = ctx.state.stack.filter(({ id, kind }) => kind === 'spell' && targets.includes(id));
+  if (players.length + spells.length === 0) return;
+  withReadScope(ctx, () => {
+    for (const watcher of ctx.state.battlefield) {
+      if (watcher.controllerId === sourceControllerId) continue;
+      for (const ability of triggersOf(ctx, watcher)) {
+        const spec = ability.trigger;
+        if (spec?.when !== 'becomesTargeted' || ability.functionsInGraveyard === true) continue;
+        const { orYourSpellTargeted } = spec;
+        const times =
+          (spec.orYouTargeted === true
+            ? players.filter(({ id }) => id === watcher.controllerId).length
+            : 0) +
+          (orYourSpellTargeted === undefined
+            ? 0
+            : spells.filter(
+                (spell) =>
+                  spell.controllerId === watcher.controllerId &&
+                  selectMatches(
+                    spellCandidate(
+                      ctx,
+                      spell.controllerId,
+                      spellDefinitionOf(ctx, spell),
+                      spell.sourceCardId,
+                    ),
+                    orYourSpellTargeted,
+                    { cardId: watcher.cardId, controllerId: watcher.controllerId },
+                  ),
+              ).length);
+        for (let n = 0; n < times * (1 + additionalTypedTriggerCopies(ctx, watcher)); n++)
+          ctx.state.pendingTriggers.push({
+            controllerId: watcher.controllerId,
+            sourceCardId: watcher.cardId,
+            sourceObjectId: watcher.id,
+            sourceOracleId: watcher.oracleId,
+            sourceName: watcher.name,
+            ability: bindTriggeringStackObject(ability, stackId),
+            scope: { eventPlayerId: sourceControllerId },
+          });
       }
     }
   });

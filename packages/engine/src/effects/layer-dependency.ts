@@ -61,6 +61,7 @@ export function selectorReads(selector: Selector): number {
       return 0;
     case 'type':
     case 'chosenType':
+    case 'cardTypesAtLeast':
       return TYPES;
     case 'subtype':
     case 'chosenSubtype':

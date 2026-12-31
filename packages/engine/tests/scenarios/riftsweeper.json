@@ -1,0 +1,63 @@
+{
+  "schemaVersion": 1,
+  "card": "Riftsweeper",
+  "supportCards": [
+    {
+      "name": "Scenario Salve",
+      "typeLine": "Sorcery",
+      "manaCost": "{1}",
+      "oracleText": "You gain 3 life."
+    },
+    {
+      "name": "Scenario Vanish",
+      "typeLine": "Sorcery",
+      "manaCost": "{1}",
+      "oracleText": "Exile target card from a graveyard."
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "riftsweeper-back-into-the-deck",
+      "title": "Riftsweeper: one exiled card",
+      "clauses": [1],
+      "instructions": ["Exile Scenario Salve from P2's graveyard, then cast Riftsweeper."],
+      "expectedOutcome": "Scenario Salve is no longer in exile or in the graveyard.",
+      "seats": {
+        "P1": {
+          "hand": ["Riftsweeper", "Scenario Vanish"],
+          "battlefield": ["Mountain", "Forest", "Mountain"]
+        },
+        "P2": {
+          "graveyard": ["Scenario Salve"]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/^Cast Scenario Vanish/",
+          "targets": ["Scenario Salve"]
+        },
+        {
+          "player": "P1",
+          "choose": "/^Cast Riftsweeper/"
+        }
+      ],
+      "expect": [
+        {
+          "zone": {
+            "player": "P2",
+            "zone": "exile",
+            "lacks": ["Scenario Salve"]
+          }
+        },
+        {
+          "zone": {
+            "player": "P2",
+            "zone": "graveyard",
+            "lacks": ["Scenario Salve"]
+          }
+        }
+      ]
+    }
+  ]
+}

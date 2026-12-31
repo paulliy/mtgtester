@@ -1,0 +1,60 @@
+{
+  "schemaVersion": 1,
+  "card": "Welcome the Dead",
+  "supportCards": [],
+  "scenarios": [
+    {
+      "id": "welcome-the-dead-counts-this-turns-dead",
+      "title": "Welcome the Dead: one discarded card and one milled",
+      "clauses": [1],
+      "instructions": ["Cast Welcome the Dead and discard Island."],
+      "expectedOutcome": "P1 loses 2 life and creates one tapped Zombie Druid.",
+      "seats": {
+        "P1": {
+          "libraryTop": ["Island", "Plains"],
+          "hand": ["Welcome the Dead"],
+          "battlefield": ["Mountain", "Mountain", "Mountain", "Swamp"]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/^Cast Welcome the Dead/"
+        },
+        {
+          "player": "P1",
+          "choose": "Discard Island"
+        }
+      ],
+      "expect": [
+        {
+          "zone": {
+            "player": "P1",
+            "zone": "battlefield",
+            "has": ["Zombie Druid"]
+          }
+        },
+        {
+          "tapped": {
+            "card": "Zombie Druid",
+            "player": "P1",
+            "equals": true
+          }
+        },
+        {
+          "life": {
+            "player": "P1",
+            "equals": 38
+          }
+        },
+        {
+          "zone": {
+            "player": "P1",
+            "zone": "graveyard",
+            "has": ["Island"]
+          }
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,68 @@
+{
+  "schemaVersion": 1,
+  "card": "Wild Ride",
+  "supportCards": [
+    {
+      "name": "Scenario Ogre",
+      "typeLine": "Creature — Ogre",
+      "manaCost": "{3}",
+      "power": "4",
+      "toughness": "4"
+    },
+    {
+      "name": "Scenario Bear",
+      "typeLine": "Creature — Bear",
+      "manaCost": "{1}",
+      "power": "2",
+      "toughness": "2"
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "wild-ride-harmonizes-with-an-ogre",
+      "title": "Wild Ride: harmonize from the graveyard",
+      "clauses": [1, 2],
+      "instructions": [
+        "Cast Wild Ride from your graveyard for harmonize, tapping Scenario Ogre. Target Scenario Bear."
+      ],
+      "expectedOutcome": "Scenario Bear gets +3/+0, and Wild Ride is exiled.",
+      "seats": {
+        "P1": {
+          "graveyard": ["Wild Ride"],
+          "battlefield": ["Scenario Ogre", "Scenario Bear", "Mountain"]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/^Cast Wild Ride.*power 4/",
+          "targets": ["Scenario Bear"]
+        }
+      ],
+      "expect": [
+        {
+          "stats": {
+            "card": "Scenario Bear",
+            "power": 5,
+            "toughness": 2,
+            "player": "P1"
+          }
+        },
+        {
+          "tapped": {
+            "card": "Scenario Ogre",
+            "player": "P1",
+            "equals": true
+          }
+        },
+        {
+          "zone": {
+            "player": "P1",
+            "zone": "exile",
+            "has": ["Wild Ride"]
+          }
+        }
+      ]
+    }
+  ]
+}

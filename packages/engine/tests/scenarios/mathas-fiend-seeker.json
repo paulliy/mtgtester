@@ -1,0 +1,98 @@
+{
+  "schemaVersion": 1,
+  "card": "Mathas, Fiend Seeker",
+  "supportCards": [
+    {
+      "name": "Scenario Bear",
+      "typeLine": "Creature — Bear",
+      "manaCost": "{1}",
+      "power": "2",
+      "toughness": "2"
+    },
+    {
+      "name": "Scenario Crush",
+      "typeLine": "Instant",
+      "manaCost": "{1}",
+      "oracleText": "Destroy target permanent."
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "mathas-fiend-seeker-the-bounty-pays-out",
+      "title": "Mathas, Fiend Seeker: the marked creature dies",
+      "clauses": [2],
+      "instructions": ["Mark P2's Scenario Bear at your end step, then destroy it."],
+      "expectedOutcome": "P2's opponents each draw a card and gain 2 life.",
+      "continue": {
+        "throughCombat": true,
+        "toPostcombatMain": true,
+        "toEndStep": true
+      },
+      "seats": {
+        "P1": {
+          "hand": ["Scenario Crush"],
+          "battlefield": ["Mathas, Fiend Seeker", "Swamp"],
+          "libraryTop": ["Island"]
+        },
+        "P2": {
+          "battlefield": ["Scenario Bear"]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "Declare attackers",
+          "targets": ["__no_attack__"]
+        },
+        {
+          "player": "P1",
+          "choose": "Pass priority"
+        },
+        {
+          "player": "P1",
+          "choose": "Pass priority"
+        },
+        {
+          "player": "P1",
+          "choose": "Pass priority"
+        },
+        {
+          "player": "P1",
+          "choose": "Pass priority"
+        },
+        {
+          "player": "P1",
+          "choose": "/^Cast Scenario Crush/",
+          "targets": ["Scenario Bear"]
+        }
+      ],
+      "expect": [
+        {
+          "life": {
+            "player": "P1",
+            "equals": 42
+          }
+        },
+        {
+          "life": {
+            "player": "P3",
+            "equals": 42
+          }
+        },
+        {
+          "life": {
+            "player": "P2",
+            "equals": 40
+          }
+        },
+        {
+          "zone": {
+            "player": "P1",
+            "zone": "hand",
+            "has": ["Island"]
+          }
+        }
+      ]
+    }
+  ]
+}

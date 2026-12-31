@@ -1,0 +1,55 @@
+{
+  "schemaVersion": 1,
+  "card": "Throes of Chaos",
+  "supportCards": [
+    {
+      "name": "Scenario Ogre",
+      "typeLine": "Creature — Ogre",
+      "manaCost": "{3}",
+      "power": "4",
+      "toughness": "4"
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "throes-of-chaos-cascades-into-an-ogre",
+      "title": "Throes of Chaos: cascade and nothing else",
+      "clauses": [1],
+      "instructions": ["Cast Throes of Chaos and cast Scenario Ogre from the cascade."],
+      "expectedOutcome": "Scenario Ogre is on the battlefield.",
+      "seats": {
+        "P1": {
+          "libraryTop": ["Island", "Scenario Ogre"],
+          "hand": ["Throes of Chaos"],
+          "battlefield": ["Mountain", "Mountain", "Mountain", "Mountain"]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/^Cast Throes of Chaos/"
+        },
+        {
+          "player": "P1",
+          "choose": "/^Cast/"
+        }
+      ],
+      "expect": [
+        {
+          "zone": {
+            "player": "P1",
+            "zone": "battlefield",
+            "has": ["Scenario Ogre"]
+          }
+        },
+        {
+          "zone": {
+            "player": "P1",
+            "zone": "graveyard",
+            "has": ["Throes of Chaos"]
+          }
+        }
+      ]
+    }
+  ]
+}

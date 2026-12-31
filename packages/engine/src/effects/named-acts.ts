@@ -152,7 +152,16 @@ export function* resolveNamedAct(
         decline: { type: 'stopCasting', description: "Don't cast it", verb: 'Decline' },
       });
       if (chosen !== null)
-        yield* resolveFreeCard(ctx, chosen, controller.id, Infinity, 0, undefined, true, cost);
+        yield* resolveFreeCard(
+          ctx,
+          chosen,
+          controller.id,
+          Infinity,
+          0,
+          undefined,
+          effect.notExiled === true ? undefined : true,
+          cost,
+        );
       return;
     }
     case 'damageChosenUnlessController': {

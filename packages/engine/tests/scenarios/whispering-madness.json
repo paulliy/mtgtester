@@ -1,0 +1,82 @@
+{
+  "schemaVersion": 1,
+  "card": "Whispering Madness",
+  "supportCards": [
+    {
+      "name": "Scenario Bear",
+      "typeLine": "Creature — Bear",
+      "manaCost": "{1}",
+      "power": "2",
+      "toughness": "2"
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "whispering-madness-encoded-on-a-bear",
+      "title": "Whispering Madness: the encoded creature connects",
+      "clauses": [1, 2],
+      "instructions": [
+        "Cast Whispering Madness and encode it on Scenario Bear. Attack P2 and cast the copy."
+      ],
+      "expectedOutcome": "Everyone discards and draws twice, and Whispering Madness stays in exile.",
+      "continue": {
+        "throughCombat": true
+      },
+      "seats": {
+        "P1": {
+          "hand": ["Whispering Madness", "Swamp"],
+          "battlefield": ["Mountain", "Mountain", "Island", "Swamp", "Scenario Bear"],
+          "libraryTop": ["Island", "Plains"]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/^Cast Whispering Madness/"
+        },
+        {
+          "player": "P1",
+          "choose": "/Scenario Bear/"
+        },
+        {
+          "player": "P1",
+          "choose": "Declare attackers",
+          "targets": ["P2"]
+        },
+        {
+          "player": "P1",
+          "choose": "/^Cast the copy/"
+        }
+      ],
+      "expect": [
+        {
+          "zone": {
+            "player": "P1",
+            "zone": "graveyard",
+            "has": ["Swamp", "Island"]
+          }
+        },
+        {
+          "zone": {
+            "player": "P1",
+            "zone": "hand",
+            "has": ["Plains"]
+          }
+        },
+        {
+          "zone": {
+            "player": "P1",
+            "zone": "exile",
+            "has": ["Whispering Madness"]
+          }
+        },
+        {
+          "life": {
+            "player": "P2",
+            "equals": 38
+          }
+        }
+      ]
+    }
+  ]
+}

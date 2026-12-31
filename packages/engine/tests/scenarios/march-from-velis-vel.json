@@ -1,0 +1,74 @@
+{
+  "schemaVersion": 1,
+  "card": "March from Velis Vel",
+  "supportCards": [
+    {
+      "name": "Scenario Ogre",
+      "typeLine": "Creature — Ogre",
+      "manaCost": "{3}",
+      "power": "4",
+      "toughness": "4"
+    },
+    {
+      "name": "Scenario Dunes",
+      "typeLine": "Land — Desert",
+      "oracleText": "{T}: Add {R}."
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "march-from-velis-vel-the-dunes-march",
+      "title": "March from Velis Vel: two Deserts",
+      "clauses": [1],
+      "instructions": ["Choose Desert and copy Scenario Ogre. Attack P2 with both lands."],
+      "expectedOutcome": "Each Desert is a copy of Scenario Ogre with haste, and P2 loses 8 life.",
+      "continue": {
+        "throughCombat": true
+      },
+      "seats": {
+        "P1": {
+          "battlefield": [
+            "Mountain",
+            "Mountain",
+            "Island",
+            "Scenario Dunes",
+            "Scenario Dunes",
+            "Scenario Ogre"
+          ],
+          "hand": ["March from Velis Vel"]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/^Cast March from Velis Vel/",
+          "targets": ["Scenario Ogre"]
+        },
+        {
+          "player": "P1",
+          "choose": "Choose Desert"
+        },
+        {
+          "player": "P1",
+          "choose": "Declare attackers",
+          "targets": ["P2", "P2", "__no_attack__"]
+        }
+      ],
+      "expect": [
+        {
+          "zone": {
+            "player": "P1",
+            "zone": "battlefield",
+            "has": ["Scenario Ogre", "Scenario Ogre", "Scenario Ogre"]
+          }
+        },
+        {
+          "life": {
+            "player": "P2",
+            "equals": 32
+          }
+        }
+      ]
+    }
+  ]
+}

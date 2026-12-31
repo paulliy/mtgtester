@@ -1,0 +1,62 @@
+{
+  "schemaVersion": 1,
+  "card": "Decorum Dissertation",
+  "supportCards": [],
+  "scenarios": [
+    {
+      "id": "decorum-dissertation-reads-it-again",
+      "title": "Decorum Dissertation: a copy on your next turn",
+      "clauses": [1, 2],
+      "instructions": [
+        "Cast Decorum Dissertation targeting P2. At your next first main phase, cast the copy and target P3."
+      ],
+      "expectedOutcome": "P2 and P3 each lose 2 life.",
+      "continue": {
+        "throughPrecombatMains": 4
+      },
+      "seats": {
+        "P1": {
+          "hand": ["Decorum Dissertation"],
+          "battlefield": ["Mountain", "Mountain", "Mountain", "Swamp", "Swamp"]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/^Cast Decorum Dissertation/",
+          "targets": ["P2"]
+        },
+        {
+          "player": "P1",
+          "choose": "/^Cast the copy/"
+        },
+        {
+          "player": "P1",
+          "choose": "/^Cast Decorum Dissertation targeting P3$/",
+          "targets": ["P3"]
+        }
+      ],
+      "expect": [
+        {
+          "life": {
+            "player": "P2",
+            "equals": 38
+          }
+        },
+        {
+          "life": {
+            "player": "P3",
+            "equals": 38
+          }
+        },
+        {
+          "zone": {
+            "player": "P1",
+            "zone": "exile",
+            "has": ["Decorum Dissertation"]
+          }
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,60 @@
+{
+  "schemaVersion": 1,
+  "card": "Treasure Nabber",
+  "supportCards": [
+    {
+      "name": "Scenario Stone",
+      "typeLine": "Artifact",
+      "manaCost": "{1}",
+      "oracleText": "{T}: Add {C}."
+    },
+    {
+      "name": "Scenario Salve",
+      "typeLine": "Sorcery",
+      "manaCost": "{1}",
+      "oracleText": "You gain 3 life."
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "treasure-nabber-takes-the-mana-rock",
+      "title": "Treasure Nabber: an artifact tapped for mana",
+      "clauses": [1],
+      "instructions": ["P2 casts Scenario Salve with mana from Scenario Stone."],
+      "expectedOutcome": "P1 gains control of Scenario Stone.",
+      "turn": {
+        "player": "P2"
+      },
+      "seats": {
+        "P1": {
+          "battlefield": ["Treasure Nabber"]
+        },
+        "P2": {
+          "hand": ["Scenario Salve"],
+          "battlefield": ["Scenario Stone"]
+        }
+      },
+      "script": [
+        {
+          "player": "P2",
+          "choose": "/^Cast Scenario Salve/"
+        }
+      ],
+      "expect": [
+        {
+          "zone": {
+            "player": "P1",
+            "zone": "battlefield",
+            "has": ["Scenario Stone"]
+          }
+        },
+        {
+          "life": {
+            "player": "P2",
+            "equals": 43
+          }
+        }
+      ]
+    }
+  ]
+}

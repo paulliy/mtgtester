@@ -150,6 +150,8 @@ function forgetLastTurn(ctx: GameContext, ap: EnginePlayerState): void {
   delete ctx.state.combatPhasesThisTurn;
   delete ctx.state.upkeepsThisTurn;
   delete ctx.state.additionalUpkeeps;
+  delete ctx.state.endStepsThisTurn;
+  delete ctx.state.additionalEndSteps;
   ctx.state.lifeGainedThisTurn = {};
   ctx.state.combatDamagePlayersBySource = {};
   ctx.state.creaturesDiedThisTurn = 0;
@@ -204,6 +206,12 @@ function forgetLastTurn(ctx: GameContext, ap: EnginePlayerState): void {
   ])
     endCopiesUntilNextTurn(ctx, perm, ap.id);
   delete ap.noMaximumHandSizeUntilNextTurn;
+  if (ap.emblems.some((emblem) => emblem.thisTurn?.untilYourNextTurn === true))
+    ap.emblems = ap.emblems.filter((emblem) => emblem.thisTurn?.untilYourNextTurn !== true);
+  // "During their last turn" (O-Kagachi): the attacks of the turn now beginning start afresh.
+  const attacks = ctx.state.attackedOnOwnTurns?.[ap.id];
+  if (attacks !== undefined)
+    ctx.state.attackedOnOwnTurns![ap.id] = { latest: [], before: attacks.latest };
   // "Until your next turn" (Kardur) ends as that player's next turn begins.
   if (ctx.state.attackRequirements !== undefined)
     ctx.state.attackRequirements = ctx.state.attackRequirements.filter(
@@ -705,9 +713,18 @@ function* runPostcombatMain(ctx: GameContext): GameGen<void> {
  */
 export function beginEndStep(ctx: GameContext): void {
   setPhase(ctx, 'ending', 'end');
+  ctx.state.endStepsThisTurn = (ctx.state.endStepsThisTurn ?? 0) + 1;
   endPlayUntilEndStep(ctx, ctx.state.currentTurnPlayer);
   queueStepTriggers(ctx, 'endStep');
   queueMonarchTrigger(ctx);
+}
+
+/** "There is an additional end step after this step" (CR 500.8): whether one is still to come. */
+export function takeAdditionalEndStep(ctx: GameContext): boolean {
+  const owed = ctx.state.additionalEndSteps ?? 0;
+  if (owed > 1) ctx.state.additionalEndSteps = owed - 1;
+  else delete ctx.state.additionalEndSteps;
+  return owed > 0;
 }
 
 /** Cleanup step (CR 514), repeating while SBAs/triggers give players priority (514.3a). */
@@ -789,7 +806,9 @@ export function* cleanupStep(ctx: GameContext): GameGen<void> {
     ctx.state.delayedTriggers = ctx.state.delayedTriggers.filter((dt) => dt.expiry !== 'cleanup');
     for (const player of ctx.state.players)
       if (player.emblems.some((emblem) => emblem.thisTurn !== undefined))
-        player.emblems = player.emblems.filter((emblem) => emblem.thisTurn === undefined);
+        player.emblems = player.emblems.filter(
+          ({ thisTurn }) => thisTurn === undefined || thisTurn.untilYourNextTurn === true,
+        );
     // End of TURN: "you don't lose this mana as steps and phases end" runs out here too, so
     // cleanup drains persistent mana as well (Klauth's is explicitly "until end of turn").
     emptyManaPools(ctx, true);
@@ -1030,9 +1049,11 @@ function* wholeTurn(ctx: GameContext): GameGen<void> {
 /** Production end step and cleanup, also used by finite multi-turn viewer scenarios. */
 export function* runEndingPhase(ctx: GameContext): GameGen<void> {
   const player = ctx.state.currentTurnPlayer;
-  beginEndStep(ctx);
-  yield* runPrioritySequence(ctx);
-  emptyManaPools(ctx);
+  do {
+    beginEndStep(ctx);
+    yield* runPrioritySequence(ctx);
+    emptyManaPools(ctx);
+  } while (takeAdditionalEndStep(ctx));
   yield* cleanupStep(ctx);
   emit(ctx, 'turnEnd', { turn: ctx.state.turnNumber, player }, player);
 }

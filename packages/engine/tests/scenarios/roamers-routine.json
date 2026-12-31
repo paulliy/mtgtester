@@ -1,0 +1,55 @@
+{
+  "schemaVersion": 1,
+  "card": "Roamer's Routine",
+  "supportCards": [
+    {
+      "name": "Scenario Ogre",
+      "typeLine": "Creature — Ogre",
+      "manaCost": "{3}",
+      "power": "4",
+      "toughness": "4"
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "roamers-routine-finds-a-forest-twice-as-cheap",
+      "title": "Roamer's Routine: harmonize for its reduced cost",
+      "clauses": [1, 2],
+      "instructions": ["Cast Roamer's Routine from your graveyard, tapping Scenario Ogre."],
+      "expectedOutcome": "Island enters tapped, and Roamer's Routine is exiled.",
+      "seats": {
+        "P1": {
+          "graveyard": ["Roamer's Routine"],
+          "battlefield": ["Scenario Ogre", "Forest"],
+          "libraryTop": ["Island"]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/^Cast Roamer's Routine.*power 4/"
+        },
+        {
+          "player": "P1",
+          "choose": "/Island/"
+        }
+      ],
+      "expect": [
+        {
+          "tapped": {
+            "card": "Island",
+            "player": "P1",
+            "equals": true
+          }
+        },
+        {
+          "zone": {
+            "player": "P1",
+            "zone": "exile",
+            "has": ["Roamer's Routine"]
+          }
+        }
+      ]
+    }
+  ]
+}

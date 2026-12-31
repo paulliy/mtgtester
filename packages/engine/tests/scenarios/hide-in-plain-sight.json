@@ -1,0 +1,60 @@
+{
+  "schemaVersion": 1,
+  "card": "Hide in Plain Sight",
+  "supportCards": [
+    {
+      "name": "Scenario Ogre",
+      "typeLine": "Creature — Ogre",
+      "manaCost": "{3}",
+      "power": "4",
+      "toughness": "4"
+    },
+    {
+      "name": "Scenario Bear",
+      "typeLine": "Creature — Bear",
+      "manaCost": "{1}",
+      "power": "2",
+      "toughness": "2"
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "hide-in-plain-sight-two-cloaked-cards",
+      "title": "Hide in Plain Sight: the top five",
+      "clauses": [1],
+      "instructions": ["Cloak Scenario Ogre and Island."],
+      "expectedOutcome": "P1 controls two face-down 2/2 creatures, and Scenario Bear stays in the library.",
+      "seats": {
+        "P1": {
+          "libraryTop": ["Scenario Ogre", "Island", "Scenario Bear", "Swamp", "Plains"],
+          "hand": ["Hide in Plain Sight"],
+          "battlefield": ["Mountain", "Mountain", "Mountain", "Forest"]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/^Cast Hide in Plain Sight/"
+        },
+        {
+          "player": "P1",
+          "choose": "/Scenario Ogre/"
+        },
+        {
+          "player": "P1",
+          "choose": "/Island/"
+        }
+      ],
+      "expect": [
+        {
+          "zone": {
+            "player": "P1",
+            "zone": "library",
+            "has": ["Scenario Bear"],
+            "lacks": ["Scenario Ogre"]
+          }
+        }
+      ]
+    }
+  ]
+}

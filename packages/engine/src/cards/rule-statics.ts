@@ -38,6 +38,7 @@ export type GrantedSpellKeyword =
   | { ability: 'ripple'; cards: number }
   | { ability: 'demonstrate' }
   | { ability: 'casualty'; power: number }
+  | { ability: 'gravestorm' }
   | { ability: 'prowl'; cost: ParsedManaCost }
   /** "The replicate cost is equal to its mana cost" (Hatchery Sliver). */
   | { ability: 'replicate' };
@@ -895,6 +896,8 @@ export type RuleStatic =
   | { kind: 'improvise' }
   /** "You may tap any number of untapped creatures you control. … costs {1} less … for each" (Explosive Singularity). */
   | { kind: 'tapCreaturesDiscount' }
+  /** Casualty or gravestorm printed on the spell itself. */
+  | { kind: 'hasSpellKeyword'; grants: GrantedSpellKeyword }
   /** "Spend only mana produced by creatures to cast this spell" (Myr Superion). */
   | { kind: 'onlyCreatureMana' }
   /**

@@ -1,0 +1,61 @@
+{
+  "schemaVersion": 1,
+  "card": "Illicit Shipment",
+  "supportCards": [
+    {
+      "name": "Scenario Ogre",
+      "typeLine": "Creature — Ogre",
+      "manaCost": "{3}",
+      "power": "4",
+      "toughness": "4"
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "illicit-shipment-two-for-an-ogre",
+      "title": "Illicit Shipment: casualty 3",
+      "clauses": [1, 2],
+      "instructions": [
+        "Cast Illicit Shipment and sacrifice Scenario Ogre. Find Island, then Swamp."
+      ],
+      "expectedOutcome": "P1 has both cards.",
+      "seats": {
+        "P1": {
+          "battlefield": ["Mountain", "Mountain", "Mountain", "Swamp", "Swamp", "Scenario Ogre"],
+          "libraryTop": ["Island", "Plains"],
+          "hand": ["Illicit Shipment"]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/^Cast Illicit Shipment.*casualty/"
+        },
+        {
+          "player": "P1",
+          "choose": "/Island/"
+        },
+        {
+          "player": "P1",
+          "choose": "/Plains/"
+        }
+      ],
+      "expect": [
+        {
+          "zone": {
+            "player": "P1",
+            "zone": "hand",
+            "has": ["Island", "Plains"]
+          }
+        },
+        {
+          "zone": {
+            "player": "P1",
+            "zone": "graveyard",
+            "has": ["Scenario Ogre"]
+          }
+        }
+      ]
+    }
+  ]
+}
