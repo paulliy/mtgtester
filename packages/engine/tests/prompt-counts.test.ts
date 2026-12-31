@@ -1,5 +1,13 @@
 import { describe, expect, it } from 'vitest';
-import { costPick, counted, describePick, midSentence, pickOf, withArticle } from '../src/present';
+import {
+  costPick,
+  counted,
+  describePick,
+  midSentence,
+  pickOf,
+  withArticle,
+  describeX,
+} from '../src/present';
 
 describe('counts in prompts', () => {
   it('uses the singular for one and the plural otherwise', () => {
@@ -38,8 +46,17 @@ describe('describePick', () => {
     ['Put onto battlefield tapped', 'Put Shock onto the battlefield tapped'],
     ['Return to hand', 'Return Shock to hand'],
     ['Discard', 'Discard Shock'],
+    ['Gain control', 'Gain control of Shock'],
     ['Put a counter on', 'Put a counter on Shock'],
   ])('%s reads as "%s"', (verb, sentence) => {
     expect(describePick(verb, 'Shock')).toBe(sentence);
+  });
+});
+
+describe('describeX', () => {
+  it('names the X inside the sentence, not after its period', () => {
+    expect(describeX('{X}, {T}: Draw X cards.', 2)).toBe('{X}, {T}: Draw X cards with X=2');
+    expect(describeX('Tap X target creatures', 0)).toBe('Tap X target creatures with X=0');
+    expect(describeX('Draw a card.', undefined)).toBe('Draw a card.');
   });
 });

@@ -13,6 +13,7 @@ import {
   selectedSpellDefinition,
 } from '../cards/spell-faces';
 import type { RoomDoor } from '../cards/spell-faces';
+import { describeX } from '../present';
 import { assertNever } from '../utils/assert-never';
 import { withReadScope } from '../effects/layer-cache';
 import { castingPreviewContext } from '../casting/preview';
@@ -2829,8 +2830,11 @@ function priorityOptions(ctx: GameContext, player: EnginePlayerState): EngineAct
           const option: EngineActionOption = {
             type: 'activateAbility',
             description:
-              `${perm.name}: ${modeLabel ?? ability.description ?? 'activate ability'}` +
-              (announcesX ? ` with X=${x}` : ''),
+              `${perm.name}: ` +
+              describeX(
+                modeLabel ?? ability.description ?? 'activate ability',
+                announcesX ? x : undefined,
+              ),
             payload: {
               kind: 'activateAbility',
               objectId: perm.id,
@@ -2963,8 +2967,8 @@ function priorityOptions(ctx: GameContext, player: EnginePlayerState): EngineAct
         const option: EngineActionOption = {
           type: 'activateAbility',
           description:
-            `${card.name} (hand): ${ability.description ?? 'activate ability'}` +
-            (xSymbols > 0 ? ` with X=${x}` : ''),
+            `${card.name} (hand): ` +
+            describeX(ability.description ?? 'activate ability', xSymbols > 0 ? x : undefined),
           payload: {
             kind: 'activateAbility',
             objectId: card.id,

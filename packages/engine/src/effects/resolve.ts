@@ -15165,7 +15165,7 @@ function* executeAbilityEffects(
         const outcome = yield {
           decisionType: 'general',
           player: controller.id,
-          prompt: `${source.name}: choose how much energy to pay (one decision).`,
+          prompt: `${source.name}: choose how much energy to pay.`,
           options,
         };
         const paid = outcome.index === 0 ? 0 : effect.min + outcome.index - 1;
