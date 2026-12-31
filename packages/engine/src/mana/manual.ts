@@ -150,7 +150,12 @@ export function manualManaOptions(
       };
       options.push({
         type: 'activateManaAbility',
-        description: options.some((option) => option.description === label)
+        description: options.some(
+          (option) =>
+            option.description === label &&
+            option.interaction?.kind === 'source' &&
+            option.interaction.sourceId === perm.id,
+        )
           ? `${label} (${describeActivation(source)})`
           : label,
         payload,
