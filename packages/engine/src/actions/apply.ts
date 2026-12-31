@@ -1,3 +1,4 @@
+import { turnPermanentFaceUp } from '../effects/face-up';
 import { paymentAidOf, type PermanentGains } from '../state/queries';
 import { zoneActivatedAbilities } from '../state/zone-grants';
 import { bindAnnouncedX } from '../cards/selector';
@@ -42,7 +43,6 @@ import {
   payAbilityCosts,
   payManaCost,
   paySpellAdditionalCosts,
-  placeCountersOn,
   type CostPaymentFacts,
 } from '../effects/resolve';
 import { computeCharacteristics } from '../effects/continuous';
@@ -62,7 +62,6 @@ import {
   queueActivationTriggers,
   queueLandPlayed,
   queuePlayerTriggersForEvent,
-  queueTriggersForObject,
   unlockRoomDoor,
   applyPermanentGains,
 } from '../state/objects';
@@ -324,6 +323,7 @@ function* applyPriorityActionBody(
       const played = yield* moveObject(ctx, obj, {
         zone: 'battlefield',
         controllerId: player.id,
+        played: true,
         ...(mdfc?.kind === 'mdfc' ? { face: 'back' as const } : {}),
       });
       if (gains !== undefined && played !== null && played.zone === 'battlefield')
@@ -946,20 +946,7 @@ function* applyPriorityActionBody(
         throw new Error('illegal action: nothing to turn face up');
       }
       yield* payManaCost(ctx, player, way.cost);
-      // CR 708.8: it keeps its status, counters and damage, and does not enter the battlefield.
-      perm.faceDown = false;
-      delete perm.manifested;
-      delete perm.faceDownWard;
-      const faceUp = getDefByOracleId(ctx, perm.oracleId, perm.name);
-      perm.name = faceUp.name;
-      emit(ctx, 'turnedFaceUp', { name: perm.name, cardId: perm.cardId }, player.id);
-      // Megamorph (CR 702.37b): turned up for its megamorph cost, it gets a +1/+1 counter; and
-      // "as it is turned face up" counters (Hooded Hydra) are there before any trigger sees it.
-      if (faceUp.faceDownVariant === 'megamorph' && way.via === undefined)
-        yield* placeCountersOn(ctx, perm, '+1/+1', 1);
-      for (const [counter, count] of Object.entries(faceUp.asTurnedFaceUpCounters ?? {}))
-        yield* placeCountersOn(ctx, perm, counter, count);
-      queueTriggersForObject(ctx, 'turnedFaceUp', perm);
+      yield* turnPermanentFaceUp(ctx, perm, player.id, way.via === undefined);
       return;
     }
 

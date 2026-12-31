@@ -1,0 +1,65 @@
+{
+  "schemaVersion": 1,
+  "card": "Vesuvan Drifter",
+  "supportCards": [
+    {
+      "name": "Scenario Ogre",
+      "typeLine": "Creature — Ogre",
+      "manaCost": "{3}",
+      "power": "4",
+      "toughness": "4"
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "vesuvan-drifter-copies-the-top-card",
+      "title": "Vesuvan Drifter: a flying copy of the top card",
+      "clauses": [3],
+      "instructions": ["At combat, reveal Scenario Ogre and attack P2."],
+      "expectedOutcome": "Vesuvan Drifter is a 4/4 flying Scenario Ogre, so P2 loses 4 life.",
+      "continue": {
+        "throughCombat": true
+      },
+      "seats": {
+        "P1": {
+          "battlefield": ["Vesuvan Drifter"],
+          "libraryTop": ["Scenario Ogre"]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "Reveal it"
+        },
+        {
+          "player": "P1",
+          "choose": "Declare attackers",
+          "targets": ["P2"]
+        }
+      ],
+      "expect": [
+        {
+          "life": {
+            "player": "P2",
+            "equals": 36
+          }
+        },
+        {
+          "stats": {
+            "card": "Scenario Ogre",
+            "power": 4,
+            "toughness": 4,
+            "player": "P1"
+          }
+        },
+        {
+          "keywords": {
+            "card": "Scenario Ogre",
+            "player": "P1",
+            "has": ["flying"]
+          }
+        }
+      ]
+    }
+  ]
+}

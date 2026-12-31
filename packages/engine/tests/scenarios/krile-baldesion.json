@@ -1,0 +1,74 @@
+{
+  "schemaVersion": 1,
+  "card": "Krile Baldesion",
+  "supportCards": [
+    {
+      "name": "Scenario Salve",
+      "typeLine": "Sorcery",
+      "manaCost": "{1}",
+      "oracleText": "You gain 3 life."
+    },
+    {
+      "name": "Scenario Bear",
+      "typeLine": "Creature — Bear",
+      "manaCost": "{1}",
+      "power": "2",
+      "toughness": "2"
+    },
+    {
+      "name": "Scenario Ogre",
+      "typeLine": "Creature — Ogre",
+      "manaCost": "{3}",
+      "power": "4",
+      "toughness": "4"
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "krile-baldesion-same-mana-value",
+      "title": "Krile Baldesion: a creature worth the spell",
+      "clauses": [2],
+      "instructions": ["Cast Scenario Salve, mana value 1, and target Scenario Bear."],
+      "expectedOutcome": "Scenario Bear, also mana value 1, returns to P1's hand.",
+      "seats": {
+        "P1": {
+          "hand": ["Scenario Salve"],
+          "battlefield": ["Krile Baldesion", "Mountain"],
+          "graveyard": ["Scenario Bear", "Scenario Ogre"]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/^Cast Scenario Salve/"
+        },
+        {
+          "player": "P1",
+          "choose": "/^(Yes|Use|Return|Do)/"
+        }
+      ],
+      "expect": [
+        {
+          "zone": {
+            "player": "P1",
+            "zone": "hand",
+            "has": ["Scenario Bear"]
+          }
+        },
+        {
+          "zone": {
+            "player": "P1",
+            "zone": "graveyard",
+            "has": ["Scenario Ogre"]
+          }
+        },
+        {
+          "life": {
+            "player": "P1",
+            "equals": 43
+          }
+        }
+      ]
+    }
+  ]
+}

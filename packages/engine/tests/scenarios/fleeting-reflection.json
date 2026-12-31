@@ -1,0 +1,78 @@
+{
+  "schemaVersion": 1,
+  "card": "Fleeting Reflection",
+  "supportCards": [
+    {
+      "name": "Scenario Bear",
+      "typeLine": "Creature — Bear",
+      "manaCost": "{1}",
+      "oracleText": "",
+      "power": "2",
+      "toughness": "2"
+    },
+    {
+      "name": "Scenario Colossus",
+      "typeLine": "Creature — Giant",
+      "manaCost": "{6}",
+      "oracleText": "",
+      "power": "6",
+      "toughness": "6"
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "fleeting-reflection-mirrors-a-colossus",
+      "title": "Fleeting Reflection: big for a day",
+      "clauses": [1],
+      "instructions": [
+        "Cast Fleeting Reflection on your tapped Scenario Bear.",
+        "Choose P2’s Scenario Colossus to copy."
+      ],
+      "expectedOutcome": "Your creature is an untapped 6/6 with hexproof.",
+      "seats": {
+        "P1": {
+          "hand": ["Fleeting Reflection"],
+          "battlefield": [
+            {
+              "card": "Scenario Bear",
+              "tapped": true
+            },
+            "Island",
+            "Island"
+          ]
+        },
+        "P2": {
+          "battlefield": ["Scenario Colossus"]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/^Cast Fleeting Reflection/",
+          "targets": ["Scenario Bear"]
+        },
+        {
+          "player": "P1",
+          "choose": "/^Target Scenario Colossus/"
+        }
+      ],
+      "expect": [
+        {
+          "zone": {
+            "player": "P1",
+            "zone": "battlefield",
+            "has": ["Scenario Colossus"],
+            "lacks": ["Scenario Bear"]
+          }
+        },
+        {
+          "tapped": {
+            "card": "Scenario Colossus",
+            "equals": false,
+            "player": "P1"
+          }
+        }
+      ]
+    }
+  ]
+}

@@ -100,6 +100,16 @@ export function expireDepartedPlayerEffects(ctx: GameContext): void {
 
 /** Uses up one "skips their next …" for a part that is about to begin; true if there was one. */
 export function takeSkip(ctx: GameContext, playerId: PlayerId, part: SkippedPart): boolean {
+  // Every instance of it this turn is skipped (Fatespinner), which uses up no other skip.
+  if (
+    ctx.state.skippedThisTurn?.some(
+      (skip) =>
+        skip.playerId === playerId && skip.part === part && skip.turn === ctx.state.turnNumber,
+    ) === true
+  ) {
+    emit(ctx, 'skipped', { player: playerId, part }, playerId);
+    return true;
+  }
   const skips = ctx.state.skips?.[playerId];
   const left = skips?.[part] ?? 0;
   if (skips === undefined || left <= 0) return false;
@@ -652,6 +662,14 @@ export function beginPostcombatMain(ctx: GameContext): void {
   if (ctx.state.mainPhasesStartedThisTurn === 2) queueStepTriggers(ctx, 'secondMainPhase');
 }
 
+/** A main phase after combat, unless it is skipped. */
+function* runPostcombatMain(ctx: GameContext): GameGen<void> {
+  if (takeSkip(ctx, ctx.state.currentTurnPlayer, 'mainPhase')) return;
+  beginPostcombatMain(ctx);
+  yield* runPrioritySequence(ctx);
+  emptyManaPools(ctx);
+}
+
 /**
  * Begin the end step. "At the beginning of the end step" triggers, the monarch's draw included,
  * are queued as the step begins (CR 513.1), before anyone receives priority in it.
@@ -819,9 +837,7 @@ export function* runInsertedPhases(ctx: GameContext, phase: Phase): GameGen<void
     }
     yield* runOneCombat(ctx, extra.id, extra);
     if (extra.additionalMain === true) {
-      beginPostcombatMain(ctx);
-      yield* runPrioritySequence(ctx);
-      emptyManaPools(ctx);
+      yield* runPostcombatMain(ctx);
       yield* runInsertedPhases(ctx, 'postcombatMain');
     }
   }
@@ -859,6 +875,10 @@ function* runBeginningSteps(
     delete ctx.state.additionalUpkeeps;
   }
 
+  if (takeSkip(ctx, ap.id, 'drawStep')) {
+    yield* runInsertedPhases(ctx, 'beginning');
+    return;
+  }
   setStep(ctx, 'draw');
   // Reset before the turn-based draw, so the active player's own draw is the FIRST one counted
   // in their draw step. Only the active player has a draw step, so the others' counters are
@@ -889,6 +909,7 @@ export function* runBeginningAndPrecombatMain(ctx: GameContext): GameGen<void> {
   yield* runBeginningSteps(ctx, skipsUntap, false);
 
   // Precombat main.
+  if (takeSkip(ctx, ap.id, 'mainPhase')) return;
   ctx.state.mainPhasesStartedThisTurn = 1;
   setPhase(ctx, 'precombatMain', null);
   yield* addSagaLoreCounters(ctx, ap.id);
@@ -945,9 +966,7 @@ function* wholeTurn(ctx: GameContext): GameGen<void> {
   yield* runCombatAndExtraCombats(ctx);
 
   // Postcombat main.
-  beginPostcombatMain(ctx);
-  yield* runPrioritySequence(ctx);
-  emptyManaPools(ctx);
+  yield* runPostcombatMain(ctx);
   yield* runInsertedPhases(ctx, 'postcombatMain');
 
   yield* runEndingPhase(ctx);

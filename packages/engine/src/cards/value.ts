@@ -129,6 +129,8 @@ export interface ValueScope {
   sacrificedToughness?: number;
   sacrificedManaValue?: number;
   sacrificedLegendary?: number;
+  /** The card a spell's one-creature sacrifice cost took (Rescue from the Underworld). */
+  sacrificedCardId?: string;
   /** How many card types the permanents sacrificed to pay the cost had among them. */
   sacrificedCardTypes?: number;
   /** The one object a cost of this ability took, as it last was: see `CostObject`. */

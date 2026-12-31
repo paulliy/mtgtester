@@ -406,6 +406,10 @@ export interface EnginePermanent extends PermanentState, EngineObject, CastRecor
    * copy, which did not come from any zone.
    */
   enteredFromZone?: Zone;
+  /** A land that was played, not put onto the battlefield (Deep Gnome Terramancer). */
+  enteredByPlaying?: true;
+  /** A token: the permanent whose ability created it, for "tokens created with this" (Faerie Artisans). */
+  createdBySourceId?: ObjectId;
   /** Independent goad requirements, one for each player that has goaded this permanent. */
   goadedBy?: GoadRequirement[];
   /** Latched during declare attackers for "had to attack this combat" triggers. */
@@ -677,6 +681,8 @@ export interface EngineCardObject extends EngineObject, CastRecord {
    */
   gainedSuspend?: true;
   timeCounters?: number;
+  /** Other counters on this card in exile: "put a hit counter on that card" (Etrata). */
+  exileCounters?: Record<string, number>;
   /** Power Pack replaces only a move from the spell’s stack object to a graveyard. */
   exileIfGraveyardFromStack?: true;
   /**
@@ -866,7 +872,7 @@ export interface EngineEmblem {
   thisTurn?: { sourceCardId: CardId; sourceObjectId?: string; sourceOracleId: OracleId };
 }
 /** What "skips their next …" can name. */
-export type SkippedPart = 'untapStep' | 'combatPhase' | 'turn';
+export type SkippedPart = 'untapStep' | 'drawStep' | 'mainPhase' | 'combatPhase' | 'turn';
 
 export interface EnginePlayerState extends PlayerState {
   /**
@@ -1086,6 +1092,8 @@ export interface UntilEotEffect extends ContinuousEffect {
     /** Set alongside `replaceTypes`, added otherwise. */
     supertypes?: string[];
   };
+  /** It ends as the permanent is turned face up (Yedora, Cybership). */
+  whileFaceDown?: true;
   /** Timestamp assigned on creation (CR 613.7 within-layer ordering). */
   timestamp: number;
 }
@@ -1377,6 +1385,8 @@ export interface EngineState extends GameState {
    */
   nextSpellPaymentAids?: Record<PlayerId, ('convoke' | 'improvise')[]>;
   playerHexproofTurn?: Record<PlayerId, number>;
+  /** "The next time you would lose the game this turn, instead …" (Stunning Reversal), oldest first. */
+  gameLossReplacements?: { playerId: PlayerId; source: string; draw: number; life: number }[];
   /** "Hexproof from blue and from black until end of turn" (Veil of Summer), for these objects. */
   hexproofFromColors?: { playerId: PlayerId; colors: Color[] }[];
   /**
@@ -1401,7 +1411,14 @@ export interface EngineState extends GameState {
   extraTurnsWithoutUntap?: string[];
   /** The id of the extra turn being taken now, if it was queued with one. */
   currentExtraTurnId?: string;
-  phasedOut?: { permanent: EnginePermanent; phaseInPlayerId: PlayerId }[];
+  phasedOut?: {
+    permanent: EnginePermanent;
+    phaseInPlayerId: PlayerId;
+    /** "Until this enchantment leaves the battlefield" (Oubliette), not at an untap step. */
+    untilSourceLeaves?: { sourceId: ObjectId; tap: boolean };
+  }[];
+  /** Fatespinner: each instance of that step or phase of the turn is skipped. */
+  skippedThisTurn?: { playerId: PlayerId; part: SkippedPart; turn: number }[];
   playerProtectionUntilNextTurn?: Record<PlayerId, number>;
   /** Protection from everything without the life lock (The One Ring), keyed like the above. */
   playerProtectionFromEverythingUntilNextTurn?: Record<PlayerId, number>;
@@ -1695,6 +1712,8 @@ export interface TurnHistory {
   enchantmentToGraveyard?: Record<PlayerId, true>;
   /** Players whose graveyard a creature card was put into from anywhere (Cloakwood Hermit). */
   creatureCardToGraveyard?: Record<PlayerId, true>;
+  /** The instruction that first put a land card into this player's graveyard this turn. */
+  landCardToGraveyardAt?: Record<PlayerId, number>;
   /**
    * Players who controlled an Assassin creature or a commander as it dealt combat damage to a
    * player (freerunning, CR 702.173a).

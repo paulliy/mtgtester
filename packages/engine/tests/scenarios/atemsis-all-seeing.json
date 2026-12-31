@@ -1,0 +1,96 @@
+{
+  "schemaVersion": 1,
+  "card": "Atemsis, All-Seeing",
+  "supportCards": [
+    {
+      "name": "Scenario Rung 1",
+      "typeLine": "Creature — Human",
+      "manaCost": "{1}",
+      "power": "1",
+      "toughness": "1"
+    },
+    {
+      "name": "Scenario Rung 2",
+      "typeLine": "Creature — Human",
+      "manaCost": "{2}",
+      "power": "1",
+      "toughness": "1"
+    },
+    {
+      "name": "Scenario Rung 3",
+      "typeLine": "Creature — Human",
+      "manaCost": "{3}",
+      "power": "1",
+      "toughness": "1"
+    },
+    {
+      "name": "Scenario Rung 4",
+      "typeLine": "Creature — Human",
+      "manaCost": "{4}",
+      "power": "1",
+      "toughness": "1"
+    },
+    {
+      "name": "Scenario Rung 5",
+      "typeLine": "Creature — Human",
+      "manaCost": "{5}",
+      "power": "1",
+      "toughness": "1"
+    },
+    {
+      "name": "Scenario Rung 6",
+      "typeLine": "Creature — Human",
+      "manaCost": "{6}",
+      "power": "1",
+      "toughness": "1"
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "atemsis-all-seeing-six-different-values",
+      "title": "Atemsis, All-Seeing: a hand of six mana values",
+      "clauses": [3],
+      "instructions": ["Hit P2 and reveal six cards with six different mana values."],
+      "expectedOutcome": "P2 loses the game.",
+      "continue": {
+        "throughCombat": true
+      },
+      "seats": {
+        "P1": {
+          "hand": [
+            "Scenario Rung 1",
+            "Scenario Rung 2",
+            "Scenario Rung 3",
+            "Scenario Rung 4",
+            "Scenario Rung 5",
+            "Scenario Rung 6"
+          ],
+          "battlefield": ["Atemsis, All-Seeing"]
+        },
+        "P2": {
+          "battlefield": ["Island"]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "Declare attackers",
+          "targets": ["P2"]
+        },
+        {
+          "player": "P1",
+          "choose": "/^(Yes|Use|Reveal|Do)/"
+        }
+      ],
+      "expect": [
+        {
+          "zone": {
+            "player": "P2",
+            "zone": "battlefield",
+            "lacks": ["Island"]
+          }
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,78 @@
+{
+  "schemaVersion": 1,
+  "card": "Aven Courier",
+  "supportCards": [
+    {
+      "name": "Scenario Bear",
+      "typeLine": "Creature — Bear",
+      "manaCost": "{1}",
+      "power": "2",
+      "toughness": "2"
+    },
+    {
+      "name": "Scenario Ogre",
+      "typeLine": "Creature — Ogre",
+      "manaCost": "{3}",
+      "power": "4",
+      "toughness": "4"
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "aven-courier-carries-a-counter",
+      "title": "Aven Courier: one more of that counter",
+      "clauses": [2],
+      "instructions": [
+        "Attack P2 and target Scenario Bear, with a shield counter on Scenario Ogre."
+      ],
+      "expectedOutcome": "Scenario Bear gets a shield counter.",
+      "continue": {
+        "throughCombat": true
+      },
+      "seats": {
+        "P1": {
+          "battlefield": [
+            "Aven Courier",
+            "Scenario Bear",
+            {
+              "card": "Scenario Ogre",
+              "counters": {
+                "shield": 1
+              }
+            }
+          ]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "Declare attackers",
+          "targets": ["P2", "__no_attack__", "__no_attack__"]
+        },
+        {
+          "player": "P1",
+          "choose": "/^Targets for/",
+          "targets": ["Scenario Bear"]
+        }
+      ],
+      "expect": [
+        {
+          "counters": {
+            "card": "Scenario Bear",
+            "counter": "shield",
+            "equals": 1,
+            "player": "P1"
+          }
+        },
+        {
+          "counters": {
+            "card": "Scenario Ogre",
+            "counter": "shield",
+            "equals": 1,
+            "player": "P1"
+          }
+        }
+      ]
+    }
+  ]
+}

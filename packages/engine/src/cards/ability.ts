@@ -1507,6 +1507,68 @@ export type Effect =
    * rest into your library" (Signal the Clans).
    */
   | { op: 'searchDifferentNamesAtRandom'; filter: Selector; count: number }
+  /**
+   * "Destroy target permanent an opponent controls. Its controller reveals cards from the top of
+   * their library until they reveal a permanent card that shares a card type with that permanent"
+   * (Wild Magic Surge), or "exile any number of target creatures …. For each creature exiled this
+   * way, …" (Chaos Mutation): the card found enters, the rest go to the bottom at random.
+   */
+  | {
+      op: 'swapForRevealed';
+      target?: EffectRef;
+      targetSlot?: number;
+      how: 'destroy' | 'exile';
+      find: Selector;
+      sharesCardType?: true;
+    }
+  /**
+   * "Exile all creatures you control. At the beginning of the next end step, reveal cards from the
+   * top of your library until you reveal that many creature cards, …" (Synthetic Destiny).
+   */
+  | { op: 'exileEachRevealLater'; selector: Selector; find: Selector }
+  /**
+   * "The next time you would lose the game this turn, instead draw seven cards and your life total
+   * becomes 1" (Stunning Reversal).
+   */
+  | { op: 'replaceNextGameLoss'; draw: number; becomesLife: number }
+  /**
+   * "Roll two six-sided dice. Return any number of cards with total mana value X or less from your
+   * graveyard to your hand, where X is the total of those results" (Pair o' Dice Lost).
+   */
+  | { op: 'rollToReturnCards'; dice: number; sides: number }
+  /** "Turn it face up if it's face down" (Showstopping Surprise). */
+  | { op: 'turnTargetFaceUp'; target: EffectRef }
+  /**
+   * "Return that card and the sacrificed card to the battlefield under your control at the
+   * beginning of your next upkeep" (Rescue from the Underworld).
+   */
+  | { op: 'returnWithCostCardAtUpkeep'; target: EffectRef }
+  /**
+   * "Return target creature to its owner's hand. Gain control of all Auras and Equipment that were
+   * attached to it, and attach them to another creature" (Fumble).
+   */
+  | { op: 'bounceKeepingAttachments'; target: EffectRef }
+  /**
+   * Two face-down piles of `count` cards from your library, one turned face up; an opponent
+   * chooses the pile for your hand (Hostile Negotiations).
+   */
+  | { op: 'twoFaceDownPiles'; count: number }
+  /** "Each player secretly votes for a creature you don't control" (Trap the Trespassers). */
+  | { op: 'secretVoteToStun'; selector: Selector }
+  /** "For each Aura and Equipment you control, you may attach it to …" (Inventory Management). */
+  | { op: 'mayAttachEach'; selector: Selector; hosts: Selector }
+  /**
+   * "You may cast up to two instant and/or sorcery spells with total mana value 6 or less from
+   * your graveyard and/or hand without paying their mana costs", exiled if they would be put into
+   * your graveyard (Invoke Calamity).
+   */
+  | { op: 'castSeveralFree'; most: number; totalManaValue: number; filter: Selector }
+  /** "For each permanent exiled this way, its controller cloaks …" (Unexplained Absence). */
+  | { op: 'exileEachChosenCloakTops'; targetSlot: number }
+  /** The target and the top cards, shuffled and cloaked tapped (Become Anonymous). */
+  | { op: 'cloakTargetAmongTops'; target: EffectRef; count: number }
+  /** "They shuffle another creature they own into their library" (This Is How It Ends). */
+  | { op: 'eventPlayerShufflesOwnCreature' }
   /** "Prevent all damage that would be dealt to those permanents this turn" (Mutational Advantage). */
   | { op: 'shieldEachThisTurn'; selector: Selector }
   /** "Each creature that convoked this spell connives" (Lethal Scheme). */
@@ -1880,12 +1942,18 @@ export type Effect =
         | 'randomPlayersGraveyard';
       target?: EffectRef;
       secondTarget?: EffectRef;
+      /** "Up to one target black card" (Kaervek). */
+      targetSlot?: number;
       /** Which cards, when they aren't targets. */
       filter?: Selector;
       /** "Copy that card three times" (Mnemonic Deluge); one copy when omitted. */
       copiesEach?: number;
       /** "Cast the copies if able" (Spelltwine). */
       mandatory?: true;
+      /** "You may cast the copy" (Kaervek): its mana cost is paid. */
+      payingMana?: true;
+      /** "If you do, …": once a copy was cast. */
+      ifCast?: Effect[];
     }
   /**
    * "Exile target creature. Until the end of your next turn, you may cast that card" (Hurl Through
@@ -2638,6 +2706,8 @@ export type Effect =
       everyone?: true;
       ways: AvoidWay[];
       loses?: Value;
+      /** "~ deals 3 damage to each opponent who didn't" (Zoyowa Lava-Tongue). */
+      damagesRest?: Value;
       otherwise?: Effect[];
     }
   /**
@@ -2760,6 +2830,134 @@ export type Effect =
   | { op: 'sacrificeHostThenReattach'; then: Effect[] }
   /** Bringer of the Last Gift: older creature cards return in place of every other creature. */
   | { op: 'sacrificeOthersReturnEarlier' }
+  /** Gilgamesh: one of these Equipment, if any is still here, onto a creature that matches. */
+  | { op: 'attachOneOf'; objectIds: string[]; selector: Selector }
+  /** Sigarda's Vanguard. */
+  | { op: 'chooseDifferentPowers'; keyword: KeywordAbility }
+  /** Aven Courier. */
+  | { op: 'copyCounterKindOnto'; target: EffectRef }
+  /** Enchanter's Bane. */
+  | { op: 'damageControllerUnlessSacrificed'; target: EffectRef }
+  /** Mr. Foxglove. */
+  | { op: 'drawHandDifferenceElse'; otherwise: Effect[] }
+  /** Mog, Moogle Warrior. */
+  | { op: 'eachMayDiscardThenDraw'; ifCreature: Effect[]; ifOther: Effect[] }
+  /** Wild Evocation. */
+  | { op: 'eventPlayerUsesRandomCard' }
+  /** Mister Negative. */
+  | { op: 'exchangeLifeThenDrawLost'; target: EffectRef }
+  /** Hidetsugu and Kairi. */
+  | { op: 'exileTopDrainThenCast'; target: EffectRef; filter: Selector }
+  /** Furious Rise. */
+  | { op: 'exileTopPlayableUntilNext' }
+  /** Dead Man's Chest. */
+  | { op: 'exileTopsOfOwnerToCast'; count: Value }
+  /** Master of Predicaments. */
+  | { op: 'guessHandManaValueThenCast'; over: number }
+  /** Gollum, Scheming Guide. */
+  | { op: 'guessTopKind' }
+  /** Leaf-Crowned Elder. */
+  | { op: 'kinshipPlayTop' }
+  /** Radagast the Brown. */
+  | { op: 'lookForKinless'; count: Value }
+  /** Call to the Kindred. */
+  | { op: 'lookTopPutKindred'; count: number }
+  /** Shadow Kin. */
+  | { op: 'millEachThenCopySource'; count: number; hasThisAbility: true }
+  /** Scrounging Bandar. */
+  | { op: 'moveSourceCountersOnto'; target: EffectRef; counter: string }
+  /** The Cyber-Controller. */
+  | { op: 'opponentsMillThenTake'; count: Value; changes: CharacteristicChange[] }
+  /** Starlight Spectacular. */
+  | { op: 'paradePump' }
+  /** Grave Sifter. */
+  | { op: 'playersReturnChosenType' }
+  /** Sensational Spider-Man. */
+  | { op: 'removeCountersThenDraw'; counter: string; max: number }
+  /** Portal Mage; every attacker without a target (Windshaper Planetar). */
+  | { op: 'reselectAttacked'; target?: EffectRef }
+  /** Stillness in Motion. */
+  | { op: 'restockEmptyLibrary'; count: number }
+  /** Aspiring Champion. */
+  | { op: 'revealCreatureThenDamage'; damageIf: Selector }
+  /** Atemsis, All-Seeing. */
+  | { op: 'revealHandThenLose'; different: number }
+  /** Rip, Spawn Hunter. */
+  | { op: 'revealTopDifferentPowers'; count: Value; filter: Selector }
+  /** Deceiver of Form; the source itself, with flying, without `becomers` (Vesuvan Drifter). */
+  | { op: 'revealTopThenCopy'; becomers?: Selector }
+  /** Aurora Awakener. */
+  | { op: 'revealUntilManyMayPut'; count: Value }
+  /** Argentum Masticore. */
+  | { op: 'sacrificeUnlessDiscardThenDestroy' }
+  /** Phyrexian Dreadnought. */
+  | { op: 'sacrificeUnlessTotalPower'; atLeast: number }
+  /** Curse of Misfortunes. */
+  | { op: 'searchCurseOntoEnchantedPlayer' }
+  /** Boreas Charger. */
+  | { op: 'searchDifferenceInLands'; filter: Selector }
+  /** Wild Pair. */
+  | { op: 'searchSameTotal'; total: Value }
+  /** Unlucky Cabbage Merchant. */
+  | { op: 'searchThenTuckSource'; filter: Selector }
+  /** Círdan the Shipwright. */
+  | { op: 'secretVoteForPlayers' }
+  /** Neera, Wild Mage. */
+  | { op: 'tuckSpellThenRevealFree'; stackObjectId?: string }
+  /**
+   * Baral and Kari Zev: a spell of mana value below `below` from your hand that shares a card type
+   * with the spell that was cast (`types`, filled in as the ability triggers), or else `otherwise`.
+   */
+  | { op: 'castSharingTypeElse'; below: Value; types?: string[]; otherwise: Effect[] }
+  /** Hofri Ghostforge: the copy's own ability returns the exiled card to the graveyard. */
+  | { op: 'copyDiedAndExileIt'; copy: TokenCopyFields }
+  | { op: 'returnExiledToGraveyard'; objectIds: string[] }
+  /** Faerie Artisans: a copy of the event's creature, then every earlier token this made is exiled. */
+  | { op: 'copyThenExileEarlierCopies'; copy: TokenCopyFields }
+  /**
+   * "Create a token that's a copy of it at the beginning of the next end step" (Esoteric
+   * Duplicator), as it last existed. `halfCounters`: "with half that many counters" (Ochre Jelly).
+   */
+  | { op: 'copyTokenAtNextEndStep'; halfCounters?: string }
+  | { op: 'createCopiedToken'; spec: TokenSpec }
+  /** Transcendent Dragon. */
+  | { op: 'counterExileThenMayCast'; target: number }
+  /** Plargg and Nassari. */
+  | { op: 'eachExilesNonlandThenCastOthers'; casts: number }
+  /** Fatespinner: the draw step, the main phases or the combat phases of this turn. */
+  | { op: 'eventPlayerSkipsChosenPart' }
+  /** Sauron, the Necromancer: at the beginning of the next end step. */
+  | { op: 'exileCreatedUnlessRingBearer' }
+  | { op: 'exileUnlessRingBearer'; objectIds: string[]; bearerId?: string }
+  /** Elder Brain: the event player's hand, which they draw back while you play it. */
+  | { op: 'exileHandThenPlay' }
+  /** Arcane Bombardment: a random card joins those exiled with this, and each is copied. */
+  | { op: 'exileRandomThenCastLinkedCopies'; filter: Selector }
+  /** Etrata: the event player loses once they own `atLeast` exiled cards with such counters. */
+  | { op: 'exileWithCounterThenLose'; target: EffectRef; counter: string; atLeast: number }
+  /** Doors of Durin. */
+  | {
+      op: 'mayRevealTopAttacking';
+      filter: Selector;
+      /** Until your next turn. */
+      gains: { keyword: KeywordAbility; ifYouControl: Selector }[];
+    }
+  /** Slippery Bogbonder. */
+  | { op: 'moveAnyCountersOnto'; target: EffectRef }
+  /** Rootweaver Druid: one of each opponent's cards for you, the rest for them, all tapped. */
+  | { op: 'opponentsSearchForBoth'; filter: Selector; count: number }
+  /** Oubliette: it phases in tapped once this has left the battlefield. */
+  | { op: 'phaseOutUntilSourceLeaves'; target: EffectRef }
+  /** Orzhov Advokist: those who do can't attack you until your next turn. */
+  | { op: 'playersMayPutCountersThenHoldOff'; counter: string; count: number }
+  /** Cybership: the top cards of the event player's library, under your control. */
+  | { op: 'putTopFaceDownAs'; count: number; changes: CharacteristicChange[] }
+  /** Gilgamesh: any number from the top, then one of them attached to such a creature. */
+  | { op: 'putTopThenAttachOne'; count: number; filter: Selector; host: Selector }
+  /** "You may remove a counter from … you control. If you do, …" (Sanctuary Warden). */
+  | { op: 'removeAnyCounterThen'; selector: Selector; then: Effect[] }
+  /** Light-Paws, Emperor's Voice. */
+  | { op: 'searchAuraOntoSource'; maxManaValue: Value }
   /** Doomsday Excruciator: each player keeps only the bottom of their library, face down exile. */
   | { op: 'exileLibrariesDownTo'; keep: Value }
   /** "You may …" partway through an ability (Claim Jumper): `description` is what is offered. */
@@ -3076,6 +3274,8 @@ export type Effect =
   | {
       op: 'returnExiledCards';
       objectIds: string[];
+      /** They wait in a graveyard, and return under your control (Rescue from the Underworld). */
+      fromGraveyard?: true;
       tapped?: true;
       withCounter?: string;
       /** "With a vigilance counter and a lifelink counter on it" (Gilraen). */
@@ -3462,7 +3662,13 @@ export type Effect =
    * "You may pay that much life. If you do, …" (Niv-Mizzet, Ghost Counsel): all of it or none, so
    * a player with less life can't (CR 119.4).
    */
-  | { op: 'mayPayLifeThen'; amount: Value; then: Effect[] }
+  | {
+      op: 'mayPayLifeThen';
+      amount: Value;
+      then: Effect[];
+      /** Choosing to use the ability already was the "may" (G'raha Tia). */
+      required?: true;
+    }
   /**
    * "At the beginning of that turn's end step, you lose the game" (Final Fortune): a delayed
    * trigger bound to the extra turn the preceding `takeExtraTurn` in the same list created, not
@@ -4210,6 +4416,10 @@ export type Effect =
       duration?: 'untilEndOfTurn';
       untap?: true;
       grantHaste?: true;
+      /** "Target player gains control of …" (Domineering Will): that player rather than you. */
+      newController?: EffectRef;
+      /** "They block this turn if able." */
+      mustBlock?: true;
     }
   | {
       op: 'blinkEachChosen';
@@ -4295,7 +4505,16 @@ export type Effect =
    * the same "announce once, replay identically" shape `announcedX` already uses. The chosen
    * split rides on `EngineStackObject.divisionAmounts`.
    */
-  | { op: 'dealDamageDivided'; targetSlot: number; total: Value }
+  | {
+      op: 'dealDamageDivided';
+      targetSlot: number;
+      total: Value;
+      /**
+       * "Tap each creature dealt damage this way. Players dealt damage this way can't cast
+       * noncreature spells this turn" (Aurelia's Fury).
+       */
+      stunsDamaged?: true;
+    }
   /**
    * "Distribute four +1/+1 counters among any number of target creatures you control" (Verdurous
    * Gearhulk): divided at announcement like divided damage (CR 601.2d); an illegal target's share
@@ -4530,6 +4749,8 @@ export type Effect =
       ownerDiscovers?: true;
       /** "Then draws two cards" (Oblation): the permanent's owner. */
       ownerDraws?: number;
+      /** "Then faces a villainous choice" (This Is How It Ends): with the owner as `eventPlayer`. */
+      ownerThen?: Effect[];
     }
   /**
    * Partner with (CR 702.124j): "target player may search their library for a card named
@@ -4676,6 +4897,8 @@ export type Effect =
       from: { look: number; rest: 'bottomRandom' | 'graveyard' } | 'search';
       castOnly: boolean;
       anyType: boolean;
+      /** "Exile two of them face down" (Black Cat); one when omitted. */
+      count?: number;
     }
   /**
    * "Manifest dread" (CR 701.62a): the player looks at the top two cards of their library, puts
@@ -5194,6 +5417,8 @@ export type Effect =
    */
   | {
       op: 'returnDiedTriggerObject';
+      /** "Return it face down. It's a Forest land" (Yedora): what `becomes` makes it, and no more. */
+      faceDown?: true;
       /** "If it's a Samurai card" (Oathkeeper). */
       onlyIf?: Selector;
       toHand?: true;
@@ -5715,6 +5940,12 @@ export type TriggerHead =
       entersWithoutManaSpentToCast?: true;
       /** "Enters from anywhere other than your hand" (The Lost and the Damned). */
       entersNotFromYourHand?: true;
+      /** "Whenever one or more lands enter … without being played" (Deep Gnome Terramancer). */
+      entersWithoutBeingPlayed?: true;
+      /** `putIntoGraveyardFromAnywhere`: the turn's first land cards into your graveyard. */
+      firstLandsThisTurn?: true;
+      /** `dealtDamage`: more than was lethal (CR 120.10); the amount is that excess. */
+      excess?: true;
       /**
        * "is put into a graveyard from the battlefield or is put into exile from the battlefield"
        * (Psychomancer), "dies or is put into exile from the battlefield" (God-Eternal Rhonas): the

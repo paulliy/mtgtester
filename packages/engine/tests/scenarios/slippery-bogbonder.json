@@ -1,0 +1,90 @@
+{
+  "schemaVersion": 1,
+  "card": "Slippery Bogbonder",
+  "supportCards": [
+    {
+      "name": "Scenario Bear",
+      "typeLine": "Creature — Bear",
+      "manaCost": "{1}",
+      "power": "2",
+      "toughness": "2"
+    },
+    {
+      "name": "Scenario Ogre",
+      "typeLine": "Creature — Ogre",
+      "manaCost": "{3}",
+      "power": "4",
+      "toughness": "4"
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "slippery-bogbonder-gathers-the-counters",
+      "title": "Slippery Bogbonder: counters on one creature",
+      "clauses": [3],
+      "instructions": [
+        "Cast Slippery Bogbonder, target Scenario Ogre and move both counters from Scenario Bear."
+      ],
+      "expectedOutcome": "Scenario Ogre has a hexproof counter and two +1/+1 counters.",
+      "seats": {
+        "P1": {
+          "hand": ["Slippery Bogbonder"],
+          "battlefield": [
+            {
+              "card": "Scenario Bear",
+              "counters": {
+                "+1/+1": 2
+              }
+            },
+            "Scenario Ogre",
+            "Forest",
+            "Forest",
+            "Forest",
+            "Forest"
+          ]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/^Cast Slippery Bogbonder/"
+        },
+        {
+          "player": "P1",
+          "choose": "/^Targets for/",
+          "targets": ["Scenario Ogre"]
+        },
+        {
+          "player": "P1",
+          "choose": "Move all 2 +1/+1 counters from Scenario Bear"
+        }
+      ],
+      "expect": [
+        {
+          "counters": {
+            "card": "Scenario Ogre",
+            "counter": "hexproof",
+            "equals": 1,
+            "player": "P1"
+          }
+        },
+        {
+          "counters": {
+            "card": "Scenario Ogre",
+            "counter": "+1/+1",
+            "equals": 2,
+            "player": "P1"
+          }
+        },
+        {
+          "counters": {
+            "card": "Scenario Bear",
+            "counter": "+1/+1",
+            "equals": 0,
+            "player": "P1"
+          }
+        }
+      ]
+    }
+  ]
+}

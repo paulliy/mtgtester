@@ -350,7 +350,7 @@ export function* castCardCopies(
   player: EnginePlayerState,
   effect: Extract<Effect, { op: 'castCardCopies' }>,
   targets: readonly (ObjectId | null)[],
-): GameGen<void> {
+): GameGen<boolean> {
   const originals = yield* cardsToCopy(ctx, source, player, effect, targets);
   const exiled = (yield* moveObjects(ctx, originals, { zone: 'exile' })).filter(
     (card): card is EngineCardObject => card?.zone === 'exile',
@@ -361,37 +361,77 @@ export function* castCardCopies(
       copyCardInExile(ctx, player.id, card, printed),
     );
   });
+  return yield* castCopies(
+    ctx,
+    source,
+    player,
+    copies,
+    effect.mandatory === true,
+    effect.payingMana,
+  );
+}
+
+/** Copy each of these exiled cards, then cast any number of the copies (Arcane Bombardment). */
+export function* castExiledCopies(
+  ctx: GameContext,
+  source: EffectSource,
+  player: EnginePlayerState,
+  cards: readonly EngineCardObject[],
+): GameGen<void> {
+  yield* castCopies(
+    ctx,
+    source,
+    player,
+    cards.map((card) =>
+      copyCardInExile(ctx, player.id, card, getDefByOracleId(ctx, card.oracleId, card.name)),
+    ),
+    false,
+  );
+}
+
+/** Offer the copies one after another; whether any was cast. */
+function* castCopies(
+  ctx: GameContext,
+  source: EffectSource,
+  player: EnginePlayerState,
+  copies: readonly EngineCardObject[],
+  mandatory: boolean,
+  payingMana?: true,
+): GameGen<boolean> {
+  let cast = false;
+  const paid = payingMana === true ? ('itsManaCost' as const) : undefined;
+  const how = payingMana === true ? 'by paying its mana cost' : 'without paying its mana cost';
   for (;;) {
     // Copies of one card are alike, so offer only the first of them.
     const eligible = copies.filter(
       (card, index) =>
         ctx.state.exile.includes(card) &&
-        freeCardIsCastable(ctx, card, player.id) &&
+        freeCardIsCastable(ctx, card, player.id, Infinity, 0, undefined, paid) &&
         !copies
           .slice(0, index)
           .some((other) => other.oracleId === card.oracleId && ctx.state.exile.includes(other)),
     );
-    if (eligible.length === 0) return;
+    if (eligible.length === 0) return cast;
     const chosen = yield* chooseCard(ctx, {
       player: player.id,
-      prompt:
-        effect.mandatory === true
-          ? `${source.name}: choose the next copy to cast without paying its mana cost.`
-          : `${source.name}: you may cast the copy without paying its mana cost.`,
+      prompt: mandatory
+        ? `${source.name}: choose the next copy to cast ${how}.`
+        : `${source.name}: you may cast the copy ${how}.`,
       cards: eligible,
       type: 'castFree',
-      verb: 'Cast for free',
-      describe: (card) => `Cast the copy of ${card.name} without paying its mana cost`,
-      ...(effect.mandatory === true
+      verb: payingMana === true ? 'Cast' : 'Cast for free',
+      describe: (card) => `Cast the copy of ${card.name} ${how}`,
+      ...(mandatory
         ? {}
         : {
             decline: { type: 'stopCasting', description: 'Cast no more copies', verb: 'Done' },
           }),
     });
-    if (chosen === null) return;
-    yield* resolveFreeCard(ctx, chosen, player.id);
+    if (chosen === null) return cast;
+    yield* resolveFreeCard(ctx, chosen, player.id, Infinity, 0, undefined, undefined, paid);
     // A cast that couldn't be completed leaves its copy in exile: don't offer it forever.
-    if (ctx.state.exile.includes(chosen)) return;
+    if (ctx.state.exile.includes(chosen)) return cast;
+    cast = true;
   }
 }
 

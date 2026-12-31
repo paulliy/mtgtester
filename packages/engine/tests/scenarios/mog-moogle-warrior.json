@@ -1,0 +1,76 @@
+{
+  "schemaVersion": 1,
+  "card": "Mog, Moogle Warrior",
+  "supportCards": [
+    {
+      "name": "Scenario Bear",
+      "typeLine": "Creature — Bear",
+      "manaCost": "{1}",
+      "power": "2",
+      "toughness": "2"
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "mog-moogle-warrior-a-dance-of-discards",
+      "title": "Mog, Moogle Warrior: discards at the end step",
+      "clauses": [2],
+      "instructions": ["At your end step, discard Scenario Bear."],
+      "expectedOutcome": "P1 draws Island and creates a 1/2 Moogle with lifelink. Mog gets no counter.",
+      "continue": {
+        "throughCombat": true,
+        "toPostcombatMain": true,
+        "toEndStep": true
+      },
+      "seats": {
+        "P1": {
+          "hand": ["Scenario Bear"],
+          "battlefield": ["Mog, Moogle Warrior"],
+          "libraryTop": ["Island"]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "Declare attackers",
+          "targets": ["__no_attack__"]
+        },
+        {
+          "player": "P1",
+          "choose": "/Scenario Bear/"
+        }
+      ],
+      "expect": [
+        {
+          "zone": {
+            "player": "P1",
+            "zone": "graveyard",
+            "has": ["Scenario Bear"]
+          }
+        },
+        {
+          "zone": {
+            "player": "P1",
+            "zone": "hand",
+            "has": ["Island"]
+          }
+        },
+        {
+          "zone": {
+            "player": "P1",
+            "zone": "battlefield",
+            "has": ["Moogle"]
+          }
+        },
+        {
+          "stats": {
+            "card": "Mog, Moogle Warrior",
+            "power": 1,
+            "toughness": 2,
+            "player": "P1"
+          }
+        }
+      ]
+    }
+  ]
+}

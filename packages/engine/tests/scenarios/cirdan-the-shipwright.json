@@ -1,0 +1,84 @@
+{
+  "schemaVersion": 1,
+  "card": "Círdan the Shipwright",
+  "supportCards": [
+    {
+      "name": "Scenario Ogre",
+      "typeLine": "Creature — Ogre",
+      "manaCost": "{3}",
+      "power": "4",
+      "toughness": "4"
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "cirdan-the-shipwright-a-secret-vote",
+      "title": "Círdan the Shipwright: votes for players",
+      "clauses": [2],
+      "instructions": [
+        "Attack P2. Everyone votes for P1, and P2 puts Scenario Ogre onto the battlefield."
+      ],
+      "expectedOutcome": "P1 draws four cards. P2 got no votes and puts Scenario Ogre onto the battlefield.",
+      "continue": {
+        "throughCombat": true
+      },
+      "seats": {
+        "P1": {
+          "battlefield": ["Círdan the Shipwright"],
+          "libraryTop": ["Island", "Island", "Island", "Island"]
+        },
+        "P2": {
+          "hand": ["Scenario Ogre"]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "Declare attackers",
+          "targets": ["P2"]
+        },
+        {
+          "player": "P1",
+          "choose": "/P1/"
+        },
+        {
+          "player": "P2",
+          "choose": "/P1/"
+        },
+        {
+          "player": "P3",
+          "choose": "/P1/"
+        },
+        {
+          "player": "P4",
+          "choose": "/P1/"
+        },
+        {
+          "player": "P2",
+          "choose": "/Scenario Ogre/"
+        },
+        {
+          "player": "P2",
+          "choose": "Declare blockers",
+          "targets": ["__no_block__"]
+        }
+      ],
+      "expect": [
+        {
+          "zone": {
+            "player": "P1",
+            "zone": "hand",
+            "has": ["Island", "Island", "Island", "Island"]
+          }
+        },
+        {
+          "zone": {
+            "player": "P2",
+            "zone": "battlefield",
+            "has": ["Scenario Ogre"]
+          }
+        }
+      ]
+    }
+  ]
+}

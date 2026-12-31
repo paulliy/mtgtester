@@ -1,0 +1,74 @@
+{
+  "schemaVersion": 1,
+  "card": "Argentum Masticore",
+  "supportCards": [
+    {
+      "name": "Scenario Ogre",
+      "typeLine": "Creature — Ogre",
+      "manaCost": "{3}",
+      "power": "4",
+      "toughness": "4"
+    },
+    {
+      "name": "Scenario Epic",
+      "typeLine": "Sorcery",
+      "manaCost": "{5}",
+      "oracleText": "You gain 5 life."
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "argentum-masticore-feeds-on-a-card",
+      "title": "Argentum Masticore: a discard destroys a permanent",
+      "clauses": [2],
+      "instructions": [
+        "In your upkeep, discard Scenario Epic, mana value 5, and target P2's Scenario Ogre."
+      ],
+      "expectedOutcome": "Scenario Ogre, mana value 3, is destroyed and Argentum Masticore stays.",
+      "turn": {
+        "player": "P4"
+      },
+      "continue": {
+        "throughPrecombatMains": 1
+      },
+      "seats": {
+        "P1": {
+          "hand": ["Scenario Epic"],
+          "battlefield": ["Argentum Masticore"]
+        },
+        "P2": {
+          "battlefield": ["Scenario Ogre"]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/Scenario Epic/"
+        }
+      ],
+      "expect": [
+        {
+          "zone": {
+            "player": "P2",
+            "zone": "graveyard",
+            "has": ["Scenario Ogre"]
+          }
+        },
+        {
+          "zone": {
+            "player": "P1",
+            "zone": "graveyard",
+            "has": ["Scenario Epic"]
+          }
+        },
+        {
+          "zone": {
+            "player": "P1",
+            "zone": "battlefield",
+            "has": ["Argentum Masticore"]
+          }
+        }
+      ]
+    }
+  ]
+}

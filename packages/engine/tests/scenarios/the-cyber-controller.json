@@ -1,0 +1,66 @@
+{
+  "schemaVersion": 1,
+  "card": "The Cyber-Controller",
+  "supportCards": [
+    {
+      "name": "Scenario Ogre",
+      "typeLine": "Creature — Ogre",
+      "manaCost": "{3}",
+      "power": "4",
+      "toughness": "4"
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "the-cyber-controller-builds-an-army",
+      "title": "The Cyber-Controller: milled creatures become Cybermen",
+      "clauses": [1, 2],
+      "instructions": ["Cast The Cyber-Controller with X = 1. P2 mills Scenario Ogre."],
+      "expectedOutcome": "Scenario Ogre enters face down under P1's control as a 3/3 Cyberman.",
+      "seats": {
+        "P1": {
+          "hand": ["The Cyber-Controller"],
+          "battlefield": ["Island", "Island", "Island", "Swamp"]
+        },
+        "P2": {
+          "libraryTop": ["Scenario Ogre"]
+        },
+        "P3": {
+          "libraryTop": ["Island"]
+        },
+        "P4": {
+          "libraryTop": ["Island"]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/^Cast The Cyber-Controller.*X=1/"
+        }
+      ],
+      "expect": [
+        {
+          "zone": {
+            "player": "P2",
+            "zone": "graveyard",
+            "lacks": ["Scenario Ogre"]
+          }
+        },
+        {
+          "zone": {
+            "player": "P3",
+            "zone": "graveyard",
+            "has": ["Island"]
+          }
+        },
+        {
+          "zone": {
+            "player": "P1",
+            "zone": "battlefield",
+            "has": ["The Cyber-Controller"]
+          }
+        }
+      ]
+    }
+  ]
+}

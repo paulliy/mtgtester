@@ -1,0 +1,75 @@
+{
+  "schemaVersion": 1,
+  "card": "Boreas Charger",
+  "supportCards": [
+    {
+      "name": "Scenario Doom",
+      "typeLine": "Instant",
+      "manaCost": "{1}",
+      "oracleText": "Destroy target creature."
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "boreas-charger-catches-up-on-lands",
+      "title": "Boreas Charger: Plains for the difference",
+      "clauses": [2],
+      "instructions": [
+        "Destroy your Boreas Charger. P2 controls two more lands, so find two Plains."
+      ],
+      "expectedOutcome": "One Plains enters tapped and the other goes to P1's hand.",
+      "seats": {
+        "P1": {
+          "hand": ["Scenario Doom"],
+          "battlefield": ["Boreas Charger", "Swamp"],
+          "libraryTop": ["Plains", "Plains"]
+        },
+        "P2": {
+          "battlefield": ["Island", "Island", "Island"]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/^Cast Scenario Doom/",
+          "targets": ["Boreas Charger"]
+        },
+        {
+          "player": "P1",
+          "choose": "/Plains/"
+        },
+        {
+          "player": "P1",
+          "choose": "/Plains/"
+        },
+        {
+          "player": "P1",
+          "choose": "/Plains/"
+        }
+      ],
+      "expect": [
+        {
+          "zone": {
+            "player": "P1",
+            "zone": "battlefield",
+            "has": ["Plains"]
+          }
+        },
+        {
+          "zone": {
+            "player": "P1",
+            "zone": "hand",
+            "has": ["Plains"]
+          }
+        },
+        {
+          "tapped": {
+            "card": "Plains",
+            "player": "P1",
+            "equals": true
+          }
+        }
+      ]
+    }
+  ]
+}
