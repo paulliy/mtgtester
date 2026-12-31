@@ -1,0 +1,46 @@
+{
+  "schemaVersion": 1,
+  "card": "Sage of the Skies",
+  "supportCards": [
+    {
+      "name": "Scenario Salve",
+      "typeLine": "Sorcery",
+      "manaCost": "{1}",
+      "oracleText": "You gain 3 life."
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "sage-of-the-skies-the-second-spell-brings-two",
+      "title": "Sage of the Skies: another spell this turn",
+      "clauses": [1],
+      "instructions": ["Cast Scenario Salve, then Sage of the Skies."],
+      "expectedOutcome": "P1 has Sage of the Skies and a token copy of it.",
+      "seats": {
+        "P1": {
+          "hand": ["Sage of the Skies", "Scenario Salve"],
+          "battlefield": ["Mountain", "Mountain", "Plains", "Mountain"]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/^Cast Scenario Salve/"
+        },
+        {
+          "player": "P1",
+          "choose": "/^Cast Sage of the Skies/"
+        }
+      ],
+      "expect": [
+        {
+          "zone": {
+            "player": "P1",
+            "zone": "battlefield",
+            "has": ["Sage of the Skies", "Sage of the Skies"]
+          }
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,54 @@
+{
+  "schemaVersion": 1,
+  "card": "Faramir, Prince of Ithilien",
+  "supportCards": [],
+  "scenarios": [
+    {
+      "id": "faramir-prince-of-ithilien-a-quiet-neighbour",
+      "title": "Faramir, Prince of Ithilien: a peaceful opponent",
+      "clauses": [1],
+      "instructions": ["Choose P2 at your end step. P2 doesn't attack you."],
+      "expectedOutcome": "P1 draws Island at P2's end step.",
+      "continue": {
+        "throughNextTurn": true,
+        "throughCombat": true,
+        "toPostcombatMain": true,
+        "toEndStep": true
+      },
+      "end": "gameOver",
+      "seats": {
+        "P1": {
+          "libraryTop": ["Island"],
+          "battlefield": ["Faramir, Prince of Ithilien"]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "Declare attackers",
+          "targets": ["__no_attack__"]
+        },
+        {
+          "player": "P1",
+          "choose": "/P2/"
+        }
+      ],
+      "expect": [
+        {
+          "zone": {
+            "player": "P1",
+            "zone": "hand",
+            "has": ["Island"]
+          }
+        },
+        {
+          "zone": {
+            "player": "P1",
+            "zone": "battlefield",
+            "has": []
+          }
+        }
+      ]
+    }
+  ]
+}

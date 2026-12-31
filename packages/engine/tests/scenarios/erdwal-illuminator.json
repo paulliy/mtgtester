@@ -1,0 +1,46 @@
+{
+  "schemaVersion": 1,
+  "card": "Erdwal Illuminator",
+  "supportCards": [
+    {
+      "name": "Scenario Sleuth",
+      "typeLine": "Sorcery",
+      "manaCost": "{1}",
+      "oracleText": "Investigate."
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "erdwal-illuminator-an-additional-clue",
+      "title": "Erdwal Illuminator: the first time this turn",
+      "clauses": [2],
+      "instructions": ["Cast Scenario Sleuth twice."],
+      "expectedOutcome": "The first gives two Clues and the second gives one.",
+      "seats": {
+        "P1": {
+          "hand": ["Scenario Sleuth", "Scenario Sleuth"],
+          "battlefield": ["Erdwal Illuminator", "Mountain", "Mountain"]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/^Cast Scenario Sleuth/"
+        },
+        {
+          "player": "P1",
+          "choose": "/^Cast Scenario Sleuth/"
+        }
+      ],
+      "expect": [
+        {
+          "zone": {
+            "player": "P1",
+            "zone": "battlefield",
+            "has": ["Clue", "Clue", "Clue"]
+          }
+        }
+      ]
+    }
+  ]
+}

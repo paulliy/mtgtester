@@ -233,6 +233,10 @@ export type Condition =
   /** "there are four or more card types among cards exiled with this creature" (Keen-Eyed Curator). */
   | { kind: 'cardTypesExiledWithSourceAtLeast'; n: number }
   | { kind: 'hadToAttackThisCombat' }
+  /** "if Tolsimir attacked this combat": declared as an attacker, even if removed since. */
+  | { kind: 'sourceAttackedThisCombat' }
+  /** "If that player has another opponent who isn't being attacked" (Suppressor Skyguard). */
+  | { kind: 'eventPlayerSparesAnOpponent' }
   /** The object that fired this trigger had to attack (currently, because it was goaded). */
   | { kind: 'triggerObjectHadToAttackThisCombat' }
   /**
@@ -306,7 +310,8 @@ export type Condition =
   /** "if it's not that player's turn" (Price of Glory), negated: the event player's own turn. */
   | { kind: 'eventPlayersTurn' }
   /** "That player attacked you during their last turn" (O-Kagachi). */
-  | { kind: 'eventPlayerAttackedYouLastTurn' }
+  /** `thisTurn` (Faramir): during the turn that player is taking instead. */
+  | { kind: 'eventPlayerAttackedYouLastTurn'; thisTurn?: true }
   /** This turn's first attack of yours with that much power (Desert Were-Worm). */
   | { kind: 'justAttackedWithTotalPower'; atLeast: number }
   /** "If it's the first combat phase of the turn" (Genji Glove). */
@@ -608,6 +613,8 @@ export function isChoiceCondition(condition: Condition): boolean {
     case 'exiledWithSourceAtLeast':
     case 'cardTypesExiledWithSourceAtLeast':
     case 'hadToAttackThisCombat':
+    case 'sourceAttackedThisCombat':
+    case 'eventPlayerSparesAnOpponent':
     case 'triggerObjectHadToAttackThisCombat':
     case 'triggerObjectMatches':
     case 'costObjectMatches':
@@ -844,7 +851,10 @@ export function evaluateCondition(
       const attacks =
         them === undefined ? undefined : ctx.state.attackedOnOwnTurns?.[them as PlayerId];
       // During that player's own turn, their last one is the turn before it.
-      const last = ctx.state.currentTurnPlayer === them ? attacks?.before : attacks?.latest;
+      const last =
+        condition.thisTurn !== true && ctx.state.currentTurnPlayer === them
+          ? attacks?.before
+          : attacks?.latest;
       return last?.includes(source.controllerId) === true;
     }
     case 'justAttackedWithTotalPower': {
@@ -1048,6 +1058,25 @@ export function evaluateCondition(
       if (source?.cardId === undefined) return false;
       const perm = sourceState();
       return perm?.hadToAttackThisCombat === true;
+    }
+    case 'eventPlayerSparesAnOpponent':
+      return ctx.state.players.some(
+        (player) =>
+          !player.hasLost &&
+          player.id !== source.controllerId &&
+          player.id !== source.eventPlayerId &&
+          !ctx.state.battlefield.some(
+            // Attacking a planeswalker isn't attacking its controller (CR 506.2).
+            (perm) => perm.attacking === player.id && perm.attackingPlaneswalker === null,
+          ),
+      );
+    case 'sourceAttackedThisCombat': {
+      const declared = ctx.state.declaredAttackers;
+      return (
+        declared !== undefined &&
+        declared.combatId === ctx.state.currentCombatId &&
+        declared.attackerIds.some((id) => id === source.objectId)
+      );
     }
     case 'triggerObjectHadToAttackThisCombat': {
       if (source.triggerObjectCardId === undefined) return false;

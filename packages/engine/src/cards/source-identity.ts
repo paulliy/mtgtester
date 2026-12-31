@@ -47,6 +47,8 @@ export interface ObjectFacts extends SourceCastState {
   manaValue: number;
   counters: Record<string, number>;
   tapped: boolean;
+  /** The damage it was dealt during the turn these facts are from (Tangled Colony). */
+  damageTaken?: number;
   /** Every type of mana it could produce, noted only for a waiting ability that asks (Mana Web). */
   producibleMana?: string[];
   loseAbilities?: boolean;
@@ -280,6 +282,9 @@ export function captureObjectFacts(ctx: GameContext, permanent: EnginePermanent)
     manaValue: candidate.manaValue ?? 0,
     counters,
     tapped: permanent.tapped,
+    ...(permanent.dealtDamageTurn === ctx.state.turnNumber && permanent.damageTaken !== undefined
+      ? { damageTaken: permanent.damageTaken }
+      : {}),
     loseAbilities: chars.loseAbilities,
     hadToAttackThisCombat: permanent.hadToAttackThisCombat === true,
     ...(lastAttackingDefendingPlayerId === undefined ? {} : { lastAttackingDefendingPlayerId }),

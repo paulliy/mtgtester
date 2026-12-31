@@ -605,14 +605,20 @@ export function* resolveTriggerGambit(
         type: 'pickCard',
         verb: 'Choose',
       });
-      if (card === null) return;
-      const guess = yield* ask(
-        guesser.id,
-        `${source.name}: is the mana value of the card ${player.id} chose greater than ${effect.over}?`,
-        [`Greater than ${effect.over}`, `${effect.over} or less`],
-      );
-      if ((guess === 0) !== manaValueOf(ctx, card) > effect.over)
-        yield* mayCastFree(ctx, source, player, card);
+      const over = typeof effect.over === 'number' ? effect.over : tools.amount(effect.over);
+      let cast = false;
+      if (card !== null) {
+        const guess = yield* ask(
+          guesser.id,
+          `${source.name}: is the mana value of the card ${player.id} chose greater than ${over}?`,
+          [`Greater than ${over}`, `${over} or less`],
+        );
+        if ((guess === 0) !== manaValueOf(ctx, card) > over) {
+          yield* mayCastFree(ctx, source, player, card);
+          cast = !player.hand.includes(card);
+        }
+      }
+      if (!cast) yield* tools.run(effect.ifNotCast ?? []);
       return;
     }
     case 'guessTopKind': {

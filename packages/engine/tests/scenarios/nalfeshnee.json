@@ -1,0 +1,79 @@
+{
+  "schemaVersion": 1,
+  "card": "Nalfeshnee",
+  "supportCards": [
+    {
+      "name": "Scenario Impulse",
+      "typeLine": "Sorcery",
+      "manaCost": "{1}",
+      "oracleText": "Exile the top card of your library. You may play it this turn."
+    },
+    {
+      "name": "Scenario Ogre",
+      "typeLine": "Creature — Ogre",
+      "manaCost": "{3}",
+      "power": "4",
+      "toughness": "4"
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "nalfeshnee-a-twin-from-exile",
+      "title": "Nalfeshnee: a creature spell from exile",
+      "clauses": [2],
+      "instructions": [
+        "Exile Scenario Ogre from the top of your library and cast it. The copy attacks P2."
+      ],
+      "expectedOutcome": "P2 loses 4 life, and the copy is sacrificed at the end step.",
+      "continue": {
+        "throughCombat": true,
+        "toPostcombatMain": true,
+        "toEndStep": true
+      },
+      "seats": {
+        "P1": {
+          "hand": ["Scenario Impulse"],
+          "battlefield": ["Nalfeshnee", "Mountain", "Mountain", "Mountain", "Mountain"],
+          "libraryTop": ["Scenario Ogre"]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/^Cast Scenario Impulse/"
+        },
+        {
+          "player": "P1",
+          "choose": "/^Cast Scenario Ogre/"
+        },
+        {
+          "player": "P1",
+          "choose": "Declare attackers",
+          "targets": ["__no_attack__", "P2"]
+        }
+      ],
+      "expect": [
+        {
+          "life": {
+            "player": "P2",
+            "equals": 36
+          }
+        },
+        {
+          "zone": {
+            "player": "P1",
+            "zone": "battlefield",
+            "has": ["Scenario Ogre"]
+          }
+        },
+        {
+          "zone": {
+            "player": "P1",
+            "zone": "battlefield",
+            "has": []
+          }
+        }
+      ]
+    }
+  ]
+}

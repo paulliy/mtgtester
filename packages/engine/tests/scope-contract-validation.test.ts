@@ -114,6 +114,7 @@ describe('scope contracts (ADR 0034 decision 2)', () => {
       'snowManaSpent',
       'colorsOfManaSpent',
       'blackManaSpent',
+      'redManaSpent',
       'desertManaSpent',
       'artifactManaSpent',
       'treasureManaSpent',

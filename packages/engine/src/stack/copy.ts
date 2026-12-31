@@ -13,8 +13,14 @@ import { getDefByOracleId, keptCastChoices, spellDefinitionOf } from '../state/q
  */
 export function applyCopyException(
   copy: EngineStackObject,
-  exception: { exceptNonLegendary?: true; setColors?: Color[]; copyAlso?: CopyAdditions },
+  exception: {
+    exceptNonLegendary?: true;
+    setColors?: Color[];
+    copyAlso?: CopyAdditions;
+    fleeting?: 'endStep' | 'yourEndStep';
+  },
 ): void {
+  if (exception.fleeting !== undefined) copy.fleeting = exception.fleeting;
   const { spellDefinition: definition } = copy;
   if (definition === undefined) return;
   if (exception.exceptNonLegendary === true)
@@ -67,6 +73,7 @@ function copiedPaymentFacts(
       colorsOfManaSpent: 0,
       ...(scope.manaColorsSpent === undefined ? {} : { manaColorsSpent: [] }),
       blackManaSpent: 0,
+      redManaSpent: 0,
       desertManaSpent: 0,
     },
   };
@@ -145,6 +152,7 @@ export function queueSpellCopy(
   // (CR 707.2). A spell that says so itself carries it on its ability, which the copy keeps.
   delete copy.cantBeCountered;
   delete copy.grantHasteOnResolution;
+  delete copy.fleeting;
   delete copy.hasteTimestamp;
   ctx.state.stack.push(copy);
   return copy;

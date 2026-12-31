@@ -1,0 +1,70 @@
+{
+  "schemaVersion": 1,
+  "card": "Scorn-Blade Berserker",
+  "supportCards": [
+    {
+      "name": "Scenario Bear",
+      "typeLine": "Creature — Bear",
+      "manaCost": "{1}",
+      "power": "2",
+      "toughness": "2"
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "scorn-blade-berserker-lends-its-blade",
+      "title": "Scorn-Blade Berserker: another creature",
+      "clauses": [1, 2],
+      "instructions": [
+        "Put the counter on Scenario Bear, then activate the ability Scenario Bear gained."
+      ],
+      "expectedOutcome": "Scenario Bear is sacrificed and P1 draws Island. Scorn-Blade Berserker stays.",
+      "seats": {
+        "P1": {
+          "battlefield": ["Swamp", "Scenario Bear", "Mountain"],
+          "libraryTop": ["Island"],
+          "hand": ["Scorn-Blade Berserker"]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/^Cast Scorn-Blade Berserker/"
+        },
+        {
+          "player": "P1",
+          "choose": "/^Targets for/",
+          "targets": ["Scenario Bear"]
+        },
+        {
+          "player": "P1",
+          "choose": "/Scenario Bear.*[Dd]raw/"
+        }
+      ],
+      "expect": [
+        {
+          "zone": {
+            "player": "P1",
+            "zone": "graveyard",
+            "has": ["Scenario Bear"]
+          }
+        },
+        {
+          "zone": {
+            "player": "P1",
+            "zone": "hand",
+            "has": ["Island"]
+          }
+        },
+        {
+          "stats": {
+            "card": "Scorn-Blade Berserker",
+            "power": 0,
+            "toughness": 1,
+            "player": "P1"
+          }
+        }
+      ]
+    }
+  ]
+}

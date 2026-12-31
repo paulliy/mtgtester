@@ -37,6 +37,11 @@ import { readTokenAbility } from './token-abilities';
 import { DEED_BODIES } from './trigger-deeds';
 import { GAMBIT_BODIES } from './trigger-gambits';
 import { CREATURE_ACT_BODIES } from './creature-acts';
+import { CREATURE_FEAT_BODIES } from './creature-feats';
+import { CODA_BODIES } from './coda-acts';
+import { CURTAIN_BODIES } from './curtain-acts';
+import { FINALE_BODIES } from './finale-acts';
+import { EPILOGUE_BODIES } from './epilogue-acts';
 import { MOVE_BODIES } from './trigger-moves';
 import { NAMED_BODIES, parseNamedAbilityCondition } from './named-abilities';
 import { FEAT_BODIES } from './trigger-feats';
@@ -347,6 +352,11 @@ export function parseTriggerFormBody(
     ...GAMBIT_BODIES,
     ...MOVE_BODIES,
     ...CREATURE_ACT_BODIES,
+    ...CREATURE_FEAT_BODIES,
+    ...EPILOGUE_BODIES,
+    ...FINALE_BODIES,
+    ...CODA_BODIES,
+    ...CURTAIN_BODIES,
     ...NAMED_BODIES,
     ...LAST_BODIES,
     ...FINAL_BODIES,

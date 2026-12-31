@@ -53,6 +53,7 @@ import {
 } from '../../packages/server/src/cards/primitive-backlog';
 import { runPrettier } from '../cards/prettier';
 import {
+  calibrationTarget,
   loadCalibrationSet,
   pickCases,
   scoreCalibration,
@@ -191,10 +192,15 @@ function loadTargets(trial: string): Map<string, CompileTarget> {
   const calibration = [...loadState(trial).values()].filter(
     (state) => state.calibration !== undefined,
   );
-  for (const row of [...rows, ...calibration]) {
+  for (const row of rows) {
     const pinned = byName.get(row.name);
     const target = pinned === undefined ? null : compileTarget(pinned);
     if (target !== null) out.set(row.name, target);
+  }
+  for (const state of calibration) {
+    const pinned = byName.get(state.name);
+    const target = pinned === undefined ? null : calibrationTarget(pinned, calibrationCase(state));
+    if (target !== null) out.set(state.name, target);
   }
   return out;
 }
@@ -225,7 +231,7 @@ function calibrate(trial: string, count: number): void {
   const cases = pickCases(
     loadCalibrationSet().filter((item) => {
       const row = byName.get(item.name);
-      return row !== undefined && compileTarget(row) !== null;
+      return row !== undefined && calibrationTarget(row, item) !== null;
     }),
     trial.replace(/\/+$/, '').split('/').at(-1)!,
     count,
@@ -234,7 +240,7 @@ function calibrate(trial: string, count: number): void {
   write(p.prefix('back'), BACK_PREFIX);
   write(p.prefix('judge'), JUDGE_PREFIX);
   for (const item of cases) {
-    const target = compileTarget(byName.get(item.name)!)!;
+    const target = calibrationTarget(byName.get(item.name)!, item)!;
     states.set(item.name, {
       name: item.name,
       rank: target.rank,

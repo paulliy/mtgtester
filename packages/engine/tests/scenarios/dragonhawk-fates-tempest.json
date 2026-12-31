@@ -1,0 +1,80 @@
+{
+  "schemaVersion": 1,
+  "card": "Dragonhawk, Fate's Tempest",
+  "supportCards": [
+    {
+      "name": "Scenario Ogre",
+      "typeLine": "Creature — Ogre",
+      "manaCost": "{3}",
+      "power": "4",
+      "toughness": "4"
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "dragonhawk-fates-tempest-burns-what-was-left",
+      "title": "Dragonhawk, Fate's Tempest: two powerful creatures",
+      "clauses": [2],
+      "instructions": [
+        "Attack P2 and exile Island and Swamp. Play Island, and leave Swamp in exile."
+      ],
+      "expectedOutcome": "At the end step, each opponent is dealt 2 damage.",
+      "continue": {
+        "throughCombat": true,
+        "toPostcombatMain": true,
+        "toEndStep": true
+      },
+      "seats": {
+        "P1": {
+          "battlefield": ["Dragonhawk, Fate's Tempest", "Scenario Ogre"],
+          "libraryTop": ["Island", "Swamp"]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "Declare attackers",
+          "targets": ["P2", "__no_attack__"]
+        },
+        {
+          "player": "P1",
+          "choose": "/^Play Island/"
+        }
+      ],
+      "expect": [
+        {
+          "life": {
+            "player": "P2",
+            "equals": 33
+          }
+        },
+        {
+          "life": {
+            "player": "P3",
+            "equals": 38
+          }
+        },
+        {
+          "life": {
+            "player": "P4",
+            "equals": 38
+          }
+        },
+        {
+          "zone": {
+            "player": "P1",
+            "zone": "battlefield",
+            "has": ["Island"]
+          }
+        },
+        {
+          "zone": {
+            "player": "P1",
+            "zone": "exile",
+            "has": ["Swamp"]
+          }
+        }
+      ]
+    }
+  ]
+}

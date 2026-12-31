@@ -43,6 +43,10 @@ import { parseLooseHead } from './loose-ends';
 import { parseLastHead } from './last-acts';
 import { parseEnchantedPlayerMill, parseRelicHead } from './relic-triggers';
 import { parseCreatureActHead } from './creature-acts';
+import { parseCreatureFeatHead } from './creature-feats';
+import { parseCurtainHead } from './curtain-acts';
+import { parseFinaleHead } from './finale-acts';
+import { parseEpilogueHead } from './epilogue-acts';
 import { parseTriggerMoveHead } from './trigger-moves';
 import { parseTriggerFeatHead } from './trigger-feats';
 import { parseTriggerRiteHead } from './trigger-rites';
@@ -1163,7 +1167,13 @@ export function parseTriggerHead(
   if (attackers !== null)
     return { implicitCondition: undefined, eventCondition: undefined, ...attackers };
   // Whole phrases, some of which an event with an unread condition would match first.
-  const move = parseTriggerMoveHead(line) ?? parseCreatureActHead(line);
+  const move =
+    parseTriggerMoveHead(line) ??
+    parseCreatureActHead(line) ??
+    parseCreatureFeatHead(line) ??
+    parseEpilogueHead(line) ??
+    parseFinaleHead(line) ??
+    parseCurtainHead(line);
   if (move !== null) return { implicitCondition: undefined, eventCondition: undefined, ...move };
   const result = parseTriggerHeadUntraced(...args);
   if (result !== null) return result;

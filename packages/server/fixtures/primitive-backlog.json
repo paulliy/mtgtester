@@ -7,7 +7,7 @@
     "docs/reviews/card-compiler-trial-01",
     "docs/reviews/card-compiler-trial-02"
   ],
-  "multiFeatureCards": 1,
+  "multiFeatureCards": 0,
   "clearedFeatures": [
     "Ability and spell copying with source filters",
     "Ability cost forms",
@@ -16,9 +16,11 @@
     "Another player's optional choice on resolution",
     "Blocker restriction by creature selector",
     "Cast a card from other zones with a rider",
+    "Conditional spell cost modification",
     "Conditions on the triggering object or event player",
     "Count of distinct names/powers",
     "Count of objects affected by the previous effect",
+    "Counters read from events and other permanents",
     "Counterspell riders",
     "Cross-player hand and graveyard comparison values",
     "Damage prevention variants",
@@ -36,6 +38,7 @@
     "Incubate",
     "Mana production variants",
     "Mana spend restrictions by spell/cost predicate",
+    "Modern keyword actions (venture, ring tempts, suspect, crime)",
     "Per-player scope and chooser on effects",
     "Protection from creature types and players",
     "Put onto battlefield tapped and attacking or attached",
@@ -49,102 +52,13 @@
     "Temporary or permanent characteristic-setting effects",
     "Token creation replacement generalization",
     "Trigger events and filters that do not exist yet",
+    "Turn-history conditions",
     "Unless-you-do non-mana payments",
     "Variable-count target slots and chosen-count value",
     "Voting generalization",
     "Win/lose-game effects and static"
   ],
-  "features": [
-    {
-      "rank": 1,
-      "feature": "Turn-history conditions",
-      "description": "Add conditions for this-turn history: attacked, descended, any player (incl. you) lost N life, nonland permanent left battlefield / spell warped, Pirates dealt combat damage, creatures died under your control.",
-      "cards": 2,
-      "weightedCards": 2,
-      "weightedDecks": 27949,
-      "slotShare": 0.00003324,
-      "xmageKnown": 1,
-      "members": [
-        {
-          "name": "Admiral Beckett Brass",
-          "rank": 7181,
-          "decks": 20226,
-          "xmageBucket": "xmage-custom-classes",
-          "trial": "docs/reviews/card-compiler-trial-02",
-          "reason": "The target's controller is restricted to a player dealt combat damage by three or more Pirates this turn, and no damage-history condition counts Pirates."
-        },
-        {
-          "name": "Tragic Trajectory",
-          "rank": 12808,
-          "decks": 7723,
-          "xmageBucket": "xmage-known-classes",
-          "trial": "docs/reviews/card-compiler-trial-02",
-          "reason": "No condition checks whether a nonland permanent left the battlefield this turn or whether a spell was warped this turn."
-        }
-      ]
-    },
-    {
-      "rank": 2,
-      "feature": "Conditional spell cost modification",
-      "description": "Extend costReduction/tax with conditions: spell cast from graveyard, target is tapped, spells targeting this creature, spells the drawing player casts.",
-      "cards": 1,
-      "weightedCards": 0.5,
-      "weightedDecks": 8688,
-      "slotShare": 0.00001033,
-      "xmageKnown": 0,
-      "members": [
-        {
-          "name": "Commander Liara Portyr",
-          "rank": 7968,
-          "decks": 17375,
-          "weight": 0.5,
-          "xmageBucket": "xmage-custom-classes",
-          "trial": "docs/reviews/card-compiler-trial-01",
-          "reason": "The reduction is X = the number of players being attacked, which no Value expresses, and the reduction applies only to spells cast from exile this turn, which costReduction cannot restrict by zone."
-        }
-      ]
-    },
-    {
-      "rank": 3,
-      "feature": "Modern keyword actions (venture, ring tempts, suspect, crime)",
-      "description": "Add venture, the Ring tempts you, suspect state and commit-a-crime trigger.",
-      "cards": 1,
-      "weightedCards": 1,
-      "weightedDecks": 8569,
-      "slotShare": 0.00001019,
-      "xmageKnown": 0,
-      "members": [
-        {
-          "name": "Agrus Kos, Spirit of Justice",
-          "rank": 12145,
-          "decks": 8569,
-          "xmageBucket": "xmage-custom-classes",
-          "trial": "docs/reviews/card-compiler-trial-02",
-          "reason": "The schema has no suspected or suspect state, so 'If it's suspected, exile it. Otherwise, suspect it' cannot be said."
-        }
-      ]
-    },
-    {
-      "rank": 4,
-      "feature": "Counters read from events and other permanents",
-      "description": "Add Values for number/kind of counters placed in the triggering event and counters on another permanent (token P/T).",
-      "cards": 1,
-      "weightedCards": 1,
-      "weightedDecks": 7810,
-      "slotShare": 0.00000929,
-      "xmageKnown": 0,
-      "members": [
-        {
-          "name": "Captain Marvel, Apex Avenger",
-          "rank": 12739,
-          "decks": 7810,
-          "xmageBucket": "xmage-custom-classes",
-          "trial": "docs/reviews/card-compiler-trial-02",
-          "reason": "No value reads the number of counters placed in the triggering event, so 'the same number and kind of counters' cannot be stated."
-        }
-      ]
-    }
-  ],
+  "features": [],
   "oneOff": [
     {
       "name": "The Dominion Bracelet",
@@ -153,14 +67,6 @@
       "xmageBucket": "xmage-known-classes",
       "trial": "docs/reviews/card-compiler-trial-02",
       "reason": "No effect makes its controller control an opponent during their next turn, and the activation cost reduction by the equipped creature's power cannot be expressed."
-    },
-    {
-      "name": "Mizzix, Replica Rider",
-      "rank": 10660,
-      "decks": 10998,
-      "xmageBucket": "xmage-custom-classes",
-      "trial": "docs/reviews/card-compiler-trial-02",
-      "reason": "The copy of a permanent spell must gain haste and an end-step sacrifice, and no op grants a copied permanent spell that rider."
     }
   ],
   "ungrouped": [],
@@ -179,6 +85,14 @@
     },
     {
       "name": "Adept Watershaper",
+      "by": "modeled"
+    },
+    {
+      "name": "Admiral Beckett Brass",
+      "by": "modeled"
+    },
+    {
+      "name": "Agrus Kos, Spirit of Justice",
       "by": "modeled"
     },
     {
@@ -282,6 +196,10 @@
       "by": "modeled"
     },
     {
+      "name": "Captain Marvel, Apex Avenger",
+      "by": "modeled"
+    },
+    {
       "name": "Cataclysmic Gearhulk",
       "by": "modeled"
     },
@@ -299,6 +217,10 @@
     },
     {
       "name": "City on Fire",
+      "by": "modeled"
+    },
+    {
+      "name": "Commander Liara Portyr",
       "by": "modeled"
     },
     {
@@ -646,6 +568,10 @@
       "by": "modeled"
     },
     {
+      "name": "Mizzix, Replica Rider",
+      "by": "modeled"
+    },
+    {
       "name": "Molten Birth",
       "by": "modeled"
     },
@@ -931,6 +857,10 @@
     },
     {
       "name": "Toxin Sliver",
+      "by": "modeled"
+    },
+    {
+      "name": "Tragic Trajectory",
       "by": "modeled"
     },
     {

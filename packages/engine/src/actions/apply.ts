@@ -326,6 +326,7 @@ function* applyPriorityActionBody(
         zone: 'battlefield',
         controllerId: player.id,
         played: true,
+        ...(obj.playedTapped === true ? { entersTapped: true } : {}),
         ...(mdfc?.kind === 'mdfc' ? { face: 'back' as const } : {}),
       });
       if (gains !== undefined && played !== null && played.zone === 'battlefield')
@@ -957,8 +958,8 @@ function* applyPriorityActionBody(
       ) {
         throw new Error('illegal action: nothing to turn face up');
       }
-      yield* payManaCost(ctx, player, way.cost);
-      yield* turnPermanentFaceUp(ctx, perm, player.id, way.via === undefined);
+      yield* payManaCost(ctx, player, withX(way.cost, payload.x ?? 0));
+      yield* turnPermanentFaceUp(ctx, perm, player.id, way.via === undefined, payload.x);
       return;
     }
 

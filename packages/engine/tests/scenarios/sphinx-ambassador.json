@@ -1,0 +1,74 @@
+{
+  "schemaVersion": 1,
+  "card": "Sphinx Ambassador",
+  "supportCards": [
+    {
+      "name": "Scenario Bear",
+      "typeLine": "Creature — Bear",
+      "manaCost": "{1}",
+      "power": "2",
+      "toughness": "2"
+    },
+    {
+      "name": "Scenario Ogre",
+      "typeLine": "Creature — Ogre",
+      "manaCost": "{3}",
+      "power": "4",
+      "toughness": "4"
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "sphinx-ambassador-guessed-wrong",
+      "title": "Sphinx Ambassador: the owner names another card",
+      "clauses": [2],
+      "instructions": ["Attack P2, search for Scenario Ogre, and have P2 name Scenario Bear."],
+      "expectedOutcome": "P1 controls Scenario Ogre.",
+      "continue": {
+        "throughCombat": true
+      },
+      "seats": {
+        "P1": {
+          "battlefield": ["Sphinx Ambassador"]
+        },
+        "P2": {
+          "libraryTop": ["Scenario Ogre", "Scenario Bear"]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "Declare attackers",
+          "targets": ["P2"]
+        },
+        {
+          "player": "P1",
+          "choose": "/Scenario Ogre/"
+        },
+        {
+          "player": "P2",
+          "choose": "/Scenario Bear/"
+        },
+        {
+          "player": "P1",
+          "choose": "/^Put Scenario Ogre/"
+        }
+      ],
+      "expect": [
+        {
+          "zone": {
+            "player": "P1",
+            "zone": "battlefield",
+            "has": ["Scenario Ogre"]
+          }
+        },
+        {
+          "life": {
+            "player": "P2",
+            "equals": 35
+          }
+        }
+      ]
+    }
+  ]
+}

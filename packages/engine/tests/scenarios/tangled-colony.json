@@ -1,0 +1,50 @@
+{
+  "schemaVersion": 1,
+  "card": "Tangled Colony",
+  "supportCards": [
+    {
+      "name": "Scenario Bolt",
+      "typeLine": "Sorcery",
+      "manaCost": "{1}",
+      "oracleText": "Scenario Bolt deals 3 damage to any target."
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "tangled-colony-three-rats-for-three-damage",
+      "title": "Tangled Colony: 3 damage this turn",
+      "clauses": [2],
+      "instructions": ["Deal 3 damage to Tangled Colony with Scenario Bolt."],
+      "expectedOutcome": "P1 creates three Rats.",
+      "seats": {
+        "P1": {
+          "hand": ["Scenario Bolt"],
+          "battlefield": ["Tangled Colony", "Mountain"]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/^Cast Scenario Bolt/",
+          "targets": ["Tangled Colony"]
+        }
+      ],
+      "expect": [
+        {
+          "zone": {
+            "player": "P1",
+            "zone": "battlefield",
+            "has": ["Rat", "Rat", "Rat"]
+          }
+        },
+        {
+          "zone": {
+            "player": "P1",
+            "zone": "graveyard",
+            "has": ["Tangled Colony"]
+          }
+        }
+      ]
+    }
+  ]
+}

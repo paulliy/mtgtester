@@ -91,6 +91,52 @@ export interface CompileTarget {
   reasons: string[];
   /** The rules lines the patch must implement (the quoted bodies of `reasons`). */
   lines: string[];
+  /**
+   * Set when the lines were withheld from the interpreter, which may read them by now: the card as
+   * it is interpreted, and the lines as they stand in it.
+   */
+  withheld?: { card: OracleCard; lines: string[] };
+}
+
+const WITHHELD = '[withheld] ';
+
+/** The card a target's patch is interpreted with. */
+const interpreted = (target: CompileTarget): OracleCard => target.withheld?.card ?? target.card;
+
+/**
+ * The target a patch for `lines` was made against, whatever the interpreter reads today: those
+ * lines are marked in the text, so that it can't read them. Null when they aren't all lines of the
+ * card, or when something else about it stays unread.
+ */
+export function withheldTarget(row: PinnedRow, lines: readonly string[]): CompileTarget | null {
+  if (getOverride(row.card.oracleId as CardOverride['oracleId']) !== undefined) return null;
+  const reads = (text: string): string[] =>
+    interpretCard({ ...row.card, oracleText: text }).unmodeledReasons;
+  const printed = (row.card.oracleText ?? '').split('\n');
+  const wanted = new Set(lines);
+  const marked = printed.map((line, at) => {
+    const text = printed.map((other, i) => (i === at ? WITHHELD + other : other)).join('\n');
+    const taken = reads(text).some((reason) => {
+      const quoted = quotedLine(reason);
+      return quoted?.startsWith(WITHHELD) === true && wanted.delete(quoted.slice(WITHHELD.length));
+    });
+    return taken ? WITHHELD + line : line;
+  });
+  const oracleText = marked.join('\n');
+  const reasons = reads(oracleText);
+  if (wanted.size > 0 || reasons.length !== lines.length) return null;
+  return {
+    name: row.card.name,
+    rank: row.rank,
+    oracleId: row.card.oracleId,
+    card: row.card,
+    reasons: lines.map((line) => `unrecognized rules text: "${line}"`),
+    lines: [...lines],
+    withheld: {
+      card: { ...row.card, oracleText },
+      lines: lines.map((line) => WITHHELD + line),
+    },
+  };
 }
 
 export function compileTarget(row: PinnedRow): CompileTarget | null {
@@ -228,7 +274,7 @@ export function applyPatch(target: CompileTarget, def: Partial<CardDefinition>):
   const override: CardOverride = {
     oracleId: target.oracleId as CardOverride['oracleId'],
     name: target.name,
-    handledLines: target.lines,
+    handledLines: target.withheld?.lines ?? target.lines,
     def,
     compose: 'append',
   };
@@ -243,7 +289,7 @@ export function applyPatch(target: CompileTarget, def: Partial<CardDefinition>):
   if (previous !== undefined) unregisterOverride(override.oracleId);
   registerOverride(override);
   try {
-    const definition = interpretCard(target.card);
+    const definition = interpretCard(interpreted(target));
     const issues = definition.modeled
       ? validateCardDefinition(definition).map((issue) => `${issue.path}: ${issue.message}`)
       : definition.unmodeledReasons;
@@ -268,7 +314,7 @@ export function withPatch<T>(
   registerOverride({
     oracleId,
     name: target.name,
-    handledLines: target.lines,
+    handledLines: target.withheld?.lines ?? target.lines,
     def,
     compose: 'append',
   });
@@ -803,22 +849,21 @@ export function baselineCard(target: CompileTarget): OracleCard | null {
   const id = target.oracleId as CardOverride['oracleId'];
   const registered = getOverride(id);
   if (registered !== undefined) unregisterOverride(id);
+  const printed = interpreted(target);
   try {
-    let lines = (target.card.oracleText ?? '').split('\n');
+    let lines = (printed.oracleText ?? '').split('\n');
     // One pass per unparsed line: drop the first printed line whose removal clears a reason.
     for (let pass = 0; pass < target.lines.length; pass++) {
-      const reasons = interpretCard({ ...target.card, oracleText: lines.join('\n') })
-        .unmodeledReasons.length;
+      const reasons = interpretCard({ ...printed, oracleText: lines.join('\n') }).unmodeledReasons
+        .length;
       const drop = lines.findIndex((_, index) => {
         const without = lines.filter((__, other) => other !== index).join('\n');
-        return (
-          interpretCard({ ...target.card, oracleText: without }).unmodeledReasons.length < reasons
-        );
+        return interpretCard({ ...printed, oracleText: without }).unmodeledReasons.length < reasons;
       });
       if (drop < 0) return null;
       lines = lines.filter((_, index) => index !== drop);
     }
-    const card = { ...target.card, oracleText: lines.join('\n') };
+    const card = { ...printed, oracleText: lines.join('\n') };
     return interpretCard(card).modeled ? card : null;
   } finally {
     if (registered !== undefined) registerOverride(registered);
@@ -837,7 +882,8 @@ export function smokeTest(
   const scenarios = smokeScenarios(target);
   const stored = ({ digest: _digest, ...run }: SmokeResult): SmokeResult => run;
   // The target's own card, which a test may have worded differently from the pinned one.
-  const own = (name: string): OracleCard => (name === target.name ? target.card : cardByName(name));
+  const own = (name: string): OracleCard =>
+    name === target.name ? interpreted(target) : cardByName(name);
   if (def === null) return scenarios.map((scenario) => stored(runSmoke(target, scenario, own)));
   const runs = withPatch(target, def, () =>
     scenarios.map((scenario) => runSmoke(target, scenario, own)),

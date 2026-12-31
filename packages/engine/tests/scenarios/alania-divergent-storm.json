@@ -1,0 +1,64 @@
+{
+  "schemaVersion": 1,
+  "card": "Alania, Divergent Storm",
+  "supportCards": [
+    {
+      "name": "Scenario Salve",
+      "typeLine": "Sorcery",
+      "manaCost": "{1}",
+      "oracleText": "You gain 3 life."
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "alania-divergent-storm-echoes-the-first-sorcery",
+      "title": "Alania, Divergent Storm: two sorceries",
+      "clauses": [1],
+      "instructions": ["Cast Scenario Salve twice. Copy the first one and let P2 draw a card."],
+      "expectedOutcome": "P1 gains 3 life three times.",
+      "seats": {
+        "P1": {
+          "hand": ["Scenario Salve", "Scenario Salve"],
+          "battlefield": ["Alania, Divergent Storm", "Mountain", "Mountain"]
+        },
+        "P2": {
+          "libraryTop": ["Island"]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/^Cast Scenario Salve/"
+        },
+        {
+          "player": "P1",
+          "choose": "/^Targets for/",
+          "targets": ["P2"]
+        },
+        {
+          "player": "P1",
+          "choose": "/^(Yes|Use|Pay|Copy|Exile|Put|Add|Do|Return|Sacrifice|Look)/"
+        },
+        {
+          "player": "P1",
+          "choose": "/^Cast Scenario Salve/"
+        }
+      ],
+      "expect": [
+        {
+          "life": {
+            "player": "P1",
+            "equals": 49
+          }
+        },
+        {
+          "zone": {
+            "player": "P2",
+            "zone": "hand",
+            "has": ["Island"]
+          }
+        }
+      ]
+    }
+  ]
+}

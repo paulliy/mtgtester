@@ -1,4 +1,4 @@
-import type { Effect, EffectRef, TargetKind } from './ability';
+import type { Effect, EffectWith, EffectRef, TargetKind } from './ability';
 import type { Selector } from './selector';
 import { assertNever } from '../utils/assert-never';
 
@@ -34,10 +34,7 @@ type ReferenceField =
   | 'exceptTarget'
   | 'forPlayer';
 type EffectContracts = {
-  [Op in Effect['op']]: Record<
-    Extract<keyof Extract<Effect, { op: Op }>, ReferenceField>,
-    ReferenceContract
-  >;
+  [Op in Effect['op']]: Record<Extract<keyof EffectWith<Op>, ReferenceField>, ReferenceContract>;
 };
 const permanent: ReferenceContract = {
   domains: ['permanent'],
@@ -704,6 +701,54 @@ export const EFFECT_REFERENCE_CONTRACTS = {
   sacrificeUnlessEnergy: {},
   shuffleExiledIntoLibrary: { target: exiled },
   takeManifestLeftover: {},
+  becomeNight: {},
+  castChosenCardsThenCopy: {},
+  exileTopsForArtifact: {},
+  exileTopsOnePerType: {},
+  mustBeBlockedThisTurn: { target: permanent },
+  mustBlockTriggerObjectThisCombat: { target: permanent },
+  opponentsExileToPlay: {},
+  pacifyWhileSourceRemains: { targetSlot: many(permanent) },
+  becomeCopyOfEventCard: {},
+  preventCombatDamageToYouThisCombat: {},
+  exileChosenCards: { targetSlot: many(graveyard) },
+  planarEvent: {},
+  putCounterOnRingBearer: {},
+  putSameCountersOnSource: {},
+  suspectOrExile: { targetSlot: many(permanent) },
+  castableAsAdventure: {},
+  changeChosenWhileSourceRemains: { targetSlot: many(permanent) },
+  copyChosenTypesLoyaltyThisTurn: {},
+  counterAbilitiesThenSilence: { targetSlot: many(stack) },
+  exileFromGraveyardThen: {},
+  exileThenCopyRemembered: { targetSlot: many(graveyard) },
+  exileTopsHiddenWhileYouControl: {},
+  exileTopsPerAttackedPlayer: {},
+  swapSourceForCastSpell: {},
+  voteFellowshipOrAid: {},
+  backupGrant: { targetSlot: permanent },
+  castCopyOfDrawnCard: {},
+  copyForEveryOther: { target: stack },
+  empowerJace: {},
+  mayCollectEvidenceX: {},
+  searchThenOwnerNames: {},
+  takeOpponentsTokensThisTurn: {},
+  attackRandomOpponent: {},
+  burnPerExiled: {},
+  changeChosenWhileCounter: { targetSlot: many(permanent) },
+  exileChosenThenCastRandomCopy: { targetSlot: many(graveyard) },
+  exileFromHandForetold: {},
+  exileTopHiddenFreeWhileHere: {},
+  exileTopsHiddenThenCastOne: {},
+  exileTopsPlayOrBurn: {},
+  giveAwayThenReflexive: { newController: player, target: permanent },
+  grantHarmonizeUntilEot: { target: graveyard },
+  mayTurnOneFaceUp: {},
+  sacrificesFeedCastSpell: {},
+  shieldIntoCounters: { target: permanent },
+  shuffleCycledOrEnter: {},
+  suspendSourceThenChosen: { targetSlot: many(permanent) },
+  watchOpponentsNextTurn: {},
   settleVotes: {},
   spendCountersToExile: {},
   surveilThenTake: {},

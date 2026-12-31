@@ -17,6 +17,8 @@ export interface BlockRequirementProblem {
   groups: ReadonlyMap<ObjectId, { min: number; max: number | null }>;
   /** Blockers that can't block alone (CR 506.5). */
   cantBlockAlone: ReadonlySet<ObjectId>;
+  /** Attackers that "must be blocked if able", and by how many effects: any one block obeys each. */
+  mustBeBlocked?: ReadonlyMap<ObjectId, number>;
 }
 
 export interface BlockRequirementSolution {
@@ -88,7 +90,9 @@ function assign(
       const { min, max } = bounds(attacker);
       const count = size(attacker);
       if (max !== null && count >= max) continue;
-      const total = along + (open.has(attacker) && count < min ? FILL_GROUP : 0);
+      const wanted = count === 0 ? (problem.mustBeBlocked?.get(attacker) ?? 0) : 0;
+      const total =
+        along + wanted * REQUIREMENT + (open.has(attacker) && count < min ? FILL_GROUP : 0);
       if (total > 0 && (end === undefined || total > end.gain)) end = { attacker, gain: total };
     }
     if (end === undefined) break;
@@ -130,6 +134,7 @@ function search(
       if (prefer.get(blocker) === attacker) agreed++;
       sizes.set(attacker, (sizes.get(attacker) ?? 0) + 1);
     }
+    for (const attacker of sizes.keys()) obeyed += problem.mustBeBlocked?.get(attacker) ?? 0;
     const score = obeyed * REQUIREMENT + agreed;
     if (best !== null && score <= best.score) return;
     const short = [...sizes].find(([id, size]) => size < (problem.groups.get(id)?.min ?? 1))?.[0];

@@ -1,0 +1,70 @@
+{
+  "schemaVersion": 1,
+  "card": "The Seventh Doctor",
+  "supportCards": [
+    {
+      "name": "Scenario Ogre",
+      "typeLine": "Creature — Ogre",
+      "manaCost": "{3}",
+      "power": "4",
+      "toughness": "4"
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "the-seventh-doctor-fools-the-guesser",
+      "title": "The Seventh Doctor: a wrong guess",
+      "clauses": [1],
+      "instructions": [
+        "Attack P2 and choose Scenario Ogre, mana value 3. P2 guesses 0 or less. Cast it."
+      ],
+      "expectedOutcome": "Scenario Ogre enters, and no Clue is created.",
+      "continue": {
+        "throughCombat": true
+      },
+      "seats": {
+        "P1": {
+          "hand": ["Scenario Ogre"],
+          "battlefield": ["The Seventh Doctor"]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "Declare attackers",
+          "targets": ["P2"]
+        },
+        {
+          "player": "P2",
+          "choose": "0 or less"
+        },
+        {
+          "player": "P1",
+          "choose": "/^Cast Scenario Ogre/"
+        }
+      ],
+      "expect": [
+        {
+          "zone": {
+            "player": "P1",
+            "zone": "battlefield",
+            "has": ["Scenario Ogre"]
+          }
+        },
+        {
+          "zone": {
+            "player": "P1",
+            "zone": "battlefield",
+            "has": []
+          }
+        },
+        {
+          "life": {
+            "player": "P2",
+            "equals": 37
+          }
+        }
+      ]
+    }
+  ]
+}

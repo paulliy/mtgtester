@@ -42,6 +42,7 @@ import { targetingSourceFields } from '../targets/context';
 import { expandPerPlayerTargets } from '../targets/per-player';
 import { breakYieldsForStop } from '../turn/stops';
 import {
+  queuePlayerTriggersForEvent,
   queueStateTriggers,
   noteCrime,
   replaceDestruction,
@@ -56,6 +57,7 @@ import {
   applyAttachedControl,
   equipmentAllowsPower,
   stopBlockingAttacker,
+  bindTriggeringStackObject,
   noteUnattached,
   queueStackPutTriggers,
 } from '../state/objects';
@@ -163,6 +165,8 @@ function* processEliminations(ctx: GameContext): GameGen<void> {
     if (!player.hasLost || s.eliminatedPlayers.includes(player.id)) continue;
 
     emit(ctx, 'playerEliminated', { player: player.id, reason: player.lossReason }, player.id);
+    // Before the player's own permanents are gone: abilities they control never reach the stack.
+    queuePlayerTriggersForEvent(ctx, 'losesGame', player.id);
 
     // Objects owned by the player leave the battlefield and the stack (CR 800.4a).
     const leaving = [
@@ -277,13 +281,19 @@ function* processEliminations(ctx: GameContext): GameGen<void> {
 /** "For as long as The Wondrous Wasp remains on the battlefield" is over (CR 611.2b). */
 function endSourceBoundEffects(ctx: GameContext): void {
   for (const card of ctx.state.exile) {
-    if (card.playableWhileControlling === undefined) continue;
+    const { playableWhileControlling: controlled, playableWhileInPlay: inPlay } = card;
+    if (controlled === undefined && inPlay === undefined) continue;
     const held = ctx.state.battlefield.some(
       (perm) =>
-        perm.id === card.playableWhileControlling && perm.controllerId === card.playableUntilEotBy,
+        perm.id === inPlay ||
+        (perm.id === controlled && perm.controllerId === card.playableUntilEotBy),
     );
     if (held) continue;
     delete card.playableWhileControlling;
+    delete card.playableWhileInPlay;
+    delete card.playableFree;
+    delete card.playableForLife;
+    delete card.playableOneOfType;
     delete card.playableWhileExiled;
     delete card.playableUntilEotBy;
   }
@@ -823,7 +833,16 @@ function* placePendingTriggers(ctx: GameContext): GameGen<boolean> {
       }
       const trigger = mine[pick] as PendingTrigger;
       mine = mine.filter((_, i) => i !== pick);
+      const height = s.stack.length;
       yield* pushTriggerOnStack(ctx, trigger);
+      // One that never reached the stack leaves nothing to counter.
+      const placed = s.stack.length > height ? s.stack.at(-1) : undefined;
+      if (placed !== undefined)
+        for (const watcher of trigger.watchedBy ?? [])
+          s.pendingTriggers.push({
+            ...watcher,
+            ability: bindTriggeringStackObject(watcher.ability, placed.id),
+          });
     }
   }
   return true;
@@ -1149,6 +1168,11 @@ function* pushTriggerOnStack(ctx: GameContext, trigger: PendingTrigger): GameGen
       divided === undefined ? undefined : evaluateValueIn(ctx, divided.total, valueScope);
     const effectiveMax = total === undefined ? count.max : Math.min(count.max, total);
 
+    // "Of that player's choice" (Bladegriff Prototype): the event's player, while they're here.
+    const eventPlayer =
+      spec.chosenByEventPlayer === true
+        ? s.players.find((one) => one.id === trigger.scope?.eventPlayerId && !one.hasLost)
+        : undefined;
     const picked: ObjectId[] = [];
     for (let k = 0; k < effectiveMax; k++) {
       const within = withinGroupLimits(
@@ -1169,10 +1193,10 @@ function* pushTriggerOnStack(ctx: GameContext, trigger: PendingTrigger): GameGen
       );
       const candidates = completingGroup(ctx, spec, picked, within);
       if (candidates.length === 0) break;
-      const canStop = picked.length >= count.min;
+      const canStop = picked.length >= count.min && spec.differentOwners !== true;
       const outcome = yield {
         decisionType: 'general',
-        player: trigger.controllerId,
+        player: eventPlayer?.id ?? trigger.controllerId,
         prompt:
           `${trigger.sourceName}: choose ${picked.length > 0 ? 'another' : 'a'} target ` +
           (spec.controllerPlayer === undefined ? '' : `controlled by ${spec.controllerPlayer} `) +
@@ -1221,7 +1245,7 @@ function* pushTriggerOnStack(ctx: GameContext, trigger: PendingTrigger): GameGen
       let remaining = total;
       for (const [idx, targetId] of picked.entries()) {
         const targetsLeft = picked.length - idx;
-        if (targetsLeft === 1) {
+        if (targetsLeft === 1 && (divided.upTo !== true || remaining === 1)) {
           divisionAmounts[targetId] = remaining;
           break;
         }

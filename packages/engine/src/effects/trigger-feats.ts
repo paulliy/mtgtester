@@ -292,14 +292,7 @@ export function* resolveTriggerFeat(
         ctx,
         looked.filter((card) => card !== chosen),
       );
-      yield* castOneFrom(
-        ctx,
-        source,
-        player,
-        exiled,
-        { op: 'castOneFree', from: 'yourHand' },
-        Infinity,
-      );
+      yield* castOneFrom(ctx, source, player, exiled, {}, Infinity);
       return;
     }
     case 'exileTopThenTakeOwned': {

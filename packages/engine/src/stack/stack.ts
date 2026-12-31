@@ -570,6 +570,48 @@ function applyWarp(ctx: GameContext, spell: EngineStackObject, moved: EngineObje
 }
 
 /**
+ * "The copy gains haste and 'At the beginning of the end step, sacrifice this permanent'": gained,
+ * not copied, so a copy of the token has neither (CR 707.2).
+ */
+function gainFleeting(
+  ctx: GameContext,
+  spell: EngineStackObject,
+  perm: EnginePermanent,
+  until: 'endStep' | 'yourEndStep',
+): void {
+  const gains = {
+    sourceId: spell.sourceCardId,
+    targetCardIds: [perm.cardId],
+    targetObjectIds: [perm.id],
+    duration: 'permanent' as const,
+  };
+  ctx.state.effects.push(
+    {
+      ...gains,
+      id: `eff-${ctx.state.nextObjectNum++}`,
+      description: `${perm.name} gains haste`,
+      kind: 'grantKeyword',
+      keyword: 'haste',
+      timestamp: ctx.state.nextTimestamp++,
+    },
+    {
+      ...gains,
+      id: `eff-${ctx.state.nextObjectNum++}`,
+      description: `${perm.name} is sacrificed at the end step`,
+      kind: 'grantAbility',
+      ability: {
+        kind: 'triggered',
+        trigger: { when: 'endStep', player: until === 'yourEndStep' ? 'you' : 'each' },
+        targets: [],
+        effects: [{ op: 'sacrifice', target: 'source' }],
+        description: `At the beginning of ${until === 'yourEndStep' ? 'your' : 'the'} end step, sacrifice this permanent.`,
+      },
+      timestamp: ctx.state.nextTimestamp++,
+    },
+  );
+}
+
+/**
  * A copy of a permanent spell becomes a token as it resolves (CR 608.3f, 707.10f) — not
  * "created", so no token-creation trigger or replacement applies. An Aura copy enters attached
  * to its target (CR 303.4f), as the spell it copies would.
@@ -641,6 +683,7 @@ function* putPermanentSpellCopyOntoBattlefield(
   recordEnteredHistory(ctx, perm);
   applyDash(ctx, spell, perm);
   applyWarp(ctx, spell, perm);
+  if (spell.fleeting !== undefined) gainFleeting(ctx, spell, perm, spell.fleeting);
   if (spell.sneakAttack !== undefined)
     attackWhatTheReturnedCreatureAttacked(ctx, perm, spell.sneakAttack);
   emit(

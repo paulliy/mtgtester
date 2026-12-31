@@ -1,0 +1,68 @@
+{
+  "schemaVersion": 1,
+  "card": "Tolsimir, Midnight's Light",
+  "supportCards": [
+    {
+      "name": "Scenario Wolf",
+      "typeLine": "Creature — Wolf",
+      "manaCost": "{2}",
+      "power": "3",
+      "toughness": "3"
+    },
+    {
+      "name": "Scenario Bear",
+      "typeLine": "Creature — Bear",
+      "manaCost": "{1}",
+      "power": "2",
+      "toughness": "2"
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "tolsimir-midnights-light-the-wolf-is-met",
+      "title": "Tolsimir, Midnight's Light: a forced block",
+      "clauses": [3],
+      "instructions": ["Attack P2 with Tolsimir and Scenario Wolf. Target Scenario Bear."],
+      "expectedOutcome": "Scenario Bear has to block Scenario Wolf, and dies.",
+      "continue": {
+        "throughCombat": true
+      },
+      "seats": {
+        "P1": {
+          "battlefield": ["Tolsimir, Midnight's Light", "Scenario Wolf"]
+        },
+        "P2": {
+          "battlefield": ["Scenario Bear"]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "Declare attackers",
+          "targets": ["P2", "P2"]
+        }
+      ],
+      "expect": [
+        {
+          "zone": {
+            "player": "P2",
+            "zone": "graveyard",
+            "has": ["Scenario Bear"]
+          }
+        },
+        {
+          "life": {
+            "player": "P2",
+            "equals": 37
+          }
+        },
+        {
+          "life": {
+            "player": "P1",
+            "equals": 43
+          }
+        }
+      ]
+    }
+  ]
+}

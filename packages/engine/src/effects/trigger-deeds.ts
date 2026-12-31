@@ -695,9 +695,13 @@ export function* resolveTriggerDeed(
         cardId === undefined ||
         card === undefined ||
         ctx.state.stack.some((entry) => entry.id === targetId) ||
-        !freeCardIsCastable(ctx, card, player.id)
+        (effect.whileExiled !== true && !freeCardIsCastable(ctx, card, player.id))
       )
         return;
+      if (effect.whileExiled === true) {
+        grantExiledPlay(ctx, player.id, card, { until: 'whileExiled', free: true, castOnly: true });
+        return;
+      }
       const chosen = yield* chooseCard(ctx, {
         player: player.id,
         prompt: `${source.name}: you may cast ${card.name} without paying its mana cost.`,

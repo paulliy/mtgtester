@@ -349,6 +349,8 @@ export type RuleStatic =
        * only an equip ability whose target matches this.
        */
       equipTarget?: Selector;
+      /** "This Equipment's equip abilities" (Firion's token): only the source's own. */
+      ownEquip?: true;
       /** Generic-mana amount to reduce by. A `Value` so a dynamic count (Temur Battlecrier's
        * "for each creature you control with power 4 or greater") is expressed the same way a
        * fixed {1} (Eminence) is. */
@@ -365,6 +367,8 @@ export type RuleStatic =
       notYourTurnOnly?: true;
       /** "Spells you cast from your graveyard" (Gravebreaker Lamia): only a cast from a graveyard. */
       fromGraveyard?: true;
+      /** "Spells you cast from exile" (Commander Liara Portyr). */
+      fromExile?: true;
       /**
        * "The second spell you cast each turn" (Uthros Psionicist): only while the caster has cast
        * exactly `n - 1` spells this turn. The spell being cast is counted once it becomes cast
@@ -855,6 +859,10 @@ export type RuleStatic =
    * (CR 508.1g, 701.43d). `firstEachTurn`: "If ~ hasn't been exerted this turn" (Combat Celebrant).
    */
   | { kind: 'mayExertAsItAttacks'; firstEachTurn?: true }
+  /** Enlist (CR 702.154): tap a nonattacking creature as this one attacks, and add its power. */
+  | { kind: 'enlist' }
+  /** "You may reveal the first card you draw each turn as you draw it", to copy it (Kefnet). */
+  | { kind: 'copyFirstDrawEachTurn' }
   /**
    * "~ attacks an opponent with the most life among your opponents each combat if able, unless
    * <condition>" (Galactus): a requirement of THIS creature, lost with its abilities. Attacking a

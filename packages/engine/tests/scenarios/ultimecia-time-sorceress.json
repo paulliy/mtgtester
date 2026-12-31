@@ -1,0 +1,88 @@
+{
+  "schemaVersion": 1,
+  "card": "Ultimecia, Time Sorceress // Ultimecia, Omnipotent",
+  "supportCards": [],
+  "scenarios": [
+    {
+      "id": "ultimecia-time-sorceress-compresses-time",
+      "title": "Ultimecia, Time Sorceress // Ultimecia, Omnipotent: eight cards exiled",
+      "clauses": [2],
+      "instructions": ["At your end step, pay {4}{U}{U}{B}{B} and exile eight cards."],
+      "expectedOutcome": "Ultimecia transforms into a 7/7, and P1's graveyard is empty.",
+      "continue": {
+        "throughCombat": true,
+        "toPostcombatMain": true,
+        "toEndStep": true
+      },
+      "seats": {
+        "P1": {
+          "battlefield": [
+            "Ultimecia, Time Sorceress // Ultimecia, Omnipotent",
+            "Island",
+            "Island",
+            "Island",
+            "Island",
+            "Swamp",
+            "Swamp",
+            "Swamp",
+            "Swamp"
+          ],
+          "graveyard": [
+            "Mountain",
+            "Mountain",
+            "Mountain",
+            "Mountain",
+            "Mountain",
+            "Mountain",
+            "Mountain",
+            "Mountain"
+          ]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "Declare attackers",
+          "targets": ["__no_attack__"]
+        },
+        {
+          "player": "P1",
+          "choose": "/^(Yes|Pay)/"
+        }
+      ],
+      "expect": [
+        {
+          "stats": {
+            "card": "Ultimecia, Omnipotent",
+            "power": 7,
+            "toughness": 7,
+            "player": "P1"
+          }
+        },
+        {
+          "zone": {
+            "player": "P1",
+            "zone": "graveyard",
+            "lacks": ["Mountain"]
+          }
+        },
+        {
+          "zone": {
+            "player": "P1",
+            "zone": "exile",
+            "has": [
+              "Mountain",
+              "Mountain",
+              "Mountain",
+              "Mountain",
+              "Mountain",
+              "Mountain",
+              "Mountain",
+              "Mountain"
+            ]
+          }
+        }
+      ]
+    }
+  ]
+}

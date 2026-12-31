@@ -22,6 +22,7 @@ export type ScopeField =
   | 'snowManaSpent'
   | 'colorsOfManaSpent'
   | 'blackManaSpent'
+  | 'redManaSpent'
   | 'desertManaSpent'
   | 'energyPaid'
   | 'dieRolled'
@@ -103,6 +104,7 @@ export const VALUE_SCOPE_NEEDS: Record<Value['kind'], ScopeField | null> = {
   snowManaSpent: 'snowManaSpent',
   colorsOfManaSpent: 'colorsOfManaSpent',
   blackManaSpent: 'blackManaSpent',
+  redManaSpent: 'redManaSpent',
   desertManaSpent: 'desertManaSpent',
   energyPaid: 'energyPaid',
   dieRolled: 'dieRolled',
@@ -122,6 +124,7 @@ export const VALUE_SCOPE_NEEDS: Record<Value['kind'], ScopeField | null> = {
   countersOnSelf: null,
   countersOnObject: null,
   allCountersOnSelf: null,
+  damageTakenBySource: null,
   countersOnTarget: null,
   manaValueOfTarget: null,
   commanderCastCount: null,
@@ -177,6 +180,7 @@ export const TRIGGER_SCOPE_FIELDS: Record<TriggerWhen, readonly ScopeField[]> = 
   discardsCard: [],
   attacks: [],
   enchantedPlayerAttacked: [],
+  entersAttacking: [],
   attacksUnblocked: [],
   dealsCombatDamageToPlayer: ['damageDealt'],
   dealsCombatDamageToPlayerOrPlaneswalker: ['damageDealt'],
@@ -201,6 +205,8 @@ export const TRIGGER_SCOPE_FIELDS: Record<TriggerWhen, readonly ScopeField[]> = 
   foretells: [],
   searchesLibrary: [],
   votingFinished: ['damageDealt'],
+  investigates: [],
+  losesGame: [],
   putOntoStackWithOneTarget: [],
   countersSpell: [],
   proliferates: [],
@@ -240,6 +246,7 @@ export const TRIGGER_SCOPE_FIELDS: Record<TriggerWhen, readonly ScopeField[]> = 
   becomesTapped: [],
   becomesCrewed: [],
   exertedAsItAttacks: [],
+  enteringCausesTrigger: [],
   turnedFaceUp: [],
   becomesUntapped: [],
   fights: [],

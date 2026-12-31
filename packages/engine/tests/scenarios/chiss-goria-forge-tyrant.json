@@ -1,0 +1,76 @@
+{
+  "schemaVersion": 1,
+  "card": "Chiss-Goria, Forge Tyrant",
+  "supportCards": [
+    {
+      "name": "Scenario Engine",
+      "typeLine": "Artifact",
+      "manaCost": "{6}",
+      "oracleText": ""
+    },
+    {
+      "name": "Scenario Gem",
+      "typeLine": "Artifact",
+      "manaCost": "{1}",
+      "oracleText": "{T}: Add {C}."
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "chiss-goria-forge-tyrant-forges-an-engine",
+      "title": "Chiss-Goria, Forge Tyrant: affinity for the exiled card",
+      "clauses": [3],
+      "instructions": ["Attack P2. Cast Scenario Engine with two artifacts and four lands."],
+      "expectedOutcome": "Scenario Engine enters, and Scenario Gem stays exiled.",
+      "continue": {
+        "throughCombat": true,
+        "toPostcombatMain": true
+      },
+      "seats": {
+        "P1": {
+          "battlefield": [
+            "Chiss-Goria, Forge Tyrant",
+            "Scenario Gem",
+            "Scenario Gem",
+            "Mountain",
+            "Mountain"
+          ],
+          "libraryTop": ["Scenario Engine", "Scenario Gem", "Island", "Island", "Island"]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "Declare attackers",
+          "targets": ["P2"]
+        },
+        {
+          "player": "P1",
+          "choose": "/^Cast Scenario Engine/"
+        }
+      ],
+      "expect": [
+        {
+          "zone": {
+            "player": "P1",
+            "zone": "battlefield",
+            "has": ["Scenario Engine"]
+          }
+        },
+        {
+          "life": {
+            "player": "P2",
+            "equals": 35
+          }
+        },
+        {
+          "zone": {
+            "player": "P1",
+            "zone": "exile",
+            "has": ["Scenario Gem"]
+          }
+        }
+      ]
+    }
+  ]
+}

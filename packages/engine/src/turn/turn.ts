@@ -195,6 +195,7 @@ function forgetLastTurn(ctx: GameContext, ap: EnginePlayerState): void {
     if (perm.searchTaxPaidByThisTurn !== undefined) delete perm.searchTaxPaidByThisTurn;
     if (perm.exertedThisTurn !== undefined) delete perm.exertedThisTurn;
     if (perm.damagedByThisTurn !== undefined) delete perm.damagedByThisTurn;
+    delete perm.damagedByFactsThisTurn;
     if (perm.targetedByControllerThisTurn !== undefined) delete perm.targetedByControllerThisTurn;
     if (perm.targetedThisTurn !== undefined) delete perm.targetedThisTurn;
     if (perm.timesTappedThisTurn !== undefined) delete perm.timesTappedThisTurn;
@@ -314,6 +315,22 @@ function forgetLastTurn(ctx: GameContext, ap: EnginePlayerState): void {
   }
 }
 
+/**
+ * CR 731.2, 502.2: day becomes night when the last turn's player cast no spells during it, and
+ * night becomes day when they cast two or more. A skipped untap step skips the check too.
+ */
+function turnDayAndNight(ctx: GameContext, activeId: PlayerId, skipped: boolean): void {
+  const { dayNight } = ctx.state;
+  if (dayNight === undefined) return;
+  const casts =
+    ctx.state.players.find(({ id }) => id === dayNight.turnPlayerId)?.spellsCastThisTurn ?? 0;
+  const next =
+    dayNight.now === 'day' ? (casts === 0 ? 'night' : 'day') : casts >= 2 ? 'day' : 'night';
+  const now = skipped ? dayNight.now : next;
+  if (now !== dayNight.now) emit(ctx, 'dayNight', { now });
+  ctx.state.dayNight = { now, turnPlayerId: activeId };
+}
+
 /** `additional`: an untap step inserted into a turn that is already under way (CR 500.8). */
 function* untapStep(ctx: GameContext, skipped: boolean, additional: boolean): GameGen<void> {
   const ap = playerById(ctx, ctx.state.currentTurnPlayer);
@@ -321,7 +338,10 @@ function* untapStep(ctx: GameContext, skipped: boolean, additional: boolean): Ga
   if (!additional) countUntappedLands(ctx);
   // Phasing in happens during the untap step (CR 502.1), so a skipped step has none.
   if (!skipped) phaseInAtUntap(ctx, ap.id);
-  if (!additional) forgetLastTurn(ctx, ap);
+  if (!additional) {
+    turnDayAndNight(ctx, ap.id, skipped);
+    forgetLastTurn(ctx, ap);
+  }
 
   if (skipped) {
     if (additional) return;
@@ -878,6 +898,13 @@ function* runOneCombat(ctx: GameContext, id: string, extra?: ExtraCombat): GameG
   setPhase(ctx, 'combat', null);
   ctx.state.currentCombatId = id;
   ctx.state.combatPhasesThisTurn = (ctx.state.combatPhasesThisTurn ?? 0) + 1;
+  // "During your last combat" (Territorial Hellkite): this one's attacks start afresh.
+  const lastAttacks = ctx.state.combatAttacks?.[ctx.state.currentTurnPlayer];
+  if (lastAttacks !== undefined)
+    ctx.state.combatAttacks![ctx.state.currentTurnPlayer] = {
+      latest: [],
+      before: lastAttacks.latest,
+    };
   queueStepTriggers(ctx, 'beginningOfCombat');
   if (extra?.untapAllAtBeginning === true || extra?.untapAttackersAtBeginning === true) {
     // "At the beginning of that combat, untap all creatures you control" is a triggered ability.

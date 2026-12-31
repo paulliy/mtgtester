@@ -60,6 +60,7 @@ import {
   describeManaCost,
   emptyCost,
   manaCostComponent,
+  manaValueOf,
   manaCostTextOf,
   subtractGeneric,
   subtractManaCost,
@@ -935,6 +936,16 @@ export function mayPlayExiled(
         attacker.controllerId === playerId &&
         selectMatches(attacker, attackedWith, { cardId: card.cardId, controllerId: playerId }),
     ) !== true
+  )
+    return false;
+  const needed = card.playableIfYouControl;
+  if (
+    needed !== undefined &&
+    !ctx.state.battlefield.some(
+      (perm) =>
+        perm.controllerId === playerId &&
+        matchesSelector(ctx, perm, needed, { cardId: card.cardId, controllerId: playerId }),
+    )
   )
     return false;
   const later = card.playableThroughNextTurn;
@@ -2299,10 +2310,17 @@ function grantsRuleStatic(def: CardDefinition): boolean {
 function gatherRuleStaticsNow(ctx: GameContext): RuleStaticEntry[] {
   const out: RuleStaticEntry[] = [];
   let all: Map<string, Characteristics> | undefined;
-  const granting = ctx.state.battlefield.some((perm) => {
-    const def = ctx.defs.get(perm.oracleId);
-    return def !== undefined && grantsRuleStatic(def);
-  });
+  const granting =
+    ctx.state.battlefield.some((perm) => {
+      const def = ctx.defs.get(perm.oracleId);
+      return def !== undefined && grantsRuleStatic(def);
+    }) ||
+    // A resolved ability can give one too (Elrond of the White Council).
+    ctx.state.effects.some(
+      (effect) =>
+        effect.kind === 'changeCharacteristics' &&
+        effect.changes?.some(({ op }) => 'addRuleStatic' in op) === true,
+    );
   for (const perm of ctx.state.battlefield) {
     if (perm.faceDown && !granting) continue;
     const printed = ctx.defs.get(perm.oracleId);
@@ -2445,6 +2463,44 @@ export function spellCostIncreaseFor(
     total += rule.amount;
   }
   return total;
+}
+
+/** Life paid rather than an exiled card's mana cost (Inside Information): nothing for 0. */
+export function exiledLifeCost(
+  card: EngineCardObject,
+  manaCost: ParsedManaCost | null,
+): { kind: 'payLife'; amount: number }[] {
+  const life = manaValueOf(manaCost);
+  return card.playableForLife === true && life > 0 ? [{ kind: 'payLife', amount: life }] : [];
+}
+
+/**
+ * "For each nonland card type, you may cast a spell of that type from among the exiled cards"
+ * (Aminatou's Augury): whether the spells cast that way and this one can each use up a type of
+ * their own. A spell with several types uses only one of them.
+ */
+export function exiledTypeAllows(
+  ctx: GameContext,
+  card: EngineCardObject,
+  types: readonly string[],
+): boolean {
+  const group = card.playableOneOfType;
+  if (group === undefined) return true;
+  const earlier = ctx.state.castsByType?.[group] ?? [];
+  if (card.playableOnceAs !== undefined)
+    return earlier.length === 0 && types.includes(card.playableOnceAs);
+  const spells = [...earlier, types];
+  const usedBy = new Map<string, number>();
+  const place = (spell: number, seen: Set<string>): boolean =>
+    (spells[spell] ?? []).some((type) => {
+      if (type === 'Land' || seen.has(type)) return false;
+      seen.add(type);
+      const holder = usedBy.get(type);
+      if (holder !== undefined && !place(holder, seen)) return false;
+      usedBy.set(type, spell);
+      return true;
+    });
+  return spells.every((_, index) => place(index, new Set()));
 }
 
 /** What an exiled card says its own casting costs more (Soul Partition). */
@@ -2972,6 +3028,13 @@ export function activationCostReductionFor(
     // `handActivationCost`.
     if (rule.graveyardAbilities === true || rule.cyclingOnly === true) continue;
     if (rule.boastOnly === true && ability.boast !== true) continue;
+    if (
+      rule.ownEquip === true &&
+      (entry.sourceCardId !== permanent.cardId ||
+        ability.ability === undefined ||
+        !isEquip(ability.ability))
+    )
+      continue;
     if (rule.equipTarget !== undefined) {
       const target =
         equipTargetId === undefined || ability.ability === undefined || !isEquip(ability.ability)

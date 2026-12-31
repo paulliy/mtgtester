@@ -69,6 +69,7 @@ import {
   blockedAttackers,
   stopBlocking,
 } from '../state/objects';
+import { eventObjectScope } from '../cards/source-identity';
 import {
   attackedPlaneswalker,
   controlledPermanents,
@@ -1509,7 +1510,70 @@ function* applyAttackDeclaration(
     ap.id,
     groups.flatMap(({ creatures }) => creatures),
   );
+  yield* offerEnlist(
+    ctx,
+    ap.id,
+    groups.flatMap(({ creatures }) => creatures),
+  );
   yield* payAttackCosts(ctx, ap.id, groups);
+}
+
+/** Enlist (CR 702.154a): each instance may tap one creature that isn't attacking (CR 508.1g). */
+function* offerEnlist(
+  ctx: GameContext,
+  attackingPlayerId: PlayerId,
+  attacking: readonly EnginePermanent[],
+): GameGen<void> {
+  for (const creature of attacking) {
+    const instances = gatherRuleStatics(ctx).filter(
+      (entry) => entry.static.kind === 'enlist' && entry.sourceCardId === creature.cardId,
+    ).length;
+    for (let i = 0; i < instances; i++) {
+      const tapped: EnginePermanent | null = yield* chooseCard<EnginePermanent>(ctx, {
+        player: attackingPlayerId,
+        prompt: `${creature.name}: enlist a creature? Tap it to add its power.`,
+        cards: ctx.state.battlefield
+          .filter(
+            (perm) =>
+              perm.controllerId === attackingPlayerId &&
+              !perm.tapped &&
+              perm.attacking === null &&
+              computeCharacteristics(ctx, perm).types.includes('Creature') &&
+              !isSummoningSick(ctx, perm),
+          )
+          .sort((a, b) => effectivePT(ctx, b).power - effectivePT(ctx, a).power),
+        type: 'enlist',
+        verb: 'Enlist',
+        decline: { type: 'decline', description: "Don't enlist", verb: 'Decline' },
+      });
+      if (tapped === null) break;
+      tapped.tapped = true;
+      queueTriggersForObject(ctx, 'becomesTapped', tapped);
+      emit(ctx, 'enlisted', { creature: creature.name, tapped: tapped.name }, attackingPlayerId);
+      ctx.state.pendingTriggers.push({
+        controllerId: attackingPlayerId,
+        sourceCardId: creature.cardId,
+        sourceObjectId: creature.id,
+        sourceOracleId: creature.oracleId,
+        sourceName: creature.name,
+        triggerObjectCardId: tapped.cardId,
+        scope: eventObjectScope(ctx, tapped),
+        ability: {
+          kind: 'triggered',
+          targets: [],
+          effects: [
+            {
+              op: 'pumpUntilEot',
+              target: 'source',
+              power: { kind: 'powerOfTriggerObject' },
+              toughness: { kind: 'const', n: 0 },
+            },
+          ],
+          description: `Enlist: ${creature.name} gets +X/+0, where X is ${tapped.name}'s power.`,
+        },
+      });
+    }
+  }
 }
 
 /** "You may exert ~ as it attacks" (CR 508.1g): asked once for each such declared attacker. */
@@ -1675,11 +1739,16 @@ function repairAttackDeclarationIn(
  * newer effect overrides an older one; one whose controller has left the game no longer applies
  * (CR 800.4a).
  */
-function combatChooserId(ctx: GameContext): PlayerId | null {
+function combatChooserId(ctx: GameContext, what: 'attacks' | 'blocks'): PlayerId | null {
   const entries = ctx.state.combatChoices ?? [];
   for (let i = entries.length - 1; i >= 0; i--) {
     const entry = entries[i] as CombatChoiceEntry;
-    if (entry.turn === ctx.state.turnNumber && !playerById(ctx, entry.casterId).hasLost)
+    if (
+      entry.turn === ctx.state.turnNumber &&
+      (entry.blocksInCombat === undefined ||
+        (what === 'blocks' && entry.blocksInCombat === ctx.state.currentCombatId)) &&
+      !playerById(ctx, entry.casterId).hasLost
+    )
       return entry.casterId;
   }
   return null;
@@ -1897,7 +1966,7 @@ function* declareAttackers(ctx: GameContext): GameGen<void> {
     creaturesOf(ctx, ap.id).filter((c) => canAttack(ctx, c)),
   );
 
-  const chooserId = combatChooserId(ctx);
+  const chooserId = combatChooserId(ctx, 'attacks');
   if (chooserId !== null && chooserId !== ap.id)
     yield* declareChosenAttackers(ctx, ap, opponents, eligible, chooserId);
   else if (eligible.length > 0) {
@@ -1967,11 +2036,18 @@ function* declareAttackers(ctx: GameContext): GameGen<void> {
   }
   if (declared.length > 0) {
     recordAttackedHistory(ctx, declared);
+    ctx.state.declaredAttackers = {
+      combatId: ctx.state.currentCombatId,
+      attackerIds: declared.map(({ id }) => id),
+    };
     (ctx.state.attackedThisTurnPlayers ??= {})[ap.id] = true;
     const before = (ctx.state.attackersThisTurn ??= {})[ap.id] ?? [];
     ctx.state.attackersThisTurn[ap.id] = [
       ...new Set([...before, ...declared.map((attacker) => attacker.id)]),
     ];
+    ((ctx.state.combatAttacks ??= {})[ap.id] ??= { latest: [], before: [] }).latest = declared
+      .filter(({ attacking, attackingPlaneswalker }) => attacking && attackingPlaneswalker === null)
+      .map(({ id, attacking }) => ({ attackerId: id, playerId: attacking as PlayerId }));
     const attacked = ((ctx.state.attackedOnOwnTurns ??= {})[ap.id] ??= { latest: [], before: [] });
     // Attacking a planeswalker isn't attacking its controller (CR 506.2).
     for (const { attacking, attackingPlaneswalker } of declared)
@@ -2052,14 +2128,24 @@ function blockCandidatesFor(
     // A block that costs anything is never required (CR 509.1c).
     if (ctx.state.turnHistory?.blockTax !== undefined)
       return { candidates: able.map((entry) => ({ ...entry, mustBlock: false })) };
-    const mustBlock = (blocker: EnginePermanent): boolean => blocker.mustBlockThisTurn === true;
-    /** Attackers this creature must block this turn if able (Grappling Hook), one requirement each. */
-    const owed = (blocker: EnginePermanent, attackerId: ObjectId): number =>
+    // Irresistible Prey: one requirement, obeyed however many creatures block it.
+    const mustBeBlocked = new Map(
+      incoming.flatMap(({ id, mustBeBlocked: until }) => {
+        const wanted = until?.turn === ctx.state.turnNumber ? until.times : 0;
+        return wanted === 0 ? [] : [[id, wanted] as const];
+      }),
+    );
+    /** "Blocks that Wolf this combat if able" (Tolsimir), Grappling Hook: one attacker, named. */
+    const named = (blocker: EnginePermanent, attackerId: ObjectId): number =>
+      (blocker.mustBlockAttackers ?? []).filter(
+        (one) => one.attackerId === attackerId && one.combatId === ctx.state.currentCombatId,
+      ).length +
       (blocker.mustBlockAttackersThisTurn ?? []).filter((id) => id === attackerId).length;
-    if (
-      lures.size === 0 &&
-      !able.some(({ blocker, blockable }) => blockable.some(({ id }) => owed(blocker, id) > 0))
-    )
+    const namesSome = able.some(({ blocker, blockable }) =>
+      blockable.some(({ id }) => named(blocker, id) > 0),
+    );
+    const mustBlock = (blocker: EnginePermanent): boolean => blocker.mustBlockThisTurn === true;
+    if (lures.size === 0 && mustBeBlocked.size === 0 && !namesSome)
       return {
         candidates: able.map((entry) => ({ ...entry, mustBlock: mustBlock(entry.blocker) })),
       };
@@ -2072,7 +2158,9 @@ function blockCandidatesFor(
       weights: new Map(
         blockable.map((attacker) => [
           attacker.id,
-          (lures.get(attacker.id) ?? 0) + owed(blocker, attacker.id) + (mustBlock(blocker) ? 1 : 0),
+          (lures.get(attacker.id) ?? 0) +
+            named(blocker, attacker.id) +
+            (mustBlock(blocker) ? 1 : 0),
         ]),
       ),
     }));
@@ -2084,6 +2172,7 @@ function blockCandidatesFor(
           .filter(({ blocker }) => cantActAlone(ctx, blocker, 'cantBlockAlone'))
           .map(({ blocker }) => blocker.id),
       ),
+      ...(mustBeBlocked.size === 0 ? {} : { mustBeBlocked }),
     };
     const most = mostRequirements(problem)?.obeyed ?? 0;
     /** Whether some best declaration has `blocker` block `attacker` (or nothing). */
@@ -2312,10 +2401,13 @@ function validateBlockDeclaration(
     const { problem, most } = requirements;
     const obeyedBy = (id: ObjectId, blocks: ReadonlyMap<ObjectId, ObjectId | null>): number =>
       problem.blockers.find((entry) => entry.id === id)?.weights.get(blocks.get(id) ?? '') ?? 0;
-    const obeyed = candidates.reduce(
-      (sum, { blocker }) => sum + obeyedBy(blocker.id, assignment),
-      0,
-    );
+    const blocked = new Set(assignment.values());
+    const obeyed =
+      candidates.reduce((sum, { blocker }) => sum + obeyedBy(blocker.id, assignment), 0) +
+      [...(problem.mustBeBlocked ?? [])].reduce(
+        (sum, [attackerId, wanted]) => sum + (blocked.has(attackerId) ? wanted : 0),
+        0,
+      );
     if (obeyed < most) {
       const blocks = mostRequirements(problem, assignment)?.blocks ?? new Map<ObjectId, ObjectId>();
       for (const { blocker } of candidates)
@@ -2324,6 +2416,14 @@ function validateBlockDeclaration(
             subjectId: blocker.id,
             kind: 'blockRequirement',
             message: `${blocker.name} must block ${findPermanent(ctx, blocks.get(blocker.id)!)?.name ?? 'an attacker'}: every creature able to block it does`,
+          });
+      // An attacker that must be blocked, and isn't: the creature that could block it is named.
+      for (const [blockerId, attackerId] of blocks)
+        if (problem.mustBeBlocked?.has(attackerId) === true && !blocked.has(attackerId))
+          violations.push({
+            subjectId: blockerId,
+            kind: 'blockRequirement',
+            message: `${findPermanent(ctx, attackerId)?.name ?? 'An attacker'} must be blocked this turn if able`,
           });
     }
   }
@@ -2698,7 +2798,7 @@ function* declareBlockers(ctx: GameContext): GameGen<void> {
     let applied = false;
 
     // Master Warcraft: someone else chooses this defending player's blocks.
-    const chooserId = combatChooserId(ctx);
+    const chooserId = combatChooserId(ctx, 'blocks');
     const chosenFor = chooserId !== null && chooserId !== defenderId;
     const chooser = chosenFor ? chooserId : defenderId;
     for (let attempt = 1; attempt <= MAX_PROPOSALS; attempt++) {

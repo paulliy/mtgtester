@@ -20,6 +20,8 @@ export interface Division {
   type: 'assignDamage' | 'distributeCounters';
   /** "how much of the remaining 3 damage to", before the target's name. */
   ask: (remaining: number) => string;
+  /** "Up to that many": what isn't given to a target is given to none. */
+  upTo?: true;
 }
 
 /** Damage dealt inside an effect that watches what it does (Ghired's Belligerence) divides too. */
@@ -41,6 +43,7 @@ export function dividedOver(ability: Pick<Ability, 'effects'>, slot: number): Di
         total: effect.total,
         type: 'distributeCounters',
         ask: (remaining) => `how many of the remaining ${remaining} ${effect.counter} counters on`,
+        ...(effect.upTo === true ? { upTo: true as const } : {}),
       };
 }
 
@@ -53,5 +56,8 @@ export function describeTargetForLog(ctx: GameContext, id: ObjectId): string {
     (candidate) => candidate.id === id,
   );
   if (card !== undefined) return card.name;
+  // A spell or ability (Tishana's Tidebinder) by what it says.
+  const entry = ctx.state.stack.find((candidate) => candidate.id === id);
+  if (entry !== undefined) return entry.description;
   return ctx.state.players.find((p) => p.id === id)?.id ?? id;
 }

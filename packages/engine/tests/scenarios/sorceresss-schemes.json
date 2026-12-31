@@ -1,0 +1,54 @@
+{
+  "schemaVersion": 1,
+  "card": "Sorceress's Schemes",
+  "supportCards": [
+    {
+      "name": "Scenario Echo",
+      "typeLine": "Sorcery",
+      "manaCost": "{1}",
+      "oracleText": "You gain 3 life.\nFlashback {1}"
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "sorceresss-schemes-back-from-exile",
+      "title": "Sorceress's Schemes: an exiled card with flashback",
+      "clauses": [1],
+      "instructions": ["Cast Scenario Echo with flashback, then return it from exile."],
+      "expectedOutcome": "Scenario Echo is in P1's hand.",
+      "seats": {
+        "P1": {
+          "graveyard": ["Scenario Echo"],
+          "battlefield": ["Mountain", "Mountain", "Mountain", "Mountain", "Mountain"],
+          "hand": ["Sorceress's Schemes"]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/^Cast Scenario Echo/"
+        },
+        {
+          "player": "P1",
+          "choose": "/^Cast Sorceress's Schemes/",
+          "targets": ["Scenario Echo"]
+        }
+      ],
+      "expect": [
+        {
+          "zone": {
+            "player": "P1",
+            "zone": "hand",
+            "has": ["Scenario Echo"]
+          }
+        },
+        {
+          "life": {
+            "player": "P1",
+            "equals": 43
+          }
+        }
+      ]
+    }
+  ]
+}

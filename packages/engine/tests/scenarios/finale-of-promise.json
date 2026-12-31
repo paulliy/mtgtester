@@ -1,0 +1,78 @@
+{
+  "schemaVersion": 1,
+  "card": "Finale of Promise",
+  "supportCards": [
+    {
+      "name": "Scenario Flash",
+      "typeLine": "Instant",
+      "manaCost": "{2}",
+      "oracleText": "You gain 2 life."
+    },
+    {
+      "name": "Scenario Salve",
+      "typeLine": "Sorcery",
+      "manaCost": "{1}",
+      "oracleText": "You gain 3 life."
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "finale-of-promise-two-spells-again",
+      "title": "Finale of Promise: X is 2",
+      "clauses": [1],
+      "instructions": ["Target Scenario Flash and Scenario Salve, then cast both for free."],
+      "expectedOutcome": "P1 gains 5 life, and both cards are exiled.",
+      "seats": {
+        "P1": {
+          "graveyard": ["Scenario Flash", "Scenario Salve"],
+          "hand": ["Finale of Promise"],
+          "battlefield": ["Mountain", "Mountain", "Mountain", "Mountain"]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/^Cast Finale of Promise.*X=2/"
+        },
+        {
+          "player": "P1",
+          "choose": "/^Target.*Scenario Flash/"
+        },
+        {
+          "player": "P1",
+          "choose": "/^Target.*Scenario Salve/"
+        },
+        {
+          "player": "P1",
+          "choose": "/^Cast Scenario Flash/"
+        },
+        {
+          "player": "P1",
+          "choose": "/^Cast Scenario Salve/"
+        }
+      ],
+      "expect": [
+        {
+          "life": {
+            "player": "P1",
+            "equals": 45
+          }
+        },
+        {
+          "zone": {
+            "player": "P1",
+            "zone": "exile",
+            "has": ["Scenario Flash"]
+          }
+        },
+        {
+          "zone": {
+            "player": "P1",
+            "zone": "exile",
+            "has": ["Scenario Salve"]
+          }
+        }
+      ]
+    }
+  ]
+}

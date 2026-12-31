@@ -35,6 +35,7 @@ const SUPPORT = [
     oracleText: 'Flying',
   },
   spell('Scenario Blade', 'Artifact — Equipment', 'Equipped creature gets +2/+0.\nEquip {1}'),
+  spell('Scenario Tax', 'Artifact', 'Noncreature spells cost {1} more to cast.'),
   spell('Scenario Gem', 'Artifact', '{T}: Add {C}.'),
   spell('Scenario Crush', 'Instant', 'Destroy target permanent.', '{0}'),
   spell('Scenario Growth', 'Instant', 'Target creature gets +3/+3 until end of turn.', '{0}'),
@@ -179,6 +180,20 @@ const CASES: Case[] = [
         battlefield: ['Scenario Giant', 'Island'],
         libraryTop: ['Swamp'],
       },
+    },
+    [P1(`/^Cast ${HARMONY}.*power 8/`)],
+    [zone('P1', 'hand', ['Swamp']), { tapped: { card: 'Island', player: 'P1', equals: true } }],
+  ],
+  [
+    'the rest of a harmonize reduction off a tax',
+    HARMONY,
+    {
+      P1: {
+        graveyard: [HARMONY],
+        battlefield: ['Scenario Giant', 'Island'],
+        libraryTop: ['Swamp'],
+      },
+      P2: { battlefield: ['Scenario Tax'] },
     },
     [P1(`/^Cast ${HARMONY}.*power 8/`)],
     [zone('P1', 'hand', ['Swamp']), { tapped: { card: 'Island', player: 'P1', equals: true } }],

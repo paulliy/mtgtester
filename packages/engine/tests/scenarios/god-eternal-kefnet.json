@@ -1,0 +1,63 @@
+{
+  "schemaVersion": 1,
+  "card": "God-Eternal Kefnet",
+  "supportCards": [
+    {
+      "name": "Scenario Anthem",
+      "typeLine": "Sorcery",
+      "manaCost": "{4}{U}",
+      "oracleText": "You gain 5 life."
+    },
+    {
+      "name": "Scenario Study",
+      "typeLine": "Sorcery",
+      "manaCost": "{1}",
+      "oracleText": "Draw a card."
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "god-eternal-kefnet-copies-the-first-draw",
+      "title": "God-Eternal Kefnet: the first card drawn",
+      "clauses": [2],
+      "instructions": ["Draw Scenario Anthem, reveal it and cast the copy for {2}{U}."],
+      "expectedOutcome": "P1 gains 5 life and still has Scenario Anthem in hand.",
+      "seats": {
+        "P1": {
+          "hand": ["Scenario Study"],
+          "battlefield": ["God-Eternal Kefnet", "Mountain", "Island", "Island", "Island"],
+          "libraryTop": ["Scenario Anthem"]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/^Cast Scenario Study/"
+        },
+        {
+          "player": "P1",
+          "choose": "Reveal"
+        },
+        {
+          "player": "P1",
+          "choose": "/^Cast the copy/"
+        }
+      ],
+      "expect": [
+        {
+          "life": {
+            "player": "P1",
+            "equals": 45
+          }
+        },
+        {
+          "zone": {
+            "player": "P1",
+            "zone": "hand",
+            "has": ["Scenario Anthem"]
+          }
+        }
+      ]
+    }
+  ]
+}

@@ -19,6 +19,7 @@ import { withReadScope } from '../effects/layer-cache';
 import { castingPreviewContext } from '../casting/preview';
 import {
   alternativeManaCost,
+  spareAlternativeDiscount,
   castsItselfFromExile,
   castsItselfFromGraveyard,
   discardedThisTurn,
@@ -118,6 +119,8 @@ import {
   gatherRuleStatics,
   getDefByOracleId,
   exiledCastTax,
+  exiledLifeCost,
+  exiledTypeAllows,
   spellCostIncreaseFor,
   flashPermissionsFor,
   hasInstantTiming,
@@ -252,7 +255,7 @@ export type PriorityActionPayload =
    * Turning a face-down permanent face up (CR 116.2b): for its morph cost (CR 702.37e), or, when
    * it was manifested and is a creature card, for its mana cost (`via: 'manaCost'`, CR 701.40b).
    */
-  | { kind: 'turnFaceUp'; objectId: ObjectId; via?: 'manaCost' }
+  | { kind: 'turnFaceUp'; objectId: ObjectId; via?: 'manaCost'; x?: number }
   /** Paying a locked Room door's mana cost to unlock it (CR 709.5e). */
   | { kind: 'unlockDoor'; objectId: ObjectId; door: RoomDoor };
 
@@ -614,6 +617,7 @@ export function costReductionFor(
     if (entry.static.yourTurnOnly === true && ctx.state.currentTurnPlayer !== casterId) continue;
     if (entry.static.notYourTurnOnly === true && ctx.state.currentTurnPlayer === casterId) continue;
     if (entry.static.fromGraveyard === true && fromZone !== 'graveyard') continue;
+    if (entry.static.fromExile === true && fromZone !== 'exile') continue;
     if (
       entry.static.nthSpellOfTurn !== undefined &&
       (ctx.state.players.find((p) => p.id === casterId)?.spellsCastThisTurn ?? 0) !==
@@ -679,6 +683,19 @@ export function costReductionFor(
       }
     }
   }
+  const onStack = ctx.state.stack.flatMap(({ card }) => (card === null ? [] : [card]));
+  // "That copy costs {2} less to cast" (God-Eternal Kefnet).
+  generic += onStack.find((card) => card.cardId === castCardId)?.castForLess ?? 0;
+  // "It has affinity for artifacts" (Chiss-Goria): an exiled card cast by that permission.
+  const affinity = [...ctx.state.exile, ...onStack].find(
+    (card) => card.cardId === castCardId,
+  )?.castWithAffinity;
+  if (affinity !== undefined && fromZone === 'exile')
+    generic += ctx.state.battlefield.filter(
+      (perm) =>
+        perm.controllerId === casterId &&
+        computeCharacteristics(ctx, perm).types.includes(affinity),
+    ).length;
   return { generic, ...(colored !== undefined ? { colored } : {}) };
 }
 
@@ -1583,6 +1600,12 @@ function priorityOptions(ctx: GameContext, player: EnginePlayerState): EngineAct
       )
         return;
       if (exilePermissionCost !== null) baseCost = exilePermissionCost;
+      if (fromExile && !plotCast && !exiledTypeAllows(ctx, obj, castingDef.types)) return;
+      const lifeInstead = exiledFree ? exiledLifeCost(obj, castingDef.manaCost) : [];
+      if (lifeInstead.length > 0) {
+        spellAdditionalCosts = [...spellAdditionalCosts, ...lifeInstead];
+        variantLabel += ` by paying ${lifeInstead[0]!.amount} life`;
+      }
       if (castingSpellsBlockedFor(ctx, player.id, castingDef, obj)) return;
       const castCtx = castingPreviewContext(ctx, obj, player.id, castingDef);
       // Pricing the spell, bounding its payment, gathering its sources and building its options
@@ -1623,11 +1646,19 @@ function priorityOptions(ctx: GameContext, player: EnginePlayerState): EngineAct
         // CR 601.2f: reductions apply to the TOTAL cost — the mana cost with {X} given a value, plus
         // every additional cost (kicker, mode costs) — so a reduction can pay for X's share or a
         // kicker's, not just for whatever generic mana the printed cost happens to have.
+        const wayToCast =
+          variant.alternativeCast === 'nonMana'
+            ? def.alternativeCasts?.[variant.altIndex ?? 0]
+            : undefined;
+        const spareDiscount =
+          wayToCast?.kind === 'nonMana'
+            ? spareAlternativeDiscount(castCtx, player.id, obj.cardId, wayToCast)
+            : 0;
         const reduce = (c: ParsedManaCost, x: number): ParsedManaCost => {
           const reduction = reductionAt(x);
           const colored =
             reduction.colored === undefined ? c : subtractColored(c, reduction.colored);
-          return subtractGeneric(colored, reduction.generic);
+          return subtractGeneric(colored, reduction.generic + spareDiscount);
         };
         const costWithX = (x: number): ParsedManaCost => withX(unreduced, x);
         const settledX = xWhereDiscountsSettle(castCtx, castingDef);
@@ -3198,27 +3229,42 @@ function priorityOptions(ctx: GameContext, player: EnginePlayerState): EngineAct
     // Neither casting nor activating: restricted mana cannot pay it.
     const allows = allowanceFor(ctx, player.id, { kind: 'other' });
     for (const way of turnFaceUpCosts(perm, faceUpDef)) {
-      if (!canPay(way.cost, player.manaEntries, baseCastSources, allows, lifeBudget(ctx, player)))
-        continue;
-      options.push({
-        type: 'activateAbility',
-        // Only its controller sees this option, and may look at the card (CR 708.5).
-        description: `Turn ${faceUpDef.name} face up (${describeManaCost(way.cost)})`,
-        payload: {
-          kind: 'turnFaceUp',
-          objectId: perm.id,
-          ...(way.via === undefined ? {} : { via: way.via }),
-        },
-        data: {
-          sourceName: faceUpDef.name,
-          sourceZone: 'battlefield',
-          abilityDescription: 'Turn face up',
-          manaCost: describeManaCost(way.cost),
-          ...paymentPreview(ctx, player, way.cost, baseCastSources, allows),
-          publicDescription: `Turn a face-down permanent face up`,
-        },
-        interaction: { kind: 'source', sourceId: perm.id, sourceCardId: perm.cardId },
-      });
+      const affords = (x: number) =>
+        canPay(
+          withX(way.cost, x),
+          player.manaEntries,
+          baseCastSources,
+          allows,
+          lifeBudget(ctx, player),
+        );
+      if (!affords(0)) continue;
+      // One option for each X that can be paid (CR 107.3).
+      let most = 0;
+      if ((way.cost.x ?? 0) > 0) while (affords(most + 1)) most += 1;
+      for (let x = 0; x <= most; x += 1) {
+        const cost = withX(way.cost, x);
+        const forX = (way.cost.x ?? 0) > 0 ? ` with X = ${x}` : '';
+        options.push({
+          type: 'activateAbility',
+          // Only its controller sees this option, and may look at the card (CR 708.5).
+          description: `Turn ${faceUpDef.name} face up${forX} (${describeManaCost(cost)})`,
+          payload: {
+            kind: 'turnFaceUp',
+            objectId: perm.id,
+            ...(way.via === undefined ? {} : { via: way.via }),
+            ...(forX === '' ? {} : { x }),
+          },
+          data: {
+            sourceName: faceUpDef.name,
+            sourceZone: 'battlefield',
+            abilityDescription: `Turn face up${forX}`,
+            manaCost: describeManaCost(cost),
+            ...paymentPreview(ctx, player, cost, baseCastSources, allows),
+            publicDescription: `Turn a face-down permanent face up`,
+          },
+          interaction: { kind: 'source', sourceId: perm.id, sourceCardId: perm.cardId },
+        });
+      }
     }
   }
 

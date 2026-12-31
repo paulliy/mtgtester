@@ -1,0 +1,64 @@
+{
+  "schemaVersion": 1,
+  "card": "Hildibrand Manderville // Gentleman's Rise",
+  "supportCards": [
+    {
+      "name": "Scenario Crush",
+      "typeLine": "Instant",
+      "manaCost": "{1}",
+      "oracleText": "Destroy target permanent."
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "hildibrand-manderville-a-gentleman-rises",
+      "title": "Hildibrand Manderville // Gentleman's Rise: cast from the graveyard",
+      "clauses": [2],
+      "instructions": [
+        "Destroy Hildibrand Manderville, then cast Gentleman's Rise from the graveyard."
+      ],
+      "expectedOutcome": "P1 creates a 2/2 Zombie, and the card goes on an adventure in exile.",
+      "seats": {
+        "P1": {
+          "hand": ["Scenario Crush"],
+          "battlefield": [
+            "Hildibrand Manderville // Gentleman's Rise",
+            "Swamp",
+            "Swamp",
+            "Swamp",
+            "Swamp",
+            "Swamp"
+          ]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/^Cast Scenario Crush/",
+          "targets": ["Hildibrand Manderville // Gentleman's Rise"]
+        },
+        {
+          "player": "P1",
+          "choose": "/Gentleman's Rise/"
+        }
+      ],
+      "expect": [
+        {
+          "stats": {
+            "card": "Zombie",
+            "power": 2,
+            "toughness": 2,
+            "player": "P1"
+          }
+        },
+        {
+          "zone": {
+            "player": "P1",
+            "zone": "exile",
+            "has": ["Hildibrand Manderville // Gentleman's Rise"]
+          }
+        }
+      ]
+    }
+  ]
+}

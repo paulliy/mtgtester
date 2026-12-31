@@ -1,0 +1,62 @@
+{
+  "schemaVersion": 1,
+  "card": "Iroh, Tea Master",
+  "supportCards": [
+    {
+      "name": "Scenario Gem",
+      "typeLine": "Artifact",
+      "manaCost": "{1}",
+      "oracleText": "{T}: Add {C}."
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "iroh-tea-master-a-gift-for-a-friend",
+      "title": "Iroh, Tea Master: one permanent given away",
+      "clauses": [2],
+      "instructions": ["Give Scenario Gem to P2."],
+      "expectedOutcome": "P1 creates an Ally with one +1/+1 counter.",
+      "continue": {
+        "throughCombat": true
+      },
+      "seats": {
+        "P1": {
+          "battlefield": ["Iroh, Tea Master", "Scenario Gem"]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/^Targets for/",
+          "targets": ["P2", "Scenario Gem"]
+        },
+        {
+          "player": "P1",
+          "choose": "/^(Yes|Use|Pay|Copy|Exile|Put|Add|Do|Return|Sacrifice|Look)/"
+        },
+        {
+          "player": "P1",
+          "choose": "Declare attackers",
+          "targets": ["__no_attack__"]
+        }
+      ],
+      "expect": [
+        {
+          "zone": {
+            "player": "P2",
+            "zone": "battlefield",
+            "has": ["Scenario Gem"]
+          }
+        },
+        {
+          "stats": {
+            "card": "Ally",
+            "power": 2,
+            "toughness": 2,
+            "player": "P1"
+          }
+        }
+      ]
+    }
+  ]
+}

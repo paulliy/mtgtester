@@ -1,0 +1,54 @@
+{
+  "schemaVersion": 1,
+  "card": "Strict Proctor",
+  "supportCards": [
+    {
+      "name": "Scenario Herald",
+      "typeLine": "Creature — Human",
+      "manaCost": "{1}",
+      "power": "2",
+      "toughness": "2",
+      "oracleText": "When this creature enters, you gain 3 life."
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "strict-proctor-taxes-a-herald",
+      "title": "Strict Proctor: the controller does not pay",
+      "clauses": [2],
+      "instructions": ["Cast Scenario Herald, and don't pay {2}."],
+      "expectedOutcome": "Its ability is countered, so P1 gains no life.",
+      "seats": {
+        "P1": {
+          "hand": ["Scenario Herald"],
+          "battlefield": ["Strict Proctor", "Mountain", "Mountain", "Mountain"]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/^Cast Scenario Herald/"
+        },
+        {
+          "player": "P1",
+          "choose": "/^Let Scenario Herald/"
+        }
+      ],
+      "expect": [
+        {
+          "life": {
+            "player": "P1",
+            "equals": 40
+          }
+        },
+        {
+          "zone": {
+            "player": "P1",
+            "zone": "battlefield",
+            "has": ["Scenario Herald"]
+          }
+        }
+      ]
+    }
+  ]
+}

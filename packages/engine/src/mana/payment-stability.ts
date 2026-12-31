@@ -163,6 +163,7 @@ const PAYMENT_STATE_KINDS: ReadonlySet<string> = new Set([
   'snowManaSpent',
   'colorsOfManaSpent',
   'blackManaSpent',
+  'redManaSpent',
   'desertManaSpent',
 ]);
 
@@ -633,6 +634,8 @@ const RULES_IRRELEVANT_TO_PRODUCTION: ReadonlySet<string> = new Set([
   'cantAttackAlone',
   'cantAttackOrBlockUnless',
   'mayExertAsItAttacks',
+  'enlist',
+  'copyFirstDrawEachTurn',
   'cantAttackOwner',
   'cantBeCountered',
   'cantBeTargetedBySpells',

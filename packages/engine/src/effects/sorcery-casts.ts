@@ -160,6 +160,7 @@ function* exileTopsForPlay(
     grantExiledPlay(ctx, player.id, card, {
       until: effect.playUntil,
       ...(effect.free === true ? { free: true } : {}),
+      ...(effect.forLife === true ? { forLife: true } : {}),
       ...(effect.castOnly === true ? { castOnly: true } : {}),
     });
   if (effect.leftoverToken !== undefined && exiled.length > 0)

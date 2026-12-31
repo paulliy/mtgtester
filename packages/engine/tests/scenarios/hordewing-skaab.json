@@ -1,0 +1,69 @@
+{
+  "schemaVersion": 1,
+  "card": "Hordewing Skaab",
+  "supportCards": [
+    {
+      "name": "Scenario Zombie",
+      "typeLine": "Creature — Zombie",
+      "manaCost": "{1}",
+      "power": "2",
+      "toughness": "2"
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "hordewing-skaab-loots-for-each-opponent",
+      "title": "Hordewing Skaab: two opponents hit",
+      "clauses": [3],
+      "instructions": [
+        "Attack P2 with Hordewing Skaab and P3 with Scenario Zombie. Draw two cards, then discard them."
+      ],
+      "expectedOutcome": "P1 drew Island and Swamp and discarded both.",
+      "continue": {
+        "throughCombat": true
+      },
+      "seats": {
+        "P1": {
+          "battlefield": ["Hordewing Skaab", "Scenario Zombie"],
+          "libraryTop": ["Island", "Swamp"]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "Declare attackers",
+          "targets": ["P2", "P3"]
+        },
+        {
+          "player": "P1",
+          "choose": "/^(Yes|Use|Pay|Copy|Exile|Put|Add|Do|Return|Sacrifice|Look)/"
+        },
+        {
+          "player": "P1",
+          "choose": "/Island/"
+        }
+      ],
+      "expect": [
+        {
+          "zone": {
+            "player": "P1",
+            "zone": "graveyard",
+            "has": ["Island", "Swamp"]
+          }
+        },
+        {
+          "life": {
+            "player": "P2",
+            "equals": 37
+          }
+        },
+        {
+          "life": {
+            "player": "P3",
+            "equals": 38
+          }
+        }
+      ]
+    }
+  ]
+}

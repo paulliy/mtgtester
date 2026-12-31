@@ -1,0 +1,73 @@
+{
+  "schemaVersion": 1,
+  "card": "Elrond of the White Council",
+  "supportCards": [
+    {
+      "name": "Scenario Ogre",
+      "typeLine": "Creature — Ogre",
+      "manaCost": "{3}",
+      "power": "4",
+      "toughness": "4"
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "elrond-of-the-white-council-one-for-the-fellowship",
+      "title": "Elrond of the White Council: three aid votes",
+      "clauses": [1],
+      "instructions": [
+        "P2 votes for fellowship and gives up Scenario Ogre. Everyone else votes for aid."
+      ],
+      "expectedOutcome": "P1 controls Scenario Ogre, and it has three +1/+1 counters.",
+      "seats": {
+        "P1": {
+          "hand": ["Elrond of the White Council"],
+          "battlefield": ["Mountain", "Mountain", "Mountain", "Forest", "Island"]
+        },
+        "P2": {
+          "battlefield": ["Scenario Ogre"]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/^Cast Elrond of the White Council/"
+        },
+        {
+          "player": "P1",
+          "choose": "Vote for aid"
+        },
+        {
+          "player": "P2",
+          "choose": "Vote for fellowship"
+        },
+        {
+          "player": "P3",
+          "choose": "Vote for aid"
+        },
+        {
+          "player": "P4",
+          "choose": "Vote for aid"
+        }
+      ],
+      "expect": [
+        {
+          "stats": {
+            "card": "Scenario Ogre",
+            "power": 7,
+            "toughness": 7,
+            "player": "P1"
+          }
+        },
+        {
+          "counters": {
+            "card": "Elrond of the White Council",
+            "counter": "+1/+1",
+            "equals": 3,
+            "player": "P1"
+          }
+        }
+      ]
+    }
+  ]
+}

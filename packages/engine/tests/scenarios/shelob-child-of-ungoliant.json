@@ -1,0 +1,61 @@
+{
+  "schemaVersion": 1,
+  "card": "Shelob, Child of Ungoliant",
+  "supportCards": [
+    {
+      "name": "Scenario Ogre",
+      "typeLine": "Creature — Ogre",
+      "manaCost": "{3}",
+      "power": "4",
+      "toughness": "4"
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "shelob-child-of-ungoliant-wraps-up-an-ogre",
+      "title": "Shelob, Child of Ungoliant: a creature it damaged",
+      "clauses": [3],
+      "instructions": ["Attack P2. Scenario Ogre blocks and dies."],
+      "expectedOutcome": "P1 creates a Food artifact that is a copy of Scenario Ogre.",
+      "continue": {
+        "throughCombat": true
+      },
+      "seats": {
+        "P1": {
+          "battlefield": ["Shelob, Child of Ungoliant"]
+        },
+        "P2": {
+          "battlefield": ["Scenario Ogre"]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "Declare attackers",
+          "targets": ["P2"]
+        },
+        {
+          "player": "P2",
+          "choose": "Declare blockers",
+          "targets": ["Shelob, Child of Ungoliant"]
+        }
+      ],
+      "expect": [
+        {
+          "zone": {
+            "player": "P1",
+            "zone": "battlefield",
+            "has": ["Scenario Ogre"]
+          }
+        },
+        {
+          "zone": {
+            "player": "P2",
+            "zone": "graveyard",
+            "has": ["Scenario Ogre"]
+          }
+        }
+      ]
+    }
+  ]
+}

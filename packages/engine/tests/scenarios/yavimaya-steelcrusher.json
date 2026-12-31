@@ -1,0 +1,56 @@
+{
+  "schemaVersion": 1,
+  "card": "Yavimaya Steelcrusher",
+  "supportCards": [
+    {
+      "name": "Scenario Ogre",
+      "typeLine": "Creature — Ogre",
+      "manaCost": "{3}",
+      "power": "4",
+      "toughness": "4"
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "yavimaya-steelcrusher-enlists-an-ogre",
+      "title": "Yavimaya Steelcrusher: a creature that stays home",
+      "clauses": [1],
+      "instructions": ["Attack P2 with Yavimaya Steelcrusher and enlist Scenario Ogre."],
+      "expectedOutcome": "Scenario Ogre is tapped, and P2 loses 6 life.",
+      "continue": {
+        "throughCombat": true
+      },
+      "seats": {
+        "P1": {
+          "battlefield": ["Yavimaya Steelcrusher", "Scenario Ogre"]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "Declare attackers",
+          "targets": ["P2", "__no_attack__"]
+        },
+        {
+          "player": "P1",
+          "choose": "/Scenario Ogre/"
+        }
+      ],
+      "expect": [
+        {
+          "life": {
+            "player": "P2",
+            "equals": 34
+          }
+        },
+        {
+          "tapped": {
+            "card": "Scenario Ogre",
+            "player": "P1",
+            "equals": true
+          }
+        }
+      ]
+    }
+  ]
+}

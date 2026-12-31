@@ -68,7 +68,7 @@ export function aimAt(
  * The copies go on the stack in the order their controller chooses (CR 707.10d). The first answer
  * keeps the battlefield's order for all that remain, so nobody has to order copies that act alike.
  */
-export function* orderCopies<T extends { perm: EnginePermanent }>(
+export function* orderCopies<T extends { perm: Pick<EnginePermanent, 'name'> }>(
   controllerId: PlayerId,
   name: string,
   copies: readonly T[],

@@ -1,0 +1,94 @@
+{
+  "schemaVersion": 1,
+  "card": "Lathiel, the Bounteous Dawn",
+  "supportCards": [
+    {
+      "name": "Scenario Salve",
+      "typeLine": "Sorcery",
+      "manaCost": "{1}",
+      "oracleText": "You gain 3 life."
+    },
+    {
+      "name": "Scenario Bear",
+      "typeLine": "Creature — Bear",
+      "manaCost": "{1}",
+      "power": "2",
+      "toughness": "2"
+    },
+    {
+      "name": "Scenario Ogre",
+      "typeLine": "Creature — Ogre",
+      "manaCost": "{3}",
+      "power": "4",
+      "toughness": "4"
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "lathiel-the-bounteous-dawn-shares-the-gain",
+      "title": "Lathiel, the Bounteous Dawn: 3 life gained",
+      "clauses": [2],
+      "instructions": [
+        "Gain 3 life. At the end step, put two counters on Scenario Bear and none anywhere else."
+      ],
+      "expectedOutcome": "Scenario Bear has two +1/+1 counters.",
+      "continue": {
+        "throughCombat": true,
+        "toPostcombatMain": true,
+        "toEndStep": true
+      },
+      "seats": {
+        "P1": {
+          "hand": ["Scenario Salve"],
+          "battlefield": [
+            "Lathiel, the Bounteous Dawn",
+            "Scenario Bear",
+            "Scenario Ogre",
+            "Mountain"
+          ]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/^Cast Scenario Salve/"
+        },
+        {
+          "player": "P1",
+          "choose": "Declare attackers",
+          "targets": ["__no_attack__", "__no_attack__", "__no_attack__"]
+        },
+        {
+          "player": "P1",
+          "choose": "/^Target.*Scenario Bear/"
+        },
+        {
+          "player": "P1",
+          "choose": "Choose no more targets"
+        },
+        {
+          "player": "P1",
+          "choose": "2"
+        }
+      ],
+      "expect": [
+        {
+          "counters": {
+            "card": "Scenario Bear",
+            "counter": "+1/+1",
+            "equals": 2,
+            "player": "P1"
+          }
+        },
+        {
+          "counters": {
+            "card": "Scenario Ogre",
+            "counter": "+1/+1",
+            "equals": 0,
+            "player": "P1"
+          }
+        }
+      ]
+    }
+  ]
+}

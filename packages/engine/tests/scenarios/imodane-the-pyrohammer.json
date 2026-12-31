@@ -1,0 +1,70 @@
+{
+  "schemaVersion": 1,
+  "card": "Imodane, the Pyrohammer",
+  "supportCards": [
+    {
+      "name": "Scenario Bolt",
+      "typeLine": "Sorcery",
+      "manaCost": "{1}",
+      "oracleText": "Scenario Bolt deals 3 damage to any target."
+    },
+    {
+      "name": "Scenario Wall",
+      "typeLine": "Creature — Wall",
+      "manaCost": "{1}",
+      "power": "0",
+      "toughness": "6"
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "imodane-the-pyrohammer-everyone-feels-the-bolt",
+      "title": "Imodane, the Pyrohammer: a single target",
+      "clauses": [1],
+      "instructions": ["Deal 3 damage to P2's Scenario Wall with Scenario Bolt."],
+      "expectedOutcome": "Each opponent is dealt 3 damage.",
+      "seats": {
+        "P1": {
+          "hand": ["Scenario Bolt"],
+          "battlefield": ["Imodane, the Pyrohammer", "Mountain"]
+        },
+        "P2": {
+          "battlefield": ["Scenario Wall"]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/^Cast Scenario Bolt/",
+          "targets": ["Scenario Wall"]
+        }
+      ],
+      "expect": [
+        {
+          "life": {
+            "player": "P2",
+            "equals": 37
+          }
+        },
+        {
+          "life": {
+            "player": "P3",
+            "equals": 37
+          }
+        },
+        {
+          "life": {
+            "player": "P4",
+            "equals": 37
+          }
+        },
+        {
+          "life": {
+            "player": "P1",
+            "equals": 40
+          }
+        }
+      ]
+    }
+  ]
+}

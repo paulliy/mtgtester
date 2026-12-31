@@ -7153,6 +7153,7 @@ const BATCH_CHUNK_005: readonly CompiledCard[] = [
           effects: [
             {
               op: 'createToken',
+              investigates: true,
               spec: {
                 name: 'Clue',
                 typeLine: 'Artifact — Clue',
@@ -15796,6 +15797,7 @@ const BATCH_CHUNK_009: readonly CompiledCard[] = [
           effects: [
             {
               op: 'createToken',
+              investigates: true,
               spec: {
                 name: 'Clue',
                 typeLine: 'Artifact — Clue',
@@ -18189,54 +18191,6 @@ const BATCH_CHUNK_011: readonly CompiledCard[] = [
     },
   },
   {
-    oracleId: '8652d88f-edca-4235-b942-6e7467608de8',
-    name: 'Boon-Bringer Valkyrie',
-    handledLines: ['Backup 1'],
-    def: {
-      triggers: [
-        {
-          kind: 'triggered',
-          trigger: {
-            when: 'enters',
-            subject: {
-              kind: 'self',
-            },
-          },
-          optional: false,
-          targets: [
-            {
-              kind: 'creature',
-            },
-          ],
-          effects: [
-            {
-              op: 'putCounters',
-              target: 0,
-              counter: '+1/+1',
-              count: 1,
-            },
-            {
-              op: 'grantKeywordUntilEot',
-              target: 0,
-              keyword: 'flying',
-            },
-            {
-              op: 'grantKeywordUntilEot',
-              target: 0,
-              keyword: 'first strike',
-            },
-            {
-              op: 'grantKeywordUntilEot',
-              target: 0,
-              keyword: 'lifelink',
-            },
-          ],
-          description: 'Backup 1',
-        },
-      ],
-    },
-  },
-  {
     oracleId: '4cdf524a-1a99-4143-823b-d3c5c867c580',
     name: 'Colossal Plow',
     handledLines: [
@@ -20265,6 +20219,7 @@ const BATCH_CHUNK_012: readonly CompiledCard[] = [
           },
           {
             op: 'createToken',
+            investigates: true,
             spec: {
               name: 'Clue',
               typeLine: 'Artifact — Clue',
@@ -27229,45 +27184,6 @@ const BATCH_CHUNK_015: readonly CompiledCard[] = [
             },
           ],
           description: 'When this creature enters, each opponent mills two cards. Then you scry 2.',
-        },
-      ],
-    },
-  },
-  {
-    oracleId: '15f89b06-5025-4c9f-bf51-e25bc5c2dd6b',
-    name: 'Saiba Cryptomancer',
-    handledLines: ['Backup 1'],
-    def: {
-      triggers: [
-        {
-          kind: 'triggered',
-          trigger: {
-            when: 'enters',
-            subject: {
-              kind: 'self',
-            },
-          },
-          optional: false,
-          targets: [
-            {
-              kind: 'creature',
-            },
-          ],
-          effects: [
-            {
-              op: 'putCounters',
-              target: 0,
-              counter: '+1/+1',
-              count: 1,
-            },
-            {
-              op: 'grantKeywordUntilEot',
-              target: 0,
-              keyword: 'hexproof',
-            },
-          ],
-          description:
-            "Backup 1 (When this creature enters, put a +1/+1 counter on target creature. If that's another creature, it gains the following ability until end of turn.)",
         },
       ],
     },

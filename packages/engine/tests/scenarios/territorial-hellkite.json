@@ -1,0 +1,38 @@
+{
+  "schemaVersion": 1,
+  "card": "Territorial Hellkite",
+  "supportCards": [],
+  "scenarios": [
+    {
+      "id": "territorial-hellkite-attacks-someone-at-random",
+      "title": "Territorial Hellkite: the first combat",
+      "clauses": [2],
+      "instructions": ["Begin combat with three opponents."],
+      "expectedOutcome": "Territorial Hellkite has to attack the opponent it chose.",
+      "continue": {
+        "throughCombat": true
+      },
+      "seats": {
+        "P1": {
+          "battlefield": ["Territorial Hellkite"]
+        }
+      },
+      "script": [],
+      "expect": [
+        {
+          "tapped": {
+            "card": "Territorial Hellkite",
+            "player": "P1",
+            "equals": true
+          }
+        },
+        {
+          "life": {
+            "player": "P2",
+            "equals": 34
+          }
+        }
+      ]
+    }
+  ]
+}

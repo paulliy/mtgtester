@@ -1,0 +1,69 @@
+{
+  "schemaVersion": 1,
+  "card": "Songcrafter Mage",
+  "supportCards": [
+    {
+      "name": "Scenario Ogre",
+      "typeLine": "Creature — Ogre",
+      "manaCost": "{3}",
+      "power": "4",
+      "toughness": "4"
+    },
+    {
+      "name": "Scenario Anthem",
+      "typeLine": "Sorcery",
+      "manaCost": "{4}{U}",
+      "oracleText": "You gain 5 life."
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "songcrafter-mage-an-old-song-again",
+      "title": "Songcrafter Mage: harmonize with an Ogre",
+      "clauses": [2],
+      "instructions": [
+        "Target Scenario Anthem in your graveyard, then cast it for {U}, tapping Scenario Ogre."
+      ],
+      "expectedOutcome": "P1 gains 5 life, and Scenario Anthem is exiled.",
+      "seats": {
+        "P1": {
+          "graveyard": ["Scenario Anthem"],
+          "battlefield": ["Forest", "Island", "Mountain", "Scenario Ogre", "Island"],
+          "hand": ["Songcrafter Mage"]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/^Cast Songcrafter Mage/"
+        },
+        {
+          "player": "P1",
+          "choose": "/^Cast Scenario Anthem.*power 4/"
+        }
+      ],
+      "expect": [
+        {
+          "life": {
+            "player": "P1",
+            "equals": 45
+          }
+        },
+        {
+          "zone": {
+            "player": "P1",
+            "zone": "exile",
+            "has": ["Scenario Anthem"]
+          }
+        },
+        {
+          "tapped": {
+            "card": "Scenario Ogre",
+            "player": "P1",
+            "equals": true
+          }
+        }
+      ]
+    }
+  ]
+}

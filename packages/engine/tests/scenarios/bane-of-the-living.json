@@ -1,0 +1,76 @@
+{
+  "schemaVersion": 1,
+  "card": "Bane of the Living",
+  "supportCards": [
+    {
+      "name": "Scenario Bear",
+      "typeLine": "Creature — Bear",
+      "manaCost": "{1}",
+      "power": "2",
+      "toughness": "2"
+    },
+    {
+      "name": "Scenario Ogre",
+      "typeLine": "Creature — Ogre",
+      "manaCost": "{3}",
+      "power": "4",
+      "toughness": "4"
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "bane-of-the-living-turned-up-for-two",
+      "title": "Bane of the Living: X is 2",
+      "clauses": [1, 2],
+      "instructions": ["Cast Bane of the Living face down, then turn it face up with X = 2."],
+      "expectedOutcome": "Scenario Bear dies, and Scenario Ogre is 2/2.",
+      "seats": {
+        "P1": {
+          "hand": ["Bane of the Living"],
+          "battlefield": ["Swamp", "Swamp", "Swamp", "Swamp", "Swamp", "Swamp", "Swamp"]
+        },
+        "P2": {
+          "battlefield": ["Scenario Bear"]
+        },
+        "P3": {
+          "battlefield": ["Scenario Ogre"]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/^Cast Bane of the Living face down/"
+        },
+        {
+          "player": "P1",
+          "choose": "/^Turn Bane of the Living face up with X = 2/"
+        }
+      ],
+      "expect": [
+        {
+          "zone": {
+            "player": "P2",
+            "zone": "graveyard",
+            "has": ["Scenario Bear"]
+          }
+        },
+        {
+          "stats": {
+            "card": "Scenario Ogre",
+            "power": 2,
+            "toughness": 2,
+            "player": "P3"
+          }
+        },
+        {
+          "stats": {
+            "card": "Bane of the Living",
+            "power": 2,
+            "toughness": 1,
+            "player": "P1"
+          }
+        }
+      ]
+    }
+  ]
+}

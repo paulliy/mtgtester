@@ -8,11 +8,27 @@ import { evaluateCondition } from '../cards/condition';
 import { withReadScope } from './layer-cache';
 import { effectSourceTraits, type EffectSource } from './resolve';
 import { additionalTypedTriggerCopies, queueTriggersForEvent } from '../state/objects';
-import { triggersOf, isCreaturePermanent } from '../state/queries';
+import { allStackTargets } from '../stack/retarget';
+import { isCreaturePermanent, triggersOf } from '../state/queries';
 import type { GameContext } from '../state/types';
 
 /** The sources whose damage in one simultaneous event was already seen, by that event. */
 const seenInEvent = new WeakMap<object, Set<string>>();
+
+/** Whether the source is an instant or sorcery spell whose only target is this creature. */
+function targetsOnly(ctx: GameContext, source: EffectSource, hit: ObjectId | undefined): boolean {
+  const spell = source.resolvingStackObject;
+  const creature = ctx.state.battlefield.find((perm) => perm.id === hit);
+  if (spell?.kind !== 'spell' || creature === undefined) return false;
+  const { types } = effectSourceTraits(ctx, source);
+  const targets = allStackTargets(spell);
+  return (
+    types.some((type) => type === 'Instant' || type === 'Sorcery') &&
+    isCreaturePermanent(ctx, creature) &&
+    targets.length > 0 &&
+    targets.every((id) => id === hit)
+  );
+}
 
 /**
  * Queue the triggers one hit sets off. `event` is what every hit dealt at the same time shares:
@@ -24,7 +40,9 @@ export function queueSourceDamage(
   source: EffectSource,
   sourceKey: string,
   amount: number,
-  hit: { permanentId: ObjectId; playerId?: undefined } | { playerId: PlayerId },
+  hit:
+    | { permanentId: ObjectId; playerId?: undefined }
+    | { playerId: PlayerId; permanentId?: undefined },
   event: object | undefined,
 ): void {
   let first = true;
@@ -52,6 +70,8 @@ export function queueSourceDamage(
         if (spec.eachHit !== true && !first) continue;
         if (spec.exactly !== undefined && amount !== spec.exactly) continue;
         if (spec.other === true && sourceKey === perm.id) continue;
+        if (spec.spellTargetsOnlyIt === true && !targetsOnly(ctx, source, hit.permanentId))
+          continue;
         if (
           spec.color !== undefined &&
           !effectSourceTraits(ctx, source).colors.includes(spec.color)

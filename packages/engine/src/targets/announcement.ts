@@ -71,6 +71,8 @@ export function countTargetsCanComplete(
         spec.equalToughness === true ||
         spec.differentManaValues === true ||
         spec.sharePermanentType === true ||
+        spec.differentOwners === true ||
+        spec.sameOwner === true ||
         spec.differentControllers === true) &&
       picked.some(
         (id, offset) => !withinGroupLimits(ctx, spec, picked.slice(0, offset), [id]).includes(id),

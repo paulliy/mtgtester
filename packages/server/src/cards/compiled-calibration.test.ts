@@ -8,6 +8,7 @@ import { describe, expect, it } from 'vitest';
 import {
   CALIBRATION_PATH,
   buildCalibrationSet,
+  calibrationTarget,
   pickCases,
   scoreCalibration,
   type CalibrationCase,
@@ -17,6 +18,7 @@ import {
   canonicalBehavior,
   compileTarget,
   pinnedPool,
+  withheldTarget,
 } from '../../../../scripts/card-compiler/lib';
 import { textCheck } from '../../../../scripts/card-compiler/render';
 
@@ -25,7 +27,7 @@ const committed = (
   JSON.parse(readFileSync(resolve(root, CALIBRATION_PATH), 'utf8')) as { cases: CalibrationCase[] }
 ).cases;
 const pinned = new Map(pinnedPool().map((row) => [row.card.name, row]));
-const targetOf = (name: string) => compileTarget(pinned.get(name)!)!;
+const targetOf = (item: CalibrationCase) => calibrationTarget(pinned.get(item.name)!, item)!;
 
 describe('the calibration set', () => {
   it('is the one the audited trial patches build today', () => {
@@ -33,14 +35,25 @@ describe('the calibration set', () => {
   }, 60_000);
 
   it('holds enough wrong patches and correct ones', () => {
-    // A case leaves the set once the interpreter reads its card, so the set shrinks as coverage
-    // grows: every patch accepted in review whose card is still unread is already in it, and both
-    // patches that the trial 01 audit found wrong have left. A trial takes six wrong and four right.
+    // A card the interpreter has learned to read stays: its lines are withheld for the check. A
+    // trial takes six wrong and four right.
     const count = (expected: CalibrationCase['expected']) =>
       committed.filter((item) => item.expected === expected).length;
-    expect(count('different')).toBeGreaterThanOrEqual(8);
-    expect(count('same')).toBeGreaterThanOrEqual(8);
+    expect(count('different')).toBeGreaterThanOrEqual(60);
+    expect(count('same')).toBeGreaterThanOrEqual(60);
     expect(new Set(committed.map((item) => item.id)).size).toBe(committed.length);
+  });
+
+  it('keeps a card the interpreter reads by now, with its lines withheld', () => {
+    const read = committed.find((item) => item.name === 'Lotus Field')!;
+    expect(compileTarget(pinned.get(read.name)!)).toBeNull();
+    const target = targetOf(read);
+    expect(target.lines).toEqual(read.lines);
+    expect(target.card).toEqual(pinned.get(read.name)!.card);
+  });
+
+  it('refuses a target whose lines are not all on the card', () => {
+    expect(withheldTarget(pinned.get('Lotus Field')!, ['Draw a card.'])).toBeNull();
   });
 
   it('has only valid patches, and every broken variant differs from its correct patch', () => {
@@ -48,7 +61,7 @@ describe('the calibration set', () => {
       committed.filter((item) => item.expected === 'same').map((item) => [item.name, item]),
     );
     for (const item of committed) {
-      const target = targetOf(item.name);
+      const target = targetOf(item);
       const applied = applyPatch(target, item.def);
       expect(applied.ok, `${item.id}: ${applied.issues.join('; ')}`).toBe(true);
       if (!item.id.includes('~')) continue;
@@ -62,7 +75,7 @@ describe('the calibration set', () => {
   it('never gets a wrong patch past the free text check', () => {
     // The renderer settles a patch as "same" with no model call, so it must not match these.
     for (const item of committed.filter((entry) => entry.expected === 'different')) {
-      const target = targetOf(item.name);
+      const target = targetOf(item);
       const verdict = textCheck(item.def, target.lines, target.name, target.card.oracleText ?? '');
       expect(verdict.verdict, item.id).not.toBe('match');
     }
@@ -70,7 +83,7 @@ describe('the calibration set', () => {
 });
 
 describe('choosing calibration cases for a trial', () => {
-  // Made up, because the committed set shrinks each time the engine learns to read one of its cards.
+  // Made up, because the committed set is rebuilt from the audited patches.
   const pool: CalibrationCase[] = Array.from({ length: 12 }, (_, at) => `Card ${at + 1}`).flatMap(
     (name) =>
       (['same', 'different'] as const).map((expected) => ({
@@ -78,6 +91,7 @@ describe('choosing calibration cases for a trial', () => {
         name,
         expected,
         origin: 'test',
+        lines: [],
         def: {},
       })),
   );

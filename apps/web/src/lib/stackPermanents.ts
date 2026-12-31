@@ -33,12 +33,19 @@ export function stackKey(p: SpectatorPermanent): string {
   ].join('|');
 }
 
-export function groupPermanents(perms: SpectatorPermanent[]): GroupedPermanent[] {
+/**
+ * `offers`: what each permanent can do now, which also has to be the same for one tile. A token
+ * copy with a cheaper equip cost (Firion, Wild Rose Warrior) looks like the card it copies.
+ */
+export function groupPermanents(
+  perms: SpectatorPermanent[],
+  offers: (permanent: SpectatorPermanent) => string = () => '',
+): GroupedPermanent[] {
   // A Map, not a linear scan that rebuilt every candidate's key on every comparison: a wide
   // board made drawing one seat quadratic in its permanent count, on every state push.
   const groups = new Map<string, GroupedPermanent>();
   for (const perm of perms) {
-    const key = stackKey(perm);
+    const key = `${stackKey(perm)}|${offers(perm)}`;
     const existing = groups.get(key);
     if (existing === undefined) groups.set(key, { permanent: perm, count: 1 });
     else existing.count++;

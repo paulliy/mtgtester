@@ -1,0 +1,62 @@
+{
+  "schemaVersion": 1,
+  "card": "Firion, Wild Rose Warrior",
+  "supportCards": [
+    {
+      "name": "Scenario Sword",
+      "typeLine": "Artifact — Equipment",
+      "manaCost": "{1}",
+      "oracleText": "Equipped creature gets +2/+0.\nEquip {2}"
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "firion-wild-rose-warrior-a-cheaper-twin",
+      "title": "Firion, Wild Rose Warrior: an Equipment that entered",
+      "clauses": [1, 2],
+      "instructions": ["Cast Scenario Sword, then equip the token copy for {0}."],
+      "expectedOutcome": "Firion has haste and gets +2/+0.",
+      "seats": {
+        "P1": {
+          "hand": ["Scenario Sword"],
+          "battlefield": ["Firion, Wild Rose Warrior", "Mountain"]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/^Cast Scenario Sword/"
+        },
+        {
+          "player": "P1",
+          "choose": "/[Ee]quip/",
+          "targets": ["Firion, Wild Rose Warrior"]
+        }
+      ],
+      "expect": [
+        {
+          "zone": {
+            "player": "P1",
+            "zone": "battlefield",
+            "has": ["Scenario Sword", "Scenario Sword"]
+          }
+        },
+        {
+          "stats": {
+            "card": "Firion, Wild Rose Warrior",
+            "power": 5,
+            "toughness": 3,
+            "player": "P1"
+          }
+        },
+        {
+          "keywords": {
+            "card": "Firion, Wild Rose Warrior",
+            "player": "P1",
+            "has": ["haste"]
+          }
+        }
+      ]
+    }
+  ]
+}

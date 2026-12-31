@@ -1,0 +1,56 @@
+{
+  "schemaVersion": 1,
+  "card": "Entreat the Angels",
+  "supportCards": [],
+  "scenarios": [
+    {
+      "id": "entreat-the-angels-a-miracle-of-two",
+      "title": "Entreat the Angels: the first card drawn",
+      "clauses": [1, 2],
+      "instructions": ["Draw Entreat the Angels, reveal it and pay {2}{W}{W}."],
+      "expectedOutcome": "P1 creates two Angels.",
+      "turn": {
+        "player": "P4"
+      },
+      "continue": {
+        "throughPrecombatMains": 1
+      },
+      "seats": {
+        "P1": {
+          "libraryTop": ["Entreat the Angels"],
+          "battlefield": ["Plains", "Plains", "Plains", "Plains"]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/^Reveal/"
+        },
+        {
+          "player": "P1",
+          "choose": "/^Cast Entreat/"
+        },
+        {
+          "player": "P1",
+          "choose": "/^X ?= ?2/"
+        }
+      ],
+      "expect": [
+        {
+          "zone": {
+            "player": "P1",
+            "zone": "battlefield",
+            "has": ["Angel", "Angel"]
+          }
+        },
+        {
+          "zone": {
+            "player": "P1",
+            "zone": "graveyard",
+            "has": ["Entreat the Angels"]
+          }
+        }
+      ]
+    }
+  ]
+}

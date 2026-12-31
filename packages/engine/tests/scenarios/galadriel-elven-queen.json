@@ -1,0 +1,74 @@
+{
+  "schemaVersion": 1,
+  "card": "Galadriel, Elven-Queen",
+  "supportCards": [
+    {
+      "name": "Scenario Elf",
+      "typeLine": "Creature — Elf",
+      "manaCost": "{1}",
+      "power": "1",
+      "toughness": "1"
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "galadriel-elven-queen-the-council-chooses-dominion",
+      "title": "Galadriel, Elven-Queen: another Elf entered",
+      "clauses": [1],
+      "instructions": [
+        "Cast Scenario Elf, then begin combat. Three players vote for dominion. Choose Galadriel as your Ring-bearer."
+      ],
+      "expectedOutcome": "Galadriel gets a +1/+1 counter.",
+      "continue": {
+        "throughCombat": true
+      },
+      "seats": {
+        "P1": {
+          "hand": ["Scenario Elf"],
+          "battlefield": ["Galadriel, Elven-Queen", "Mountain"]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/^Cast Scenario Elf/"
+        },
+        {
+          "player": "P1",
+          "choose": "Vote for dominion"
+        },
+        {
+          "player": "P2",
+          "choose": "Vote for dominion"
+        },
+        {
+          "player": "P3",
+          "choose": "Vote for dominion"
+        },
+        {
+          "player": "P4",
+          "choose": "Vote for guidance"
+        },
+        {
+          "player": "P1",
+          "choose": "/Galadriel/"
+        },
+        {
+          "player": "P1",
+          "choose": "Declare attackers",
+          "targets": ["__no_attack__"]
+        }
+      ],
+      "expect": [
+        {
+          "counters": {
+            "card": "Galadriel, Elven-Queen",
+            "counter": "+1/+1",
+            "equals": 1,
+            "player": "P1"
+          }
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,70 @@
+{
+  "schemaVersion": 1,
+  "card": "Boon-Bringer Valkyrie",
+  "supportCards": [
+    {
+      "name": "Scenario Bear",
+      "typeLine": "Creature — Bear",
+      "manaCost": "{1}",
+      "power": "2",
+      "toughness": "2"
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "boon-bringer-valkyrie-brings-the-boon",
+      "title": "Boon-Bringer Valkyrie: another creature",
+      "clauses": [1, 2],
+      "instructions": ["Put the counter on Scenario Bear."],
+      "expectedOutcome": "Scenario Bear is a 3/3 with flying, first strike and lifelink.",
+      "seats": {
+        "P1": {
+          "battlefield": ["Mountain", "Mountain", "Mountain", "Plains", "Plains", "Scenario Bear"],
+          "hand": ["Boon-Bringer Valkyrie"]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/^Cast Boon-Bringer Valkyrie/"
+        },
+        {
+          "player": "P1",
+          "choose": "/^Targets for/",
+          "targets": ["Scenario Bear"]
+        }
+      ],
+      "expect": [
+        {
+          "stats": {
+            "card": "Scenario Bear",
+            "power": 3,
+            "toughness": 3,
+            "player": "P1"
+          }
+        },
+        {
+          "keywords": {
+            "card": "Scenario Bear",
+            "player": "P1",
+            "has": ["flying"]
+          }
+        },
+        {
+          "keywords": {
+            "card": "Scenario Bear",
+            "player": "P1",
+            "has": ["first strike"]
+          }
+        },
+        {
+          "keywords": {
+            "card": "Scenario Bear",
+            "player": "P1",
+            "has": ["lifelink"]
+          }
+        }
+      ]
+    }
+  ]
+}

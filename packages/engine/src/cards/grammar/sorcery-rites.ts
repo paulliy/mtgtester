@@ -15,7 +15,7 @@ import { EVERY_OPPONENT } from './paired-forms';
 const CREATURE = ofType('Creature');
 const ARTIFACT = ofType('Artifact');
 const UP_TO_ONE = { min: 0, max: 1 };
-const VOID: Condition = { kind: 'voidThisTurn' };
+export const VOID: Condition = { kind: 'voidThisTurn' };
 const ZOMBIE_DRUID = creatureToken({
   name: 'Zombie Druid',
   subtypes: ['Zombie', 'Druid'],
@@ -38,7 +38,7 @@ const atLeast = (left: Value, n: number): Condition => ({
   right: constant(n),
 });
 
-const VOID_TEXT =
+export const VOID_TEXT =
   'if a nonland permanent left the battlefield this turn or a spell was warped this turn';
 
 /** "Void — … instead …" (Decode Transmissions): the line before it is what happens otherwise. */

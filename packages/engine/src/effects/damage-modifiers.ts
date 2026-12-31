@@ -155,7 +155,10 @@ export function collectDamageModifiers(ctx: GameContext, event: DamageEvent): Da
     event.combat &&
     (shield.all ||
       shield.exceptSources?.some((id) => id !== event.source.id) === true ||
-      (recipient.kind === 'player' && shield.players[recipient.player.id] === true))
+      (recipient.kind === 'player' &&
+        (shield.players[recipient.player.id] === true ||
+          (shield.duringCombat?.[recipient.player.id] !== undefined &&
+            shield.duringCombat[recipient.player.id] === ctx.state.currentCombatId))))
   ) {
     const tokenSpec =
       recipient.kind === 'player' ? shield.tokenSpecs?.[recipient.player.id] : undefined;
@@ -267,6 +270,7 @@ export function collectDamageModifiers(ctx: GameContext, event: DamageEvent): Da
         damageShield.reflect !== undefined ||
         damageShield.oneShot === true ||
         damageShield.gainsLife === true ||
+        damageShield.intoCounters !== undefined ||
         damageShield.thenTrigger !== undefined ||
         remaining !== undefined,
       onPrevented: (prevented) => {
@@ -279,6 +283,13 @@ export function collectDamageModifiers(ctx: GameContext, event: DamageEvent): Da
           (ctx.state.preventedLifeGain ??= []).push({
             playerId: damageShield.effectSource.controllerId,
             amount: prevented,
+          });
+        if (damageShield.intoCounters !== undefined && damageShield.object !== undefined)
+          (ctx.state.preventedCounters ??= []).push({
+            objectId: damageShield.object.id,
+            counter: damageShield.intoCounters,
+            amount: prevented,
+            source: damageShield.effectSource,
           });
         if (damageShield.thenTrigger !== undefined)
           queuePreventionTrigger(ctx, damageShield, event.source, prevented);

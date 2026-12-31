@@ -50,6 +50,14 @@ describe('Effect op discovery', () => {
     expect(effectOps('ability.ts', source('draw', 'angelGrace'))).toEqual(['draw', 'angelGrace']);
   });
 
+  it('reads every op of a member that shares one alias of names', () => {
+    const plain = "export type PlainOp = 'winGame' | 'noOp';\n";
+    expect(
+      effectOps('ability.ts', `${plain}export type Effect = { op: PlainOp } | { op: 'draw' };`),
+    ).toEqual(['winGame', 'noOp', 'draw']);
+    expect(() => effectOps('ability.ts', 'export type Effect = { op: Unknown };')).toThrow(/`op`/);
+  });
+
   it('refuses a member it cannot read rather than skipping it', () => {
     expect(() =>
       effectOps('ability.ts', "export type Effect = { op: 'a' } | OtherEffect;"),
