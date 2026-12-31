@@ -6,20 +6,20 @@ Each of the 5917 cards in the [EDHREC ready list](edhrec-ready-list.md) that is 
 
 | Failing slot | Cards | Share of slots |
 | ------------ | ----: | -------------: |
-| line | 3823 | 19.34% |
-| subject | 999 | 4.58% |
-| effect | 638 | 2.77% |
+| line | 3838 | 19.37% |
+| subject | 994 | 4.57% |
+| effect | 631 | 2.75% |
 | cost | 171 | 0.59% |
 | target | 98 | 0.37% |
-| trigger event | 74 | 0.28% |
+| trigger event | 73 | 0.28% |
 | condition | 65 | 0.21% |
-| amount | 37 | 0.11% |
+| amount | 35 | 0.11% |
 | card filter | 8 | 0.02% |
 | spell filter | 4 | 0.02% |
 
 `line` means no slot recorded a failure inside the line: the line matched no sentence shape at all.
 
-## line (3823)
+## line (3838)
 
 - 11 × `modular n` (Arcbound Ravager, Arcbound Crusher, Scrapyard Recombiner)
 - 10 × `when this land enters, it deals n damage to target opponent` (Abraded Bluffs, Bristling Backwoods, Jagged Barrens)
@@ -37,7 +37,7 @@ Each of the 5917 cards in the [EDHREC ready list](edhrec-ready-list.md) that is 
 - 5 × `suspend n—{m}` (Search for Tomorrow, Sol Talisman, Ancestral Vision)
 - 5 × `prowess` (Stormcatch Mentor, Queen Brahne, Monastery Swiftspear)
 
-## subject (999)
+## subject (994)
 
 - 26 × `target creature you control` (Bridgeworks Battle, Tyvar's Stand, Sylvan Safekeeper)
 - 25 × `~` (Yahenni, Undying Partisan, Paradise Druid, Poison Dart Frog)
@@ -55,7 +55,7 @@ Each of the 5917 cards in the [EDHREC ready list](edhrec-ready-list.md) that is 
 - 5 × `that creature` (Tragic Slip, Reyav, Master Smith, Ogre Battledriver)
 - 5 × `creatures with different powers` (Augur of Autumn, Redemption Choir, Leinore, Autumn Sovereign)
 
-## effect (638)
+## effect (631)
 
 - 12 × `look at the top n cards of your library` (Experimental Augury, Flow State, Kamahl's Druidic Vow)
 - 7 × `attacking` (Ilharg, the Raze-Boar, Persistent Marshstalker, Minion of the Mighty)
@@ -109,7 +109,7 @@ Each of the 5917 cards in the [EDHREC ready list](edhrec-ready-list.md) that is 
 - 1 × `artifact, target creature, target enchantment,` (Decimate)
 - 1 × `noncreature permanents` (Terastodon)
 
-## trigger event (74)
+## trigger event (73)
 
 - 4 × `whenever enchanted land is tapped for mana, its controller adds an additional n mana of any color` (Fertile Ground, Trace of Abundance, Buried in the Garden)
 - 2 × `whenever this equipment becomes unattached from a permanent, sacrifice that permanent` (Grafted Exoskeleton, Grafted Wargear)
@@ -145,9 +145,9 @@ Each of the 5917 cards in the [EDHREC ready list](edhrec-ready-list.md) that is 
 - 1 × `a counter was put on ~ this turn` (Wakka, Devoted Guardian)
 - 1 × `a nonland permanent left the battlefield this turn or a spell was warped this turn` (Elegy Acolyte)
 
-## amount (37)
+## amount (35)
 
-- 10 × `its power` (Threefold Thunderhulk, Itzquinth, Firstborn of Gishath, Widespread Brutality)
+- 9 × `its power` (Threefold Thunderhulk, Itzquinth, Firstborn of Gishath, Widespread Brutality)
 - 2 × `the power of target creature you control` (Soul's Majesty, Wall of Reverence)
 - 2 × `that much` (Foul-Tongue Shriek, Amazing Alliance)
 - 2 × `that many` (Illuminate History, Whirlpool Rider)

@@ -25,6 +25,7 @@
     "Division/halving Value",
     "Dynamic mana-value comparand in selectors",
     "Enter-with-counters rider on blink, reanimation and copy",
+    "Exile-and-return with delayed riders",
     "Face-down pile split with opponent choice",
     "Global alternative cost for spells",
     "Grant landwalk, horsemanship and afflict keywords",
@@ -258,26 +259,6 @@
     },
     {
       "rank": 9,
-      "feature": "Exile-and-return with delayed riders",
-      "description": "Add exile with a delayed return including optional immediate return, attached Auras and returning all cards exiled by the source.",
-      "cards": 1,
-      "weightedCards": 1,
-      "weightedDecks": 12419,
-      "slotShare": 0.00001477,
-      "xmageKnown": 0,
-      "members": [
-        {
-          "name": "Flickerform",
-          "rank": 9912,
-          "decks": 12419,
-          "xmageBucket": "xmage-custom-classes",
-          "trial": "docs/reviews/card-compiler-trial-02",
-          "reason": "The schema has no effect that exiles the enchanted creature together with all Auras attached to it and later returns the other exiled cards attached to that creature; exileTargetReturnAtNextEndStep covers only one target."
-        }
-      ]
-    },
-    {
-      "rank": 10,
       "feature": "Temporary or permanent characteristic-setting effects",
       "description": "Add set-base-P/T, add/lose types and abilities, set color, and become-copy effects with durations (EOT, until next turn, permanent) and X-valued P/T.",
       "cards": 1,
@@ -297,7 +278,7 @@
       ]
     },
     {
-      "rank": 11,
+      "rank": 10,
       "feature": "Per-player scope and chooser on effects",
       "description": "Add player-scope/chooser fields so each player (or the event player/chosen opponent) performs hand-shuffle, sacrifice choice, return-to-hand, draw, mana and graveyard returns.",
       "cards": 1,
@@ -317,7 +298,7 @@
       ]
     },
     {
-      "rank": 12,
+      "rank": 11,
       "feature": "Unless-you-do non-mana payments",
       "description": "Support 'unless you return a land / tap two creatures' as a choice with sacrifice-or-draw fallback.",
       "cards": 1,
@@ -353,14 +334,6 @@
       "xmageBucket": "xmage-known-classes",
       "trial": "docs/reviews/card-compiler-trial-02",
       "reason": "No effect makes its controller control an opponent during their next turn, and the activation cost reduction by the equipped creature's power cannot be expressed."
-    },
-    {
-      "name": "Island Sanctuary",
-      "rank": 10469,
-      "decks": 11348,
-      "xmageBucket": "xmage-custom-classes",
-      "trial": "docs/reviews/card-compiler-trial-02",
-      "reason": "The schema cannot replace a draw-step draw with an optional skip, nor express 'you can't be attacked except by creatures with flying and/or islandwalk until your next turn' as a single exact restriction."
     },
     {
       "name": "Mizzix, Replica Rider",
@@ -642,6 +615,10 @@
       "by": "modeled"
     },
     {
+      "name": "Flickerform",
+      "by": "modeled"
+    },
+    {
       "name": "Fog Bank",
       "by": "modeled"
     },
@@ -735,6 +712,10 @@
     },
     {
       "name": "Invoke Justice",
+      "by": "modeled"
+    },
+    {
+      "name": "Island Sanctuary",
       "by": "modeled"
     },
     {
