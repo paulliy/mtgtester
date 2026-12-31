@@ -36,6 +36,7 @@ import {
   getDefByOracleId,
   maximumHandSizeOf,
   triggersOf,
+  delayedSourceName,
 } from '../state/queries';
 import type {
   EffectExpiry,
@@ -578,7 +579,7 @@ export function queueStepTriggers(
         controllerId: delayed.controllerId,
         sourceCardId: delayed.sourceCardId,
         sourceOracleId: delayed.sourceOracleId,
-        sourceName: 'Delayed Trigger',
+        sourceName: delayedSourceName(ctx, delayed.sourceOracleId),
         ability: delayed.ability,
         ...(delayed.targetId !== undefined ? { triggerObjectCardId: delayed.targetId } : {}),
         ...(delayed.affectedPlayerId !== undefined || delayed.targetObjectId !== undefined

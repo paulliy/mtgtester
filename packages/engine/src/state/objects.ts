@@ -19,6 +19,7 @@ import {
   playersInApnapOrder,
   grantedSpellKeywords,
   type PermanentGains,
+  delayedSourceName,
 } from './queries';
 /**
  * Object identity and zone movement (CR 400.7, brief §5.2). A card changing zones becomes
@@ -5950,7 +5951,7 @@ function queueObjectEventTriggers(
       controllerId: delayed.controllerId,
       sourceCardId: delayed.sourceCardId,
       sourceOracleId: delayed.sourceOracleId,
-      sourceName: 'Delayed Trigger',
+      sourceName: delayedSourceName(ctx, delayed.sourceOracleId),
       ability: delayed.ability,
       triggerObjectCardId: matchingSubject.permanent.cardId,
       ...(Object.keys(scope).length > 0 ? { scope } : {}),
@@ -6490,7 +6491,7 @@ export function queueCastTriggers(ctx: GameContext, spell: EngineStackObject): v
       controllerId: delayed.controllerId,
       sourceCardId: delayed.sourceCardId,
       sourceOracleId: delayed.sourceOracleId,
-      sourceName: 'Delayed Trigger',
+      sourceName: delayedSourceName(ctx, delayed.sourceOracleId),
       ability: bindCastSpell(ctx, delayed.ability, spell),
       scope: {
         spellManaValue: manaValue,

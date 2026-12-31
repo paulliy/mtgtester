@@ -193,8 +193,8 @@ const swamps = (count: number) => many('Swamp', count);
 /** Runs to P1's next first main phase (turn 8). */
 const nextFirstMain = { continue: { throughPrecombatMains: 3 }, end: { turn: 8 } } as const;
 const toEndStep = { continue: { toEndStep: true } } as const;
-const manaBack = (count: number) => ({
-  event: { type: 'manaAdded', payload: 'Delayed Trigger', count },
+const manaBack = (card: string, count: number) => ({
+  event: { type: 'manaAdded', payload: card, count },
 });
 
 describe('creatures', () => {
@@ -444,14 +444,14 @@ describe('counterspells', () => {
       ...answered(capture, mine, { battlefield: swamps(2), hand: ['Lab Brute'] }),
       ...nextFirstMain,
       script: [...cast('Lab Brute'), p1('/\\{G\\}/')],
-      expect: [manaBack(1), inZone('P2', 'graveyard', { has: ['Lab Brute'] })],
+      expect: [manaBack(capture, 1), inZone('P2', 'graveyard', { has: ['Lab Brute'] })],
     });
     support.push(spell('Lab Pebble', 'Artifact', '{0}'));
     play(capture, {
       ...answered(capture, mine, { battlefield: [], hand: ['Lab Pebble'] }),
       ...nextFirstMain,
       script: cast('Lab Pebble'),
-      expect: [manaBack(0), inZone('P2', 'graveyard', { has: ['Lab Pebble'] })],
+      expect: [manaBack(capture, 0), inZone('P2', 'graveyard', { has: ['Lab Pebble'] })],
     });
   });
 
@@ -470,7 +470,7 @@ describe('counterspells', () => {
         p1('/^Keep/'),
         p2('/^Keep/'),
       ],
-      expect: [manaBack(0), inZone('P1', 'graveyard', { has: ['Lab Venom'] })],
+      expect: [manaBack(stroke, 0), inZone('P1', 'graveyard', { has: ['Lab Venom'] })],
     });
   });
 
