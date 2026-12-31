@@ -1,0 +1,59 @@
+{
+  "schemaVersion": 1,
+  "card": "Feather, the Redeemed",
+  "supportCards": [
+    {
+      "name": "Scenario Growth",
+      "typeLine": "Instant",
+      "manaCost": "{1}",
+      "oracleText": "Target creature gets +3/+3 until end of turn."
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "feather-the-redeemed-the-spell-comes-back",
+      "title": "Feather, the Redeemed: a spell on your own creature",
+      "clauses": [2],
+      "instructions": ["Cast Scenario Growth on Feather and move to the end step."],
+      "expectedOutcome": "Scenario Growth returns to P1's hand.",
+      "continue": {
+        "throughCombat": true,
+        "toPostcombatMain": true,
+        "toEndStep": true
+      },
+      "seats": {
+        "P1": {
+          "hand": ["Scenario Growth"],
+          "battlefield": ["Feather, the Redeemed", "Mountain"]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/^Cast Scenario Growth/",
+          "targets": ["Feather, the Redeemed"]
+        },
+        {
+          "player": "P1",
+          "choose": "Declare attackers",
+          "targets": ["P2"]
+        }
+      ],
+      "expect": [
+        {
+          "zone": {
+            "player": "P1",
+            "zone": "hand",
+            "has": ["Scenario Growth"]
+          }
+        },
+        {
+          "life": {
+            "player": "P2",
+            "equals": 34
+          }
+        }
+      ]
+    }
+  ]
+}

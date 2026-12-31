@@ -290,6 +290,8 @@ export type Value =
   | { kind: 'powerOfTwo'; of: Value }
   /** "For each card you've discarded this turn" (Change of Fortune). */
   | { kind: 'cardsDiscardedThisTurn' }
+  /** "Each +1/+1 counter you've put on creatures under your control this turn" (Iridescent Hornbeetle). */
+  | { kind: 'plusCountersYouPutOnYours' }
   /** "Half the number of Zombies you control, rounded down" (Endless Ranks of the Dead). */
   | {
       kind: 'half';
@@ -769,6 +771,7 @@ export function isDynamicValue(value: Value): boolean {
     case 'manaValueOfAffected':
     case 'cardsDrawnThisTurn':
     case 'cardsDiscardedThisTurn':
+    case 'plusCountersYouPutOnYours':
     case 'ifCondition':
     case 'powerOfSource':
     case 'toughnessOfSource':
@@ -838,6 +841,7 @@ export function layerEvaluable(value: Value): boolean {
     case 'manaValueOfAffected':
     case 'cardsDrawnThisTurn':
     case 'cardsDiscardedThisTurn':
+    case 'plusCountersYouPutOnYours':
     case 'countersOnSelf':
     case 'allCountersOnSelf':
     case 'greatestManaValueAmong':
@@ -998,6 +1002,7 @@ export function needsScope(value: Value): boolean {
     case 'manaValueOfAffected':
     case 'cardsDrawnThisTurn':
     case 'cardsDiscardedThisTurn':
+    case 'plusCountersYouPutOnYours':
     case 'ifCondition':
     case 'powerOfSource':
     case 'toughnessOfSource':
@@ -1156,6 +1161,10 @@ export function evaluateValue(ctx: GameContext, value: Value, scope?: LayerValue
         evaluateValue(ctx, value.of, scope),
         evaluateValue(ctx, value.addend, scope),
         value.how,
+      );
+    case 'plusCountersYouPutOnYours':
+      return (
+        ctx.state.turnHistory?.plusCountersOnOwnCreatures?.[scope?.controllerId as PlayerId] ?? 0
       );
     case 'cardsDiscardedThisTurn':
       return (

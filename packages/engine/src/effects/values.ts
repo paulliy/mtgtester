@@ -198,6 +198,8 @@ export function evaluateValueIn(ctx: GameContext, value: Value, scope: ValueScop
           ? discarded.filter((fact) => fact.types.includes(value.type ?? '')).length
           : Math.max(0, ...discarded.map((fact) => fact.manaValue));
     }
+    case 'plusCountersYouPutOnYours':
+      return ctx.state.turnHistory?.plusCountersOnOwnCreatures?.[scope.controllerId] ?? 0;
     case 'cardsDiscardedThisTurn':
       return (
         ctx.state.players.find((p) => p.id === scope.controllerId)?.discardedCardsThisTurn ?? 0

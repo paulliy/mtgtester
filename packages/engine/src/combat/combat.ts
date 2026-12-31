@@ -1955,6 +1955,14 @@ function* declareAttackers(ctx: GameContext): GameGen<void> {
     ctx.state.attackersThisTurn[ap.id] = [
       ...new Set([...before, ...declared.map((attacker) => attacker.id)]),
     ];
+    const attacked = ((ctx.state.attackedOnOwnTurns ??= {})[ap.id] ??= { latest: [], before: [] });
+    // Attacking a planeswalker isn't attacking its controller (CR 506.2).
+    for (const { attacking, attackingPlaneswalker } of declared)
+      if (attacking !== null && attackingPlaneswalker === null)
+        if (!attacked.latest.includes(attacking)) attacked.latest.push(attacking);
+    (((ctx.state.turnHistory ??= {}).attackPowers ??= {})[ap.id] ??= []).push(
+      declared.reduce((sum, attacker) => sum + effectivePT(ctx, attacker).power, 0),
+    );
   }
   const defendingPlayers = [...new Set(declared.map((a) => a.attacking as PlayerId))];
   for (const defId of defendingPlayers) {
@@ -3303,6 +3311,7 @@ function* dealCombatDamage(
     queueTriggersForEvent(ctx, 'dealsDamage', dealt);
     queueTriggersForEvent(ctx, 'dealsCombatDamage', dealt);
     queueTriggersForEvent(ctx, 'dealsCombatDamageToCreature', damageToOneCreature);
+    queueTriggersForEvent(ctx, 'dealsDamageToCreature', damageToOneCreature);
     queueTriggersForEvent(ctx, 'dealtDamageBySource', damageBySources);
   });
   queueRingCombatDamageTriggers(ctx, damageToPlayers.keys());

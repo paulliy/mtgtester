@@ -1,0 +1,47 @@
+{
+  "schemaVersion": 1,
+  "card": "Tawnos, the Toymaker",
+  "supportCards": [
+    {
+      "name": "Scenario Birdling",
+      "typeLine": "Creature — Bird",
+      "manaCost": "{1}",
+      "power": "1",
+      "toughness": "1"
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "tawnos-the-toymaker-a-toy-bird",
+      "title": "Tawnos, the Toymaker: a Bird spell",
+      "clauses": [1],
+      "instructions": ["Cast Scenario Birdling and copy it."],
+      "expectedOutcome": "P1 has Scenario Birdling and a token copy of it.",
+      "seats": {
+        "P1": {
+          "hand": ["Scenario Birdling"],
+          "battlefield": ["Tawnos, the Toymaker", "Mountain"]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/^Cast Scenario Birdling/"
+        },
+        {
+          "player": "P1",
+          "choose": "/^Copy/"
+        }
+      ],
+      "expect": [
+        {
+          "zone": {
+            "player": "P1",
+            "zone": "battlefield",
+            "has": ["Scenario Birdling", "Scenario Birdling"]
+          }
+        }
+      ]
+    }
+  ]
+}

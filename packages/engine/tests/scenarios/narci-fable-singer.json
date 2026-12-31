@@ -1,0 +1,66 @@
+{
+  "schemaVersion": 1,
+  "card": "Narci, Fable Singer",
+  "supportCards": [],
+  "scenarios": [
+    {
+      "id": "narci-fable-singer-the-story-ends",
+      "title": "Narci, Fable Singer: the final chapter",
+      "clauses": [3],
+      "instructions": ["Start your first main phase with The War in Heaven on its second chapter."],
+      "expectedOutcome": "Chapter III resolves, then each opponent loses 6 life and P1 gains 6.",
+      "turn": {
+        "player": "P4"
+      },
+      "continue": {
+        "throughPrecombatMains": 1
+      },
+      "seats": {
+        "P1": {
+          "battlefield": [
+            "Narci, Fable Singer",
+            {
+              "card": "The War in Heaven",
+              "counters": {
+                "lore": 2
+              }
+            }
+          ]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/final chapter/"
+        }
+      ],
+      "expect": [
+        {
+          "life": {
+            "player": "P1",
+            "equals": 46
+          }
+        },
+        {
+          "life": {
+            "player": "P2",
+            "equals": 34
+          }
+        },
+        {
+          "life": {
+            "player": "P4",
+            "equals": 34
+          }
+        },
+        {
+          "zone": {
+            "player": "P1",
+            "zone": "graveyard",
+            "has": ["The War in Heaven"]
+          }
+        }
+      ]
+    }
+  ]
+}

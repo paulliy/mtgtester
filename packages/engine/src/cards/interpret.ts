@@ -6670,7 +6670,7 @@ function interpretOracleCard(card: OracleCard): CardDefinition {
     // "Choose a color. White creatures you control gain protection from the chosen color …" (Brave
     // the Elements): one color, chosen as the grant resolves.
     .replace(
-      /\b(C|c)hoose a color\. ([^.\n]+? gain protection from) the chosen color (until end of turn)/g,
+      /\b(?<!you may )(C|c)hoose a color\. ([^.\n]+? gain protection from) the chosen color (until end of turn)/g,
       '$2 the color of your choice $3',
     )
     // "This land becomes a 3/4 Elemental creature until end of turn. It's still a land.": the

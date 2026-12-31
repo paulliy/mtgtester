@@ -3029,6 +3029,12 @@ export function activatingAbilitiesBlockedFor(
 ): boolean {
   // Trickbind: this object's activated abilities, mana abilities among them, for the turn.
   if (permanent.abilitiesOffTurn === ctx.state.turnNumber) return true;
+  if (
+    ctx.state.blockRestrictions?.some(
+      (entry) => entry.detained === true && entry.objectIds.includes(permanent.id),
+    ) === true
+  )
+    return true;
   return statics.some((entry) => {
     if (entry.static.kind !== 'cantActivateAbilities') return false;
     if (manaAbility && entry.static.exceptManaAbilities === true) return false;

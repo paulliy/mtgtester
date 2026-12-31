@@ -26,6 +26,7 @@ import {
   runBeginningAndPrecombatMain,
   runTurn,
   runEndingPhase,
+  takeAdditionalEndStep,
   untilTurnEnds,
   takeSkip,
 } from '../turn/turn';
@@ -240,9 +241,11 @@ function* preparedTurn(ctx: GameContext, spec: PreparedScenarioSpec): GameGen<vo
   }
   if (spec.continueToEndStep === true) {
     emptyManaPools(ctx);
-    beginEndStep(ctx);
-    yield* priorityCheckpoint(ctx);
-    yield* runPrioritySequence(ctx);
+    do {
+      beginEndStep(ctx);
+      yield* priorityCheckpoint(ctx);
+      yield* runPrioritySequence(ctx);
+    } while (takeAdditionalEndStep(ctx));
   }
 }
 

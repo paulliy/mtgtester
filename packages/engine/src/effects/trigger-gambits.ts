@@ -3,7 +3,7 @@
  * (Master of Predicaments, Gollum), choose creatures by their powers (Sigarda's Vanguard), change
  * whom an attacker attacks (Portal Mage), rebuild a library from a graveyard (Stillness in Motion).
  */
-import type { PlayerId } from '@mtg/shared';
+import type { ObjectId, PlayerId } from '@mtg/shared';
 
 import type { CopyExceptions, Effect, EffectRef } from '../cards/ability';
 import {
@@ -1028,7 +1028,11 @@ export function* resolveTriggerGambit(
       const here = tools.source();
       const cursed = livingPlayer(
         ctx,
-        here === undefined ? (source.lastKnownFacts?.attachedToObjectId ?? null) : here.attachedTo,
+        effect.player !== undefined
+          ? (tools.ref(effect.player) as ObjectId | null)
+          : here === undefined
+            ? (source.lastKnownFacts?.attachedToObjectId ?? null)
+            : here.attachedTo,
       );
       if (
         (yield* ask(player.id, `${source.name}: search your library for a Curse card?`, [
@@ -1037,14 +1041,17 @@ export function* resolveTriggerGambit(
         ])) !== 0
       )
         return;
+      // Curse of Misfortunes looks for a new name; Bitterheart Witch takes any Curse.
       const names = new Set(
-        ctx.state.battlefield
-          .filter(
-            (one) =>
-              one.attachedTo === cursed?.id &&
-              matchesSelector(ctx, one, ofSubtype('Curse'), source),
-          )
-          .map((one) => one.name),
+        effect.player !== undefined
+          ? []
+          : ctx.state.battlefield
+              .filter(
+                (one) =>
+                  one.attachedTo === cursed?.id &&
+                  matchesSelector(ctx, one, ofSubtype('Curse'), source),
+              )
+              .map((one) => one.name),
       );
       const found = yield* chooseCard(ctx, {
         player: player.id,

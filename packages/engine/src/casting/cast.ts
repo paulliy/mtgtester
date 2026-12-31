@@ -56,6 +56,7 @@ import {
   queueCastTriggers,
   queueKeywordCastTriggers,
   noteCrime,
+  queueOtherTargetedTriggers,
   queueTriggersForEvent,
   recordCardLeftGraveyard,
   removeFromCurrentZone,
@@ -264,6 +265,7 @@ export function queueBecomesTargetedTriggers(
       };
     });
   queueTriggersForEvent(ctx, 'becomesTargeted', subjects);
+  queueOtherTargetedTriggers(ctx, sourceControllerId, [...new Set(targets)], stackId);
 }
 
 function validatePlayFromZonePermission(

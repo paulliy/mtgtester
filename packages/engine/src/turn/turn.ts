@@ -149,6 +149,8 @@ function forgetLastTurn(ctx: GameContext, ap: EnginePlayerState): void {
   delete ctx.state.combatPhasesThisTurn;
   delete ctx.state.upkeepsThisTurn;
   delete ctx.state.additionalUpkeeps;
+  delete ctx.state.endStepsThisTurn;
+  delete ctx.state.additionalEndSteps;
   ctx.state.lifeGainedThisTurn = {};
   ctx.state.combatDamagePlayersBySource = {};
   ctx.state.creaturesDiedThisTurn = 0;
@@ -203,6 +205,10 @@ function forgetLastTurn(ctx: GameContext, ap: EnginePlayerState): void {
   ])
     endCopiesUntilNextTurn(ctx, perm, ap.id);
   delete ap.noMaximumHandSizeUntilNextTurn;
+  // "During their last turn" (O-Kagachi): the attacks of the turn now beginning start afresh.
+  const attacks = ctx.state.attackedOnOwnTurns?.[ap.id];
+  if (attacks !== undefined)
+    ctx.state.attackedOnOwnTurns![ap.id] = { latest: [], before: attacks.latest };
   // "Until your next turn" (Kardur) ends as that player's next turn begins.
   if (ctx.state.attackRequirements !== undefined)
     ctx.state.attackRequirements = ctx.state.attackRequirements.filter(
@@ -704,9 +710,18 @@ function* runPostcombatMain(ctx: GameContext): GameGen<void> {
  */
 export function beginEndStep(ctx: GameContext): void {
   setPhase(ctx, 'ending', 'end');
+  ctx.state.endStepsThisTurn = (ctx.state.endStepsThisTurn ?? 0) + 1;
   endPlayUntilEndStep(ctx, ctx.state.currentTurnPlayer);
   queueStepTriggers(ctx, 'endStep');
   queueMonarchTrigger(ctx);
+}
+
+/** "There is an additional end step after this step" (CR 500.8): whether one is still to come. */
+export function takeAdditionalEndStep(ctx: GameContext): boolean {
+  const owed = ctx.state.additionalEndSteps ?? 0;
+  if (owed > 1) ctx.state.additionalEndSteps = owed - 1;
+  else delete ctx.state.additionalEndSteps;
+  return owed > 0;
 }
 
 /** Cleanup step (CR 514), repeating while SBAs/triggers give players priority (514.3a). */
@@ -1029,9 +1044,11 @@ function* wholeTurn(ctx: GameContext): GameGen<void> {
 /** Production end step and cleanup, also used by finite multi-turn viewer scenarios. */
 export function* runEndingPhase(ctx: GameContext): GameGen<void> {
   const player = ctx.state.currentTurnPlayer;
-  beginEndStep(ctx);
-  yield* runPrioritySequence(ctx);
-  emptyManaPools(ctx);
+  do {
+    beginEndStep(ctx);
+    yield* runPrioritySequence(ctx);
+    emptyManaPools(ctx);
+  } while (takeAdditionalEndStep(ctx));
   yield* cleanupStep(ctx);
   emit(ctx, 'turnEnd', { turn: ctx.state.turnNumber, player }, player);
 }

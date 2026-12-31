@@ -1,0 +1,61 @@
+{
+  "schemaVersion": 1,
+  "card": "Whiskervale Forerunner",
+  "supportCards": [
+    {
+      "name": "Scenario Boost",
+      "typeLine": "Sorcery",
+      "manaCost": "{1}",
+      "oracleText": "Put a +1/+1 counter on target creature."
+    },
+    {
+      "name": "Scenario Bear",
+      "typeLine": "Creature — Bear",
+      "manaCost": "{1}",
+      "power": "2",
+      "toughness": "2"
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "whiskervale-forerunner-a-bear-joins",
+      "title": "Whiskervale Forerunner: your own spell targets it",
+      "clauses": [1],
+      "instructions": [
+        "Target Whiskervale Forerunner with Scenario Boost, reveal Scenario Bear and put it onto the battlefield."
+      ],
+      "expectedOutcome": "Scenario Bear enters.",
+      "seats": {
+        "P1": {
+          "hand": ["Scenario Boost"],
+          "battlefield": ["Whiskervale Forerunner", "Mountain"],
+          "libraryTop": ["Island", "Scenario Bear", "Swamp", "Swamp", "Swamp"]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/^Cast Scenario Boost/",
+          "targets": ["Whiskervale Forerunner"]
+        },
+        {
+          "player": "P1",
+          "choose": "/Scenario Bear/"
+        },
+        {
+          "player": "P1",
+          "choose": "/battlefield/"
+        }
+      ],
+      "expect": [
+        {
+          "zone": {
+            "player": "P1",
+            "zone": "battlefield",
+            "has": ["Scenario Bear"]
+          }
+        }
+      ]
+    }
+  ]
+}

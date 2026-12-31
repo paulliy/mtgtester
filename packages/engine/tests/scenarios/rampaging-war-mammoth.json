@@ -1,0 +1,74 @@
+{
+  "schemaVersion": 1,
+  "card": "Rampaging War Mammoth",
+  "supportCards": [
+    {
+      "name": "Scenario Gem",
+      "typeLine": "Artifact",
+      "manaCost": "{1}",
+      "oracleText": "{T}: Add {C}."
+    },
+    {
+      "name": "Scenario Relic",
+      "typeLine": "Artifact",
+      "manaCost": "{3}",
+      "oracleText": "{T}: Add {C}."
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "rampaging-war-mammoth-cycles-for-two",
+      "title": "Rampaging War Mammoth: X is 2",
+      "clauses": [3],
+      "instructions": [
+        "Cycle Rampaging War Mammoth with X = 2. Target Scenario Gem and Scenario Relic."
+      ],
+      "expectedOutcome": "Both artifacts are destroyed.",
+      "seats": {
+        "P1": {
+          "battlefield": [
+            "Mountain",
+            "Mountain",
+            "Mountain",
+            "Mountain",
+            "Mountain",
+            "Mountain",
+            "Mountain",
+            "Mountain",
+            "Mountain",
+            "Mountain",
+            "Mountain",
+            "Mountain"
+          ],
+          "hand": ["Rampaging War Mammoth"]
+        },
+        "P2": {
+          "battlefield": ["Scenario Gem", "Scenario Relic"]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/Cycling.*X ?= ?2/"
+        },
+        {
+          "player": "P1",
+          "choose": "/^Target.*Scenario Gem/"
+        },
+        {
+          "player": "P1",
+          "choose": "/^Target.*Scenario Relic/"
+        }
+      ],
+      "expect": [
+        {
+          "zone": {
+            "player": "P2",
+            "zone": "graveyard",
+            "has": ["Scenario Gem", "Scenario Relic"]
+          }
+        }
+      ]
+    }
+  ]
+}

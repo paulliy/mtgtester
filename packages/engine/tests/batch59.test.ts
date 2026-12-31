@@ -131,7 +131,7 @@ describe('batch 59', () => {
   it('batch59-refusals', () => {
     for (const text of [
       // "That player" is another target of the same ability, which a target can't be limited by.
-      'When this creature dies, target player skips their next untap step. Tap up to five target permanents that player controls.',
+      'When this creature dies, target player skips their next untap step. Destroy up to five target permanents that player controls.',
       // A creature that is not the attacker has no defending player.
       'When this creature enters, defending player mills half their library, rounded up.',
       // Nobody is named, so "that player" is nobody.

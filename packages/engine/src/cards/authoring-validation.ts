@@ -208,7 +208,7 @@ function validateTargets(
         spec.relatedTo.slot >= slot ||
         targets[spec.relatedTo.slot] === undefined ||
         targets[spec.relatedTo.slot]!.count !== undefined ||
-        !['sameController', 'attached'].includes(spec.relatedTo.how))
+        !['sameController', 'attached', 'controlledByPlayer'].includes(spec.relatedTo.how))
     )
       issues.push({
         path: `${at}.relatedTo`,

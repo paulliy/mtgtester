@@ -14,6 +14,7 @@
     "Announced X where a fixed number is required",
     "Another player's optional choice on resolution",
     "Blocker restriction by creature selector",
+    "Cast a card from other zones with a rider",
     "Conditions on the triggering object or event player",
     "Count of distinct names/powers",
     "Count of objects affected by the previous effect",
@@ -82,26 +83,6 @@
     },
     {
       "rank": 2,
-      "feature": "Cast a card from other zones with a rider",
-      "description": "Add cast-from-opponent-graveyard and reveal-top-then-cast-if-equal-mana-value ops.",
-      "cards": 1,
-      "weightedCards": 1,
-      "weightedDecks": 63463,
-      "slotShare": 0.00007549,
-      "xmageKnown": 1,
-      "members": [
-        {
-          "name": "Tinybones, the Pickpocket",
-          "rank": 2616,
-          "decks": 63463,
-          "xmageBucket": "xmage-known-classes",
-          "trial": "docs/reviews/card-compiler-trial-02",
-          "reason": "No effect lets its controller cast a nonland permanent card from the damaged player's graveyard; castForLifeFromZones covers only artifacts from the controller's own zones."
-        }
-      ]
-    },
-    {
-      "rank": 3,
       "feature": "Turn-history conditions",
       "description": "Add conditions for this-turn history: attacked, descended, any player (incl. you) lost N life, nonland permanent left battlefield / spell warped, Pirates dealt combat damage, creatures died under your control.",
       "cards": 2,
@@ -129,7 +110,7 @@
       ]
     },
     {
-      "rank": 4,
+      "rank": 3,
       "feature": "Modern keyword actions (venture, ring tempts, suspect, crime)",
       "description": "Add venture, the Ring tempts you, suspect state and commit-a-crime trigger.",
       "cards": 2,
@@ -157,7 +138,7 @@
       ]
     },
     {
-      "rank": 5,
+      "rank": 4,
       "feature": "Counters read from events and other permanents",
       "description": "Add Values for number/kind of counters placed in the triggering event and counters on another permanent (token P/T).",
       "cards": 2,
@@ -185,7 +166,7 @@
       ]
     },
     {
-      "rank": 6,
+      "rank": 5,
       "feature": "Per-player scope and chooser on effects",
       "description": "Add player-scope/chooser fields so each player (or the event player/chosen opponent) performs hand-shuffle, sacrifice choice, return-to-hand, draw, mana and graveyard returns.",
       "cards": 1,
@@ -205,7 +186,7 @@
       ]
     },
     {
-      "rank": 7,
+      "rank": 6,
       "feature": "Conditional spell cost modification",
       "description": "Extend costReduction/tax with conditions: spell cast from graveyard, target is tapped, spells targeting this creature, spells the drawing player casts.",
       "cards": 1,
@@ -227,14 +208,6 @@
     }
   ],
   "oneOff": [
-    {
-      "name": "Swooping Pteranodon",
-      "rank": 9422,
-      "decks": 13471,
-      "xmageBucket": "xmage-custom-classes",
-      "trial": "docs/reviews/card-compiler-trial-02",
-      "reason": "The end-step damage needs the land chosen by the entering trigger as its source, and a delayed ability cannot reference that outer target slot."
-    },
     {
       "name": "The Dominion Bracelet",
       "rank": 9733,
@@ -927,6 +900,10 @@
       "by": "modeled"
     },
     {
+      "name": "Swooping Pteranodon",
+      "by": "modeled"
+    },
+    {
       "name": "Sword Coast Sailor",
       "by": "modeled"
     },
@@ -984,6 +961,10 @@
     },
     {
       "name": "Thunderclap Wyvern",
+      "by": "modeled"
+    },
+    {
+      "name": "Tinybones, the Pickpocket",
       "by": "modeled"
     },
     {

@@ -1,0 +1,68 @@
+{
+  "schemaVersion": 1,
+  "card": "Thorin, Mountain-king",
+  "supportCards": [
+    {
+      "name": "Scenario Blade",
+      "typeLine": "Artifact — Equipment",
+      "manaCost": "{1}",
+      "oracleText": "Equipped creature gets +2/+0.\nEquip {1}"
+    },
+    {
+      "name": "Scenario Ogre",
+      "typeLine": "Creature — Ogre",
+      "manaCost": "{3}",
+      "power": "4",
+      "toughness": "4"
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "thorin-mountain-king-forges-a-blow",
+      "title": "Thorin, Mountain-king: one Equipment",
+      "clauses": [2],
+      "instructions": ["Attach Scenario Blade to Thorin and target P2's Scenario Ogre."],
+      "expectedOutcome": "Thorin deals 5 damage to Scenario Ogre.",
+      "seats": {
+        "P1": {
+          "battlefield": ["Mountain", "Mountain", "Mountain", "Mountain", "Scenario Blade"],
+          "hand": ["Thorin, Mountain-king"]
+        },
+        "P2": {
+          "battlefield": ["Scenario Ogre"]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/^Cast Thorin, Mountain-king/"
+        },
+        {
+          "player": "P1",
+          "choose": "/^Target.*Scenario Blade/"
+        },
+        {
+          "player": "P1",
+          "choose": "/Scenario Ogre/"
+        }
+      ],
+      "expect": [
+        {
+          "zone": {
+            "player": "P2",
+            "zone": "graveyard",
+            "has": ["Scenario Ogre"]
+          }
+        },
+        {
+          "stats": {
+            "card": "Thorin, Mountain-king",
+            "power": 5,
+            "toughness": 4,
+            "player": "P1"
+          }
+        }
+      ]
+    }
+  ]
+}

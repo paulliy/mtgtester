@@ -1,0 +1,48 @@
+{
+  "schemaVersion": 1,
+  "card": "Donal, Herald of Wings",
+  "supportCards": [
+    {
+      "name": "Scenario Wisp",
+      "typeLine": "Creature — Bat",
+      "manaCost": "{1}",
+      "power": "2",
+      "toughness": "2",
+      "oracleText": "Flying"
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "donal-herald-of-wings-a-spirit-copy",
+      "title": "Donal, Herald of Wings: a creature spell with flying",
+      "clauses": [1],
+      "instructions": ["Cast Scenario Wisp and copy it."],
+      "expectedOutcome": "P1 has Scenario Wisp and a 1/1 token copy of it.",
+      "seats": {
+        "P1": {
+          "hand": ["Scenario Wisp"],
+          "battlefield": ["Donal, Herald of Wings", "Mountain"]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/^Cast Scenario Wisp/"
+        },
+        {
+          "player": "P1",
+          "choose": "/^(Yes|Use|Pay|Copy|Exile|Put|Add|Do|Return|Sacrifice|Look)/"
+        }
+      ],
+      "expect": [
+        {
+          "zone": {
+            "player": "P1",
+            "zone": "battlefield",
+            "has": ["Scenario Wisp", "Scenario Wisp"]
+          }
+        }
+      ]
+    }
+  ]
+}

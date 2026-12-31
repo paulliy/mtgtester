@@ -770,7 +770,8 @@ export function searchPayment(
       (permanent.controlChanges ?? []).some(
         (change) =>
           change.duration.kind === 'whileSourceOnBattlefield' ||
-          change.duration.kind === 'whileAttachedSource',
+          change.duration.kind === 'whileAttachedSource' ||
+          change.duration.kind === 'whileCounter',
       ),
     );
   // Power counts in both only for a selector that reads it: "the number of Elves" (Wirewood

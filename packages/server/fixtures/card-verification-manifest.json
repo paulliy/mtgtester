@@ -66868,6 +66868,785 @@
         }
       ],
       "gameplayAiScenarioIds": []
+    },
+    "a6a7bf77-0560-4572-a826-3bc9df1f78d1": {
+      "name": "Y'shtola Rhul",
+      "oracleSha256": "85e872f8a48d7bbd825fe0368430bd7edcec70277fc3b1454250f33b338050ab",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "At the beginning of your end step, exile target creature you control, then return it to the battlefield under its owner's control. Then if it's the first end step of the turn, there is an additional end step after this step.",
+          "implementation": [
+            "interpreter: blinks a creature at the end step and adds one more end step"
+          ],
+          "engineTestIds": ["cards/yshtola-rhul.test.ts::yshtola-rhul-two-end-steps"],
+          "viewerScenarioIds": ["yshtola-rhul-two-end-steps"]
+        }
+      ],
+      "gameplayAiScenarioIds": []
+    },
+    "55df6fa3-3d24-46d5-b325-099336c3f0fd": {
+      "name": "Lavinia of the Tenth",
+      "oracleSha256": "fd6304540a3671e221a615ade32f0eca3eb5d21740cccce368e6af46787065a3",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "Protection from red",
+          "implementation": ["interpreter: other printed line"],
+          "engineTestIds": [],
+          "viewerScenarioIds": []
+        },
+        {
+          "oracleText": "When Lavinia enters, detain each nonland permanent your opponents control with mana value 4 or less. (Until your next turn, those permanents can't attack or block and their activated abilities can't be activated.)",
+          "implementation": [
+            "interpreter: detains each opposing nonland permanent worth 4 or less"
+          ],
+          "engineTestIds": [
+            "cards/lavinia-of-the-tenth.test.ts::lavinia-of-the-tenth-detains-the-cheap",
+            "batch86.test.ts::no block from a detained creature"
+          ],
+          "viewerScenarioIds": ["lavinia-of-the-tenth-detains-the-cheap"]
+        }
+      ],
+      "gameplayAiScenarioIds": []
+    },
+    "67466d56-9f28-4bbe-ae54-6fd834581e77": {
+      "name": "Bitterheart Witch",
+      "oracleSha256": "17ef1051ab16700918c64955eb967bd5804e8e087c40ac00f62000f9625c0eea",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "Deathtouch",
+          "implementation": ["interpreter: other printed line"],
+          "engineTestIds": [],
+          "viewerScenarioIds": []
+        },
+        {
+          "oracleText": "When this creature dies, you may search your library for a Curse card, put it onto the battlefield attached to target player, then shuffle.",
+          "implementation": ["interpreter: finds a Curse and attaches it to the targeted player"],
+          "engineTestIds": [
+            "cards/bitterheart-witch.test.ts::bitterheart-witch-curses-on-the-way-out"
+          ],
+          "viewerScenarioIds": ["bitterheart-witch-curses-on-the-way-out"]
+        }
+      ],
+      "gameplayAiScenarioIds": []
+    },
+    "e1626880-0fa3-441a-9978-b293fc87c418": {
+      "name": "Lightning, Security Sergeant",
+      "oracleSha256": "e1c9ffb1229b719b13046a772543e987b906920f9146da3713ca79a74d1c36f5",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "Menace (This creature can't be blocked except by two or more creatures.)",
+          "implementation": ["interpreter: other printed line"],
+          "engineTestIds": [],
+          "viewerScenarioIds": []
+        },
+        {
+          "oracleText": "Whenever Lightning deals combat damage to a player, exile the top card of your library. You may play that card for as long as you control Lightning.",
+          "implementation": [
+            "interpreter: exiles the top card, playable while you control Lightning"
+          ],
+          "engineTestIds": [
+            "cards/lightning-security-sergeant.test.ts::lightning-security-sergeant-keeps-the-card",
+            "batch86.test.ts::refuses the exiled card once Lightning is gone"
+          ],
+          "viewerScenarioIds": ["lightning-security-sergeant-keeps-the-card"]
+        }
+      ],
+      "gameplayAiScenarioIds": []
+    },
+    "a8b018a7-0350-4ee0-9582-8d391018bdee": {
+      "name": "Azog, Moria's Ruin",
+      "oracleSha256": "2c75363510b929ca23722cc707020a8779d609361f28d00add952893b92cecaa",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "When Azog enters, destroy up to one other target creature. Its controller amasses Goblins X, where X is that creature's power. If you controlled that creature, draw a card. (To amass Goblins X, that player puts X +1/+1 counters on an Army they control. It's also a Goblin. If they don't control an Army, they create a 0/0 black Goblin Army creature token first.)",
+          "implementation": [
+            "interpreter: destroys a creature whose controller amasses, or you draw and amass"
+          ],
+          "engineTestIds": [
+            "cards/azog-morias-ruin.test.ts::azog-morias-ruin-amasses-for-the-victim"
+          ],
+          "viewerScenarioIds": ["azog-morias-ruin-amasses-for-the-victim"]
+        }
+      ],
+      "gameplayAiScenarioIds": []
+    },
+    "2207fb3f-45a1-401b-99e9-f75723495c3f": {
+      "name": "Rendmaw, Creaking Nest",
+      "oracleSha256": "e26e7edd3ee223be69abaf9a85eca68bfce6d1f64ed76b4176226f9f7cf3c920",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "Reach, menace",
+          "implementation": ["interpreter: other printed line"],
+          "engineTestIds": [],
+          "viewerScenarioIds": []
+        },
+        {
+          "oracleText": "When Rendmaw enters and whenever you play a card with two or more card types, each player creates a tapped 2/2 black Bird creature token with flying. The tokens are goaded for the rest of the game. (They attack each combat if able and attack a player other than you if able.)",
+          "implementation": [
+            "interpreter: a goaded Bird for each player when a card with two types is played"
+          ],
+          "engineTestIds": [
+            "cards/rendmaw-creaking-nest.test.ts::rendmaw-creaking-nest-a-bird-for-everyone"
+          ],
+          "viewerScenarioIds": ["rendmaw-creaking-nest-a-bird-for-everyone"]
+        }
+      ],
+      "gameplayAiScenarioIds": []
+    },
+    "ce8af7dd-49df-4419-9776-4157efc60b0f": {
+      "name": "Satya, Aetherflux Genius",
+      "oracleSha256": "0cbb8c8fa6b8acbbbfb215446122521b6973a3e867e6d773c5cf12f92f5ce7b5",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "Menace, haste",
+          "implementation": ["interpreter: other printed line"],
+          "engineTestIds": [],
+          "viewerScenarioIds": []
+        },
+        {
+          "oracleText": "Whenever Satya attacks, create a tapped and attacking token that's a copy of up to one other target nontoken creature you control. You get {E}{E} (two energy counters). At the beginning of the next end step, sacrifice that token unless you pay an amount of {E} equal to its mana value.",
+          "implementation": [
+            "interpreter: copies an attacker, kept past the end step only for its mana value in energy"
+          ],
+          "engineTestIds": [
+            "cards/satya-aetherflux-genius.test.ts::satya-aetherflux-genius-pays-for-the-copy",
+            "batch86.test.ts::the copy sacrificed when nothing is paid"
+          ],
+          "viewerScenarioIds": ["satya-aetherflux-genius-pays-for-the-copy"]
+        }
+      ],
+      "gameplayAiScenarioIds": []
+    },
+    "40f664d8-4c73-44aa-8fb1-d38771a42520": {
+      "name": "Mysterio, Master of Illusion",
+      "oracleSha256": "5ed6f13fa7122d7615f07d1af43bf7ba63518b09d52c4c8d9f0380ced8cda676",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "When Mysterio enters, create a 3/3 blue Illusion Villain creature token for each nontoken Villain you control. Exile those tokens when Mysterio leaves the battlefield.",
+          "implementation": [
+            "interpreter: an Illusion for each Villain, exiled when Mysterio leaves"
+          ],
+          "engineTestIds": [
+            "cards/mysterio-master-of-illusion.test.ts::mysterio-master-of-illusion-illusions-vanish"
+          ],
+          "viewerScenarioIds": ["mysterio-master-of-illusion-illusions-vanish"]
+        }
+      ],
+      "gameplayAiScenarioIds": []
+    },
+    "1e8d9d0c-185b-4149-9ec9-74a2f2fe8764": {
+      "name": "Mathas, Fiend Seeker",
+      "oracleSha256": "ebfe3c12ea91d00e1dad30709a9d9e5b5f77331fe031426ca207fda04b64b949",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "Menace",
+          "implementation": ["interpreter: other printed line"],
+          "engineTestIds": [],
+          "viewerScenarioIds": []
+        },
+        {
+          "oracleText": "At the beginning of your end step, put a bounty counter on target creature an opponent controls. For as long as that creature has a bounty counter on it, it has \"When this creature dies, each opponent draws a card and gains 2 life.\"",
+          "implementation": ["interpreter: a bounty counter whose holder has the death trigger"],
+          "engineTestIds": [
+            "cards/mathas-fiend-seeker.test.ts::mathas-fiend-seeker-the-bounty-pays-out",
+            "batch86.test.ts::no bounty without its counter"
+          ],
+          "viewerScenarioIds": ["mathas-fiend-seeker-the-bounty-pays-out"]
+        }
+      ],
+      "gameplayAiScenarioIds": []
+    },
+    "5902e074-7154-4fc7-8776-b87e8b1925e7": {
+      "name": "Aegis Angel",
+      "oracleSha256": "98e448dfc2d3b8d174d930d222466980d33978e9cd78296220cd352fffe2798f",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "Flying (This creature can't be blocked except by creatures with flying or reach.)",
+          "implementation": ["interpreter: other printed line"],
+          "engineTestIds": [],
+          "viewerScenarioIds": []
+        },
+        {
+          "oracleText": "When this creature enters, another target permanent gains indestructible for as long as you control this creature. (Effects that say \"destroy\" don't destroy it. A creature with indestructible can't be destroyed by damage.)",
+          "implementation": [
+            "interpreter: another permanent is indestructible while you control the Angel"
+          ],
+          "engineTestIds": [
+            "cards/aegis-angel.test.ts::aegis-angel-guards-a-bear",
+            "batch86.test.ts::no protection once the Angel is gone"
+          ],
+          "viewerScenarioIds": ["aegis-angel-guards-a-bear"]
+        }
+      ],
+      "gameplayAiScenarioIds": []
+    },
+    "861e427f-cbb4-4ed5-8356-747ac638ac34": {
+      "name": "Whiskervale Forerunner",
+      "oracleSha256": "61dda7221c29bce1362792e158bf5cc1332ada3257ef170a915614458749b63a",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "Valiant — Whenever this creature becomes the target of a spell or ability you control for the first time each turn, look at the top five cards of your library. You may reveal a creature card with mana value 3 or less from among them. You may put it onto the battlefield if it's your turn. If you don't put it onto the battlefield, put it into your hand. Put the rest on the bottom of your library in a random order.",
+          "implementation": [
+            "interpreter: a creature card worth 3 or less goes to the hand or, on your turn, the battlefield"
+          ],
+          "engineTestIds": [
+            "cards/whiskervale-forerunner.test.ts::whiskervale-forerunner-a-bear-joins"
+          ],
+          "viewerScenarioIds": ["whiskervale-forerunner-a-bear-joins"]
+        }
+      ],
+      "gameplayAiScenarioIds": []
+    },
+    "aa219936-661b-4ccb-8741-78b70cff2b1a": {
+      "name": "Feather, the Redeemed",
+      "oracleSha256": "45527108550c65239721854d480d6a36cfdaeafb087194b1c878ece5f8a516a6",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "Flying",
+          "implementation": ["interpreter: other printed line"],
+          "engineTestIds": [],
+          "viewerScenarioIds": []
+        },
+        {
+          "oracleText": "Whenever you cast an instant or sorcery spell that targets a creature you control, exile that card instead of putting it into your graveyard as it resolves. If you do, return it to your hand at the beginning of the next end step.",
+          "implementation": [
+            "interpreter: the resolving spell is exiled and returns to hand at the next end step"
+          ],
+          "engineTestIds": [
+            "cards/feather-the-redeemed.test.ts::feather-the-redeemed-the-spell-comes-back",
+            "batch86.test.ts::no return for a spell that lost its target"
+          ],
+          "viewerScenarioIds": ["feather-the-redeemed-the-spell-comes-back"]
+        }
+      ],
+      "gameplayAiScenarioIds": []
+    },
+    "9d6ab594-aea9-4f13-8802-f3794ee45425": {
+      "name": "Torgal, A Fine Hound",
+      "oracleSha256": "61a422cc30c11d4690263bd5a44c827dcfedbbb05f20775651c9f08d1c0c56ca",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "Whenever you cast your first Human creature spell each turn, that creature enters with an additional +1/+1 counter on it for each Dog and/or Wolf you control.",
+          "implementation": [
+            "interpreter: the first Human spell each turn enters with counters for Dogs and Wolves"
+          ],
+          "engineTestIds": [
+            "cards/torgal-a-fine-hound.test.ts::torgal-a-fine-hound-the-pack-greets-a-human",
+            "batch86.test.ts::counters for the first Human only"
+          ],
+          "viewerScenarioIds": ["torgal-a-fine-hound-the-pack-greets-a-human"]
+        },
+        {
+          "oracleText": "{T}: Add one mana of any color.",
+          "implementation": ["interpreter: other printed line"],
+          "engineTestIds": [],
+          "viewerScenarioIds": []
+        }
+      ],
+      "gameplayAiScenarioIds": []
+    },
+    "8cbe71d3-b77b-49a7-9c51-ed308011b8b0": {
+      "name": "Paranormal Analyst",
+      "oracleSha256": "65d8d18f621b3f6a5ebc8882c66074bc1578152926bc720a422ac2a8adbb568e",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "Whenever you manifest dread, put a card you put into your graveyard this way into your hand.",
+          "implementation": ["interpreter: puts the card not manifested into the hand"],
+          "engineTestIds": [
+            "cards/paranormal-analyst.test.ts::paranormal-analyst-keeps-the-other-card"
+          ],
+          "viewerScenarioIds": ["paranormal-analyst-keeps-the-other-card"]
+        }
+      ],
+      "gameplayAiScenarioIds": []
+    },
+    "0e636c98-67c7-4f02-b909-5d43e276fa41": {
+      "name": "Curator of Sun's Creation",
+      "oracleSha256": "bc561763c3aa68c3f5c63f9b0d8ac32190449728e8ad16ab4391f2e6f37e8448",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "Whenever you discover, discover again for the same value. This ability triggers only once each turn.",
+          "implementation": ["interpreter: discovers again for the same value once each turn"],
+          "engineTestIds": [
+            "cards/curator-of-suns-creation.test.ts::curator-of-suns-creation-discovers-again",
+            "batch86.test.ts::one more discovery each turn"
+          ],
+          "viewerScenarioIds": ["curator-of-suns-creation-discovers-again"]
+        }
+      ],
+      "gameplayAiScenarioIds": []
+    },
+    "94917b80-ac32-45ab-b4ee-157ade024bcd": {
+      "name": "Thorin, Mountain-king",
+      "oracleSha256": "969e0554af0c175a1b5d9483584c1ca44b009f68d727b4f37c7a5c28d73ceab3",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "Trample",
+          "implementation": ["interpreter: other printed line"],
+          "engineTestIds": [],
+          "viewerScenarioIds": []
+        },
+        {
+          "oracleText": "When Thorin enters, attach any number of target Equipment you control to target creature you control. When one or more Equipment become attached to that creature this way, that creature deals damage equal to its power to up to one target creature.",
+          "implementation": [
+            "interpreter: attaches Equipment, then deals damage equal to the bearer's power"
+          ],
+          "engineTestIds": [
+            "cards/thorin-mountain-king.test.ts::thorin-mountain-king-forges-a-blow"
+          ],
+          "viewerScenarioIds": ["thorin-mountain-king-forges-a-blow"]
+        }
+      ],
+      "gameplayAiScenarioIds": []
+    },
+    "0b1f6e77-55db-4638-9030-3f4e4d37eb1b": {
+      "name": "Swooping Pteranodon",
+      "oracleSha256": "0df2aee35eb2702777c93841399e2f89f1bc9444307e365747e63025da36007e",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "Flying, haste",
+          "implementation": ["interpreter: other printed line"],
+          "engineTestIds": [],
+          "viewerScenarioIds": []
+        },
+        {
+          "oracleText": "Whenever this creature or another Dinosaur you control with flying enters, gain control of target creature an opponent controls until end of turn. Untap that creature. It gains flying and haste until end of turn. At the beginning of the next end step, target land deals 3 damage to that creature.",
+          "implementation": [
+            "interpreter: borrows a flying, hasty creature that hits the ground at the end step"
+          ],
+          "engineTestIds": [
+            "cards/swooping-pteranodon.test.ts::swooping-pteranodon-snatches-a-bear"
+          ],
+          "viewerScenarioIds": ["swooping-pteranodon-snatches-a-bear"]
+        }
+      ],
+      "gameplayAiScenarioIds": []
+    },
+    "61bbf710-4eb4-4e11-be6e-700a0c6a41ee": {
+      "name": "Narci, Fable Singer",
+      "oracleSha256": "041e565590a49e048d681c2692932bee003139065fef1d364221860b52f6e0ab",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "Lifelink",
+          "implementation": ["interpreter: other printed line"],
+          "engineTestIds": [],
+          "viewerScenarioIds": []
+        },
+        {
+          "oracleText": "Whenever you sacrifice an enchantment, draw a card.",
+          "implementation": ["interpreter: other printed line"],
+          "engineTestIds": [],
+          "viewerScenarioIds": []
+        },
+        {
+          "oracleText": "Whenever the final chapter ability of a Saga you control resolves, each opponent loses X life and you gain X life, where X is that Saga's mana value.",
+          "implementation": [
+            "interpreter: drains for the Saga's mana value when its final chapter resolves"
+          ],
+          "engineTestIds": ["cards/narci-fable-singer.test.ts::narci-fable-singer-the-story-ends"],
+          "viewerScenarioIds": ["narci-fable-singer-the-story-ends"]
+        }
+      ],
+      "gameplayAiScenarioIds": []
+    },
+    "a143fdfe-f1aa-4eab-8c81-8c72a4dc1695": {
+      "name": "Flesh Reaver",
+      "oracleSha256": "ae750ab8697daf8f13b1eae1470de961d4d6c7e34086d9a6518cf2ae1fa0bb60",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "Whenever this creature deals damage to a creature or opponent, this creature deals that much damage to you.",
+          "implementation": [
+            "interpreter: deals you the damage it deals to creatures and opponents"
+          ],
+          "engineTestIds": ["cards/flesh-reaver.test.ts::flesh-reaver-hurts-both-ways"],
+          "viewerScenarioIds": ["flesh-reaver-hurts-both-ways"]
+        }
+      ],
+      "gameplayAiScenarioIds": []
+    },
+    "3270265f-fa9f-4ef0-a1a3-a68fc2349bf1": {
+      "name": "Iridescent Hornbeetle",
+      "oracleSha256": "a2e13ac7a0e6e0b628770b3c54a344da90defa7f24e58aeaeaf4805e3f6cc983",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "At the beginning of your end step, create a 1/1 green Insect creature token for each +1/+1 counter you've put on creatures under your control this turn.",
+          "implementation": [
+            "interpreter: an Insect for each +1/+1 counter you put on creatures this turn"
+          ],
+          "engineTestIds": [
+            "cards/iridescent-hornbeetle.test.ts::iridescent-hornbeetle-an-insect-for-a-counter"
+          ],
+          "viewerScenarioIds": ["iridescent-hornbeetle-an-insect-for-a-counter"]
+        }
+      ],
+      "gameplayAiScenarioIds": []
+    },
+    "300715a0-4f95-4212-9e13-558434c9d1a4": {
+      "name": "O-Kagachi, Vengeful Kami",
+      "oracleSha256": "0c25b06376cc666d98825d99968c8196912e82318118ec574f56cfefc0bfd202",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "Flying, trample",
+          "implementation": ["interpreter: other printed line"],
+          "engineTestIds": [],
+          "viewerScenarioIds": []
+        },
+        {
+          "oracleText": "Whenever O-Kagachi deals combat damage to a player, if that player attacked you during their last turn, exile target nonland permanent that player controls.",
+          "implementation": [
+            "interpreter: exiles a permanent only of a player who attacked you last turn"
+          ],
+          "engineTestIds": [
+            "cards/o-kagachi-vengeful-kami.test.ts::o-kagachi-vengeful-kami-no-grudge-no-exile",
+            "batch86.test.ts::an exile after being attacked"
+          ],
+          "viewerScenarioIds": ["o-kagachi-vengeful-kami-no-grudge-no-exile"]
+        }
+      ],
+      "gameplayAiScenarioIds": []
+    },
+    "81c2913f-42b7-4cfa-adc0-b3416fbe2ec6": {
+      "name": "Desert Were-Worm",
+      "oracleSha256": "6a50652923b620aa5f2886afa0e0969110bf13c4d89395125a3230d53d2d260c",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "This creature gets +2/+0 for each Mountain you control.",
+          "implementation": ["interpreter: other printed line"],
+          "engineTestIds": [],
+          "viewerScenarioIds": []
+        },
+        {
+          "oracleText": "Whenever you attack with creatures with total power 12 or greater for the first time each turn, untap all attacking creatures. After this phase, there is an additional combat phase.",
+          "implementation": [
+            "interpreter: untaps attackers for a second combat after 12 power attacked"
+          ],
+          "engineTestIds": [
+            "cards/desert-were-worm.test.ts::desert-were-worm-twelve-power-attacks-twice",
+            "batch86.test.ts::one combat for eleven power or less"
+          ],
+          "viewerScenarioIds": ["desert-were-worm-twelve-power-attacks-twice"]
+        }
+      ],
+      "gameplayAiScenarioIds": []
+    },
+    "1c9f2b6e-a0eb-493e-8c43-3a14f6d95a53": {
+      "name": "Donal, Herald of Wings",
+      "oracleSha256": "cc33ac44bb5d12a9b516a73d9a428e1edd1728dc82f287c86aa0ed4dcb770ee6",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "Whenever you cast a nonlegendary creature spell with flying, you may copy it, except the copy is a 1/1 Spirit in addition to its other types. Do this only once each turn. (The copy becomes a token.)",
+          "implementation": [
+            "interpreter: copies a nonlegendary flying creature spell as a 1/1 Spirit once each turn"
+          ],
+          "engineTestIds": [
+            "cards/donal-herald-of-wings.test.ts::donal-herald-of-wings-a-spirit-copy",
+            "batch86.test.ts::one copy each turn"
+          ],
+          "viewerScenarioIds": ["donal-herald-of-wings-a-spirit-copy"]
+        }
+      ],
+      "gameplayAiScenarioIds": []
+    },
+    "48cce741-cfbd-4ed9-a7ac-38880867a286": {
+      "name": "Tawnos, the Toymaker",
+      "oracleSha256": "ea0787cc3226527d91b8c3ac243b8f8508625640e799165fd926d060b16d9906",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "Whenever you cast a Beast or Bird creature spell, you may copy it, except the copy is an artifact in addition to its other types. (The copy becomes a token.)",
+          "implementation": [
+            "interpreter: copies a Beast or Bird spell, and the token is also an artifact"
+          ],
+          "engineTestIds": ["cards/tawnos-the-toymaker.test.ts::tawnos-the-toymaker-a-toy-bird"],
+          "viewerScenarioIds": ["tawnos-the-toymaker-a-toy-bird"]
+        }
+      ],
+      "gameplayAiScenarioIds": []
+    },
+    "7e4d1ce3-92f0-4acc-962b-8073d41d3673": {
+      "name": "Unsettled Mariner",
+      "oracleSha256": "70f0f3130aabc46eed022a7f0ae7856f8beaa059c8f558c22494c2455ce9ecd9",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "Changeling (This card is every creature type.)",
+          "implementation": ["interpreter: other printed line"],
+          "engineTestIds": [],
+          "viewerScenarioIds": []
+        },
+        {
+          "oracleText": "Whenever you or a permanent you control becomes the target of a spell or ability an opponent controls, counter that spell or ability unless its controller pays {1}.",
+          "implementation": [
+            "interpreter: counters a spell or ability aimed at you or your permanent unless 1 is paid"
+          ],
+          "engineTestIds": [
+            "cards/unsettled-mariner.test.ts::unsettled-mariner-taxes-the-target",
+            "batch86.test.ts::damage once the tax is paid"
+          ],
+          "viewerScenarioIds": ["unsettled-mariner-taxes-the-target"]
+        }
+      ],
+      "gameplayAiScenarioIds": []
+    },
+    "7a0fe73f-6e08-4c9a-80e1-c2ead6cebe06": {
+      "name": "Surrak, Elusive Hunter",
+      "oracleSha256": "63287f7a1f97ed642050fb8154a0f83a99b58c58298979ace82067968ae077b7",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "This spell can't be countered.",
+          "implementation": ["interpreter: other printed line"],
+          "engineTestIds": [],
+          "viewerScenarioIds": []
+        },
+        {
+          "oracleText": "Trample",
+          "implementation": ["interpreter: other printed line"],
+          "engineTestIds": [],
+          "viewerScenarioIds": []
+        },
+        {
+          "oracleText": "Whenever a creature you control or a creature spell you control becomes the target of a spell or ability an opponent controls, draw a card.",
+          "implementation": [
+            "interpreter: draws when your creature or creature spell becomes a target"
+          ],
+          "engineTestIds": [
+            "cards/surrak-elusive-hunter.test.ts::surrak-elusive-hunter-a-card-for-the-trouble"
+          ],
+          "viewerScenarioIds": ["surrak-elusive-hunter-a-card-for-the-trouble"]
+        }
+      ],
+      "gameplayAiScenarioIds": []
+    },
+    "7bc4c7e2-6758-4a85-84e7-03ab93981106": {
+      "name": "Tinybones, the Pickpocket",
+      "oracleSha256": "0c89dd802d8b459851580e0af40044022ff3b9a89a344c46d70bbf2f64041546",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "Deathtouch",
+          "implementation": ["interpreter: other printed line"],
+          "engineTestIds": [],
+          "viewerScenarioIds": []
+        },
+        {
+          "oracleText": "Whenever Tinybones deals combat damage to a player, you may cast target nonland permanent card from that player's graveyard, and mana of any type can be spent to cast that spell.",
+          "implementation": [
+            "interpreter: casts a nonland permanent card from that player's graveyard with any mana"
+          ],
+          "engineTestIds": [
+            "cards/tinybones-the-pickpocket.test.ts::tinybones-the-pickpocket-casts-from-their-graveyard"
+          ],
+          "viewerScenarioIds": ["tinybones-the-pickpocket-casts-from-their-graveyard"]
+        }
+      ],
+      "gameplayAiScenarioIds": []
+    },
+    "20a6d576-a5b2-43b4-8be9-75be001e567d": {
+      "name": "Treasure Nabber",
+      "oracleSha256": "77b6df69e2c30cbee98cd9045582f712b126220c430c7ae52c7008d87bf89bb3",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "Whenever an opponent taps an artifact for mana, gain control of that artifact until the end of your next turn.",
+          "implementation": [
+            "interpreter: takes the tapped artifact until the end of your next turn"
+          ],
+          "engineTestIds": [
+            "cards/treasure-nabber.test.ts::treasure-nabber-takes-the-mana-rock",
+            "batch86.test.ts::an artifact returned after your next turn"
+          ],
+          "viewerScenarioIds": ["treasure-nabber-takes-the-mana-rock"]
+        }
+      ],
+      "gameplayAiScenarioIds": []
+    },
+    "481234e5-fbfd-46e8-8b9a-a4e708dd2195": {
+      "name": "Shield Broker",
+      "oracleSha256": "28d66f7d0af768e3729c1e008c3a57b0941843603a8edc7d412dbc8fb37e9d9d",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "When this creature enters, put a shield counter on target noncommander creature you don't control. You gain control of that creature for as long as it has a shield counter on it. (If it would be dealt damage or destroyed, remove a shield counter from it instead.)",
+          "implementation": ["interpreter: controls the creature while it has its shield counter"],
+          "engineTestIds": [
+            "cards/shield-broker.test.ts::shield-broker-brokers-an-ogre",
+            "batch86.test.ts::the creature returned with its shield counter spent"
+          ],
+          "viewerScenarioIds": ["shield-broker-brokers-an-ogre"]
+        }
+      ],
+      "gameplayAiScenarioIds": []
+    },
+    "425d755b-7a15-423d-9640-494debc79dd9": {
+      "name": "Norin, Swift Survivalist",
+      "oracleSha256": "299dc249f82028ce6ffac1c27ab85e262ff9d10f285914bb55a7c5fba6933841",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "Norin can't block.",
+          "implementation": ["interpreter: other printed line"],
+          "engineTestIds": [],
+          "viewerScenarioIds": []
+        },
+        {
+          "oracleText": "Whenever a creature you control becomes blocked, you may exile it. You may play that card from exile this turn.",
+          "implementation": ["interpreter: exiles the blocked creature, playable this turn"],
+          "engineTestIds": [
+            "cards/norin-swift-survivalist.test.ts::norin-swift-survivalist-runs-from-a-fight"
+          ],
+          "viewerScenarioIds": ["norin-swift-survivalist-runs-from-a-fight"]
+        }
+      ],
+      "gameplayAiScenarioIds": []
+    },
+    "1ba0dce5-e767-47cc-9967-174e52bce120": {
+      "name": "Riftsweeper",
+      "oracleSha256": "06c3b44aace922dcd89fd9c47a5dc56795a11050c618655a91ac071d910f2721",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "When this creature enters, choose target face-up exiled card. Its owner shuffles it into their library.",
+          "implementation": [
+            "interpreter: shuffles a face-up exiled card into its owner's library"
+          ],
+          "engineTestIds": ["cards/riftsweeper.test.ts::riftsweeper-back-into-the-deck"],
+          "viewerScenarioIds": ["riftsweeper-back-into-the-deck"]
+        }
+      ],
+      "gameplayAiScenarioIds": []
+    },
+    "5c2d0ead-8bfc-4ca7-9b38-2fc07af1c1d5": {
+      "name": "Yosei, the Morning Star",
+      "oracleSha256": "6f1ee079551a52d4dcca17800c3bf11b5cc7057f1364588c400b9a03e49e39d8",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "Flying",
+          "implementation": ["interpreter: other printed line"],
+          "engineTestIds": [],
+          "viewerScenarioIds": []
+        },
+        {
+          "oracleText": "When Yosei dies, target player skips their next untap step. Tap up to five target permanents that player controls.",
+          "implementation": [
+            "interpreter: skips a player's untap step and taps up to five of their permanents"
+          ],
+          "engineTestIds": [
+            "cards/yosei-the-morning-star.test.ts::yosei-the-morning-star-locks-one-player",
+            "batch86.test.ts::no untap step for the player Yosei locks"
+          ],
+          "viewerScenarioIds": ["yosei-the-morning-star-locks-one-player"]
+        }
+      ],
+      "gameplayAiScenarioIds": []
+    },
+    "29a9aff7-184c-459d-8002-e0287d978764": {
+      "name": "Dimension X Pizzasaur",
+      "oracleSha256": "320ec53dd8093877021dbc61938029b7c24f46138b6af5e14d5ba76ef97f797e",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "When this creature enters, put two +1/+1 counters on target creature. When you do, destroy up to one target creature with mana value less than or equal to the number of counters among permanents you control.",
+          "implementation": [
+            "interpreter: distributes counters, then destroys a creature worth no more than them"
+          ],
+          "engineTestIds": [
+            "cards/dimension-x-pizzasaur.test.ts::dimension-x-pizzasaur-two-counters-one-kill"
+          ],
+          "viewerScenarioIds": ["dimension-x-pizzasaur-two-counters-one-kill"]
+        },
+        {
+          "oracleText": "{2}, {T}, Sacrifice this creature: You gain 3 life and each opponent loses 3 life.",
+          "implementation": ["interpreter: other printed line"],
+          "engineTestIds": [],
+          "viewerScenarioIds": []
+        }
+      ],
+      "gameplayAiScenarioIds": []
+    },
+    "05e910aa-cf84-468c-8a48-256588cbbf08": {
+      "name": "Rampaging War Mammoth",
+      "oracleSha256": "719335e5482ad4a67ef97b2dbec569d2ba3cf421b5e4b891295de0d2d8d97c7a",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "Trample",
+          "implementation": ["interpreter: other printed line"],
+          "engineTestIds": [],
+          "viewerScenarioIds": []
+        },
+        {
+          "oracleText": "Cycling {X}{2}{R} ({X}{2}{R}, Discard this card: Draw a card.)",
+          "implementation": ["interpreter: other printed line"],
+          "engineTestIds": [],
+          "viewerScenarioIds": []
+        },
+        {
+          "oracleText": "When you cycle this card, destroy up to X target artifacts.",
+          "implementation": ["interpreter: destroys up to X artifacts when cycled"],
+          "engineTestIds": [
+            "cards/rampaging-war-mammoth.test.ts::rampaging-war-mammoth-cycles-for-two"
+          ],
+          "viewerScenarioIds": ["rampaging-war-mammoth-cycles-for-two"]
+        }
+      ],
+      "gameplayAiScenarioIds": []
+    },
+    "1f139012-fa71-4f5f-8c57-6847bff95678": {
+      "name": "Grishnákh, Brash Instigator",
+      "oracleSha256": "91d3d3a88bd5ab29cb6d83c8f049ba2bb4410345dcc91c58efdd28d9d4bb2f6d",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "When Grishnákh enters, amass Orcs 2. When you do, until end of turn, gain control of target nonlegendary creature an opponent controls with power less than or equal to the amassed Army's power. Untap that creature. It gains haste until end of turn.",
+          "implementation": [
+            "interpreter: amasses, then steals a creature no stronger than the Army"
+          ],
+          "engineTestIds": [
+            "cards/grishnakh-brash-instigator.test.ts::grishnakh-brash-instigator-leads-a-bear-astray"
+          ],
+          "viewerScenarioIds": ["grishnakh-brash-instigator-leads-a-bear-astray"]
+        }
+      ],
+      "gameplayAiScenarioIds": []
+    },
+    "83b480ea-77c5-4e00-99d0-bea2a60a1bfe": {
+      "name": "Kabira Evangel",
+      "oracleSha256": "f818a55f9815ef6d4b1bd32f20dbfe0848d732d3e480e227ee010f0ff0f3989a",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "Whenever this creature or another Ally you control enters, you may choose a color. If you do, Allies you control gain protection from the chosen color until end of turn.",
+          "implementation": ["interpreter: Allies gain protection from a chosen color"],
+          "engineTestIds": ["cards/kabira-evangel.test.ts::kabira-evangel-blessed-against-red"],
+          "viewerScenarioIds": ["kabira-evangel-blessed-against-red"]
+        }
+      ],
+      "gameplayAiScenarioIds": []
     }
   }
 }

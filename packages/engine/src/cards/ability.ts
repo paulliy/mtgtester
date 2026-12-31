@@ -878,7 +878,7 @@ export interface TargetSpec {
    * creature with the same controller" (Bioshift), "target Equipment attached to that creature"
    * (Fiery Annihilation).
    */
-  relatedTo?: { slot: number; how: 'sameController' | 'attached' };
+  relatedTo?: { slot: number; how: 'sameController' | 'attached' | 'controlledByPlayer' };
   /** "Target spell you control that wasn't cast" (Errant, Street Artist): a copy (CR 707.10). */
   spellWasntCast?: true;
   /**
@@ -929,7 +929,11 @@ export type GainControlIRDuration =
   | 'untilEndOfTurn'
   | 'whileSourceOnBattlefield'
   /** "for as long as you control ~" (Dragonlord Silumgar): also over once its control changes. */
-  | 'whileYouControlSource';
+  | 'whileYouControlSource'
+  /** "until the end of your next turn" (Treasure Nabber). */
+  | 'untilEndOfYourNextTurn'
+  /** "for as long as it has a shield counter on it" (Shield Broker). */
+  | 'whileItHasShieldCounter';
 
 /**
  * What a "targeted" primitive acts on.
@@ -1139,6 +1143,14 @@ export interface TokenCopyFields {
    * and the goad never expires on its own (CR 701.15, 800.4a).
    */
   goadedForRestOfGame?: true;
+}
+
+/** What a copy of a cast spell is besides: "except the copy is a 1/1 Spirit in addition …" (Donal). */
+export interface CopyAdditions {
+  addTypes?: string[];
+  addSubtypes?: string[];
+  power?: number;
+  toughness?: number;
 }
 
 /** How long, and with what mana, an exiled card may be played by the player who exiled it. */
@@ -2302,6 +2314,7 @@ export type Effect =
       copyTargets?: 'source' | 'createdToken';
       /** "Except the copy isn't legendary" (The Sixth Doctor). */
       exceptNonLegendary?: true;
+      copyAlso?: CopyAdditions;
       /**
        * "Copy it for each time you've cast your commander from the command zone this game"
        * (Thunderclap Drake): counted as the ability resolves.
@@ -2376,6 +2389,7 @@ export type Effect =
       copiers?: PlayerId[];
       /** "Except the copy isn't legendary" (The Sixth Doctor). */
       exceptNonLegendary?: true;
+      copyAlso?: CopyAdditions;
       /** "You may copy it": the controller decides on resolution. */
       optional?: true;
       /**
@@ -3005,7 +3019,49 @@ export type Effect =
   /** Phyrexian Dreadnought. */
   | { op: 'sacrificeUnlessTotalPower'; atLeast: number }
   /** Curse of Misfortunes. */
-  | { op: 'searchCurseOntoEnchantedPlayer' }
+  | {
+      op: 'searchCurseOntoEnchantedPlayer';
+      /** "Attached to target player" (Bitterheart Witch): anyone, and any Curse. */
+      player?: EffectRef;
+    }
+  /** Y'shtola Rhul: after the turn's first end step only. */
+  | { op: 'additionalEndStep' }
+  /** Thorin: when one or more become attached this way, `then`, whose trigger object is the host. */
+  | { op: 'attachChosenThenReflexive'; targetSlot: number; target: EffectRef; then: Ability }
+  /** Azog: the chosen creature's controller amasses X, its power; `ifYours` when that was you. */
+  | { op: 'destroyThenAmass'; targetSlot: number; subtype: string; ifYours: Effect[] }
+  /** Detain each (CR 701.29), until your next turn. */
+  | { op: 'detainEach'; selector: Selector }
+  /** Rendmaw: goaded by the controller. */
+  | { op: 'eachPlayerGetsGoadedToken'; spec: TokenSpec }
+  /** Mysterio: the tokens this resolution created. */
+  | { op: 'exileCreatedWhenSourceLeaves' }
+  /** Lightning, Security Sergeant: for as long as you control the source. */
+  | { op: 'exileTopPlayableWhileControlled' }
+  /** Mathas. */
+  | { op: 'grantAbilityWhileCounter'; target: EffectRef; counter: string; ability: Ability }
+  /** Aegis Angel. */
+  | { op: 'grantKeywordWhileYouControl'; target: EffectRef; keyword: KeywordAbility }
+  /** Torgal: counted as the creature enters. `stackObjectId` is bound as it triggers. */
+  | {
+      op: 'moreCountersOnCastSpell';
+      counter: string;
+      count: Value;
+      stackObjectId?: string;
+    }
+  /** Feather. `stackObjectId` is bound as it triggers. */
+  | { op: 'returnAfterResolving'; stackObjectId?: string }
+  /** The card it exiled, once the next end step comes. */
+  | { op: 'returnCardToHand'; objectId: string }
+  /** Whiskervale Forerunner: onto the battlefield on your turn, otherwise into your hand. */
+  | { op: 'revealToHandOrBattlefield'; count: number; filter: Selector }
+  /** Satya: at the next end step, unless you pay energy equal to its mana value. */
+  | { op: 'sacrificeCreatedUnlessEnergy' }
+  | { op: 'sacrificeUnlessEnergy'; objectIds: string[] }
+  /** Riftsweeper. */
+  | { op: 'shuffleExiledIntoLibrary'; target: EffectRef }
+  /** Paranormal Analyst. */
+  | { op: 'takeManifestLeftover' }
   /** Boreas Charger. */
   | { op: 'searchDifferenceInLands'; filter: Selector }
   /** Wild Pair. */
@@ -3098,7 +3154,12 @@ export type Effect =
   /** Midnight Crusader Shuttle: a creature the event player controls, yours until end of turn. */
   | { op: 'borrowCreatureToAttack' }
   /** Quistis Trepe: for its mana cost, with mana of any type, exiled instead of a graveyard. */
-  | { op: 'castTargetFromGraveyardPaying'; target: EffectRef }
+  | {
+      op: 'castTargetFromGraveyardPaying';
+      target: EffectRef;
+      /** Nothing exiles it afterwards (Tinybones, the Pickpocket). */
+      notExiled?: true;
+    }
   /** Craig Boone: the creature's controller may take it instead. */
   | { op: 'damageChosenUnlessController'; targetSlot: number; amount: Value }
   /** Lightning: dealt to the event player or a permanent they control, until your next turn. */
@@ -6240,10 +6301,14 @@ export type ObjectTriggerWhen =
   | 'blockedByCreature'
   /** "Connives" (CR 701.50f): once the whole process is complete; conniving 0 is no event. */
   | 'connives'
+  /** Narci: a Saga's final chapter ability has resolved (CR 714.2d). */
+  | 'finalChapterResolved'
   /** "Whenever a creature you control explores" (CR 701.44). */
   | 'explores'
   /** "Deals combat damage to a creature": once for each creature it damages in a damage step. */
   | 'dealsCombatDamageToCreature'
+  /** "Deals damage to a creature" (Flesh Reaver), combat or not: once for each creature. */
+  | 'dealsDamageToCreature'
   /**
    * "Whenever a source deals damage to this creature" (Phyrexian Obliterator): once for each source
    * in a damage event, combat or not. The event player is that source's controller.
@@ -6370,6 +6435,10 @@ export type TriggerHead =
         | 'yourSpellOrAbility'
         | 'yourSpell'
         | 'opponentSpell';
+      /** `becomesTargeted`: "or you become the target" (Unsettled Mariner): the controller too. */
+      orYouTargeted?: true;
+      /** `becomesTargeted`: "or a creature spell you control" (Surrak): matching stack spells too. */
+      orYourSpellTargeted?: Selector;
       /**
        * "When this creature enters **from a graveyard**" (Triarch Praetorian) / "enters **from
        * your graveyard**" (Flayer of the Hatebound) — part of the enters event: the zone the
@@ -6636,6 +6705,10 @@ export type TriggerHead =
   /** "Whenever you proliferate" (CR 701.34): once per action, even with nothing chosen. */
   | { when: 'proliferates'; player: 'you' }
   | { when: 'surveils'; player: 'you' }
+  /** "Whenever you discover" (Curator of Sun's Creation, CR 701.57): the amount is the value. */
+  | { when: 'discovers'; player: 'you' }
+  /** "Whenever you manifest dread" (Paranormal Analyst). */
+  | { when: 'manifestsDread'; player: 'you' }
   /**
    * "Whenever you activate an ability that isn't a mana ability" (Verrak, Rowan Kenrith's emblem):
    * queued as the ability is put on the stack (CR 602.2), after its costs are paid. Mana abilities

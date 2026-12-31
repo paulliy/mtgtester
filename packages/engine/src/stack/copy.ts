@@ -1,5 +1,5 @@
 import type { Color, ObjectId, OracleId, PlayerId } from '@mtg/shared';
-import type { Ability, Effect, StackAbilitySnapshot } from '../cards/ability';
+import type { Ability, CopyAdditions, Effect, StackAbilitySnapshot } from '../cards/ability';
 import type { CardDefinition } from '../cards/definition';
 import { isPermanentCard } from '../cards/definition';
 import type { TriggerScope } from '../cards/value';
@@ -13,7 +13,7 @@ import { getDefByOracleId, keptCastChoices, spellDefinitionOf } from '../state/q
  */
 export function applyCopyException(
   copy: EngineStackObject,
-  exception: { exceptNonLegendary?: true; setColors?: Color[] },
+  exception: { exceptNonLegendary?: true; setColors?: Color[]; copyAlso?: CopyAdditions },
 ): void {
   const { spellDefinition: definition } = copy;
   if (definition === undefined) return;
@@ -23,6 +23,20 @@ export function applyCopyException(
       supertypes: definition.supertypes.filter((supertype) => supertype !== 'Legendary'),
       typeLine: definition.typeLine.replace(/\bLegendary /, ''),
     };
+  if (exception.copyAlso !== undefined) {
+    const { addTypes = [], addSubtypes = [], power, toughness } = exception.copyAlso;
+    const base = copy.spellDefinition ?? definition;
+    const types = [...new Set([...base.types, ...addTypes])];
+    const subtypes = [...new Set([...base.subtypes, ...addSubtypes])];
+    copy.spellDefinition = {
+      ...base,
+      types,
+      subtypes,
+      typeLine: `${[...base.supertypes, ...types].join(' ')}${subtypes.length === 0 ? '' : ` — ${subtypes.join(' ')}`}`,
+      ...(power === undefined ? {} : { power }),
+      ...(toughness === undefined ? {} : { toughness }),
+    };
+  }
   if (exception.setColors !== undefined) {
     copy.spellDefinition = {
       ...(copy.spellDefinition ?? definition),
