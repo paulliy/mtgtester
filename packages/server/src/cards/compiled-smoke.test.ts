@@ -195,9 +195,9 @@ describe('what the judge is shown', () => {
     // The lines are given here, since the interpreter reads the whole card itself.
     const { reminderTextFor, judgeSuffix } =
       await import('../../../../scripts/card-compiler/prompts');
-    const { name, rank, card } = pinnedPool().find((row) => row.card.name === 'Furnace Reins')!;
+    const { rank, card } = pinnedPool().find((row) => row.card.name === 'Furnace Reins')!;
     const lines = [card.oracleText!.replace(/ \([^()]*\)/, '')];
-    const target = { name, rank, oracleId: card.oracleId, card, reasons: [], lines };
+    const target = { name: card.name, rank, oracleId: card.oracleId, card, reasons: [], lines };
     expect(reminderTextFor(target)).toEqual([
       'It\'s an artifact with "{T}, Sacrifice this token: Add one mana of any color."',
     ]);

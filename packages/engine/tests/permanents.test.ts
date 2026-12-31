@@ -12,7 +12,17 @@ import { priorityCheckpoint } from '../src/sba/sba';
 import { createGame } from '../src/state/game';
 import type { GameContext } from '../src/state/types';
 import { runPrioritySequence } from '../src/turn/priority';
-import { conjure, copies, forest, gameConfig, oracle, pick, pump, spawn } from './fixtures';
+import {
+  conjure,
+  copies,
+  forest,
+  gameConfig,
+  oracle,
+  pick,
+  pump,
+  spawn,
+  pumpStrict,
+} from './fixtures';
 
 const walker = (loyalty = '3'): ReturnType<typeof oracle> =>
   oracle({
@@ -86,12 +96,13 @@ describe('planeswalker & battle permanents', () => {
   it('a battle enters with its defense, and one with no ability waiting dies at 0', () => {
     const ctx = ctx4();
     const b = spawn(ctx, 'P1', battle('2', 'Battle'));
+    b.protectorId = 'P2';
     expect(b.counters['defense']).toBe(2);
-    pump(priorityCheckpoint(ctx));
+    pumpStrict(priorityCheckpoint(ctx));
     expect(ctx.state.battlefield.find((p) => p.cardId === b.cardId)).toBeDefined();
 
     b.counters['defense'] = 0;
-    pump(priorityCheckpoint(ctx));
+    pumpStrict(priorityCheckpoint(ctx));
     expect(ctx.state.battlefield.find((p) => p.cardId === b.cardId)).toBeUndefined();
     const p1 = ctx.state.players.find((p) => p.id === 'P1');
     expect(p1?.graveyard.some((c) => c.cardId === b.cardId)).toBe(true);
@@ -100,8 +111,9 @@ describe('planeswalker & battle permanents', () => {
   it('a Siege at 0 defense stays until its own trigger resolves (CR 704.5v)', () => {
     const ctx = ctx4();
     const b = spawn(ctx, 'P1', battle('2'));
+    b.protectorId = 'P2';
     b.counters['defense'] = 0;
-    pump(priorityCheckpoint(ctx));
+    pumpStrict(priorityCheckpoint(ctx));
     expect(ctx.state.battlefield.find((p) => p.cardId === b.cardId)).toBeDefined();
     expect(ctx.state.stack.map((entry) => entry.sourceId)).toEqual([b.id]);
   });
