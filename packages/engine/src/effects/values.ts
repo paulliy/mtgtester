@@ -247,6 +247,7 @@ export function evaluateValueIn(ctx: GameContext, value: Value, scope: ValueScop
       return ctx.state.battlefield.filter(
         (perm) =>
           perm.attachedTo === hostId &&
+          perm.id !== value.exceptId &&
           isCountedAttachment(value, computeCharacteristics(ctx, perm).subtypes),
       ).length;
     }

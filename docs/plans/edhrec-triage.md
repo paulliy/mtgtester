@@ -6,20 +6,20 @@ Each of the 5917 cards in the [EDHREC ready list](edhrec-ready-list.md) that is 
 
 | Failing slot | Cards | Share of slots |
 | ------------ | ----: | -------------: |
-| line | 4057 | 19.91% |
-| subject | 897 | 4.33% |
-| effect | 530 | 2.49% |
+| line | 4064 | 19.93% |
+| subject | 893 | 4.32% |
+| effect | 528 | 2.49% |
 | cost | 185 | 0.62% |
 | target | 92 | 0.36% |
 | trigger event | 61 | 0.26% |
 | condition | 55 | 0.19% |
 | amount | 29 | 0.09% |
-| card filter | 7 | 0.02% |
+| card filter | 6 | 0.01% |
 | spell filter | 4 | 0.02% |
 
 `line` means no slot recorded a failure inside the line: the line matched no sentence shape at all.
 
-## line (4057)
+## line (4064)
 
 - 11 × `modular n` (Arcbound Ravager, Arcbound Crusher, Scrapyard Recombiner)
 - 10 × `when this land enters, it deals n damage to target opponent` (Abraded Bluffs, Bristling Backwoods, Jagged Barrens)
@@ -37,7 +37,7 @@ Each of the 5917 cards in the [EDHREC ready list](edhrec-ready-list.md) that is 
 - 5 × `suspend n—{m}` (Search for Tomorrow, Sol Talisman, Ancestral Vision)
 - 5 × `prowess` (Stormcatch Mentor, Queen Brahne, Monastery Swiftspear)
 
-## subject (897)
+## subject (893)
 
 - 26 × `target creature you control` (Bridgeworks Battle, Tyvar's Stand, Sylvan Safekeeper)
 - 25 × `~` (Yahenni, Undying Partisan, Paradise Druid, Poison Dart Frog)
@@ -55,7 +55,7 @@ Each of the 5917 cards in the [EDHREC ready list](edhrec-ready-list.md) that is 
 - 5 × `you may` (Altered Ego, Progenitor Mimic, Copycrook)
 - 5 × `cards in their hand` (Sword of War and Peace, Dreamborn Muse, Iron Maiden)
 
-## effect (530)
+## effect (528)
 
 - 10 × `look at the top n cards of your library` (Experimental Augury, Flow State, Kamahl's Druidic Vow)
 - 7 × `attacking` (Ilharg, the Raze-Boar, Persistent Marshstalker, Minion of the Mighty)
@@ -163,10 +163,9 @@ Each of the 5917 cards in the [EDHREC ready list](edhrec-ready-list.md) that is 
 - 1 × `any number of` (Flux)
 - 1 × `the mana value of target artifact or creature you control` (Fateful Handoff)
 
-## card filter (7)
+## card filter (6)
 
 - 2 × `creature card with mana value n` (Kinscaer Sentry, Paladin Elizabeth Taggerdy)
-- 1 × `spell` (Sunken Palace)
 - 1 × `island, pirate,` (Mary Read and Anne Bonny)
 - 1 × `nonbattle permanent` (Invasion of Tolvada)
 - 1 × `artifact, enchantment, and planeswalker` (Triumphant Reckoning)

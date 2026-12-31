@@ -103,6 +103,7 @@ export function triggerEventFamily(
     case 'expends':
     case 'rollsDice':
     case 'fullyUnlocksRoom':
+    case 'putsCounters':
       return 'player';
     case 'attackDeclared':
       return 'attackDeclaration';
@@ -164,6 +165,7 @@ export function triggerProvidesEventPlayer(when: TriggerHead['when']): boolean {
     case 'expends':
     case 'rollsDice':
     case 'fullyUnlocksRoom':
+    case 'putsCounters':
     case 'attackDeclared':
     case 'upkeep':
     case 'endStep':
@@ -266,6 +268,7 @@ export function validateTriggerHead(value: unknown, path: string, issues: Author
           'alone',
           'firstAttackThisTurn',
           'firstTapOnYourTurn',
+          'firstCrewThisTurn',
           'firstTimeThisTurn',
           'firstLandsThisTurn',
           'entersWithoutBeingPlayed',
@@ -560,6 +563,7 @@ export function validateTriggerHead(value: unknown, path: string, issues: Author
       ['objectIsDamaged', true, 'dealsCombatDamageToCreature'],
       ['firstTimeThisTurn', true, 'countersPut'],
       ['perCounter', true, 'countersPut'],
+      ['firstCrewThisTurn', true, 'becomesCrewed'],
       ['toEnchantedPlayer', true, 'dealsCombatDamageToPlayer'],
       ['damagedBySourceThisTurn', true, 'dies'],
       ['cardFrom', 'library', 'putIntoGraveyardFromAnywhere'],
@@ -708,7 +712,8 @@ export function validateTriggerHead(value: unknown, path: string, issues: Author
             head['when'] === 'expends' ||
             head['when'] === 'rollsDice' ||
             head['when'] === 'sourceDealsDamage' ||
-            head['when'] === 'fullyUnlocksRoom'
+            head['when'] === 'fullyUnlocksRoom' ||
+            head['when'] === 'putsCounters'
           ? ['you']
           : head['when'] === 'commitsCrime'
             ? ['you', 'opponent']

@@ -20350,26 +20350,25 @@ export function coverageFlows(h: Helpers): Record<string, Flow> {
     },
     'witness-protection-two-of-them': async (page) => {
       await castTargeting(page, 'Witness Protection', ['P1', 'Scenario Leader']);
-      await passStackUntil(
-        page,
-        permanent(page, 'P1', 'Scenario Chief')
-          .and(page.locator('.targetable, .actionable'))
-          .first(),
-      );
-      await permanent(page, 'P1', 'Scenario Chief').first().click();
+      // Both are called Legitimate Businessperson now. Scenario Chief is the first tile: keep it.
+      const kept = permanent(page, 'P1', 'Legitimate Businessperson')
+        .and(page.locator('.targetable, .actionable'))
+        .first();
+      await passStackUntil(page, kept);
+      await kept.click();
       if (await visibleSoon(confirmButton(page))) await confirmButton(page).click();
       await passStackUntil(page, inZone(page, 'P1', 'Graveyard', 'Scenario Leader'));
-      await passStackUntil(page, powerToughness(page, 'P1', 'Scenario Chief', '1/1'));
+      await passStackUntil(page, powerToughness(page, 'P1', 'Legitimate Businessperson', '1/1'));
     },
     'witness-protection-hides-a-creature': async (page) => {
       await castTargeting(page, 'Witness Protection', ['P2', 'Scenario Drake']);
-      await passStackUntil(page, powerToughness(page, 'P2', 'Scenario Drake', '1/1'));
-      await expect(keyword(page, 'P2', 'Scenario Drake', 'flying')).toHaveCount(0);
+      await passStackUntil(page, powerToughness(page, 'P2', 'Legitimate Businessperson', '1/1'));
+      await expect(keyword(page, 'P2', 'Legitimate Businessperson', 'flying')).toHaveCount(0);
     },
     'awakening-of-vitu-ghazi-attacks': async (page) => {
       await castTargeting(page, 'Awakening of Vitu-Ghazi', ['P1', 'Scenario Grove']);
-      await passStackUntil(page, powerToughness(page, 'P1', 'Scenario Grove', '9/9'));
-      await attack(page, [['Scenario Grove', 'P2']]);
+      await passStackUntil(page, powerToughness(page, 'P1', 'Vitu-Ghazi', '9/9'));
+      await attack(page, [['Vitu-Ghazi', 'P2']]);
       await passUntil(page, life(page, 'P2').filter({ hasText: '31' }));
     },
     'pull-from-eternity-finds-a-card': async (page) => {
@@ -22078,6 +22077,124 @@ export function coverageFlows(h: Helpers): Record<string, Flow> {
       await passUntil(page, life(page, 'P2').filter({ hasText: '34' }));
       await passUntil(page, permanent(page, 'P1', 'World Champion, Celestial Weapon').first());
       await passStackUntil(page, powerToughness(page, 'P1', 'Scenario Brute', '8/4'));
+    },
+    'all-will-be-one-burns': async (page) => {
+      await castTargeting(page, 'Scenario Growth Spell', ['P1', 'Scenario Bear']);
+      await passStackUntil(page, page.getByText(/^Targets for/).first());
+      await page.locator('.opponent[data-seat="P2"] > header').first().click();
+      if (await visibleSoon(confirmButton(page))) await confirmButton(page).click();
+      await passStackUntil(page, life(page, 'P2').filter({ hasText: '38' }));
+      await passStackUntil(page, powerToughness(page, 'P1', 'Scenario Bear', '4/4'));
+    },
+    'animal-friend-brings-a-squirrel': async (page) => {
+      await attack(page, [['Scenario Bear', 'P2']]);
+      await passStackUntil(page, powerToughness(page, 'P1', 'Squirrel', '2/2'));
+    },
+    'mindlink-mech-learns-from-its-pilot': async (page) => {
+      await activateNamed(page, 'Mindlink Mech', /Crew/);
+      const stop = page.getByRole('button', { name: /Stop tapping/ });
+      if (await visibleSoon(stop)) await stop.click();
+      // It is called Scenario Duelist now, and its tapped pilot can't attack.
+      await attack(page, [['Scenario Duelist', 'P2']]);
+      await passUntil(page, life(page, 'P2').filter({ hasText: '32' }));
+    },
+    'overabundance-overflows': async (page) => {
+      await castOnly(page, 'Scenario Gem');
+      await passStackUntil(page, permanent(page, 'P1', 'Scenario Gem').first());
+      await passStackUntil(page, life(page, 'P1').filter({ hasText: '38' }));
+    },
+    'reap-gathers': async (page) => {
+      await castAtSeat(page, 'Reap', 'P2');
+      await passStackUntil(
+        page,
+        page.getByRole('button', { name: /^Target Scenario Bear/ }).first(),
+      );
+      await page
+        .getByRole('button', { name: /^Target Scenario Bear/ })
+        .first()
+        .click();
+      await passStackUntil(
+        page,
+        page.getByRole('button', { name: /^Target Scenario Cub/ }).first(),
+      );
+      await page
+        .getByRole('button', { name: /^Target Scenario Cub/ })
+        .first()
+        .click();
+      await passStackUntil(page, hand(page, 'Scenario Bear'));
+      await passStackUntil(page, hand(page, 'Scenario Cub'));
+    },
+    'spy-network-sees-everything': async (page) => {
+      await passUntil(page, logLine(page, /Scenario Study Hall/));
+      await castAtSeat(page, 'Spy Network', 'P2');
+      await passStackUntil(page, page.getByRole('button', { name: /^Choose a new order/ }).first());
+      await page
+        .getByRole('button', { name: /^Choose a new order/ })
+        .first()
+        .click();
+      await passStackUntil(page, cardChoice(page, 'Scenario Duelist', 'Put next on the top'));
+      await cardChoice(page, 'Scenario Duelist', 'Put next on the top').click();
+      await passStackUntil(page, cardChoice(page, 'Scenario Gem', 'Put next on the top'));
+      await cardChoice(page, 'Scenario Gem', 'Put next on the top').click();
+      await passStackUntil(page, cardChoice(page, 'Scenario Cub', 'Put next on the top'));
+      await cardChoice(page, 'Scenario Cub', 'Put next on the top').click();
+      // The face-down creature shows its card to you.
+      await passStackUntil(page, permanent(page, 'P2', 'Scenario Lurker').first());
+    },
+    'sunken-palace-echoes': async (page) => {
+      const i0 = permanent(page, 'P1', 'Island').first();
+      await passUntil(page, i0);
+      await i0.locator('button').filter({ hasText: /U/ }).first().click();
+      const f0 = permanent(page, 'P1', 'Forest').first();
+      await passUntil(page, f0);
+      await f0.locator('button').filter({ hasText: /G/ }).first().click();
+      const palace = permanent(page, 'P1', 'Sunken Palace').getByRole('button', {
+        name: /costs .1..U./,
+      });
+      await passUntil(page, palace);
+      await palace.click();
+      for (const name of ['Bear', 'Cub', 'Hero', 'Night', 'Lurker', 'Duelist'])
+        await cardChoice(page, `Scenario ${name}`, 'Exile').click();
+      await castAtSeat(page, 'Scenario Glance', 'P1');
+      await passStackUntil(page, page.getByRole('button', { name: /P2/ }).first());
+      await page.getByRole('button', { name: /P2/ }).first().click();
+      await passStackUntil(page, life(page, 'P1').filter({ hasText: '42' }));
+      await passStackUntil(page, life(page, 'P2').filter({ hasText: '42' }));
+    },
+    'sunken-palace-enters-tapped': async (page) => {
+      await playLand(page, 'Sunken Palace');
+      await expect(tapBadge(page, 'P1', 'Sunken Palace')).toHaveCount(1);
+    },
+    'the-irencrag-becomes-everflame': async (page) => {
+      await castOnly(page, 'Scenario Hero');
+      await passStackUntil(page, page.getByRole('button', { name: /^(Yes|Do it)/ }).first());
+      await page
+        .getByRole('button', { name: /^(Yes|Do it)/ })
+        .first()
+        .click();
+      await passStackUntil(page, permanent(page, 'P1', "Everflame, Heroes' Legacy").first());
+      await equipTo(page, "Everflame, Heroes' Legacy", 'Scenario Hero');
+      await passStackUntil(page, powerToughness(page, 'P1', 'Scenario Hero', '6/6'));
+    },
+    'trenzalore-clocktower-regenerates': async (page) => {
+      // The tile's middle holds its mana buttons, so the click goes to its name.
+      const source = permanent(page, 'P1', 'Trenzalore Clocktower').first();
+      await passUntil(page, source.and(actionable(page)));
+      await source.click({ position: { x: 12, y: 6 } });
+      if (await visibleSoon(confirmButton(page))) await confirmButton(page).click();
+      await passStackUntil(page, inZone(page, 'P1', 'Exile', 'Trenzalore Clocktower'));
+      await expect(page.locator('.human-zone .hand-card')).toHaveCount(7);
+    },
+    'war-cadence-charges-a-toll': async (page) => {
+      const source = permanent(page, 'P1', 'War Cadence').first();
+      await passUntil(page, source.and(actionable(page)));
+      await source.click();
+      const row = page.locator('.source-actions .x-group').first();
+      await row.getByRole('spinbutton').fill('2');
+      await row.getByRole('button').click();
+      if (await visibleSoon(confirmButton(page))) await confirmButton(page).click();
+      await attackWithEach(page, 'Scenario Brute', 2);
+      await passUntil(page, life(page, 'P2').filter({ hasText: '36' }));
     },
   };
 }

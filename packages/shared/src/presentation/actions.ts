@@ -53,11 +53,13 @@ export function pendingSummary(action: LegalAction): string {
   const source = actionData(action, 'sourceName');
   if (action.type === 'activateManaAbility') {
     const name = typeof source === 'string' ? source : 'mana source';
+    // A second ability that makes the same mana at a price names it (Sunken Palace).
+    const price = actionData(action, 'manaCost');
     return `Tap ${name} for ${
       manaSymbols(action)
         .map((symbol) => `{${symbol}}`)
         .join('') || 'mana'
-    }`;
+    }${typeof price === 'string' ? ` (costs ${price})` : ''}`;
   }
   const label = typeof source === 'string' ? source : actionLabel(action);
   if (action.type === 'playLand') return `Play ${label}`;

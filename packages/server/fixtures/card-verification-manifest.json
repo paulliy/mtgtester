@@ -67992,6 +67992,246 @@
         }
       ],
       "gameplayAiScenarioIds": []
+    },
+    "477374dc-042c-48f7-9ebe-99c15d8ae04f": {
+      "name": "All Will Be One",
+      "oracleSha256": "c4df0ee1a993479710ee00e7246edab98ec1b4bbcbecb1e01a4319ae4b7f3cf9",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "Whenever you put one or more counters on a permanent or player, this enchantment deals that much damage to target opponent, creature an opponent controls, or planeswalker an opponent controls.",
+          "implementation": [
+            "engine: one trigger for each permanent or player that got counters, with their number; it targets an opponent or a creature or planeswalker one controls"
+          ],
+          "engineTestIds": [
+            "cards/all-will-be-one.test.ts::all-will-be-one-burns",
+            "loose-ends.test.ts::all-will-be-one — All Will Be One: as much damage as the counters you put on one thing"
+          ],
+          "viewerScenarioIds": ["all-will-be-one-burns"]
+        }
+      ],
+      "gameplayAiScenarioIds": []
+    },
+    "ae4249de-1b8c-4b15-8960-180557a15065": {
+      "name": "Animal Friend",
+      "oracleSha256": "79b2f8a0936a8fa2b97b783d2bbd78313413cf20297346eda309a3a18adfa7d0",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "Enchant creature",
+          "implementation": ["interpreter: enchant creature"],
+          "engineTestIds": ["cards/animal-friend.test.ts::animal-friend-brings-a-squirrel"],
+          "viewerScenarioIds": ["animal-friend-brings-a-squirrel"]
+        },
+        {
+          "oracleText": "Enchanted creature has \"Whenever this creature attacks, create a 1/1 green Squirrel creature token. Put a +1/+1 counter on that token for each Aura and Equipment attached to this creature other than Animal Friend.\"",
+          "implementation": [
+            "engine: a granted trigger that counts the other Auras and Equipment attached to the creature"
+          ],
+          "engineTestIds": [
+            "cards/animal-friend.test.ts::animal-friend-brings-a-squirrel",
+            "loose-ends.test.ts::animal-friend — Animal Friend: a Squirrel, and a counter for each other attachment"
+          ],
+          "viewerScenarioIds": ["animal-friend-brings-a-squirrel"]
+        }
+      ],
+      "gameplayAiScenarioIds": []
+    },
+    "009a4073-5946-4131-928c-c5c373745344": {
+      "name": "Mindlink Mech",
+      "oracleSha256": "da6ec24ce432e91c981eb4fd6ff6bb4304f0802c98b9d5404c288c79ce4a061d",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "Flying",
+          "implementation": ["interpreter: flying"],
+          "engineTestIds": [
+            "cards/mindlink-mech.test.ts::mindlink-mech-learns-from-its-pilot",
+            "loose-ends.test.ts::mindlink-mech — Mindlink Mech: a 4/3 flying copy of its pilot until end of turn"
+          ],
+          "viewerScenarioIds": ["mindlink-mech-learns-from-its-pilot"]
+        },
+        {
+          "oracleText": "Whenever this Vehicle becomes crewed for the first time each turn, until end of turn, this Vehicle becomes a copy of target nonlegendary creature that crewed it this turn, except it's 4/3, it's a Vehicle artifact in addition to its other types, and it has flying.",
+          "implementation": [
+            "engine: a trigger on the first crewing each turn; a copy of one nonlegendary creature of its crew that is a 4/3 flying Vehicle artifact too"
+          ],
+          "engineTestIds": [
+            "cards/mindlink-mech.test.ts::mindlink-mech-learns-from-its-pilot",
+            "loose-ends.test.ts::mindlink-mech — Mindlink Mech: a 4/3 flying copy of its pilot until end of turn"
+          ],
+          "viewerScenarioIds": ["mindlink-mech-learns-from-its-pilot"]
+        },
+        {
+          "oracleText": "Crew 1",
+          "implementation": ["interpreter: crew"],
+          "engineTestIds": ["cards/mindlink-mech.test.ts::mindlink-mech-learns-from-its-pilot"],
+          "viewerScenarioIds": ["mindlink-mech-learns-from-its-pilot"]
+        }
+      ],
+      "gameplayAiScenarioIds": []
+    },
+    "b1ee0503-be92-4a06-89cd-5dfa937930d3": {
+      "name": "Overabundance",
+      "oracleSha256": "b467abdd07bf19ad1a88e21ac32cba1edc5ea107bf41a1cd4dcf9fa92bbd4a67",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "Whenever a player taps a land for mana, that player adds one mana of any type that land produced, and this enchantment deals 1 damage to the player.",
+          "implementation": [
+            "engine: the added mana and the damage are part of the mana ability, with no stack"
+          ],
+          "engineTestIds": [
+            "cards/overabundance.test.ts::overabundance-overflows",
+            "loose-ends.test.ts::overabundance — Overabundance: one more mana of that type, and one damage"
+          ],
+          "viewerScenarioIds": ["overabundance-overflows"]
+        }
+      ],
+      "gameplayAiScenarioIds": []
+    },
+    "7fcb8472-1e77-4dcd-b18f-8abf8806da08": {
+      "name": "Reap",
+      "oracleSha256": "89488c1e6db7d0e929bba1e45b8b47b6b9290acee2774db18bf9d90e448c38df",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "Return up to X target cards from your graveyard to your hand, where X is the number of black permanents target opponent controls as you cast this spell.",
+          "implementation": [
+            "engine: the number of targets is limited by the target opponent’s black permanents as you cast it"
+          ],
+          "engineTestIds": [
+            "cards/reap.test.ts::reap-gathers",
+            "loose-ends.test.ts::reap — Reap: as many cards as the opponent has black permanents"
+          ],
+          "viewerScenarioIds": ["reap-gathers"]
+        }
+      ],
+      "gameplayAiScenarioIds": []
+    },
+    "81a5893a-764c-41ea-ba81-346b3c7558a4": {
+      "name": "Spy Network",
+      "oracleSha256": "36eeb2d4208d62b16b364925db65fc7cb81c9ce27b335ddcdd901c1c71496ace",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "Look at target player's hand, the top card of that player's library, and any face-down creatures they control. Look at the top four cards of your library, then put them back in any order.",
+          "implementation": [
+            "engine: a hand, a library’s top card and the face-down creatures are shown to you only; then your own top four are reordered"
+          ],
+          "engineTestIds": [
+            "cards/spy-network.test.ts::spy-network-sees-everything",
+            "loose-ends.test.ts::spy-network — Spy Network: a hand, a top card, face-down creatures and your own top four"
+          ],
+          "viewerScenarioIds": ["spy-network-sees-everything"]
+        }
+      ],
+      "gameplayAiScenarioIds": []
+    },
+    "c098c507-5154-423a-a70b-f6dfd4959cf6": {
+      "name": "Sunken Palace",
+      "oracleSha256": "00f64c4d49597db1c406feb1448e5802dac27cc8df478c6383a0ca1a9c5025d8",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "This land enters tapped.",
+          "implementation": ["interpreter: enters tapped"],
+          "engineTestIds": ["cards/sunken-palace.test.ts::sunken-palace-enters-tapped"],
+          "viewerScenarioIds": ["sunken-palace-enters-tapped"]
+        },
+        {
+          "oracleText": "{T}: Add {U}.",
+          "implementation": ["interpreter: a mana ability"],
+          "engineTestIds": [
+            "cards/sunken-palace.test.ts::sunken-palace-echoes",
+            "loose-ends.test.ts::sunken-palace — Sunken Palace: the spell or ability its mana pays for is copied"
+          ],
+          "viewerScenarioIds": ["sunken-palace-echoes"]
+        },
+        {
+          "oracleText": "{1}{U}, {T}, Exile seven cards from your graveyard: Add {U}. When you spend this mana to cast a spell or activate an ability, copy that spell or ability. You may choose new targets for the copy. (Mana abilities can't be copied.)",
+          "implementation": [
+            "engine: mana that remembers what it pays for; a trigger copies that spell or ability, with new targets"
+          ],
+          "engineTestIds": [
+            "cards/sunken-palace.test.ts::sunken-palace-echoes",
+            "loose-ends.test.ts::sunken-palace — Sunken Palace: the spell or ability its mana pays for is copied"
+          ],
+          "viewerScenarioIds": ["sunken-palace-echoes"]
+        }
+      ],
+      "gameplayAiScenarioIds": []
+    },
+    "8c89ba89-9bb3-4609-873c-6f5a961733ce": {
+      "name": "The Irencrag",
+      "oracleSha256": "383a99b8e71355df633fd8079a5e4f301b2fd539d4753a98efbca313dc1346e1",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "{T}: Add {C}.",
+          "implementation": ["interpreter: a mana ability"],
+          "engineTestIds": ["cards/the-irencrag.test.ts::the-irencrag-becomes-everflame"],
+          "viewerScenarioIds": ["the-irencrag-becomes-everflame"]
+        },
+        {
+          "oracleText": "Whenever a legendary creature you control enters, you may have The Irencrag become a legendary Equipment artifact named Everflame, Heroes' Legacy. If you do, it gains equip {3} and \"Equipped creature gets +3/+3\" and loses all other abilities.",
+          "implementation": [
+            "engine: a lasting change of name, types and abilities; it gains equip and a bonus for the equipped creature"
+          ],
+          "engineTestIds": [
+            "cards/the-irencrag.test.ts::the-irencrag-becomes-everflame",
+            "loose-ends.test.ts::the-irencrag — The Irencrag: becomes Everflame, with equip and nothing else"
+          ],
+          "viewerScenarioIds": ["the-irencrag-becomes-everflame"]
+        }
+      ],
+      "gameplayAiScenarioIds": []
+    },
+    "69143645-97b6-4c7c-9fa2-844fb3b99822": {
+      "name": "Trenzalore Clocktower",
+      "oracleSha256": "20486acf09728d123f83ae1f39120b792fbc733f2a329a52cf3f869708f65592",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "{T}: Add {U}. Put a time counter on Trenzalore Clocktower.",
+          "implementation": ["interpreter: a mana ability that also puts a time counter on it"],
+          "engineTestIds": [
+            "cards/trenzalore-clocktower.test.ts::trenzalore-clocktower-regenerates",
+            "loose-ends.test.ts::trenzalore-clocktower — Trenzalore Clocktower: a time counter with each mana"
+          ],
+          "viewerScenarioIds": ["trenzalore-clocktower-regenerates"]
+        },
+        {
+          "oracleText": "{1}{U}, {T}, Remove twelve time counters from Trenzalore Clocktower and exile it: Shuffle your graveyard and hand into your library, then draw seven cards. Activate only if you control a Time Lord.",
+          "implementation": [
+            "interpreter: twelve counters and the land itself, only with a Time Lord; shuffle, then draw seven"
+          ],
+          "engineTestIds": [
+            "cards/trenzalore-clocktower.test.ts::trenzalore-clocktower-regenerates"
+          ],
+          "viewerScenarioIds": ["trenzalore-clocktower-regenerates"]
+        }
+      ],
+      "gameplayAiScenarioIds": []
+    },
+    "49d0fdd6-cc8f-4fe1-a6bd-4321dac18404": {
+      "name": "War Cadence",
+      "oracleSha256": "6cca8730a949490a834554dd24956e49c7c81bfc8f69d46535a05f4456a5f8cd",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "{X}{R}: This turn, creatures can't block unless their controller pays {X} for each blocking creature they control.",
+          "implementation": [
+            "engine: a price for each blocking creature this turn; a block that can’t be paid for is refused, and the rest is paid as it is declared"
+          ],
+          "engineTestIds": [
+            "cards/war-cadence.test.ts::war-cadence-charges-a-toll",
+            "loose-ends.test.ts::war-cadence — War Cadence: X for each blocker, or no block"
+          ],
+          "viewerScenarioIds": ["war-cadence-charges-a-toll"]
+        }
+      ],
+      "gameplayAiScenarioIds": []
     }
   }
 }

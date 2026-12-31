@@ -814,7 +814,7 @@ export function resolveDynamicUnits(
 export function producibleTypes(ctx: GameContext, perm: EnginePermanent): Set<string> {
   return new Set(
     computeCharacteristics(ctx, perm).manaAbilities.flatMap((ability) =>
-      resolveDynamicUnits(ctx, ability, perm).units.flat(),
+      resolveDynamicUnits(ctx, resolveConditionalUnits(ctx, ability, perm), perm).units.flat(),
     ),
   );
 }
@@ -1926,6 +1926,18 @@ function manaSources(
         return alternatives.map((made, alternative) => {
           const next = {
             ...rest,
+            ...(rider.damage === undefined
+              ? {}
+              : {
+                  onActivate: [
+                    ...(rest.onActivate ?? []),
+                    {
+                      op: 'damageController' as const,
+                      amount: rider.damage,
+                      sourceCardId: entry.sourceCardId,
+                    },
+                  ],
+                }),
             units: made.units,
             ...(made.linked === true ? { linked: true as const } : {}),
             stateDependentProduction: true as const,

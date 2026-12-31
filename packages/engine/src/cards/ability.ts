@@ -458,7 +458,12 @@ export interface ManaSpendTrigger {
 
 /** Executable immediate mana riders; scope-free operands are validated before activation. */
 export type ManaRider =
-  | { op: 'damageController'; amount: number }
+  | {
+      op: 'damageController';
+      amount: number;
+      /** Set by the engine: another permanent's rider deals it (Overabundance), not the source. */
+      sourceCardId?: string;
+    }
   | Extract<Effect, { op: 'gainLife' }>
   | Extract<Effect, { op: 'eachOpponentGainsLife' }>
   /** Brass Infiniscope. */
@@ -814,6 +819,12 @@ export interface TargetSpec {
    * once as the activated ability is announced (`bindActivationTargets`).
    */
   atMost?: Value;
+  /**
+   * "Up to X target cards …, where X is the number of black permanents target opponent controls as
+   * you cast this spell" (Reap): the most this `count` slot takes, from the player in an earlier
+   * slot.
+   */
+  atMostControlledBy?: { slot: number; selector: Selector };
   /**
    * "Any number of target nonland permanents with total mana value 6 or less" (Kairi) — a
    * budget on a `count` slot: each further choice must fit what the earlier ones left.
@@ -2556,6 +2567,10 @@ export type Effect =
    * produce" (Mana Web): the trigger object is that land.
    */
   | { op: 'tapLandsSharingMana' }
+  /** War Cadence: this turn, blocking costs {amount} for each creature that blocks. */
+  | { op: 'taxBlocksThisTurn'; amount: Value }
+  /** Spy Network: the controller looks at that player's face-down creatures. */
+  | { op: 'lookAtFaceDownCreatures'; target: EffectRef }
   /**
    * "Until end of turn, permanents your opponents control gain "When this permanent deals damage to
    * the player who cast ~, …"" (Hellish Rebuke): `ability`'s head watches only this player.
@@ -6635,6 +6650,8 @@ export type TriggerHead =
        * Toph), "your" being the ability's controller. Taps from before it had the ability count.
        */
       firstTapOnYourTurn?: true;
+      /** "Becomes crewed for the first time each turn" (Mindlink Mech). */
+      firstCrewThisTurn?: true;
       /**
        * `countersPut` with a +1/+1 `counter`: "if it's the first time +1/+1 counters have been put
        * on that permanent this turn" (Botanical Brawler), part of the event.
@@ -6801,6 +6818,8 @@ export type TriggerHead =
   | { when: 'rollsDice'; player: 'you'; natural?: number }
   /** "Whenever you fully unlock a Room" (CR 709.5i): a Room you control gains its second door. */
   | { when: 'fullyUnlocksRoom'; player: 'you' }
+  /** "Whenever you put one or more counters on a permanent or player" (All Will Be One). */
+  | { when: 'putsCounters'; player: 'you' }
   /**
    * "Whenever you lose life" (CR 119.3): queued once per life-loss event, damage included, with
    * the amount actually lost. `firstTimeEachTurn`: "for the first time each turn" (Intermediate

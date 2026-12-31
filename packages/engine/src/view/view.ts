@@ -103,12 +103,19 @@ function commanderViews(ctx: GameContext, player: EnginePlayerState): CommanderV
   });
 }
 
-function permanentViews(ctx: GameContext): PermanentView[] {
+function permanentViews(ctx: GameContext, viewerId: string): PermanentView[] {
   return ctx.state.battlefield.map((perm) => {
     const view: PermanentView = {
       id: perm.id,
       controller: perm.controllerId,
-      name: perm.faceDown || perm.statuses.includes('faceDown') ? 'Face-down permanent' : perm.name,
+      // A player who looked at someone's face-down creature knows its card (Spy Network).
+      name: !(perm.faceDown || perm.statuses.includes('faceDown'))
+        ? perm.name
+        : ctx.state.players
+              .find(({ id }) => id === viewerId)
+              ?.knownFaceDownIds?.includes(perm.id) === true
+          ? `Face-down permanent (${ctx.defs.get(perm.oracleId)?.name ?? perm.name})`
+          : 'Face-down permanent',
       tapped: perm.tapped,
       status: [
         ...perm.statuses,
@@ -341,7 +348,7 @@ function playerView(ctx: GameContext, playerId: PlayerId): PlayerView {
     manaSources,
     opponents,
     revealedLibraryTops,
-    battlefield: permanentViews(ctx),
+    battlefield: permanentViews(ctx, playerId),
     exile: exileViews(ctx, playerId),
     stack,
     recentLog,

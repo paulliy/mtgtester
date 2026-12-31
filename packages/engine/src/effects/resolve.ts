@@ -332,6 +332,7 @@ import { phaseOutAnyOf, resolveInstantAct } from './instant-acts';
 import { resolveBargain } from './bargains';
 import { resolveClosingAct } from './closing-acts';
 import { bindPaidSpell, resolveFinalAct } from './final-acts';
+import { forPaidPurpose, lookAtFaceDownCreatures } from './loose-ends';
 import { resolveLastAct } from './last-acts';
 import { noteCrew, resolveRelicAct } from './relic-acts';
 import { opponentWithMostLife, resolveNamedAct } from './named-acts';
@@ -390,6 +391,7 @@ import {
   queueLandPlayed,
   queuePlayerTriggersForEvent,
   liveKnownHandCard,
+  notePutsCounters,
   queueTriggersForEvent,
   departedPermanent,
   queueTriggersForObject,
@@ -1161,6 +1163,7 @@ export function* dealDamageToPlayer(
   if (amount <= 0) return 0;
   if (opts.sourceHasInfect === true) {
     target.poisonCounters += amount;
+    notePutsCounters(ctx, source.controllerId as PlayerId, target.id, amount);
     emit(
       ctx,
       'counters',
@@ -1194,6 +1197,7 @@ export function* dealDamageToPlayer(
   if (opts.combat && (opts.sourceToxic ?? 0) > 0) {
     const toxic = opts.sourceToxic as number;
     target.poisonCounters += toxic;
+    notePutsCounters(ctx, source.controllerId as PlayerId, target.id, toxic);
     emit(
       ctx,
       'counters',
@@ -2865,17 +2869,20 @@ function doubleEachPlayerCounter(
   const energy = player.energy;
   if (energy > 0) {
     player.energy = energy * 2;
+    notePutsCounters(ctx, actorId, player.id, energy);
     emit(ctx, 'energy', { player: player.id, amount: energy, total: player.energy }, actorId);
   }
   const poison = player.poisonCounters;
   if (poison > 0) {
     player.poisonCounters = poison * 2;
+    notePutsCounters(ctx, actorId, player.id, poison);
     logCounter('poison', poison, player.poisonCounters);
   }
   const named = player.counters ?? {};
   for (const [kind, have] of Object.entries(named)) {
     if (have <= 0) continue;
     named[kind] = have * 2;
+    notePutsCounters(ctx, actorId, player.id, have);
     logCounter(kind, have, have * 2);
   }
 }
@@ -5186,6 +5193,28 @@ function* executeAbilityEffects(
           run: (effects) => runWith(effects),
         });
         break;
+      case 'taxBlocksThisTurn': {
+        const history = (ctx.state.turnHistory ??= {});
+        const tax = Math.max(0, amountOf(effect.amount));
+        history.blockTax = (history.blockTax ?? 0) + tax;
+        emit(ctx, 'blockTax', { source: source.name, amount: tax }, controller.id);
+        break;
+      }
+      case 'lookAtFaceDownCreatures': {
+        const targetId = ref(effect.target);
+        const player = ctx.state.players.find(({ id }) => id === targetId);
+        if (player === undefined || player.hasLost || player.id === controller.id) break;
+        const count = lookAtFaceDownCreatures(ctx, controller.id, player.id);
+        // The look is private (CR 701.20a): the event names no card.
+        if (count > 0)
+          emit(
+            ctx,
+            'lookAtFaceDown',
+            { player: controller.id, target: player.id, count },
+            controller.id,
+          );
+        break;
+      }
       case 'gambleTriggerObject':
       case 'nextAttackThisTurn':
       case 'exileRandomOpponentsTop':
@@ -5197,6 +5226,7 @@ function* executeAbilityEffects(
             const id = ref('triggerObject');
             return id === null ? undefined : findPermanent(ctx, id);
           },
+          departed: () => scope.triggerObjectFacts,
           matching: (selector) => affectedBy(ctx, source, selector),
         });
         break;
@@ -7948,6 +7978,7 @@ function* executeAbilityEffects(
                 })();
         for (const player of players) {
           player.poisonCounters += count;
+          notePutsCounters(ctx, controller.id, player.id, count);
           emit(
             ctx,
             'counters',
@@ -8027,6 +8058,7 @@ function* executeAbilityEffects(
         const amount = amountOf(effect.amount);
         if (amount > 0) {
           controller.energy += amount;
+          notePutsCounters(ctx, controller.id, controller.id, amount);
           emit(
             ctx,
             'energy',
@@ -12472,6 +12504,8 @@ function* executeAbilityEffects(
       case 'copyCastSpell':
         throw new Error(`engine bug: ${source.name} copies a cast spell outside a cast trigger`);
       case 'copyActivatedAbility':
+        // The mana paid for a mana ability, which can't be copied (Sunken Palace).
+        if (source.cardId.startsWith('mana:')) break;
         throw new Error(
           `engine bug: ${source.name} copies an activated ability outside an activation trigger`,
         );
@@ -16914,7 +16948,11 @@ function* executeAbilityEffects(
         emit(ctx, 'becomeCreature', { source: source.name, target: perm.name });
         // "Whenever this Vehicle becomes crewed" means "whenever a crew ability of it resolves"
         // (CR 702.122e); another effect that animates the Vehicle does not crew it.
-        if (effect.op === 'crewVehicle') queueTriggersForObject(ctx, 'becomesCrewed', perm);
+        if (effect.op === 'crewVehicle') {
+          const crewed = ((ctx.state.turnHistory ??= {}).timesCrewed ??= {});
+          crewed[perm.id] = (crewed[perm.id] ?? 0) + 1;
+          queueTriggersForObject(ctx, 'becomesCrewed', perm);
+        }
         break;
       }
       case 'fightUpToOneChosen': {
@@ -21330,10 +21368,12 @@ function* proliferate(
     if (outcome.index !== 0) continue;
     if (player.energy > 0) {
       player.energy += 1;
+      notePutsCounters(ctx, controller.id, player.id, 1);
       emit(ctx, 'energy', { player: player.id, amount: 1, total: player.energy }, controller.id);
     }
     if (player.poisonCounters > 0) {
       player.poisonCounters += 1;
+      notePutsCounters(ctx, controller.id, player.id, 1);
       emit(
         ctx,
         'counters',
@@ -21820,8 +21860,11 @@ export function* payManaCost(
       sourceName: trigger.when.description,
       ability:
         purpose.kind === 'castSpell' && purpose.stackObjectId !== undefined
-          ? bindPaidSpell(trigger.ability, purpose.stackObjectId)
-          : trigger.ability,
+          ? bindPaidSpell(forPaidPurpose(trigger.ability, 'castSpell'), purpose.stackObjectId)
+          : forPaidPurpose(
+              trigger.ability,
+              purpose.kind === 'castSpell' ? 'castSpell' : 'activateAbility',
+            ),
     });
     debug(ctx, 'stack', `mana spend trigger queued: ${trigger.when.description}`);
   }
@@ -22687,15 +22730,28 @@ export function* applyManaRider(
   assertManaRiders(perm.name, [effect]);
   const source = permanentSource(perm);
   switch (effect.op) {
-    case 'damageController':
-      yield* dealDamageToPlayer(ctx, source, controller, effect.amount, {
-        combat: false,
-        sourceIsCommander: false,
-        sourceHasLifelink: traits.lifelink,
-        sourceHasInfect: traits.infect,
-      });
+    case 'damageController': {
+      // "This enchantment deals 1 damage to the player" (Overabundance): not the land.
+      const dealer =
+        effect.sourceCardId === undefined
+          ? undefined
+          : ctx.state.battlefield.find((other) => other.cardId === effect.sourceCardId);
+      const dealt = dealer === undefined ? traits : combatDamageTraits(ctx, dealer);
+      yield* dealDamageToPlayer(
+        ctx,
+        dealer === undefined ? source : permanentSource(dealer),
+        controller,
+        effect.amount,
+        {
+          combat: false,
+          sourceIsCommander: false,
+          sourceHasLifelink: dealt.lifelink,
+          sourceHasInfect: dealt.infect,
+        },
+      );
       yield* flushDamageReflections(ctx);
       return;
+    }
     case 'gainLife':
       // A mana rider has no ability scope, so its amount must be board-answerable.
       yield* gainLife(ctx, controller, evaluateValue(ctx, effect.amount));

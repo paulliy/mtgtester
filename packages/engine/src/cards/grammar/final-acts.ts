@@ -251,6 +251,9 @@ export function parseCounterThreshold(
 
 /** What the spell gets when this mana is spent on it (Jade Orb of Dragonkind). */
 export function parsePaidSpellBlessing(text: string): Effect[] | null {
+  // Sunken Palace: whichever the mana paid for (`forPaidPurpose`).
+  if (/^copy that spell or ability\. you may choose new targets for the copy\.?$/.test(text))
+    return [{ op: 'copyCastSpell' }, { op: 'copyActivatedAbility' }];
   return /^it enters with an additional \+1\/\+1 counter on it and gains hexproof until your next turn$/.test(
     text,
   )

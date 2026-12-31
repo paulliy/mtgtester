@@ -927,6 +927,8 @@ export interface EnginePlayerState extends PlayerState {
    * venture marker is on, and the id its room abilities have as their source.
    */
   dungeon?: { id: string; name: string; room: string };
+  /** Face-down permanents of others this player looked at (Spy Network); see `knownHandCards`. */
+  knownFaceDownIds?: ObjectId[];
   /**
    * Cards this player saw in another player's hand with "look at target player's hand"
    * (CR 402.3). An entry stays true only while that owner's hand still holds that object id:
@@ -1148,6 +1150,8 @@ export interface CombatState {
 export interface PendingTrigger {
   /** The instruction whose event fired an aggregate trigger, so the rest of that event joins it. */
   instructionNum?: number;
+  /** `putsCounters`: what the counters were put on; more of the same event joins this trigger. */
+  countersPutOn?: string;
   sourceFacts?: ObjectFacts;
   /** Battlefield incarnation that generated the trigger, retained after it leaves. */
   sourceObjectId?: ObjectId;
@@ -1821,6 +1825,10 @@ export interface TurnHistory {
   cardsToGraveyard?: Record<PlayerId, number>;
   /** The creatures tapped to crew each Vehicle, by object ids (CR 702.122c). */
   crewedBy?: Record<ObjectId, ObjectId[]>;
+  /** How many times each Vehicle became crewed this turn (Mindlink Mech). */
+  timesCrewed?: Record<ObjectId, number>;
+  /** What each blocking creature costs its controller this turn (War Cadence); effects add up. */
+  blockTax?: number;
   /** The instruction that first put a land card into this player's graveyard this turn. */
   landCardToGraveyardAt?: Record<PlayerId, number>;
   /**

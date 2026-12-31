@@ -188,6 +188,7 @@ export const TRIGGER_SCOPE_FIELDS: Record<TriggerWhen, readonly ScopeField[]> = 
   rollsDice: [],
   commitsCrime: [],
   fullyUnlocksRoom: [],
+  putsCounters: ['damageDealt'],
   losesLife: ['damageDealt'],
   paysLife: ['damageDealt'],
   drawsCard: [],

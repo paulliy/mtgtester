@@ -21,6 +21,7 @@ import {
   type PermanentGains,
   sagaFinalChapter,
   delayedSourceName,
+  producibleTypes,
 } from './queries';
 /**
  * Object identity and zone movement (CR 400.7, brief §5.2). A card changing zones becomes
@@ -5403,7 +5404,69 @@ export function departedPermanent(facts: ObjectFacts): EnginePermanent {
 }
 
 /** Remember who put a counter on a creature this turn (Lasting Tarfire). */
+/** Whether anything in this game watches counters like All Will Be One, per definition count. */
+const counterWatched = new WeakMap<object, { size: number; watched: boolean }>();
+
+/**
+ * `playerId` put `amount` counters on a permanent or player (CR 122.6). All that one event puts
+ * there, of any kinds and from any number of sources, is one trigger: toxic creatures dealing
+ * combat damage to a player together are.
+ */
+export function notePutsCounters(
+  ctx: GameContext,
+  playerId: PlayerId,
+  putOn: string,
+  amount: number,
+): void {
+  if (amount <= 0) return;
+  let known = counterWatched.get(ctx.defs);
+  if (known?.size !== ctx.defs.size) {
+    known = {
+      size: ctx.defs.size,
+      watched: [...ctx.defs.values()].some((def) =>
+        def.triggers.some((ability) => ability.trigger?.when === 'putsCounters'),
+      ),
+    };
+    counterWatched.set(ctx.defs, known);
+  }
+  if (!known.watched) return;
+  const earlier = ctx.state.pendingTriggers.filter(
+    (pending) =>
+      pending.countersPutOn === putOn &&
+      pending.scope?.eventPlayerId === playerId &&
+      pending.instructionNum === (ctx.state.instructionNum ?? 0),
+  );
+  for (const pending of earlier)
+    pending.scope = {
+      ...pending.scope,
+      damageDealt: (pending.scope?.damageDealt ?? 0) + amount,
+    };
+  if (earlier.length === 0)
+    queuePlayerTriggersForEvent(
+      ctx,
+      'putsCounters',
+      playerId,
+      amount,
+      undefined,
+      undefined,
+      undefined,
+      undefined,
+      { putOn },
+    );
+}
+
 function notePutCounters(ctx: GameContext, subjects: TriggerEventSubject[]): void {
+  for (const { permanent, playerId, counterCounts } of subjects)
+    if (playerId !== undefined)
+      notePutsCounters(
+        ctx,
+        playerId,
+        permanent.id,
+        Object.values(counterCounts ?? {}).reduce(
+          (sum, { before, after }) => sum + Math.max(0, after - before),
+          0,
+        ),
+      );
   for (const { permanent, playerId, counterKinds } of subjects) {
     if (
       playerId !== undefined &&
@@ -5589,6 +5652,12 @@ function queueObjectEventTriggers(
           'firstAttackThisTurn' in spec &&
           spec.firstAttackThisTurn === true &&
           (s.permanent.timesAttackedThisTurn ?? 0) !== 1
+        )
+          return false;
+        if (
+          'firstCrewThisTurn' in spec &&
+          spec.firstCrewThisTurn === true &&
+          ctx.state.turnHistory?.timesCrewed?.[s.permanent.id] !== 1
         )
           return false;
         // "Becomes tapped for the first time during each of your turns" (Tale of Katara and Toph):
@@ -6021,6 +6090,13 @@ function rememberLeavingSourceTraits(
   batchFacts?: ObjectFacts,
 ): void {
   const facts = batchFacts ?? captureObjectFacts(ctx, perm);
+  // Mana Web's trigger still taps the lands that share a type with the one that left (CR 608.2h).
+  if (
+    [...ctx.state.stack, ...ctx.state.pendingTriggers].some((entry) =>
+      entry.ability?.effects.some((effect) => effect.op === 'tapLandsSharingMana'),
+    )
+  )
+    facts.producibleMana = [...producibleTypes(ctx, perm)];
   perm.lastKnownFacts = facts;
   ctx.resolutionObjectFacts?.set(perm.id, facts);
   for (const entry of ctx.state.stack) {
@@ -7735,6 +7811,11 @@ function queueActivationTriggersIn(
   loyalty: boolean,
 ): void {
   const playerId = ability.controllerId;
+  // "When you spend this mana to … activate an ability, copy that … ability" (Sunken Palace) was
+  // queued by the payment.
+  for (const pending of ctx.state.pendingTriggers)
+    if (pending.controllerId === playerId && pending.sourceCardId.startsWith('mana:'))
+      pending.ability = bindActivatedAbility(pending.ability, ability, lifePaid);
   // The permanent as it is, or last was when its own cost removed it (CR 608.2h).
   const sourceCandidate = (): SelectorCandidate | undefined =>
     source === undefined
@@ -8011,7 +8092,8 @@ export function queuePlayerTriggersForEvent(
     | 'expends'
     | 'rollsDice'
     | 'fullyUnlocksRoom'
-    | 'votingFinished',
+    | 'votingFinished'
+    | 'putsCounters',
   playerId: PlayerId,
   amount?: number,
   /** `playerDealtDamage`: who controls the source that dealt the damage; it is the event player. */
@@ -8029,6 +8111,8 @@ export function queuePlayerTriggersForEvent(
     expended?: { before: number; after: number };
     /** `rollsDice`: what each die that counts shows, before any modifier (CR 706.2). */
     naturals?: readonly number[];
+    /** `putsCounters`: the permanent or player they were put on. */
+    putOn?: string;
   } = {},
 ): void {
   assertTriggerEventFamily(when, 'player');
@@ -8135,6 +8219,9 @@ export function queuePlayerTriggersForEvent(
       sourceName: watcher.name,
       ability,
       scope: { eventPlayerId, ...(amount !== undefined ? { damageDealt: amount } : {}) },
+      ...(facts.putOn === undefined
+        ? {}
+        : { countersPutOn: facts.putOn, instructionNum: ctx.state.instructionNum ?? 0 }),
     });
     debug(ctx, 'stack', `${when} trigger queued: ${watcher.name}`);
   };

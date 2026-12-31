@@ -1,0 +1,52 @@
+{
+  "schemaVersion": 1,
+  "card": "Mindlink Mech",
+  "supportCards": [
+    {
+      "name": "Scenario Duelist",
+      "typeLine": "Creature — Human Knight",
+      "manaCost": "{1}",
+      "oracleText": "Double strike",
+      "power": "3",
+      "toughness": "3"
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "mindlink-mech-learns-from-its-pilot",
+      "title": "Mindlink Mech: the pilot’s skill",
+      "clauses": [1, 2, 3],
+      "instructions": ["Crew Mindlink Mech with Scenario Duelist.", "Attack P2 with it."],
+      "expectedOutcome": "The Mech is a 4/3 flying copy of Scenario Duelist, so its double strike deals 8.",
+      "continue": {
+        "throughCombat": true,
+        "toPostcombatMain": true
+      },
+      "end": "gameOver",
+      "seats": {
+        "P1": {
+          "battlefield": ["Mindlink Mech", "Scenario Duelist"]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/Crew/"
+        },
+        {
+          "player": "P1",
+          "choose": "Declare attackers",
+          "targets": ["P2"]
+        }
+      ],
+      "expect": [
+        {
+          "life": {
+            "player": "P2",
+            "equals": 32
+          }
+        }
+      ]
+    }
+  ]
+}

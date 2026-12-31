@@ -1,5 +1,6 @@
 import type { ObjectId } from '@mtg/shared';
 import type { Ability } from '../cards/ability';
+import { controlledLimit } from '../effects/loose-ends';
 import { evaluateValueIn } from '../effects/values';
 import type { GameContext } from '../state/types';
 import type { TargetContext } from './context';
@@ -38,6 +39,7 @@ export function countTargetsCanComplete(
     const division = dividedOver(ability, slot);
     const maximum = Math.min(
       bounds.max,
+      controlledLimit(ctx, spec, context.chosenTargets, context.controllerId),
       division !== undefined
         ? evaluateValueIn(ctx, division.total, {
             controllerId: context.controllerId,

@@ -7,6 +7,7 @@ import { controllersOf } from '../targets/legality';
 import { castingPreviewContext } from './preview';
 import { castingCheckpoint } from './checkpoint';
 import { countBounds, isCountSlot } from '../targets/count-bounds';
+import { controlledLimit } from '../effects/loose-ends';
 import { describeTargetForLog, dividedOver } from '../targets/division';
 import { countTargetsCanComplete, type CountedTargetChoices } from '../targets/announcement';
 import { chooseSpellPayment, paidColorsRead, planSpellPayment } from '../mana/spell-payment';
@@ -443,7 +444,11 @@ export function* chooseCountTargets(
       divided === undefined
         ? undefined
         : evaluateValueIn(ctx, divided.total, { controllerId: playerId, sourceCardId, x });
-    const maximum = Math.min(bounds.max, total ?? Infinity);
+    const maximum = Math.min(
+      bounds.max,
+      total ?? Infinity,
+      controlledLimit(ctx, spec, ordinaryTargets, playerId),
+    );
     const picked: ObjectId[] = [];
     // Arena: an opponent the controller picks chooses among their own permanents.
     const chooserId =

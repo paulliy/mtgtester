@@ -331,6 +331,8 @@ export type Value =
        * source itself.
        */
       host?: 'attachedTo';
+      /** "Other than Animal Friend": filled in by the engine with the Aura granting the ability. */
+      exceptId?: string;
     }
   /**
    * Cards matching printed characteristics in a non-battlefield zone. Unlike

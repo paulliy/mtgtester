@@ -33,6 +33,7 @@
 
 import { isRingBearer } from '../state/ring';
 import { offBattlefieldTypes } from '../state/off-battlefield-types';
+import { bindGranter } from './loose-ends';
 import type { CardDefinition } from '../cards/definition';
 import type { Color, PlayerId } from '@mtg/shared';
 import { selectedPermanentDefinition } from '../cards/spell-faces';
@@ -423,7 +424,7 @@ function gatherEffects(ctx: GameContext): LayerEffect[] {
             sourceName: source.name,
           },
         },
-        op: s.op,
+        op: bindGranter(s.op, source.id),
         timestamp: source.timestamp,
         ...(boardCondition !== undefined ? { condition: boardCondition } : {}),
       });
@@ -1870,7 +1871,7 @@ function runLayers(ctx: GameContext, perms: EnginePermanent[]): LayerPassResult 
 }
 
 /** The layer 7d effects of static abilities that layer 6 gave a permanent (Inspiring Leader). */
-function grantedStatics(work: WorkMap): LayerEffect[] {
+function grantedStatics(ctx: GameContext, work: WorkMap): LayerEffect[] {
   const out: LayerEffect[] = [];
   for (const { perm, chars } of work.values())
     for (const { affects: selector, op } of chars.grantedStaticEffects ?? [])
@@ -1878,7 +1879,12 @@ function grantedStatics(work: WorkMap): LayerEffect[] {
         applies: {
           kind: 'selector',
           selector,
-          source: { cardId: perm.cardId, controllerId: perm.controllerId },
+          source: {
+            cardId: perm.cardId,
+            controllerId: perm.controllerId,
+            // "Equipped creature gets +3/+3" (Everflame, Heroes' Legacy).
+            attachedToCardId: attachedCardId(ctx, perm),
+          },
         },
         op,
         timestamp: perm.timestamp,
@@ -2017,7 +2023,7 @@ function runLayerPass(
   }
   applyCounters(work); // 7c
   passCandidates.clear();
-  applyGroup(ctx, work, [...group('7d'), ...grantedStatics(work)], false);
+  applyGroup(ctx, work, [...group('7d'), ...grantedStatics(ctx, work)], false);
   applyGroup(ctx, work, group('7e'), false);
 
   const out = new Map<string, Characteristics>();

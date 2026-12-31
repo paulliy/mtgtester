@@ -228,6 +228,7 @@ const valueShapes = {
   aurasAttachedToSource: {
     subtype: optional(oneOf('Equipment', 'AuraOrEquipment')),
     host: optional(oneOf('attachedTo')),
+    exceptId: optional(text),
   },
   countCardsInZone: {
     zone: oneOf('graveyard', 'hand', 'library', 'exileAndGraveyard'),
@@ -726,6 +727,8 @@ const effectExpressions = {
   nextAttackThisTurn: {},
   exileRandomOpponentsTop: {},
   tapLandsSharingMana: {},
+  taxBlocksThisTurn: { amount: numericExpression },
+  lookAtFaceDownCreatures: {},
   opposingPermanentsGainAgainstYou: {},
   creaturesShareKeywords: {},
   attachSelfToChosen: {},

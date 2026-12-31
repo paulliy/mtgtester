@@ -682,6 +682,19 @@ export const RUNNER_SCENARIO_FILES: ReadonlyArray<{ name: string; file: CardScen
     ),
   },
   {
+    name: 'all-will-be-one.json',
+    file: scenarioFile(
+      'all-will-be-one.json',
+      readFileSync(
+        new URL(
+          '../../../../packages/engine/tests/scenarios/all-will-be-one.json',
+          import.meta.url,
+        ),
+        'utf8',
+      ),
+    ),
+  },
+  {
     name: 'alliance-of-arms.json',
     file: scenarioFile(
       'alliance-of-arms.json',
@@ -1026,6 +1039,16 @@ export const RUNNER_SCENARIO_FILES: ReadonlyArray<{ name: string; file: CardScen
           '../../../../packages/engine/tests/scenarios/anikthea-hand-of-erebos.json',
           import.meta.url,
         ),
+        'utf8',
+      ),
+    ),
+  },
+  {
+    name: 'animal-friend.json',
+    file: scenarioFile(
+      'animal-friend.json',
+      readFileSync(
+        new URL('../../../../packages/engine/tests/scenarios/animal-friend.json', import.meta.url),
         'utf8',
       ),
     ),
@@ -14607,6 +14630,16 @@ export const RUNNER_SCENARIO_FILES: ReadonlyArray<{ name: string; file: CardScen
     ),
   },
   {
+    name: 'mindlink-mech.json',
+    file: scenarioFile(
+      'mindlink-mech.json',
+      readFileSync(
+        new URL('../../../../packages/engine/tests/scenarios/mindlink-mech.json', import.meta.url),
+        'utf8',
+      ),
+    ),
+  },
+  {
     name: 'minds-aglow.json',
     file: scenarioFile(
       'minds-aglow.json',
@@ -16603,6 +16636,16 @@ export const RUNNER_SCENARIO_FILES: ReadonlyArray<{ name: string; file: CardScen
     ),
   },
   {
+    name: 'overabundance.json',
+    file: scenarioFile(
+      'overabundance.json',
+      readFileSync(
+        new URL('../../../../packages/engine/tests/scenarios/overabundance.json', import.meta.url),
+        'utf8',
+      ),
+    ),
+  },
+  {
     name: 'overburden.json',
     file: scenarioFile(
       'overburden.json',
@@ -18363,6 +18406,16 @@ export const RUNNER_SCENARIO_FILES: ReadonlyArray<{ name: string; file: CardScen
       'reap-the-past.json',
       readFileSync(
         new URL('../../../../packages/engine/tests/scenarios/reap-the-past.json', import.meta.url),
+        'utf8',
+      ),
+    ),
+  },
+  {
+    name: 'reap.json',
+    file: scenarioFile(
+      'reap.json',
+      readFileSync(
+        new URL('../../../../packages/engine/tests/scenarios/reap.json', import.meta.url),
         'utf8',
       ),
     ),
@@ -21640,6 +21693,16 @@ export const RUNNER_SCENARIO_FILES: ReadonlyArray<{ name: string; file: CardScen
     ),
   },
   {
+    name: 'spy-network.json',
+    file: scenarioFile(
+      'spy-network.json',
+      readFileSync(
+        new URL('../../../../packages/engine/tests/scenarios/spy-network.json', import.meta.url),
+        'utf8',
+      ),
+    ),
+  },
+  {
     name: 'spyglass-siren.json',
     file: scenarioFile(
       'spyglass-siren.json',
@@ -22231,6 +22294,16 @@ export const RUNNER_SCENARIO_FILES: ReadonlyArray<{ name: string; file: CardScen
       'sunfall.json',
       readFileSync(
         new URL('../../../../packages/engine/tests/scenarios/sunfall.json', import.meta.url),
+        'utf8',
+      ),
+    ),
+  },
+  {
+    name: 'sunken-palace.json',
+    file: scenarioFile(
+      'sunken-palace.json',
+      readFileSync(
+        new URL('../../../../packages/engine/tests/scenarios/sunken-palace.json', import.meta.url),
         'utf8',
       ),
     ),
@@ -23190,6 +23263,16 @@ export const RUNNER_SCENARIO_FILES: ReadonlyArray<{ name: string; file: CardScen
     ),
   },
   {
+    name: 'the-irencrag.json',
+    file: scenarioFile(
+      'the-irencrag.json',
+      readFileSync(
+        new URL('../../../../packages/engine/tests/scenarios/the-irencrag.json', import.meta.url),
+        'utf8',
+      ),
+    ),
+  },
+  {
     name: 'the-key-to-the-vault.json',
     file: scenarioFile(
       'the-key-to-the-vault.json',
@@ -24043,6 +24126,19 @@ export const RUNNER_SCENARIO_FILES: ReadonlyArray<{ name: string; file: CardScen
       readFileSync(
         new URL(
           '../../../../packages/engine/tests/scenarios/treetop-sentries.json',
+          import.meta.url,
+        ),
+        'utf8',
+      ),
+    ),
+  },
+  {
+    name: 'trenzalore-clocktower.json',
+    file: scenarioFile(
+      'trenzalore-clocktower.json',
+      readFileSync(
+        new URL(
+          '../../../../packages/engine/tests/scenarios/trenzalore-clocktower.json',
           import.meta.url,
         ),
         'utf8',
@@ -25467,6 +25563,16 @@ export const RUNNER_SCENARIO_FILES: ReadonlyArray<{ name: string; file: CardScen
           '../../../../packages/engine/tests/scenarios/wandering-fumarole.json',
           import.meta.url,
         ),
+        'utf8',
+      ),
+    ),
+  },
+  {
+    name: 'war-cadence.json',
+    file: scenarioFile(
+      'war-cadence.json',
+      readFileSync(
+        new URL('../../../../packages/engine/tests/scenarios/war-cadence.json', import.meta.url),
         'utf8',
       ),
     ),

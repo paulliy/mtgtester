@@ -18,6 +18,7 @@ import {
   smokeTest,
   type SmokeResult,
 } from '../../../../scripts/card-compiler/lib';
+import { UNREAD_ROW } from './unread-card.fixture';
 
 const root = resolve(import.meta.dirname, '../../../..');
 const patchOf = (slug: string, trial = '01') =>
@@ -29,6 +30,8 @@ const patchOf = (slug: string, trial = '01') =>
   ) as { def: Parameters<typeof smokeTest>[1] };
 const targetOf = (name: string) =>
   compileTarget(pinnedPool().find((row) => row.card.name === name)!)!;
+/** A card whose second ability no interpreter reads. */
+const unread = () => compileTarget(UNREAD_ROW)!;
 
 const run = (over: Partial<SmokeResult>): SmokeResult => ({
   ok: true,
@@ -63,7 +66,7 @@ describe('whether smoke exercised a patch', () => {
 
 describe('the baseline card', () => {
   it('is the card without its unparsed line, modeled by the interpreter alone', () => {
-    const target = targetOf('Trenzalore Clocktower');
+    const target = unread();
     const baseline = baselineCard(target)!;
     expect(baseline.oracleText).not.toContain('Time Lord');
     expect(baseline.oracleText).toContain('{T}: Add {U}.');
@@ -80,7 +83,7 @@ describe('the baseline card', () => {
 
 describe('smoke games for a patch', () => {
   it('pass, show the patch changed the game, and are reproducible', () => {
-    const target = targetOf('Trenzalore Clocktower');
+    const target = unread();
     const { def } = patchOf('trenzalore-clocktower', 'chunk-005');
     const runs = smokeTest(target, def);
     expect(runs.map((result) => result.scenario)).toEqual([
@@ -211,6 +214,6 @@ describe('what the judge is shown', () => {
     });
     expect(minas).toHaveLength(1);
     expect(minas[0]).toContain('shadow');
-    expect(reminderTextFor(targetOf('Trenzalore Clocktower'))).toEqual([]);
+    expect(reminderTextFor(unread())).toEqual([]);
   });
 });

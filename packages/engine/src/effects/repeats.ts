@@ -15,6 +15,7 @@ import {
   moveObject,
   movePermanentsToGraveyard,
   spellManaValue,
+  notePutsCounters,
 } from '../state/objects';
 import { playerLifeLocked } from '../state/phasing';
 import {
@@ -180,6 +181,7 @@ export function givePlayerCounters(
   for (const player of players) {
     const counters = (player.counters ??= {});
     counters[counter] = (counters[counter] ?? 0) + count;
+    notePutsCounters(ctx, source.controllerId as PlayerId, player.id, count);
     emit(
       ctx,
       'counters',

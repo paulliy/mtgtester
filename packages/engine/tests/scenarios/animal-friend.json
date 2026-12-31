@@ -1,0 +1,70 @@
+{
+  "schemaVersion": 1,
+  "card": "Animal Friend",
+  "supportCards": [
+    {
+      "name": "Scenario Bear",
+      "typeLine": "Creature — Bear",
+      "manaCost": "{1}",
+      "oracleText": "",
+      "power": "2",
+      "toughness": "2"
+    },
+    {
+      "name": "Scenario Sword",
+      "typeLine": "Artifact — Equipment",
+      "manaCost": "{1}",
+      "oracleText": "Equipped creature gets +1/+1.\nEquip {1}"
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "animal-friend-brings-a-squirrel",
+      "title": "Animal Friend: a well-armed squirrel",
+      "clauses": [1, 2],
+      "instructions": ["Attack P2 with Scenario Bear."],
+      "expectedOutcome": "Scenario Bear also carries Scenario Sword, so the Squirrel gets one +1/+1 counter and is a 2/2.",
+      "continue": {
+        "throughCombat": true,
+        "toPostcombatMain": true
+      },
+      "seats": {
+        "P1": {
+          "battlefield": [
+            "Scenario Bear",
+            {
+              "card": "Animal Friend",
+              "attachedTo": {
+                "player": "P1",
+                "card": "Scenario Bear"
+              }
+            },
+            {
+              "card": "Scenario Sword",
+              "attachedTo": {
+                "player": "P1",
+                "card": "Scenario Bear"
+              }
+            }
+          ]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "Declare attackers",
+          "targets": ["P2"]
+        }
+      ],
+      "expect": [
+        {
+          "stats": {
+            "card": "Squirrel",
+            "power": 2,
+            "toughness": 2
+          }
+        }
+      ]
+    }
+  ]
+}

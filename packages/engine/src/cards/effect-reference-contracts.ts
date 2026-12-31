@@ -208,6 +208,8 @@ export const EFFECT_REFERENCE_CONTRACTS = {
   nextAttackThisTurn: {},
   exileRandomOpponentsTop: {},
   tapLandsSharingMana: {},
+  taxBlocksThisTurn: {},
+  lookAtFaceDownCreatures: { target: player },
   opposingPermanentsGainAgainstYou: {},
   creaturesShareKeywords: {},
   attachSelfToChosen: { targetSlot: many(permanent) },

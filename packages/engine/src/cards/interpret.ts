@@ -1301,6 +1301,21 @@ function parseManaProduction(effectText: string, card: OracleCard): ManaAbilityS
       return { ...base, restriction };
     }
   }
+  // "Add {U}. Put a time counter on Trenzalore Clocktower." is one mana ability (CR 605.1a).
+  {
+    const m = effectText.match(/^(add [^.]+)\. put an? ([a-z]+) counter on (?:~|this land)$/);
+    if (m !== null) {
+      const base = parseManaProduction(m[1] as string, card);
+      if (base === null) return null;
+      return {
+        ...base,
+        onActivate: [
+          ...(base.onActivate ?? []),
+          { op: 'putCounters', target: 'source', counter: m[2] as string, count: 1 },
+        ],
+      };
+    }
+  }
   // "If that mana is spent on an instant or sorcery spell, that spell can't be countered"
   // (Boseiju, Who Shelters All), "… on a creature spell, it gains haste" (Hall of the Bandit
   // Lord): the mana itself is unrestricted, and no ability triggers (CR 106.6).
@@ -2370,6 +2385,23 @@ export function parseQuotedGrant(
 ): ContinuousOp[] | null {
   const shortName = selfName.split(',')[0] as string;
   const names = (card.oracleText.match(/"[^"]*"/g) ?? []).some((text) => text.includes(shortName));
+  // "… for each Aura and Equipment attached to this creature other than Animal Friend": the one
+  // name a quoted ability may use, since the layers can say which permanent grants it.
+  if (/ attached to this creature other than ~\.?$/.test(quoted)) {
+    const ops = parseQuotedAbility(quoted.replace(/ other than ~/, ''), card);
+    return ops?.length === 1 && ops[0] !== undefined && 'addTrigger' in ops[0]
+      ? [
+          {
+            ...ops[0],
+            addTrigger: {
+              ...ops[0].addTrigger,
+              description: `${ops[0].addTrigger.description} other than ${selfName}.`,
+            },
+            exceptGranter: true,
+          },
+        ]
+      : null;
+  }
   if (names && quoted.includes('~')) return null;
   return parseQuotedAbility(quoted, card);
 }
@@ -3168,7 +3200,7 @@ const ENCHANTED_LAND_MANA_RIDER_RE =
  * as the land's mana ability resolves, to the player who tapped it.
  */
 const SAME_TYPE_LAND_MANA_RIDER_RE =
-  /^whenever (you tap|a player taps) a land for mana, (?:add|that player adds) one mana of any type that land produced$/;
+  /^whenever (you tap|a player taps) a land for mana, (?:add|that player adds) one mana of any type that land produced(?:, and (?:~|this enchantment) deals (\d+) damage to the player)?$/;
 /** "Whenever you tap a Swamp for mana, add an additional {B}" (Nirkana Revenant, Crypt Ghast). */
 const TAPPED_LAND_FIXED_MANA_RIDER_RE =
   /^whenever you tap an? ([a-z]+) for mana, add (?:an additional )?((?:\{[wubrgc]\})+)$/;
@@ -5469,6 +5501,8 @@ function parseRuleStaticLine(lower: string, card: OracleCard): RuleStatic[] | nu
           kind: 'manaActivationRider',
           // "a player taps a land": every land, and the mana goes to whoever tapped it.
           source: m[1] === 'you tap' ? allOf(ofType('Land'), YOURS) : ofType('Land'),
+          // Overabundance: part of the same triggered mana ability (CR 605.1b).
+          ...(m[2] === undefined ? {} : { damage: Number(m[2]) }),
           add: { kind: 'oneOfProducedTypes' },
         },
       ];
