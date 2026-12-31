@@ -1,0 +1,87 @@
+{
+  "schemaVersion": 1,
+  "card": "Pull from Eternity",
+  "supportCards": [
+    {
+      "name": "Scenario Bear",
+      "typeLine": "Creature — Bear",
+      "manaCost": "{1}",
+      "oracleText": "",
+      "power": "2",
+      "toughness": "2"
+    },
+    {
+      "name": "Scenario Cage",
+      "typeLine": "Sorcery",
+      "manaCost": "{1}",
+      "oracleText": "Exile target creature."
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "pull-from-eternity-finds-a-card",
+      "title": "Pull from Eternity: out of exile",
+      "clauses": [
+        1
+      ],
+      "instructions": [
+        "Cast Scenario Cage on P2’s Scenario Bear.",
+        "Cast Pull from Eternity on the exiled Scenario Bear."
+      ],
+      "expectedOutcome": "Scenario Bear goes from exile to P2’s graveyard.",
+      "seats": {
+        "P1": {
+          "hand": [
+            "Scenario Cage",
+            "Pull from Eternity"
+          ],
+          "battlefield": [
+            "Plains",
+            "Plains"
+          ]
+        },
+        "P2": {
+          "battlefield": [
+            "Scenario Bear"
+          ]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/^Cast Scenario Cage/",
+          "targets": [
+            "Scenario Bear"
+          ]
+        },
+        {
+          "player": "P1",
+          "choose": "/^Cast Pull from Eternity/",
+          "targets": [
+            "Scenario Bear"
+          ]
+        }
+      ],
+      "expect": [
+        {
+          "zone": {
+            "player": "P2",
+            "zone": "graveyard",
+            "has": [
+              "Scenario Bear"
+            ]
+          }
+        },
+        {
+          "zone": {
+            "player": "P2",
+            "zone": "exile",
+            "lacks": [
+              "Scenario Bear"
+            ]
+          }
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,106 @@
+{
+  "schemaVersion": 1,
+  "card": "Sudden Substitution",
+  "supportCards": [
+    {
+      "name": "Scenario Bear",
+      "typeLine": "Creature — Bear",
+      "manaCost": "{1}",
+      "oracleText": "",
+      "power": "2",
+      "toughness": "2"
+    },
+    {
+      "name": "Scenario Bane",
+      "typeLine": "Instant",
+      "manaCost": "{U}",
+      "oracleText": "Target player loses 3 life."
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "sudden-substitution-turns-the-spell",
+      "title": "Sudden Substitution: a trade",
+      "clauses": [
+        1,
+        2
+      ],
+      "instructions": [
+        "P2 aims Scenario Bane at you.",
+        "Answer with Sudden Substitution: Scenario Bane for your Scenario Bear.",
+        "Choose P2 as the new target."
+      ],
+      "expectedOutcome": "You control Scenario Bane, so P2 loses 3 life. P2 has your Scenario Bear.",
+      "turn": {
+        "player": "P2",
+        "number": 5
+      },
+      "seats": {
+        "P1": {
+          "hand": [
+            "Sudden Substitution"
+          ],
+          "battlefield": [
+            "Scenario Bear",
+            "Island",
+            "Island",
+            "Island",
+            "Island"
+          ]
+        },
+        "P2": {
+          "hand": [
+            "Scenario Bane"
+          ],
+          "battlefield": [
+            "Island"
+          ]
+        }
+      },
+      "script": [
+        {
+          "player": "P2",
+          "choose": "/^Cast Scenario Bane/",
+          "targets": [
+            "P1"
+          ]
+        },
+        {
+          "player": "P1",
+          "choose": "/^Cast Sudden Substitution/",
+          "targets": [
+            "Scenario Bane",
+            "Scenario Bear"
+          ]
+        },
+        {
+          "player": "P1",
+          "choose": "/P2/"
+        }
+      ],
+      "expect": [
+        {
+          "life": {
+            "player": "P1",
+            "equals": 40
+          }
+        },
+        {
+          "life": {
+            "player": "P2",
+            "equals": 37
+          }
+        },
+        {
+          "zone": {
+            "player": "P2",
+            "zone": "battlefield",
+            "has": [
+              "Scenario Bear"
+            ]
+          }
+        }
+      ]
+    }
+  ]
+}

@@ -1513,6 +1513,10 @@ export const RUNNER_SCENARIO_FILES: ReadonlyArray<{ name: string; file: CardScen
     ),
   },
   {
+    name: 'awakening-of-vitu-ghazi.json',
+    file: scenarioFile('awakening-of-vitu-ghazi.json', readFileSync(new URL('../../../../packages/engine/tests/scenarios/awakening-of-vitu-ghazi.json', import.meta.url), 'utf8')),
+  },
+  {
     name: 'axebane-ferox.json',
     file: scenarioFile(
       'axebane-ferox.json',
@@ -2779,6 +2783,10 @@ export const RUNNER_SCENARIO_FILES: ReadonlyArray<{ name: string; file: CardScen
         'utf8',
       ),
     ),
+  },
+  {
+    name: 'cairn-wanderer.json',
+    file: scenarioFile('cairn-wanderer.json', readFileSync(new URL('../../../../packages/engine/tests/scenarios/cairn-wanderer.json', import.meta.url), 'utf8')),
   },
   {
     name: 'cait-sith-fortune-teller.json',
@@ -6785,6 +6793,10 @@ export const RUNNER_SCENARIO_FILES: ReadonlyArray<{ name: string; file: CardScen
     ),
   },
   {
+    name: 'endless-detour.json',
+    file: scenarioFile('endless-detour.json', readFileSync(new URL('../../../../packages/engine/tests/scenarios/endless-detour.json', import.meta.url), 'utf8')),
+  },
+  {
     name: 'endless-ranks-of-the-dead.json',
     file: scenarioFile(
       'endless-ranks-of-the-dead.json',
@@ -7038,6 +7050,10 @@ export const RUNNER_SCENARIO_FILES: ReadonlyArray<{ name: string; file: CardScen
         'utf8',
       ),
     ),
+  },
+  {
+    name: 'espers-to-magicite.json',
+    file: scenarioFile('espers-to-magicite.json', readFileSync(new URL('../../../../packages/engine/tests/scenarios/espers-to-magicite.json', import.meta.url), 'utf8')),
   },
   {
     name: 'essence-flux.json',
@@ -8178,6 +8194,10 @@ export const RUNNER_SCENARIO_FILES: ReadonlyArray<{ name: string; file: CardScen
     ),
   },
   {
+    name: 'fractured-powerstone.json',
+    file: scenarioFile('fractured-powerstone.json', readFileSync(new URL('../../../../packages/engine/tests/scenarios/fractured-powerstone.json', import.meta.url), 'utf8')),
+  },
+  {
     name: 'freeze-in-place.json',
     file: scenarioFile(
       'freeze-in-place.json',
@@ -8574,6 +8594,10 @@ export const RUNNER_SCENARIO_FILES: ReadonlyArray<{ name: string; file: CardScen
         'utf8',
       ),
     ),
+  },
+  {
+    name: 'ghyrson-starn-kelermorph.json',
+    file: scenarioFile('ghyrson-starn-kelermorph.json', readFileSync(new URL('../../../../packages/engine/tests/scenarios/ghyrson-starn-kelermorph.json', import.meta.url), 'utf8')),
   },
   {
     name: 'giant-opportunity.json',
@@ -10488,6 +10512,10 @@ export const RUNNER_SCENARIO_FILES: ReadonlyArray<{ name: string; file: CardScen
     ),
   },
   {
+    name: 'ichor-elixir.json',
+    file: scenarioFile('ichor-elixir.json', readFileSync(new URL('../../../../packages/engine/tests/scenarios/ichor-elixir.json', import.meta.url), 'utf8')),
+  },
+  {
     name: 'identity-thief.json',
     file: scenarioFile(
       'identity-thief.json',
@@ -12149,6 +12177,10 @@ export const RUNNER_SCENARIO_FILES: ReadonlyArray<{ name: string; file: CardScen
         'utf8',
       ),
     ),
+  },
+  {
+    name: 'lizard-connorss-curse.json',
+    file: scenarioFile('lizard-connorss-curse.json', readFileSync(new URL('../../../../packages/engine/tests/scenarios/lizard-connorss-curse.json', import.meta.url), 'utf8')),
   },
   {
     name: 'loamcrafter-faun.json',
@@ -16166,6 +16198,10 @@ export const RUNNER_SCENARIO_FILES: ReadonlyArray<{ name: string; file: CardScen
     ),
   },
   {
+    name: 'promise-of-aclazotz-foul-rebirth.json',
+    file: scenarioFile('promise-of-aclazotz-foul-rebirth.json', readFileSync(new URL('../../../../packages/engine/tests/scenarios/promise-of-aclazotz-foul-rebirth.json', import.meta.url), 'utf8')),
+  },
+  {
     name: 'prosperous-bandit.json',
     file: scenarioFile(
       'prosperous-bandit.json',
@@ -16269,6 +16305,10 @@ export const RUNNER_SCENARIO_FILES: ReadonlyArray<{ name: string; file: CardScen
         'utf8',
       ),
     ),
+  },
+  {
+    name: 'pull-from-eternity.json',
+    file: scenarioFile('pull-from-eternity.json', readFileSync(new URL('../../../../packages/engine/tests/scenarios/pull-from-eternity.json', import.meta.url), 'utf8')),
   },
   {
     name: 'pupu-ufo.json',
@@ -20156,6 +20196,10 @@ export const RUNNER_SCENARIO_FILES: ReadonlyArray<{ name: string; file: CardScen
     ),
   },
   {
+    name: 'sudden-substitution.json',
+    file: scenarioFile('sudden-substitution.json', readFileSync(new URL('../../../../packages/engine/tests/scenarios/sudden-substitution.json', import.meta.url), 'utf8')),
+  },
+  {
     name: 'summary-dismissal.json',
     file: scenarioFile(
       'summary-dismissal.json',
@@ -21003,6 +21047,10 @@ export const RUNNER_SCENARIO_FILES: ReadonlyArray<{ name: string; file: CardScen
     ),
   },
   {
+    name: 'the-fourth-doctor.json',
+    file: scenarioFile('the-fourth-doctor.json', readFileSync(new URL('../../../../packages/engine/tests/scenarios/the-fourth-doctor.json', import.meta.url), 'utf8')),
+  },
+  {
     name: 'the-gaffer.json',
     file: scenarioFile(
       'the-gaffer.json',
@@ -21216,6 +21264,10 @@ export const RUNNER_SCENARIO_FILES: ReadonlyArray<{ name: string; file: CardScen
         'utf8',
       ),
     ),
+  },
+  {
+    name: 'the-red-terror.json',
+    file: scenarioFile('the-red-terror.json', readFileSync(new URL('../../../../packages/engine/tests/scenarios/the-red-terror.json', import.meta.url), 'utf8')),
   },
   {
     name: 'the-sentry-golden-guardian.json',
@@ -23679,6 +23731,10 @@ export const RUNNER_SCENARIO_FILES: ReadonlyArray<{ name: string; file: CardScen
         'utf8',
       ),
     ),
+  },
+  {
+    name: 'witness-protection.json',
+    file: scenarioFile('witness-protection.json', readFileSync(new URL('../../../../packages/engine/tests/scenarios/witness-protection.json', import.meta.url), 'utf8')),
   },
   {
     name: 'wizards-lightning.json',

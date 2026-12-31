@@ -1,0 +1,65 @@
+{
+  "schemaVersion": 1,
+  "card": "The Fourth Doctor",
+  "supportCards": [
+    {
+      "name": "Scenario Relic",
+      "typeLine": "Artifact",
+      "manaCost": "{1}",
+      "oracleText": ""
+    },
+    {
+      "name": "Scenario Bear",
+      "typeLine": "Creature — Bear",
+      "manaCost": "{1}",
+      "oracleText": "",
+      "power": "2",
+      "toughness": "2"
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "the-fourth-doctor-offers-a-jelly-baby",
+      "title": "The Fourth Doctor: would you like a...?",
+      "clauses": [
+        1,
+        2
+      ],
+      "instructions": [
+        "Cast Scenario Relic from the top of your library."
+      ],
+      "expectedOutcome": "Scenario Relic is on your battlefield, and you have a Food.",
+      "seats": {
+        "P1": {
+          "battlefield": [
+            "The Fourth Doctor",
+            "Plains",
+            "Plains"
+          ],
+          "libraryTop": [
+            "Scenario Relic",
+            "Scenario Bear"
+          ]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/^Cast Scenario Relic/"
+        }
+      ],
+      "expect": [
+        {
+          "zone": {
+            "player": "P1",
+            "zone": "battlefield",
+            "has": [
+              "Scenario Relic",
+              "Food"
+            ]
+          }
+        }
+      ]
+    }
+  ]
+}

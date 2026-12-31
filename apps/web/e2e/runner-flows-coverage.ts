@@ -20314,5 +20314,139 @@ export function coverageFlows(h: Helpers): Record<string, Flow> {
       await castOnly(page, 'Sibylline Soothsayer');
       await passStackUntil(page, inZone(page, 'P1', 'Exile', 'Scenario Colossus'));
     },
+    'ghyrson-starn-follows-up': async (page) => {
+      await castAtSeat(page, 'Scenario Flare', 'P2');
+      await passUntil(page, life(page, 'P2').filter({ hasText: '37' }));
+    },
+    'the-red-terror-evolves': async (page) => {
+      await castOnly(page, 'Scenario Storm');
+      await passStackUntil(page, powerToughness(page, 'P1', 'The Red Terror', '5/4'));
+      await passStackUntil(
+        page,
+        permanent(page, 'P1', 'The Red Terror').locator('.counters').filter({ hasText: '+1/+1' }),
+      );
+    },
+    'lizard-spreads-the-curse': async (page) => {
+      await castOnly(page, "Lizard, Connors's Curse");
+      await chooseUpTo(page, ['Scenario Drake'], false);
+      await passStackUntil(page, powerToughness(page, 'P2', 'Scenario Drake', '4/4'));
+      await expect(keyword(page, 'P2', 'Scenario Drake', 'flying')).toHaveCount(0);
+    },
+    'witness-protection-two-of-them': async (page) => {
+      await castTargeting(page, 'Witness Protection', ['P1', 'Scenario Leader']);
+      await passStackUntil(
+        page,
+        permanent(page, 'P1', 'Scenario Chief')
+          .and(page.locator('.targetable, .actionable'))
+          .first(),
+      );
+      await permanent(page, 'P1', 'Scenario Chief').first().click();
+      if (await visibleSoon(confirmButton(page))) await confirmButton(page).click();
+      await passStackUntil(page, inZone(page, 'P1', 'Graveyard', 'Scenario Leader'));
+      await passStackUntil(page, powerToughness(page, 'P1', 'Scenario Chief', '1/1'));
+    },
+    'witness-protection-hides-a-creature': async (page) => {
+      await castTargeting(page, 'Witness Protection', ['P2', 'Scenario Drake']);
+      await passStackUntil(page, powerToughness(page, 'P2', 'Scenario Drake', '1/1'));
+      await expect(keyword(page, 'P2', 'Scenario Drake', 'flying')).toHaveCount(0);
+    },
+    'awakening-of-vitu-ghazi-attacks': async (page) => {
+      await castTargeting(page, 'Awakening of Vitu-Ghazi', ['P1', 'Scenario Grove']);
+      await passStackUntil(page, powerToughness(page, 'P1', 'Scenario Grove', '9/9'));
+      await attack(page, [['Scenario Grove', 'P2']]);
+      await passUntil(page, life(page, 'P2').filter({ hasText: '31' }));
+    },
+    'pull-from-eternity-finds-a-card': async (page) => {
+      await castTargeting(page, 'Scenario Cage', ['P2', 'Scenario Bear']);
+      await passStackUntil(page, inZone(page, 'P2', 'Exile', 'Scenario Bear'));
+      await startCast(page, 'Pull from Eternity');
+      await inZone(page, 'P2', 'Exile', 'Scenario Bear').click();
+      if (await visibleSoon(confirmButton(page))) await confirmButton(page).click();
+      await passStackUntil(page, inZone(page, 'P2', 'Graveyard', 'Scenario Bear'));
+    },
+    'endless-detour-from-a-graveyard': async (page) => {
+      await startCast(page, 'Endless Detour');
+      await inZone(page, 'P2', 'Graveyard', 'Scenario Bear').click();
+      if (await visibleSoon(confirmButton(page))) await confirmButton(page).click();
+      await passStackUntil(page, inZone(page, 'P1', 'Graveyard', 'Endless Detour'));
+      await expect(inZone(page, 'P2', 'Graveyard', 'Scenario Bear')).toHaveCount(0);
+    },
+    'endless-detour-stops-a-spell': async (page) => {
+      await passUntil(
+        page,
+        page.locator('.stack li').filter({ hasText: 'Scenario Sprout' }).first(),
+      );
+      await startCast(page, 'Endless Detour');
+      await page.locator('.stack li').filter({ hasText: 'Scenario Sprout' }).first().click();
+      await confirmButton(page).click();
+      await passStackUntil(page, inZone(page, 'P1', 'Graveyard', 'Endless Detour'));
+      await expect(inZone(page, 'P2', 'Graveyard', 'Scenario Sprout')).toHaveCount(0);
+      await passStackUntil(page, life(page, 'P2').filter({ hasText: '40' }));
+    },
+    'sudden-substitution-turns-the-spell': async (page) => {
+      await passUntil(page, page.locator('.stack li').filter({ hasText: 'Scenario Bane' }).first());
+      await startCast(page, 'Sudden Substitution');
+      await page.locator('.stack li').filter({ hasText: 'Scenario Bane' }).first().click();
+      await permanent(page, 'P1', 'Scenario Bear').first().click();
+      if (await visibleSoon(confirmButton(page))) await confirmButton(page).click();
+      await passStackUntil(page, page.getByRole('button', { name: /P2/ }).first());
+      await page.getByRole('button', { name: /P2/ }).first().click();
+      await passStackUntil(page, life(page, 'P2').filter({ hasText: '37' }));
+      await passStackUntil(page, permanent(page, 'P2', 'Scenario Bear').first());
+    },
+    'espers-to-magicite-makes-a-crystal': async (page) => {
+      await castOnly(page, 'Espers to Magicite');
+      await passStackUntil(
+        page,
+        page.getByRole('button', { name: /^Target Scenario Drake/ }).first(),
+      );
+      await page
+        .getByRole('button', { name: /^Target Scenario Drake/ })
+        .first()
+        .click();
+      await passStackUntil(page, permanent(page, 'P1', 'Scenario Drake').first());
+      await passStackUntil(page, inZone(page, 'P2', 'Exile', 'Scenario Drake'));
+      await passStackUntil(page, inZone(page, 'P3', 'Exile', 'Scenario Bear'));
+    },
+    'cairn-wanderer-remembers': async (page) => {
+      await passStackUntil(page, permanent(page, 'P1', 'Cairn Wanderer').first());
+      await expect(keyword(page, 'P1', 'Cairn Wanderer', 'flying')).toHaveCount(1);
+      await expect(keyword(page, 'P1', 'Cairn Wanderer', 'islandwalk')).toHaveCount(1);
+      await expect(keyword(page, 'P1', 'Cairn Wanderer', 'trample')).toHaveCount(0);
+    },
+    'foul-rebirth-makes-a-demon': async (page) => {
+      await startCastMode(page, 'Promise of Aclazotz // Foul Rebirth', /Foul Rebirth/);
+      if (await visibleSoon(confirmButton(page))) await confirmButton(page).click();
+      await passStackUntil(page, powerToughness(page, 'P1', 'Vampire Demon', '4/3'));
+      await passStackUntil(page, inZone(page, 'P1', 'Graveyard', 'Scenario Bear'));
+    },
+    'promise-of-aclazotz-populates': async (page) => {
+      await castOnly(page, 'Scenario Host');
+      await passStackUntil(page, permanent(page, 'P1', 'Beast').first());
+      await attack(page, []);
+      await passUntil(page, page.getByRole('button', { name: /^Yes/ }).first());
+      await page.getByRole('button', { name: /^Yes/ }).first().click();
+      await passStackUntil(page, cardChoice(page, 'Scenario Bear', 'Sacrifice').first());
+      await cardChoice(page, 'Scenario Bear', 'Sacrifice').first().click();
+      await passStackUntil(page, inZone(page, 'P1', 'Graveyard', 'Scenario Bear'));
+      await passStackUntil(
+        page,
+        permanent(page, 'P1', 'Beast').locator('.stack-count-badge').filter({ hasText: '2' }),
+      );
+    },
+    'the-fourth-doctor-offers-a-jelly-baby': async (page) => {
+      await castTopOfLibrary(page, 'Scenario Relic');
+      await passStackUntil(page, permanent(page, 'P1', 'Scenario Relic').first());
+      await passStackUntil(page, permanent(page, 'P1', 'Food').first());
+    },
+    'fractured-powerstone-rolls': async (page) => {
+      await activateNamed(page, 'Fractured Powerstone', /planar die/);
+      await expect(tapBadge(page, 'P1', 'Fractured Powerstone').first()).toBeVisible();
+    },
+    'ichor-elixir-pays': async (page) => {
+      await castOnly(page, 'Scenario Trinket');
+      await passStackUntil(page, permanent(page, 'P1', 'Scenario Trinket').first());
+      await expect(tapBadge(page, 'P1', 'Ichor Elixir').first()).toBeVisible();
+    },
   };
 }

@@ -1,0 +1,44 @@
+{
+  "schemaVersion": 1,
+  "card": "Fractured Powerstone",
+  "scenarios": [
+    {
+      "id": "fractured-powerstone-rolls",
+      "title": "Fractured Powerstone: no planes here",
+      "clauses": [
+        2
+      ],
+      "instructions": [
+        "Use the planar die ability."
+      ],
+      "expectedOutcome": "Fractured Powerstone is tapped. Nothing else happens, because this isn’t a Planechase game.",
+      "seats": {
+        "P1": {
+          "battlefield": [
+            "Fractured Powerstone"
+          ]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/planar die/"
+        }
+      ],
+      "expect": [
+        {
+          "tapped": {
+            "card": "Fractured Powerstone",
+            "equals": true
+          }
+        },
+        {
+          "event": {
+            "type": "planarDieUnused",
+            "count": 1
+          }
+        }
+      ]
+    }
+  ]
+}

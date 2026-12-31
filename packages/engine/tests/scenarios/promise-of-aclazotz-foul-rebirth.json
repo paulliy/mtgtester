@@ -1,0 +1,137 @@
+{
+  "schemaVersion": 1,
+  "card": "Promise of Aclazotz // Foul Rebirth",
+  "supportCards": [
+    {
+      "name": "Scenario Bear",
+      "typeLine": "Creature — Bear",
+      "manaCost": "{1}",
+      "oracleText": "",
+      "power": "2",
+      "toughness": "2"
+    },
+    {
+      "name": "Scenario Host",
+      "typeLine": "Sorcery",
+      "manaCost": "{1}",
+      "oracleText": "Create a 3/3 green Beast creature token."
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "foul-rebirth-makes-a-demon",
+      "title": "Foul Rebirth: a Vampire Demon",
+      "clauses": [
+        2
+      ],
+      "instructions": [
+        "Cast Foul Rebirth. Sacrifice Scenario Bear."
+      ],
+      "expectedOutcome": "You have a 4/3 Vampire Demon token, and Scenario Bear is in your graveyard.",
+      "seats": {
+        "P1": {
+          "hand": [
+            "Promise of Aclazotz // Foul Rebirth"
+          ],
+          "battlefield": [
+            "Scenario Bear",
+            "Swamp",
+            "Swamp",
+            "Swamp"
+          ]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/^Cast Foul Rebirth/"
+        }
+      ],
+      "expect": [
+        {
+          "stats": {
+            "card": "Vampire Demon",
+            "power": 4,
+            "toughness": 3
+          }
+        },
+        {
+          "zone": {
+            "player": "P1",
+            "zone": "graveyard",
+            "has": [
+              "Scenario Bear"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "promise-of-aclazotz-populates",
+      "title": "Promise of Aclazotz: another token",
+      "clauses": [
+        1
+      ],
+      "instructions": [
+        "Cast Scenario Host for a 3/3 Beast token.",
+        "At your end step, sacrifice Scenario Bear and populate."
+      ],
+      "expectedOutcome": "You have two Beast tokens, and Scenario Bear is in your graveyard.",
+      "continue": {
+        "throughCombat": true,
+        "toPostcombatMain": true,
+        "toEndStep": true
+      },
+      "seats": {
+        "P1": {
+          "hand": [
+            "Scenario Host"
+          ],
+          "battlefield": [
+            "Promise of Aclazotz // Foul Rebirth",
+            "Scenario Bear",
+            "Swamp"
+          ]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/^Cast Scenario Host/"
+        },
+        {
+          "player": "P1",
+          "choose": "Declare attackers",
+          "targets": [
+            "__no_attack__"
+          ]
+        },
+        {
+          "player": "P1",
+          "choose": "/^Yes/"
+        },
+        {
+          "player": "P1",
+          "choose": "/Scenario Bear/"
+        }
+      ],
+      "expect": [
+        {
+          "zone": {
+            "player": "P1",
+            "zone": "graveyard",
+            "has": [
+              "Scenario Bear"
+            ]
+          }
+        },
+        {
+          "event": {
+            "type": "tokenCreated",
+            "count": 2
+          }
+        }
+      ]
+    }
+  ]
+}
