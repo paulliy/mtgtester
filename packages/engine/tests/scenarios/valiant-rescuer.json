@@ -1,0 +1,51 @@
+{
+  "schemaVersion": 1,
+  "card": "Valiant Rescuer",
+  "supportCards": [
+    {
+      "name": "Scenario Cycler",
+      "typeLine": "Creature — Beast",
+      "manaCost": "{4}",
+      "power": "4",
+      "toughness": "4",
+      "oracleText": "Cycling {1}"
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "valiant-rescuer-first-cycle",
+      "title": "Valiant Rescuer: the first cycle this turn",
+      "clauses": [1],
+      "instructions": ["Cycle Scenario Cycler."],
+      "expectedOutcome": "P1 creates a 1/1 Human Soldier.",
+      "seats": {
+        "P1": {
+          "hand": ["Scenario Cycler"],
+          "battlefield": ["Valiant Rescuer", "Mountain"]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/Cycling/"
+        }
+      ],
+      "expect": [
+        {
+          "zone": {
+            "player": "P1",
+            "zone": "battlefield",
+            "has": ["Human Soldier"]
+          }
+        },
+        {
+          "zone": {
+            "player": "P1",
+            "zone": "graveyard",
+            "has": ["Scenario Cycler"]
+          }
+        }
+      ]
+    }
+  ]
+}

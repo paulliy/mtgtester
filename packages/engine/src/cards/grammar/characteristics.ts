@@ -21,6 +21,8 @@ export interface CharacteristicOpts {
   xAllowed?: boolean;
   /** Reads a quoted ability the object gains. Each change it returns stays live (CR 613.1f). */
   quoted?: (text: string) => CharacteristicChange[] | null;
+  /** The card's printed text, which gives a name ("named Vitu-Ghazi") its capital letters. */
+  printed?: string;
 }
 
 const CARD_TYPE_WORDS: Record<string, string> = {
@@ -105,6 +107,16 @@ function parseDescription(text: string, out: Parsed, opts: CharacteristicOpts): 
     additive = true;
     rest = tail[1] as string;
   }
+  // "… creature with haste named Vitu-Ghazi" (Awakening of Vitu-Ghazi): the name replaces its own.
+  let setName: string | undefined;
+  const naming = rest.match(/^(.*) named ([a-z' -]+)$/);
+  if (naming !== null) {
+    const at = opts.printed?.toLowerCase().indexOf(`named ${naming[2] as string}`) ?? -1;
+    if (at < 0) return false;
+    const from = at + 'named '.length;
+    setName = opts.printed?.slice(from, from + (naming[2] as string).length);
+    rest = naming[1] as string;
+  }
   const withAt = rest.indexOf(' with ');
   const head = withAt < 0 ? rest : rest.slice(0, withAt);
   if (withAt >= 0) {
@@ -119,7 +131,8 @@ function parseDescription(text: string, out: Parsed, opts: CharacteristicOpts): 
     if (gains !== '' && !parseGains(gains, out, opts)) return false;
   }
   // The named types come first: "a creature with all creature types" adds to what they set.
-  const describe = (op: ContinuousOp): number => out.types.unshift(op);
+  const describe = (op: Extract<ContinuousOp, { layer: 4 }>): number =>
+    out.types.unshift(setName === undefined ? op : { ...op, setName });
 
   let noun = head;
   const legendary = noun.match(/^legendary /) !== null;

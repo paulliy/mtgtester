@@ -1,0 +1,55 @@
+{
+  "schemaVersion": 1,
+  "card": "Savage Summoning",
+  "supportCards": [
+    {
+      "name": "Scenario Brute",
+      "typeLine": "Creature — Ogre",
+      "manaCost": "{2}",
+      "oracleText": "",
+      "power": "4",
+      "toughness": "4"
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "savage-summoning-ambush",
+      "title": "Savage Summoning: surprise guest",
+      "clauses": [2],
+      "instructions": [
+        "On P2’s turn, cast Savage Summoning.",
+        "Cast Scenario Brute, still on P2’s turn."
+      ],
+      "expectedOutcome": "Scenario Brute enters as a 5/5.",
+      "turn": {
+        "player": "P2",
+        "number": 5
+      },
+      "seats": {
+        "P1": {
+          "hand": ["Savage Summoning", "Scenario Brute"],
+          "battlefield": ["Forest", "Forest", "Forest"]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/^Cast Savage Summoning/"
+        },
+        {
+          "player": "P1",
+          "choose": "/^Cast Scenario Brute/"
+        }
+      ],
+      "expect": [
+        {
+          "stats": {
+            "card": "Scenario Brute",
+            "power": 5,
+            "toughness": 5
+          }
+        }
+      ]
+    }
+  ]
+}

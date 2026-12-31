@@ -60,6 +60,7 @@ import {
   playerById,
   queueAttackDeclarationTriggers,
   queueTriggersForEvent,
+  recordAttackedHistory,
   type TriggerEventSubject,
   exertPermanent,
   queueTriggersForObject,
@@ -636,6 +637,19 @@ function attackRestrictionAllows(
           ? !rule.objectIds.includes(creature.id)
           : rule.playerId === target.player.id,
       ),
+    )
+  )
+    return false;
+  // "Until your next turn, you can't be attacked except by …" (Island Sanctuary): the player only.
+  if (
+    target.planeswalker === null &&
+    (ctx.state.attackedOnlyBy ?? []).some(
+      (rule) =>
+        rule.playerId === target.player.id &&
+        !matchesSelector(ctx, creature, rule.attackers, {
+          cardId: rule.sourceCardId,
+          controllerId: rule.playerId,
+        }),
     )
   )
     return false;
@@ -1935,6 +1949,7 @@ function* declareAttackers(ctx: GameContext): GameGen<void> {
     perm.timesAttackedThisTurn = (perm.timesAttackedThisTurn ?? 0) + 1;
   }
   if (declared.length > 0) {
+    recordAttackedHistory(ctx, declared);
     (ctx.state.attackedThisTurnPlayers ??= {})[ap.id] = true;
     const before = (ctx.state.attackersThisTurn ??= {})[ap.id] ?? [];
     ctx.state.attackersThisTurn[ap.id] = [
@@ -3139,6 +3154,7 @@ function* dealCombatDamage(
 
   // All combat damage in a step is dealt simultaneously (CR 510.2).
   emit(ctx, 'combatDamageStep', { step, assignments: assignments.length });
+  ctx.combatDamageEvent = {};
 
   // "Whenever ~ deals combat damage to a player" watches this step as one event, so the totals
   // are accumulated across assignments and the triggers queued once, after the damage is dealt.
@@ -3247,6 +3263,7 @@ function* dealCombatDamage(
     yield* gainLife(ctx, playerById(ctx, source.controllerId), amount);
 
   // Damage a prevention owes (Deflecting Palm) is dealt once every combat damage in the step has.
+  delete ctx.combatDamageEvent;
   yield* flushDamageReflections(ctx);
 
   const toPlayer = (permanent: EnginePermanent): { combatDamageToPlayer?: true } =>

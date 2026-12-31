@@ -1,0 +1,53 @@
+{
+  "schemaVersion": 1,
+  "card": "Critical Hit",
+  "supportCards": [
+    {
+      "name": "Scenario Brute",
+      "typeLine": "Creature — Ogre",
+      "manaCost": "{2}",
+      "oracleText": "",
+      "power": "4",
+      "toughness": "4"
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "critical-hit-hits-twice",
+      "title": "Critical Hit: rolling well",
+      "clauses": [1],
+      "instructions": ["Cast Critical Hit on Scenario Brute.", "Attack P2."],
+      "expectedOutcome": "Scenario Brute deals its 4 damage twice, so P2 is at 32 life.",
+      "continue": {
+        "throughCombat": true,
+        "toPostcombatMain": true
+      },
+      "seats": {
+        "P1": {
+          "hand": ["Critical Hit"],
+          "battlefield": ["Scenario Brute", "Mountain", "Mountain"]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/^Cast Critical Hit/",
+          "targets": ["Scenario Brute"]
+        },
+        {
+          "player": "P1",
+          "choose": "Declare attackers",
+          "targets": ["P2"]
+        }
+      ],
+      "expect": [
+        {
+          "life": {
+            "player": "P2",
+            "equals": 32
+          }
+        }
+      ]
+    }
+  ]
+}

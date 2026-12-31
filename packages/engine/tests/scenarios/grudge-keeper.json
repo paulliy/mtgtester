@@ -1,0 +1,69 @@
+{
+  "schemaVersion": 1,
+  "card": "Grudge Keeper",
+  "supportCards": [
+    {
+      "name": "Scenario Council",
+      "typeLine": "Sorcery",
+      "manaCost": "{1}",
+      "oracleText": "Will of the council — Starting with you, each player votes for time or knowledge. If time gets more votes, take an extra turn after this one. If knowledge gets more votes or the vote is tied, draw three cards."
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "grudge-keeper-one-dissenter",
+      "title": "Grudge Keeper: one opponent votes differently",
+      "clauses": [1],
+      "instructions": ["Vote for knowledge with P3 and P4. P2 votes for time."],
+      "expectedOutcome": "P2 loses 2 life.",
+      "seats": {
+        "P1": {
+          "hand": ["Scenario Council"],
+          "battlefield": ["Grudge Keeper", "Mountain"]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/^Cast Scenario Council/"
+        },
+        {
+          "player": "P1",
+          "choose": "Vote for knowledge"
+        },
+        {
+          "player": "P2",
+          "choose": "Vote for time"
+        },
+        {
+          "player": "P3",
+          "choose": "Vote for knowledge"
+        },
+        {
+          "player": "P4",
+          "choose": "Vote for knowledge"
+        }
+      ],
+      "expect": [
+        {
+          "life": {
+            "player": "P2",
+            "equals": 38
+          }
+        },
+        {
+          "life": {
+            "player": "P3",
+            "equals": 40
+          }
+        },
+        {
+          "life": {
+            "player": "P4",
+            "equals": 40
+          }
+        }
+      ]
+    }
+  ]
+}

@@ -46,7 +46,7 @@ import {
   shuffleLibrary,
   type EffectSource,
 } from './resolve';
-import { castVotes } from './votes';
+import { castVotes, finishVoting } from './votes';
 
 type InstantTrade = Extract<
   Effect,
@@ -360,6 +360,11 @@ export function* resolveInstantTrade(
         );
         for (const vote of votes) cast.push({ voter: voter.id, perm: candidates[vote]! });
       }
+      finishVoting(
+        ctx,
+        controller.id,
+        cast.map(({ voter, perm }) => ({ voter, choice: perm.id })),
+      );
       // The votes are revealed together, once every player has voted.
       for (const { voter, perm } of cast)
         emit(

@@ -1,0 +1,73 @@
+{
+  "schemaVersion": 1,
+  "card": "Long River Lurker",
+  "supportCards": [
+    {
+      "name": "Scenario Greeter",
+      "typeLine": "Creature — Elf",
+      "manaCost": "{1}",
+      "power": "1",
+      "toughness": "1",
+      "oracleText": "When this creature enters, you gain 1 life."
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "long-river-lurker-hits-and-blinks",
+      "title": "Long River Lurker: an unblocked hit",
+      "clauses": [3],
+      "instructions": ["Target Scenario Greeter, attack P2 with it, then exile and return it."],
+      "expectedOutcome": "P2 loses 1 life, and Scenario Greeter's return gains P1 1 life.",
+      "continue": {
+        "throughCombat": true
+      },
+      "seats": {
+        "P1": {
+          "battlefield": ["Mountain", "Mountain", "Island", "Scenario Greeter"],
+          "hand": ["Long River Lurker"]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/^Cast Long River Lurker/"
+        },
+        {
+          "player": "P1",
+          "choose": "/^Targets for/",
+          "targets": ["Scenario Greeter"]
+        },
+        {
+          "player": "P1",
+          "choose": "Declare attackers",
+          "targets": ["P2"]
+        },
+        {
+          "player": "P1",
+          "choose": "/^(Yes|Use|Pay|Copy|Exile|Put|Add|Do|Return|Sacrifice|Look)/"
+        }
+      ],
+      "expect": [
+        {
+          "life": {
+            "player": "P2",
+            "equals": 39
+          }
+        },
+        {
+          "life": {
+            "player": "P1",
+            "equals": 41
+          }
+        },
+        {
+          "zone": {
+            "player": "P1",
+            "zone": "battlefield",
+            "has": ["Scenario Greeter"]
+          }
+        }
+      ]
+    }
+  ]
+}

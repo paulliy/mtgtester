@@ -555,6 +555,7 @@ function foldGameState(ctx: GameContext, includeGameState: boolean): void {
     feed(s.turnHistory?.entered?.length ?? 0);
     feed(s.turnHistory?.created?.length ?? 0);
     feed(s.turnHistory?.died?.length ?? 0);
+    feed(s.turnHistory?.attacked?.length ?? 0);
     feed(Object.keys(s.turnHistory?.permanentLeftBattlefield ?? {}).length);
     feed(Object.keys(s.turnHistory?.descended ?? {}).length);
     feed(Object.keys(s.turnHistory?.cardLeftGraveyard ?? {}).length);
@@ -565,6 +566,8 @@ function foldGameState(ctx: GameContext, includeGameState: boolean): void {
     feed(Object.values(s.turnHistory?.damagedPlayers ?? {}).flat().length);
     feed(Object.keys(s.turnHistory?.combatDamagedByLegendaryCreature ?? {}).length);
     feed(Object.keys(s.turnHistory?.committedCrime ?? {}).length);
+    feed(s.turnHistory?.voidHappened === true ? 1 : 0);
+    feed(Object.keys(s.turnHistory?.countersPutOn ?? {}).length);
     feed(s.combatPhasesThisTurn ?? 0);
     feed(s.upkeepsThisTurn ?? 0);
     feed(s.excessDamageControllerIds.length);

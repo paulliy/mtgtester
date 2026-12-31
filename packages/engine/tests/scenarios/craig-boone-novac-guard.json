@@ -1,0 +1,95 @@
+{
+  "schemaVersion": 1,
+  "card": "Craig Boone, Novac Guard",
+  "supportCards": [
+    {
+      "name": "Scenario Bear",
+      "typeLine": "Creature — Bear",
+      "manaCost": "{1}",
+      "oracleText": "",
+      "power": "2",
+      "toughness": "2"
+    },
+    {
+      "name": "Scenario Brute",
+      "typeLine": "Creature — Ogre",
+      "manaCost": "{2}",
+      "oracleText": "",
+      "power": "4",
+      "toughness": "4"
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "craig-boone-takes-the-shot",
+      "title": "Craig Boone, Novac Guard: one for my baby",
+      "clauses": [2],
+      "instructions": [
+        "Attack P2 with Craig Boone and Scenario Bear.",
+        "Aim at Scenario Brute. P2 takes the damage instead.",
+        "P2 doesn’t block."
+      ],
+      "expectedOutcome": "Craig Boone has two quest counters. The shot deals 2 to P2 and the attack deals 5, so P2 is at 33. Lifelink gains you 5.",
+      "continue": {
+        "throughCombat": true,
+        "toPostcombatMain": true
+      },
+      "seats": {
+        "P1": {
+          "battlefield": ["Craig Boone, Novac Guard", "Scenario Bear"]
+        },
+        "P2": {
+          "battlefield": ["Scenario Brute"]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "Declare attackers",
+          "targets": ["P2", "P2"]
+        },
+        {
+          "player": "P1",
+          "choose": "/^Target Scenario Brute/"
+        },
+        {
+          "player": "P2",
+          "choose": "/instead/"
+        },
+        {
+          "player": "P2",
+          "choose": "Declare blockers",
+          "targets": ["__no_block__"]
+        }
+      ],
+      "expect": [
+        {
+          "counters": {
+            "card": "Craig Boone, Novac Guard",
+            "counter": "quest",
+            "equals": 2
+          }
+        },
+        {
+          "life": {
+            "player": "P2",
+            "equals": 33
+          }
+        },
+        {
+          "life": {
+            "player": "P1",
+            "equals": 45
+          }
+        },
+        {
+          "zone": {
+            "player": "P2",
+            "zone": "battlefield",
+            "has": ["Scenario Brute"]
+          }
+        }
+      ]
+    }
+  ]
+}

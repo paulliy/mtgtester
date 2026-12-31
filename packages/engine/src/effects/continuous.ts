@@ -40,7 +40,7 @@ import { counterCount, KEYWORD_COUNTERS } from '../state/counters';
 import { boardConditionOf, compare, evaluateCondition } from '../cards/condition';
 import type { BoardCondition } from '../cards/condition';
 import { DECAYED_TRIGGER, FLANKING_TRIGGER } from '../cards/ability';
-import type { ActivatedAbility, ManaAbilitySpec, WardCost } from '../cards/ability';
+import type { ActivatedAbility, KeywordAbility, ManaAbilitySpec, WardCost } from '../cards/ability';
 import type {
   ActivatedAbilitySource,
   Characteristics,
@@ -836,7 +836,7 @@ export function candidateOf(
     ownerId: perm.ownerId,
     // A face-down permanent has no name (CR 708.2); otherwise this is the current name, which a
     // copy effect has already rewritten (CR 707.2).
-    ...(perm.faceDown ? {} : { name: perm.name }),
+    ...(perm.faceDown && chars.name === undefined ? {} : { name: chars.name ?? perm.name }),
     isEnchanted,
     ...(auraControllerIds.length === 0
       ? {}
@@ -1055,6 +1055,48 @@ function abilitiesOf(
   return { activated, mana };
 }
 
+const LANDWALKS: readonly KeywordAbility[] = [
+  'plainswalk',
+  'islandwalk',
+  'swampwalk',
+  'mountainwalk',
+  'forestwalk',
+  'nonbasic landwalk',
+];
+
+/** What Cairn Wanderer has while the cards in graveyards have it, as ops of their own. */
+function graveyardKeywords(
+  ctx: GameContext,
+  effect: LayerEffect,
+  given: Extract<ContinuousOp, { addKeywordsOfGraveyards: unknown }>['addKeywordsOfGraveyards'],
+): ContinuousOp[] {
+  if (effect.applies.kind === 'fixed') return [];
+  const source = effect.applies.source;
+  const wanted = [...given.keywords, ...(given.landwalk === true ? LANDWALKS : [])];
+  const keywords = new Set<KeywordAbility>();
+  const protection = new Set<ProtectionQuality>();
+  for (const player of ctx.state.players)
+    for (const card of player.graveyard) {
+      const def = ctx.defs.get(card.oracleId);
+      if (
+        def === undefined ||
+        !selectMatches(cardZoneCandidate(ctx, card, card.ownerId, def), given.filter, source)
+      )
+        continue;
+      for (const keyword of wanted) if (def.keywords.includes(keyword)) keywords.add(keyword);
+      if (given.protection === true)
+        for (const quality of def.protectionFrom ?? []) protection.add(quality);
+    }
+  return [
+    ...wanted
+      .filter((keyword) => keywords.has(keyword))
+      .map((addKeyword): ContinuousOp => ({ layer: 6, addKeyword })),
+    ...(protection.size === 0
+      ? []
+      : [{ layer: 6 as const, addProtection: [...protection].sort() }]),
+  ];
+}
+
 /** How many permanents match, as the pass has them now, that `counts` accepts. */
 function countMatching(
   ctx: GameContext,
@@ -1229,6 +1271,7 @@ function applyOpTo(
     case 4:
       if (op.setTypes !== undefined) chars.types = [...op.setTypes];
       if (op.setSubtypes !== undefined) chars.subtypes = [...op.setSubtypes];
+      if (op.setName !== undefined) chars.name = op.setName;
       if (op.setSupertypes !== undefined) chars.supertypes = [...op.setSupertypes];
       if (op.setCreatureSubtypes !== undefined)
         chars.subtypes = [
@@ -1449,6 +1492,15 @@ function applyOne(
     }
     return;
   }
+  if ('addKeywordsOfGraveyards' in op) {
+    const given = graveyardKeywords(ctx, effect, op.addKeywordsOfGraveyards);
+    for (const entry of work.values()) {
+      if (!affects(ctx, effect, entry, candidates ?? passCandidates)) continue;
+      for (const each of given) applyOpTo(ctx, entry.chars, each, scope);
+      passCandidates?.delete(entry.perm.cardId);
+    }
+    return;
+  }
   for (const entry of work.values()) {
     if (!affects(ctx, effect, entry, candidates ?? passCandidates)) continue;
     applyOpTo(
@@ -1502,7 +1554,9 @@ function fingerprint(
       ? `7${op.sublayer}:${evaluateValue(ctx, op.power, scopeOf(ctx, work, effect))}/${evaluateValue(ctx, op.toughness, scopeOf(ctx, work, effect))}`
       : 'addActivatedAbilitiesOf' in op
         ? JSON.stringify(abilitiesOf(ctx, work, effect, op.addActivatedAbilitiesOf))
-        : JSON.stringify(op);
+        : 'addKeywordsOfGraveyards' in op
+          ? JSON.stringify(graveyardKeywords(ctx, effect, op.addKeywordsOfGraveyards))
+          : JSON.stringify(op);
   return `${targets.sort().join(',')}|${action}`;
 }
 
@@ -1512,6 +1566,7 @@ function cloneWork(work: WorkMap): WorkMap {
     out.set(cardId, {
       ...entry,
       chars: {
+        ...(entry.chars.name === undefined ? {} : { name: entry.chars.name }),
         supertypes: [...entry.chars.supertypes],
         types: [...entry.chars.types],
         subtypes: [...entry.chars.subtypes],
@@ -1763,6 +1818,7 @@ function readsGameState(effects: LayerEffect[]): boolean {
     (e) =>
       // Abilities taken from graveyard, exiled or library cards.
       ('addActivatedAbilitiesOf' in e.op && e.op.addActivatedAbilitiesOf.from !== 'battlefield') ||
+      'addKeywordsOfGraveyards' in e.op ||
       (e.op.layer === 7 &&
         e.op.sublayer !== 'd' &&
         e.op.sublayer !== 'e' &&

@@ -1,0 +1,65 @@
+{
+  "schemaVersion": 1,
+  "card": "Kamiz, Obscura Oculus",
+  "supportCards": [
+    {
+      "name": "Scenario Bear",
+      "typeLine": "Creature — Bear",
+      "manaCost": "{1}",
+      "power": "2",
+      "toughness": "2"
+    },
+    {
+      "name": "Scenario Elf",
+      "typeLine": "Creature — Elf",
+      "manaCost": "{1}",
+      "power": "1",
+      "toughness": "1"
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "kamiz-obscura-oculus-one-slips-one-strikes",
+      "title": "Kamiz, Obscura Oculus: two attackers",
+      "clauses": [1],
+      "instructions": ["Attack P2 with Scenario Bear and Scenario Elf, and target Scenario Bear."],
+      "expectedOutcome": "Scenario Bear connives and Scenario Elf has double strike: P2 loses 4 life.",
+      "continue": {
+        "throughCombat": true
+      },
+      "seats": {
+        "P1": {
+          "battlefield": ["Kamiz, Obscura Oculus", "Scenario Bear", "Scenario Elf"],
+          "libraryTop": ["Island"]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "Declare attackers",
+          "targets": ["__no_attack__", "P2", "P2"]
+        },
+        {
+          "player": "P1",
+          "choose": "/^Targets for/",
+          "targets": ["Scenario Bear"]
+        }
+      ],
+      "expect": [
+        {
+          "life": {
+            "player": "P2",
+            "equals": 36
+          }
+        },
+        {
+          "zone": {
+            "player": "P1",
+            "zone": "graveyard",
+            "has": ["Island"]
+          }
+        }
+      ]
+    }
+  ]
+}

@@ -132,6 +132,7 @@ import {
   parseCreateTokenSentence,
   parseEffectSentence,
   parseDoThenBlock,
+  parseSacrificeSelfIfYouDoBlock,
   parseRummageBlock,
   parseExileReturnAtNextEndStepBlock,
   parseExileWithTimeCountersBlock,
@@ -188,6 +189,7 @@ import {
   powerAtLeast,
   powerAtMost,
   selectorIsEventOnlyInLayer,
+  withKeyword,
 } from './selector';
 import type { Value } from './value';
 import { constant, manaAmountEvaluable } from './value';
@@ -312,7 +314,7 @@ function stripGenericAbilityLabel(line: string): string {
   // Capitalized words, with lowercase connectors allowed between them ("Lord of the Pyrrhian
   // Legions"), never first or last.
   const m = line.match(
-    /^([A-Z][A-Za-z0-9'’/-]*(?: (?:(?:of|the|and|to|in|for|on|a|an|from|with|at|by|into|over|or) )*[A-Z0-9][A-Za-z0-9'’/-]*){0,7}!?)\s+[—–-]\s+(.+)$/,
+    /^([A-Z][A-Za-z0-9'’/-]*(?: (?:(?:of|the|and|to|in|for|on|a|an|from|with|at|by|into|over|or) )*[A-Z0-9][A-Za-z0-9'’/-]*){0,7}(?:!|\?|\.\.\.\?)?)\s+[—–-]\s+(.+)$/,
   );
   if (m === null) return line;
   if (/^(?:I|II|III|IV|V|VI|VII|VIII|IX|X)$/.test(m[1] as string)) return line;
@@ -361,7 +363,10 @@ function substituteSelfName(text: string, name: string, legendary: boolean): str
   }
   if (shortAt > 0) {
     const short = name.slice(0, shortAt);
-    if (out.includes(short)) out = out.replace(wholeWord(escape(short)), '~');
+    // "Lizard Formula — … becomes a green Lizard creature" (Lizard, Connors's Curse): an ability's
+    // label and a creature type, not the card's name.
+    if (out.includes(short))
+      out = out.replace(wholeWord(`${escape(short)}(?! creatures?\\b| [A-Z][a-z]+ — )`), '~');
   } else if (name.includes(' ')) {
     // "When Lobelia enters" (Lobelia Sackville-Baggins): the first name alone, where a trigger
     // uses it as one.
@@ -2240,7 +2245,7 @@ function parseCharacteristicStatic(lower: string, card: OracleCard): StaticEffec
         ? allOf(IS_COMMANDER, ofType('Creature'), { kind: 'owner', who: 'you' })
         : parseSubject(subject, card);
   if (affects === null) return null;
-  const changes = parseCharacteristicPredicates(m[2] as string);
+  const changes = parseCharacteristicPredicates(m[2] as string, { printed: card.oracleText });
   if (changes === null || changes.some((change) => change.live === true)) return null;
   // A type change that decides who a later part of the same effect applies to would need the
   // affected set carried from layer to layer (CR 613.6).
@@ -4752,6 +4757,27 @@ function parseRuleStaticLine(lower: string, card: OracleCard): RuleStatic[] | nu
           controllerDraws: 0,
         },
       ];
+    // Island Sanctuary: a draw you may skip in your draw step.
+    if (
+      lower ===
+      "if you would draw a card during your draw step, instead you may skip that draw. if you do, until your next turn, you can't be attacked except by creatures with flying and/or islandwalk"
+    )
+      return [
+        {
+          kind: 'drawReplacement',
+          who: 'you',
+          duringYourDrawStep: true,
+          optional: true,
+          drawerDraws: 0,
+          controllerDraws: 0,
+          instead: [
+            {
+              op: 'attackedOnlyByUntilYourTurn',
+              attackers: anyOf(withKeyword('flying'), withKeyword('islandwalk')),
+            },
+          ],
+        },
+      ];
     const more = lower.match(
       /^if you would draw a card( except the first one you draw in each of your draw steps)?, (?:you )?draw (two|three) cards instead$/,
     );
@@ -5617,6 +5643,27 @@ function parseLimitedZonePermission(lower: string, card: OracleCard): RuleStatic
       ...(once[1] === 'each turn' ? {} : { yourTurnOnly: true }),
       oncePerTurn: true,
       ...(once[4] === undefined ? {} : { exileAfter: true }),
+    };
+  }
+  // The Fourth Doctor.
+  const thenMakes = lower.match(
+    /^once each turn, you may play an? (.+) land or cast an? (.+) spell from the top of your library\. when you do, (.+)$/,
+  );
+  if (thenMakes !== null && thenMakes[1] === thenMakes[2]) {
+    const filter = parseCardFilterPhrase(thenMakes[1] as string, card);
+    const [made, ...rest] =
+      parseTriggerLine(`when ~ enters, ${thenMakes[3] as string}`, card) ?? [];
+    if (filter === null || made === undefined || rest.length > 0) return null;
+    const { trigger: _enters, ...ability } = made;
+    return {
+      kind: 'playFromZone',
+      zone: 'libraryTop',
+      filter,
+      oncePerTurn: true,
+      whenUsed: {
+        ...ability,
+        description: `When you do, ${thenMakes[3] as string}`,
+      },
     };
   }
   // The Lunar Whale.
@@ -8950,6 +8997,23 @@ function interpretOracleCard(card: OracleCard): CardDefinition {
       if (block !== null) {
         spellEffects.push(...block);
         continue;
+      }
+      // "Sacrifice a non-Demon creature. If you do, create a …" (Foul Rebirth).
+      if (/^sacrifice an? /.test(lower)) {
+        let targeted = false;
+        const sacrifice = parseSacrificeSelfIfYouDoBlock(
+          lower,
+          () => {
+            targeted = true;
+            return 0;
+          },
+          card,
+          {},
+        );
+        if (sacrifice !== null && !targeted) {
+          spellEffects.push(...sacrifice);
+          continue;
+        }
       }
       if (
         lower ===

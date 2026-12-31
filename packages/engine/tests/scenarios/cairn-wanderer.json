@@ -1,0 +1,52 @@
+{
+  "schemaVersion": 1,
+  "card": "Cairn Wanderer",
+  "supportCards": [
+    {
+      "name": "Scenario Drake",
+      "typeLine": "Creature — Drake",
+      "manaCost": "{1}",
+      "oracleText": "Flying",
+      "power": "2",
+      "toughness": "2"
+    },
+    {
+      "name": "Scenario Fish",
+      "typeLine": "Creature — Fish",
+      "manaCost": "{1}",
+      "oracleText": "Islandwalk",
+      "power": "2",
+      "toughness": "2"
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "cairn-wanderer-remembers",
+      "title": "Cairn Wanderer: what the dead could do",
+      "clauses": [1, 2],
+      "instructions": [
+        "Look at Cairn Wanderer. Scenario Drake is in your graveyard and Scenario Fish is in P2’s."
+      ],
+      "expectedOutcome": "Cairn Wanderer has flying and islandwalk, and not trample.",
+      "seats": {
+        "P1": {
+          "battlefield": ["Cairn Wanderer"],
+          "graveyard": ["Scenario Drake"]
+        },
+        "P2": {
+          "graveyard": ["Scenario Fish"]
+        }
+      },
+      "script": [],
+      "expect": [
+        {
+          "keywords": {
+            "card": "Cairn Wanderer",
+            "has": ["flying", "islandwalk"],
+            "lacks": ["trample"]
+          }
+        }
+      ]
+    }
+  ]
+}

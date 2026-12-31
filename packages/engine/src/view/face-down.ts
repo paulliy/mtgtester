@@ -9,3 +9,16 @@ export function faceDownExileVisibleTo(card: EngineCardObject, playerId: string)
     ? card.faceDownVisibleTo.includes(playerId)
     : card.ownerId === playerId;
 }
+
+/**
+ * A card exiled face down (CR 406.3). `moveObject` sets the flag; foretold and hideaway cards are
+ * also recognized directly, so a path that marks one without the flag still fails closed.
+ */
+export function isExiledFaceDown(card: EngineCardObject | undefined): boolean {
+  return (
+    card !== undefined &&
+    (card.exiledFaceDown === true ||
+      card.foretold !== undefined ||
+      card.attachedToCardId !== undefined)
+  );
+}

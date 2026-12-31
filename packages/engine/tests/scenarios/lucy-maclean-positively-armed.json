@@ -1,0 +1,65 @@
+{
+  "schemaVersion": 1,
+  "card": "Lucy MacLean, Positively Armed",
+  "supportCards": [
+    {
+      "name": "Scenario Host",
+      "typeLine": "Sorcery",
+      "manaCost": "{1}",
+      "oracleText": "Create a 3/3 green Beast creature token."
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "lucy-maclean-shares",
+      "title": "Lucy MacLean, Positively Armed: golden rule",
+      "clauses": [1],
+      "instructions": ["Cast Scenario Host for a 3/3 Beast token.", "Give P2 a copy of it."],
+      "expectedOutcome": "You and P2 each have a Beast, and you draw a card.",
+      "seats": {
+        "P1": {
+          "hand": ["Scenario Host"],
+          "battlefield": ["Lucy MacLean, Positively Armed", "Plains"]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/^Cast Scenario Host/"
+        },
+        {
+          "player": "P1",
+          "choose": "/Targets for/",
+          "targets": ["P2"]
+        },
+        {
+          "player": "P1",
+          "choose": "/^Yes/"
+        }
+      ],
+      "expect": [
+        {
+          "zone": {
+            "player": "P1",
+            "zone": "battlefield",
+            "has": ["Beast"]
+          }
+        },
+        {
+          "zone": {
+            "player": "P2",
+            "zone": "battlefield",
+            "has": ["Beast"]
+          }
+        },
+        {
+          "event": {
+            "type": "draw",
+            "payload": "P1",
+            "count": 1
+          }
+        }
+      ]
+    }
+  ]
+}

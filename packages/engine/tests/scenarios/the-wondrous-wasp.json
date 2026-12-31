@@ -1,0 +1,60 @@
+{
+  "schemaVersion": 1,
+  "card": "The Wondrous Wasp",
+  "supportCards": [
+    {
+      "name": "Scenario Drake",
+      "typeLine": "Creature — Drake",
+      "manaCost": "{1}",
+      "oracleText": "Flying",
+      "power": "2",
+      "toughness": "2"
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "the-wondrous-wasp-stings",
+      "title": "The Wondrous Wasp: a tiny sting",
+      "clauses": [1, 2, 3],
+      "instructions": ["On P2’s turn, cast The Wondrous Wasp and target Scenario Drake."],
+      "expectedOutcome": "Scenario Drake is tapped and has lost flying.",
+      "turn": {
+        "player": "P2",
+        "number": 5
+      },
+      "seats": {
+        "P1": {
+          "hand": ["The Wondrous Wasp"],
+          "battlefield": ["Island", "Island"]
+        },
+        "P2": {
+          "battlefield": ["Scenario Drake"]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/^Cast The Wondrous Wasp/"
+        },
+        {
+          "player": "P1",
+          "choose": "/^Target Scenario Drake/"
+        }
+      ],
+      "expect": [
+        {
+          "tapped": {
+            "card": "Scenario Drake",
+            "equals": true
+          }
+        },
+        {
+          "keywords": {
+            "card": "Scenario Drake",
+            "lacks": ["flying"]
+          }
+        }
+      ]
+    }
+  ]
+}

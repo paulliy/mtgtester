@@ -1,0 +1,55 @@
+{
+  "schemaVersion": 1,
+  "card": "Manabond",
+  "supportCards": [
+    {
+      "name": "Scenario Ogre",
+      "typeLine": "Creature — Ogre",
+      "manaCost": "{3}",
+      "power": "4",
+      "toughness": "4"
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "manabond-every-land-at-once",
+      "title": "Manabond: two lands from hand",
+      "clauses": [1],
+      "instructions": ["Reveal your hand at your end step."],
+      "expectedOutcome": "Island and Swamp enter, and Scenario Ogre is discarded.",
+      "continue": {
+        "throughCombat": true,
+        "toPostcombatMain": true,
+        "toEndStep": true
+      },
+      "seats": {
+        "P1": {
+          "hand": ["Island", "Swamp", "Scenario Ogre"],
+          "battlefield": ["Manabond"]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "Yes"
+        }
+      ],
+      "expect": [
+        {
+          "zone": {
+            "player": "P1",
+            "zone": "battlefield",
+            "has": ["Island", "Swamp"]
+          }
+        },
+        {
+          "zone": {
+            "player": "P1",
+            "zone": "graveyard",
+            "has": ["Scenario Ogre"]
+          }
+        }
+      ]
+    }
+  ]
+}

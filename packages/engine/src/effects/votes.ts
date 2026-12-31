@@ -2,6 +2,7 @@
 import type { PlayerId } from '@mtg/shared';
 import type { EngineActionOption, GameGen } from '../decisions';
 import { plainOption } from '../present';
+import { queuePlayerTriggersForEvent } from '../state/objects';
 import { gatherRuleStatics } from '../state/queries';
 import type { GameContext } from '../state/types';
 
@@ -21,10 +22,13 @@ export function* castVotes(
     rule.kind === 'additionalVote' && controllerId === voterId ? [rule.optional === true] : [],
   );
   const votes: number[] = [];
+  // "You choose how each player votes this turn" (Illusion of Choice): the vote is still theirs.
+  const chooser = ctx.state.voteChooser ?? voterId;
+  if (chooser !== voterId) prompt = `${voterId}'s vote. ${prompt}`;
   for (const [n, optional] of [false, ...extra.sort()].entries()) {
     const outcome = yield {
       decisionType: 'general',
-      player: voterId,
+      player: chooser,
       prompt: n === 0 ? prompt : `${prompt} (${optional ? 'optional ' : ''}additional vote)`,
       options: [
         ...options,
@@ -43,4 +47,25 @@ export function* castVotes(
     if (outcome.index < options.length) votes.push(outcome.index);
   }
   return votes;
+}
+
+/** One vote cast; `choice` names what it was for. */
+export interface Vote {
+  voter: PlayerId;
+  choice: string;
+}
+
+/**
+ * "Whenever players finish voting" (Grudge Keeper): every vote of one instruction is in. The votes
+ * are kept for what triggers, which reads their place in `finishedVotes` as its amount.
+ */
+export function finishVoting(
+  ctx: GameContext,
+  controllerId: PlayerId,
+  votes: readonly Vote[],
+): void {
+  if (votes.length === 0) return;
+  const finished = (ctx.state.finishedVotes ??= []);
+  finished.push([...votes]);
+  queuePlayerTriggersForEvent(ctx, 'votingFinished', controllerId, finished.length - 1);
 }

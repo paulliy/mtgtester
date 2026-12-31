@@ -1,0 +1,54 @@
+{
+  "schemaVersion": 1,
+  "card": "Anje Falkenrath",
+  "supportCards": [
+    {
+      "name": "Scenario Fit",
+      "typeLine": "Sorcery",
+      "manaCost": "{1}",
+      "oracleText": "You gain 3 life.\nMadness {1}"
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "anje-falkenrath-madness-untaps-her",
+      "title": "Anje Falkenrath: a card with madness",
+      "clauses": [3],
+      "instructions": ["Discard Scenario Fit to Anje's ability."],
+      "expectedOutcome": "Anje untaps and P1 draws Island.",
+      "seats": {
+        "P1": {
+          "hand": ["Scenario Fit"],
+          "libraryTop": ["Island"],
+          "battlefield": ["Anje Falkenrath"]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/Draw a card/"
+        },
+        {
+          "player": "P1",
+          "choose": "/^Anje Falkenrath/"
+        }
+      ],
+      "expect": [
+        {
+          "tapped": {
+            "card": "Anje Falkenrath",
+            "player": "P1",
+            "equals": false
+          }
+        },
+        {
+          "zone": {
+            "player": "P1",
+            "zone": "hand",
+            "has": ["Island"]
+          }
+        }
+      ]
+    }
+  ]
+}

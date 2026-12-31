@@ -744,13 +744,17 @@ function visit(value: unknown, path: string, issues: AuthoringIssue[], scope?: S
           ? scope?.providedEventObject
           : trigger.when === 'discardsCard'
             ? 'card'
-            : trigger.subject?.kind !== 'permanent' &&
-                (trigger as { objectIsDamaged?: unknown }).objectIsDamaged !== true &&
-                (trigger as { objectIsOpposing?: unknown }).objectIsOpposing !== true
-              ? undefined
-              : ['putIntoGraveyardFromAnywhere', 'leavesGraveyard'].includes(trigger.when ?? '')
-                ? 'card'
-                : 'permanent';
+            : // "A spell that targets only a single creature you control": that creature.
+              trigger.when === 'castsSpell' &&
+                (trigger as { onlyTarget?: unknown }).onlyTarget === true
+              ? 'permanent'
+              : trigger.subject?.kind !== 'permanent' &&
+                  (trigger as { objectIsDamaged?: unknown }).objectIsDamaged !== true &&
+                  (trigger as { objectIsOpposing?: unknown }).objectIsOpposing !== true
+                ? undefined
+                : ['putIntoGraveyardFromAnywhere', 'leavesGraveyard'].includes(trigger.when ?? '')
+                  ? 'card'
+                  : 'permanent';
     let eventPlayer = false;
     if (record['kind'] === 'triggered') {
       if (scope?.providedEventPlayer !== undefined) eventPlayer = scope.providedEventPlayer;
@@ -976,7 +980,7 @@ function visit(value: unknown, path: string, issues: AuthoringIssue[], scope?: S
       });
     if (record['filter'] !== undefined)
       validateExpression('selector', record['filter'], `${path}.filter`, issues);
-    for (const flag of ['opponentsOnly', 'exceptCastersTurn'])
+    for (const flag of ['opponentsOnly', 'yoursOnly', 'exceptCastersTurn'])
       if (record[flag] !== undefined && record[flag] !== true)
         issues.push({ path: `${path}.${flag}`, message: `${flag} must be true when present` });
   }
@@ -1972,6 +1976,12 @@ function nestedScope(
   // "That player" in a villainous choice is whoever faces it.
   if (key === 'options' && record['op'] === 'villainousChoice' && owningScope !== undefined)
     return { ...owningScope, eventPlayer: true };
+  // "Put a +1/+1 counter on it. When you do, exile target creature defending player controls".
+  if (key === 'then' && record['op'] === 'putCountersOnSourceThenReflexive' && owningScope)
+    return {
+      targets: [],
+      ...(owningScope.eventPlayer === true ? { providedEventPlayer: true } : {}),
+    };
   // "Then faces a villainous choice": what follows is about the permanent's owner.
   if (
     key === 'ownerThen' &&
@@ -1986,6 +1996,14 @@ function nestedScope(
     owningScope !== undefined
   )
     return { ...owningScope, eventPlayer: true };
+  // "When damage is prevented this way": the source, its controller and the amount prevented.
+  if (key === 'thenTrigger' && record['op'] === 'createDamageShield' && owningScope !== undefined)
+    return {
+      ...owningScope,
+      providedEventPlayer: true,
+      providedEventObject: 'permanent',
+      providedScopeFields: ['damageDealt'],
+    };
   if (key === 'then' && ENERGY_PAYMENT_OPS.has(String(record['op'])) && owningScope !== undefined)
     return {
       ...owningScope,

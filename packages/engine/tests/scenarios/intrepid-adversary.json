@@ -1,0 +1,52 @@
+{
+  "schemaVersion": 1,
+  "card": "Intrepid Adversary",
+  "supportCards": [],
+  "scenarios": [
+    {
+      "id": "intrepid-adversary-pays-twice",
+      "title": "Intrepid Adversary: the cost paid twice",
+      "clauses": [2],
+      "instructions": ["Cast Intrepid Adversary and pay {1}{W} twice."],
+      "expectedOutcome": "It has two valor counters and is 5/3.",
+      "seats": {
+        "P1": {
+          "battlefield": ["Mountain", "Plains", "Plains", "Plains", "Plains", "Plains"],
+          "hand": ["Intrepid Adversary"]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/^Cast Intrepid Adversary/"
+        },
+        {
+          "player": "P1",
+          "choose": "/^Pay/"
+        },
+        {
+          "player": "P1",
+          "choose": "/^Pay/"
+        }
+      ],
+      "expect": [
+        {
+          "counters": {
+            "card": "Intrepid Adversary",
+            "counter": "valor",
+            "equals": 2,
+            "player": "P1"
+          }
+        },
+        {
+          "stats": {
+            "card": "Intrepid Adversary",
+            "power": 5,
+            "toughness": 3,
+            "player": "P1"
+          }
+        }
+      ]
+    }
+  ]
+}

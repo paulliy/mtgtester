@@ -136,8 +136,12 @@ describe('characteristic changes: grammar', () => {
 
   it('refuses words it does not know instead of dropping them', () => {
     expect(reads('{2}: ~ becomes a 2/2 Golem artifact creature until end of turn.')).toBe(true);
+    // A name is a characteristic too, and one the layers can change (Awakening of Vitu-Ghazi).
+    expect(reads('{2}: ~ becomes a 2/2 Golem artifact creature named Bob until end of turn.')).toBe(
+      true,
+    );
     for (const body of [
-      'becomes a 2/2 Golem artifact creature named Bob until end of turn',
+      'becomes a 2/2 Golem artifact creature nicknamed Bob until end of turn',
       'becomes a 2/2 shiny Golem artifact creature until end of turn',
       'becomes an X/X Golem artifact creature until end of turn',
       'becomes a 2/2 Golem artifact creature with "Do something odd." until end of turn',

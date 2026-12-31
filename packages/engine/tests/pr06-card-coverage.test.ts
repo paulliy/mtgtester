@@ -5457,15 +5457,25 @@ describe('Wall of Tears', () => {
     playerById(ctx, owner).hand.some((c) => c.name === name);
   const onBoard = (ctx: GameContext, perm: EnginePermanent) => ctx.state.battlefield.includes(perm);
 
-  it('wall-of-tears-pinned-oracle-supported — the interpreter reads defender and the override reads one block trigger that creates the end-of-combat return', () => {
+  it('wall-of-tears-pinned-oracle-supported — the interpreter reads defender and one block trigger that creates the end-of-combat return', () => {
     expectModeled(card);
     expect(getOverride(card.oracleId)?.unsupportedReason).toBeUndefined();
     expect(getOverride(fixtureOracleId(card.name))?.unsupportedReason).toBeUndefined();
     const def = interpretCard(card);
     expect(def.keywords).toContain('defender');
     expect(def.triggers).toHaveLength(1);
-    expect(def.triggers[0]!.trigger).toEqual({ when: 'blocks', subject: { kind: 'self' } });
-    expect(def.triggers[0]!.effects).toEqual([{ op: 'returnBlockedCreatureAtEndOfCombat' }]);
+    expect(def.triggers[0]!.trigger).toEqual({
+      when: 'blocks',
+      subject: { kind: 'self' },
+      objectIsOpposing: true,
+    });
+    expect(def.triggers[0]!.effects).toMatchObject([
+      {
+        op: 'registerDelayedTrigger',
+        when: 'endOfCombat',
+        ability: { effects: [{ op: 'returnToHand', target: 'triggerObject' }] },
+      },
+    ]);
   });
 
   it('wall-of-tears-blocks — the creature it blocks is returned to its owner’s hand at end of combat, after combat damage, and the other attacker stays', () => {

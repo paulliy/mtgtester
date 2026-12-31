@@ -1,0 +1,67 @@
+{
+  "schemaVersion": 1,
+  "card": "Taskmaster, Mercenary Mimic",
+  "supportCards": [
+    {
+      "name": "Scenario Brute",
+      "typeLine": "Creature — Ogre",
+      "manaCost": "{2}",
+      "oracleText": "",
+      "power": "4",
+      "toughness": "4"
+    },
+    {
+      "name": "Scenario Drake",
+      "typeLine": "Creature — Drake",
+      "manaCost": "{1}",
+      "oracleText": "Flying",
+      "power": "2",
+      "toughness": "2"
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "taskmaster-learns-to-fly",
+      "title": "Taskmaster, Mercenary Mimic: seen it once",
+      "clauses": [1],
+      "instructions": ["Start your first main phase and target P2’s Scenario Drake."],
+      "expectedOutcome": "Taskmaster is a 2/2 with flying, and still has his own name.",
+      "turn": {
+        "player": "P4",
+        "number": 4
+      },
+      "continue": {
+        "throughPrecombatMains": 1
+      },
+      "seats": {
+        "P1": {
+          "battlefield": ["Taskmaster, Mercenary Mimic"]
+        },
+        "P2": {
+          "battlefield": ["Scenario Drake"]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/Scenario Drake/"
+        }
+      ],
+      "expect": [
+        {
+          "stats": {
+            "card": "Taskmaster, Mercenary Mimic",
+            "power": 2,
+            "toughness": 2
+          }
+        },
+        {
+          "keywords": {
+            "card": "Taskmaster, Mercenary Mimic",
+            "has": ["flying"]
+          }
+        }
+      ]
+    }
+  ]
+}

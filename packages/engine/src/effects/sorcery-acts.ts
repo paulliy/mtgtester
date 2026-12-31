@@ -127,7 +127,13 @@ export const typesOf = (ctx: GameContext, perm: EnginePermanent): readonly strin
 const permanentsWith = (ctx: GameContext, ids: readonly ObjectId[]): EnginePermanent[] =>
   ctx.state.battlefield.filter((perm) => ids.includes(perm.id));
 
-/** A number from `least` to `most`. */
+/** The most numbers one menu lists. Life totals have no limit, and neither do the numbers named. */
+const NUMBERS_LISTED = 200;
+
+/**
+ * A number from `least` to `most`. When there are too many to list, the player picks a range first,
+ * so every number is still on offer.
+ */
 export function* chooseNumber(
   player: PlayerId,
   prompt: string,
@@ -135,19 +141,31 @@ export function* chooseNumber(
   least = 0,
   decline?: string,
 ): GameGen<number | null> {
-  const numbers = Array.from({ length: Math.max(0, most - least + 1) }, (_, n) => least + n);
+  const count = Math.max(0, most - least + 1);
+  const width = count > NUMBERS_LISTED ? 10 ** Math.ceil(Math.log10(count / 100)) : 1;
+  const starts = Array.from({ length: Math.ceil(count / width) }, (_, n) => least + n * width);
   const answer = yield {
     decisionType: 'general' as const,
     player,
     prompt,
     options: [
-      ...numbers.map((n) => ({ type: 'chooseNumber', description: `Choose ${n}` })),
+      ...starts.map((n) =>
+        width === 1
+          ? { type: 'chooseNumber', description: `Choose ${n}` }
+          : {
+              type: 'chooseNumberRange',
+              description: `Choose from ${n} to ${Math.min(most, n + width - 1)}`,
+            },
+      ),
       ...(decline === undefined
         ? []
         : [plainOption({ type: 'decline', description: decline, verb: decline, role: 'decline' })]),
     ],
   };
-  return numbers[answer.index] ?? null;
+  const start = starts[answer.index];
+  if (start === undefined) return null;
+  if (width === 1) return start;
+  return yield* chooseNumber(player, prompt, Math.min(most, start + width - 1), start);
 }
 
 /** Cards entering at once, each where its own destination says. */

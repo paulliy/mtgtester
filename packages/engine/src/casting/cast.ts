@@ -37,7 +37,7 @@ import {
 import { evaluateValueIn } from '../effects/values';
 import { emit, debug } from '../log/log';
 import { playerOption } from '../present';
-import { opponentsOf } from '../state/queries';
+import { gatherRuleStatics, opponentsOf } from '../state/queries';
 import { anyTypeCost } from '../mana/cost';
 import type { ParsedManaCost } from '../mana/cost';
 import {
@@ -294,6 +294,28 @@ function validatePlayFromZonePermission(
   };
 }
 
+/** "When you do, create a Food token" (The Fourth Doctor): the one permission `budgetType` names. */
+function queueWhenPlayedThisWay(
+  ctx: GameContext,
+  player: EnginePlayerState,
+  budgetType: string,
+): void {
+  const source = ctx.state.battlefield.find((perm) => `${perm.name}#${perm.id}` === budgetType);
+  if (source === undefined) return;
+  for (const { static: rule, sourceCardId } of gatherRuleStatics(ctx)) {
+    if (sourceCardId !== source.cardId || rule.kind !== 'playFromZone') continue;
+    if (rule.oncePerTurn !== true || rule.whenUsed === undefined) continue;
+    ctx.state.pendingTriggers.push({
+      controllerId: player.id,
+      sourceCardId: source.cardId,
+      sourceObjectId: source.id,
+      sourceOracleId: source.oracleId,
+      sourceName: source.name,
+      ability: rule.whenUsed,
+    });
+  }
+}
+
 export function consumePlayFromZonePermission(
   ctx: GameContext,
   player: EnginePlayerState,
@@ -314,6 +336,7 @@ export function consumePlayFromZonePermission(
   if (budgetType !== undefined) {
     player.playFromZoneTypeUsesThisTurn[budgetType] =
       (player.playFromZoneTypeUsesThisTurn[budgetType] ?? 0) + 1;
+    queueWhenPlayedThisWay(ctx, player, budgetType);
   }
   return gains;
 }
@@ -425,7 +448,12 @@ export function* chooseCountTargets(
     const chooserId =
       spec.opponentChooses === true
         ? yield* opponentWithTarget(ctx, playerId, sourceName, legal)
-        : playerId;
+        : // Mogg Assassin: "that opponent chooses target creature", anyone's.
+          ((spec.chosenByControllerOf === undefined
+            ? undefined
+            : ctx.state.battlefield.find(
+                (perm) => perm.id === ordinaryTargets[spec.chosenByControllerOf as number],
+              )?.controllerId) ?? playerId);
     for (let index = 0; index < maximum; index++) {
       const candidates = withinGroupLimits(
         ctx,
@@ -434,7 +462,7 @@ export function* chooseCountTargets(
         legal.filter(
           (id) =>
             !picked.includes(id) &&
-            (chooserId === playerId || controls(ctx, chooserId, id)) &&
+            (spec.opponentChooses !== true || controls(ctx, chooserId, id)) &&
             countTargetsCanComplete(
               ctx,
               ability,
@@ -1475,9 +1503,11 @@ function* proposeCast(
   if (consumeZonePermission !== undefined) {
     // Permission was validated before the proposal; losing its source while paying does not
     // retroactively invalidate a legal cast. Its per-turn budget is consumed at finalization.
-    if (payload.zoneBudgetType !== undefined)
+    if (payload.zoneBudgetType !== undefined) {
       player.playFromZoneTypeUsesThisTurn[payload.zoneBudgetType] =
         (player.playFromZoneTypeUsesThisTurn[payload.zoneBudgetType] ?? 0) + 1;
+      queueWhenPlayedThisWay(ctx, player, payload.zoneBudgetType);
+    }
   }
 
   if (payload.fromCommand) {

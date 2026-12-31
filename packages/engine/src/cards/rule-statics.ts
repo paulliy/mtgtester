@@ -178,6 +178,8 @@ export type RuleStatic =
       instead?: Effect[];
       minimum?: number;
       emptyLibraryWins?: true;
+      /** "If you would draw a card during your draw step" (Island Sanctuary). */
+      duringYourDrawStep?: true;
       drawerDraws: number;
       controllerDraws: number;
     }
@@ -205,6 +207,8 @@ export type RuleStatic =
       amount: number;
       filter?: Selector;
       opponentsOnly?: true;
+      /** "Spells they cast this turn" (Academy Loremaster): only its controller's own. */
+      yoursOnly?: true;
       exceptCastersTurn?: true;
     }
   /**
@@ -552,6 +556,8 @@ export type RuleStatic =
        * the battlefield (The Eighth Doctor). Read only with `oncePerTurn`, as `exileAfter` is.
        */
       permanentGains?: { addTrigger: Ability } | { exileIfLeaves: true };
+      /** "When you do, create a Food token" (The Fourth Doctor, CR 603.12): with `oncePerTurn`. */
+      whenUsed?: Ability;
       /** "As long as an opponent controls more lands than you, …" (Verge Rangers). */
       condition?: Condition;
     }
@@ -960,6 +966,12 @@ export type RuleStatic =
   | { kind: 'additionalVote'; optional?: true }
   /** "Instead roll that many dice plus one and ignore the lowest roll" (Pixie Guide). */
   | { kind: 'rollsExtraDie' }
+  /**
+   * "If you would roll one or more planar dice, instead roll that many planar dice plus one and
+   * ignore one" (Ichor Elixir). Only a Planechase game has planar dice (CR 901.3), so in the games
+   * played here there is never a roll for it to replace.
+   */
+  | { kind: 'rollsExtraPlanarDie' }
   /** "Lethal damage dealt to creatures you control is determined by their power" (Zilortha). */
   | { kind: 'lethalDamageByPower' }
   /** Delve (CR 702.66a): graveyard cards may be exiled to pay this spell's generic mana. */

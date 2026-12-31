@@ -17629,33 +17629,6 @@
     "compose": "append"
   },
   {
-    "oracleId": "5825d718-6a32-4f4c-9b56-1a50051cfe28",
-    "name": "Wall of Tears",
-    "handledLines": [
-      "Whenever this creature blocks a creature, return that creature to its owner's hand at end of combat."
-    ],
-    "def": {
-      "triggers": [
-        {
-          "description": "Whenever this creature blocks a creature, return that creature to its owner's hand at end of combat",
-          "effects": [
-            {
-              "op": "returnBlockedCreatureAtEndOfCombat"
-            }
-          ],
-          "kind": "triggered",
-          "targets": [],
-          "trigger": {
-            "subject": {
-              "kind": "self"
-            },
-            "when": "blocks"
-          }
-        }
-      ]
-    }
-  },
-  {
     "oracleId": "5859fd59-8732-414a-8932-007980af495d",
     "name": "Woodland Bellower",
     "handledLines": [
@@ -99885,33 +99858,6 @@
       ]
     },
     "compose": "append"
-  },
-  {
-    "oracleId": "oracle-wall-of-tears",
-    "name": "Wall of Tears",
-    "handledLines": [
-      "Whenever this creature blocks a creature, return that creature to its owner's hand at end of combat."
-    ],
-    "def": {
-      "triggers": [
-        {
-          "description": "Whenever this creature blocks a creature, return that creature to its owner's hand at end of combat",
-          "effects": [
-            {
-              "op": "returnBlockedCreatureAtEndOfCombat"
-            }
-          ],
-          "kind": "triggered",
-          "targets": [],
-          "trigger": {
-            "subject": {
-              "kind": "self"
-            },
-            "when": "blocks"
-          }
-        }
-      ]
-    }
   },
   {
     "oracleId": "oracle-wanderer-s-strike",

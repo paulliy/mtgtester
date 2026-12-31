@@ -1,0 +1,86 @@
+{
+  "schemaVersion": 1,
+  "card": "Judgment of Alexander",
+  "supportCards": [
+    {
+      "name": "Scenario Bear",
+      "typeLine": "Creature — Bear",
+      "manaCost": "{1}",
+      "oracleText": "",
+      "power": "2",
+      "toughness": "2"
+    },
+    {
+      "name": "Scenario Chief",
+      "typeLine": "Legendary Creature — Bear",
+      "manaCost": "{2}",
+      "oracleText": "",
+      "power": "3",
+      "toughness": "3"
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "judgment-of-alexander-strikes-back",
+      "title": "Judgment of Alexander: verdict delivered",
+      "clauses": [1],
+      "instructions": [
+        "On P2’s turn, let Scenario Bear attack you.",
+        "Cast Judgment of Alexander. Your commander is Scenario Chief, a 3/3.",
+        "Don’t block."
+      ],
+      "expectedOutcome": "You stay at 40 life, and Scenario Bear dies.",
+      "turn": {
+        "player": "P2",
+        "number": 5
+      },
+      "continue": {
+        "throughCombat": true,
+        "toPostcombatMain": true
+      },
+      "commanders": {
+        "P1": ["Scenario Chief"]
+      },
+      "seats": {
+        "P1": {
+          "hand": ["Judgment of Alexander"],
+          "battlefield": ["Scenario Chief", "Plains", "Plains", "Plains"]
+        },
+        "P2": {
+          "battlefield": ["Scenario Bear"]
+        }
+      },
+      "script": [
+        {
+          "player": "P2",
+          "choose": "Declare attackers",
+          "targets": ["P1"]
+        },
+        {
+          "player": "P1",
+          "choose": "/^Cast Judgment of Alexander/"
+        },
+        {
+          "player": "P1",
+          "choose": "Declare blockers",
+          "targets": ["__no_block__"]
+        }
+      ],
+      "expect": [
+        {
+          "life": {
+            "player": "P1",
+            "equals": 40
+          }
+        },
+        {
+          "zone": {
+            "player": "P2",
+            "zone": "graveyard",
+            "has": ["Scenario Bear"]
+          }
+        }
+      ]
+    }
+  ]
+}

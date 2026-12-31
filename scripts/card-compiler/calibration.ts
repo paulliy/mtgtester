@@ -100,6 +100,16 @@ const CAMPAIGN_WRONG: { slug: string; trial: string; origin: string }[] = [
     origin:
       'PR #72 review: sacrifices one land, then another, where the card sacrifices two at once',
   },
+  {
+    slug: 'gahiji-honored-one',
+    trial: 'docs/reviews/card-compiler-trial-chunk-016',
+    origin: 'review: attackers sent at a planeswalker get no bonus',
+  },
+  {
+    slug: 'bounty-of-the-luxa',
+    trial: 'docs/reviews/card-compiler-trial-chunk-016',
+    origin: 'review: branches on having counters, not on counters removed',
+  },
 ];
 
 /** Trial 02: the ten checked patches audited by hand, all correct. */
@@ -217,6 +227,13 @@ const CAMPAIGN_AUDITED: { slug: string; trial: string }[] = [
     { slug: 'crawling-sensation', chunk: '003' },
     { slug: 'szarel-genesis-shepherd', chunk: '006' },
     { slug: 'su-chi-cave-guard', chunk: '012' },
+    // Read against their printed text on 2026-12-31, to refill the set. The review turned the last
+    // two down for how the engine runs them, not for what they say.
+    { slug: 'gogo-mysterious-mime', chunk: '003' },
+    { slug: 'mercurial-spelldancer', chunk: '007' },
+    { slug: 'overabundance', chunk: '012' },
+    { slug: 'dwalin-weaponmaster', chunk: '012' },
+    { slug: 'trenzalore-clocktower', chunk: '005' },
   ].map(({ slug, chunk }) => ({
     slug,
     trial: `docs/reviews/card-compiler-trial-chunk-${chunk}`,

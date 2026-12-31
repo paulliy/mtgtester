@@ -425,15 +425,29 @@ export function* resolveTriggerFeat(
       const chosen = yield* pickAnyNumber(
         ctx,
         player.id,
-        (taken: readonly EnginePermanent[]) => candidates.filter((one) => !taken.includes(one)),
+        (taken: readonly EnginePermanent[]) =>
+          candidates.filter(
+            (one) =>
+              taken.filter((other) => other === one).length <
+              (effect.perCounter === true ? (one.counters[counter] ?? 0) : 1),
+          ),
         {
-          prompt: `${source.name}: remove a ${counter} counter from any number of permanents`,
+          prompt:
+            effect.perCounter === true
+              ? `${source.name}: remove any number of ${counter} counters`
+              : `${source.name}: remove a ${counter} counter from any number of permanents`,
           type: 'pickPermanent',
           verb: 'Remove a counter',
           done: 'Remove no more',
         },
       );
-      for (const permanent of chosen) removeSomeCounters(ctx, permanent, counter, 1);
+      for (const permanent of new Set(chosen))
+        removeSomeCounters(
+          ctx,
+          permanent,
+          counter,
+          chosen.filter((other) => other === permanent).length,
+        );
       if (chosen.length > 0) yield* tools.run(effect.then, { x: chosen.length });
       return;
     }

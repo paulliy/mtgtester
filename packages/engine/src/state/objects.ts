@@ -512,6 +512,9 @@ function reincarnate(ctx: GameContext, obj: EngineObject, zone: Zone): EngineCar
     ...(castFromStack && (obj as EngineCardObject).announcedX !== undefined
       ? { announcedX: (obj as EngineCardObject).announcedX }
       : {}),
+    ...(castFromStack && (obj as EngineCardObject).convokedByIds !== undefined
+      ? { convokedByIds: (obj as EngineCardObject).convokedByIds }
+      : {}),
     ...(castFromStack && (obj as EngineCardObject).optionalCostCounts !== undefined
       ? { optionalCostCounts: { ...(obj as EngineCardObject).optionalCostCounts } }
       : {}),
@@ -957,6 +960,9 @@ function enteringCastState(obj: EngineObject): SourceCastState {
     ...(obj.evoked === true ? { evoked: true } : {}),
     ...(obj.impended === true ? { impended: true as const } : {}),
     convoked: card.creaturesConvokedToCast ?? 0,
+    ...(card.convokedByIds === undefined || card.convokedByIds.length === 0
+      ? {}
+      : { convokedByIds: [...card.convokedByIds] }),
   };
 }
 
@@ -1151,7 +1157,14 @@ export function makePermanent(
       : {}),
   };
   if (transformed) showFace(entered, printed);
+  // Entering with a counter is having it put on (CR 122.6).
+  if (Object.values(counters).some((count) => count > 0)) noteCounterPut(ctx, entered.id);
   return entered;
+}
+
+/** "If a counter was put on ~ this turn" (Wakka, Devoted Guardian). */
+export function noteCounterPut(ctx: GameContext, id: ObjectId): void {
+  ((ctx.state.turnHistory ??= {}).countersPutOn ??= {})[id] = true;
 }
 
 /** Every attacker a creature is blocking: one, or more when it can block additional creatures. */
@@ -1537,9 +1550,11 @@ export function endCopiesUntilNextTurn(
 function typesReplacedBy(
   base: CardDefinition,
   types: readonly string[],
+  /** The only subtypes, when the effect names them. */
+  only?: readonly string[],
 ): Pick<CardDefinition, 'types' | 'subtypes' | 'typeLine'> {
   const kept = new Set(types.flatMap((type) => SUBTYPES_BY_CARD_TYPE[type] ?? []));
-  const subtypes = base.subtypes.filter((subtype) => kept.has(subtype));
+  const subtypes = only === undefined ? base.subtypes.filter((one) => kept.has(one)) : [...only];
   const front = [...base.supertypes, ...types].join(' ');
   return {
     types: [...types],
@@ -1578,7 +1593,7 @@ function withCopyExceptions(base: CardDefinition, opts: ApplyCopyOptions): CardD
     opts.vanishingIfNone !== undefined && (base.vanishing ?? 0) === 0 ? opts.vanishingIfNone : 0;
   return {
     ...base,
-    ...(opts.setTypes === undefined ? {} : typesReplacedBy(base, opts.setTypes)),
+    ...(opts.setTypes === undefined ? {} : typesReplacedBy(base, opts.setTypes, opts.setSubtypes)),
     staticEffects: [
       ...copiedStatics,
       ...(opts.addStaticEffects ?? []),
@@ -4713,11 +4728,14 @@ export function* discardCard(
   );
   const discardingPlayer = playerById(ctx, playerId);
   discardingPlayer.discardedCardsThisTurn = (discardingPlayer.discardedCardsThisTurn ?? 0) + 1;
+  const cycledBefore = discardingPlayer.cycledThisTurn ?? [];
+  if (cause === 'cyclingCost') discardingPlayer.cycledThisTurn = [...cycledBefore, card.cardId];
   for (const source of ctx.state.battlefield) {
     for (const ability of triggersOf(ctx, source)) {
       const spec = ability.trigger;
       if (spec?.when !== 'discardsCard') continue;
       if (spec.cycled === true && cause !== 'cyclingCost') continue;
+      if (spec.hasMadness === true && (hidden || madnessCostsOf(ctx, card).length === 0)) continue;
       if (spec.player === 'you' && playerId !== source.controllerId) continue;
       if (spec.player === 'opponent' && playerId === source.controllerId) continue;
       const from: SelectorSource = {
@@ -4744,6 +4762,11 @@ export function* discardCard(
       if (
         spec.condition !== undefined &&
         !evaluateCondition(ctx, spec.condition, { ...from, eventPlayerId: playerId })
+      )
+        continue;
+      if (
+        spec.firstCycleThisTurn === true &&
+        cycledBefore.some((cardId) => cardId !== source.cardId)
       )
         continue;
       if (spec.aggregate === true && coalesceTrigger(ctx, source, ability, 1, playerId)) continue;
@@ -5246,6 +5269,18 @@ function queueCardZoneTriggers(
                 )
                   ? { eventGroupIds: cardIds }
                   : {}),
+                // "The greatest mana value among those cards" (Amzu), wherever they went.
+                ...(when === 'leavesGraveyard' &&
+                spec.aggregate === true &&
+                ability.effects.some((effect) => effect.op === 'putCountersOnCreatedTokens')
+                  ? {
+                      x: Math.max(
+                        ...firing.map(
+                          (card) => cardZoneCandidate(ctx, card, card.ownerId).manaValue ?? 0,
+                        ),
+                      ),
+                    }
+                  : {}),
               },
               ...(joins ? { instructionNum: ctx.state.instructionNum ?? 0 } : {}),
             });
@@ -5740,6 +5775,12 @@ function queueObjectEventTriggers(
             ...(when === 'enters' && spec.subject.kind === 'self' && source.announcedX !== undefined
               ? { x: source.announcedX }
               : {}),
+            // The creatures that convoked it, on the same terms (Knight-Errant of Eos).
+            ...(when === 'enters' &&
+            spec.subject.kind === 'self' &&
+            source.convokedByIds !== undefined
+              ? { convokedByIds: [...source.convokedByIds] }
+              : {}),
           };
           ctx.state.pendingTriggers.push({
             controllerId: source.controllerId,
@@ -6223,6 +6264,7 @@ function queueSpellWatcherTriggers(
           )
         )
           continue;
+        let onlyTarget: EnginePermanent | undefined;
         if (spec.targetFilter !== undefined) {
           // Every announced target, "up to N" slots included (CR 601.2c).
           const announced = [...spell.targets, ...Object.values(spell.countTargets ?? {}).flat()];
@@ -6238,6 +6280,9 @@ function queueSpellWatcherTriggers(
           if (!hasMatchingTarget) continue;
           // Several instances of "target" may all name that one permanent, but nothing else.
           if (spec.onlyTarget === true && new Set(announced.filter(Boolean)).size !== 1) continue;
+          // "A copy of that artifact or creature" (Vesuvan Duplimancy).
+          if (spec.onlyTarget === true)
+            onlyTarget = ctx.state.battlefield.find((perm) => announced.includes(perm.id));
         }
         const { manaSpent } = spell.triggerScope ?? {};
         if (
@@ -6262,6 +6307,7 @@ function queueSpellWatcherTriggers(
             sourceOracleId: source.oracleId,
             sourceName: source.name,
             ability: bindCastSpell(ctx, ability, spell),
+            ...(onlyTarget === undefined ? {} : { triggerObjectCardId: onlyTarget.cardId }),
             scope: {
               spellManaValue: manaValue,
               spellColorCount: candidate.colors.length,
@@ -6269,6 +6315,7 @@ function queueSpellWatcherTriggers(
               spellPower: candidate.power ?? 0,
               eventPlayerId: spell.controllerId,
               ...(spec.filter?.kind === 'hasXInCost' ? { x: spell.announcedX ?? 0 } : {}),
+              ...(onlyTarget === undefined ? {} : { eventObjectId: onlyTarget.id }),
               ...(spell.triggerScope?.manaSpent !== undefined
                 ? { manaSpent: spell.triggerScope.manaSpent }
                 : {}),
@@ -6308,6 +6355,7 @@ export function queueCastTriggers(ctx: GameContext, spell: EngineStackObject): v
     if (prepared !== undefined) delete prepared.prepared;
   }
   caster.spellsCastThisTurn += 1;
+  if (spell.warped === true) (ctx.state.turnHistory ??= {}).voidHappened = true;
   // "The next spell you cast this turn can't be countered" (Mistrise Village) is this one.
   if (ctx.state.nextSpellUncounterable?.[caster.id] === ctx.state.turnNumber) {
     delete ctx.state.nextSpellUncounterable[caster.id];
@@ -6325,6 +6373,12 @@ export function queueCastTriggers(ctx: GameContext, spell: EngineStackObject): v
   );
   if (matching.length > 0) {
     spell.cantBeCountered = true;
+    for (const { withCounter } of matching)
+      if (withCounter !== undefined)
+        spell.entersWithCounters = {
+          ...spell.entersWithCounters,
+          [withCounter]: (spell.entersWithCounters?.[withCounter] ?? 0) + 1,
+        };
     ctx.state.nextMatchingSpellUncounterable = waiting.filter((entry) => !matching.includes(entry));
   }
   // "The next spell you cast this turn has convoke" is this one, whether or not it was used.
@@ -6690,7 +6744,14 @@ function bindCastSpell(ctx: GameContext, unbound: Ability, spell: EngineStackObj
               : effect,
           ),
         }
-      : triggering;
+      : triggering.effects.some(({ op }) => op === 'suspendCastSpell')
+        ? {
+            ...triggering,
+            effects: triggering.effects.map((effect) =>
+              effect.op === 'suspendCastSpell' ? { ...effect, stackObjectId: spell.id } : effect,
+            ),
+          }
+        : triggering;
   // "They may pay {2}. If they don't, you may copy that spell" (Wandering Archaic) and "you may
   // pay {3}. If you do, copy that spell" (Mirari) nest the copy.
   const copies = (effect: Effect): boolean =>
@@ -7103,7 +7164,7 @@ function gameReadsTurnHistoryRecords(ctx: GameContext): boolean {
   for (const def of ctx.defs.values()) {
     let readsHere = READS_TURN_HISTORY.get(def);
     if (readsHere === undefined) {
-      readsHere = JSON.stringify(def).includes('"turnHistoryCount"');
+      readsHere = /"(?:turnHistoryCount|attackedWith)"/.test(JSON.stringify(def));
       READS_TURN_HISTORY.set(def, readsHere);
     }
     if (readsHere) {
@@ -7115,9 +7176,26 @@ function gameReadsTurnHistoryRecords(ctx: GameContext): boolean {
   return reads;
 }
 
+/** "During any turn you attacked with a Rogue": the attackers, as they were declared. */
+export function recordAttackedHistory(
+  ctx: GameContext,
+  attackers: readonly EnginePermanent[],
+): void {
+  if (!gameReadsTurnHistoryRecords(ctx)) return;
+  ((ctx.state.turnHistory ??= {}).attacked ??= []).push(
+    ...attackers.map((perm) => captureObjectFacts(ctx, perm).candidate),
+  );
+}
+
 /** Revolt: "if a permanent left the battlefield under your control this turn". */
 function recordLeftBattlefield(ctx: GameContext, perm: EnginePermanent): void {
   ((ctx.state.turnHistory ??= {}).permanentLeftBattlefield ??= {})[perm.controllerId] = true;
+  // Void: as it last existed on the battlefield (CR 603.10a).
+  if (
+    ctx.state.turnHistory.voidHappened !== true &&
+    !computeCharacteristics(ctx, perm).types.includes('Land')
+  )
+    ctx.state.turnHistory.voidHappened = true;
 }
 
 /**
@@ -7700,7 +7778,8 @@ export function queuePlayerTriggersForEvent(
     | 'playsLand'
     | 'expends'
     | 'rollsDice'
-    | 'fullyUnlocksRoom',
+    | 'fullyUnlocksRoom'
+    | 'votingFinished',
   playerId: PlayerId,
   amount?: number,
   /** `playerDealtDamage`: who controls the source that dealt the damage; it is the event player. */
@@ -7716,6 +7795,8 @@ export function queuePlayerTriggersForEvent(
     land?: { permanent: EnginePermanent; from: Zone };
     /** `expends`: the player's total mana spent this turn before and after this payment. */
     expended?: { before: number; after: number };
+    /** `rollsDice`: what each die that counts shows, before any modifier (CR 706.2). */
+    naturals?: readonly number[];
   } = {},
 ): void {
   assertTriggerEventFamily(when, 'player');
@@ -7769,6 +7850,12 @@ export function queuePlayerTriggersForEvent(
       (facts.expended === undefined ||
         facts.expended.before >= spec.threshold ||
         facts.expended.after < spec.threshold)
+    )
+      return null;
+    if (
+      spec.when === 'rollsDice' &&
+      spec.natural !== undefined &&
+      facts.naturals?.includes(spec.natural) !== true
     )
       return null;
     if (spec.when === 'playsLand') {

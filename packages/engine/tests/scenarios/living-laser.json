@@ -1,0 +1,68 @@
+{
+  "schemaVersion": 1,
+  "card": "Living Laser",
+  "supportCards": [
+    {
+      "name": "Scenario Purge",
+      "typeLine": "Sorcery",
+      "manaCost": "{1}",
+      "oracleText": "Discard two cards."
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "living-laser-a-copy-for-each-discard",
+      "title": "Living Laser: two cards discarded",
+      "clauses": [2],
+      "instructions": ["Discard two cards, then attack P2 with Living Laser."],
+      "expectedOutcome": "Two token copies attack too, so P2 loses 12 life.",
+      "continue": {
+        "throughCombat": true
+      },
+      "seats": {
+        "P1": {
+          "hand": ["Scenario Purge", "Island", "Swamp"],
+          "battlefield": ["Living Laser", "Mountain"]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/^Cast Scenario Purge/"
+        },
+        {
+          "player": "P1",
+          "choose": "Discard Island"
+        },
+        {
+          "player": "P1",
+          "choose": "Declare attackers",
+          "targets": ["P2"]
+        },
+        {
+          "player": "P1",
+          "choose": "/P2/"
+        },
+        {
+          "player": "P1",
+          "choose": "/P2/"
+        }
+      ],
+      "expect": [
+        {
+          "life": {
+            "player": "P2",
+            "equals": 28
+          }
+        },
+        {
+          "zone": {
+            "player": "P1",
+            "zone": "battlefield",
+            "has": ["Living Laser", "Living Laser", "Living Laser"]
+          }
+        }
+      ]
+    }
+  ]
+}

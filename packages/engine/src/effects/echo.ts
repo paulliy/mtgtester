@@ -47,6 +47,10 @@ export function* cardToCopy(
   }
   let card: EngineCardObject | null | undefined;
   if (effect.from === 'target') {
+    // "Choose up to one target creature card exiled this way" (Espers to Magicite) stays in exile.
+    const exiled = ctx.state.exile.find((entry) => entry.id === chosen.target);
+    if (exiled !== undefined)
+      return cardCostObject(exiled, cardZoneCandidate(ctx, exiled, exiled.ownerId));
     card = chosen.target === undefined ? null : findCardInAnyGraveyard(ctx, chosen.target);
   } else {
     const zone = effect.from === 'hand' ? player.hand : player.graveyard;

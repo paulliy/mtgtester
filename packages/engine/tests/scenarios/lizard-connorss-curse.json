@@ -1,0 +1,57 @@
+{
+  "schemaVersion": 1,
+  "card": "Lizard, Connors's Curse",
+  "supportCards": [
+    {
+      "name": "Scenario Drake",
+      "typeLine": "Creature — Drake",
+      "manaCost": "{1}",
+      "oracleText": "Flying",
+      "power": "2",
+      "toughness": "2"
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "lizard-spreads-the-curse",
+      "title": "Lizard, Connors’s Curse: lizard formula",
+      "clauses": [2],
+      "instructions": ["Cast Lizard. Target Scenario Drake."],
+      "expectedOutcome": "Scenario Drake is a 4/4 Lizard without flying.",
+      "seats": {
+        "P1": {
+          "hand": ["Lizard, Connors's Curse"],
+          "battlefield": ["Forest", "Forest", "Forest", "Forest"]
+        },
+        "P2": {
+          "battlefield": ["Scenario Drake"]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/^Cast Lizard/"
+        },
+        {
+          "player": "P1",
+          "choose": "/^Target Scenario Drake/"
+        }
+      ],
+      "expect": [
+        {
+          "stats": {
+            "card": "Scenario Drake",
+            "power": 4,
+            "toughness": 4
+          }
+        },
+        {
+          "keywords": {
+            "card": "Scenario Drake",
+            "lacks": ["flying"]
+          }
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,63 @@
+{
+  "schemaVersion": 1,
+  "card": "Sidequest: Catch a Fish // Cooking Campsite",
+  "supportCards": [
+    {
+      "name": "Scenario Ogre",
+      "typeLine": "Creature — Ogre",
+      "manaCost": "{3}",
+      "power": "4",
+      "toughness": "4"
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "sidequest-catch-a-fish-a-catch",
+      "title": "Sidequest: Catch a Fish // Cooking Campsite: a creature on top",
+      "clauses": [1],
+      "instructions": ["Take Scenario Ogre from the top of your library in your upkeep."],
+      "expectedOutcome": "P1 has a Food, and the Sidequest becomes Cooking Campsite.",
+      "turn": {
+        "player": "P4"
+      },
+      "continue": {
+        "throughPrecombatMains": 1
+      },
+      "seats": {
+        "P1": {
+          "libraryTop": ["Scenario Ogre"],
+          "battlefield": ["Sidequest: Catch a Fish // Cooking Campsite"]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/^Put Scenario Ogre/"
+        }
+      ],
+      "expect": [
+        {
+          "zone": {
+            "player": "P1",
+            "zone": "hand",
+            "has": ["Scenario Ogre"]
+          }
+        },
+        {
+          "zone": {
+            "player": "P1",
+            "zone": "battlefield",
+            "has": ["Food"]
+          }
+        },
+        {
+          "zone": {
+            "player": "P1",
+            "zone": "battlefield",
+            "has": ["Cooking Campsite"]
+          }
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,61 @@
+{
+  "schemaVersion": 1,
+  "card": "Avengers Assemble!",
+  "supportCards": [
+    {
+      "name": "Scenario Paragon",
+      "typeLine": "Creature — Human Hero",
+      "manaCost": "{1}",
+      "power": "2",
+      "toughness": "2"
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "avengers-assemble-a-hero-entered",
+      "title": "Avengers Assemble!: a Hero entered this turn",
+      "clauses": [3],
+      "instructions": ["Cast Avengers Assemble! and Scenario Paragon, then move to the end step."],
+      "expectedOutcome": "P1 draws Island and Scenario Paragon is 4/4.",
+      "continue": {
+        "throughCombat": true,
+        "toPostcombatMain": true,
+        "toEndStep": true
+      },
+      "seats": {
+        "P1": {
+          "hand": ["Avengers Assemble!", "Scenario Paragon"],
+          "battlefield": ["Mountain", "Mountain", "Mountain", "Mountain", "Plains", "Mountain"],
+          "libraryTop": ["Island"]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/^Cast Scenario Paragon/"
+        },
+        {
+          "player": "P1",
+          "choose": "/^Cast Avengers Assemble!/"
+        }
+      ],
+      "expect": [
+        {
+          "zone": {
+            "player": "P1",
+            "zone": "hand",
+            "has": ["Island"]
+          }
+        },
+        {
+          "stats": {
+            "card": "Scenario Paragon",
+            "power": 4,
+            "toughness": 4,
+            "player": "P1"
+          }
+        }
+      ]
+    }
+  ]
+}

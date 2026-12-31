@@ -21,7 +21,7 @@ import type {
   ManaSpendTrigger,
   ManaAbilitySpec,
 } from '../cards/ability';
-import { emptyPool, selectEntriesToSpend, summarize } from './pool';
+import { emptyPool, selectEntriesToSpend, selectSparing, summarize } from './pool';
 
 export { emptyPool } from './pool';
 
@@ -322,6 +322,11 @@ export interface ManaSource {
    * second pass. Absent for the overwhelming majority of sources, which are free to activate.
    */
   manaCost?: ParsedManaCost;
+  /**
+   * In a plan: the mana that pays `manaCost`, where the usual choice would spend a color the
+   * payment still needs (`orderForActivation`).
+   */
+  spends?: ReadonlyArray<Color | 'C'>;
   /**
    * CR 106.6 restriction carried by the mana this source produces — "spend this mana only to
    * cast a Dragon creature spell" (Haven of the Spirit Dragon). The solver drops the whole
@@ -1002,7 +1007,69 @@ function solveWithCostly(
   // Last, sources that only change what color is needed: "{1}, {T}: Add one mana of any color"
   // makes no more mana than it spends, so the passes above decline it, yet a Forest and that land
   // do pay {W}. Asked only when nothing else pays, so no other payment's tap choices change.
-  return reordered ?? solveFrom(cost, entries, costlyFirst, covers, executionCost, true);
+  const generic =
+    reordered ?? solveFrom(cost, entries, costlyFirst, covers, executionCost, 'generic');
+  const costly = costlyFirst.filter((s) => s.manaCost !== undefined);
+  if (generic !== null || costly.length === 0) return generic;
+  if (entries.length === 0 && !costly.some((s) => specificPips(s.manaCost) > 0)) return null;
+  // Two kinds of payment are left. An ability paid with colored mana ("{B}, Pay 1 life: Add one
+  // mana of any color") trades one color for another and leaves no more of the need generic. And
+  // floating mana can pay for an activation, which the passes above never try: they spend it on
+  // `cost` alone. Here each floating mana is a free source, taken out of the plan again below.
+  const floating = entries.map((entry, index): ManaSource => ({
+    cardId: `${FLOATING}${index}`,
+    units: [[entry.symbol]],
+    costs: [],
+    ...(entry.snow === true ? { snow: true } : {}),
+    ...(entry.creature === true ? { creature: true } : {}),
+  }));
+  const free = [...floating, ...costlyFirst.filter((s) => s.manaCost === undefined)];
+  const abilities = new Map<string, ManaSource[]>();
+  for (const source of costly) {
+    const ability = JSON.stringify({ ...source, activation: undefined });
+    abilities.set(ability, [...(abilities.get(ability) ?? []), source]);
+  }
+  // A source can pay for the activation of one listed before it, never of one listed after it. So
+  // the other order is tried too: {1} into {R}, then "{R}, {T}: Add {G}{B}". A chain that needs one
+  // ability both before and after another is not found, and the payment is declared impossible.
+  const orders = [[...costly, ...free]];
+  if (abilities.size > 1) orders.push([...[...abilities.values()].reverse().flat(), ...free]);
+  // Trading may cost life, so the fewest activations that pay are used. Each pip that needs a
+  // particular mana starts at most one chain of trades, which never gains by using a repeating
+  // ability twice; an ability used once may also be there for the mana it adds.
+  const most = Math.min(
+    costly.length,
+    specificPips(cost) * abilities.size + costly.filter((s) => s.activation === undefined).length,
+  );
+  for (let trades = 1; trades <= most; trades++) {
+    for (const order of orders) {
+      const plan = solveFrom(cost, [], order, covers, executionCost, trades);
+      if (plan !== null) return withoutFloating(plan);
+    }
+  }
+  return null;
+}
+
+/** The card id of a floating mana that stands in for a source (`solveWithCostly`). */
+const FLOATING = 'floating-mana-';
+
+/** `plan` with its floating mana counted as paid from the pool, not as sources. */
+function withoutFloating(plan: PaymentPlan): PaymentPlan {
+  const floats = (made: { cardId: string }): boolean => made.cardId.startsWith(FLOATING);
+  const fromPool = { ...plan.fromPool };
+  for (const made of plan.produced.filter(floats)) fromPool[made.symbol] += 1;
+  return {
+    ...plan,
+    tapSources: plan.tapSources.filter((source) => !floats(source)),
+    tapCardIds: plan.tapCardIds.filter((cardId) => !floats({ cardId })),
+    produced: plan.produced.filter((made) => !floats(made)),
+    fromPool,
+  };
+}
+
+/** The pips only some mana can pay: colored, hybrid and {C}. */
+function specificPips(cost: ParsedManaCost | undefined): number {
+  return cost === undefined ? 0 : totalPips(cost) - cost.generic;
 }
 
 /**
@@ -1089,15 +1156,25 @@ function orderForActivation(
       .sort((a, b) => (a.sacrifices?.length ?? 0) - (b.sacrifices?.length ?? 0));
     for (const source of candidates) {
       if (removed.has(source.cardId)) continue;
-      const spent =
-        source.manaCost === undefined
-          ? []
-          : selectEntriesToSpend(
-              available.filter((entry) => entry.convoked !== true),
-              source.manaCost,
-            );
-      if (spent === null) continue;
       const rest = remaining.filter((s) => s !== source);
+      const payable = available.filter((entry) => entry.convoked !== true);
+      const usual =
+        source.manaCost === undefined ? [] : selectEntriesToSpend(payable, source.manaCost);
+      if (usual === null) continue;
+      const symbolsOf = (entries: readonly ManaEntry[]): Array<Color | 'C'> =>
+        entries.map((entry) => entry.symbol).sort();
+      const sparing =
+        source.manaCost === undefined || source.manaCost.generic === 0
+          ? null
+          : selectSparing(payable, source.manaCost, [
+              cost,
+              ...rest.flatMap((s) => (s.manaCost === undefined ? [] : [s.manaCost])),
+            ]);
+      const ways: Array<{ spent: readonly ManaEntry[]; activated: ManaSource }> = [
+        { spent: usual, activated: source },
+      ];
+      if (sparing !== null && symbolsOf(sparing).join() !== symbolsOf(usual).join())
+        ways.push({ spent: sparing, activated: { ...source, spends: symbolsOf(sparing) } });
       const afterSelf = new Set(removed);
       if (source.costs.some((c) => c.kind === 'sacrificeSelf' || c.kind === 'exileSelf'))
         afterSelf.add(source.cardId);
@@ -1107,10 +1184,12 @@ function orderForActivation(
         tappedNow: ReadonlySet<string>,
       ): boolean => {
         if (index === (source.taps?.length ?? 0)) {
-          order.push(source);
-          const next = available.filter((e) => !spent.includes(e));
-          if (search([...next, ...producedBy(source)], rest, gone, tappedNow)) return true;
-          order.pop();
+          for (const { spent, activated } of ways) {
+            order.push(activated);
+            const next = available.filter((e) => !spent.includes(e));
+            if (search([...next, ...producedBy(source)], rest, gone, tappedNow)) return true;
+            order.pop();
+          }
           return false;
         }
         for (const id of source.taps![index]!) {
@@ -1209,8 +1288,12 @@ function solveFrom(
   allSources: readonly ManaSource[],
   covers: LifeCheck,
   executionCost: ParsedManaCost = cost,
-  /** Also use a source that spends as much mana as it makes, to turn generic mana into a color. */
-  fixingColors = false,
+  /**
+   * Also use a source that spends as much mana as it makes: with 'generic', to turn generic mana
+   * into a color; with a number, to turn any mana into another, activating at most that many
+   * sources that cost mana.
+   */
+  fixing?: 'generic' | number,
 ): PaymentPlan | null {
   const usableSources = withoutEquivalentAlternatives(allSources, executionCost);
   // Work on a mutable remaining-cost copy. Strategy: satisfy colored + {C} pips first
@@ -1331,9 +1414,10 @@ function solveFrom(
   const sharedIds = new Set(
     usableSources.map((s) => s.cardId).filter((id, i, ids) => ids.indexOf(id) !== i),
   );
-  const hasResources = usableSources.some(
-    (s) => s.resources !== undefined || s.sacrifices !== undefined,
-  );
+  // A sacrifice can take any chosen source's permanent, so there every chosen source counts. Life,
+  // energy and counters are spent only by the sources that ask for them: counting the lands too
+  // made every set of twelve lands a state of its own.
+  const hasSacrifices = usableSources.some((s) => s.sacrifices !== undefined);
   // Tap costs on mana sources (Springleaf Drum) make a plan's success depend on which tap-cost
   // sources it uses and on which of their candidates it already taps for mana. Candidates that the
   // same groups can tap are interchangeable ("an untapped creature you control"; the Elves among
@@ -1408,6 +1492,15 @@ function solveFrom(
     // Thirds do not add up exactly (Heritage Druid makes one mana for each Elf, as 3 / 3).
     return [...left, ...groups.values()].reduce((sum, units) => sum + units, 1e-6);
   };
+  // The next activation of the ability listed just before it, alike in everything but its number.
+  // "{B}, Pay 1 life: Add one mana of any color" is listed once for each life point, and trying
+  // every set of 28 of them against an unpayable commander took five seconds (random deck 5204).
+  const repeatsPrevious = usableSources.map((s, i) => {
+    const before = usableSources[i - 1];
+    if (before === undefined || (s.activation ?? 0) === 0) return false;
+    if (before.cardId !== s.cardId || before.activation !== s.activation! - 1) return false;
+    return JSON.stringify({ ...before, activation: s.activation }) === JSON.stringify(s);
+  });
   const failed = new Set<string>();
   const convokePaymentKey = (): string =>
     executionCost.spendAsAnyColor === true
@@ -1429,8 +1522,8 @@ function solveFrom(
           .join(',')
       : '';
   const stateKey = (srcIdx: number, need2: ParsedManaCost): string =>
-    `${srcIdx}|${needKey(need2)}|${chosen
-      .filter((s) => hasResources || sharedIds.has(s.cardId))
+    `${srcIdx}|${needKey(need2)}|${typeof fixing === 'number' ? costlyChosen() : ''}|${chosen
+      .filter((s) => hasSacrifices || s.resources !== undefined || sharedIds.has(s.cardId))
       .map((s) => `${usableSources.indexOf(s)}`)
       .join(',')}${tapKey()}${convokePaymentKey()}`;
 
@@ -1450,6 +1543,19 @@ function solveFrom(
         s.taps === undefined &&
         s.convoke !== true,
     );
+
+  const costlyChosen = (): number => chosen.filter((s) => s.manaCost !== undefined).length;
+  /** Is a source that breaks even worth using: does the need it leaves have a use for it? */
+  const tradesPips = (before: ParsedManaCost, after: ParsedManaCost): boolean => {
+    if (fixing === undefined) return false;
+    if (fixing === 'generic') return after.generic > before.generic;
+    // Turning generic need into a particular mana never helps, so some particular pip must go.
+    return (
+      ALL_COLORS.some((color) => after.colored[color] < before.colored[color]) ||
+      after.colorless < before.colorless ||
+      (after.hybrid ?? []).length < (before.hybrid ?? []).length
+    );
+  };
 
   const solve = (srcIdx: number, need2: ParsedManaCost): boolean => {
     if (totalPips(need2) === 0) {
@@ -1523,13 +1629,9 @@ function solveFrom(
 
     const src = usableSources[srcIdx] as ManaSource;
     // Activations of one repeating ability are the same, so the second is tried only after the first.
-    if (
-      repeatsByTapping[srcIdx] &&
-      (src.activation ?? 0) > 0 &&
-      usableSources[srcIdx - 1]?.cardId === src.cardId &&
-      usableSources[srcIdx - 1]?.activation === src.activation! - 1 &&
-      !chosen.some((s) => s.cardId === src.cardId && s.activation === src.activation! - 1)
-    )
+    if (repeatsPrevious[srcIdx] && !chosen.includes(usableSources[srcIdx - 1]!))
+      return solve(srcIdx + 1, need2);
+    if (typeof fixing === 'number' && src.manaCost !== undefined && costlyChosen() >= fixing)
       return solve(srcIdx + 1, need2);
     // Alternatives of one permanent share a cardId; it can only be tapped once.
     if (chosen.some((s) => s.cardId === src.cardId && s.activation === src.activation))
@@ -1547,10 +1649,14 @@ function solveFrom(
       forced?: Color | 'C',
     ): boolean => {
       if (unitIdx >= src.units.length) {
-        const gained = totalPips(need2) - totalPips(needNow);
+        // Its own activation cost is owed only now: mana it makes can't have paid for making it.
+        // Counting that as a payment gave plans no order could run, and a failed one hid the real
+        // payment behind the same remembered state.
+        const owed = src.manaCost === undefined ? needNow : addCosts(needNow, src.manaCost);
+        const gained = totalPips(need2) - totalPips(owed);
         if (gained < 0) return false;
-        if (gained === 0 && !(fixingColors && needNow.generic > need2.generic)) return false;
-        return solve(srcIdx + 1, needNow);
+        if (gained === 0 && !tradesPips(need2, owed)) return false;
+        return solve(srcIdx + 1, owed);
       }
       const unit = src.units[unitIdx] as ManaUnit;
       const candidates = forced === undefined ? unit : unit.filter((s) => s === forced);
@@ -1629,13 +1735,11 @@ function solveFrom(
     }
     // A source that costs mana to activate adds its own cost to what still has to be found:
     // the payment as a whole must cover `cost` PLUS every activation cost it pays along the
-    // way. `assignUnits`'s terminal test still compares against the un-augmented `need2`, so
+    // way. `assignUnits`'s terminal test compares the two totals, so
     // a source that does not net-reduce the need is pruned — a Cabal Coffers with one Swamp
-    // costs {2} to make {B} and is correctly declined. Under `fixingColors`, one that breaks
-    // even stays if it leaves more of the need generic.
-    if (assignUnits(0, src.manaCost === undefined ? need2 : addCosts(need2, src.manaCost))) {
-      return true;
-    }
+    // costs {2} to make {B} and is correctly declined. Under `fixing`, one that breaks
+    // even stays if it is a useful trade (`tradesPips`).
+    if (assignUnits(0, need2)) return true;
     chosen.pop();
 
     // Option B: skip this source.
