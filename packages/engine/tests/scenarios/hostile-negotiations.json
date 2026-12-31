@@ -90,6 +90,9 @@
         }
       ],
       "expect": [
+        { "event": { "type": "zoneChange", "payload": "Face-down permanent", "count": 6 } },
+        { "event": { "type": "revealCard", "payload": "Scenario Bear", "count": 1 } },
+        { "event": { "type": "revealCard", "payload": "Scenario Colossus", "count": 0 } },
         {
           "zone": {
             "player": "P1",
