@@ -8625,6 +8625,7 @@ export function coverageFlows(h: Helpers): Record<string, Flow> {
       await confirmButton(page).click();
       await expect(question.first()).toBeVisible({ timeout: 30_000 });
       await permanent(page, 'P1', 'Scenario Druid').and(actionable(page)).first().click();
+      await confirmButton(page).click();
       await passStackUntil(page, permanent(page, 'P1', 'Scenario Bear'));
       expect(await tappedCopies(page, 'P1', 'Scenario Druid')).toBe(1);
       expect(await tappedCopies(page, 'P1', 'Seton, Krosan Protector')).toBe(1);
