@@ -207,6 +207,8 @@ export type RuleStatic =
       amount: number;
       filter?: Selector;
       opponentsOnly?: true;
+      /** "Spells they cast this turn" (Academy Loremaster): only its controller's own. */
+      yoursOnly?: true;
       exceptCastersTurn?: true;
     }
   /**

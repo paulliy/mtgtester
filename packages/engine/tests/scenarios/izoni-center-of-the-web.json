@@ -1,0 +1,82 @@
+{
+  "schemaVersion": 1,
+  "card": "Izoni, Center of the Web",
+  "supportCards": [
+    {
+      "name": "Scenario Ogre",
+      "typeLine": "Creature — Ogre",
+      "manaCost": "{3}",
+      "power": "4",
+      "toughness": "4"
+    },
+    {
+      "name": "Scenario Bear",
+      "typeLine": "Creature — Bear",
+      "manaCost": "{1}",
+      "power": "2",
+      "toughness": "2"
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "izoni-center-of-the-web-evidence-for-spiders",
+      "title": "Izoni, Center of the Web: evidence 4",
+      "clauses": [2],
+      "instructions": ["Attack P2 and collect evidence with Scenario Ogre and Scenario Bear."],
+      "expectedOutcome": "P1 creates two 2/1 Spiders.",
+      "continue": {
+        "throughCombat": true
+      },
+      "seats": {
+        "P1": {
+          "graveyard": ["Scenario Ogre", "Scenario Bear"],
+          "battlefield": ["Izoni, Center of the Web"]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "Declare attackers",
+          "targets": ["P2"]
+        },
+        {
+          "player": "P1",
+          "choose": "/^Collect evidence/"
+        },
+        {
+          "player": "P1",
+          "choose": "Exile Scenario Ogre"
+        }
+      ],
+      "expect": [
+        {
+          "zone": {
+            "player": "P1",
+            "zone": "battlefield",
+            "has": ["Spider", "Spider"]
+          }
+        },
+        {
+          "zone": {
+            "player": "P1",
+            "zone": "exile",
+            "has": ["Scenario Ogre"]
+          }
+        },
+        {
+          "zone": {
+            "player": "P1",
+            "zone": "exile",
+            "has": ["Scenario Bear"]
+          }
+        },
+        {
+          "life": {
+            "player": "P2",
+            "equals": 35
+          }
+        }
+      ]
+    }
+  ]
+}

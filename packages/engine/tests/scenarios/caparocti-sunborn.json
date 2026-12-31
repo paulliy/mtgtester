@@ -1,0 +1,82 @@
+{
+  "schemaVersion": 1,
+  "card": "Caparocti Sunborn",
+  "supportCards": [
+    {
+      "name": "Scenario Relic",
+      "typeLine": "Artifact",
+      "manaCost": "{3}",
+      "oracleText": "{T}: Add {C}."
+    },
+    {
+      "name": "Scenario Gem",
+      "typeLine": "Artifact",
+      "manaCost": "{1}",
+      "oracleText": "{T}: Add {C}."
+    },
+    {
+      "name": "Scenario Bear",
+      "typeLine": "Creature — Bear",
+      "manaCost": "{1}",
+      "power": "2",
+      "toughness": "2"
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "caparocti-sunborn-taps-two-discovers",
+      "title": "Caparocti Sunborn: two artifacts tapped",
+      "clauses": [1],
+      "instructions": [
+        "Attack P2, tap Scenario Relic and Scenario Gem, and discover Scenario Bear."
+      ],
+      "expectedOutcome": "Scenario Bear is cast for free.",
+      "continue": {
+        "throughCombat": true
+      },
+      "seats": {
+        "P1": {
+          "battlefield": ["Caparocti Sunborn", "Scenario Relic", "Scenario Gem"],
+          "libraryTop": ["Island", "Scenario Bear"]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "Declare attackers",
+          "targets": ["P2"]
+        },
+        {
+          "player": "P1",
+          "choose": "/Scenario Relic/"
+        },
+        {
+          "player": "P1",
+          "choose": "/^Cast Scenario Bear/"
+        }
+      ],
+      "expect": [
+        {
+          "zone": {
+            "player": "P1",
+            "zone": "battlefield",
+            "has": ["Scenario Bear"]
+          }
+        },
+        {
+          "tapped": {
+            "card": "Scenario Relic",
+            "player": "P1",
+            "equals": true
+          }
+        },
+        {
+          "life": {
+            "player": "P2",
+            "equals": 36
+          }
+        }
+      ]
+    }
+  ]
+}

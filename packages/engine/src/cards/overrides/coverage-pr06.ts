@@ -263,31 +263,6 @@ export function registerCoveragePr06Overrides(): void {
     },
   );
 
-  // Wall of Tears: defender is read by the interpreter. Each time it blocks a creature (it can
-  // block one) the trigger remembers that creature by object and creates a delayed trigger for the
-  // beginning of the end of combat step (CR 511.1, 603.7) that returns it to its owner's hand. The
-  // delayed trigger does not depend on the Wall: it fires even if the Wall left combat or the
-  // battlefield, and does nothing if the creature has left and returned as a new object (CR 400.7).
-  defineCard(
-    '5825d718-6a32-4f4c-9b56-1a50051cfe28',
-    'Wall of Tears',
-    [
-      "Whenever this creature blocks a creature, return that creature to its owner's hand at end of combat.",
-    ],
-    {
-      triggers: [
-        triggered(
-          { when: 'blocks', subject: { kind: 'self' } },
-          {
-            effects: [{ op: 'returnBlockedCreatureAtEndOfCombat' }],
-            description:
-              "Whenever this creature blocks a creature, return that creature to its owner's hand at end of combat",
-          },
-        ),
-      ],
-    },
-  );
-
   // Human Torch: at the beginning of combat on your turn, if you've cast a noncreature spell this
   // turn (an intervening-if, CR 603.4, checked as combat begins and as the ability resolves), it
   // gains flying, double strike and haste until end of turn. Whenever it attacks, you may pay

@@ -1,0 +1,66 @@
+{
+  "schemaVersion": 1,
+  "card": "Enlightened Confidant",
+  "supportCards": [
+    {
+      "name": "Scenario Salve",
+      "typeLine": "Sorcery",
+      "manaCost": "{1}",
+      "oracleText": "You gain 3 life."
+    },
+    {
+      "name": "Scenario Twin",
+      "typeLine": "Creature — Bear",
+      "manaCost": "{1}",
+      "power": "2",
+      "toughness": "2"
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "enlightened-confidant-surveils-into-hand",
+      "title": "Enlightened Confidant: a cheap card returns",
+      "clauses": [2],
+      "instructions": [
+        "Gain 3 life with Scenario Salve, then surveil Scenario Twin into your graveyard at your end step."
+      ],
+      "expectedOutcome": "Scenario Twin, mana value 1, goes to P1's hand.",
+      "continue": {
+        "throughCombat": true,
+        "toPostcombatMain": true,
+        "toEndStep": true
+      },
+      "seats": {
+        "P1": {
+          "hand": ["Scenario Salve"],
+          "battlefield": ["Enlightened Confidant", "Mountain"],
+          "libraryTop": ["Scenario Twin"]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/^Cast Scenario Salve/"
+        },
+        {
+          "player": "P1",
+          "choose": "Declare attackers",
+          "targets": ["__no_attack__"]
+        },
+        {
+          "player": "P1",
+          "choose": "/graveyard/"
+        }
+      ],
+      "expect": [
+        {
+          "zone": {
+            "player": "P1",
+            "zone": "hand",
+            "has": ["Scenario Twin"]
+          }
+        }
+      ]
+    }
+  ]
+}

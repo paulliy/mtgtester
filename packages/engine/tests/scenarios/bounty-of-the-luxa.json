@@ -1,0 +1,64 @@
+{
+  "schemaVersion": 1,
+  "card": "Bounty of the Luxa",
+  "supportCards": [
+    {
+      "name": "Scenario Salve",
+      "typeLine": "Sorcery",
+      "manaCost": "{1}",
+      "oracleText": "You gain 3 life."
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "bounty-of-the-luxa-the-flood-recedes",
+      "title": "Bounty of the Luxa: a flood counter for mana",
+      "clauses": [1],
+      "instructions": [
+        "Start your first main phase with a flood counter on Bounty of the Luxa, then cast Scenario Salve with the mana."
+      ],
+      "expectedOutcome": "The counter is removed, and the mana pays for Scenario Salve.",
+      "turn": {
+        "player": "P4"
+      },
+      "continue": {
+        "throughPrecombatMains": 1
+      },
+      "seats": {
+        "P1": {
+          "hand": ["Scenario Salve"],
+          "battlefield": [
+            {
+              "card": "Bounty of the Luxa",
+              "counters": {
+                "flood": 1
+              }
+            }
+          ]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/^Cast Scenario Salve/"
+        }
+      ],
+      "expect": [
+        {
+          "life": {
+            "player": "P1",
+            "equals": 43
+          }
+        },
+        {
+          "counters": {
+            "card": "Bounty of the Luxa",
+            "counter": "flood",
+            "equals": 0,
+            "player": "P1"
+          }
+        }
+      ]
+    }
+  ]
+}

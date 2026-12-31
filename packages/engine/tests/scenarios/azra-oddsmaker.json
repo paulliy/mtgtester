@@ -1,0 +1,62 @@
+{
+  "schemaVersion": 1,
+  "card": "Azra Oddsmaker",
+  "supportCards": [
+    {
+      "name": "Scenario Bear",
+      "typeLine": "Creature — Bear",
+      "manaCost": "{1}",
+      "power": "2",
+      "toughness": "2"
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "azra-oddsmaker-two-cards-for-damage",
+      "title": "Azra Oddsmaker: the chosen creature hits",
+      "clauses": [1],
+      "instructions": ["Discard Island, choose Scenario Bear and attack P2 with it."],
+      "expectedOutcome": "P1 draws two cards.",
+      "continue": {
+        "throughCombat": true
+      },
+      "seats": {
+        "P1": {
+          "hand": ["Island"],
+          "battlefield": ["Azra Oddsmaker", "Scenario Bear"],
+          "libraryTop": ["Swamp", "Plains"]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "Discard Island"
+        },
+        {
+          "player": "P1",
+          "choose": "/Scenario Bear/"
+        },
+        {
+          "player": "P1",
+          "choose": "Declare attackers",
+          "targets": ["__no_attack__", "P2"]
+        }
+      ],
+      "expect": [
+        {
+          "zone": {
+            "player": "P1",
+            "zone": "hand",
+            "has": ["Swamp", "Plains"]
+          }
+        },
+        {
+          "life": {
+            "player": "P2",
+            "equals": 38
+          }
+        }
+      ]
+    }
+  ]
+}

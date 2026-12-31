@@ -192,6 +192,7 @@ export const TRIGGER_SCOPE_FIELDS: Record<TriggerWhen, readonly ScopeField[]> = 
   drawsCard: [],
   foretells: [],
   searchesLibrary: [],
+  votingFinished: ['damageDealt'],
   countersSpell: [],
   proliferates: [],
   surveils: [],

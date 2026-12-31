@@ -3025,8 +3025,17 @@ export type Effect =
   | { op: 'giftThreePlayers'; cases: { n: number; description: string; effects: Effect[] }[] }
   /** Birthing Ritual: X is 1 plus the mana value of the creature sacrificed. */
   | { op: 'lookThenSacrificeToPut'; count: number; filter: Selector }
-  /** Garnet: one counter from each of any number; `then` with X how many. */
-  | { op: 'removeFromAnyNumberThen'; selector: Selector; counter: string; then: Effect[] }
+  /**
+   * Garnet: one counter from each of any number; `then` with X how many. `perCounter`: any number
+   * from each (Galloping Lizrog).
+   */
+  | {
+      op: 'removeFromAnyNumberThen';
+      selector: Selector;
+      counter: string;
+      perCounter?: true;
+      then: Effect[];
+    }
   /** Clown Car: `then` with X the odd results, `otherwise` with X the even ones. */
   | { op: 'rollEachDie'; count: Value; sides: number; then: Effect[]; otherwise: Effect[] }
   /** Breath of Fury: `then` once the host is sacrificed and this Aura has moved. */
@@ -3107,6 +3116,83 @@ export type Effect =
   | { op: 'secretVoteForPlayers' }
   /** Neera, Wild Mage. */
   | { op: 'tuckSpellThenRevealFree'; stackObjectId?: string }
+  /** Kemba, Kha Enduring; onto the source itself (Amy Rose). */
+  | { op: 'attachChosenToEventObject'; targetSlot: number; onto?: 'source' }
+  /** Scholarship Sponsor. */
+  | { op: 'catchUpOnBasics'; filter: Selector }
+  /** Zephyr Singer. */
+  | { op: 'convokersGetCounter'; counter: string }
+  /** Zaffai, Thunder Conductor. */
+  | { op: 'damageRandomOpponent'; amount: Value }
+  /** Krenko's Buzzcrusher. */
+  | { op: 'destroyOneLandEach'; filter: Selector }
+  /** Tuktuk Scrapper. */
+  | { op: 'destroyThenBurnController'; target: EffectRef; amount: Value }
+  /** Augusta, Order Returned. */
+  | { op: 'eachExilesFromGraveyardThen'; counted: Selector; then: Ability }
+  /** Triple Triad. */
+  | { op: 'eachExilesTopYouPlayLesser' }
+  /** Goblin Assassin. */
+  | { op: 'eachFlipsOrSacrifices'; selector: Selector }
+  /** Cheering Crowd. */
+  | { op: 'eventPlayerMayCheer'; counter: string }
+  /** Academy Loremaster. */
+  | { op: 'eventPlayerMayDrawForTax'; tax: number }
+  /** Resplendent Marshal. */
+  | { op: 'exileKinThenCounters'; counter: string }
+  /** Reno and Rude. */
+  | { op: 'exileTopThenSacrificeToPlay'; selector: Selector }
+  /** Neyali, Suns' Vanguard; Robber of the Rich. */
+  | {
+      op: 'exileTopsForAttackTurns';
+      count: Value;
+      /** "During any turn you attacked with" one of these. */
+      attackedWith: Selector;
+      library?: 'eventPlayer';
+      castOnly?: true;
+      spend?: 'anyColor';
+    }
+  /** Obeka, Splitter of Seconds. */
+  | { op: 'extraUpkeepsAfterPhase'; count: Value }
+  /** Yusri, Fortune's Flame. */
+  | { op: 'flipUpTo'; most: number; damagePerLoss: number; ifAllWon: Effect[] }
+  /** Izoni, Center of the Web. */
+  | { op: 'mayCollectEvidenceThen'; amount: number; then: Effect[] }
+  /** Deepfathom Echo. */
+  | { op: 'mayCopyAnother'; selector: Selector }
+  /** Sidequest: Catch a Fish. */
+  | { op: 'mayTakeTopThen'; filter: Selector; then: Effect[] }
+  /** Rent Is Due; Caparocti Sunborn. */
+  | { op: 'mayTapThen'; count: number; selector: Selector; then: Effect[]; otherwise: Effect[] }
+  /** Martyr's Bond. */
+  | { op: 'opponentsSacrificeSharingType' }
+  /** Manabond. */
+  | { op: 'revealHandLandsEnter' }
+  /** Arbiter of the Ideal. */
+  | {
+      op: 'revealTopMayPutChanged';
+      filter: Selector;
+      counter: string;
+      changes: CharacteristicChange[];
+    }
+  /** Tyrant of Discord. */
+  | { op: 'sacrificeAtRandomUntilLand'; target: EffectRef }
+  /** What voters get for how they voted (Grudge Keeper, Erestor, Model of Unity). */
+  | {
+      op: 'settleVotes';
+      verdict: 'allMayScry' | 'othersLoseLife' | 'treasuresAndScry';
+      amount?: number;
+    }
+  /** Sarulf, Realm Eater. */
+  | { op: 'spendCountersToExile'; counter: string }
+  /** Enlightened Confidant. */
+  | { op: 'surveilThenTake'; maxManaValue: Value }
+  /** Jhoira, Weatherlight Corsair. */
+  | { op: 'takeUntilFromLibrary'; target: EffectRef; filter: Selector }
+  /** Dawnbreak Reclaimer. */
+  | { op: 'tradeGraveyardChoices'; filter: Selector }
+  /** Kamiz, Obscura Oculus. */
+  | { op: 'weakerAttackerGains'; target: EffectRef; keyword: KeywordAbility }
   /** Taskmaster: the source becomes a copy of the permanent or graveyard card chosen for a slot. */
   | ({ op: 'becomeCopyOfChosen'; targetSlot: number; untilNextTurn: true } & CopyExceptions)
   /** Midnight Crusader Shuttle: a creature the event player controls, yours until end of turn. */
@@ -3188,6 +3274,8 @@ export type Effect =
       totalReaches?: number;
       untilNonland?: true;
       playUntil: ExilePlayTerms['until'];
+      /** "You may cast noncreature spells from among those cards" (Narset): only matching cards. */
+      filter?: Selector;
       free?: true;
       castOnly?: true;
       /** "If any remain exiled at the next end step, put them into your graveyard, then create …" */
@@ -3441,7 +3529,13 @@ export type Effect =
    * payment made while this ability resolves. Paying fires `then`, which goes on the stack as its
    * own ability and announces its own targets then (CR 603.3d); declining fires nothing.
    */
-  | { op: 'mayPayManaThenReflexive'; cost: ParsedManaCost; then: Ability }
+  | {
+      op: 'mayPayManaThenReflexive';
+      cost: ParsedManaCost;
+      /** "Any number of times" (Primal Adversary): `then` reads how many as X. */
+      anyNumber?: true;
+      then: Ability;
+    }
   /**
    * "You may pay one or more {E}. When you do, …" (Territorial Aetherkite) — a reflexive trigger
    * (CR 603.12) on an energy payment of any amount from `min` up to all the energy you have,
@@ -4538,6 +4632,8 @@ export type Effect =
       entersWith?: { counter: string; count: number }[];
       /** "If a creature enters this way, it enters with an additional +1/+1 counter" (Recommission). */
       counterIfCreature?: true;
+      /** "If a Hero enters this way, it enters with an additional +1/+1 counter" (Living Laser). */
+      counterIfMatching?: Selector;
       /** "If it's an Angel, put two +1/+1 counters on it" (Defy Death), once it is there. */
       thenCounters?: { counter: string; count: number; matching?: Selector };
       /** What each becomes as it enters: "It's a black Zombie in addition to its other … types". */
@@ -6340,6 +6436,10 @@ export type TriggerHead =
        * `self` filter the card's own trigger fires from the zone it was discarded to.
        */
       cycled?: true;
+      /** "Whenever you cycle another card for the first time each turn" (Valiant Rescuer). */
+      firstCycleThisTurn?: true;
+      /** "Whenever you discard a card, if it has madness" (Anje Falkenrath). */
+      hasMadness?: true;
       /**
        * "Whenever you discard one or more cards" (Marauding Mako): one trigger for all the cards one
        * instruction makes a player discard, counting them as `triggerCount` (CR 603.2c).
@@ -6659,6 +6759,8 @@ export type TriggerHead =
    * search, whether or not a card is found. Someone else searching that library is not this event.
    */
   | { when: 'searchesLibrary'; player: 'you' | 'each' | 'opponent' }
+  /** "Whenever players finish voting" (Grudge Keeper): once for a whole vote. */
+  | { when: 'votingFinished'; player: 'each' }
   /** "Whenever a spell or ability you control counters a spell" (Baral): once per spell countered. */
   | { when: 'countersSpell'; player: 'you' }
   /** "Whenever you proliferate" (CR 701.34): once per action, even with nothing chosen. */

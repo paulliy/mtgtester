@@ -40,6 +40,7 @@ import { parseTriggerDeedHead } from './trigger-deeds';
 import { parseTriggerGambitHead } from './trigger-gambits';
 import { parseLastHead } from './last-acts';
 import { parseEnchantedPlayerMill, parseRelicHead } from './relic-triggers';
+import { parseTriggerMoveHead } from './trigger-moves';
 import { parseTriggerFeatHead } from './trigger-feats';
 import { parseTriggerRiteHead } from './trigger-rites';
 import { parseEventFormHead } from './event-forms';
@@ -1150,6 +1151,9 @@ export function parseTriggerHead(
   const attackers = parseEachAttackerHead(line) ?? parseEnchantedPlayerMill(line);
   if (attackers !== null)
     return { implicitCondition: undefined, eventCondition: undefined, ...attackers };
+  // Whole phrases, some of which an event with an unread condition would match first.
+  const move = parseTriggerMoveHead(line);
+  if (move !== null) return { implicitCondition: undefined, eventCondition: undefined, ...move };
   const result = parseTriggerHeadUntraced(...args);
   if (result !== null) return result;
   const event =

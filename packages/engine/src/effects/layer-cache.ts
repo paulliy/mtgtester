@@ -555,6 +555,7 @@ function foldGameState(ctx: GameContext, includeGameState: boolean): void {
     feed(s.turnHistory?.entered?.length ?? 0);
     feed(s.turnHistory?.created?.length ?? 0);
     feed(s.turnHistory?.died?.length ?? 0);
+    feed(s.turnHistory?.attacked?.length ?? 0);
     feed(Object.keys(s.turnHistory?.permanentLeftBattlefield ?? {}).length);
     feed(Object.keys(s.turnHistory?.descended ?? {}).length);
     feed(Object.keys(s.turnHistory?.cardLeftGraveyard ?? {}).length);

@@ -61,6 +61,7 @@ import {
   playerById,
   queueAttackDeclarationTriggers,
   queueTriggersForEvent,
+  recordAttackedHistory,
   type TriggerEventSubject,
   exertPermanent,
   queueTriggersForObject,
@@ -1951,6 +1952,7 @@ function* declareAttackers(ctx: GameContext): GameGen<void> {
     perm.timesAttackedThisTurn = (perm.timesAttackedThisTurn ?? 0) + 1;
   }
   if (declared.length > 0) {
+    recordAttackedHistory(ctx, declared);
     (ctx.state.attackedThisTurnPlayers ??= {})[ap.id] = true;
     const before = (ctx.state.attackersThisTurn ??= {})[ap.id] ?? [];
     ctx.state.attackersThisTurn[ap.id] = [

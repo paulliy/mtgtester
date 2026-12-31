@@ -744,13 +744,17 @@ function visit(value: unknown, path: string, issues: AuthoringIssue[], scope?: S
           ? scope?.providedEventObject
           : trigger.when === 'discardsCard'
             ? 'card'
-            : trigger.subject?.kind !== 'permanent' &&
-                (trigger as { objectIsDamaged?: unknown }).objectIsDamaged !== true &&
-                (trigger as { objectIsOpposing?: unknown }).objectIsOpposing !== true
-              ? undefined
-              : ['putIntoGraveyardFromAnywhere', 'leavesGraveyard'].includes(trigger.when ?? '')
-                ? 'card'
-                : 'permanent';
+            : // "A spell that targets only a single creature you control": that creature.
+              trigger.when === 'castsSpell' &&
+                (trigger as { onlyTarget?: unknown }).onlyTarget === true
+              ? 'permanent'
+              : trigger.subject?.kind !== 'permanent' &&
+                  (trigger as { objectIsDamaged?: unknown }).objectIsDamaged !== true &&
+                  (trigger as { objectIsOpposing?: unknown }).objectIsOpposing !== true
+                ? undefined
+                : ['putIntoGraveyardFromAnywhere', 'leavesGraveyard'].includes(trigger.when ?? '')
+                  ? 'card'
+                  : 'permanent';
     let eventPlayer = false;
     if (record['kind'] === 'triggered') {
       if (scope?.providedEventPlayer !== undefined) eventPlayer = scope.providedEventPlayer;
@@ -976,7 +980,7 @@ function visit(value: unknown, path: string, issues: AuthoringIssue[], scope?: S
       });
     if (record['filter'] !== undefined)
       validateExpression('selector', record['filter'], `${path}.filter`, issues);
-    for (const flag of ['opponentsOnly', 'exceptCastersTurn'])
+    for (const flag of ['opponentsOnly', 'yoursOnly', 'exceptCastersTurn'])
       if (record[flag] !== undefined && record[flag] !== true)
         issues.push({ path: `${path}.${flag}`, message: `${flag} must be true when present` });
   }

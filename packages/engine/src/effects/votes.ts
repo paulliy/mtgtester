@@ -2,6 +2,7 @@
 import type { PlayerId } from '@mtg/shared';
 import type { EngineActionOption, GameGen } from '../decisions';
 import { plainOption } from '../present';
+import { queuePlayerTriggersForEvent } from '../state/objects';
 import { gatherRuleStatics } from '../state/queries';
 import type { GameContext } from '../state/types';
 
@@ -46,4 +47,25 @@ export function* castVotes(
     if (outcome.index < options.length) votes.push(outcome.index);
   }
   return votes;
+}
+
+/** One vote cast; `choice` names what it was for. */
+export interface Vote {
+  voter: PlayerId;
+  choice: string;
+}
+
+/**
+ * "Whenever players finish voting" (Grudge Keeper): every vote of one instruction is in. The votes
+ * are kept for what triggers, which reads their place in `finishedVotes` as its amount.
+ */
+export function finishVoting(
+  ctx: GameContext,
+  controllerId: PlayerId,
+  votes: readonly Vote[],
+): void {
+  if (votes.length === 0) return;
+  const finished = (ctx.state.finishedVotes ??= []);
+  finished.push([...votes]);
+  queuePlayerTriggersForEvent(ctx, 'votingFinished', controllerId, finished.length - 1);
 }

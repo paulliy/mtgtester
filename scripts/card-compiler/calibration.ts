@@ -227,6 +227,13 @@ const CAMPAIGN_AUDITED: { slug: string; trial: string }[] = [
     { slug: 'crawling-sensation', chunk: '003' },
     { slug: 'szarel-genesis-shepherd', chunk: '006' },
     { slug: 'su-chi-cave-guard', chunk: '012' },
+    // Read against their printed text on 2026-12-31, to refill the set. The review turned the last
+    // two down for how the engine runs them, not for what they say.
+    { slug: 'gogo-mysterious-mime', chunk: '003' },
+    { slug: 'mercurial-spelldancer', chunk: '007' },
+    { slug: 'overabundance', chunk: '012' },
+    { slug: 'dwalin-weaponmaster', chunk: '012' },
+    { slug: 'trenzalore-clocktower', chunk: '005' },
   ].map(({ slug, chunk }) => ({
     slug,
     trial: `docs/reviews/card-compiler-trial-chunk-${chunk}`,

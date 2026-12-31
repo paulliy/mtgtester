@@ -50,6 +50,7 @@ import {
 } from './trigger-rites';
 import { resolveTriggerDeed } from './trigger-deeds';
 import { resolveTriggerGambit } from './trigger-gambits';
+import { resolveTriggerMove } from './trigger-moves';
 import { resolveSorceryAct, type ActTools } from './sorcery-acts';
 import { resolveSorceryBoard } from './sorcery-boards';
 import { resolveSorceryCast } from './sorcery-casts';
@@ -105,7 +106,7 @@ import {
 } from './per-player';
 import { searchableLibrary, searchedLibrary } from './library-search';
 import { remainingLethalDamage } from './lethal-damage';
-import { castVotes } from './votes';
+import { castVotes, finishVoting, type Vote } from './votes';
 import {
   choosePlayerWithMostLife,
   mayPutTopsIntoGraveyards,
@@ -163,6 +164,7 @@ import {
   eventObjectScope,
   cardCostObject,
   copiedStandIn,
+  captureObjectFacts,
   lastKnownCopiable,
   lastKnownTargetCopiable,
   permanentCostObject,
@@ -304,7 +306,7 @@ import { withoutReserved } from '../mana/activation';
 import type { ParsedManaCost, PaymentPlan } from '../mana/cost';
 import { miracleCostsOf } from '../state/zone-grants';
 import type { SpellPaymentChoice } from '../mana/spell-payment';
-import { addMana, drainPool, removeMana, selectEntriesToSpend } from '../mana/pool';
+import { addMana, drainPool, entriesOf, removeMana, selectEntriesToSpend } from '../mana/pool';
 import type {
   GainControlIRDuration,
   ManaEntry,
@@ -9379,18 +9381,25 @@ function* executeAbilityEffects(
       case 'putCountersOnSourceThenReflexive': {
         // CR 603.12: the reflexive ability triggers only on the action actually happening.
         let done = false;
+        let payments = 0;
         if (effect.op === 'mayPayManaThenReflexive') {
-          done = yield* resolveCondition(
-            ctx,
-            { kind: 'mayPayMana', cost: effect.cost },
-            {
-              ...scope,
-              cardId: source.cardId,
-              controllerId: source.controllerId,
-              ...(source.id === undefined ? {} : { objectId: source.id }),
-            },
-            source.name,
-          );
+          const pays = (): GameGen<boolean> =>
+            resolveCondition(
+              ctx,
+              { kind: 'mayPayMana', cost: effect.cost },
+              {
+                ...scope,
+                cardId: source.cardId,
+                controllerId: source.controllerId,
+                ...(source.id === undefined ? {} : { objectId: source.id }),
+              },
+              source.name,
+            );
+          do {
+            done = yield* pays();
+            if (done) payments += 1;
+          } while (done && effect.anyNumber === true);
+          done = payments > 0;
         } else {
           const perm = sourcePermanent();
           done =
@@ -9405,10 +9414,15 @@ function* executeAbilityEffects(
           sourceOracleId: source.oracleId,
           sourceName: source.name,
           ability: effect.then,
-          // "Target creature defending player controls" (Auron): still the same player.
-          ...(extraScope?.eventPlayerId === undefined
-            ? {}
-            : { scope: { eventPlayerId: extraScope.eventPlayerId } }),
+          scope: {
+            ...(effect.op === 'mayPayManaThenReflexive' && effect.anyNumber === true
+              ? { x: payments }
+              : {}),
+            // "Target creature defending player controls" (Auron): still the same player.
+            ...(extraScope?.eventPlayerId === undefined
+              ? {}
+              : { eventPlayerId: extraScope.eventPlayerId }),
+          },
         });
         break;
       }
@@ -10319,6 +10333,69 @@ function* executeAbilityEffects(
                 : state.candidate.ownerId;
           },
           thisAbility: (exceptions) => thisCopyAbility(ctx, source, ability, exceptions),
+        });
+        break;
+      case 'attachChosenToEventObject':
+      case 'catchUpOnBasics':
+      case 'convokersGetCounter':
+      case 'damageRandomOpponent':
+      case 'destroyOneLandEach':
+      case 'destroyThenBurnController':
+      case 'eachExilesFromGraveyardThen':
+      case 'eachExilesTopYouPlayLesser':
+      case 'eachFlipsOrSacrifices':
+      case 'eventPlayerMayCheer':
+      case 'eventPlayerMayDrawForTax':
+      case 'exileKinThenCounters':
+      case 'exileTopThenSacrificeToPlay':
+      case 'exileTopsForAttackTurns':
+      case 'extraUpkeepsAfterPhase':
+      case 'flipUpTo':
+      case 'mayCollectEvidenceThen':
+      case 'mayCopyAnother':
+      case 'mayTakeTopThen':
+      case 'mayTapThen':
+      case 'opponentsSacrificeSharingType':
+      case 'revealHandLandsEnter':
+      case 'revealTopMayPutChanged':
+      case 'sacrificeAtRandomUntilLand':
+      case 'settleVotes':
+      case 'spendCountersToExile':
+      case 'surveilThenTake':
+      case 'takeUntilFromLibrary':
+      case 'tradeGraveyardChoices':
+      case 'weakerAttackerGains':
+        yield* resolveTriggerMove(ctx, source, controller, effect, {
+          run: (effects, more) =>
+            executeAbility(
+              ctx,
+              more?.as === undefined ? source : { ...source, controllerId: more.as },
+              { ...ability, effects },
+              targets,
+              more?.chosen?.cardId ?? triggerObjectCardId,
+              {
+                ...extraScope,
+                ...(more?.x === undefined ? {} : { x: more.x }),
+                ...(more?.chosen === undefined
+                  ? {}
+                  : { eventObjectId: more.chosen.id, triggerObjectId: more.chosen.id }),
+              },
+              countTargets,
+              divisionAmounts,
+            ),
+          ref,
+          amount: amountOf,
+          source: sourcePermanent,
+          permanents: legalChosenPermanents,
+          event: () => {
+            const state = eventObjectState(ctx, scope);
+            return state === undefined
+              ? undefined
+              : 'candidate' in state
+                ? state.candidate
+                : captureObjectFacts(ctx, state).candidate;
+          },
+          convokers: () => scope.sourceCastState?.convokedByIds ?? scope.convokedByIds ?? [],
         });
         break;
       case 'blinkAnyRepeatedly':
@@ -14404,9 +14481,11 @@ function* executeAbilityEffects(
         if (cardObj === undefined) break;
         if (!isPermanentCard(getDefByOracleId(ctx, cardObj.oracleId, cardObj.name))) break;
         emit(ctx, 'graveyardToBattlefield', { target: cardObj.name, source: source.name });
+        const candidate = cardZoneCandidate(ctx, cardObj, source.controllerId);
         const extraCounter =
-          effect.counterIfCreature === true &&
-          cardZoneCandidate(ctx, cardObj, source.controllerId).types.includes('Creature');
+          (effect.counterIfCreature === true && candidate.types.includes('Creature')) ||
+          (effect.counterIfMatching !== undefined &&
+            selectMatches(candidate, effect.counterIfMatching, source));
         const entered = yield* moveObject(ctx, cardObj, {
           zone: 'battlefield',
           controllerId: effect.under === 'owner' ? cardObj.ownerId : source.controllerId,
@@ -16089,6 +16168,7 @@ function* executeAbilityEffects(
           ...ctx.state.turnOrder.slice(0, startIndex),
         ].filter((id) => !playerById(ctx, id).hasLost);
         const tally = new Map<ObjectId, number>();
+        const cast: Vote[] = [];
         for (const playerId of orderedPlayerIds) {
           const votes = yield* castVotes(
             ctx,
@@ -16106,6 +16186,7 @@ function* executeAbilityEffects(
           for (const vote of votes) {
             const picked = candidates[vote]!;
             tally.set(picked.id, (tally.get(picked.id) ?? 0) + 1);
+            cast.push({ voter: playerId, choice: picked.id });
             // Battlefield permanents are public information, so the vote itself is: source, voter,
             // and the exact object named. No library or hand identity is involved.
             emit(
@@ -16116,6 +16197,7 @@ function* executeAbilityEffects(
             );
           }
         }
+        finishVoting(ctx, abilityControllerId, cast);
         // "each permanent with the most votes or tied for most votes": counted by permanent
         // object, never by card name, so two copies of the same card are two separate candidates.
         // Zero-vote candidates cannot match — `most` is at least one. All winners leave together.
@@ -16398,6 +16480,7 @@ function* executeAbilityEffects(
       case 'tallyVote':
       case 'councilVote': {
         const tally = [0, 0];
+        const cast: Vote[] = [];
         for (const voterId of playersInTurnOrderFrom(ctx, controller.id)) {
           const voter = playerById(ctx, voterId);
           if (voter.hasLost) continue;
@@ -16416,6 +16499,7 @@ function* executeAbilityEffects(
           for (const vote of votes) {
             const index = vote === 1 ? 1 : 0;
             tally[index] = (tally[index] ?? 0) + 1;
+            cast.push({ voter: voter.id, choice: effect.choices[index] });
             emit(
               ctx,
               'vote',
@@ -16424,6 +16508,7 @@ function* executeAbilityEffects(
             );
           }
         }
+        finishVoting(ctx, controller.id, cast);
         if (effect.op === 'tallyVote') {
           for (const [index, effects] of effect.perVote.entries()) {
             const votes = tally[index] ?? 0;
@@ -21487,7 +21572,10 @@ export function* payManaCost(
     // order against. See `solveWithCostly` for why restricted mana is held out of it.
     if (source.manaCost !== undefined) {
       const payable = player.manaEntries.filter((entry) => entry.restriction === undefined);
-      const spentOnSource = selectEntriesToSpend(payable, source.manaCost);
+      const spentOnSource =
+        source.spends === undefined
+          ? selectEntriesToSpend(payable, source.manaCost)
+          : entriesOf(payable, source.spends);
       if (spentOnSource === null) {
         throw new Error(`engine bug: ${perm.name}'s own mana cost became unpayable`);
       }

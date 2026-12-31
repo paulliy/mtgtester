@@ -455,6 +455,7 @@ const conditionShapes = {
   targetSpellControllerPoisoned: { target: reference, atLeast: positiveInteger },
   alternativeCostPaid: {},
   opponentCastThisTurn: { selector: selector },
+  isPrime: { number: (value, path, issues) => numericExpression(value, path, issues) },
   compareValues: {
     left: (value, path, issues) => numericExpression(value, path, issues),
     cmp: oneOf('>=', '<=', '=='),
@@ -523,7 +524,7 @@ const conditionShapes = {
   modifiedCreatureDiedUnderYourControlThisTurn: {},
   youAttackedThisTurn: {},
   turnHistoryCount: {
-    event: oneOf('entered', 'died'),
+    event: oneOf('entered', 'died', 'attacked'),
     anyPlayer: optional(flag),
     ofEventPlayer: optional(flag),
     selector: selector,
@@ -594,6 +595,17 @@ const selectorOr =
 type ExpressionFields<T> = {
   [F in keyof T as Extract<T[F], Selector | Value | Condition> extends never ? never : F]-?: Check;
 };
+/** Counters with their numbers: no expression in them, but as easily mistyped. */
+const ENTERS_WITH = {
+  entersWith: optional(
+    arrayOf((group, path, issues) => {
+      const { counter, count } = group as { counter?: unknown; count?: unknown };
+      text(counter, `${path}.counter`, issues);
+      positiveInteger(count, `${path}.count`, issues);
+    }),
+  ),
+};
+
 const effectExpressions = {
   putCounterOnChosenPerColor: { selector },
   becomeCopyOfBoundCard: {},
@@ -1071,7 +1083,7 @@ const effectExpressions = {
   opponentsPileCreatures: {},
   payLifeForTokens: {},
   silenceOrSnitch: {},
-  exileTopsForPlay: { count: optional(numberValue) },
+  exileTopsForPlay: { count: optional(numberValue), filter: optional(selector) },
   exileGraveyardsToCast: { filter: optional(selector) },
   buryExiled: {},
   castOrBurnChoice: {},
@@ -1193,6 +1205,36 @@ const effectExpressions = {
   searchThenTuckSource: { filter: selector },
   secretVoteForPlayers: {},
   tuckSpellThenRevealFree: {},
+  attachChosenToEventObject: {},
+  catchUpOnBasics: { filter: selector },
+  convokersGetCounter: {},
+  damageRandomOpponent: { amount: numberValue },
+  destroyOneLandEach: { filter: selector },
+  destroyThenBurnController: { amount: numberValue },
+  eachExilesFromGraveyardThen: { counted: selector },
+  eachExilesTopYouPlayLesser: {},
+  eachFlipsOrSacrifices: { selector: selector },
+  eventPlayerMayCheer: {},
+  eventPlayerMayDrawForTax: {},
+  exileKinThenCounters: {},
+  exileTopThenSacrificeToPlay: { selector: selector },
+  exileTopsForAttackTurns: { count: numberValue, attackedWith: selector },
+  extraUpkeepsAfterPhase: { count: numberValue },
+  flipUpTo: {},
+  mayCollectEvidenceThen: {},
+  mayCopyAnother: { selector: selector },
+  mayTakeTopThen: { filter: selector },
+  mayTapThen: { selector: selector },
+  opponentsSacrificeSharingType: {},
+  revealHandLandsEnter: {},
+  revealTopMayPutChanged: { filter: selector },
+  sacrificeAtRandomUntilLand: {},
+  settleVotes: {},
+  spendCountersToExile: {},
+  surveilThenTake: { maxManaValue: numberValue },
+  takeUntilFromLibrary: { filter: selector },
+  tradeGraveyardChoices: { filter: selector },
+  weakerAttackerGains: {},
   becomeCopyOfChosen: {},
   borrowCreatureToAttack: {},
   castTargetFromGraveyardPaying: {},
@@ -1389,13 +1431,8 @@ const effectExpressions = {
   untapBoundIf: { condition: condition },
   gainControl: { selector: selector },
   graveyardToBattlefield: {
-    entersWith: optional(
-      arrayOf((group, path, issues) => {
-        const { counter, count } = group as { counter?: unknown; count?: unknown };
-        text(counter, `${path}.counter`, issues);
-        positiveInteger(count, `${path}.count`, issues);
-      }),
-    ),
+    counterIfMatching: optional(selector),
+    ...ENTERS_WITH,
   },
   reanimateAndLoseLife: {},
   graveyardToHand: {},

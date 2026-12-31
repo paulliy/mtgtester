@@ -1,0 +1,59 @@
+{
+  "schemaVersion": 1,
+  "card": "Heiko Yamazaki, the General",
+  "supportCards": [
+    {
+      "name": "Scenario Gem",
+      "typeLine": "Artifact",
+      "manaCost": "{1}",
+      "oracleText": "{T}: Add {C}."
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "heiko-yamazaki-the-general-an-artifact-returns",
+      "title": "Heiko Yamazaki, the General: a Samurai attacks alone",
+      "clauses": [2],
+      "instructions": [
+        "Attack P2 with Heiko alone, target Scenario Gem and cast it from the graveyard."
+      ],
+      "expectedOutcome": "Scenario Gem enters the battlefield.",
+      "continue": {
+        "throughCombat": true,
+        "toPostcombatMain": true
+      },
+      "seats": {
+        "P1": {
+          "battlefield": ["Heiko Yamazaki, the General", "Mountain"],
+          "graveyard": ["Scenario Gem"]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "Declare attackers",
+          "targets": ["P2"]
+        },
+        {
+          "player": "P1",
+          "choose": "/^Cast Scenario Gem/"
+        }
+      ],
+      "expect": [
+        {
+          "zone": {
+            "player": "P1",
+            "zone": "battlefield",
+            "has": ["Scenario Gem"]
+          }
+        },
+        {
+          "life": {
+            "player": "P2",
+            "equals": 37
+          }
+        }
+      ]
+    }
+  ]
+}

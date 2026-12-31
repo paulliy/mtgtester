@@ -1844,10 +1844,17 @@ describe('sacrifice mana sources', () => {
         'graveyardToExile',
         'tokenCountMultiplier',
         'untapDuringOthersUntapSteps',
+        // Boon Reflection (random deck 5247) and the other rules about life gained or lost.
+        'lifeGainReplacement',
+        'cantGainLife',
+        'opponentLifeGainBecomesLoss',
+        'opponentLossMultiplier',
+        'activateAsThoughHaste',
       ])
         expect(keeps(holder([], [{ kind }])), kind).toBe(true);
       expect(keeps(holder([], [{ kind: 'cantActivateAbilities' }]))).toBe(false);
-      expect(keeps(holder([], [{ kind: 'lifeGainReplacement' }]))).toBe(false);
+      // Its end lets life be paid again (Platinum Emperion).
+      expect(keeps(holder([], [{ kind: 'lifeTotalCantChange' }]))).toBe(false);
       expect(keeps(holder([], [{ kind: 'aKindThatDoesNotExistYet' }]))).toBe(false);
     });
   });

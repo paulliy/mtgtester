@@ -1,0 +1,63 @@
+{
+  "schemaVersion": 1,
+  "card": "Invisible Woman, Sue Storm",
+  "supportCards": [
+    {
+      "name": "Scenario Paragon",
+      "typeLine": "Creature — Human Hero",
+      "manaCost": "{1}",
+      "power": "2",
+      "toughness": "2"
+    },
+    {
+      "name": "Scenario Boost",
+      "typeLine": "Sorcery",
+      "manaCost": "{1}",
+      "oracleText": "Put a +1/+1 counter on target creature."
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "invisible-woman-sue-storm-a-wall-goes-up",
+      "title": "Invisible Woman, Sue Storm: a counter on another Hero",
+      "clauses": [2],
+      "instructions": ["Put a +1/+1 counter on Scenario Paragon."],
+      "expectedOutcome": "P1 creates a 0/4 Wall.",
+      "seats": {
+        "P1": {
+          "hand": ["Scenario Boost"],
+          "battlefield": ["Invisible Woman, Sue Storm", "Scenario Paragon", "Mountain"]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/^Cast Scenario Boost/",
+          "targets": ["Scenario Paragon"]
+        },
+        {
+          "player": "P1",
+          "choose": "/^(Yes|Use|Create|Do)/"
+        }
+      ],
+      "expect": [
+        {
+          "stats": {
+            "card": "Wall",
+            "power": 0,
+            "toughness": 4,
+            "player": "P1"
+          }
+        },
+        {
+          "stats": {
+            "card": "Scenario Paragon",
+            "power": 3,
+            "toughness": 3,
+            "player": "P1"
+          }
+        }
+      ]
+    }
+  ]
+}

@@ -152,6 +152,7 @@ function forgetLastTurn(ctx: GameContext, ap: EnginePlayerState): void {
     player.spellsCastThisTurn = 0;
     player.noncreatureSpellsCastThisTurn = 0;
     player.discardedCardsThisTurn = 0;
+    delete player.cycledThisTurn;
     delete player.spellsCastThisTurnRecords;
     player.playFromZoneTypeUsesThisTurn = {};
   }
@@ -169,6 +170,7 @@ function forgetLastTurn(ctx: GameContext, ap: EnginePlayerState): void {
   delete ctx.state.attackedThisTurnPlayers;
   delete ctx.state.attackersThisTurn;
   delete ctx.state.turnHistory;
+  delete ctx.state.finishedVotes;
   delete ctx.state.abilityResolutionsThisTurn;
   delete ctx.state.onceEachTurnActionsTaken;
   ctx.state.combatDamagePrevention = { all: false, players: {} };
@@ -902,6 +904,12 @@ export function* runInsertedPhases(ctx: GameContext, phase: Phase): GameGen<void
     const index = ctx.state.extraCombats.findIndex((extra) => extra.after === phase);
     if (index < 0) return;
     const [extra] = ctx.state.extraCombats.splice(index, 1) as [ExtraCombat];
+    if (extra.upkeeps !== undefined) {
+      setPhase(ctx, 'beginning', null);
+      yield* runUpkeepSteps(ctx, extra.upkeeps);
+      yield* runInsertedPhases(ctx, 'beginning');
+      continue;
+    }
     if (extra.beginning === true) {
       yield* runBeginningSteps(ctx, takeSkip(ctx, ctx.state.currentTurnPlayer, 'untapStep'), true);
       continue;
@@ -911,6 +919,22 @@ export function* runInsertedPhases(ctx: GameContext, phase: Phase): GameGen<void
       yield* runPostcombatMain(ctx);
       yield* runInsertedPhases(ctx, 'postcombatMain');
     }
+  }
+}
+
+/** So many upkeep steps in a row, and whatever more they are given (CR 500.8). */
+function* runUpkeepSteps(ctx: GameContext, count: number): GameGen<void> {
+  let owed = count;
+  while (owed > 0) {
+    setStep(ctx, 'upkeep');
+    ctx.state.upkeepsThisTurn = (ctx.state.upkeepsThisTurn ?? 0) + 1;
+    queueStepTriggers(ctx, 'upkeep');
+    queueSuspendUpkeepTriggers(ctx);
+    queueInitiativeUpkeepTrigger(ctx);
+    yield* runPrioritySequence(ctx);
+    emptyManaPools(ctx);
+    owed += (ctx.state.additionalUpkeeps ?? 0) - 1;
+    delete ctx.state.additionalUpkeeps;
   }
 }
 
@@ -933,18 +957,7 @@ function* runBeginningSteps(
       for (const player of ctx.state.players) ctx.state.createdTokenThisTurn[player.id] = false;
     }
   }
-  let owed = 1;
-  while (owed > 0) {
-    setStep(ctx, 'upkeep');
-    ctx.state.upkeepsThisTurn = (ctx.state.upkeepsThisTurn ?? 0) + 1;
-    queueStepTriggers(ctx, 'upkeep');
-    queueSuspendUpkeepTriggers(ctx);
-    queueInitiativeUpkeepTrigger(ctx);
-    yield* runPrioritySequence(ctx);
-    emptyManaPools(ctx);
-    owed += (ctx.state.additionalUpkeeps ?? 0) - 1;
-    delete ctx.state.additionalUpkeeps;
-  }
+  yield* runUpkeepSteps(ctx, 1);
 
   if (takeSkip(ctx, ap.id, 'drawStep')) {
     yield* runInsertedPhases(ctx, 'beginning');

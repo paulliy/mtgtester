@@ -89,6 +89,7 @@ export function triggerEventFamily(
     case 'foretells':
     case 'scries':
     case 'searchesLibrary':
+    case 'votingFinished':
     case 'countersSpell':
     case 'proliferates':
     case 'surveils':
@@ -148,6 +149,7 @@ export function triggerProvidesEventPlayer(when: TriggerHead['when']): boolean {
     case 'foretells':
     case 'scries':
     case 'searchesLibrary':
+    case 'votingFinished':
     case 'countersSpell':
     case 'proliferates':
     case 'surveils':
@@ -298,7 +300,7 @@ export function validateTriggerHead(value: unknown, path: string, issues: Author
         : family === 'attackDeclaration'
           ? ['attacker', 'attacking', 'perDefender', 'minAttackers', 'attackerFilter']
           : family === 'card'
-            ? ['player', 'filter', 'cycled', 'aggregate']
+            ? ['player', 'filter', 'cycled', 'aggregate', 'firstCycleThisTurn', 'hasMadness']
             : [
                 'player',
                 ...(head['when'] === 'playerDealtDamage'
@@ -682,6 +684,9 @@ export function validateTriggerHead(value: unknown, path: string, issues: Author
       validateExpression('selector', head['filter'], `${path}.filter`, issues);
     if (head['cycled'] !== undefined && head['cycled'] !== true)
       issues.push({ path: `${path}.cycled`, message: 'cycling-only discard is a flag' });
+    for (const flag of ['firstCycleThisTurn', 'hasMadness'])
+      if (head[flag] !== undefined && head[flag] !== true)
+        issues.push({ path: `${path}.${flag}`, message: `${flag} must be true when present` });
   } else if (
     !(
       head['when'] === 'drawsCard' ||

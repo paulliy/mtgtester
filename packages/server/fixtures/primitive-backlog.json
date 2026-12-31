@@ -47,7 +47,9 @@
     "Temporary or permanent characteristic-setting effects",
     "Token creation replacement generalization",
     "Trigger events and filters that do not exist yet",
+    "Unless-you-do non-mana payments",
     "Variable-count target slots and chosen-count value",
+    "Voting generalization",
     "Win/lose-game effects and static"
   ],
   "features": [
@@ -157,35 +159,6 @@
     },
     {
       "rank": 5,
-      "feature": "Conditional spell cost modification",
-      "description": "Extend costReduction/tax with conditions: spell cast from graveyard, target is tapped, spells targeting this creature, spells the drawing player casts.",
-      "cards": 2,
-      "weightedCards": 1.5,
-      "weightedDecks": 17367,
-      "slotShare": 0.00002066,
-      "xmageKnown": 0,
-      "members": [
-        {
-          "name": "Commander Liara Portyr",
-          "rank": 7968,
-          "decks": 17375,
-          "weight": 0.5,
-          "xmageBucket": "xmage-custom-classes",
-          "trial": "docs/reviews/card-compiler-trial-01",
-          "reason": "The reduction is X = the number of players being attacked, which no Value expresses, and the reduction applies only to spells cast from exile this turn, which costReduction cannot restrict by zone."
-        },
-        {
-          "name": "Academy Loremaster",
-          "rank": 12055,
-          "decks": 8679,
-          "xmageBucket": "xmage-custom-classes",
-          "trial": "docs/reviews/card-compiler-trial-02",
-          "reason": "No schema rule makes spells the drawing player casts this turn cost {2} more: costReduction only lowers costs, and opponentNonHandSpellCostIncrease covers only opponents' non-hand spells."
-        }
-      ]
-    },
-    {
-      "rank": 6,
       "feature": "Counters read from events and other permanents",
       "description": "Add Values for number/kind of counters placed in the triggering event and counters on another permanent (token P/T).",
       "cards": 2,
@@ -213,42 +186,23 @@
       ]
     },
     {
-      "rank": 7,
-      "feature": "Unless-you-do non-mana payments",
-      "description": "Support 'unless you return a land / tap two creatures' as a choice with sacrifice-or-draw fallback.",
+      "rank": 6,
+      "feature": "Conditional spell cost modification",
+      "description": "Extend costReduction/tax with conditions: spell cast from graveyard, target is tapped, spells targeting this creature, spells the drawing player casts.",
       "cards": 1,
-      "weightedCards": 1,
-      "weightedDecks": 9391,
-      "slotShare": 0.00001117,
-      "xmageKnown": 1,
-      "members": [
-        {
-          "name": "Rent Is Due",
-          "rank": 11588,
-          "decks": 9391,
-          "xmageBucket": "xmage-known-classes",
-          "trial": "docs/reviews/card-compiler-trial-02",
-          "reason": "The schema has no optional 'may tap two creatures and/or Treasures' choice (tapping as a trigger cost) that branches to draw a card or sacrifice the enchantment."
-        }
-      ]
-    },
-    {
-      "rank": 8,
-      "feature": "Voting generalization",
-      "description": "Add per-vote effects for council's dilemma and a players-finish-voting trigger.",
-      "cards": 1,
-      "weightedCards": 1,
-      "weightedDecks": 8866,
-      "slotShare": 0.00001055,
+      "weightedCards": 0.5,
+      "weightedDecks": 8688,
+      "slotShare": 0.00001033,
       "xmageKnown": 0,
       "members": [
         {
-          "name": "Grudge Keeper",
-          "rank": 11931,
-          "decks": 8866,
+          "name": "Commander Liara Portyr",
+          "rank": 7968,
+          "decks": 17375,
+          "weight": 0.5,
           "xmageBucket": "xmage-custom-classes",
-          "trial": "docs/reviews/card-compiler-trial-02",
-          "reason": "The schema has no trigger for players finishing a vote, and no way to read which opponents voted for a choice the controller did not vote for."
+          "trial": "docs/reviews/card-compiler-trial-01",
+          "reason": "The reduction is X = the number of players being attacked, which no Value expresses, and the reduction applies only to spells cast from exile this turn, which costReduction cannot restrict by zone."
         }
       ]
     }
@@ -295,6 +249,10 @@
     },
     {
       "name": "Abyssal Harvester",
+      "by": "modeled"
+    },
+    {
+      "name": "Academy Loremaster",
       "by": "modeled"
     },
     {
@@ -626,6 +584,10 @@
       "by": "modeled"
     },
     {
+      "name": "Grudge Keeper",
+      "by": "modeled"
+    },
+    {
       "name": "Gryff's Boon",
       "by": "modeled"
     },
@@ -831,6 +793,10 @@
     },
     {
       "name": "Release to the Wind",
+      "by": "modeled"
+    },
+    {
+      "name": "Rent Is Due",
       "by": "modeled"
     },
     {

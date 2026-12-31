@@ -223,6 +223,8 @@ export interface ExtraCombat {
   additionalMain?: true;
   /** An additional beginning phase, not a combat phase: untap, upkeep and draw steps. */
   beginning?: true;
+  /** With `beginning`: only this many upkeep steps (Obeka, Splitter of Seconds). */
+  upkeeps?: number;
 }
 
 export interface EngineObject extends GameObject {
@@ -514,6 +516,8 @@ export interface EnginePermanent extends PermanentState, EngineObject, CastRecor
   >;
   /** X announced for the spell that became this permanent (Ravenous). */
   announcedX?: number;
+  /** The creatures tapped to convoke the spell that became this permanent (Zephyr Singer). */
+  convokedByIds?: ObjectId[];
   /** The `key` chosen for `CardDefinition.entersChoosingOption`, e.g. a color or mode. */
   chosenOption?: string;
   /** Printed identity saved while a layer-1 copy effect is active. */
@@ -615,6 +619,11 @@ export interface EngineCardObject extends EngineObject, CastRecord {
   colorsOfManaSpentToCast?: number;
   /** Creatures tapped for convoke to cast this card, retained until it enters. */
   creaturesConvokedToCast?: number;
+  /**
+   * "During any turn you attacked with a Rogue, you may cast that card" (Robber of the Rich): the
+   * permission counts only in a turn its player attacked with a match.
+   */
+  playableIfAttackedWith?: Selector;
   /** The permanents tapped to convoke it (Lethal Scheme). */
   convokedByIds?: ObjectId[];
   /** The subtypes of those that have left since, as they last were (CR 608.2h). */
@@ -988,6 +997,8 @@ export interface EnginePlayerState extends PlayerState {
   noncreatureSpellsCastThisTurn: number;
   /** Discard actions this turn, irrespective of a replacement's destination. */
   discardedCardsThisTurn?: number;
+  /** The cards this player cycled this turn (Valiant Rescuer's "for the first time"). */
+  cycledThisTurn?: CardId[];
   /**
    * Those spells in cast order, by their characteristics as cast: "your fourth noncreature spell
    * each turn" (The Fantasticar), "the total mana value of other spells you've cast this turn"
@@ -1351,6 +1362,8 @@ export interface EngineState extends GameState {
   attackersThisTurn?: Record<PlayerId, ObjectId[]>;
   /** What happened this turn for the "this turn" conditions (`turnHistory*`). Cleared at the start of each turn. */
   turnHistory?: TurnHistory;
+  /** Each vote finished this turn, for "whenever players finish voting" (Grudge Keeper). */
+  finishedVotes?: { voter: PlayerId; choice: string }[][];
   /**
    * "If this is the second time this ability has resolved this turn" (Rumor Gatherer): how many
    * times each counted ability has resolved this turn, keyed by the source's battlefield object
@@ -1781,6 +1794,8 @@ export interface TurnHistory {
   created?: SelectorCandidate[];
   /** Each creature that died, by last-known information (CR 603.10a); `controllerId` is its controller as it died. */
   died?: SelectorCandidate[];
+  /** Each creature declared as an attacker, as it was then; `controllerId` attacked with it. */
+  attacked?: SelectorCandidate[];
   /** Players under whose control a permanent left the battlefield (revolt). */
   permanentLeftBattlefield?: Record<PlayerId, true>;
   /** Players who descended: a permanent card was put into their graveyard from anywhere (CR 700.11). */

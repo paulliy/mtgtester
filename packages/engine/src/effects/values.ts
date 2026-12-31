@@ -420,7 +420,7 @@ export function evaluateValueIn(ctx: GameContext, value: Value, scope: ValueScop
     case 'minusX':
       return Math.max(0, value.n - (scope.x ?? 0));
     case 'creaturesThatConvoked':
-      return scope.sourceCastState?.convoked ?? 0;
+      return scope.sourceCastState?.convoked ?? scope.convokedByIds?.length ?? 0;
     case 'mostSharingCreatureType':
       return mostSharingCreatureType(ctx, scope.controllerId);
     case 'mostOnePlayerControls': {
@@ -780,7 +780,12 @@ export function evaluateValueIn(ctx: GameContext, value: Value, scope: ValueScop
         0,
       );
     case 'cardsInTargetHand': {
-      const targetId = typeof value.target === 'number' ? scope.targets?.[value.target] : undefined;
+      const targetId =
+        typeof value.target === 'number'
+          ? scope.targets?.[value.target]
+          : value.target === 'eventPlayer'
+            ? scope.eventPlayerId
+            : undefined;
       return ctx.state.players.find((player) => player.id === targetId)?.hand.length ?? 0;
     }
     case 'tappedCreaturesControlledByTarget': {

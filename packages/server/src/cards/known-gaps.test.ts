@@ -74,9 +74,13 @@ describe('known engine gap detectors', () => {
 
   it('make the compiler refuse a patch that uses an open gap, and pass a clean one', () => {
     // Bounty of the Luxa was retired for a reward after a counter removal that may not have
-    // happened, an open gap; it is unmodeled, so it is a compile target.
-    const target = compileTarget(pinned.get('Bounty of the Luxa')!)!;
-    const issues = knownGapIssues(target, patches.get('Bounty of the Luxa')!.def);
+    // happened, an open gap. The interpreter reads the card now, so its target is built by hand
+    // from the lines its patch claimed.
+    const { card, rank } = pinned.get('Bounty of the Luxa')!;
+    const { def, handledLines } = patches.get('Bounty of the Luxa')!;
+    const { name, oracleId } = card;
+    const target = { name, rank, oracleId, card, reasons: handledLines, lines: handledLines };
+    const issues = knownGapIssues(target, def);
     expect(issues).toHaveLength(1);
     expect(issues[0]).toMatch(/^known engine gap reward-after-unpaid-removal: /);
 

@@ -271,6 +271,8 @@ export type Condition =
    * spent and the source's current power can be read together.
    */
   | { kind: 'compareValues'; left: Value; cmp: Comparison; right: Value }
+  /** "If you control a prime number of lands" (Zimone, All-Questioning). */
+  | { kind: 'isPrime'; number: Value }
   /**
    * "Khans — ..." / "Dragons — ..." (Frontier Siege): gates one of two static/triggered
    * clauses by the mode chosen as the permanent entered (`EnginePermanent.chosenOption`),
@@ -409,7 +411,8 @@ export type Condition =
    */
   | {
       kind: 'turnHistoryCount';
-      event: 'entered' | 'died';
+      /** `attacked`: declared as attackers, as they were then (Avengers Assemble!). */
+      event: 'entered' | 'died' | 'attacked';
       /** Records under any player's control, not only the source's controller's. */
       anyPlayer?: true;
       /** "Under their control" (Confounding Conundrum): the event player's records. */
@@ -609,6 +612,7 @@ export function isChoiceCondition(condition: Condition): boolean {
     case 'alternativeCostPaid':
     case 'opponentCastThisTurn':
     case 'compareValues':
+    case 'isPrime':
     case 'chosenOptionIs':
     case 'controlsYourCommander':
     case 'controlsACommander':
@@ -1023,6 +1027,12 @@ export function evaluateCondition(
       if (source.triggerObjectCardId === undefined) return false;
       const perm = eventObjectState(ctx, scope);
       return perm?.hadToAttackThisCombat === true;
+    }
+    case 'isPrime': {
+      const n = evaluateValueIn(ctx, condition.number, scope as ValueScope);
+      if (n < 2) return false;
+      for (let factor = 2; factor * factor <= n; factor++) if (n % factor === 0) return false;
+      return true;
     }
     case 'compareValues': {
       const valueScope = scope as ValueScope;
