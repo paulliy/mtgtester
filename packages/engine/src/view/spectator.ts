@@ -836,6 +836,15 @@ export function formatSpectatorLine(event: GameEvent): SpectatorLogLine | null {
         ...base,
         text: `${num(p, 'amount') ?? 0} damage from ${sourceName(p, 'source') ?? 'a source'} to ${str(p, 'from') ?? 'a player'} is dealt to ${str(p, 'target') ?? 'a creature'} instead`,
       };
+    case 'nextDamageWillBeRedirected':
+      return {
+        ...base,
+        text: `the next ${num(p, 'amount') ?? 1} damage to ${str(p, 'from') ?? 'a player'} this turn is dealt to ${str(p, 'target') ?? 'a creature'} instead`,
+      };
+    case 'cardNamed':
+      return { ...base, text: `names ${str(p, 'name') ?? 'a card'}` };
+    case 'turnedFaceDown':
+      return { ...base, text: `${str(p, 'target') ?? 'a creature'} is turned face down` };
     case 'damageWillBeRedirected':
       return {
         ...base,

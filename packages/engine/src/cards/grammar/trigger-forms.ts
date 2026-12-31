@@ -43,6 +43,7 @@ import { FEAT_BODIES } from './trigger-feats';
 import { RITE_BODIES } from './trigger-rites';
 import { FINAL_BODIES } from './final-acts';
 import { LOOSE_BODIES } from './loose-ends';
+import { ONE_OFF_BODIES } from './one-offs';
 import { LAST_BODIES } from './last-acts';
 import { RELIC_BODIES } from './relic-triggers';
 import { parseAmount } from './words';
@@ -351,6 +352,7 @@ export function parseTriggerFormBody(
     ...LAST_BODIES,
     ...FINAL_BODIES,
     ...LOOSE_BODIES,
+    ...ONE_OFF_BODIES,
     ...RELIC_BODIES,
   ]) {
     const targets: TargetSpec[] = [];

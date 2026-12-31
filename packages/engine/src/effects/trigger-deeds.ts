@@ -478,7 +478,7 @@ function* playersMayPutCountersThenHoldOff(
       prompt:
         each.id === player.id
           ? `${source.name}: you may put ${effect.count} ${effect.counter} counters on a creature you control.`
-          : `${source.name}: you may put ${effect.count} ${effect.counter} counters on a creature you control. If you do, your creatures can't attack ${player.id} until ${player.id}'s next turn.`,
+          : `${source.name}: you may put ${effect.count} ${effect.counter} counters on a creature you control. If you do, ${effect.protection === true ? `${player.id} gains protection from you` : `your creatures can't attack ${player.id}`} until ${player.id}'s next turn.`,
       cards: ctx.state.battlefield.filter(
         (one) => one.controllerId === each.id && isCreaturePermanent(ctx, one),
       ),
@@ -499,7 +499,15 @@ function* playersMayPutCountersThenHoldOff(
     })),
   );
   for (const { by, perm } of chosen)
-    if (by.id !== player.id && (placed.get(perm.id) ?? 0) > 0)
+    if (by.id === player.id || (placed.get(perm.id) ?? 0) === 0) continue;
+    else if (effect.protection === true) {
+      (ctx.state.playerProtectionFromPlayers ??= []).push({
+        playerId: player.id,
+        from: by.id,
+        turn: ctx.state.turnNumber,
+      });
+      emit(ctx, 'playerProtectionFromPlayer', { player: player.id, from: by.id }, player.id);
+    } else
       (ctx.state.attackRequirements ??= []).push({
         id: `ar-${ctx.state.nextObjectNum++}`,
         controllerId: player.id,

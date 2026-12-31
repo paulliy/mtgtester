@@ -514,6 +514,14 @@ function otherBodies(r: Reading): Result {
     "each player may put two +1/+1 counters on a creature they control. if a player does, creatures that player controls can't attack you or planeswalkers you control until your next turn"
   )
     return [{ op: 'playersMayPutCountersThenHoldOff', counter: PLUS, count: 2 }];
+  // Noble Heritage.
+  if (
+    body ===
+    'each player may put two +1/+1 counters on a creature they control. for each opponent who does, you gain protection from that player until your next turn'
+  )
+    return [
+      { op: 'playersMayPutCountersThenHoldOff', counter: PLUS, count: 2, protection: true },
+    ];
   if (
     body ===
     'put a hexproof counter on target creature. then move any number of counters from among creatures you control onto that creature'

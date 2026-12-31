@@ -1,3 +1,4 @@
+import { emblemAbilityOptions } from './emblem-abilities';
 import { searchesLibrary } from '../effects/library-search';
 import { zoneActivatedAbilities } from '../state/zone-grants';
 import { countBounds, isCountSlot } from '../targets/count-bounds';
@@ -237,6 +238,8 @@ export type PriorityActionPayload =
       /** It is a mana ability: it resolves without the stack (CR 605.3b). */
       manaAbility?: true;
     }
+  /** An emblem's activated ability (CR 114.4). */
+  | { kind: 'activateEmblem'; emblemId: string; index: number }
   | { kind: 'companionToHand' }
   /** Pay to ignore a permanent's "players can't search libraries" this turn (CR 116.2d). */
   | { kind: 'paySearchTax'; objectId: ObjectId }
@@ -294,6 +297,15 @@ function pricedByEquipTarget(
 /** Cheap printed check for an ability any player may activate, before its characteristics are read. */
 function mayHaveOpenAbility(ctx: GameContext, perm: EnginePermanent): boolean {
   return (
+    // One granted for its granter alone (Martyrdom), who may have lost the creature since.
+    ctx.state.effects.some(
+      (effect) =>
+        effect.targetObjectIds?.includes(perm.id) === true &&
+        effect.changes?.some(
+          ({ op }) =>
+            'addActivatedAbility' in op && op.addActivatedAbility.onlyPlayer !== undefined,
+        ) === true,
+    ) ||
     ctx.defs
       .get(perm.oracleId)
       ?.activatedAbilities.some((ability) => ability.anyPlayer === true) === true
@@ -2644,7 +2656,12 @@ function priorityOptions(ctx: GameContext, player: EnginePlayerState): EngineAct
       activatedAbilities,
       ruleStatics,
     )) {
-      if (!own && activated.anyPlayer !== true) continue;
+      if (
+        activated.onlyPlayer === undefined
+          ? !own && activated.anyPlayer !== true
+          : activated.onlyPlayer !== player.id
+      )
+        continue;
       // Its mana would be lost on a player whose costs are paid automatically.
       if (activated.manaAbility === true && player.manualMana !== true) continue;
       // An ability that functions from another zone is NOT activatable from the battlefield
@@ -3097,6 +3114,8 @@ function priorityOptions(ctx: GameContext, player: EnginePlayerState): EngineAct
       options.push(option);
     }
   }
+
+  options.push(...emblemAbilityOptions(ctx, player, sorcerySpeed));
 
   // Foretell (CR 702.143a, 702.143b): during your turn, any time you have priority, pay {2} and
   // exile a card with foretell from your hand face down — a special action. Dream Devourer gives

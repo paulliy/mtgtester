@@ -305,6 +305,11 @@ export interface ActivatedAbility {
   oncePerTurn?: boolean;
   /** "Any player may activate this ability" (Feral Hydra), CR 602.2. Its activator controls it. */
   anyPlayer?: true;
+  /**
+   * "Only you may activate this ability" in one a spell grants (Martyrdom): that spell's
+   * controller, whoever controls the permanent. `granter` until the grant resolves.
+   */
+  onlyPlayer?: 'granter' | PlayerId;
   /** "X can't be 0" (Katara, Water Tribe's Hope): the least X that may be announced. */
   minX?: number;
   /** "Sacrifice up to three permanents" (Baba Lysaga): X is how many, at most this. */
@@ -2090,6 +2095,19 @@ export type Effect =
   | { op: 'castChosenFree'; targetSlot: number; exileInstead?: true }
   /** A Siege's own trigger (CR 310.11b): exile it, then you may cast it transformed for free. */
   | { op: 'castDefeatedSiege' }
+  /** Demonic Consultation: name a card, exile the top `exile`, then dig for it, exiling the rest. */
+  | { op: 'nameCardDig'; exile: number }
+  /** Martyrdom: the next `amount` damage to the target this turn is dealt to the source instead. */
+  | { op: 'nextDamageToSource'; target: EffectRef; amount: number }
+  /** Priority Boarding; with `cardId`, the reflexive part about the card that was revealed. */
+  | { op: 'revealTopToExile'; cardId?: ObjectId }
+  /** "Turn … face down. It's a 2/2 …": `changes` hold only while it is face down (CR 708.2). */
+  | {
+      op: 'turnFaceDown';
+      target?: EffectRef;
+      targetSlot?: number;
+      changes: CharacteristicChange[];
+    }
   /** Mission Briefing: choose a card in your graveyard; you may cast it this turn, then exile it. */
   | { op: 'chooseGraveyardCast'; filter: Selector }
   /**
@@ -3664,8 +3682,16 @@ export type Effect =
   | { op: 'opponentsSearchForBoth'; filter: Selector; count: number }
   /** Oubliette: it phases in tapped once this has left the battlefield. */
   | { op: 'phaseOutUntilSourceLeaves'; target: EffectRef }
-  /** Orzhov Advokist: those who do can't attack you until your next turn. */
-  | { op: 'playersMayPutCountersThenHoldOff'; counter: string; count: number }
+  /**
+   * Orzhov Advokist: those who do can't attack you until your next turn. Noble Heritage: you gain
+   * protection from them until then instead.
+   */
+  | {
+      op: 'playersMayPutCountersThenHoldOff';
+      counter: string;
+      count: number;
+      protection?: true;
+    }
   /** Cybership: the top cards of the event player's library, under your control. */
   | { op: 'putTopFaceDownAs'; count: number; changes: CharacteristicChange[] }
   /** Gilgamesh: any number from the top, then one of them attached to such a creature. */
@@ -4188,6 +4214,8 @@ export type Effect =
       op: 'createEmblem';
       name: string;
       abilities: Ability[];
+      /** "{1}{B}, Sacrifice a creature: …" (Ob Nixilis of the Black Oath): none with a target. */
+      activatedAbilities?: ActivatedAbility[];
       /** "Creatures you control get +2/+2 and have flying": "you" is the emblem's owner (CR 114.2). */
       staticEffects?: StaticEffect[];
       /** "Instant and sorcery cards in your graveyard have retrace" (Wrenn and Six). */
@@ -6931,7 +6959,8 @@ export type TriggerHead =
   | { when: 'expends'; player: 'you'; threshold: number }
   /** "Whenever you roll one or more dice" (CR 706): once per instruction to roll. */
   /** `natural`: "when you roll a natural 20", one kept die that shows that number (Critical Hit). */
-  | { when: 'rollsDice'; player: 'you'; natural?: number }
+  /** `eachDie`: "whenever you roll a die", once for every die, with its result (Priority Boarding). */
+  | { when: 'rollsDice'; player: 'you'; natural?: number; eachDie?: true }
   /** "Whenever you fully unlock a Room" (CR 709.5i): a Room you control gains its second door. */
   | { when: 'fullyUnlocksRoom'; player: 'you' }
   /** "Whenever you put one or more counters on a permanent or player" (All Will Be One). */

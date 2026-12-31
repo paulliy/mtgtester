@@ -65,6 +65,12 @@ export function playerProtectedFromSourceOf(
 ): boolean {
   return (
     playerProtectedFromEverything(ctx, playerId) ||
+    ctx.state.playerProtectionFromPlayers?.some(
+      (shield) =>
+        shield.playerId === playerId &&
+        shield.from === sourceControllerId &&
+        untilNextTurnActive(ctx, playerId, shield.turn),
+    ) === true ||
     (sourceControllerId !== playerId &&
       // Asked for every player target offered, and almost no card has this static.
       ctx.state.battlefield.some((perm) =>

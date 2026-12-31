@@ -26,6 +26,7 @@ import { parseVoidInstead, RITE_BLOCKS } from './sorcery-rites';
 import { BARGAIN_BLOCKS } from './instant-bargains';
 import { FINAL_BLOCKS } from './final-acts';
 import { LOOSE_BLOCKS } from './loose-ends';
+import { ONE_OFF_BLOCKS } from './one-offs';
 import { LAST_BLOCKS } from './last-acts';
 import { TRADE_BLOCKS } from './instant-trades';
 import { FEAT_BLOCKS } from './instant-feats';
@@ -438,6 +439,7 @@ export function parseInstantBlock(
     ...LAST_BLOCKS,
     ...FINAL_BLOCKS,
     ...LOOSE_BLOCKS,
+    ...ONE_OFF_BLOCKS,
     ...RITE_BLOCKS,
   ]) {
     const match = body.match(pattern);

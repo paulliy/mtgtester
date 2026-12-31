@@ -85,6 +85,15 @@ export type DamageModifier =
       to: EnginePermanent;
     }
   | {
+      /** "The next 1 damage … is dealt to this creature instead" (Martyrdom): that much of it. */
+      kind: 'peel';
+      id: string;
+      label: string;
+      to: EnginePermanent;
+      upTo: number;
+      onApplied: (taken: number) => void;
+    }
+  | {
       kind: 'prevention';
       id: string;
       label: string;
@@ -111,6 +120,8 @@ export interface DamageResult {
   prevented: { modifierId: string; amount: number }[];
   /** The permanent the damage is dealt to instead of the player it would have been dealt to. */
   redirectedTo?: EnginePermanent;
+  /** The parts of it other creatures are dealt instead. */
+  peeled?: { to: EnginePermanent; amount: number }[];
 }
 
 /** The player who decides replacement order for damage to this recipient (CR 616.1). */
@@ -323,6 +334,31 @@ export function collectDamageModifiers(ctx: GameContext, event: DamageEvent): Da
       id: redirect.id,
       label: `${redirect.source}: deal the damage to ${to.name} instead`,
       to,
+    });
+  }
+
+  // Martyrdom: nothing happens once the creature has left, or for damage it is dealt itself.
+  for (const peel of ctx.state.peeledDamage ?? []) {
+    const to = ctx.state.battlefield.find((perm) => perm.id === peel.toId);
+    if (
+      to === undefined ||
+      !canBeDealtDamage(ctx, to) ||
+      peel.recipientId === to.id ||
+      peel.recipientId !==
+        (recipient.kind === 'player' ? recipient.player.id : recipient.permanent.id)
+    )
+      continue;
+    modifiers.push({
+      kind: 'peel',
+      id: peel.id,
+      label: `${peel.source}: deal ${peel.amount} of the damage to ${to.name} instead`,
+      to,
+      upTo: peel.amount,
+      onApplied: (taken) => {
+        peel.amount -= taken;
+        if (peel.amount <= 0)
+          ctx.state.peeledDamage = ctx.state.peeledDamage?.filter((entry) => entry !== peel) ?? [];
+      },
     });
   }
 
@@ -870,6 +906,10 @@ function signature(amount: number, order: readonly DamageModifier[]): string {
       // What applies after it is read for the new recipient, so the order ends here.
       preventions.push([modifier.id, amount]);
       return JSON.stringify([amount, preventions]);
+    } else if (modifier.kind === 'peel') {
+      const taken = Math.min(amount, modifier.upTo);
+      preventions.push([modifier.id, taken]);
+      amount -= taken;
     } else {
       const prevented = preventedBy(modifier, amount);
       if (modifier.outcomeBearing) preventions.push([modifier.id, prevented]);
@@ -908,6 +948,7 @@ export function* runDamageModifiers(
   let redirectedTo: EnginePermanent | undefined;
   const applied = new Set<string>();
   const prevented: DamageResult['prevented'] = [];
+  const peeled: NonNullable<DamageResult['peeled']> = [];
   while (amount > 0) {
     const pending = collectDamageModifiers(ctx, event).filter((m) => !applied.has(m.id));
     if (pending.length === 0) break;
@@ -950,6 +991,20 @@ export function* runDamageModifiers(
       event = { ...event, recipient: { kind: 'permanent', permanent: next.to } };
       continue;
     }
+    if (next.kind === 'peel') {
+      const taken = Math.min(amount, next.upTo);
+      amount -= taken;
+      next.onApplied(taken);
+      peeled.push({ to: next.to, amount: taken });
+      emit(ctx, 'damageRedirected', {
+        source: event.source.name,
+        from: recipientName(event),
+        target: next.to.name,
+        targetCardId: next.to.cardId,
+        amount: taken,
+      });
+      continue;
+    }
     const preventedAmount = preventedBy(next, amount);
     if (preventedAmount <= 0) {
       if (amount > 0) {
@@ -984,5 +1039,10 @@ export function* runDamageModifiers(
       );
     amount -= preventedAmount;
   }
-  return { amount, prevented, ...(redirectedTo === undefined ? {} : { redirectedTo }) };
+  return {
+    amount,
+    prevented,
+    ...(redirectedTo === undefined ? {} : { redirectedTo }),
+    ...(peeled.length === 0 ? {} : { peeled }),
+  };
 }

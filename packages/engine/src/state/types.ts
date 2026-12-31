@@ -922,6 +922,8 @@ export interface EngineEmblem {
   staticEffects?: StaticEffect[];
   /** "Instant and sorcery cards in your graveyard have retrace" (Wrenn and Six). */
   ruleStatics?: RuleStatic[];
+  /** "{1}{B}, Sacrifice a creature: …" (Ob Nixilis of the Black Oath), for its owner to activate. */
+  activatedAbilities?: ActivatedAbility[];
   /** When the emblem was created (CR 613.7), set with `staticEffects`. */
   timestamp?: number;
   /**
@@ -1453,6 +1455,15 @@ export interface EngineState extends GameState {
     covers: Selector;
     toId: ObjectId;
   }[];
+  /** "The next 1 damage that would be dealt to … is dealt to this creature instead" (Martyrdom). */
+  peeledDamage?: {
+    id: string;
+    source: string;
+    /** A player or a permanent. */
+    recipientId: string;
+    toId: ObjectId;
+    amount: number;
+  }[];
   /**
    * "The next time that source would deal damage this turn", doubled after a won flip and prevented
    * after a lost one (Desperate Gambit). `usedBy` names the damage event it applied to, so all the
@@ -1566,6 +1577,8 @@ export interface EngineState extends GameState {
   playerProtectionUntilNextTurn?: Record<PlayerId, number>;
   /** Protection from everything without the life lock (The One Ring), keyed like the above. */
   playerProtectionFromEverythingUntilNextTurn?: Record<PlayerId, number>;
+  /** Protection from one player until the protected one's next turn (Noble Heritage, CR 702.16k). */
+  playerProtectionFromPlayers?: { playerId: PlayerId; from: PlayerId; turn: number }[];
   /** Attack requirements made by resolved spells and abilities, until they expire (CR 508.1d). */
   attackRequirements?: AttackRequirementEntry[];
   /** Creatures that can't block because of a resolved spell or ability, until it expires. */

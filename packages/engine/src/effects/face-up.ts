@@ -23,6 +23,8 @@ export function* turnPermanentFaceUp(
   );
   const faceUp = getDefByOracleId(ctx, perm.oracleId, perm.name);
   perm.name = faceUp.name;
+  if (faceUp.cantBlock === true) perm.cantBlock = true;
+  if (faceUp.cantBeBlocked === true) perm.cantBeBlocked = true;
   emit(ctx, 'turnedFaceUp', { name: perm.name, cardId: perm.cardId }, playerId);
   // Megamorph (CR 702.37b): turned up for its megamorph cost, it gets a +1/+1 counter; and
   // "as it is turned face up" counters (Hooded Hydra) are there before any trigger sees it.

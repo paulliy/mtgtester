@@ -2104,7 +2104,13 @@ function parseActivatedLineForController(line: string, card: OracleCard): Activa
       const parsed = parseEffectSentence(sentence, ordinaryAlloc, card, {
         allocCount,
         ...(announcesX ? { announcesX: true as const } : {}),
-        quotedActivated: (text) => parseActivatedLine(text, card),
+        // What a planeswalker's ability quotes belongs to a token, a copy or an emblem, so the
+        // timing of loyalty abilities isn't part of it.
+        quotedActivated: (text) =>
+          parseActivatedLine(
+            text,
+            card.types.includes('Planeswalker') ? { ...card, types: ['Enchantment'] } : card,
+          ),
         // "{X}: Until end of turn, creatures you control have base power and toughness X/X"
         // (Mirror Entity): X is announced as the ability is activated (CR 107.3a, 602.2b).
         ...(announcesX ? { xBound: true } : {}),

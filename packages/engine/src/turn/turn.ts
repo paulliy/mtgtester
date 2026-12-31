@@ -312,6 +312,10 @@ function forgetLastTurn(ctx: GameContext, ap: EnginePlayerState): void {
     const since = shields?.[ap.id];
     if (since !== undefined && since < ctx.state.turnNumber) delete shields![ap.id];
   }
+  if (ctx.state.playerProtectionFromPlayers !== undefined)
+    ctx.state.playerProtectionFromPlayers = ctx.state.playerProtectionFromPlayers.filter(
+      ({ playerId, turn }) => playerId !== ap.id || turn >= ctx.state.turnNumber,
+    );
 }
 
 /** `additional`: an untap step inserted into a turn that is already under way (CR 500.8). */

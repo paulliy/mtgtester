@@ -1,3 +1,4 @@
+import { activateEmblem } from './emblem-abilities';
 import { turnPermanentFaceUp } from '../effects/face-up';
 import { paymentAidOf, type PermanentGains } from '../state/queries';
 import { zoneActivatedAbilities } from '../state/zone-grants';
@@ -881,6 +882,10 @@ function* applyPriorityActionBody(
       );
       return;
     }
+
+    case 'activateEmblem':
+      yield* activateEmblem(ctx, player, payload.emblemId, payload.index);
+      return;
 
     case 'foretell': {
       // Foretell (CR 702.143a/b): a special action during your turn — pay {2}, exile the card

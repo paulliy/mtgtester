@@ -336,6 +336,7 @@ import { phaseOutAnyOf, resolveInstantAct } from './instant-acts';
 import { resolveBargain } from './bargains';
 import { resolveClosingAct } from './closing-acts';
 import { bindPaidSpell, resolveFinalAct } from './final-acts';
+import { resolveOneOff } from './one-offs';
 import { forPaidPurpose, lookAtFaceDownCreatures } from './loose-ends';
 import { resolveLastAct } from './last-acts';
 import { noteCrew, resolveRelicAct } from './relic-acts';
@@ -583,10 +584,22 @@ function* millCards(ctx: GameContext, player: EnginePlayerState, count: number):
 }
 
 /** Every modifier of one damage event (CR 616.1), with what a prevention does besides preventing. */
-function applyDamageModifiers(ctx: GameContext, event: DamageEvent): GameGen<DamageResult> {
-  return runDamageModifiers(ctx, event, (followUp, amount) =>
+function* applyDamageModifiers(ctx: GameContext, event: DamageEvent): GameGen<DamageResult> {
+  const result = yield* runDamageModifiers(ctx, event, (followUp, amount) =>
     runPreventionFollowUp(ctx, followUp, amount),
   );
+  // The part a creature takes instead (Martyrdom) is damage to that creature, which its own
+  // prevention and replacement effects see (CR 614.9, 616.1f).
+  for (const { to, amount } of result.peeled ?? [])
+    yield* dealRedirectedDamage(ctx, event.source, to, amount, {
+      combat: event.combat,
+      sourceHasLifelink: sourceHasDamageKeyword(ctx, event.source, 'lifelink'),
+      ...(event.recipient.kind === 'permanent' && event.batch !== undefined
+        ? { dealtTotals: event.batch as Map<EnginePermanent, number> }
+        : {}),
+      freshRecipient: true,
+    });
+  return result;
 }
 
 /** Remove up to `count` counters of one kind from a permanent. */
@@ -1317,6 +1330,20 @@ export function* dealDamageToPlayer(
   return amount;
 }
 
+function sourceHasDamageKeyword(
+  ctx: GameContext,
+  source: EffectSource,
+  keyword: DamageKeyword,
+): boolean {
+  const permanent = ctx.state.battlefield.find(
+    (entry) =>
+      entry.cardId === source.cardId && (source.id === undefined || entry.id === source.id),
+  );
+  return permanent === undefined
+    ? source.lastKnownDamageKeywords?.includes(keyword) === true
+    : hasKeyword(ctx, permanent, keyword);
+}
+
 /**
  * Damage that would have been dealt to a player and is dealt to `target` instead (Pariah, CR
  * 614.9), after every modifier. The source's abilities apply as they would to any damage it deals
@@ -1331,17 +1358,14 @@ function* dealRedirectedDamage(
     combat: boolean;
     sourceHasLifelink: boolean;
     dealtTotals?: Map<EnginePermanent, number>;
+    /** Only part of the damage: what modifies damage to this creature hasn't applied yet. */
+    freshRecipient?: true;
   },
 ): GameGen<number> {
   if (amount <= 0) return 0;
-  const permanent = ctx.state.battlefield.find(
-    (entry) =>
-      entry.cardId === source.cardId && (source.id === undefined || entry.id === source.id),
-  );
   const sourceHas = (keyword: DamageKeyword): boolean =>
-    permanent === undefined
-      ? source.lastKnownDamageKeywords?.includes(keyword) === true
-      : hasKeyword(ctx, permanent, keyword);
+    sourceHasDamageKeyword(ctx, source, keyword);
+  const prepared = opts.freshRecipient === true ? {} : { preparedAmount: true as const };
   // A planeswalker loses that much loyalty instead (CR 120.3c).
   const { types } = computeCharacteristics(ctx, target);
   if (types.includes('Planeswalker') && !types.includes('Creature'))
@@ -1349,14 +1373,15 @@ function* dealRedirectedDamage(
       combat: opts.combat,
       sourceHasLifelink: opts.sourceHasLifelink,
       sourceTraits: effectSourceTraits(ctx, source),
-      preparedAmount: true,
+      ...prepared,
     });
   yield* dealDamageToCreature(ctx, source, target, amount, {
     combat: opts.combat,
     sourceHasDeathtouch: sourceHas('deathtouch'),
     sourceHasLifelink: opts.sourceHasLifelink,
     sourceHasInfect: sourceHas('infect'),
-    preparedAmount: true,
+    ...(opts.freshRecipient === true ? { sourceTraits: effectSourceTraits(ctx, source) } : {}),
+    ...prepared,
     ...(opts.dealtTotals === undefined ? {} : { dealtTotals: opts.dealtTotals }),
   });
   return amount;
@@ -8073,6 +8098,9 @@ function* executeAbilityEffects(
             ? {}
             : { staticEffects: effect.staticEffects, timestamp: ctx.state.nextTimestamp++ }),
           ...(effect.ruleStatics === undefined ? {} : { ruleStatics: effect.ruleStatics }),
+          ...(effect.activatedAbilities === undefined
+            ? {}
+            : { activatedAbilities: effect.activatedAbilities }),
         });
         emit(ctx, 'createEmblem', { player: owner.id, name: effect.name }, owner.id);
         break;
@@ -9050,6 +9078,17 @@ function* executeAbilityEffects(
           chosenReferents(effect.targetSlot),
           effect.exileInstead,
         );
+        break;
+      case 'nameCardDig':
+      case 'nextDamageToSource':
+      case 'revealTopToExile':
+      case 'turnFaceDown':
+        yield* resolveOneOff(ctx, source, controller, effect, {
+          ref,
+          chosen: chosenReferents,
+          eventAmount: () => scope.damageDealt ?? 0,
+          self: sourcePermanent,
+        });
         break;
       case 'castDefeatedSiege':
         yield* castDefeatedSiege(ctx, source, controller);
@@ -16987,6 +17026,14 @@ function* executeAbilityEffects(
         });
         const changes = effect.changes.map((change): CharacteristicChange => {
           const op = change.op;
+          if ('addActivatedAbility' in op && op.addActivatedAbility.onlyPlayer === 'granter')
+            return {
+              ...change,
+              op: {
+                ...op,
+                addActivatedAbility: { ...op.addActivatedAbility, onlyPlayer: controller.id },
+              },
+            };
           if (change.live === true || op.layer !== 7) return change;
           if ('setPower' in op)
             return {
@@ -21554,6 +21601,7 @@ export function endUntilEotEffects(ctx: GameContext): void {
   delete ctx.state.nextSpellUncounterable;
   delete ctx.state.nextMatchingSpellUncounterable;
   delete ctx.state.damageRedirections;
+  delete ctx.state.peeledDamage;
   delete ctx.state.gambledDamage;
   delete ctx.state.voteChooser;
   delete ctx.state.nextSpellPaymentAids;

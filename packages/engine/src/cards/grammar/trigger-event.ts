@@ -40,6 +40,7 @@ import { parseTriggerDeedHead } from './trigger-deeds';
 import { parseTriggerGambitHead } from './trigger-gambits';
 import { parseFinalHead } from './final-acts';
 import { parseLooseHead } from './loose-ends';
+import { parseOneOffHead } from './one-offs';
 import { parseLastHead } from './last-acts';
 import { parseEnchantedPlayerMill, parseRelicHead } from './relic-triggers';
 import { parseCreatureActHead } from './creature-acts';
@@ -1179,7 +1180,8 @@ export function parseTriggerHead(
     parseRelicHead(line) ??
     parseLastHead(line) ??
     parseFinalHead(line) ??
-    parseLooseHead(line);
+    parseLooseHead(line) ??
+    parseOneOffHead(line);
   if (event !== null) return { implicitCondition: undefined, eventCondition: undefined, ...event };
   noteSlotFailure('trigger event', line);
   return null;

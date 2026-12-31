@@ -54,5 +54,17 @@ export function rollDice(
     undefined,
     { naturals: kept },
   );
+  for (const result of kept)
+    queuePlayerTriggersForEvent(
+      ctx,
+      'rollsDice',
+      playerId,
+      result,
+      undefined,
+      undefined,
+      undefined,
+      undefined,
+      { naturals: [result], eachDie: true },
+    );
   return kept;
 }

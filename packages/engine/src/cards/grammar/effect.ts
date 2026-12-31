@@ -478,6 +478,20 @@ export const ANTHEM_RE =
   /^(.+?) (?:gets? ([+-]\d+)\/([+-]\d+)(?: and (?:have|has) (.+))?|(?:have|has) (.+))$/;
 
 /**
+ * An emblem's own activated ability: it has no {T}, no card to sacrifice and here no target, and
+ * is paid with mana and one other cost that names something its owner controls.
+ */
+function emblemMayHave({ costs, ability, condition, ...rest }: ActivatedAbility): boolean {
+  return (
+    ability.targets.length === 0 &&
+    ability.modes === undefined &&
+    condition === undefined &&
+    rest.oncePerTurn !== true &&
+    costs.every(({ kind }) => kind === 'mana' || kind === 'sacrificeOther')
+  );
+}
+
+/**
  * An emblem's anthem: "Creatures you control get +2/+2 and have flying" (Elspeth, Sun's
  * Champion), "Artifacts, creatures, enchantments, and lands you control have indestructible"
  * (Elspeth, Knight-Errant).
@@ -4725,7 +4739,21 @@ function parseEffectSentenceUntraced(
         return [{ op: 'createEmblem', name: `${card.name} emblem`, abilities, ...owner() }];
       const ruleStatics = parseZoneGrant(quoted, card);
       const staticEffects = ruleStatics === null ? parseEmblemStatics(quoted, card) : null;
-      if (ruleStatics === null && staticEffects === null) return null;
+      if (ruleStatics === null && staticEffects === null) {
+        const printed = at < 0 ? quoted : card.oracleText.slice(at, at + quoted.length);
+        const activated = opts.quotedActivated?.(printed) ?? null;
+        return activated !== null && emblemMayHave(activated)
+          ? [
+              {
+                op: 'createEmblem',
+                name: `${card.name} emblem`,
+                abilities: [],
+                activatedAbilities: [activated],
+                ...owner(),
+              },
+            ]
+          : null;
+      }
       return [
         {
           op: 'createEmblem',

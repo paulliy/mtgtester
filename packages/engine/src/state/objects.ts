@@ -8167,6 +8167,8 @@ export function queuePlayerTriggersForEvent(
     leftoverId?: ObjectId;
     /** `rollsDice`: what each die that counts shows, before any modifier (CR 706.2). */
     naturals?: readonly number[];
+    /** `rollsDice`: this is the event for one die, whose result is `amount`. */
+    eachDie?: true;
     /** `putsCounters`: the permanent or player they were put on. */
     putOn?: string;
   } = {},
@@ -8230,6 +8232,7 @@ export function queuePlayerTriggersForEvent(
       facts.naturals?.includes(spec.natural) !== true
     )
       return null;
+    if (spec.when === 'rollsDice' && spec.eachDie !== facts.eachDie) return null;
     if (spec.when === 'playsLand') {
       if (spec.playedFrom !== undefined && facts.land?.from !== spec.playedFrom) return null;
       if (
