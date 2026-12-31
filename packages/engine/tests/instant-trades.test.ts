@@ -11,6 +11,8 @@ import type { OracleCard } from '@mtg/shared';
 import { describe, expect, it } from 'vitest';
 import { interpretCard } from '../src/cards/interpret';
 import { parseCardScenarioFile, type CardScenario } from '../src/testing/card-scenario';
+import type { GameContext } from '../src/state/types';
+import { buildPlayerView } from '../src/view/view';
 import { oracle } from './fixtures';
 import { runScenario, scenarioFailures } from './scenario/runner';
 
@@ -114,6 +116,33 @@ const support = [
   spell('Lab Insight', 'Sorcery', '{1}', 'Draw a card.'),
   spell('Lab Lesson', 'Sorcery', '{U}', 'Draw a card, then discard a card.'),
 ];
+
+/** Everything the player who is asked next can see, as the text of their view and options. */
+function stoppedView(card: string, spec: Play): string {
+  const file = parseCardScenarioFile(
+    {
+      schemaVersion: 1,
+      card,
+      supportCards: support,
+      scenarios: [
+        {
+          id: 'case',
+          title: card,
+          clauses: [1],
+          instructions: ['Play the script.'],
+          expectedOutcome: 'The next choice is asked.',
+          expect: [],
+          ...spec,
+        },
+      ],
+    },
+    card,
+  );
+  const run = runScenario(file, file.scenarios[0] as CardScenario, { stopAtChoice: true });
+  expect(run.stoppedAt?.decidingPlayer).toBe('P2');
+  const { ctx } = run.engine as unknown as { ctx: GameContext };
+  return JSON.stringify([run.stoppedAt, buildPlayerView(ctx, 'P2')]);
+}
 
 /** Plays a script through the production engine; every step must be used and every fact hold. */
 function play(card: string, spec: Play): void {
@@ -401,7 +430,7 @@ describe('creatures', () => {
       seats: board(['Lab Brute', ...islands(4)], [anonymous], { libraryTop: ['Lab Trinket'] }),
       script: [cast],
       expect: [
-        { event: { type: 'zoneChange', payload: 'Face-down permanent', count: 3 } },
+        { event: { type: 'zoneChange', payload: 'Face-down permanent', count: 6 } },
         inZone('P1', 'battlefield', { lacks: ['Lab Brute', 'Lab Trinket'] }),
       ],
     });
@@ -529,8 +558,17 @@ describe('cards and life', () => {
       expect: [
         inZone('P1', 'hand', { has: [...first] }),
         { event: { type: 'zoneChange', payload: 'Face-down card', count: 3 } },
+        { event: { type: 'zoneChange', payload: 'Lab Bear', count: 0 } },
+        { event: { type: 'revealCard', payload: 'Lab Trinket', count: 1 } },
       ],
     });
+    // While the opponent chooses, their view names the cards of the face-up pile only.
+    const asked = stoppedView(hostile, {
+      seats: board(swamps(4), [hostile], { libraryTop: [...first, ...second] }),
+      script: [p1('/^Cast Hostile Negotiations/'), p1('/^Turn pile 2 face up/'), p1('/P2/')],
+    });
+    for (const name of second) expect(asked).toContain(name);
+    for (const name of first) expect(asked).not.toContain(name);
   });
 
   it('invoke-calamity — Invoke Calamity: the two spells share the six mana', () => {
