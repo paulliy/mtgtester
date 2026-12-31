@@ -13,6 +13,7 @@
   "exclude": [
     "src/**/*.test.ts",
     "src/cards/card-evidence-input.fixtures.ts",
+    "src/cards/unread-card.fixtures.ts",
     "src/cli/test-cards-l4-l6.ts",
     "src/cli/test-cards-l7-coverage.ts",
     "src/cli/fuzz.ts",

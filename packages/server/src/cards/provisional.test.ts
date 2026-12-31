@@ -18,7 +18,7 @@ import {
 } from './provisional';
 import { loadProvisionalCatalog } from './provisional-load';
 import { unmodeledCardNames } from '../match/setup';
-import { UNREAD_NAME, UNREAD_PATCH_TEXT, UNREAD_ROW } from './unread-card.fixture';
+import { UNREAD_NAME, UNREAD_PATCH_TEXT, UNREAD_ROW } from './unread-card.fixtures';
 
 const REPO = resolve(__dirname, '../../../..');
 const PINNED = JSON.parse(

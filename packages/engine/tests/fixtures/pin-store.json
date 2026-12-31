@@ -1808,6 +1808,7 @@
     "Lazotep Quarry": "332559842888bf4e1ab7b1951363a7955d4a4b1403833eee2d7541c45a58c94f",
     "Leadership Vacuum": "b4d24cedaee3ab520a029ccac8e923fe61b485706cb14ea95c0767ccf6ff5b6b",
     "Leaf-Crowned Elder": "197c79ed74b5baa110f57c9cf78e8cdff55e5c157e19be3a23bb10eae9ed0e2f",
+    "Leapfrog": "24819380a855517bbac37dc25d3d9dae9f73a18e731e4e131130ee901e5227f0",
     "Leaping Ambush": "0ceaf5dd626757903c087aacc1c4ebf9ace2633c6aa0183b8d80c9b4966cb319",
     "Legate Lanius, Caesar's Ace": "b000b11ae2191be607f0b13d2223e7942b0b2cf5bceca989728a05cdc78f1482",
     "Legion Leadership // Legion Stronghold": "d8607bb42245792c43210f1722afa9950432e67ff059bf244d4838b1a7c865cd",
@@ -20538,6 +20539,36 @@
       "oracleText": "You may have this creature enter as a copy of any creature on the battlefield, except it enters with a shield counter on it if you control that creature. (If it would be dealt damage or destroyed, remove a shield counter from it instead.)",
       "power": "0",
       "toughness": "0",
+      "loyalty": null,
+      "defense": null,
+      "keywords": [],
+      "layout": "normal",
+      "commanderLegality": "legal",
+      "isBasicLand": false
+    },
+    "24819380a855517bbac37dc25d3d9dae9f73a18e731e4e131130ee901e5227f0": {
+      "oracleId": "6614dbe5-d7c7-4a51-91db-912764050269",
+      "scryfallId": "0eefa088-cc53-41a4-b5ad-88483915cd8f",
+      "name": "Leapfrog",
+      "manaCost": "{2}{U}",
+      "cmc": 3,
+      "colors": [
+        "U"
+      ],
+      "colorIdentity": [
+        "U"
+      ],
+      "typeLine": "Creature — Frog",
+      "supertypes": [],
+      "types": [
+        "Creature"
+      ],
+      "subtypes": [
+        "Frog"
+      ],
+      "oracleText": "This creature has flying as long as you've cast an instant or sorcery spell this turn.",
+      "power": "3",
+      "toughness": "1",
       "loyalty": null,
       "defense": null,
       "keywords": [],

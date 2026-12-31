@@ -18,7 +18,7 @@ import {
   smokeTest,
   type SmokeResult,
 } from '../../../../scripts/card-compiler/lib';
-import { UNREAD_ROW } from './unread-card.fixture';
+import { UNREAD_ROW } from './unread-card.fixtures';
 
 const root = resolve(import.meta.dirname, '../../../..');
 const patchOf = (slug: string, trial = '01') =>

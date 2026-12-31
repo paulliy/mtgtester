@@ -7533,6 +7533,17 @@ export function coverageFlows(h: Helpers): Record<string, Flow> {
       await expect(powerToughness(page, 'P1', 'Scenario Bear', '3/3')).toHaveCount(1);
       await expect(powerToughness(page, 'P2', 'Scenario Bear', '2/2')).toHaveCount(1);
     },
+    'leapfrog-flies-after-an-instant': async (page) => {
+      await expect(permanent(page, 'P1', 'Leapfrog')).toHaveCount(1);
+      await expect(keyword(page, 'P1', 'Leapfrog', 'flying')).toHaveCount(0);
+      await castOnly(page, 'Scenario Tonic');
+      await passStackUntil(page, keyword(page, 'P1', 'Leapfrog', 'flying'));
+    },
+    'leapfrog-stays-down-after-a-creature': async (page) => {
+      await castOnly(page, 'Scenario Pup');
+      await passStackUntil(page, permanent(page, 'P1', 'Scenario Pup'));
+      await expect(keyword(page, 'P1', 'Leapfrog', 'flying')).toHaveCount(0);
+    },
     'encroaching-mycosynth-makes-artifacts': async (page) => {
       await castOnly(page, 'Encroaching Mycosynth');
       await passStackUntil(page, permanent(page, 'P1', 'Encroaching Mycosynth'));

@@ -13134,6 +13134,16 @@ export const RUNNER_SCENARIO_FILES: ReadonlyArray<{ name: string; file: CardScen
     ),
   },
   {
+    name: 'leapfrog.json',
+    file: scenarioFile(
+      'leapfrog.json',
+      readFileSync(
+        new URL('../../../../packages/engine/tests/scenarios/leapfrog.json', import.meta.url),
+        'utf8',
+      ),
+    ),
+  },
+  {
     name: 'legate-lanius-caesars-ace.json',
     file: scenarioFile(
       'legate-lanius-caesars-ace.json',

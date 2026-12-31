@@ -24,7 +24,7 @@ import {
   UNREAD_PATCH,
   UNREAD_PATCH_TEXT,
   UNREAD_ROW,
-} from './unread-card.fixture';
+} from './unread-card.fixtures';
 
 const root = resolve(import.meta.dirname, '../../../..');
 const PATCH = UNREAD_PATCH;
