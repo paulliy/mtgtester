@@ -649,12 +649,15 @@ function* redistributeLife(
   }
 }
 
-/** Everything Comes to Dust: the convoking creatures as they are now, wherever that is. */
+/** Everything Comes to Dust: the convoking creatures as they are now, or last were (CR 608.2h). */
 function* exileAllButConvokedKinds(ctx: GameContext, source: EffectSource): GameGen<void> {
-  const convoked = source.resolvingStackObject?.card?.convokedByIds ?? [];
-  const kinds = new Set(
-    permanentsWith(ctx, convoked).flatMap((perm) => creatureTypesOf(ctx, perm)),
-  );
+  const spell = source.resolvingStackObject?.card;
+  const kinds = new Set([
+    ...permanentsWith(ctx, spell?.convokedByIds ?? []).flatMap((perm) =>
+      creatureTypesOf(ctx, perm),
+    ),
+    ...(spell?.departedConvokerSubtypes ?? []),
+  ]);
   yield* movePermanentsTogether(
     ctx,
     ctx.state.battlefield.filter((perm) => {

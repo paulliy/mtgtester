@@ -27,6 +27,12 @@ const SUPPORT = [
   creature('Scenario Elf', 'Elf', '1'),
   spell('Scenario Salve', 'Sorcery', 'You gain 3 life.'),
   spell('Scenario Salute', 'Instant', 'You gain 2 life.', '{0}'),
+  spell(
+    'Scenario Recall',
+    'Instant',
+    "Return target creature you control to its owner's hand.",
+    '{0}',
+  ),
   spell('Scenario Epic', 'Sorcery', 'You gain 5 life.', '{5}'),
   spell('Scenario Offering', 'Sorcery', 'Sacrifice a creature.', '{0}'),
   spell('Scenario Relic', 'Artifact', '{T}: Add {C}.', '{3}'),
@@ -170,6 +176,20 @@ const CASES: Case[] = [
     { P1: {}, P2: { battlefield: ['Scenario Elf', 'Island'] } },
     [cast('Everything Comes to Dust')],
     [zone('P2', 'exile', ['Scenario Elf']), zone('P2', 'battlefield', ['Island'])],
+  ],
+  [
+    'a convoking creature that left still counts, as it last was',
+    'Everything Comes to Dust',
+    lands(['Plains', 9]),
+    {
+      P1: { battlefield: ['Scenario Elf'], hand: ['Scenario Recall'] },
+      P2: { battlefield: ['Scenario Elf', 'Scenario Ogre'] },
+    },
+    [cast('Everything Comes to Dust'), P1('/^Cast Scenario Recall/', ['Scenario Elf'])],
+    [
+      zone('P1', 'hand', ['Scenario Elf']),
+      zone('P2', 'battlefield', ['Scenario Elf'], ['Scenario Ogre']),
+    ],
   ],
   [
     'overloaded, it animates each noncreature artifact you control',

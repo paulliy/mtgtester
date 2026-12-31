@@ -615,6 +615,8 @@ export interface EngineCardObject extends EngineObject, CastRecord {
   creaturesConvokedToCast?: number;
   /** The permanents tapped to convoke it (Lethal Scheme). */
   convokedByIds?: ObjectId[];
+  /** The subtypes of those that have left since, as they last were (CR 608.2h). */
+  departedConvokerSubtypes?: string[];
   /** When this card arrived in the graveyard, for a static ability that works there (Anger). */
   graveyardTimestamp?: number;
   /** The turn this card was put into the graveyard it is in, and whether from the battlefield. */

@@ -5945,6 +5945,11 @@ function rememberLeavingSourceTraits(
     const scope = entry.triggerScope;
     if ((scope?.triggerObjectId ?? scope?.eventObjectId) === perm.id)
       scope!.triggerObjectFacts = facts;
+    if (entry.card?.convokedByIds?.includes(perm.id) === true)
+      entry.card.departedConvokerSubtypes = [
+        ...(entry.card.departedConvokerSubtypes ?? []),
+        ...facts.candidate.subtypes,
+      ];
   }
   for (const pending of ctx.state.pendingTriggers) {
     const scope = pending.scope;
