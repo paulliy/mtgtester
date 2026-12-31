@@ -1,0 +1,70 @@
+{
+  "schemaVersion": 1,
+  "card": "Ancient Excavation",
+  "supportCards": [
+    {
+      "name": "Scenario Bear",
+      "typeLine": "Creature — Bear",
+      "manaCost": "{1}",
+      "oracleText": "",
+      "power": "2",
+      "toughness": "2"
+    },
+    {
+      "name": "Scenario Brute",
+      "typeLine": "Creature — Ogre",
+      "manaCost": "{2}",
+      "oracleText": "",
+      "power": "4",
+      "toughness": "4"
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "ancient-excavation-turns-a-hand-over",
+      "title": "Ancient Excavation: dig, then discard",
+      "clauses": [1],
+      "instructions": [
+        "Cast Ancient Excavation with two other cards in your hand.",
+        "Discard Scenario Bear and Scenario Brute."
+      ],
+      "expectedOutcome": "You drew two cards, and two cards are left in your hand.",
+      "seats": {
+        "P1": {
+          "hand": ["Ancient Excavation", "Scenario Bear", "Scenario Brute"],
+          "battlefield": ["Island", "Island", "Swamp", "Swamp"]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/^Cast Ancient Excavation/"
+        },
+        {
+          "player": "P1",
+          "choose": "/^Discard Scenario Bear/"
+        },
+        {
+          "player": "P1",
+          "choose": "/^Discard Scenario Brute/"
+        }
+      ],
+      "expect": [
+        {
+          "zone": {
+            "player": "P1",
+            "zone": "graveyard",
+            "has": ["Scenario Bear", "Scenario Brute"]
+          }
+        },
+        {
+          "event": {
+            "type": "draw",
+            "payload": "P1",
+            "count": 2
+          }
+        }
+      ]
+    }
+  ]
+}

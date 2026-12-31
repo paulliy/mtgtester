@@ -1,0 +1,76 @@
+{
+  "schemaVersion": 1,
+  "card": "Repulsive Mutation",
+  "supportCards": [
+    {
+      "name": "Scenario Study Hall",
+      "typeLine": "Sorcery",
+      "manaCost": "{1}",
+      "oracleText": "You gain 3 life."
+    },
+    {
+      "name": "Scenario Bear",
+      "typeLine": "Creature — Bear",
+      "manaCost": "{1}",
+      "oracleText": "",
+      "power": "2",
+      "toughness": "2"
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "repulsive-mutation-raises-the-price",
+      "title": "Repulsive Mutation: bigger bear, bigger bill",
+      "clauses": [1],
+      "instructions": [
+        "Let P2 cast Scenario Study Hall.",
+        "Cast Repulsive Mutation with X = 2 on Scenario Bear, and choose Scenario Study Hall as the spell."
+      ],
+      "expectedOutcome": "Scenario Bear is 4/4. P2 has only three more mana, so the spell is countered.",
+      "turn": {
+        "player": "P2",
+        "number": 5
+      },
+      "seats": {
+        "P1": {
+          "hand": ["Repulsive Mutation"],
+          "battlefield": ["Scenario Bear", "Forest", "Forest", "Island", "Island"]
+        },
+        "P2": {
+          "hand": ["Scenario Study Hall"],
+          "battlefield": ["Swamp", "Swamp", "Swamp", "Swamp"]
+        }
+      },
+      "script": [
+        {
+          "player": "P2",
+          "choose": "/^Cast Scenario Study Hall/"
+        },
+        {
+          "player": "P1",
+          "choose": "/^Cast Repulsive Mutation.*X ?= ?2/",
+          "targets": ["Scenario Bear"]
+        },
+        {
+          "player": "P1",
+          "choose": "/^Target Scenario Study Hall/"
+        }
+      ],
+      "expect": [
+        {
+          "life": {
+            "player": "P2",
+            "equals": 40
+          }
+        },
+        {
+          "stats": {
+            "card": "Scenario Bear",
+            "power": 4,
+            "toughness": 4
+          }
+        }
+      ]
+    }
+  ]
+}

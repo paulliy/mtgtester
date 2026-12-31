@@ -1,0 +1,73 @@
+{
+  "schemaVersion": 1,
+  "card": "You Cannot Pass!",
+  "supportCards": [
+    {
+      "name": "Scenario Chief",
+      "typeLine": "Legendary Creature — Bear",
+      "manaCost": "{2}",
+      "oracleText": "",
+      "power": "3",
+      "toughness": "3"
+    },
+    {
+      "name": "Scenario Guard",
+      "typeLine": "Creature — Soldier",
+      "manaCost": "{2}",
+      "oracleText": "",
+      "power": "1",
+      "toughness": "6"
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "you-cannot-pass-stops-the-guard",
+      "title": "You Cannot Pass!: the chief says no",
+      "clauses": [1],
+      "instructions": [
+        "Attack P2 with Scenario Chief, which is legendary. P2 blocks with Scenario Guard.",
+        "Cast You Cannot Pass! on Scenario Guard."
+      ],
+      "expectedOutcome": "Scenario Guard is destroyed.",
+      "continue": {
+        "throughCombat": true,
+        "toPostcombatMain": true
+      },
+      "seats": {
+        "P1": {
+          "hand": ["You Cannot Pass!"],
+          "battlefield": ["Scenario Chief", "Plains"]
+        },
+        "P2": {
+          "battlefield": ["Scenario Guard"]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "Declare attackers",
+          "targets": ["P2"]
+        },
+        {
+          "player": "P2",
+          "choose": "Declare blockers",
+          "targets": ["Scenario Chief"]
+        },
+        {
+          "player": "P1",
+          "choose": "/^Cast You Cannot Pass!/",
+          "targets": ["Scenario Guard"]
+        }
+      ],
+      "expect": [
+        {
+          "zone": {
+            "player": "P2",
+            "zone": "graveyard",
+            "has": ["Scenario Guard"]
+          }
+        }
+      ]
+    }
+  ]
+}

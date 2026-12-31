@@ -1,0 +1,71 @@
+{
+  "schemaVersion": 1,
+  "card": "Back for More",
+  "supportCards": [
+    {
+      "name": "Scenario Brute",
+      "typeLine": "Creature — Ogre",
+      "manaCost": "{2}",
+      "oracleText": "",
+      "power": "4",
+      "toughness": "4"
+    },
+    {
+      "name": "Scenario Raptor",
+      "typeLine": "Creature — Dinosaur",
+      "manaCost": "{1}{G}",
+      "oracleText": "",
+      "power": "3",
+      "toughness": "3"
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "back-for-more-picks-a-fight",
+      "title": "Back for More: round two",
+      "clauses": [1],
+      "instructions": [
+        "Cast Back for More on Scenario Brute in your graveyard.",
+        "It fights Scenario Raptor."
+      ],
+      "expectedOutcome": "Scenario Brute is back, and Scenario Raptor is dead.",
+      "seats": {
+        "P1": {
+          "hand": ["Back for More"],
+          "battlefield": ["Swamp", "Swamp", "Swamp", "Forest", "Forest", "Forest"],
+          "graveyard": ["Scenario Brute"]
+        },
+        "P2": {
+          "battlefield": ["Scenario Raptor"]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/^Cast Back for More/",
+          "targets": ["Scenario Brute"]
+        },
+        {
+          "player": "P1",
+          "choose": "/^Target Scenario Raptor/"
+        }
+      ],
+      "expect": [
+        {
+          "zone": {
+            "player": "P1",
+            "zone": "battlefield",
+            "has": ["Scenario Brute"]
+          }
+        },
+        {
+          "zone": {
+            "player": "P2",
+            "zone": "graveyard",
+            "has": ["Scenario Raptor"]
+          }
+        }
+      ]
+    }
+  ]
+}

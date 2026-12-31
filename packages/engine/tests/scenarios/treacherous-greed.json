@@ -1,0 +1,68 @@
+{
+  "schemaVersion": 1,
+  "card": "Treacherous Greed",
+  "supportCards": [
+    {
+      "name": "Scenario Bear",
+      "typeLine": "Creature — Bear",
+      "manaCost": "{1}",
+      "oracleText": "",
+      "power": "2",
+      "toughness": "2"
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "treacherous-greed-cashes-in-a-bear",
+      "title": "Treacherous Greed: thanks for your service",
+      "clauses": [1, 2],
+      "instructions": [
+        "Attack P2 with Scenario Bear, which deals 2 damage.",
+        "Cast Treacherous Greed, sacrificing Scenario Bear."
+      ],
+      "expectedOutcome": "You drew three cards. P2 is at 35 life, and you are at 43.",
+      "continue": {
+        "throughCombat": true,
+        "toPostcombatMain": true
+      },
+      "seats": {
+        "P1": {
+          "hand": ["Treacherous Greed"],
+          "battlefield": ["Scenario Bear", "Plains", "Swamp", "Swamp"]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "Declare attackers",
+          "targets": ["P2"]
+        },
+        {
+          "player": "P1",
+          "choose": "/^Cast Treacherous Greed/"
+        }
+      ],
+      "expect": [
+        {
+          "life": {
+            "player": "P2",
+            "equals": 35
+          }
+        },
+        {
+          "life": {
+            "player": "P1",
+            "equals": 43
+          }
+        },
+        {
+          "zone": {
+            "player": "P1",
+            "zone": "graveyard",
+            "has": ["Scenario Bear"]
+          }
+        }
+      ]
+    }
+  ]
+}

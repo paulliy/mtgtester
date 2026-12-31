@@ -1,0 +1,64 @@
+{
+  "schemaVersion": 1,
+  "card": "Invert Polarity",
+  "supportCards": [
+    {
+      "name": "Scenario Study Hall",
+      "typeLine": "Sorcery",
+      "manaCost": "{1}",
+      "oracleText": "You gain 3 life."
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "invert-polarity-takes-the-spell",
+      "title": "Invert Polarity: mine now",
+      "clauses": [1],
+      "instructions": [
+        "Let P2 cast Scenario Study Hall.",
+        "Cast Invert Polarity on it. You win the flip."
+      ],
+      "expectedOutcome": "You control Scenario Study Hall, so you gain the 3 life.",
+      "seed": "inv-2",
+      "turn": {
+        "player": "P2",
+        "number": 5
+      },
+      "seats": {
+        "P1": {
+          "hand": ["Invert Polarity"],
+          "battlefield": ["Island", "Island", "Mountain"]
+        },
+        "P2": {
+          "hand": ["Scenario Study Hall"],
+          "battlefield": ["Swamp"]
+        }
+      },
+      "script": [
+        {
+          "player": "P2",
+          "choose": "/^Cast Scenario Study Hall/"
+        },
+        {
+          "player": "P1",
+          "choose": "/^Cast Invert Polarity/",
+          "targets": ["Scenario Study Hall"]
+        }
+      ],
+      "expect": [
+        {
+          "life": {
+            "player": "P1",
+            "equals": 43
+          }
+        },
+        {
+          "life": {
+            "player": "P2",
+            "equals": 40
+          }
+        }
+      ]
+    }
+  ]
+}

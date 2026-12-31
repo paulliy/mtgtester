@@ -1,0 +1,79 @@
+{
+  "schemaVersion": 1,
+  "card": "Mutational Advantage",
+  "supportCards": [
+    {
+      "name": "Scenario Bear",
+      "typeLine": "Creature — Bear",
+      "manaCost": "{1}",
+      "oracleText": "",
+      "power": "2",
+      "toughness": "2"
+    },
+    {
+      "name": "Scenario Inferno",
+      "typeLine": "Sorcery",
+      "manaCost": "{R}",
+      "oracleText": "Scenario Inferno deals 5 damage to target creature."
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "mutational-advantage-shrugs-off-fire",
+      "title": "Mutational Advantage: fireproof",
+      "clauses": [1],
+      "instructions": [
+        "Cast Mutational Advantage and proliferate Scenario Bear.",
+        "Cast Scenario Inferno on your own Scenario Bear."
+      ],
+      "expectedOutcome": "The 5 damage is prevented, and Scenario Bear is a 4/4 with two counters.",
+      "seats": {
+        "P1": {
+          "hand": ["Mutational Advantage", "Scenario Inferno"],
+          "battlefield": [
+            {
+              "card": "Scenario Bear",
+              "counters": {
+                "+1/+1": 1
+              }
+            },
+            "Forest",
+            "Forest",
+            "Island",
+            "Mountain"
+          ]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/^Cast Mutational Advantage/"
+        },
+        {
+          "player": "P1",
+          "choose": "/^Proliferate Scenario Bear/"
+        },
+        {
+          "player": "P1",
+          "choose": "/^Cast Scenario Inferno/",
+          "targets": ["Scenario Bear"]
+        }
+      ],
+      "expect": [
+        {
+          "stats": {
+            "card": "Scenario Bear",
+            "power": 4,
+            "toughness": 4
+          }
+        },
+        {
+          "keywords": {
+            "card": "Scenario Bear",
+            "has": ["hexproof", "indestructible"]
+          }
+        }
+      ]
+    }
+  ]
+}

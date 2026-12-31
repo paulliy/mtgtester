@@ -1,0 +1,68 @@
+{
+  "schemaVersion": 1,
+  "card": "Aether Spike",
+  "supportCards": [
+    {
+      "name": "Scenario Study Hall",
+      "typeLine": "Sorcery",
+      "manaCost": "{1}",
+      "oracleText": "You gain 3 life."
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "aether-spike-spends-energy",
+      "title": "Aether Spike: three energy, three mana",
+      "clauses": [1],
+      "instructions": [
+        "Let P2 cast Scenario Study Hall.",
+        "Cast Aether Spike on it and pay all three of your {E}."
+      ],
+      "expectedOutcome": "P2 can’t pay {3}, so Scenario Study Hall is countered. You have no energy left.",
+      "turn": {
+        "player": "P2",
+        "number": 5
+      },
+      "seats": {
+        "P1": {
+          "hand": ["Aether Spike"],
+          "battlefield": ["Island", "Island"],
+          "energy": 1
+        },
+        "P2": {
+          "hand": ["Scenario Study Hall"],
+          "battlefield": ["Swamp", "Swamp", "Swamp"]
+        }
+      },
+      "script": [
+        {
+          "player": "P2",
+          "choose": "/^Cast Scenario Study Hall/"
+        },
+        {
+          "player": "P1",
+          "choose": "/^Cast Aether Spike/",
+          "targets": ["Scenario Study Hall"]
+        },
+        {
+          "player": "P1",
+          "choose": "/3/"
+        }
+      ],
+      "expect": [
+        {
+          "life": {
+            "player": "P2",
+            "equals": 40
+          }
+        },
+        {
+          "energy": {
+            "player": "P1",
+            "equals": 0
+          }
+        }
+      ]
+    }
+  ]
+}

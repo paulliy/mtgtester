@@ -1,0 +1,65 @@
+{
+  "schemaVersion": 1,
+  "card": "Swallowed by Leviathan",
+  "supportCards": [
+    {
+      "name": "Scenario Study Hall",
+      "typeLine": "Sorcery",
+      "manaCost": "{1}",
+      "oracleText": "You gain 3 life."
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "swallowed-by-leviathan-counts-the-graveyard",
+      "title": "Swallowed by Leviathan: count the graveyard",
+      "clauses": [1],
+      "instructions": [
+        "Let P2 cast Scenario Study Hall.",
+        "Cast Swallowed by Leviathan on it and surveil both cards into your graveyard."
+      ],
+      "expectedOutcome": "P2 can’t pay {2}, so Scenario Study Hall is countered and P2 is at 40 life.",
+      "turn": {
+        "player": "P2",
+        "number": 5
+      },
+      "seats": {
+        "P1": {
+          "hand": ["Swallowed by Leviathan"],
+          "battlefield": ["Island", "Island", "Island"]
+        },
+        "P2": {
+          "hand": ["Scenario Study Hall"],
+          "battlefield": ["Swamp", "Swamp"]
+        }
+      },
+      "script": [
+        {
+          "player": "P2",
+          "choose": "/^Cast Scenario Study Hall/"
+        },
+        {
+          "player": "P1",
+          "choose": "/^Cast Swallowed by Leviathan/",
+          "targets": ["Scenario Study Hall"]
+        },
+        {
+          "player": "P1",
+          "choose": "/graveyard/"
+        },
+        {
+          "player": "P1",
+          "choose": "/graveyard/"
+        }
+      ],
+      "expect": [
+        {
+          "life": {
+            "player": "P2",
+            "equals": 40
+          }
+        }
+      ]
+    }
+  ]
+}
