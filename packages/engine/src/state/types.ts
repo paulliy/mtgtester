@@ -436,8 +436,8 @@ export interface EnginePermanent extends PermanentState, EngineObject, CastRecor
    * replacement lasts for. It is about this object only (CR 400.7).
    */
   exileIfWouldDieTurn?: number;
-  /** It can't be sacrificed during this turn (Call for Aid). */
-  cantBeSacrificedTurn?: number;
+  /** "You can't sacrifice those creatures this turn" (Call for Aid): only that player can't. */
+  cantBeSacrificedBy?: { playerId: PlayerId; turn: number };
   /**
    * The players who exerted it: it won't untap during each one's next untap step, and that step
    * uses the entry up whoever controls it then (CR 701.43a-b).
@@ -1167,6 +1167,8 @@ export interface DelayedTrigger {
   expiry: 'endStep' | 'cleanup' | 'onFire' | 'permanent';
   /** Only a permanent the trigger's controller owns: "put into your graveyard" (Saffi). */
   ownedByYou?: true;
+  /** "Whenever a creature you control dealt damage this way dies" (Reckless Blaze): as it dies. */
+  controlledByYou?: true;
   /** A `leavesBattlefield` trigger: only a permanent that went to this zone. */
   leavesTo?: 'exile';
   /** Player affected by/deciding the delayed effect, independent of controller and step owner. */

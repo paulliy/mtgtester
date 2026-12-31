@@ -35,6 +35,15 @@ const SUPPORT = [
   ),
   spell('Scenario Epic', 'Sorcery', 'You gain 5 life.', '{5}'),
   spell('Scenario Offering', 'Sorcery', 'Sacrifice a creature.', '{0}'),
+  creature('Scenario Titan', 'Giant', '8', '{7}'),
+  spell('Scenario Claim', 'Sorcery', 'Gain control of target creature until end of turn.', '{0}'),
+  spell(
+    'Scenario Gift',
+    'Artifact',
+    '{T}: Target opponent gains control of another target permanent you control. If they do, you draw a card.',
+    '{0}',
+  ),
+  spell('Scenario Edict', 'Sorcery', 'Target player sacrifices a creature.', '{0}'),
   spell('Scenario Relic', 'Artifact', '{T}: Add {C}.', '{3}'),
   spell('Scenario Gem', 'Artifact', '{T}: Add {C}.'),
   spell('Scenario Curio', 'Artifact', '', '{0}'),
@@ -414,6 +423,38 @@ const CASES: Case[] = [
     [zone('P1', 'battlefield', [BEAR])],
   ],
   [
+    'whoever else controls a borrowed creature can sacrifice it',
+    'Call for Aid',
+    lands(['Mountain', 5]),
+    {
+      P1: { hand: ['Scenario Edict'], battlefield: ['Scenario Gift'] },
+      P2: { battlefield: [BEAR] },
+    },
+    [
+      cast('Call for Aid', 'P2'),
+      P1('Pass priority'),
+      P1('/^Scenario Gift/', ['P3', BEAR]),
+      P1('/^Cast Scenario Edict/', ['P3']),
+    ],
+    [zone('P2', 'graveyard', [BEAR])],
+  ],
+  [
+    'a damaged creature you have taken since pays when it dies',
+    'Reckless Blaze',
+    lands(['Mountain', 5]),
+    {
+      P1: { hand: ['Scenario Claim', 'Scenario Offering', 'Scenario Salve'] },
+      P2: { battlefield: ['Scenario Titan'] },
+    },
+    [
+      cast('Reckless Blaze'),
+      P1('/^Cast Scenario Claim/', ['Scenario Titan']),
+      cast('Scenario Offering'),
+      cast('Scenario Salve'),
+    ],
+    [zone('P1', 'graveyard', ['Scenario Salve']), zone('P2', 'graveyard', ['Scenario Titan'])],
+  ],
+  [
     'every money vote takes a permanent its voter owns',
     'Expropriate',
     lands(['Island', 9]),
@@ -518,6 +559,25 @@ const REFUSED: Case[] = [
     lands(['Mountain', 5]),
     { P1: { hand: ['Scenario Salve'] }, P2: { battlefield: [BEAR] } },
     [cast('Reckless Blaze'), cast('Scenario Salve')],
+    [],
+  ],
+  [
+    'mana for a damaged creature you gave away',
+    'Reckless Blaze',
+    lands(['Mountain', 5]),
+    {
+      P1: {
+        hand: ['Scenario Edict', 'Scenario Salve'],
+        battlefield: ['Scenario Titan', 'Scenario Gift'],
+      },
+    },
+    [
+      cast('Reckless Blaze'),
+      P1('Pass priority'),
+      P1('/^Scenario Gift/', ['P3', 'Scenario Titan']),
+      P1('/^Cast Scenario Edict/', ['P3']),
+      cast('Scenario Salve'),
+    ],
     [],
   ],
   [

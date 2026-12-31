@@ -1114,7 +1114,9 @@ function sacrificeAllowed(
   permanent: EnginePermanent,
   cause: PlayerId | undefined,
 ): boolean {
-  if (permanent.cantBeSacrificedTurn === ctx.state.turnNumber) return false;
+  const barred = permanent.cantBeSacrificedBy;
+  if (barred?.turn === ctx.state.turnNumber && barred.playerId === permanent.controllerId)
+    return false;
   const forced = cause !== undefined && cause !== permanent.controllerId;
   return !gatherRuleStatics(ctx).some(
     (entry) =>
