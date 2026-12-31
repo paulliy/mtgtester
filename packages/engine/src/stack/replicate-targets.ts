@@ -28,7 +28,7 @@ export function* chooseReplicateTargets(
 }> {
   return yield* chooseNewTargets(ctx, controllerId, {
     name,
-    subject: `copy ${copyIndex + 1} of ${copyCount}`,
+    subject: copyCount === 1 ? 'the copy' : `copy ${copyIndex + 1} of ${copyCount}`,
     ability,
     source,
     sourceCardId,
@@ -210,7 +210,9 @@ export function* chooseNewTargets(
     originalNames[id] ??
     // "Copy this spell and choose a new target": a card in a graveyard (Sevinne's Reclamation).
     ctx.state.players.flatMap((player) => player.graveyard).find((card) => card.id === id)?.name ??
-    String(id);
+    (ctx.state.players.some((player) => player.id === id) ? String(id) : null);
+  // An ability's subject is its rules text, which brings its own full stop.
+  const asked = subject.replace(/\.$/, '');
   for (const [index, position] of positions.entries()) {
     const choices = domains[index]!.filter((id) => {
       set(position, id);
@@ -225,12 +227,15 @@ export function* chooseNewTargets(
       decisionType: 'general' as const,
       player: controllerId,
       prompt: single
-        ? `${name}: choose a target for ${subject}.`
-        : `${name}: choose a target for ${subject}, slot ${position.slot}, target ${position.ordinal + 1}.`,
+        ? `${name}: choose a target for ${asked}.`
+        : `${name}: choose target ${index + 1} of ${positions.length} for ${asked}.`,
       options: choices.map((id) => ({
         type: 'chooseTarget',
         description:
-          id === position.old ? `Keep ${nameOf(id)} as the target` : `Target ${nameOf(id)}`,
+          id === position.old
+            ? // A target that has left has no name any more; its id would mean nothing to a player.
+              `Keep ${nameOf(id) ?? 'its old target, which is gone,'} as the target`
+            : `Target ${nameOf(id) ?? String(id)}`,
       })),
     };
     const chosen = Number.isSafeInteger(outcome.index) ? choices[outcome.index] : undefined;

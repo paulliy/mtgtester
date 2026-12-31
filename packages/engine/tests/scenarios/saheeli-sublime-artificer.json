@@ -1,0 +1,95 @@
+{
+  "schemaVersion": 1,
+  "card": "Saheeli, Sublime Artificer",
+  "supportCards": [
+    {
+      "name": "Scenario Drone",
+      "typeLine": "Artifact Creature — Servo",
+      "manaCost": "{1}",
+      "power": "1",
+      "toughness": "1"
+    },
+    {
+      "name": "Scenario Bear",
+      "typeLine": "Creature — Bear",
+      "manaCost": "{1}{G}",
+      "power": "2",
+      "toughness": "2"
+    },
+    {
+      "name": "Scenario Blade",
+      "typeLine": "Artifact — Equipment",
+      "manaCost": "{1}",
+      "oracleText": "Equipped creature gets +1/+1.\nEquip {1}"
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "saheeli-drone-comes-off",
+      "title": "Saheeli, Sublime Artificer: a Drone that was an Equipment comes off",
+      "clauses": [2],
+      "instructions": [
+        "Turn the Drone into a copy of the Blade, equip the Bear with it, and end the turn."
+      ],
+      "expectedOutcome": "The Drone is a creature again, attached to nothing.",
+      "continue": {
+        "throughCombat": true,
+        "toPostcombatMain": true,
+        "toEndStep": true,
+        "throughNextTurn": true
+      },
+      "seats": {
+        "P1": {
+          "battlefield": [
+            {
+              "card": "Saheeli, Sublime Artificer",
+              "counters": {
+                "loyalty": 5
+              }
+            },
+            "Scenario Drone",
+            {
+              "card": "Scenario Blade",
+              "tapped": true
+            },
+            "Scenario Bear",
+            "Mountain"
+          ]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/^Saheeli/",
+          "targets": ["Scenario Drone", "Scenario Blade"]
+        },
+        {
+          "player": "P1",
+          "choose": "/Equip/",
+          "targets": ["Scenario Bear"]
+        },
+        {
+          "player": "P1",
+          "choose": "Declare attackers",
+          "targets": ["__no_attack__"]
+        }
+      ],
+      "expect": [
+        {
+          "event": {
+            "type": "sbaEquipmentUnattached",
+            "payload": "Scenario Drone",
+            "count": 1
+          }
+        },
+        {
+          "stats": {
+            "card": "Scenario Drone",
+            "power": 1,
+            "toughness": 1
+          }
+        }
+      ]
+    }
+  ]
+}

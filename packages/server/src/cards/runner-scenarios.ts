@@ -16799,6 +16799,19 @@ export const RUNNER_SCENARIO_FILES: ReadonlyArray<{ name: string; file: CardScen
     ),
   },
   {
+    name: 'saheeli-sublime-artificer.json',
+    file: scenarioFile(
+      'saheeli-sublime-artificer.json',
+      readFileSync(
+        new URL(
+          '../../../../packages/engine/tests/scenarios/saheeli-sublime-artificer.json',
+          import.meta.url,
+        ),
+        'utf8',
+      ),
+    ),
+  },
+  {
     name: 'samurais-katana.json',
     file: scenarioFile(
       'samurais-katana.json',

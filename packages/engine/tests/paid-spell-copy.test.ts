@@ -61,7 +61,7 @@ describe('"you may pay. If you do, copy that spell"', () => {
       pump(
         resolveTopOfStack(ctx),
         script([
-          { prompt: 'Pay it?', choose: /^Pay/ },
+          { prompt: ': pay {', choose: /^Pay/ },
           { prompt: /target/i, choose: /Keep/ },
         ]),
       );
@@ -81,7 +81,7 @@ describe('"you may pay. If you do, copy that spell"', () => {
         player(ctx, 'P1'),
         mana.map((symbol) => ({ symbol })),
       );
-      pump(resolveTopOfStack(ctx), script([{ prompt: 'Pay it?', choose: "Don't pay" }]));
+      pump(resolveTopOfStack(ctx), script([{ prompt: ': pay {', choose: "Don't pay" }]));
       expect(ctx.state.stack.map((entry) => entry.card?.name)).toEqual(['Test Shock']);
     });
   }

@@ -17213,6 +17213,33 @@ export function coverageFlows(h: Helpers): Record<string, Flow> {
       await expect(life(page, 'P2').filter({ hasText: '36' })).toHaveCount(1);
       await expect(permanent(page, 'P1', 'Wedding Announcement')).toHaveCount(1);
     },
+    'saheeli-drone-comes-off': async (page) => {
+      const saheeli = permanent(page, 'P1', 'Saheeli, Sublime Artificer').first();
+      await passUntil(page, saheeli.and(actionable(page)));
+      await saheeli.click();
+      await permanent(page, 'P1', 'Scenario Drone').first().click();
+      await permanent(page, 'P1', 'Scenario Blade').first().click();
+      await confirmButton(page).click();
+      // The untapped Blade is the Drone, and its Equip puts it on the Bear.
+      const copy = permanent(page, 'P1', 'Scenario Blade').filter({
+        has: page.locator('.tile:not(.tapped)'),
+      });
+      await passStackUntil(page, copy.and(actionable(page)));
+      await expect(permanent(page, 'P1', 'Scenario Drone')).toHaveCount(0);
+      await copy.click();
+      const equip = page.locator('.source-actions').getByRole('button', { name: /Equip/ });
+      if (await visibleSoon(equip.first())) await equip.first().click();
+      await permanent(page, 'P1', 'Scenario Bear').first().click();
+      if (await visibleSoon(confirmButton(page))) await confirmButton(page).click();
+      await passStackUntil(page, permanent(page, 'P1', 'Scenario Bear').filter({ hasText: '3/3' }));
+      await attack(page, []);
+      // At the end of the turn it is a creature again. The viewer doesn't say what an Equipment is
+      // attached to, so the scenario's own expectations check that it came off.
+      await passUntil(page, permanent(page, 'P1', 'Scenario Drone').filter({ hasText: '1/1' }));
+      await expect(permanent(page, 'P1', 'Scenario Bear').filter({ hasText: '2/2' })).toHaveCount(
+        1,
+      );
+    },
     // END78
     'deprive-returns-a-land': async (page) => {
       await castOnly(page, 'Scenario Study Hall');

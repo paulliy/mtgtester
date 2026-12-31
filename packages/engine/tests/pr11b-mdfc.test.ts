@@ -168,8 +168,8 @@ describe('Valakut Awakening // Valakut Stoneforge', () => {
     const libraryBefore = player(ctx, 'P1').library.length;
     castFromHand(ctx, 'P1', VALAKUT, new Map(), { R: 1, C: 2 });
     const script = [
-      'Put on bottom Hand Card 1',
-      'Put on bottom Hand Card 2',
+      'Put Hand Card 1 on the bottom',
+      'Put Hand Card 2 on the bottom',
       'Done choosing cards',
       'Choose a new bottom order',
       'Put Hand Card 2 next on the bottom',

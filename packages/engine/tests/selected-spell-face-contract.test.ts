@@ -878,7 +878,7 @@ describe('selected spell faces the EDHREC Phase 4 productions read', () => {
       resolveTopOfStack(state.ctx),
       script([
         {
-          prompt: 'distribute all 1 mana',
+          prompt: 'divide 1 mana among the colors',
           label: 'Seasonal Ritual color',
           choose: 'allowed: {U}',
         },

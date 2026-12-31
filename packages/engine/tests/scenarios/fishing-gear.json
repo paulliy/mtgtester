@@ -50,7 +50,7 @@
         },
         {
           "player": "P1",
-          "choose": "Put onto the battlefield"
+          "choose": "Put Scenario Ogre onto the battlefield"
         }
       ],
       "expect": [

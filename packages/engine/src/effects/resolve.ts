@@ -1929,14 +1929,13 @@ function* chooseDrawReplacement(
 /** Choose what a protection effect protects from: a color, or whatever else it offers. */
 function* chooseProtection(
   playerId: PlayerId,
-  forWhat: string,
+  prompt: string,
   qualities: readonly ProtectionQuality[],
-  what: 'color' | 'card type',
 ): GameGen<ProtectionQuality> {
   const outcome = yield {
     decisionType: 'general' as const,
     player: playerId,
-    prompt: `Choose a ${what} for ${forWhat}'s protection.`,
+    prompt,
     options: qualities.map((quality) => ({
       type: 'chooseColor',
       description: `Protection from ${quality}`,
@@ -4887,7 +4886,13 @@ function* executeAbilityEffects(
       case 'grantProtectionEachUntilEot': {
         const from: ProtectionQuality[] =
           effect.chosenColor === true
-            ? [yield* chooseProtection(controller.id, source.name, ALL_COLORS, 'color')]
+            ? [
+                yield* chooseProtection(
+                  controller.id,
+                  `${source.name}: choose a color to give protection from.`,
+                  ALL_COLORS,
+                ),
+              ]
             : effect.colorsOf === undefined
               ? effect.colors
               : colorsOf(
@@ -4906,11 +4911,10 @@ function* executeAbilityEffects(
         if (permanent === undefined) break;
         const from = yield* chooseProtection(
           controller.id,
-          permanent.name,
+          `Choose a ${effect.choose === 'cardType' ? 'card type' : 'color'} for ${permanent.name}'s protection.`,
           effect.choose === 'cardType'
             ? (Object.keys(PROTECTED_CARD_TYPES) as ProtectionQuality[])
             : [...ALL_COLORS, ...(effect.or ?? [])],
-          effect.choose === 'cardType' ? 'card type' : 'color',
         );
         grantProtection(ctx, source, [permanent], [from]);
         break;
@@ -5060,7 +5064,7 @@ function* executeAbilityEffects(
         for (let i = 0; i < extra; i++) {
           const card = yield* chooseCard(ctx, {
             player: holder.id,
-            prompt: `${source.name}: choose a card in your hand to exile (${i + 1} of ${extra})`,
+            prompt: `${source.name}: choose a card in your hand to exile${pickOf(i, extra)}`,
             cards: holder.hand,
             type: 'exile',
             verb: 'Exile',
@@ -18842,7 +18846,7 @@ function* addManaFromAbility(
   const outcome = yield {
     decisionType: 'general',
     player: controller.id,
-    prompt: `${source.name}: distribute all ${amount} mana among the allowed colors. Return manaSplit counts whose sum is exactly ${amount}.`,
+    prompt: `${source.name}: divide ${amount} mana among the colors.`,
     options: palette.map((sym) => ({
       type: 'addMana',
       description: `Distribute ${amount} mana (allowed: {${sym}} and the other listed colors)`,
@@ -22242,8 +22246,17 @@ function* searchLibraryAnyNumber(
     destination.zone === 'battlefield'
       ? `onto the battlefield${destination.tapped === true ? ' tapped' : ''}`
       : destination.zone === 'libraryTop'
-        ? 'on top of your library'
+        ? effect.onePutAt === undefined
+          ? 'on top of your library'
+          : `${['first', 'second', 'third', 'fourth', 'fifth'][effect.onePutAt - 1] ?? `number ${effect.onePutAt}`} from the top of your library`
         : `into your ${destination.zone}`;
+  // A search for just "a card" must find one (CR 701.23d), so it isn't "up to" anything.
+  const wanted =
+    effect.onePutAt !== undefined
+      ? 'a card'
+      : max === Infinity
+        ? 'any number of cards'
+        : `up to ${counted(max, 'card')}`;
   const chosen: EngineCardObject[] = [];
   const manaValueOf = (card: EngineCardObject): number =>
     spellManaValue(getDefByOracleId(ctx, card.oracleId, card.name), undefined);
@@ -22263,7 +22276,7 @@ function* searchLibraryAnyNumber(
     const outcome = yield {
       decisionType: 'general',
       player: player.id,
-      prompt: `${source.name}: search your library for ${max === Infinity ? 'any number of' : `up to ${max}`} cards to put ${where}${
+      prompt: `${source.name}: search your library for ${wanted} to put ${where}${
         picked.length === 0 ? '' : ` (chosen so far: ${picked.join(', ')})`
       }.`,
       presentationSource: presentedSource(ctx, source),

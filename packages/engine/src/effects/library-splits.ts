@@ -47,12 +47,12 @@ export function* pilesFromTop(
   const [separator, chooser] =
     effect.separator === 'opponent' ? [opponent, controller.id] : [controller.id, opponent];
   const names =
-    effect.faceDown === true ? ['face-down pile', 'face-up pile'] : ['pile 1', 'pile 2'];
+    effect.faceDown === true ? ['the face-down pile', 'the face-up pile'] : ['pile 1', 'pile 2'];
   const first: EngineCardObject[] = [];
   while (first.length < cards.length) {
     const card = yield* chooseCard(ctx, {
       player: separator,
-      prompt: `${source.name}: choose cards for the ${names[0] as string} (${namesOf(first)} so far). The rest are the ${names[1] as string}.`,
+      prompt: `${source.name}: choose cards for ${names[0] as string} (${namesOf(first)} so far). The rest are ${names[1] as string}.`,
       cards: cards.filter((candidate) => !first.includes(candidate)),
       type: 'pile1',
       verb: `Put in ${names[0] as string}`,
@@ -74,7 +74,7 @@ export function* pilesFromTop(
     options: ([0, 1] as const).map((index) =>
       plainOption({
         type: 'choosePile',
-        description: `Choose ${effect.faceDown === true ? 'the ' : ''}${names[index] as string}: ${shown(index)}`,
+        description: `Choose ${names[index] as string}: ${shown(index)}`,
         verb: `Choose ${names[index] as string}`,
       }),
     ),

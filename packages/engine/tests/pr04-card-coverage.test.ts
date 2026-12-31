@@ -1568,29 +1568,35 @@ function reflexiveCombat(
   const prompts: string[] = [];
   const offered: string[][] = [];
   const queue = [...picks];
-  pump(runCombatAndExtraCombats(ctx), (decision) => {
-    if (decision.presentationAttackDeclaration !== undefined)
-      return declareAttacks(decision, (subjectId) => (attackers.includes(subjectId) ? 'P2' : null));
-    if (decision.presentationBlockDeclaration !== undefined)
-      return declareBlocks(decision, () => null);
-    const pass = decision.options.findIndex((option) => option.type === 'pass');
-    if (pass >= 0) return { index: pass, targets: new Map() };
-    prompts.push(decision.prompt);
-    if (/Pay it\?/.test(decision.prompt))
-      return optionMatching(decision, pay ? /^Pay / : /^Don't pay$/);
-    if (/choose (a|another) target/.test(decision.prompt)) {
-      offered.push(
-        decision.options
-          .filter((option) => option.type === 'pickTarget')
-          .map((option) => option.description),
-      );
-      const next = queue.shift();
-      return next === undefined || next === 'stop'
-        ? optionMatching(decision, /^Choose no more targets$/)
-        : optionMatching(decision, new RegExp(`^Target ${next}\\b`));
-    }
-    return { index: 0, targets: new Map() };
-  });
+  pump(
+    runCombatAndExtraCombats(ctx),
+    (decision) => {
+      if (decision.presentationAttackDeclaration !== undefined)
+        return declareAttacks(decision, (subjectId) =>
+          attackers.includes(subjectId) ? 'P2' : null,
+        );
+      if (decision.presentationBlockDeclaration !== undefined)
+        return declareBlocks(decision, () => null);
+      const pass = decision.options.findIndex((option) => option.type === 'pass');
+      if (pass >= 0) return { index: pass, targets: new Map() };
+      prompts.push(decision.prompt);
+      if (/: pay \{.*\}\?$/.test(decision.prompt))
+        return optionMatching(decision, pay ? /^Pay / : /^Don't pay$/);
+      if (/choose (a|another) target/.test(decision.prompt)) {
+        offered.push(
+          decision.options
+            .filter((option) => option.type === 'pickTarget')
+            .map((option) => option.description),
+        );
+        const next = queue.shift();
+        return next === undefined || next === 'stop'
+          ? optionMatching(decision, /^Choose no more targets$/)
+          : optionMatching(decision, new RegExp(`^Target ${next}\\b`));
+      }
+      return { index: 0, targets: new Map() };
+    },
+    { strict: true },
+  );
   return { prompts, offered };
 }
 
@@ -1679,7 +1685,7 @@ describe('The Thing', () => {
     rival.counters['+1/+1'] = 1;
     const { prompts, offered } = reflexiveCombat(ctx, [thing.id], true, ['The Thing', 'Lab Relic']);
     // The pay choice comes first; the targets are announced only by the reflexive trigger.
-    expect(prompts.findIndex((p) => /Pay it\?/.test(p))).toBeLessThan(
+    expect(prompts.findIndex((p) => /: pay \{.*\}\?$/.test(p))).toBeLessThan(
       prompts.findIndex((p) => /choose a target/.test(p)),
     );
     // "Permanents you control": the opponent's creature is never offered.

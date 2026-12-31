@@ -291,7 +291,7 @@ describe('an out-of-range answer at an optionAt site throws EngineInvariantError
     const site = resolveOutOfRange(
       ctx,
       [{ op: 'addMana', amount: { kind: 'const', n: 3 }, colors: 'any' }],
-      /distribute all 3 mana/,
+      /divide 3 mana among the colors/,
     );
     expect(site).toBe('resolve.addManaFromAbility');
   });
