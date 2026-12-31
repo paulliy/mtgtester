@@ -15396,6 +15396,8 @@ function* executeAbilityEffects(
             moved.faceDownVisibleTo = [controller.id];
             if (effect.castOnly) moved.castOnlyUntilEot = true;
             if (effect.anyType) moved.spendAsAnyTypeWhileExiled = true;
+            // Kept by cleanup with `playableWhileExiled`.
+            if (effect.anyColor === true) moved.spendAsAnyColorUntilEot = true;
           }
         }
         if (effect.from === 'search') shuffleLibrary(ctx, owner);

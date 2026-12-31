@@ -298,6 +298,7 @@ export function validateTriggerHead(value: unknown, path: string, issues: Author
                 ...(head['when'] === 'drawsCard' ? ['ordinalThisTurn'] : []),
                 ...(head['when'] === 'playsLand' ? ['filter', 'playedFrom'] : []),
                 ...(head['when'] === 'expends' ? ['threshold'] : []),
+                ...(head['when'] === 'rollsDice' ? ['natural'] : []),
                 ...(head['when'] === 'commitsCrime' ? ['oncePerTurn'] : []),
               ]),
   ];

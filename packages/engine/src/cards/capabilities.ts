@@ -507,6 +507,7 @@ const shapes = {
       },
     },
     anyType: leaf,
+    anyColor: leaf,
     other: leaf,
     otherwise: { array: { node: 'Effect' } },
     ifPaid: { array: { node: 'Effect' } },

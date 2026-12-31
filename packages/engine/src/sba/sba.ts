@@ -347,11 +347,10 @@ function* sbaPass(ctx: GameContext, resume?: object): GameGen<boolean> {
               : null;
     if (reason === null) continue;
     acted = true;
-    if (yield* replaceGameLoss(ctx, player)) {
-      // CR 704.5b looks only at draws since the last check: this one is spent.
-      player.attemptedDrawFromEmptyLibrary = false;
-      continue;
-    }
+    // CR 704.5b looks only at draws since the last check: an earlier one is spent here. A draw the
+    // replacement itself makes from an empty library (Stunning Reversal) counts at the next check.
+    player.attemptedDrawFromEmptyLibrary = false;
+    if (yield* replaceGameLoss(ctx, player)) continue;
     markLoss(ctx, player, reason);
   }
   if (acted) {

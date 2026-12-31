@@ -4949,6 +4949,8 @@ export type Effect =
       from: { look: number; rest: 'bottomRandom' | 'graveyard' } | 'search';
       castOnly: boolean;
       anyType: boolean;
+      /** "As though it were mana of any color" (Siphon Insight): {C} still needs colorless mana. */
+      anyColor?: true;
       /** "Exile two of them face down" (Black Cat); one when omitted. */
       count?: number;
     }
