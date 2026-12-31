@@ -1,0 +1,60 @@
+{
+  "schemaVersion": 1,
+  "card": "Trickbind",
+  "supportCards": [
+    {
+      "name": "Scenario Font",
+      "typeLine": "Artifact",
+      "manaCost": "{1}",
+      "oracleText": "{1}: You gain 1 life."
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "trickbind-shuts-off-the-font",
+      "title": "Trickbind: that’s enough",
+      "clauses": [1, 2],
+      "instructions": ["Let P2 activate Scenario Font.", "Cast Trickbind on the ability."],
+      "expectedOutcome": "P2 gains no life, and Scenario Font can’t be activated again this turn.",
+      "turn": {
+        "player": "P2",
+        "number": 5
+      },
+      "seats": {
+        "P1": {
+          "hand": ["Trickbind"],
+          "battlefield": ["Island", "Island"]
+        },
+        "P2": {
+          "battlefield": ["Scenario Font", "Swamp", "Swamp"]
+        }
+      },
+      "script": [
+        {
+          "player": "P2",
+          "choose": "/Scenario Font/"
+        },
+        {
+          "player": "P1",
+          "choose": "/^Cast Trickbind/",
+          "targets": ["Scenario Font — {1}: You gain 1 life."]
+        }
+      ],
+      "expect": [
+        {
+          "life": {
+            "player": "P2",
+            "equals": 40
+          }
+        },
+        {
+          "zone": {
+            "player": "P1",
+            "zone": "graveyard",
+            "has": ["Trickbind"]
+          }
+        }
+      ]
+    }
+  ]
+}

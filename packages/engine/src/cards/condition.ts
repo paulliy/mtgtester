@@ -192,6 +192,8 @@ export type Condition =
   | { kind: 'evolves' }
   /** Addendum: "if you cast this spell during your main phase" (Unbreakable Formation). */
   | { kind: 'castDuringYourMainPhase' }
+  /** "If you controlled a Faerie as you cast this spell" (Faerie Fencing). A copy was not cast. */
+  | { kind: 'controlledAsYouCast'; selector: Selector }
   /** "If this spell was cast from a graveyard" (Increasing Devotion). A copy was not cast. */
   | { kind: 'castFromGraveyard' }
   /** "If this spell was cast from anywhere other than your hand" (Otterball Antics). */
@@ -573,6 +575,7 @@ export function isChoiceCondition(condition: Condition): boolean {
     case 'hostInCombatWith':
     case 'evolves':
     case 'castDuringYourMainPhase':
+    case 'controlledAsYouCast':
     case 'castFromGraveyard':
     case 'castFromElsewhereThanHand':
     case 'controlledSinceLastUpkeep':
@@ -1279,6 +1282,8 @@ export function evaluateCondition(
           candidate.card?.castFromZone !== undefined &&
           candidate.card.castFromZone !== 'hand',
       );
+    case 'controlledAsYouCast':
+      return source.sourceCastState?.controlledAsCast === true;
     case 'castDuringYourMainPhase':
       if (source.sourceCastState !== undefined)
         return source.sourceCastState.castDuringOwnMainPhase === true;

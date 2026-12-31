@@ -421,6 +421,8 @@ export interface EnginePermanent extends PermanentState, EngineObject, CastRecor
    * the next untap step of whoever controls it then skips untapping it, and clears this.
    */
   skipsNextUntap?: true;
+  /** The turn its activated abilities can't be activated, whoever controls it (Trickbind). */
+  abilitiesOffTurn?: number;
   /** "… during that player's next untap step" (Sleep): whoever controls it, once per player named. */
   skipsUntapStepOf?: PlayerId[];
   /**
@@ -691,6 +693,10 @@ export interface EngineCardObject extends EngineObject, CastRecord {
   plottedTurn?: number;
   /** Airbent: for as long as it stays exiled, its owner may cast it for {2} (CR 701.65a). */
   airbent?: true;
+  /** With `airbent`: cast without paying its mana cost instead (Release to the Wind). */
+  airbentFree?: true;
+  /** A spell cast from here by an opponent of this player costs that much more (Soul Partition). */
+  castTax?: { controllerId: PlayerId; amount: number };
 }
 
 /** The keywords that change how a source's damage is dealt (CR 702.2, 702.15, 702.90). */
@@ -713,6 +719,8 @@ export interface EngineStackObject extends StackObject {
   giftRecipientId?: PlayerId;
   /** Addendum (Unbreakable Formation): cast during a main phase of its caster's own turn. */
   castDuringOwnMainPhase?: true;
+  /** Its caster controlled what its `controlledAsYouCast` condition names (Faerie Fencing). */
+  controlledAsCast?: true;
   /** Cast for an alternative cost printed on it: "if the {1}{B} cost was paid" (Baleful Mastery). */
   ownAlternativeCostPaid?: true;
   /** Last known rules facts of this ability's source incarnation. */

@@ -123,6 +123,7 @@ export function queueSpellCopy(
   };
   // Addendum asks whether the spell was CAST in a main phase; a copy was never cast.
   delete copy.castDuringOwnMainPhase;
+  delete copy.controlledAsCast;
   // An effect made the original uncounterable (Vexing Shusher): that is no copiable value
   // (CR 707.2). A spell that says so itself carries it on its ability, which the copy keeps.
   delete copy.cantBeCountered;

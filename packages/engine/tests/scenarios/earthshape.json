@@ -1,0 +1,65 @@
+{
+  "schemaVersion": 1,
+  "card": "Earthshape",
+  "supportCards": [
+    {
+      "name": "Scenario Bear",
+      "typeLine": "Creature — Bear",
+      "manaCost": "{1}",
+      "oracleText": "",
+      "power": "2",
+      "toughness": "2"
+    },
+    {
+      "name": "Scenario Brute",
+      "typeLine": "Creature — Ogre",
+      "manaCost": "{2}",
+      "oracleText": "",
+      "power": "4",
+      "toughness": "4"
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "earthshape-shelters-the-small",
+      "title": "Earthshape: high ground",
+      "clauses": [1],
+      "instructions": ["Cast Earthshape on your Forest, which becomes a 3/3."],
+      "expectedOutcome": "Scenario Bear has hexproof and indestructible. Scenario Brute, with 4 power, doesn’t.",
+      "seats": {
+        "P1": {
+          "hand": ["Earthshape"],
+          "battlefield": ["Scenario Bear", "Scenario Brute", "Forest", "Plains", "Plains", "Plains"]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/^Cast Earthshape/",
+          "targets": ["Forest"]
+        }
+      ],
+      "expect": [
+        {
+          "stats": {
+            "card": "Forest",
+            "power": 3,
+            "toughness": 3
+          }
+        },
+        {
+          "keywords": {
+            "card": "Scenario Bear",
+            "has": ["hexproof", "indestructible"]
+          }
+        },
+        {
+          "keywords": {
+            "card": "Scenario Brute",
+            "lacks": ["hexproof", "indestructible"]
+          }
+        }
+      ]
+    }
+  ]
+}

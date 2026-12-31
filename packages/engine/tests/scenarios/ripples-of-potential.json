@@ -1,0 +1,74 @@
+{
+  "schemaVersion": 1,
+  "card": "Ripples of Potential",
+  "supportCards": [
+    {
+      "name": "Scenario Bear",
+      "typeLine": "Creature — Bear",
+      "manaCost": "{1}",
+      "oracleText": "",
+      "power": "2",
+      "toughness": "2"
+    },
+    {
+      "name": "Scenario Brute",
+      "typeLine": "Creature — Ogre",
+      "manaCost": "{2}",
+      "oracleText": "",
+      "power": "4",
+      "toughness": "4"
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "ripples-of-potential-hides-a-bear",
+      "title": "Ripples of Potential: here and gone",
+      "clauses": [1],
+      "instructions": [
+        "Cast Ripples of Potential and proliferate Scenario Bear, which has a +1/+1 counter.",
+        "Let it phase out."
+      ],
+      "expectedOutcome": "Scenario Bear has phased out. Scenario Brute is still here.",
+      "seats": {
+        "P1": {
+          "hand": ["Ripples of Potential"],
+          "battlefield": [
+            {
+              "card": "Scenario Bear",
+              "counters": {
+                "+1/+1": 1
+              }
+            },
+            "Scenario Brute",
+            "Island",
+            "Island"
+          ]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/^Cast Ripples of Potential/"
+        },
+        {
+          "player": "P1",
+          "choose": "/^Proliferate Scenario Bear/"
+        },
+        {
+          "player": "P1",
+          "choose": "/^Phase out Scenario Bear/"
+        }
+      ],
+      "expect": [
+        {
+          "zone": {
+            "player": "P1",
+            "zone": "battlefield",
+            "has": ["Scenario Brute"],
+            "lacks": ["Scenario Bear"]
+          }
+        }
+      ]
+    }
+  ]
+}

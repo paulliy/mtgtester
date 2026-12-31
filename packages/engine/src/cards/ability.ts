@@ -858,6 +858,12 @@ export interface TargetSpec {
    * stack, so it holds on resolution whenever it held at announcement.
    */
   onlyInYourMainPhase?: true;
+  /**
+   * How this permanent stands to the one chosen for an earlier ordinary slot: "another target
+   * creature with the same controller" (Bioshift), "target Equipment attached to that creature"
+   * (Fiery Annihilation).
+   */
+  relatedTo?: { slot: number; how: 'sameController' | 'attached' };
   /** "Target spell you control that wasn't cast" (Errant, Street Artist): a copy (CR 707.10). */
   spellWasntCast?: true;
   /**
@@ -1464,6 +1470,43 @@ export type Effect =
   | { op: 'taxEachChosenSpell'; targetSlot: number; amount: Value }
   /** "Draw cards …, then discard a card for each card drawn this way" (Ancient Excavation). */
   | { op: 'drawThenDiscardDrawn'; count: Value }
+  /** "Draw X cards. For each card drawn this way, …" (Read the Runes): `then` that many times. */
+  | { op: 'drawThenEach'; count: Value; then: Effect[] }
+  /** "Move any number of +1/+1 counters from target creature onto another" (Bioshift). */
+  | { op: 'moveAnyNumberOfCounters'; from: EffectRef; to: EffectRef; counter: string }
+  /**
+   * "Exile target nonland permanent. For as long as that card remains exiled, its owner may play
+   * it" (Soul Partition, where a spell an opponent casts this way costs `opponentsPayMore` more),
+   * or "may cast it without paying its mana cost" (Release to the Wind).
+   */
+  | { op: 'exileForOwnerToPlay'; target: EffectRef; free?: true; opponentsPayMore?: number }
+  /**
+   * "At the beginning of the next end step, return each of them …. Each of them enters with an
+   * additional +1/+1 counter on it if it's a creature and an additional loyalty counter on it if
+   * it's a planeswalker" (Semester's End).
+   */
+  | { op: 'exileEachChosenReturnStronger'; targetSlot: number }
+  /**
+   * "At the beginning of your next first main phase, add X mana in any combination of colors"
+   * (Plasm Capture); "of your next main phase, you may add an amount of {C}" (Scattering Stroke).
+   */
+  | {
+      op: 'addManaAtNextMain';
+      amount: Value;
+      colors: 'any' | 'colorless';
+      firstMain?: true;
+      optional?: true;
+    }
+  /** "You may have any number of them phase out" (Change of Plans). */
+  | { op: 'phaseOutAnyOfChosen'; targetSlot: number }
+  /** Damage to each chosen creature, then `then` for each one dealt damage (Shellshock). */
+  | { op: 'damageEachChosenThen'; targetSlot: number; amount: Value; then: Effect[] }
+  /**
+   * "Search your library for three creature cards and reveal them. If you reveal three cards with
+   * different names, choose one of them at random and put that card into your hand. Shuffle the
+   * rest into your library" (Signal the Clans).
+   */
+  | { op: 'searchDifferentNamesAtRandom'; filter: Selector; count: number }
   /** "Prevent all damage that would be dealt to those permanents this turn" (Mutational Advantage). */
   | { op: 'shieldEachThisTurn'; selector: Selector }
   /** "Each creature that convoked this spell connives" (Lethal Scheme). */
@@ -1589,7 +1632,8 @@ export type Effect =
       /** "Until your next turn, …" (Hope of Ghirapur). Read only with `noncreature`. */
       untilYourNextTurn?: true;
     }
-  | { op: 'controllerHexproofUntilEot' }
+  /** `everyone`: "Players gain hexproof until end of turn" (Everybody Lives!). */
+  | { op: 'controllerHexproofUntilEot'; everyone?: true }
   /**
    * "You and permanents you control gain hexproof from blue and from black until end of turn" (Veil
    * of Summer, CR 702.11d): the permanents matching `selector` as this resolves (CR 611.2c), and
@@ -2326,6 +2370,11 @@ export type Effect =
       exileWithTimeCounters?: number;
       addManaAtNextMainPhase?: boolean;
       /**
+       * "If a permanent's ability is countered this way, activated abilities of that permanent
+       * can't be activated this turn" (Trickbind).
+       */
+      silencesPermanent?: true;
+      /**
        * "If [condition], add an amount of {C} equal to the amount of mana spent to cast that
        * spell at the beginning of your next main phase" (Mana Sculpt). Checked once as this
        * resolves; the delayed trigger is created whether or not the spell could be countered.
@@ -3031,6 +3080,8 @@ export type Effect =
       withCounter?: string;
       /** "With a vigilance counter and a lifelink counter on it" (Gilraen). */
       withCounters?: string[];
+      /** A further counter by the card type each enters as (Semester's End). */
+      counterByType?: Record<string, string>;
       /** "Those creatures gain haste until end of turn" (Legion's Initiative). */
       haste?: true;
       thenIfYours?: Effect[];
@@ -3507,7 +3558,8 @@ export type Effect =
   | { op: 'surveil'; count: number | Value }
   /** Choose any number of eligible players and permanents, then add one of each counter they have. */
   /** `times`: "Proliferate twice" / "Proliferate X times": that many keyword actions in a row. */
-  | { op: 'proliferate'; times?: Value }
+  /** `mayPhaseOut`: any of your permanents given a counter this way (Ripples of Potential). */
+  | { op: 'proliferate'; times?: Value; mayPhaseOut?: true }
   /**
    * Ward's payoff (CR 702.21b): counter the spell or ability that triggered this, unless its
    * controller pays. Not `counter`, which targets — this acts on the object below it on the
@@ -5300,12 +5352,17 @@ export type Effect =
   | { op: 'radiation' }
   /**
    * A process its controller repeats: Ad Nauseam, Primal Surge, Demonlord Belzenlok and Cultivator
-   * Colossus, in that order.
+   * Colossus, Tainted Pact and Lim-Dûl's Vault, in that order.
    */
   | {
       op: 'repeatProcess';
       loop:
-        'revealToHandLosingLife' | 'exilePuttingPermanents' | 'exileNonlandToHand' | 'landThenDraw';
+        | 'revealToHandLosingLife'
+        | 'exilePuttingPermanents'
+        | 'exileNonlandToHand'
+        | 'landThenDraw'
+        | 'exileUntilTakenOrNamesakes'
+        | 'payLifeToLookDeeper';
     }
   /** "For each creature, its controller sacrifices it unless they pay X life" (Killing Wave). */
   | { op: 'sacrificeEachUnlessLifePaid'; amount: Value }

@@ -114,6 +114,7 @@ import {
   findPermanent,
   gatherRuleStatics,
   getDefByOracleId,
+  exiledCastTax,
   spellCostIncreaseFor,
   flashPermissionsFor,
   hasInstantTiming,
@@ -1462,7 +1463,13 @@ function priorityOptions(ctx: GameContext, player: EnginePlayerState): EngineAct
         : null;
     // Plot and airbend are themselves the way the card is cast (CR 118.9a): each replaces the
     // mana cost of whichever face is chosen, and no other alternative cost applies.
-    const exilePermissionCost = plotCast ? emptyCost() : airbendCast ? AIRBEND_COST : null;
+    const exilePermissionCost = plotCast
+      ? emptyCost()
+      : airbendCast
+        ? obj.airbentFree === true
+          ? emptyCost()
+          : AIRBEND_COST
+        : null;
     const ownGraveyardCast = fromGraveyard && castsItselfFromGraveyard(ctx, obj, def);
     const spellAdditionalCosts = [
       ...(def.spellAdditionalCosts ?? []),
@@ -1602,6 +1609,7 @@ function priorityOptions(ctx: GameContext, player: EnginePlayerState): EngineAct
         const unreduced = addGeneric(
           baseCost,
           tax +
+            exiledCastTax(obj, player.id) +
             spellCostIncreaseFor(castCtx, player.id, obj.zone, {
               def: castingDef,
               cardId: obj.cardId,
@@ -2860,6 +2868,7 @@ function priorityOptions(ctx: GameContext, player: EnginePlayerState): EngineAct
               slotIsActive(activeSlots, slot) &&
               (spec.differentFromSlots !== undefined ||
                 spec.graveyardOwnerSlot !== undefined ||
+                spec.relatedTo !== undefined ||
                 spec.differentPlayerTargetSlots !== undefined),
           );
           if (!dependent) {

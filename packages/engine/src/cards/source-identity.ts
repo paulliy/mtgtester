@@ -15,6 +15,8 @@ export interface SourceCastState {
   convoked?: number;
   /** Addendum: the resolving spell was cast during its caster's main phase. */
   castDuringOwnMainPhase?: boolean;
+  /** Its caster controlled what its `controlledAsYouCast` condition names as it was cast. */
+  controlledAsCast?: boolean;
   /** The resolving spell was cast for its own printed alternative cost (CR 118.9). */
   alternativeCostPaid?: boolean;
   castFromGraveyard?: boolean;
