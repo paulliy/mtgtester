@@ -8377,59 +8377,6 @@
     }
   },
   {
-    "oracleId": "26d800b2-b312-4400-8357-615301971086",
-    "name": "Brotherhood Spy",
-    "handledLines": [
-      "At the beginning of combat on your turn, if you control a legendary Assassin, this creature gets +1/+0 until end of turn and can't be blocked this turn."
-    ],
-    "def": {
-      "triggers": [
-        {
-          "description": "At the beginning of combat on your turn, if you control a legendary Assassin, this creature gets +1/+0 until end of turn and can't be blocked this turn.",
-          "effects": [
-            {
-              "op": "pumpUntilEot",
-              "power": 1,
-              "target": "source",
-              "toughness": 0
-            },
-            {
-              "op": "cantBeBlockedUntilEot",
-              "target": "source"
-            }
-          ],
-          "kind": "triggered",
-          "optional": false,
-          "targets": [],
-          "trigger": {
-            "condition": {
-              "cmp": ">=",
-              "kind": "countPermanents",
-              "n": 1,
-              "scope": "you",
-              "selector": {
-                "kind": "allOf",
-                "of": [
-                  {
-                    "kind": "subtype",
-                    "value": "Assassin"
-                  },
-                  {
-                    "kind": "supertype",
-                    "value": "Legendary"
-                  }
-                ]
-              }
-            },
-            "player": "you",
-            "when": "beginningOfCombat"
-          }
-        }
-      ]
-    },
-    "compose": "append"
-  },
-  {
     "oracleId": "276cece9-f9f2-46e6-ae76-daddaa2fb9ab",
     "name": "Kor Haven",
     "handledLines": [
@@ -56606,59 +56553,6 @@
         }
       ]
     }
-  },
-  {
-    "oracleId": "oracle-brotherhood-spy",
-    "name": "Brotherhood Spy",
-    "handledLines": [
-      "At the beginning of combat on your turn, if you control a legendary Assassin, this creature gets +1/+0 until end of turn and can't be blocked this turn."
-    ],
-    "def": {
-      "triggers": [
-        {
-          "description": "At the beginning of combat on your turn, if you control a legendary Assassin, this creature gets +1/+0 until end of turn and can't be blocked this turn.",
-          "effects": [
-            {
-              "op": "pumpUntilEot",
-              "power": 1,
-              "target": "source",
-              "toughness": 0
-            },
-            {
-              "op": "cantBeBlockedUntilEot",
-              "target": "source"
-            }
-          ],
-          "kind": "triggered",
-          "optional": false,
-          "targets": [],
-          "trigger": {
-            "condition": {
-              "cmp": ">=",
-              "kind": "countPermanents",
-              "n": 1,
-              "scope": "you",
-              "selector": {
-                "kind": "allOf",
-                "of": [
-                  {
-                    "kind": "subtype",
-                    "value": "Assassin"
-                  },
-                  {
-                    "kind": "supertype",
-                    "value": "Legendary"
-                  }
-                ]
-              }
-            },
-            "player": "you",
-            "when": "beginningOfCombat"
-          }
-        }
-      ]
-    },
-    "compose": "append"
   },
   {
     "oracleId": "oracle-built-to-smash",

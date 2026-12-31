@@ -651,6 +651,15 @@ function addEffect(
       draft.outcome.push(`P1 ${effect.op === 'gainLife' ? 'gains' : 'loses'} ${n} life`);
       return null;
     }
+    case 'conditionalEffect': {
+      const holds = knownBranch(effect.condition);
+      if (holds === null) return 'a conditional effect';
+      for (const one of holds ? effect.then : (effect.else ?? [])) {
+        const reason = addEffect(draft, one, ability, sourceName);
+        if (reason !== null) return reason;
+      }
+      return null;
+    }
     case 'doubleLifeTotal': {
       // The target player (P1 unless the slot picked another) at the starting 40 goes to 80; an
       // earlier life change would make the doubled amount depend on the order, so it is left out.
@@ -2368,6 +2377,40 @@ function attachedBonus(definition: CardDefinition): Draft['attachedBonus'] {
   return plain || 2 + bonus.toughness <= 0 ? undefined : bonus;
 }
 
+/** Exactly "target opponent", with no other restriction. */
+function isTargetOpponent(target: TargetSpec): boolean {
+  return (
+    target.kind === 'player' && target.controller === 'opponent' && Object.keys(target).length === 2
+  );
+}
+
+/**
+ * Whether `condition` holds in a fresh draft, where P1 has the card, its lands and what it targets,
+ * and nothing happened earlier this turn; or null when that is not certain. The draft then expects
+ * only that branch, and its dry run rejects a guess the board disproves.
+ */
+function knownBranch(condition: Condition): boolean | null {
+  switch (condition.kind) {
+    case 'castFromGraveyard':
+    case 'youAttackedThisTurn':
+      return false;
+    case 'yourTurn':
+      return true;
+    case 'countPermanents':
+      return condition.scope === 'you' && condition.cmp === '>=' && condition.n >= 3 ? false : null;
+    case 'compareValues': {
+      const n = constant(condition.right);
+      if (n === null || n < 1 || condition.cmp !== '>=') return null;
+      if (condition.left.kind === 'sacrificedLegendary') return false;
+      return condition.left.kind === 'lifeTotal' && condition.left.scope === 'you'
+        ? STARTING_LIFE >= n
+        : null;
+    }
+    default:
+      return null;
+  }
+}
+
 /** Why an ability's envelope is out of the generator's reach, or null. */
 function envelopeGap(ability: Ability, primed = false): string | null {
   const a = ability as Ability & Record<string, unknown>;
@@ -2381,11 +2424,20 @@ function envelopeGap(ability: Ability, primed = false): string | null {
   )
     return 'a trigger condition';
   if (
-    ability.effects.some((effect) => (effect as Record<string, unknown>)['condition'] !== undefined)
+    ability.effects.some(
+      (effect) =>
+        (effect as Record<string, unknown>)['condition'] !== undefined &&
+        !(effect.op === 'conditionalEffect' && knownBranch(effect.condition) !== null),
+    )
   )
     return 'a conditional effect';
   if (ability.effects.length === 0) return 'an ability with no effects';
-  if (ability.targets.some((target) => Object.keys(target).length > 1 && target.kind === 'player'))
+  if (
+    ability.targets.some(
+      (target) =>
+        target.kind === 'player' && Object.keys(target).length > 1 && !isTargetOpponent(target),
+    )
+  )
     return 'a restricted player target';
   return null;
 }
@@ -2399,6 +2451,9 @@ function draftPart(
   const gap = envelopeGap(part.ability, part.phase?.holds === true);
   if (gap !== null) return { gap };
   const draft = emptyDraft();
+  // "Target opponent" is P2, whoever an effect would pick by itself.
+  for (const slot of part.mode?.slots ?? part.ability.targets.map((_, index) => index))
+    if (isTargetOpponent(part.ability.targets[slot]!)) draft.slotChoice.set(slot, 'P2');
   draft.sourcePower = card.power;
   draft.sourceToughness = card.toughness;
   draft.sourceTypes = definition.types;

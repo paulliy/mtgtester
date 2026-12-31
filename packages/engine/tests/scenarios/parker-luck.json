@@ -1,0 +1,81 @@
+{
+  "schemaVersion": 1,
+  "card": "Parker Luck",
+  "supportCards": [
+    {
+      "name": "Scenario Ogre",
+      "typeLine": "Creature — Ogre",
+      "manaCost": "{3}",
+      "power": "4",
+      "toughness": "4"
+    },
+    {
+      "name": "Scenario Bear",
+      "typeLine": "Creature — Bear",
+      "manaCost": "{1}",
+      "power": "2",
+      "toughness": "2"
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "parker-luck-traded-tops",
+      "title": "Parker Luck: life for the other card",
+      "clauses": [1],
+      "instructions": ["At your end step, target yourself and P2."],
+      "expectedOutcome": "P1 loses 1 for Scenario Bear, P2 loses 3 for Scenario Ogre, and each takes their own card.",
+      "continue": {
+        "throughCombat": true,
+        "toPostcombatMain": true,
+        "toEndStep": true
+      },
+      "seats": {
+        "P1": {
+          "battlefield": ["Parker Luck"],
+          "libraryTop": ["Scenario Ogre"]
+        },
+        "P2": {
+          "libraryTop": ["Scenario Bear"]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "Target P1"
+        },
+        {
+          "player": "P1",
+          "choose": "Target P2"
+        }
+      ],
+      "expect": [
+        {
+          "life": {
+            "player": "P1",
+            "equals": 39
+          }
+        },
+        {
+          "life": {
+            "player": "P2",
+            "equals": 37
+          }
+        },
+        {
+          "zone": {
+            "player": "P1",
+            "zone": "hand",
+            "has": ["Scenario Ogre"]
+          }
+        },
+        {
+          "zone": {
+            "player": "P2",
+            "zone": "hand",
+            "has": ["Scenario Bear"]
+          }
+        }
+      ]
+    }
+  ]
+}

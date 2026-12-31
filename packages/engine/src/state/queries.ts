@@ -2735,7 +2735,7 @@ export function drawsLeftThisTurn(ctx: GameContext, playerId: PlayerId): number 
 export function castingSpellsBlockedFor(
   ctx: GameContext,
   playerId: PlayerId,
-  definition?: Pick<CardDefinition, 'types'> & Partial<Pick<CardDefinition, 'supertypes'>>,
+  definition?: Pick<CardDefinition, 'types'> & Partial<Pick<CardDefinition, 'supertypes' | 'name'>>,
   /** The card being cast, for a rule about where it is cast from (Drannith Magistrate). */
   card?: Pick<EngineCardObject, 'id' | 'zone'>,
 ): boolean {
@@ -2746,6 +2746,13 @@ export function castingSpellsBlockedFor(
     !definition.types.includes('Creature') &&
     (ctx.state.noncreatureSpellsProhibitedPlayers?.[playerId] === ctx.state.turnNumber ||
       ctx.state.noncreatureSpellBans?.some((ban) => ban.playerId === playerId) === true)
+  )
+    return true;
+  if (
+    definition?.name !== undefined &&
+    ctx.state.namedSpellBans?.some(
+      (ban) => ban.playerId === playerId && ban.name === definition.name,
+    ) === true
   )
     return true;
   // A legendary sorcery can be cast only while its caster controls a legendary creature or

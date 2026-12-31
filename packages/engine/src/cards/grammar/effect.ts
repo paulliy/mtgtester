@@ -7264,7 +7264,7 @@ export function parseTriggerLine(line: string, card: OracleCard): Ability[] | nu
     (selector.kind === 'controller' && selector.who === 'opponents') ||
     (selector.kind === 'allOf' && selector.of.some(opponentsControl));
   if (
-    /(?:^| )that player\b/.test(body) &&
+    /(?:^| )that player\b|^they return /.test(body) &&
     heads.every(
       (head) =>
         (head.when === 'dies' || head.when === 'enters' || head.when === 'leavesBattlefield') &&
@@ -7289,6 +7289,10 @@ export function parseTriggerLine(line: string, card: OracleCard): Ability[] | nu
         sentence: (text, alloc, more) => parseEffectSentence(text, alloc, card, more),
         condition: (text) => parseConditionClause(text, card),
         reflexive: (text, xBound) => parseReflexiveAbility(text, card, xBound),
+        triggered: (text) => {
+          const [only, ...more] = parseTriggerLine(text, card) ?? [];
+          return only === undefined || more.length > 0 ? null : only;
+        },
       });
   if (form !== null) {
     if (doOnceEachTurn && form.optional !== true) return null;
@@ -7301,6 +7305,7 @@ export function parseTriggerLine(line: string, card: OracleCard): Ability[] | nu
       } as TriggerSpec,
       optional: form.optional === true,
       targets: form.targets,
+      ...(form.targetsX === undefined ? {} : { targetsX: form.targetsX }),
       effects: form.effects,
       ...(triggersOncePerTurn ? { triggersOncePerTurn: true as const } : {}),
       ...(doOnceEachTurn ? { doOnceEachTurn: true as const } : {}),

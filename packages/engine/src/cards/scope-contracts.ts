@@ -14,6 +14,8 @@ export type ScopeField =
   | 'triggerCount'
   | 'spellManaValue'
   | 'spellColorCount'
+  | 'spellTargetCount'
+  | 'spellPower'
   | 'manaSpent'
   | 'artifactManaSpent'
   | 'treasureManaSpent'
@@ -87,6 +89,9 @@ export const VALUE_SCOPE_NEEDS: Record<Value['kind'], ScopeField | null> = {
   blockersOfTriggerObject: null,
   spellManaValue: 'spellManaValue',
   spellColorCount: 'spellColorCount',
+  spellTargetCount: 'spellTargetCount',
+  spellPower: 'spellPower',
+  damageDealtToTargetThisTurn: null,
   manaValueOfOtherSpellsCastThisTurn: null,
   manaSpent: 'manaSpent',
   artifactManaSpent: 'artifactManaSpent',
@@ -170,7 +175,7 @@ export const TRIGGER_SCOPE_FIELDS: Record<TriggerWhen, readonly ScopeField[]> = 
   dealsDamageToPlayer: ['damageDealt'],
   dealsDamage: ['damageDealt'],
   dealsCombatDamage: ['damageDealt'],
-  castsSpell: ['spellManaValue', 'spellColorCount', 'manaSpent'],
+  castsSpell: ['spellManaValue', 'spellColorCount', 'spellTargetCount', 'spellPower', 'manaSpent'],
   gainsLife: ['damageDealt'],
   // The cards looked at (Elrond, Master of Healing).
   scries: ['damageDealt'],
@@ -180,6 +185,7 @@ export const TRIGGER_SCOPE_FIELDS: Record<TriggerWhen, readonly ScopeField[]> = 
   commitsCrime: [],
   fullyUnlocksRoom: [],
   losesLife: ['damageDealt'],
+  paysLife: ['damageDealt'],
   drawsCard: [],
   foretells: [],
   searchesLibrary: [],
@@ -207,6 +213,7 @@ export const TRIGGER_SCOPE_FIELDS: Record<TriggerWhen, readonly ScopeField[]> = 
   becomesBlocked: [],
   blockedByCreature: [],
   connives: [],
+  explores: [],
   dealsCombatDamageToCreature: ['damageDealt'],
   dealtDamageBySource: ['damageDealt'],
   becomesTapped: [],

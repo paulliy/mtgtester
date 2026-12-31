@@ -3785,7 +3785,7 @@ export function createTokens(
  * (CR 303.4f), though protection still forbids being enchanted by an Aura of that color
  * (CR 702.16d).
  */
-function enchantableHosts(
+export function enchantableHosts(
   ctx: GameContext,
   def: CardDefinition,
   controllerId: PlayerId,
@@ -5317,7 +5317,10 @@ function queueObjectEventTriggers(
   const missing = subjects
     .map((s) => s.permanent)
     .filter(
-      (perm) => when !== 'connives' && !ctx.state.battlefield.some((p) => p.cardId === perm.cardId),
+      (perm) =>
+        when !== 'connives' &&
+        when !== 'explores' &&
+        !ctx.state.battlefield.some((p) => p.cardId === perm.cardId),
     );
   const sources = [...ctx.state.battlefield, ...missing];
   if (when === 'enters' || when === 'dies') {
@@ -5533,7 +5536,15 @@ function queueObjectEventTriggers(
           ? grouped.filter((group) =>
               group.every((subject) => (subject.permanent.manaSpentToCast ?? 0) === 0),
             )
-          : grouped;
+          : 'perCounter' in spec && spec.perCounter === true && spec.counter !== undefined
+            ? // "Whenever a -1/-1 counter is put on a creature": two at once trigger it twice.
+              grouped.flatMap((group) => {
+                const put = group[0]?.counterCounts?.[spec.counter as string];
+                return Array<TriggerEventSubject[]>(
+                  Math.max(0, (put?.after ?? 0) - (put?.before ?? 0)),
+                ).fill(group);
+              })
+            : grouped;
 
       // Doubling by the event's cause is decided per firing: in a simultaneous batch, Panharmonicon
       // doubles only a firing for an entering artifact or creature, not one for a land beside it.
@@ -5612,13 +5623,7 @@ function queueObjectEventTriggers(
           const amounts = group.filter((s) => s.amount !== undefined);
           const scope: TriggerScope = {
             ...(spec.aggregate !== undefined ? { triggerCount: group.length } : {}),
-            ...(spec.aggregate !== undefined &&
-            ability.effects.some(
-              (effect) =>
-                effect.op === 'createTokenCopyOfEventGroupMember' ||
-                (effect.op === 'createTokenCopiesOfEach' && effect.eventGroup === true) ||
-                effect.op === 'mayReturnEventGroupMemberToHand',
-            )
+            ...(spec.aggregate !== undefined && readsEventGroup(ability)
               ? { eventGroupIds: group.map((subject) => subject.permanent.id) }
               : {}),
             ...(eventPlayerId !== undefined ? { eventPlayerId } : {}),
@@ -5630,7 +5635,12 @@ function queueObjectEventTriggers(
             // as the ability triggers, so it holds after the attacker leaves (card ruling).
             ...(when === 'attacks' &&
             first.permanent.attacking !== null &&
-            ability.effects.some((effect) => effect.op === 'dealDamageToAttackedDefender')
+            ability.effects.some(
+              (effect) =>
+                effect.op === 'dealDamageToAttackedDefender' ||
+                (effect.op === 'tapAnyNumberThen' &&
+                  effect.then.some((then) => then.op === 'dealDamageToAttackedDefender')),
+            )
               ? {
                   attackDefender: {
                     playerId: first.permanent.attacking,
@@ -5909,6 +5919,14 @@ function matchesEntryRestrictions(
 ): boolean {
   if ('entersUntapped' in spec && spec.entersUntapped === true && permanent.tapped) return false;
   if ('entersTapped' in spec && spec.entersTapped === true && !permanent.tapped) return false;
+  // From the controller's own hand, a card they own (CR 400.3). A token comes from nowhere.
+  if (
+    'entersNotFromYourHand' in spec &&
+    spec.entersNotFromYourHand === true &&
+    permanent.enteredFromZone === 'hand' &&
+    permanent.ownerId === watcherControllerId
+  )
+    return false;
   if ('entersFrom' in spec && spec.entersFrom !== undefined) {
     if (
       permanent.enteredFromZone !== spec.entersFrom.zone &&
@@ -6000,6 +6018,25 @@ function castSpellPower(ctx: GameContext, spell: EngineStackObject): number {
   return power;
 }
 
+const eventGroupReaders = new WeakMap<Ability, boolean>();
+
+/** Whether `ability` uses the permanents of its event, which then have to be remembered. */
+function readsEventGroup(ability: Ability): boolean {
+  let reads = eventGroupReaders.get(ability);
+  if (reads === undefined) {
+    reads =
+      /"op":"(?:createTokenCopyOfEventGroupMember|mayReturnEventGroupMemberToHand|putCountersEventGroup)"|"(?:eventGroup|ofEvent)":true/.test(
+        JSON.stringify(ability.effects),
+      );
+    eventGroupReaders.set(ability, reads);
+  }
+  return reads;
+}
+
+/** Every target chosen for `spell`, one named twice counted twice (CR 115.9a). */
+const spellTargetCount = (spell: EngineStackObject): number =>
+  [...spell.targets, ...Object.values(spell.countTargets ?? {}).flat()].filter(Boolean).length;
+
 /** A spell on the stack as "whenever you cast a <filter> spell" sees it. */
 function stackSpellCandidate(
   ctx: GameContext,
@@ -6059,6 +6096,8 @@ function queueSpellWatcherTriggers(
         const isController = spell.controllerId === source.controllerId;
         if (spec.caster === 'you' && !isController) continue;
         if (spec.caster === 'opponent' && isController) continue;
+        if (spec.caster === 'enchanted' && source.attachedTo !== (spell.controllerId as string))
+          continue;
         if (!castFromMatches(spec, spell)) continue;
 
         const from: SelectorSource = {
@@ -6122,6 +6161,7 @@ function queueSpellWatcherTriggers(
           spec.condition !== undefined &&
           !evaluateCondition(ctx, spec.condition, {
             ...from,
+            spellTargetCount: spellTargetCount(spell),
             ...(manaSpent === undefined ? {} : { manaSpent }),
           })
         )
@@ -6142,6 +6182,8 @@ function queueSpellWatcherTriggers(
             scope: {
               spellManaValue: manaValue,
               spellColorCount: candidate.colors.length,
+              spellTargetCount: spellTargetCount(spell),
+              spellPower: candidate.power ?? 0,
               eventPlayerId: spell.controllerId,
               ...(spec.filter?.kind === 'hasXInCost' ? { x: spell.announcedX ?? 0 } : {}),
               ...(spell.triggerScope?.manaSpent !== undefined
@@ -6266,6 +6308,8 @@ export function queueCastTriggers(ctx: GameContext, spell: EngineStackObject): v
       scope: {
         spellManaValue: manaValue,
         spellColorCount: candidate.colors.length,
+        spellTargetCount: spellTargetCount(spell),
+        spellPower: candidate.power ?? 0,
         eventPlayerId: spell.controllerId,
         // The X announced for this spell is the X of its own ability (CR 107.3i, Genesis Hydra).
         ...(spell.announcedX === undefined ? {} : { x: spell.announcedX }),
@@ -6295,6 +6339,8 @@ export function queueCastTriggers(ctx: GameContext, spell: EngineStackObject): v
       scope: {
         spellManaValue: manaValue,
         spellColorCount: candidate.colors.length,
+        spellTargetCount: spellTargetCount(spell),
+        spellPower: candidate.power ?? 0,
         eventPlayerId: spell.controllerId,
       },
     });
@@ -6319,6 +6365,8 @@ export function queueCastTriggers(ctx: GameContext, spell: EngineStackObject): v
         const isController = spell.controllerId === card.ownerId;
         if (spec.caster === 'you' && !isController) continue;
         if (spec.caster === 'opponent' && isController) continue;
+        // A card that isn't on the battlefield enchants nobody.
+        if (spec.caster === 'enchanted') continue;
         if (!castFromMatches(spec, spell)) continue;
         const from: SelectorSource = {
           cardId: card.cardId,
@@ -6341,6 +6389,8 @@ export function queueCastTriggers(ctx: GameContext, spell: EngineStackObject): v
           scope: {
             spellManaValue: manaValue,
             spellColorCount: candidate.colors.length,
+            spellTargetCount: spellTargetCount(spell),
+            spellPower: candidate.power ?? 0,
             eventPlayerId: spell.controllerId,
             ...(spell.triggerScope?.manaSpent !== undefined
               ? { manaSpent: spell.triggerScope.manaSpent }
@@ -6362,6 +6412,8 @@ export function queueCastTriggers(ctx: GameContext, spell: EngineStackObject): v
         const isController = spell.controllerId === emblem.controllerId;
         if (spec.caster === 'you' && !isController) continue;
         if (spec.caster === 'opponent' && isController) continue;
+        // A card that isn't on the battlefield enchants nobody.
+        if (spec.caster === 'enchanted') continue;
         if (!castFromMatches(spec, spell)) continue;
         const from: SelectorSource = {
           cardId: emblemSource(emblem).sourceCardId,
@@ -6381,6 +6433,8 @@ export function queueCastTriggers(ctx: GameContext, spell: EngineStackObject): v
           scope: {
             spellManaValue: manaValue,
             spellColorCount: candidate.colors.length,
+            spellTargetCount: spellTargetCount(spell),
+            spellPower: candidate.power ?? 0,
             eventPlayerId: spell.controllerId,
             ...(spell.triggerScope?.manaSpent !== undefined
               ? { manaSpent: spell.triggerScope.manaSpent }
@@ -6524,7 +6578,7 @@ function bindCastSpell(ctx: GameContext, unbound: Ability, spell: EngineStackObj
     (effect.op === 'conditionalEffect' && [...effect.then, ...effect.else].some(copies));
   if (!ability.effects.some(copies)) return ability;
   const snapshot = castSpellSnapshot(ctx, spell);
-  const copyCount = (effect: Extract<Effect, { op: 'copyCastSpell' }>): number => {
+  const copyCount = (effect: Extract<Effect, { op: 'copyCastSpell' }>): number | Value => {
     if (effect.perEarlierInstantOrSorcery === true)
       // The spells its caster cast before it, by when each was cast, however they have left.
       return (playerById(ctx, spell.controllerId).spellsCastThisTurnRecords ?? [])
@@ -6533,9 +6587,8 @@ function bindCastSpell(ctx: GameContext, unbound: Ability, spell: EngineStackObj
           candidate.types.some((type) => type === 'Instant' || type === 'Sorcery'),
         ).length;
     if (effect.times === undefined) return 1;
-    if (effect.times.kind !== 'const')
-      throw new Error('engine bug: a delayed spell copy count was never fixed');
-    return effect.times.n;
+    // Anything not fixed already is counted as the copies are made.
+    return effect.times.kind === 'const' ? effect.times.n : effect.times;
   };
   const bind = (effect: Effect): Effect =>
     effect.op === 'copyCastSpell'
@@ -7186,6 +7239,7 @@ function queueAttackDeclarationTriggersIn(
           const groupScope = {
             eventPlayerId: attackingPlayerId,
             attackGroupIds: group.members.map((a) => a.id),
+            ...(readsEventGroup(ability) ? { eventGroupIds: group.members.map((a) => a.id) } : {}),
             ...(group.attackedPlayerId === undefined
               ? {}
               : { attackedPlayerId: group.attackedPlayerId }),
@@ -7499,6 +7553,7 @@ export function queuePlayerTriggersForEvent(
   when:
     | 'gainsLife'
     | 'losesLife'
+    | 'paysLife'
     | 'drawsCard'
     | 'foretells'
     | 'scries'

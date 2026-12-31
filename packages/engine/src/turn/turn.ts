@@ -202,6 +202,14 @@ function forgetLastTurn(ctx: GameContext, ap: EnginePlayerState): void {
         entry.expires.setTurn >= ctx.state.turnNumber,
     );
 
+  if (ctx.state.namedSpellBans !== undefined)
+    ctx.state.namedSpellBans = ctx.state.namedSpellBans.filter(
+      (entry) =>
+        entry.expires.kind !== 'untilNextTurn' ||
+        entry.expires.playerId !== ap.id ||
+        entry.expires.setTurn >= ctx.state.turnNumber,
+    );
+
   if (ctx.state.noncreatureSpellBans !== undefined)
     ctx.state.noncreatureSpellBans = ctx.state.noncreatureSpellBans.filter(
       (entry) =>

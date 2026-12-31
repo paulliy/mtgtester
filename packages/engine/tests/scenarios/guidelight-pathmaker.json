@@ -1,0 +1,57 @@
+{
+  "schemaVersion": 1,
+  "card": "Guidelight Pathmaker",
+  "supportCards": [
+    {
+      "name": "Scenario Relic",
+      "typeLine": "Artifact",
+      "manaCost": "{3}",
+      "oracleText": "{T}: Add {C}."
+    },
+    {
+      "name": "Scenario Glass",
+      "typeLine": "Artifact",
+      "manaCost": "{2}",
+      "oracleText": "{T}: Add {C}."
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "guidelight-pathmaker-cheap-artifact",
+      "title": "Guidelight Pathmaker: onto the battlefield if it is cheap",
+      "clauses": [2],
+      "instructions": ["Cast Guidelight Pathmaker and find Scenario Glass (mana value 2)."],
+      "expectedOutcome": "Scenario Glass enters the battlefield.",
+      "seats": {
+        "P1": {
+          "hand": ["Guidelight Pathmaker"],
+          "battlefield": ["Plains", "Island", "Plains", "Plains", "Plains", "Plains"],
+          "libraryTop": ["Scenario Relic", "Scenario Glass"]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/^Cast Guidelight Pathmaker/"
+        },
+        {
+          "player": "P1",
+          "choose": "/^(Yes|Use|Pay|Copy|Exile|Put|Add|Do|Return|Sacrifice|Look)/"
+        },
+        {
+          "player": "P1",
+          "choose": "/Scenario Glass/"
+        }
+      ],
+      "expect": [
+        {
+          "zone": {
+            "player": "P1",
+            "zone": "battlefield",
+            "has": ["Scenario Glass", "Guidelight Pathmaker"]
+          }
+        }
+      ]
+    }
+  ]
+}

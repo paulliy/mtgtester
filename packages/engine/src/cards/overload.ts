@@ -30,6 +30,7 @@ const targetFields = {
   manaValueAtMost: 'unsupported',
   atMost: 'unsupported',
   totalManaValueAtMost: 'unsupported',
+  totalManaValueAtMostX: 'unsupported',
   totalPowerAtMost: 'unsupported',
   differentNames: 'unsupported',
   equalToughness: 'unsupported',

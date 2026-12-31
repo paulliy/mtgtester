@@ -1,0 +1,61 @@
+{
+  "schemaVersion": 1,
+  "card": "Quartzwood Crasher",
+  "supportCards": [
+    {
+      "name": "Scenario Trampler",
+      "typeLine": "Creature — Beast",
+      "manaCost": "{2}",
+      "power": "3",
+      "toughness": "3",
+      "oracleText": "Trample"
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "quartzwood-crasher-dinosaur-beast",
+      "title": "Quartzwood Crasher: a token for the damage",
+      "clauses": [2],
+      "instructions": ["Attack P2 with Quartzwood Crasher and Scenario Trampler."],
+      "expectedOutcome": "P1 creates a 9/9 Dinosaur Beast.",
+      "continue": {
+        "throughCombat": true
+      },
+      "seats": {
+        "P1": {
+          "battlefield": ["Quartzwood Crasher", "Scenario Trampler"]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "Declare attackers",
+          "targets": ["P2", "P2"]
+        }
+      ],
+      "expect": [
+        {
+          "zone": {
+            "player": "P1",
+            "zone": "battlefield",
+            "has": ["Dinosaur Beast"]
+          }
+        },
+        {
+          "stats": {
+            "card": "Dinosaur Beast",
+            "power": 9,
+            "toughness": 9,
+            "player": "P1"
+          }
+        },
+        {
+          "life": {
+            "player": "P2",
+            "equals": 31
+          }
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,53 @@
+{
+  "schemaVersion": 1,
+  "card": "Éowyn, Fearless Knight",
+  "supportCards": [
+    {
+      "name": "Scenario Ogre",
+      "typeLine": "Creature — Ogre",
+      "manaCost": "{3}",
+      "power": "4",
+      "toughness": "4"
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "eowyn-fearless-knight-exiles-the-stronger",
+      "title": "Éowyn, Fearless Knight: a stronger creature is exiled",
+      "clauses": [2],
+      "instructions": ["Cast Éowyn and target P2's Scenario Ogre."],
+      "expectedOutcome": "Scenario Ogre has 4 power, more than Éowyn, and is exiled.",
+      "seats": {
+        "P1": {
+          "hand": ["Éowyn, Fearless Knight"],
+          "battlefield": ["Mountain", "Mountain", "Plains", "Plains"]
+        },
+        "P2": {
+          "battlefield": ["Scenario Ogre"]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/^Cast Éowyn, Fearless Knight/"
+        }
+      ],
+      "expect": [
+        {
+          "zone": {
+            "player": "P2",
+            "zone": "exile",
+            "has": ["Scenario Ogre"]
+          }
+        },
+        {
+          "zone": {
+            "player": "P1",
+            "zone": "battlefield",
+            "has": ["Éowyn, Fearless Knight"]
+          }
+        }
+      ]
+    }
+  ]
+}

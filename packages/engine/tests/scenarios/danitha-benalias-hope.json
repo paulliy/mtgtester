@@ -1,0 +1,57 @@
+{
+  "schemaVersion": 1,
+  "card": "Danitha, Benalia's Hope",
+  "supportCards": [
+    {
+      "name": "Scenario Blade",
+      "typeLine": "Artifact — Equipment",
+      "manaCost": "{1}",
+      "oracleText": "Equipped creature gets +1/+0.\nEquip {1}"
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "danitha-benalias-hope-arrives-equipped",
+      "title": "Danitha, Benalia's Hope: Equipment from the graveyard",
+      "clauses": [2],
+      "instructions": [
+        "Cast Danitha and put Scenario Blade from your graveyard onto the battlefield."
+      ],
+      "expectedOutcome": "Scenario Blade enters attached to Danitha, who is 5/4.",
+      "seats": {
+        "P1": {
+          "hand": ["Danitha, Benalia's Hope"],
+          "battlefield": ["Plains", "Plains", "Plains", "Plains", "Plains"],
+          "graveyard": ["Scenario Blade"]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/^Cast Danitha, Benalia's Hope/"
+        },
+        {
+          "player": "P1",
+          "choose": "Put Scenario Blade onto the battlefield"
+        }
+      ],
+      "expect": [
+        {
+          "zone": {
+            "player": "P1",
+            "zone": "battlefield",
+            "has": ["Scenario Blade"]
+          }
+        },
+        {
+          "stats": {
+            "card": "Danitha, Benalia's Hope",
+            "power": 5,
+            "toughness": 4,
+            "player": "P1"
+          }
+        }
+      ]
+    }
+  ]
+}

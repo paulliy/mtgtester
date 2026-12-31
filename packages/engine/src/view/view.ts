@@ -208,6 +208,23 @@ function visibleEvent(e: GameEvent, viewer: PlayerId): GameEvent | null {
   return e;
 }
 
+/**
+ * The last `count` events the viewer may see, oldest first. Read from the end: a view is built at
+ * every priority, so walking the whole log each time made a long game slower with every event.
+ */
+export function recentVisibleEvents(
+  log: readonly GameEvent[],
+  viewer: PlayerId,
+  count: number,
+): GameEvent[] {
+  const recent: GameEvent[] = [];
+  for (let index = log.length - 1; index >= 0 && recent.length < count; index--) {
+    const event = visibleEvent(log[index] as GameEvent, viewer);
+    if (event !== null) recent.push(event);
+  }
+  return recent.reverse();
+}
+
 /** The viewer's live knowledge of `owner`'s hand, as a field only when there is any. */
 function knownHandField(
   ctx: GameContext,
@@ -301,11 +318,7 @@ function playerView(ctx: GameContext, playerId: PlayerId): PlayerView {
     targets: so.targets.filter((id) => id !== undefined),
   }));
 
-  const recentLog = s.eventLog
-    .map((event) => visibleEvent(event, playerId))
-    .filter((event): event is GameEvent => event !== null)
-    .slice(-15)
-    .map(formatEvent);
+  const recentLog = recentVisibleEvents(s.eventLog, playerId, 15).map(formatEvent);
   const revealedLibraryTops = visibleLibraryTops(ctx, playerId).map(({ player, card }) => ({
     player,
     card: fullCardView(card, ctx),

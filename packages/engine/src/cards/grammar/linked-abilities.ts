@@ -23,12 +23,18 @@ export function linkExileAndReturn(triggers: Ability[]): boolean {
   if (returns.length === 1 && triggers.some((ability) => ability.effects.some(champions)))
     return true;
   const exiling = triggers.filter((ability) =>
-    ability.effects.some((effect) => effect.op === 'exile'),
+    ability.effects.some((effect) => effect.op === 'exile' || effect.op === 'exileEach'),
   );
   const [ability] = exiling;
   if (returns.length > 1 || exiling.length > 1 || ability === undefined) return false;
   const [effect] = ability.effects;
-  if (ability.effects.length !== 1 || effect?.op !== 'exile') return false;
+  if (ability.effects.length !== 1) return false;
+  if (effect?.op === 'exileEach') {
+    // Worldgorger Dragon: "the exiled cards" are the ones its other ability exiled.
+    triggers[triggers.indexOf(ability)] = { ...ability, effects: [{ ...effect, linked: true }] };
+    return true;
+  }
+  if (effect?.op !== 'exile') return false;
   triggers[triggers.indexOf(ability)] = {
     ...ability,
     effects: [{ op: 'exileTargetWithSource', target: effect.target }],

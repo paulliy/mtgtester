@@ -16,9 +16,7 @@
     "Conditions on the triggering object or event player",
     "Count of distinct names/powers",
     "Count of objects affected by the previous effect",
-    "Counterspell riders",
     "Cross-player hand and graveyard comparison values",
-    "Damage prevention variants",
     "Devour",
     "Division/halving Value",
     "Dynamic mana-value comparand in selectors",
@@ -38,6 +36,7 @@
     "Selector predicates in targets and statics",
     "Static permission to cast spells with flash",
     "Token creation replacement generalization",
+    "Trigger events and filters that do not exist yet",
     "Variable-count target slots and chosen-count value",
     "Win/lose-game effects and static"
   ],
@@ -128,146 +127,42 @@
     },
     {
       "rank": 4,
-      "feature": "Shares-a-creature-type selector",
-      "description": "Add a selector for cards sharing a creature type with the source or dying creature.",
-      "cards": 2,
-      "weightedCards": 2,
-      "weightedDecks": 54087,
-      "slotShare": 0.00006433,
+      "feature": "Damage prevention variants",
+      "description": "Add permanent prevent combat damage dealt by self and colored-source damage shields.",
+      "cards": 1,
+      "weightedCards": 1,
+      "weightedDecks": 54401,
+      "slotShare": 0.00006471,
       "xmageKnown": 0,
       "members": [
         {
-          "name": "Heirloom Blade",
-          "rank": 3815,
-          "decks": 43030,
+          "name": "Surge of Salvation",
+          "rank": 3042,
+          "decks": 54401,
           "xmageBucket": "xmage-custom-classes",
           "trial": "docs/reviews/card-compiler-trial-02",
-          "reason": "No selector matches a creature that shares a creature type with the dying creature, and the reveal-until effect has no such filter."
-        },
-        {
-          "name": "Leaf-Crowned Elder",
-          "rank": 10624,
-          "decks": 11057,
-          "xmageBucket": "xmage-custom-classes",
-          "trial": "docs/reviews/card-compiler-trial-02",
-          "reason": "No selector matches a card that shares a creature type with the source, so the kinship look-at-top filter cannot be expressed."
+          "reason": "The damage prevention cannot be limited to black or red sources, since createDamageShield has no color filter."
         }
       ]
     },
     {
       "rank": 5,
-      "feature": "Another player's optional choice on resolution",
-      "description": "Add an effect where another player decides on resolution (opponent may sacrifice, each player may discard, defending player may let you draw) with a fallback branch.",
-      "cards": 1,
-      "weightedCards": 1,
-      "weightedDecks": 50438,
-      "slotShare": 0.00005999,
-      "xmageKnown": 0,
-      "members": [
-        {
-          "name": "Orzhov Advokist",
-          "rank": 3271,
-          "decks": 50438,
-          "xmageBucket": "xmage-custom-classes",
-          "trial": "docs/reviews/card-compiler-trial-02",
-          "reason": "The schema cannot say that only the players who put counters are then barred from attacking you until your next turn; eachPlayerMayPutCountersAndGoad would add an unwanted goad, and no restriction op is conditioned on that choice."
-        }
-      ]
-    },
-    {
-      "rank": 6,
-      "feature": "Temporary or permanent characteristic-setting effects",
-      "description": "Add set-base-P/T, add/lose types and abilities, set color, and become-copy effects with durations (EOT, until next turn, permanent) and X-valued P/T.",
-      "cards": 3,
-      "weightedCards": 3,
-      "weightedDecks": 46132,
-      "slotShare": 0.00005487,
-      "xmageKnown": 1,
-      "members": [
-        {
-          "name": "Vraska, the Silencer",
-          "rank": 6142,
-          "decks": 24860,
-          "xmageBucket": "xmage-custom-classes",
-          "trial": "docs/reviews/card-compiler-trial-02",
-          "reason": "The schema cannot return a card to the battlefield under your control while making it a Treasure artifact that loses all other card types."
-        },
-        {
-          "name": "Lizard, Connors's Curse",
-          "rank": 10274,
-          "decks": 11664,
-          "xmageBucket": "xmage-known-classes",
-          "trial": "docs/reviews/card-compiler-trial-02",
-          "reason": "No effect makes a targeted creature permanently lose all abilities and become a green Lizard with base power and toughness 4/4 from a trigger; becomeCreatureUntilEot lasts only until end of turn."
-        },
-        {
-          "name": "Fleeting Reflection",
-          "rank": 11479,
-          "decks": 9608,
-          "xmageBucket": "xmage-custom-classes",
-          "trial": "docs/reviews/card-compiler-trial-02",
-          "reason": "'Until end of turn, it becomes a copy of up to one other target creature' needs an optional second target that is a copy source, and the schema has no copy effect that takes an 'up to one' target slot (becomeCopyOfTarget takes a single ref)."
-        }
-      ]
-    },
-    {
-      "rank": 7,
-      "feature": "Exile-and-return with delayed riders",
-      "description": "Add exile with a delayed return including optional immediate return, attached Auras and returning all cards exiled by the source.",
-      "cards": 2,
-      "weightedCards": 2,
-      "weightedDecks": 38572,
-      "slotShare": 0.00004588,
-      "xmageKnown": 0,
-      "members": [
-        {
-          "name": "Worldgorger Dragon",
-          "rank": 5893,
-          "decks": 26153,
-          "xmageBucket": "xmage-custom-classes",
-          "trial": "docs/reviews/card-compiler-trial-02",
-          "reason": "The schema has no effect that returns every card exiled with this permanent to the battlefield under their owners' control."
-        },
-        {
-          "name": "Flickerform",
-          "rank": 9912,
-          "decks": 12419,
-          "xmageBucket": "xmage-custom-classes",
-          "trial": "docs/reviews/card-compiler-trial-02",
-          "reason": "The schema has no effect that exiles the enchanted creature together with all Auras attached to it and later returns the other exiled cards attached to that creature; exileTargetReturnAtNextEndStep covers only one target."
-        }
-      ]
-    },
-    {
-      "rank": 8,
-      "feature": "Trigger events and filters that do not exist yet",
-      "description": "Add trigger events/filters for combat damage to a planeswalker or creature, playing a land, a permanent entering tapped, cycling a card, and a land-entering filter on trigger doubling.",
-      "cards": 1,
-      "weightedCards": 1,
-      "weightedDecks": 28154,
-      "slotShare": 0.00003349,
-      "xmageKnown": 0,
-      "members": [
-        {
-          "name": "Font of Agonies",
-          "rank": 5546,
-          "decks": 28154,
-          "xmageBucket": "xmage-custom-classes",
-          "trial": "docs/reviews/card-compiler-trial-01",
-          "reason": "The schema has no trigger for a player paying life, so 'whenever you pay life' cannot be expressed, and the amount paid cannot be carried into the counter placement."
-        }
-      ]
-    },
-    {
-      "rank": 9,
       "feature": "Turn-history conditions",
       "description": "Add conditions for this-turn history: attacked, descended, any player (incl. you) lost N life, nonland permanent left battlefield / spell warped, Pirates dealt combat damage, creatures died under your control.",
-      "cards": 2,
-      "weightedCards": 2,
-      "weightedDecks": 27949,
-      "slotShare": 0.00003324,
-      "xmageKnown": 1,
+      "cards": 3,
+      "weightedCards": 3,
+      "weightedDecks": 50794,
+      "slotShare": 0.00006042,
+      "xmageKnown": 2,
       "members": [
+        {
+          "name": "Needle Drop",
+          "rank": 6572,
+          "decks": 22845,
+          "xmageBucket": "xmage-known-classes",
+          "trial": "docs/reviews/card-compiler-trial-01",
+          "reason": "The schema has no target restriction or selector for a permanent or player that was dealt damage this turn, so 'any target that was dealt damage this turn' cannot be stated exactly."
+        },
         {
           "name": "Admiral Beckett Brass",
           "rank": 7181,
@@ -287,7 +182,27 @@
       ]
     },
     {
-      "rank": 10,
+      "rank": 6,
+      "feature": "Another player's optional choice on resolution",
+      "description": "Add an effect where another player decides on resolution (opponent may sacrifice, each player may discard, defending player may let you draw) with a fallback branch.",
+      "cards": 1,
+      "weightedCards": 1,
+      "weightedDecks": 50438,
+      "slotShare": 0.00005999,
+      "xmageKnown": 0,
+      "members": [
+        {
+          "name": "Orzhov Advokist",
+          "rank": 3271,
+          "decks": 50438,
+          "xmageBucket": "xmage-custom-classes",
+          "trial": "docs/reviews/card-compiler-trial-02",
+          "reason": "The schema cannot say that only the players who put counters are then barred from attacking you until your next turn; eachPlayerMayPutCountersAndGoad would add an unwanted goad, and no restriction op is conditioned on that choice."
+        }
+      ]
+    },
+    {
+      "rank": 7,
       "feature": "Random selection of permanent, player or card",
       "description": "Add random-choice ops: random one of chosen permanents, random player per permanent with control change, random card from hand to reveal/cast.",
       "cards": 2,
@@ -315,7 +230,7 @@
       ]
     },
     {
-      "rank": 11,
+      "rank": 8,
       "feature": "Face-down pile split with opponent choice",
       "description": "Add two-pile split where an opponent chooses which pile goes to hand.",
       "cards": 1,
@@ -335,7 +250,35 @@
       ]
     },
     {
-      "rank": 12,
+      "rank": 9,
+      "feature": "Temporary or permanent characteristic-setting effects",
+      "description": "Add set-base-P/T, add/lose types and abilities, set color, and become-copy effects with durations (EOT, until next turn, permanent) and X-valued P/T.",
+      "cards": 2,
+      "weightedCards": 2,
+      "weightedDecks": 21272,
+      "slotShare": 0.0000253,
+      "xmageKnown": 1,
+      "members": [
+        {
+          "name": "Lizard, Connors's Curse",
+          "rank": 10274,
+          "decks": 11664,
+          "xmageBucket": "xmage-known-classes",
+          "trial": "docs/reviews/card-compiler-trial-02",
+          "reason": "No effect makes a targeted creature permanently lose all abilities and become a green Lizard with base power and toughness 4/4 from a trigger; becomeCreatureUntilEot lasts only until end of turn."
+        },
+        {
+          "name": "Fleeting Reflection",
+          "rank": 11479,
+          "decks": 9608,
+          "xmageBucket": "xmage-custom-classes",
+          "trial": "docs/reviews/card-compiler-trial-02",
+          "reason": "'Until end of turn, it becomes a copy of up to one other target creature' needs an optional second target that is a copy source, and the schema has no copy effect that takes an 'up to one' target slot (becomeCopyOfTarget takes a single ref)."
+        }
+      ]
+    },
+    {
+      "rank": 10,
       "feature": "Modern keyword actions (venture, ring tempts, suspect, crime)",
       "description": "Add venture, the Ring tempts you, suspect state and commit-a-crime trigger.",
       "cards": 2,
@@ -363,7 +306,7 @@
       ]
     },
     {
-      "rank": 13,
+      "rank": 11,
       "feature": "Conditional spell cost modification",
       "description": "Extend costReduction/tax with conditions: spell cast from graveyard, target is tapped, spells targeting this creature, spells the drawing player casts.",
       "cards": 2,
@@ -392,7 +335,7 @@
       ]
     },
     {
-      "rank": 14,
+      "rank": 12,
       "feature": "Counters read from events and other permanents",
       "description": "Add Values for number/kind of counters placed in the triggering event and counters on another permanent (token P/T).",
       "cards": 2,
@@ -420,7 +363,67 @@
       ]
     },
     {
+      "rank": 13,
+      "feature": "Counterspell riders",
+      "description": "Add counter variants: counter then put on battlefield under your control, counter unless pay X with tap-lands penalty, lose life per creature for countered object's controller.",
+      "cards": 1,
+      "weightedCards": 1,
+      "weightedDecks": 13294,
+      "slotShare": 0.00001581,
+      "xmageKnown": 0,
+      "members": [
+        {
+          "name": "Power Sink",
+          "rank": 9500,
+          "decks": 13294,
+          "xmageBucket": "xmage-custom-classes",
+          "trial": "docs/reviews/card-compiler-trial-02",
+          "reason": "Tapping all lands with mana abilities that the spell's controller controls and losing all unspent mana, as the consequence of not paying X, has no effect form in the schema."
+        }
+      ]
+    },
+    {
+      "rank": 14,
+      "feature": "Exile-and-return with delayed riders",
+      "description": "Add exile with a delayed return including optional immediate return, attached Auras and returning all cards exiled by the source.",
+      "cards": 1,
+      "weightedCards": 1,
+      "weightedDecks": 12419,
+      "slotShare": 0.00001477,
+      "xmageKnown": 0,
+      "members": [
+        {
+          "name": "Flickerform",
+          "rank": 9912,
+          "decks": 12419,
+          "xmageBucket": "xmage-custom-classes",
+          "trial": "docs/reviews/card-compiler-trial-02",
+          "reason": "The schema has no effect that exiles the enchanted creature together with all Auras attached to it and later returns the other exiled cards attached to that creature; exileTargetReturnAtNextEndStep covers only one target."
+        }
+      ]
+    },
+    {
       "rank": 15,
+      "feature": "Shares-a-creature-type selector",
+      "description": "Add a selector for cards sharing a creature type with the source or dying creature.",
+      "cards": 1,
+      "weightedCards": 1,
+      "weightedDecks": 11057,
+      "slotShare": 0.00001315,
+      "xmageKnown": 0,
+      "members": [
+        {
+          "name": "Leaf-Crowned Elder",
+          "rank": 10624,
+          "decks": 11057,
+          "xmageBucket": "xmage-custom-classes",
+          "trial": "docs/reviews/card-compiler-trial-02",
+          "reason": "No selector matches a card that shares a creature type with the source, so the kinship look-at-top filter cannot be expressed."
+        }
+      ]
+    },
+    {
+      "rank": 16,
       "feature": "Per-player scope and chooser on effects",
       "description": "Add player-scope/chooser fields so each player (or the event player/chosen opponent) performs hand-shuffle, sacrifice choice, return-to-hand, draw, mana and graveyard returns.",
       "cards": 1,
@@ -440,7 +443,7 @@
       ]
     },
     {
-      "rank": 16,
+      "rank": 17,
       "feature": "Unless-you-do non-mana payments",
       "description": "Support 'unless you return a land / tap two creatures' as a choice with sacrifice-or-draw fallback.",
       "cards": 1,
@@ -460,7 +463,7 @@
       ]
     },
     {
-      "rank": 17,
+      "rank": 18,
       "feature": "Damage-would-kill replacement: exile instead",
       "description": "Add a this-turn replacement exiling creatures damaged by the effect that would die.",
       "cards": 1,
@@ -797,6 +800,10 @@
       "by": "modeled"
     },
     {
+      "name": "Font of Agonies",
+      "by": "modeled"
+    },
+    {
       "name": "Forever Young",
       "by": "modeled"
     },
@@ -862,6 +869,10 @@
     },
     {
       "name": "Hazardous Blast",
+      "by": "modeled"
+    },
+    {
+      "name": "Heirloom Blade",
       "by": "modeled"
     },
     {
@@ -961,10 +972,6 @@
       "by": "modeled"
     },
     {
-      "name": "Needle Drop",
-      "by": "modeled"
-    },
-    {
       "name": "Nexos",
       "by": "modeled"
     },
@@ -990,10 +997,6 @@
     },
     {
       "name": "Plunge into Winter",
-      "by": "modeled"
-    },
-    {
-      "name": "Power Sink",
       "by": "modeled"
     },
     {
@@ -1114,10 +1117,6 @@
     },
     {
       "name": "Super Intelligence",
-      "by": "modeled"
-    },
-    {
-      "name": "Surge of Salvation",
       "by": "modeled"
     },
     {
@@ -1245,6 +1244,10 @@
       "by": "modeled"
     },
     {
+      "name": "Vraska, the Silencer",
+      "by": "modeled"
+    },
+    {
       "name": "Wall of Shards",
       "by": "modeled"
     },
@@ -1270,6 +1273,10 @@
     },
     {
       "name": "Wolfcaller's Howl",
+      "by": "modeled"
+    },
+    {
+      "name": "Worldgorger Dragon",
       "by": "modeled"
     },
     {

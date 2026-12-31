@@ -1,0 +1,79 @@
+{
+  "schemaVersion": 1,
+  "card": "Palantír of Orthanc",
+  "supportCards": [
+    {
+      "name": "Scenario Ogre",
+      "typeLine": "Creature — Ogre",
+      "manaCost": "{3}",
+      "power": "4",
+      "toughness": "4"
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "palantir-of-orthanc-draw-or-lose",
+      "title": "Palantír of Orthanc: a card or their life",
+      "clauses": [1],
+      "instructions": ["At your end step, target P2, who declines to let you draw."],
+      "expectedOutcome": "P1 mills Scenario Ogre, and P2 loses 3 life.",
+      "continue": {
+        "throughCombat": true,
+        "toPostcombatMain": true,
+        "toEndStep": true
+      },
+      "seats": {
+        "P1": {
+          "battlefield": ["Palantír of Orthanc"],
+          "libraryTop": ["Scenario Ogre", "Plains", "Swamp"]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/^Targets for/",
+          "targets": ["P2"]
+        },
+        {
+          "player": "P1",
+          "choose": "/^Keep|on top/"
+        },
+        {
+          "player": "P1",
+          "choose": "/^Keep|on top/"
+        },
+        {
+          "player": "P1",
+          "choose": "Keep the current top order"
+        },
+        {
+          "player": "P2",
+          "choose": "Decline"
+        }
+      ],
+      "expect": [
+        {
+          "zone": {
+            "player": "P1",
+            "zone": "graveyard",
+            "has": ["Scenario Ogre"]
+          }
+        },
+        {
+          "life": {
+            "player": "P2",
+            "equals": 37
+          }
+        },
+        {
+          "counters": {
+            "card": "Palantír of Orthanc",
+            "counter": "influence",
+            "equals": 1,
+            "player": "P1"
+          }
+        }
+      ]
+    }
+  ]
+}

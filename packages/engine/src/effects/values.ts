@@ -323,6 +323,7 @@ export function evaluateValueIn(ctx: GameContext, value: Value, scope: ValueScop
     case 'lifeBelowStarting':
       return lifeBelowStarting(ctx, scope.controllerId);
     case 'greatestPowerAmong':
+      if (value.ofEvent === true) return Math.max(0, ...eventGroupPowers(ctx, scope));
       return scopedPermanents(ctx, scope, value.selector, value.scope).reduce(
         (best, perm) => Math.max(best, effectivePT(ctx, perm).power),
         0,
@@ -396,6 +397,8 @@ export function evaluateValueIn(ctx: GameContext, value: Value, scope: ValueScop
         0,
       );
     case 'totalPowerAmong':
+      if (value.ofEvent === true)
+        return eventGroupPowers(ctx, scope).reduce((total, power) => total + power, 0);
       return scopedPermanents(ctx, scope, value.selector, value.scope).reduce(
         (total, perm) => total + effectivePT(ctx, perm).power,
         0,
@@ -463,6 +466,10 @@ export function evaluateValueIn(ctx: GameContext, value: Value, scope: ValueScop
       return scopeFact(scope, 'spellManaValue');
     case 'spellColorCount':
       return scopeFact(scope, 'spellColorCount');
+    case 'spellTargetCount':
+      return scopeFact(scope, 'spellTargetCount');
+    case 'spellPower':
+      return scopeFact(scope, 'spellPower');
     case 'manaSpent':
       return scopeFact(scope, 'manaSpent');
     case 'artifactManaSpent':
@@ -638,6 +645,11 @@ export function evaluateValueIn(ctx: GameContext, value: Value, scope: ValueScop
       return sourceObjectFacts(ctx, scope)?.power ?? 0;
     case 'toughnessOfSource':
       return sourceObjectFacts(ctx, scope)?.toughness ?? 0;
+    case 'damageDealtToTargetThisTurn': {
+      const targetId = typeof value.target === 'number' ? scope.targets?.[value.target] : undefined;
+      const player = ctx.state.players.find((one) => one.id === targetId);
+      return player === undefined ? 0 : (ctx.state.damageDealtToPlayersThisTurn[player.id] ?? 0);
+    }
     case 'powerOfTarget':
     case 'toughnessOfTarget': {
       assertNumericReference(value.target);
@@ -818,7 +830,10 @@ export function evaluateValueIn(ctx: GameContext, value: Value, scope: ValueScop
     }
     case 'countersOnTriggerObject': {
       const facts = eventObjectFacts(ctx, scope);
-      if (facts !== undefined) return counterCount(facts.counters, value.counter);
+      if (facts !== undefined)
+        return value.counter === 'any'
+          ? Object.values(facts.counters).reduce((sum, count) => sum + count, 0)
+          : counterCount(facts.counters, value.counter);
       // A deliberately card-tracking delayed scope may read remembered graveyard counters.
       if (scope.eventObjectId !== undefined || scope.triggerObjectId !== undefined) return 0;
       const card = ctx.state.players
@@ -906,4 +921,14 @@ function offBattlefieldCdaValue(
     return op[stat];
   }
   return undefined;
+}
+
+/** The power of each permanent of the event, one that has left as it last existed (CR 608.2h). */
+function eventGroupPowers(ctx: GameContext, scope: ValueScope): number[] {
+  return (scope.eventGroupIds ?? []).flatMap((id) => {
+    const live = ctx.state.battlefield.find((permanent) => permanent.id === id);
+    if (live !== undefined) return [effectivePT(ctx, live).power];
+    const power = scope.eventGroupFacts?.[id]?.candidate.power;
+    return power == null ? [] : [power];
+  });
 }

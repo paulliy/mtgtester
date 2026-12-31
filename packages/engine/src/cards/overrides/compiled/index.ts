@@ -24026,59 +24026,6 @@ const BATCH_CHUNK_014: readonly CompiledCard[] = [
     },
   },
   {
-    oracleId: '26d800b2-b312-4400-8357-615301971086',
-    name: 'Brotherhood Spy',
-    handledLines: [
-      "At the beginning of combat on your turn, if you control a legendary Assassin, this creature gets +1/+0 until end of turn and can't be blocked this turn.",
-    ],
-    def: {
-      triggers: [
-        {
-          kind: 'triggered',
-          trigger: {
-            when: 'beginningOfCombat',
-            player: 'you',
-            condition: {
-              kind: 'countPermanents',
-              selector: {
-                kind: 'allOf',
-                of: [
-                  {
-                    kind: 'subtype',
-                    value: 'Assassin',
-                  },
-                  {
-                    kind: 'supertype',
-                    value: 'Legendary',
-                  },
-                ],
-              },
-              scope: 'you',
-              cmp: '>=',
-              n: 1,
-            },
-          },
-          optional: false,
-          targets: [],
-          effects: [
-            {
-              op: 'pumpUntilEot',
-              target: 'source',
-              power: 1,
-              toughness: 0,
-            },
-            {
-              op: 'cantBeBlockedUntilEot',
-              target: 'source',
-            },
-          ],
-          description:
-            "At the beginning of combat on your turn, if you control a legendary Assassin, this creature gets +1/+0 until end of turn and can't be blocked this turn.",
-        },
-      ],
-    },
-  },
-  {
     oracleId: 'c363f338-0777-45e6-b13c-f15ba026b63a',
     name: 'Built to Smash',
     handledLines: [

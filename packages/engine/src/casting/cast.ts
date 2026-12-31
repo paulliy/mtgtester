@@ -394,6 +394,11 @@ export function* chooseCountTargets(
       'spell total cost is not jointly payable: required counted targets have no completion',
     );
   }
+  // An activated ability's text opens with its cost, so say whose ability it is.
+  const wanted =
+    ability.description === undefined || ability.description.startsWith(sourceName)
+      ? (ability.description ?? sourceName)
+      : `${sourceName} — ${ability.description}`;
   for (const [slot, spec] of ability.targets.entries()) {
     if (!isCountSlot(spec) || (activeSlots !== undefined && !activeSlots.includes(slot))) continue;
     const bounds = countBounds(spec, x);
@@ -453,7 +458,7 @@ export function* chooseCountTargets(
       const outcome = yield {
         decisionType: 'general',
         player: chooserId,
-        prompt: `Choose target ${picked.length + 1} for ${ability.description ?? sourceName}`,
+        prompt: `Choose target ${picked.length + 1} for ${wanted}`,
         options: [
           ...candidates.map((id) => ({
             type: 'pickTarget',

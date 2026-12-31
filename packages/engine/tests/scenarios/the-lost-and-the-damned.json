@@ -1,0 +1,54 @@
+{
+  "schemaVersion": 1,
+  "card": "The Lost and the Damned",
+  "supportCards": [
+    {
+      "name": "Scenario Growth",
+      "typeLine": "Sorcery",
+      "manaCost": "{1}",
+      "oracleText": "Search your library for a basic land card, put it onto the battlefield, then shuffle."
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "the-lost-and-the-damned-not-from-hand",
+      "title": "The Lost and the Damned: a Spawn for a land from the library",
+      "clauses": [1],
+      "instructions": ["Cast Scenario Growth from your hand and find Plains."],
+      "expectedOutcome": "Plains enters from the library, so P1 creates a Spawn. Scenario Growth was cast from hand and makes none.",
+      "seats": {
+        "P1": {
+          "hand": ["Scenario Growth"],
+          "battlefield": ["The Lost and the Damned", "Island"],
+          "libraryTop": ["Plains"]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/^Cast Scenario Growth/"
+        },
+        {
+          "player": "P1",
+          "choose": "/Plains/"
+        }
+      ],
+      "expect": [
+        {
+          "zone": {
+            "player": "P1",
+            "zone": "battlefield",
+            "has": ["Spawn"]
+          }
+        },
+        {
+          "zone": {
+            "player": "P1",
+            "zone": "battlefield",
+            "has": ["Plains"]
+          }
+        }
+      ]
+    }
+  ]
+}

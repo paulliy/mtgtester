@@ -1026,3 +1026,63 @@ export function tokenCharacteristicFixed(value: Value): boolean {
       return false;
   }
 }
+
+/** The Walker token (The Walking Dead): a 2/2 black Zombie. */
+export const WALKER: TokenSpec = creatureToken({
+  name: 'Walker',
+  colors: ['B'],
+  subtypes: ['Zombie'],
+  power: 2,
+  toughness: 2,
+});
+
+/** The predefined Mutavault token (Mutable Explorer): the land of that name. */
+export const MUTAVAULT_TOKEN: TokenSpec = {
+  name: 'Mutavault',
+  typeLine: 'Land',
+  types: ['Land'],
+  subtypes: [],
+  colors: [],
+  power: null,
+  toughness: null,
+  manaAbilities: [{ units: [['C']] }],
+  activatedAbilities: [
+    {
+      costs: [
+        {
+          kind: 'mana',
+          cost: {
+            generic: 1,
+            colored: { W: 0, U: 0, B: 0, R: 0, G: 0 },
+            colorless: 0,
+          },
+        },
+      ],
+      timing: 'any',
+      ability: {
+        kind: 'activated',
+        targets: [],
+        effects: [
+          {
+            op: 'changeCharacteristics',
+            target: 'source',
+            changes: [
+              { op: { layer: 4, addTypes: ['Creature'] } },
+              { op: { layer: 4, addAllCreatureTypes: true } },
+              {
+                op: {
+                  layer: 7,
+                  sublayer: 'b',
+                  power: { kind: 'const', n: 2 },
+                  toughness: { kind: 'const', n: 2 },
+                },
+              },
+            ],
+          },
+        ],
+        description:
+          "{1}: ~ becomes a 2/2 creature with all creature types until end of turn. It's still a land.",
+      },
+    },
+  ],
+};

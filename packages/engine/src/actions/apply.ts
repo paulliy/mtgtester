@@ -28,6 +28,7 @@ import type { ObjectId } from '@mtg/shared';
 import {
   abilityForModes,
   abilityModeLabel,
+  announcedDescription,
   abilityModeSelections,
   abilityModeTargetSlots,
   slotIsActive,
@@ -754,9 +755,10 @@ function* applyPriorityActionBody(
         ...targets.filter((id): id is ObjectId => id !== undefined),
         ...Object.values(counted.countTargets).flat(),
       ];
-      const description =
-        (ability.description ?? 'activated ability') +
-        (modeLabel === undefined ? '' : ` [mode: ${modeLabel}]`);
+      const description = announcedDescription(
+        ability.description ?? 'activated ability',
+        modeLabel,
+      );
       const id = `o-${s.nextObjectNum++}` as ObjectId;
       // Snapshot before paying: a sacrifice cost removes the permanent, and the stack entry
       // must still name its source (CR 608.2f — the ability resolves regardless).

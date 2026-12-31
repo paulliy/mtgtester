@@ -1,0 +1,88 @@
+{
+  "schemaVersion": 1,
+  "card": "Birthing Ritual",
+  "supportCards": [
+    {
+      "name": "Scenario Bear",
+      "typeLine": "Creature — Bear",
+      "manaCost": "{1}",
+      "power": "2",
+      "toughness": "2"
+    },
+    {
+      "name": "Scenario Ogre",
+      "typeLine": "Creature — Ogre",
+      "manaCost": "{3}",
+      "power": "4",
+      "toughness": "4"
+    },
+    {
+      "name": "Scenario Trampler",
+      "typeLine": "Creature — Beast",
+      "manaCost": "{2}",
+      "power": "3",
+      "toughness": "3",
+      "oracleText": "Trample"
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "birthing-ritual-one-more-mana",
+      "title": "Birthing Ritual: a creature worth one more",
+      "clauses": [1],
+      "instructions": [
+        "At your end step, sacrifice Scenario Bear and put Scenario Trampler onto the battlefield."
+      ],
+      "expectedOutcome": "Scenario Bear's mana value is 2, so a creature with mana value 3 or less can enter.",
+      "continue": {
+        "throughCombat": true,
+        "toPostcombatMain": true,
+        "toEndStep": true
+      },
+      "seats": {
+        "P1": {
+          "battlefield": ["Birthing Ritual", "Scenario Bear"],
+          "libraryTop": ["Plains", "Scenario Trampler", "Scenario Ogre"]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "Declare attackers",
+          "targets": ["__no_attack__"]
+        },
+        {
+          "player": "P1",
+          "choose": "Sacrifice Scenario Bear"
+        },
+        {
+          "player": "P1",
+          "choose": "/Scenario Trampler/"
+        }
+      ],
+      "expect": [
+        {
+          "zone": {
+            "player": "P1",
+            "zone": "battlefield",
+            "has": ["Scenario Trampler"]
+          }
+        },
+        {
+          "zone": {
+            "player": "P1",
+            "zone": "graveyard",
+            "has": ["Scenario Bear"]
+          }
+        },
+        {
+          "zone": {
+            "player": "P1",
+            "zone": "library",
+            "has": ["Scenario Ogre"]
+          }
+        }
+      ]
+    }
+  ]
+}

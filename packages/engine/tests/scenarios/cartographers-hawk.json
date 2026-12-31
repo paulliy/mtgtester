@@ -1,0 +1,63 @@
+{
+  "schemaVersion": 1,
+  "card": "Cartographer's Hawk",
+  "supportCards": [],
+  "scenarios": [
+    {
+      "id": "cartographers-hawk-back-with-a-plains",
+      "title": "Cartographer's Hawk: a Plains for the Hawk",
+      "clauses": [2],
+      "instructions": ["Attack P2, who controls more lands than you, then find Plains."],
+      "expectedOutcome": "The Hawk returns to P1's hand and Plains enters tapped.",
+      "continue": {
+        "throughCombat": true
+      },
+      "seats": {
+        "P1": {
+          "battlefield": ["Cartographer's Hawk"],
+          "libraryTop": ["Plains"]
+        },
+        "P2": {
+          "battlefield": ["Island"]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "Declare attackers",
+          "targets": ["P2"]
+        },
+        {
+          "player": "P1",
+          "choose": "/^Search/"
+        },
+        {
+          "player": "P1",
+          "choose": "/Plains/"
+        }
+      ],
+      "expect": [
+        {
+          "zone": {
+            "player": "P1",
+            "zone": "hand",
+            "has": ["Cartographer's Hawk"]
+          }
+        },
+        {
+          "zone": {
+            "player": "P1",
+            "zone": "battlefield",
+            "has": ["Plains"]
+          }
+        },
+        {
+          "life": {
+            "player": "P2",
+            "equals": 38
+          }
+        }
+      ]
+    }
+  ]
+}

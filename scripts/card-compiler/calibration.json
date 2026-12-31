@@ -834,81 +834,6 @@
       }
     },
     {
-      "id": "vincent-vengeful-atoner",
-      "name": "Vincent, Vengeful Atoner",
-      "expected": "same",
-      "origin": "pilot chunk audit: correct",
-      "def": {
-        "triggers": [
-          {
-            "kind": "triggered",
-            "trigger": {
-              "when": "dealsCombatDamageToPlayer",
-              "subject": {
-                "kind": "self"
-              },
-              "condition": {
-                "kind": "compareValues",
-                "left": {
-                  "kind": "powerOfSource"
-                },
-                "cmp": ">=",
-                "right": {
-                  "kind": "const",
-                  "n": 7
-                }
-              }
-            },
-            "optional": false,
-            "targets": [],
-            "effects": [
-              {
-                "op": "damageEachOtherOpponent",
-                "amount": {
-                  "kind": "damageDealt"
-                }
-              }
-            ],
-            "description": "Chaos — Whenever Vincent deals combat damage to an opponent, it deals that much damage to each other opponent if Vincent's power is 7 or greater."
-          }
-        ]
-      }
-    },
-    {
-      "id": "vincent-vengeful-atoner~drop-effect-n",
-      "name": "Vincent, Vengeful Atoner",
-      "expected": "different",
-      "origin": "broken variant of the pilot chunk audit's correct patch: triggers[0]: drop effect 0",
-      "def": {
-        "triggers": [
-          {
-            "kind": "triggered",
-            "trigger": {
-              "when": "dealsCombatDamageToPlayer",
-              "subject": {
-                "kind": "self"
-              },
-              "condition": {
-                "kind": "compareValues",
-                "left": {
-                  "kind": "powerOfSource"
-                },
-                "cmp": ">=",
-                "right": {
-                  "kind": "const",
-                  "n": 7
-                }
-              }
-            },
-            "optional": false,
-            "targets": [],
-            "effects": [],
-            "description": "Chaos — Whenever Vincent deals combat damage to an opponent, it deals that much damage to each other opponent if Vincent's power is 7 or greater."
-          }
-        ]
-      }
-    },
-    {
       "id": "aether-membrane",
       "name": "Aether Membrane",
       "expected": "same",
@@ -936,10 +861,10 @@
       }
     },
     {
-      "id": "aether-membrane~flip-optional-to-true",
+      "id": "aether-membrane~drop-effect-n",
       "name": "Aether Membrane",
       "expected": "different",
-      "origin": "broken variant of the pilot chunk audit's correct patch: triggers[0]: flip optional to true",
+      "origin": "broken variant of the pilot chunk audit's correct patch: triggers[0]: drop effect 0",
       "def": {
         "triggers": [
           {
@@ -950,13 +875,9 @@
                 "kind": "self"
               }
             },
-            "optional": true,
+            "optional": false,
             "targets": [],
-            "effects": [
-              {
-                "op": "returnBlockedCreatureAtEndOfCombat"
-              }
-            ],
+            "effects": [],
             "description": "Whenever this creature blocks a creature, return that creature to its owner's hand at end of combat."
           }
         ]
@@ -1252,59 +1173,6 @@
       }
     },
     {
-      "id": "enigma-sphinx",
-      "name": "Enigma Sphinx",
-      "expected": "same",
-      "origin": "pilot chunk audit: correct",
-      "def": {
-        "triggers": [
-          {
-            "kind": "triggered",
-            "trigger": {
-              "when": "leavesBattlefield",
-              "subject": {
-                "kind": "self"
-              },
-              "leavesTo": ["graveyard"]
-            },
-            "optional": false,
-            "targets": [],
-            "effects": [
-              {
-                "op": "putDepartedSourceIntoLibrary",
-                "fromTop": 3
-              }
-            ],
-            "description": "When this creature is put into your graveyard from the battlefield, put it into your library third from the top."
-          }
-        ]
-      }
-    },
-    {
-      "id": "enigma-sphinx~drop-effect-n",
-      "name": "Enigma Sphinx",
-      "expected": "different",
-      "origin": "broken variant of the pilot chunk audit's correct patch: triggers[0]: drop effect 0",
-      "def": {
-        "triggers": [
-          {
-            "kind": "triggered",
-            "trigger": {
-              "when": "leavesBattlefield",
-              "subject": {
-                "kind": "self"
-              },
-              "leavesTo": ["graveyard"]
-            },
-            "optional": false,
-            "targets": [],
-            "effects": [],
-            "description": "When this creature is put into your graveyard from the battlefield, put it into your library third from the top."
-          }
-        ]
-      }
-    },
-    {
       "id": "rekindling-phoenix",
       "name": "Rekindling Phoenix",
       "expected": "same",
@@ -1438,138 +1306,6 @@
               }
             ],
             "description": "When this creature dies, create a 0/1 red Elemental creature token with \"At the beginning of your upkeep, sacrifice this token and return target card named Rekindling Phoenix from your graveyard to the battlefield. It gains haste until end of turn.\""
-          }
-        ]
-      }
-    },
-    {
-      "id": "sword-of-hearth-and-home",
-      "name": "Sword of Hearth and Home",
-      "expected": "same",
-      "origin": "pilot chunk audit: correct",
-      "def": {
-        "triggers": [
-          {
-            "kind": "triggered",
-            "trigger": {
-              "when": "dealsCombatDamageToPlayer",
-              "subject": {
-                "kind": "permanent",
-                "selector": {
-                  "kind": "attachedToSource"
-                }
-              }
-            },
-            "optional": false,
-            "targets": [
-              {
-                "kind": "creature",
-                "filter": {
-                  "kind": "owner",
-                  "who": "you"
-                },
-                "count": {
-                  "min": 0,
-                  "max": 1
-                }
-              }
-            ],
-            "effects": [
-              {
-                "op": "blinkEachChosen",
-                "targetSlot": 0,
-                "returnUnder": "sourceController"
-              },
-              {
-                "op": "searchLibrary",
-                "filter": {
-                  "kind": "allOf",
-                  "of": [
-                    {
-                      "kind": "supertype",
-                      "value": "Basic"
-                    },
-                    {
-                      "kind": "type",
-                      "value": "Land"
-                    }
-                  ]
-                },
-                "destinations": [
-                  {
-                    "zone": "battlefield"
-                  }
-                ]
-              },
-              {
-                "op": "shuffle"
-              }
-            ],
-            "description": "Whenever equipped creature deals combat damage to a player, exile up to one target creature you own, then search your library for a basic land card. Put both cards onto the battlefield under your control, then shuffle."
-          }
-        ]
-      }
-    },
-    {
-      "id": "sword-of-hearth-and-home~widen-target-n-to-its-kind-drop-filter-",
-      "name": "Sword of Hearth and Home",
-      "expected": "different",
-      "origin": "broken variant of the pilot chunk audit's correct patch: triggers[0]: widen target 0 to its kind (drop filter)",
-      "def": {
-        "triggers": [
-          {
-            "kind": "triggered",
-            "trigger": {
-              "when": "dealsCombatDamageToPlayer",
-              "subject": {
-                "kind": "permanent",
-                "selector": {
-                  "kind": "attachedToSource"
-                }
-              }
-            },
-            "optional": false,
-            "targets": [
-              {
-                "kind": "creature",
-                "count": {
-                  "min": 0,
-                  "max": 1
-                }
-              }
-            ],
-            "effects": [
-              {
-                "op": "blinkEachChosen",
-                "targetSlot": 0,
-                "returnUnder": "sourceController"
-              },
-              {
-                "op": "searchLibrary",
-                "filter": {
-                  "kind": "allOf",
-                  "of": [
-                    {
-                      "kind": "supertype",
-                      "value": "Basic"
-                    },
-                    {
-                      "kind": "type",
-                      "value": "Land"
-                    }
-                  ]
-                },
-                "destinations": [
-                  {
-                    "zone": "battlefield"
-                  }
-                ]
-              },
-              {
-                "op": "shuffle"
-              }
-            ],
-            "description": "Whenever equipped creature deals combat damage to a player, exile up to one target creature you own, then search your library for a basic land card. Put both cards onto the battlefield under your control, then shuffle."
           }
         ]
       }

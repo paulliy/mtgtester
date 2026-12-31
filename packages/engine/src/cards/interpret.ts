@@ -333,6 +333,10 @@ function stripGenericAbilityLabel(line: string): string {
 const SELF_REFERENCE_RE =
   /\bThis (?:creature|artifact|enchantment|land|permanent|token|Vehicle|Equipment|Saga|planeswalker|Aura|Siege|Spacecraft)\b/g;
 
+/** `word` with no letter or digit on either side, accented ones included (Éowyn). */
+const wholeWord = (word: string): RegExp =>
+  new RegExp(`(?<![\\p{L}\\p{N}_])(?:${word})(?![\\p{L}\\p{N}_])`, 'gu');
+
 /**
  * Replace the card's own name â€” and the short name its rules text actually uses â€” with `~`.
  *
@@ -357,13 +361,13 @@ function substituteSelfName(text: string, name: string, legendary: boolean): str
   }
   if (shortAt > 0) {
     const short = name.slice(0, shortAt);
-    if (out.includes(short)) out = out.replace(new RegExp(`\\b${escape(short)}\\b`, 'g'), '~');
+    if (out.includes(short)) out = out.replace(wholeWord(escape(short)), '~');
   } else if (name.includes(' ')) {
     // "When Lobelia enters" (Lobelia Sackville-Baggins): the first name alone, where a trigger
     // uses it as one.
     const first = escape(name.slice(0, name.indexOf(' ')));
     if (new RegExp(`\\bWhen(?:ever)? ${first} (?:enters|attacks|dies|deals|or|and)\\b`).test(out))
-      out = out.replace(new RegExp(`\\b${first}\\b`, 'g'), '~');
+      out = out.replace(wholeWord(first), '~');
   }
   return out.replace(SELF_REFERENCE_RE, '~');
 }

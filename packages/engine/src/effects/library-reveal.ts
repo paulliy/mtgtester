@@ -445,11 +445,11 @@ export function* resolveRipple(
   const decision = yield {
     decisionType: 'general',
     player: controllerId,
-    prompt: `${source.name}: reveal the top ${count} cards of your library?`,
+    prompt: `${source.name}: reveal the top ${count === 1 ? 'card' : `${count} cards`} of your library?`,
     options: [
       plainOption({
         type: 'accept',
-        description: `Reveal the top ${count} cards`,
+        description: `Reveal the top ${count === 1 ? 'card' : `${count} cards`}`,
         verb: 'Reveal',
         role: 'affirm',
       }),

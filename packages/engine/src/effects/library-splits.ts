@@ -8,7 +8,7 @@ import type { Effect } from '../cards/ability';
 import { selectMatches, type Selector } from '../cards/selector';
 import type { GameGen } from '../decisions';
 import { emit } from '../log/log';
-import { cardOption, plainOption, presentedSource } from '../present';
+import { cardOption, counted, plainOption, presentedSource } from '../present';
 import { moveObjects, playerById, spellManaValue } from '../state/objects';
 import { gatherRuleStatics, getDefByOracleId, playersInApnapOrder } from '../state/queries';
 import type { EngineCardObject, EnginePlayerState, GameContext } from '../state/types';
@@ -109,7 +109,7 @@ export function* opponentSplitsSearch(
   while (found.length < effect.max) {
     const card = yield* chooseCard(ctx, {
       player: player.id,
-      prompt: `${source.name}: search your library for ${effect.exact === true ? '' : 'up to '}${effect.max} cards (${namesOf(found)} so far).`,
+      prompt: `${source.name}: search your library for ${effect.exact === true ? '' : 'up to '}${counted(effect.max, 'card')} (${namesOf(found)} so far).`,
       cards: library
         .filter(
           (candidate) =>

@@ -1,0 +1,71 @@
+{
+  "schemaVersion": 1,
+  "card": "Owlbear Cub",
+  "supportCards": [
+    {
+      "name": "Scenario Ogre",
+      "typeLine": "Creature — Ogre",
+      "manaCost": "{3}",
+      "power": "4",
+      "toughness": "4"
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "owlbear-cub-joins-the-attack",
+      "title": "Owlbear Cub: help against eight lands",
+      "clauses": [1],
+      "instructions": [
+        "Attack P2, who controls eight lands, and put Scenario Ogre onto the battlefield."
+      ],
+      "expectedOutcome": "Scenario Ogre enters attacking P2, who loses 7 life.",
+      "continue": {
+        "throughCombat": true
+      },
+      "seats": {
+        "P1": {
+          "battlefield": ["Owlbear Cub"],
+          "libraryTop": ["Plains", "Scenario Ogre"]
+        },
+        "P2": {
+          "battlefield": [
+            "Island",
+            "Island",
+            "Island",
+            "Island",
+            "Island",
+            "Island",
+            "Island",
+            "Island"
+          ]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "Declare attackers",
+          "targets": ["P2"]
+        },
+        {
+          "player": "P1",
+          "choose": "/Scenario Ogre/"
+        }
+      ],
+      "expect": [
+        {
+          "zone": {
+            "player": "P1",
+            "zone": "battlefield",
+            "has": ["Scenario Ogre"]
+          }
+        },
+        {
+          "life": {
+            "player": "P2",
+            "equals": 33
+          }
+        }
+      ]
+    }
+  ]
+}

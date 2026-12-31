@@ -1,0 +1,57 @@
+{
+  "schemaVersion": 1,
+  "card": "Calix, Guided by Fate",
+  "supportCards": [
+    {
+      "name": "Scenario Oath",
+      "typeLine": "Enchantment",
+      "manaCost": "{1}",
+      "oracleText": "You have hexproof."
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "calix-guided-by-fate-copies-an-enchantment",
+      "title": "Calix, Guided by Fate: a second enchantment",
+      "clauses": [3],
+      "instructions": ["Attack P2 with Calix and copy Scenario Oath."],
+      "expectedOutcome": "P1 has two Scenario Oaths, and the token's arrival puts a +1/+1 counter on Calix.",
+      "continue": {
+        "throughCombat": true
+      },
+      "seats": {
+        "P1": {
+          "battlefield": ["Calix, Guided by Fate", "Scenario Oath"]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "Declare attackers",
+          "targets": ["P2"]
+        },
+        {
+          "player": "P1",
+          "choose": "/^(Yes|Use|Pay|Copy|Exile|Put|Add|Do|Return|Sacrifice|Look)/"
+        }
+      ],
+      "expect": [
+        {
+          "zone": {
+            "player": "P1",
+            "zone": "battlefield",
+            "has": ["Scenario Oath", "Scenario Oath"]
+          }
+        },
+        {
+          "counters": {
+            "card": "Calix, Guided by Fate",
+            "counter": "+1/+1",
+            "equals": 1,
+            "player": "P1"
+          }
+        }
+      ]
+    }
+  ]
+}

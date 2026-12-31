@@ -1,0 +1,43 @@
+{
+  "schemaVersion": 1,
+  "card": "Clown Car",
+  "supportCards": [],
+  "scenarios": [
+    {
+      "id": "clown-car-one-die-each",
+      "title": "Clown Car: a Robot or a counter for each die",
+      "clauses": [1],
+      "instructions": ["Cast Clown Car with X = 3."],
+      "expectedOutcome": "Each odd result makes a Clown Robot, and each even one puts a +1/+1 counter on Clown Car.",
+      "seats": {
+        "P1": {
+          "hand": ["Clown Car"],
+          "battlefield": ["Mountain", "Mountain", "Mountain"]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/Cast Clown Car.*X ?= ?3\\b/"
+        }
+      ],
+      "expect": [
+        {
+          "zone": {
+            "player": "P1",
+            "zone": "battlefield",
+            "has": ["Clown Robot", "Clown Robot"]
+          }
+        },
+        {
+          "counters": {
+            "card": "Clown Car",
+            "counter": "+1/+1",
+            "equals": 1,
+            "player": "P1"
+          }
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,66 @@
+{
+  "schemaVersion": 1,
+  "card": "Sword of Hearth and Home",
+  "supportCards": [
+    {
+      "name": "Scenario Bear",
+      "typeLine": "Creature — Bear",
+      "manaCost": "{1}",
+      "power": "2",
+      "toughness": "2"
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "sword-of-hearth-and-home-both-come-in",
+      "title": "Sword of Hearth and Home: a creature and a land",
+      "clauses": [2],
+      "instructions": ["Equip Scenario Bear, attack P2, exile Scenario Bear and find Plains."],
+      "expectedOutcome": "Scenario Bear and Plains enter under P1's control.",
+      "continue": {
+        "throughCombat": true
+      },
+      "seats": {
+        "P1": {
+          "battlefield": ["Sword of Hearth and Home", "Scenario Bear", "Mountain", "Mountain"],
+          "libraryTop": ["Plains"]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/Equip/",
+          "targets": ["Scenario Bear"]
+        },
+        {
+          "player": "P1",
+          "choose": "Declare attackers",
+          "targets": ["P2"]
+        },
+        {
+          "player": "P1",
+          "choose": "Target Scenario Bear"
+        },
+        {
+          "player": "P1",
+          "choose": "/Plains/"
+        }
+      ],
+      "expect": [
+        {
+          "zone": {
+            "player": "P1",
+            "zone": "battlefield",
+            "has": ["Scenario Bear", "Plains"]
+          }
+        },
+        {
+          "life": {
+            "player": "P2",
+            "equals": 36
+          }
+        }
+      ]
+    }
+  ]
+}

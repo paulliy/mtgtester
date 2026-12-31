@@ -1347,6 +1347,8 @@ export interface EngineState extends GameState {
   noncreatureSpellsProhibitedPlayers?: Record<PlayerId, number>;
   /** Players who can't cast noncreature spells until a player's next turn (Hope of Ghirapur). */
   noncreatureSpellBans?: { playerId: PlayerId; expires: EffectExpiry }[];
+  /** "Can't cast spells with the same name as that creature until your next turn". */
+  namedSpellBans?: { playerId: PlayerId; name: string; expires: EffectExpiry }[];
   /** Players whose next spell this turn can't be countered, by the turn it applies to. */
   nextSpellUncounterable?: Record<PlayerId, number>;
   /** "The next instant or sorcery spell you cast this turn can't be countered" (Overmaster). */

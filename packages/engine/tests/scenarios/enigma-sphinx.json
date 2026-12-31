@@ -1,0 +1,51 @@
+{
+  "schemaVersion": 1,
+  "card": "Enigma Sphinx",
+  "supportCards": [
+    {
+      "name": "Scenario Doom",
+      "typeLine": "Instant",
+      "manaCost": "{1}",
+      "oracleText": "Destroy target creature."
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "enigma-sphinx-third-from-the-top",
+      "title": "Enigma Sphinx: back into the library",
+      "clauses": [2],
+      "instructions": ["Destroy your own Enigma Sphinx."],
+      "expectedOutcome": "Enigma Sphinx is in P1's library, not the graveyard.",
+      "seats": {
+        "P1": {
+          "hand": ["Scenario Doom"],
+          "battlefield": ["Enigma Sphinx", "Swamp"]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/^Cast Scenario Doom/",
+          "targets": ["Enigma Sphinx"]
+        }
+      ],
+      "expect": [
+        {
+          "zone": {
+            "player": "P1",
+            "zone": "library",
+            "has": ["Enigma Sphinx"]
+          }
+        },
+        {
+          "zone": {
+            "player": "P1",
+            "zone": "graveyard",
+            "has": ["Scenario Doom"],
+            "lacks": ["Enigma Sphinx"]
+          }
+        }
+      ]
+    }
+  ]
+}

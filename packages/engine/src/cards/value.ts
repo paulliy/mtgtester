@@ -81,6 +81,9 @@ export interface ValueScope {
   spellManaValue?: number;
   /** How many colors the spell that fired a `castsSpell` trigger is (Crystal, Inhuman Princess). */
   spellColorCount?: number;
+  /** How many targets the cast spell has, each instance counted (CR 115.9a). */
+  spellTargetCount?: number;
+  spellPower?: number;
   /** Mana actually spent to cast the spell that fired a trigger (Aetherflux Conduit). */
   manaSpent?: number;
   /** Mana produced by Treasure permanents that was spent to cast the entering spell. */
@@ -213,6 +216,8 @@ export type TriggerScope = Pick<
   | 'triggerCount'
   | 'spellManaValue'
   | 'spellColorCount'
+  | 'spellTargetCount'
+  | 'spellPower'
   | 'manaSpent'
   | 'treasureManaSpent'
   | 'artifactManaSpent'
@@ -353,7 +358,13 @@ export type Value =
   /** "the greatest toughness among creatures you control" (Last March of the Ents). */
   | { kind: 'greatestToughnessAmong'; selector: Selector; scope: 'you' | 'opponents' | 'all' }
   /** "the greatest power among creatures you control". */
-  | { kind: 'greatestPowerAmong'; selector: Selector; scope: 'you' | 'opponents' | 'all' }
+  /** `ofEvent`: only the permanents of the event itself, "among those creatures". */
+  | {
+      kind: 'greatestPowerAmong';
+      selector: Selector;
+      scope: 'you' | 'opponents' | 'all';
+      ofEvent?: true;
+    }
   /** "The greatest power among creature cards in your graveyard" (Carrion Grub); 0 with none. */
   | { kind: 'greatestPowerInYourGraveyard'; selector: Selector }
   /** How far your life total is below your starting life total, never less than 0 (CR 103.4). */
@@ -399,7 +410,13 @@ export type Value =
   | { kind: 'greatestNoncreatureManaValueYouControlOrInGraveyard' }
   /** "the total power of attacking creatures" (Klauth). */
   | { kind: 'totalPowerOfAttackers' }
-  | { kind: 'totalPowerAmong'; selector: Selector; scope: 'you' | 'opponents' | 'all' }
+  /** `ofEvent`: "their total power" (Vulpine Harvester). */
+  | {
+      kind: 'totalPowerAmong';
+      selector: Selector;
+      scope: 'you' | 'opponents' | 'all';
+      ofEvent?: true;
+    }
   /** The X announced for this spell (CR 601.2b). */
   | { kind: 'xValue' }
   /** "three minus X" (Slumbering Trudge), never less than 0 (CR 107.1b). */
@@ -428,6 +445,12 @@ export type Value =
   | { kind: 'spellManaValue' }
   /** "X is the number of colors that spell is" — read from the trigger's cast event. */
   | { kind: 'spellColorCount' }
+  /** "That many" of "a spell with one or more targets" (Voracious Bibliophile). */
+  | { kind: 'spellTargetCount' }
+  /** "That spell's power" (Eshki), as it was cast. */
+  | { kind: 'spellPower' }
+  /** "The damage dealt to target opponent this turn" (Knollspine Dragon). */
+  | { kind: 'damageDealtToTargetThisTurn'; target: EffectRef }
   /** "The number of creatures you control that share a creature type with it" (Mana Echoes). */
   | { kind: 'creaturesSharingTypeWithTriggerObject' }
   /** "For each creature blocking it" (General Marhault Elsdragon): the event's object. */
@@ -702,6 +725,9 @@ export function isDynamicValue(value: Value): boolean {
     case 'blockersOfTriggerObject':
     case 'spellManaValue':
     case 'spellColorCount':
+    case 'spellTargetCount':
+    case 'spellPower':
+    case 'damageDealtToTargetThisTurn':
     case 'manaSpent':
     case 'artifactManaSpent':
     case 'treasureManaSpent':
@@ -928,6 +954,9 @@ export function needsScope(value: Value): boolean {
     case 'blockersOfTriggerObject':
     case 'spellManaValue':
     case 'spellColorCount':
+    case 'spellTargetCount':
+    case 'spellPower':
+    case 'damageDealtToTargetThisTurn':
     case 'manaSpent':
     case 'artifactManaSpent':
     case 'treasureManaSpent':
@@ -1268,6 +1297,9 @@ export function evaluateValue(ctx: GameContext, value: Value, scope?: LayerValue
     case 'blockersOfTriggerObject':
     case 'spellManaValue':
     case 'spellColorCount':
+    case 'spellTargetCount':
+    case 'spellPower':
+    case 'damageDealtToTargetThisTurn':
     case 'manaSpent':
     case 'artifactManaSpent':
     case 'treasureManaSpent':
