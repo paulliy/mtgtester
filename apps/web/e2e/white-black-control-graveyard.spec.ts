@@ -70,7 +70,7 @@ async function castDestroyTarget(page: Page): Promise<void> {
   await spell.click();
   await expect(page.getByText(/Target 1 of 1/)).toBeVisible();
   await permanent(page, 'Lab P2 Creature to Destroy').click();
-  await expect(page.getByText(/All 1 target selected/)).toBeVisible();
+  await expect(page.getByText(/Target selected/)).toBeVisible();
   await page.getByRole('button', { name: 'Confirm', exact: true }).click();
   await expect
     .poll(
@@ -145,7 +145,7 @@ test('Stone of Erech casts normally, pays {2}, sacrifices, exiles P2’s graveya
   await stone.click();
   await expect(page.getByText(/Target 1 of 1/)).toBeVisible();
   await page.locator('.opponent[data-seat="P2"] > header').click();
-  await expect(page.getByText(/All 1 target selected/)).toBeVisible();
+  await expect(page.getByText(/Target selected/)).toBeVisible();
   await page.getByRole('button', { name: 'Confirm', exact: true }).click();
 
   await expect(permanent(page, 'Stone of Erech')).toHaveCount(0);

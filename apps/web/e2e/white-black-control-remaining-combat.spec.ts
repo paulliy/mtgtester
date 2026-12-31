@@ -32,7 +32,7 @@ async function castTargetAndResolve(page: Page, name: string, target: Locator): 
   await spell.click();
   await expect(page.getByText(/Target 1 of 1: click a highlighted card or player\./)).toBeVisible();
   await target.click();
-  await expect(page.getByText(/All 1 target selected/)).toBeVisible();
+  await expect(page.getByText(/Target selected/)).toBeVisible();
   await page.getByRole('button', { name: 'Confirm', exact: true }).click();
   await passUntil(page, page.getByText(`${name} resolves`).first());
   expect(await page.getByText(`${name} resolves`).count()).toBeGreaterThan(before);

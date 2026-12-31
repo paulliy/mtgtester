@@ -75,7 +75,7 @@ async function castTargetingOpponent(page: Page, name: string): Promise<void> {
   await expect(page.getByText(/Auto-pay/)).toBeVisible();
   await expect(page.getByText(/Target 1 of 1/)).toBeVisible();
   await opponent(page, 'P2').locator('> header').click();
-  await expect(page.getByText(/All 1 target selected/)).toBeVisible();
+  await expect(page.getByText(/Target selected/)).toBeVisible();
   await page.getByRole('button', { name: 'Confirm', exact: true }).click();
 }
 
@@ -152,7 +152,7 @@ test("Tergrid's Lantern resolves P2's discard choice, then pays {3}{B} to untap"
   if (await tapChoice.isVisible()) await tapChoice.click();
   await expect(page.getByText(/Target 1 of 1/)).toBeVisible();
   await opponent(page, 'P2').locator('> header').click();
-  await expect(page.getByText(/All 1 target selected/)).toBeVisible();
+  await expect(page.getByText(/Target selected/)).toBeVisible();
   await page.getByRole('button', { name: 'Confirm', exact: true }).click();
 
   await passUntil(page, page.getByText(/discards Swamp/i).first());

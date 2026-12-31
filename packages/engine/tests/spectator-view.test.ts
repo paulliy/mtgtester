@@ -92,6 +92,8 @@ describe('spectator projection — seat identity', () => {
     // The panel keeps the deck's name, which is the whole point of the screen.
     expect(seat!.label).toBe('Commander of P2');
     expect(seat!.label).not.toContain('unknown');
+    // Its deck keeps its colors, rather than turning colorless.
+    expect(seat!.commanders[0]?.colorIdentity).toEqual(['G']);
   });
 
   it('attributes every card to an owner, so exile can be split per seat', () => {

@@ -197,8 +197,9 @@ function commanderViews(ctx: GameContext, player: EnginePlayerState): SpectatorC
       taxGeneric: 2 * castCount,
       scryfallId: visibleObject === null ? null : scryfallIdOf(ctx, visibleObject.oracleId),
       colorIdentity:
+        // A player who has left the game took their cards along: the deck keeps its colors.
         visibleObject === null
-          ? []
+          ? [...player.commanderColorIdentity]
           : [...(ctx.defs.get(visibleObject.oracleId)?.colorIdentity ?? [])],
       ...(visibleObject !== null &&
         ctx.defs.get(visibleObject.oracleId)?.trust === 'provisional' && {
