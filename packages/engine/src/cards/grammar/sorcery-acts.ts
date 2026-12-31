@@ -13,21 +13,24 @@ import { constant, type Value } from '../value';
 
 import type { EventFormOptions } from './event-forms';
 import { EVERY_OPPONENT } from './paired-forms';
-import type { SlotAllocator } from './subject';
+import { SORCERY_DEEDS } from './sorcery-deeds';
+import type { CountSlotAllocator, SlotAllocator } from './subject';
 
 type Sentence = (text: string, opts?: EventFormOptions) => Effect[] | null;
 
-interface ActTools {
+export interface ActTools {
   groups: Record<string, string>;
   alloc: SlotAllocator;
   /** One slot of `count` targets. */
   many: (kind: TargetSpec['kind'], count: number, filter?: Selector) => number | null;
   /** "For each opponent, … up to one target … that player controls." */
   onePerOpponent: (kind: TargetSpec['kind']) => number | null;
+  /** One count slot with whatever else its target spec says. */
+  slot: (...spec: Parameters<CountSlotAllocator>) => number | null;
   sentence: Sentence;
 }
 
-type Act = readonly [sentences: string, read: (tools: ActTools) => Effect[] | null];
+export type Act = readonly [sentences: string, read: (tools: ActTools) => Effect[] | null];
 
 const CREATURE = ofType('Creature');
 const ARTIFACT = ofType('Artifact');
@@ -496,7 +499,7 @@ const ACTS: readonly Act[] = [
   ],
 ];
 
-const READERS = ACTS.map(([text, read]) => ({
+const READERS = [...ACTS, ...SORCERY_DEEDS].map(([text, read]) => ({
   whole: new RegExp(`^${text}$`),
   // The same sentences as printed, each its own; their groups only matter once read.
   printed: new RegExp(
@@ -526,6 +529,10 @@ export function parseSorceryAct(
       groups: m.groups ?? {},
       alloc,
       sentence,
+      slot: (...spec) => {
+        const slot = opts.allocCount?.(...spec) ?? -1;
+        return slot < 0 ? null : slot;
+      },
       many: (kind, count, filter) => {
         const slot = opts.allocCount?.(kind, { min: count, max: count }, undefined, filter) ?? -1;
         return slot < 0 ? null : slot;

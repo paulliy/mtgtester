@@ -1,0 +1,75 @@
+{
+  "schemaVersion": 1,
+  "card": "Anchor to Reality",
+  "supportCards": [
+    {
+      "name": "Scenario Mammoth",
+      "typeLine": "Creature — Elephant",
+      "manaCost": "{5}",
+      "power": "5",
+      "toughness": "5"
+    },
+    {
+      "name": "Scenario Blade",
+      "typeLine": "Artifact — Equipment",
+      "manaCost": "{1}",
+      "oracleText": "Equipped creature gets +2/+0.\nEquip {1}"
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "anchor-to-reality-cheaper-so-scry",
+      "title": "Anchor to Reality: a cheap Equipment",
+      "clauses": [1, 2],
+      "instructions": [
+        "Sacrifice Scenario Mammoth, mana value 5, and find Scenario Blade, mana value 1."
+      ],
+      "expectedOutcome": "Scenario Blade enters, then P1 scries 2.",
+      "seats": {
+        "P1": {
+          "battlefield": ["Mountain", "Mountain", "Island", "Island", "Scenario Mammoth"],
+          "libraryTop": ["Scenario Blade", "Island"],
+          "hand": ["Anchor to Reality"]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/^Cast Anchor to Reality/"
+        },
+        {
+          "player": "P1",
+          "choose": "/Scenario Blade/"
+        },
+        {
+          "player": "P1",
+          "choose": "/^Keep/"
+        },
+        {
+          "player": "P1",
+          "choose": "/^Keep/"
+        },
+        {
+          "player": "P1",
+          "choose": "Keep the current top order"
+        }
+      ],
+      "expect": [
+        {
+          "zone": {
+            "player": "P1",
+            "zone": "battlefield",
+            "has": ["Scenario Blade"]
+          }
+        },
+        {
+          "zone": {
+            "player": "P1",
+            "zone": "graveyard",
+            "has": ["Scenario Mammoth"]
+          }
+        }
+      ]
+    }
+  ]
+}

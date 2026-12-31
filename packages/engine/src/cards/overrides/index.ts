@@ -48,7 +48,7 @@
  *    started canonicalizing; removed rather than kept as a no-op.)
  */
 
-import { withSentenceCase } from '../grammar/sentence-case';
+import { withPrintedCase } from '../grammar/sentence-case';
 import { STILL_A_LAND_RE } from '../grammar/words';
 import type { OracleId } from '@mtg/shared';
 import type { CardDefinition } from '../definition';
@@ -549,8 +549,9 @@ function isEmptyPatch(patch: Partial<CardDefinition>): boolean {
   });
 }
 
-export function applyOverride(interpreted: CardDefinition): CardDefinition {
-  const def = withSentenceCase(interpreted);
+/** `oracleText` is the card's own, whose capitals its ability texts take. */
+export function applyOverride(interpreted: CardDefinition, oracleText: string): CardDefinition {
+  const def = withPrintedCase(interpreted, oracleText);
   const override = getOverride(def.oracleId);
   if (override === undefined) return def;
 

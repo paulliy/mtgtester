@@ -5974,23 +5974,26 @@ function interpretSplitCard(card: OracleCard): CardDefinition | null {
     }
   }
   return enforceInterpretedDefinition(
-    applyOverride({
-      ...left,
-      oracleId: card.oracleId,
-      scryfallId: card.scryfallId,
-      name: card.name,
-      typeLine: card.typeLine,
-      types,
-      colors: [...card.colors],
-      colorIdentity: [...card.colorIdentity],
-      manaCost: combinedCost,
-      hasUnsupportedCost: left.hasUnsupportedCost || right.hasUnsupportedCost,
-      keywords: [],
-      spellAbility: null,
-      alternativeCasts,
-      modeled: reasons.length === 0,
-      unmodeledReasons: reasons,
-    }),
+    applyOverride(
+      {
+        ...left,
+        oracleId: card.oracleId,
+        scryfallId: card.scryfallId,
+        name: card.name,
+        typeLine: card.typeLine,
+        types,
+        colors: [...card.colors],
+        colorIdentity: [...card.colorIdentity],
+        manaCost: combinedCost,
+        hasUnsupportedCost: left.hasUnsupportedCost || right.hasUnsupportedCost,
+        keywords: [],
+        spellAbility: null,
+        alternativeCasts,
+        modeled: reasons.length === 0,
+        unmodeledReasons: reasons,
+      },
+      card.oracleText,
+    ),
   );
 }
 
@@ -6478,7 +6481,8 @@ function interpretOracleCard(card: OracleCard): CardDefinition {
             else: [],
           },
         ],
-        description: 'ETB behold a Dragon: Treasure',
+        description:
+          'When Sarkhan enters, you may behold a Dragon. If you do, create a Treasure token.',
       }),
     );
     reasons.length = 0;
@@ -9432,129 +9436,132 @@ function interpretOracleCard(card: OracleCard): CardDefinition {
   // only the specific reasons it names, so an errata'd card re-opens loudly rather than
   // silently keeping stale behavior â€” see `overrides/index.ts`.
   const definition = enforceInterpretedDefinition(
-    applyOverride({
-      oracleId: card.oracleId,
-      scryfallId: card.scryfallId,
-      name: frontName,
-      typeLine: card.typeLine,
-      supertypes: card.supertypes,
-      types: card.types,
-      subtypes: hasEveryNonbasicLandType(card)
-        ? [...new Set([...card.subtypes, ...NONBASIC_LAND_TYPES])]
-        : card.subtypes,
-      colors: card.colors,
-      colorIdentity: card.colorIdentity,
-      // CR 118.6: absence of a printed mana cost is an unpayable cost, distinct from {0}.
-      manaCost:
-        isLandCard || card.manaCost === null || card.manaCost === '' ? null : costResult.cost,
-      hasUnsupportedCost: costResult.unsupportedSymbols.length > 0,
-      power,
-      toughness,
-      loyalty,
-      defense,
-      ...(transformBack !== null ? { backFace: transformBack.backFace } : {}),
-      keywords,
-      ...(ward !== undefined
-        ? { ward: { kind: 'mana' as const, cost: ward } }
-        : wardLife !== undefined
-          ? { ward: { kind: 'life' as const, amount: wardLife } }
-          : wardOther !== undefined
-            ? { ward: wardOther }
+    applyOverride(
+      {
+        oracleId: card.oracleId,
+        scryfallId: card.scryfallId,
+        name: frontName,
+        typeLine: card.typeLine,
+        supertypes: card.supertypes,
+        types: card.types,
+        subtypes: hasEveryNonbasicLandType(card)
+          ? [...new Set([...card.subtypes, ...NONBASIC_LAND_TYPES])]
+          : card.subtypes,
+        colors: card.colors,
+        colorIdentity: card.colorIdentity,
+        // CR 118.6: absence of a printed mana cost is an unpayable cost, distinct from {0}.
+        manaCost:
+          isLandCard || card.manaCost === null || card.manaCost === '' ? null : costResult.cost,
+        hasUnsupportedCost: costResult.unsupportedSymbols.length > 0,
+        power,
+        toughness,
+        loyalty,
+        defense,
+        ...(transformBack !== null ? { backFace: transformBack.backFace } : {}),
+        keywords,
+        ...(ward !== undefined
+          ? { ward: { kind: 'mana' as const, cost: ward } }
+          : wardLife !== undefined
+            ? { ward: { kind: 'life' as const, amount: wardLife } }
+            : wardOther !== undefined
+              ? { ward: wardOther }
+              : {}),
+        ...(protectionFrom !== undefined ? { protectionFrom } : {}),
+        manaAbilities,
+        activatedAbilities: withPrintedDescriptions(activatedAbilities, printedFragments),
+        entersTapped,
+        ...(entersTappedUnless !== undefined ? { entersTappedUnless } : {}),
+        ...(Object.keys(entersWithCounters).length > 0 ? { entersWithCounters } : {}),
+        ...(entersWithCounterOfChoice === undefined ? {} : { entersWithCounterOfChoice }),
+        ...(entersWithCountersAfterChoice === undefined ? {} : { entersWithCountersAfterChoice }),
+        ...(entersWithDiceTotal === undefined ? {} : { entersWithDiceTotal }),
+        ...(castRestriction === undefined ? {} : { castRestriction }),
+        ...(entersUnlessDiscard === undefined ? {} : { entersUnlessDiscard }),
+        ...(additionalCountersOnEntry.length > 0 ? { additionalCountersOnEntry } : {}),
+        ...(othersEnterAs.length > 0 ? { othersEnterAs } : {}),
+        ...(pathwayLand !== null
+          ? { entersChoosingOption: pathwayLand.entersChoosingOption }
+          : chosenCreatureType
+            ? {
+                entersChoosingOption: {
+                  prompt: 'choose a creature type',
+                  domain: 'creatureType' as const,
+                },
+              }
             : {}),
-      ...(protectionFrom !== undefined ? { protectionFrom } : {}),
-      manaAbilities,
-      activatedAbilities: withPrintedDescriptions(activatedAbilities, printedFragments),
-      entersTapped,
-      ...(entersTappedUnless !== undefined ? { entersTappedUnless } : {}),
-      ...(Object.keys(entersWithCounters).length > 0 ? { entersWithCounters } : {}),
-      ...(entersWithCounterOfChoice === undefined ? {} : { entersWithCounterOfChoice }),
-      ...(entersWithCountersAfterChoice === undefined ? {} : { entersWithCountersAfterChoice }),
-      ...(entersWithDiceTotal === undefined ? {} : { entersWithDiceTotal }),
-      ...(castRestriction === undefined ? {} : { castRestriction }),
-      ...(entersUnlessDiscard === undefined ? {} : { entersUnlessDiscard }),
-      ...(additionalCountersOnEntry.length > 0 ? { additionalCountersOnEntry } : {}),
-      ...(othersEnterAs.length > 0 ? { othersEnterAs } : {}),
-      ...(pathwayLand !== null
-        ? { entersChoosingOption: pathwayLand.entersChoosingOption }
-        : chosenCreatureType
+        spellAbility:
+          (isSpell && (spellEffects.length > 0 || spellModes !== undefined)) ||
+          (card.subtypes.includes('Aura') && spellTargets.length > 0)
+            ? {
+                kind: 'spell',
+                targets: spellTargets,
+                effects: spellEffects,
+                ...(spellModes !== undefined ? { modes: spellModes } : {}),
+                ...(spellCantBeCountered ? { cantBeCountered: true } : {}),
+              }
+            : null,
+        ...(spellCantBeCountered ? { spellCantBeCountered: true } : {}),
+        ...(minX === undefined ? {} : { minX }),
+        ...(commanderFreeCast ? { commanderFreeCast: true } : {}),
+        ...(spellAdditionalCosts.length > 0 ? { spellAdditionalCosts } : {}),
+        ...(spellAdditionalCostChoices !== undefined ? { spellAdditionalCostChoices } : {}),
+        triggers: withPrintedDescriptions(triggers, printedFragments),
+        staticEffects,
+        ruleStatics,
+        ...(alternativeCasts
           ? {
-              entersChoosingOption: {
-                prompt: 'choose a creature type',
-                domain: 'creatureType' as const,
-              },
+              alternativeCasts: alternativeCasts.map((cast) =>
+                cast === flashTargetsCommander
+                  ? {
+                      ...cast,
+                      ability: {
+                        kind: 'spell' as const,
+                        targets: spellTargets.map((target, slot) =>
+                          slot === 0 ? { ...target, filter: withCommander(target.filter) } : target,
+                        ),
+                        effects: spellEffects,
+                      },
+                    }
+                  : cast,
+              ),
             }
           : {}),
-      spellAbility:
-        (isSpell && (spellEffects.length > 0 || spellModes !== undefined)) ||
-        (card.subtypes.includes('Aura') && spellTargets.length > 0)
-          ? {
-              kind: 'spell',
-              targets: spellTargets,
-              effects: spellEffects,
-              ...(spellModes !== undefined ? { modes: spellModes } : {}),
-              ...(spellCantBeCountered ? { cantBeCountered: true } : {}),
-            }
-          : null,
-      ...(spellCantBeCountered ? { spellCantBeCountered: true } : {}),
-      ...(minX === undefined ? {} : { minX }),
-      ...(commanderFreeCast ? { commanderFreeCast: true } : {}),
-      ...(spellAdditionalCosts.length > 0 ? { spellAdditionalCosts } : {}),
-      ...(spellAdditionalCostChoices !== undefined ? { spellAdditionalCostChoices } : {}),
-      triggers: withPrintedDescriptions(triggers, printedFragments),
-      staticEffects,
-      ruleStatics,
-      ...(alternativeCasts
-        ? {
-            alternativeCasts: alternativeCasts.map((cast) =>
-              cast === flashTargetsCommander
-                ? {
-                    ...cast,
-                    ability: {
-                      kind: 'spell' as const,
-                      targets: spellTargets.map((target, slot) =>
-                        slot === 0 ? { ...target, filter: withCommander(target.filter) } : target,
-                      ),
-                      effects: spellEffects,
-                    },
-                  }
-                : cast,
-            ),
-          }
-        : {}),
-      ...(cantBlock ? { cantBlock: true } : {}),
-      ...(graveyardStatics.length === 0 ? {} : { graveyardStatics }),
-      ...(castFromGraveyard ? { castFromGraveyard: true as const } : {}),
-      ...(castFromExile ? { castFromExile: true as const } : {}),
-      ...(mayhemPlay ? { mayhemPlay: true as const } : {}),
-      ...(castFromGraveyardCondition === undefined ? {} : { castFromGraveyardCondition }),
-      ...(announcesX ? { announcesX: true } : {}),
-      ...(ravenous ? { ravenous: true as const } : {}),
-      ...(optionalAdditionalCost !== undefined ? { optionalAdditionalCost } : {}),
-      ...(morphCost !== undefined ? { morphCost } : {}),
-      ...(foretellCost !== undefined ? { foretellCost } : {}),
-      ...(plotCost !== undefined ? { plotCost } : {}),
-      ...(reconfigure ? { reconfigure: true as const } : {}),
-      ...(suspend !== undefined ? { suspend } : {}),
-      ...(dredge !== undefined ? { dredge } : {}),
-      ...(madness !== undefined ? { madness } : {}),
-      ...(miracle !== undefined ? { miracle } : {}),
-      ...(vanishing > 0 ? { vanishing } : {}),
-      ...(toxic > 0 ? { toxic } : {}),
-      ...(devour === undefined ? {} : { devour }),
-      ...(entersTakingCounters ? { entersTakingCounters: true as const } : {}),
-      ...(doesntUntapDuringUntapStep ? { doesntUntapDuringUntapStep: true } : {}),
-      ...(faceDownVariant !== undefined && morphCost !== undefined ? { faceDownVariant } : {}),
-      ...(asTurnedFaceUpCounters !== undefined ? { asTurnedFaceUpCounters } : {}),
-      ...(exileInsteadOfDying ? { exileInsteadOfDying: true as const } : {}),
-      ...(opponentDiscardToBattlefield ? { opponentDiscardToBattlefield: true as const } : {}),
-      ...(shuffleIntoLibraryInsteadOfGraveyard
-        ? { shuffleIntoLibraryInsteadOfGraveyard: true as const }
-        : {}),
-      ...(handManaAbility !== undefined ? { handManaAbility } : {}),
-      ...(entersAsCopy !== undefined ? { entersAsCopy } : {}),
-      modeled: reasons.length === 0,
-      unmodeledReasons: reasons,
-    }),
+        ...(cantBlock ? { cantBlock: true } : {}),
+        ...(graveyardStatics.length === 0 ? {} : { graveyardStatics }),
+        ...(castFromGraveyard ? { castFromGraveyard: true as const } : {}),
+        ...(castFromExile ? { castFromExile: true as const } : {}),
+        ...(mayhemPlay ? { mayhemPlay: true as const } : {}),
+        ...(castFromGraveyardCondition === undefined ? {} : { castFromGraveyardCondition }),
+        ...(announcesX ? { announcesX: true } : {}),
+        ...(ravenous ? { ravenous: true as const } : {}),
+        ...(optionalAdditionalCost !== undefined ? { optionalAdditionalCost } : {}),
+        ...(morphCost !== undefined ? { morphCost } : {}),
+        ...(foretellCost !== undefined ? { foretellCost } : {}),
+        ...(plotCost !== undefined ? { plotCost } : {}),
+        ...(reconfigure ? { reconfigure: true as const } : {}),
+        ...(suspend !== undefined ? { suspend } : {}),
+        ...(dredge !== undefined ? { dredge } : {}),
+        ...(madness !== undefined ? { madness } : {}),
+        ...(miracle !== undefined ? { miracle } : {}),
+        ...(vanishing > 0 ? { vanishing } : {}),
+        ...(toxic > 0 ? { toxic } : {}),
+        ...(devour === undefined ? {} : { devour }),
+        ...(entersTakingCounters ? { entersTakingCounters: true as const } : {}),
+        ...(doesntUntapDuringUntapStep ? { doesntUntapDuringUntapStep: true } : {}),
+        ...(faceDownVariant !== undefined && morphCost !== undefined ? { faceDownVariant } : {}),
+        ...(asTurnedFaceUpCounters !== undefined ? { asTurnedFaceUpCounters } : {}),
+        ...(exileInsteadOfDying ? { exileInsteadOfDying: true as const } : {}),
+        ...(opponentDiscardToBattlefield ? { opponentDiscardToBattlefield: true as const } : {}),
+        ...(shuffleIntoLibraryInsteadOfGraveyard
+          ? { shuffleIntoLibraryInsteadOfGraveyard: true as const }
+          : {}),
+        ...(handManaAbility !== undefined ? { handManaAbility } : {}),
+        ...(entersAsCopy !== undefined ? { entersAsCopy } : {}),
+        modeled: reasons.length === 0,
+        unmodeledReasons: reasons,
+      },
+      card.oracleText,
+    ),
   );
   if (!definition.modeled || (card.layout !== 'adventure' && card.layout !== 'omen'))
     return definition;

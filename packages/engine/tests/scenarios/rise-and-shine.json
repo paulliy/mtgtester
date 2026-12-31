@@ -1,0 +1,52 @@
+{
+  "schemaVersion": 1,
+  "card": "Rise and Shine",
+  "supportCards": [
+    {
+      "name": "Scenario Gem",
+      "typeLine": "Artifact",
+      "manaCost": "{1}",
+      "oracleText": "{T}: Add {C}."
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "rise-and-shine-a-4-4-gem",
+      "title": "Rise and Shine: an artifact becomes a creature",
+      "clauses": [1],
+      "instructions": ["Target your Scenario Gem."],
+      "expectedOutcome": "Scenario Gem is a 4/4 artifact creature.",
+      "seats": {
+        "P1": {
+          "battlefield": ["Mountain", "Island", "Scenario Gem"],
+          "hand": ["Rise and Shine"]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/^Cast Rise and Shine/",
+          "targets": ["Scenario Gem"]
+        }
+      ],
+      "expect": [
+        {
+          "stats": {
+            "card": "Scenario Gem",
+            "power": 4,
+            "toughness": 4,
+            "player": "P1"
+          }
+        },
+        {
+          "counters": {
+            "card": "Scenario Gem",
+            "counter": "+1/+1",
+            "equals": 4,
+            "player": "P1"
+          }
+        }
+      ]
+    }
+  ]
+}

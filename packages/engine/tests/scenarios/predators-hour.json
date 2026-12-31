@@ -1,0 +1,70 @@
+{
+  "schemaVersion": 1,
+  "card": "Predators' Hour",
+  "supportCards": [
+    {
+      "name": "Scenario Bear",
+      "typeLine": "Creature — Bear",
+      "manaCost": "{1}",
+      "power": "2",
+      "toughness": "2"
+    },
+    {
+      "name": "Scenario Salve",
+      "typeLine": "Sorcery",
+      "manaCost": "{1}",
+      "oracleText": "You gain 3 life."
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "predators-hour-their-top-card",
+      "title": "Predators' Hour: P2's top card",
+      "clauses": [1],
+      "instructions": ["Attack P2 with Scenario Bear and cast the Scenario Salve you exile."],
+      "expectedOutcome": "P1 gains 3 life.",
+      "continue": {
+        "throughCombat": true,
+        "toPostcombatMain": true
+      },
+      "seats": {
+        "P1": {
+          "battlefield": ["Mountain", "Swamp", "Scenario Bear", "Mountain"],
+          "hand": ["Predators' Hour"]
+        },
+        "P2": {
+          "libraryTop": ["Scenario Salve"]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/^Cast Predators' Hour/"
+        },
+        {
+          "player": "P1",
+          "choose": "Declare attackers",
+          "targets": ["P2"]
+        },
+        {
+          "player": "P1",
+          "choose": "/^Cast Scenario Salve/"
+        }
+      ],
+      "expect": [
+        {
+          "life": {
+            "player": "P2",
+            "equals": 38
+          }
+        },
+        {
+          "life": {
+            "player": "P1",
+            "equals": 43
+          }
+        }
+      ]
+    }
+  ]
+}

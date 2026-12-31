@@ -11,7 +11,7 @@ import { creatureToken } from '../cards/tokens';
 import type { Value } from '../cards/value';
 import type { GameGen } from '../decisions';
 import { emit } from '../log/log';
-import { plainOption } from '../present';
+import { counted, pickOf, plainOption } from '../present';
 import {
   changeController,
   copiableDefinition,
@@ -190,7 +190,7 @@ export function* enterTogether(
 }
 
 /** Control of these until end of turn; they untap and gain haste. */
-function borrow(
+export function borrow(
   ctx: GameContext,
   source: EffectSource,
   creatures: readonly EnginePermanent[],
@@ -346,7 +346,7 @@ function* blinkAny(
   for (let n = 0; n < times; n++) {
     const chosen = yield* chooseAny(ctx, {
       player: player.id,
-      prompt: `${source.name}: exile creatures, then return them (${n + 1} of ${times})`,
+      prompt: `${source.name}: exile creatures, then return them${pickOf(n, times)}`,
       cards: creaturesOf(ctx, player.id),
       type: 'pickPermanent',
       verb: 'Exile',
@@ -828,7 +828,7 @@ function* createEquippedCrew(
   for (const [n, member] of crew.entries()) {
     const equipment = yield* chooseCard(ctx, {
       player: player.id,
-      prompt: `${source.name}: attach an Equipment to ${member.name} (${n + 1} of ${crew.length})?`,
+      prompt: `${source.name}: attach an Equipment to ${member.name}${pickOf(n, crew.length)}?`,
       cards: ctx.state.battlefield.filter(
         (perm) =>
           perm.controllerId === player.id &&
@@ -910,10 +910,11 @@ function* clearThenBasics(
     const most = gone.filter((id) => lands.get(id as ObjectId) === player.id).length;
     if (most === 0) continue;
     if (
-      (yield* ask(player.id, `${source.name}: search for up to ${most} basic land cards?`, [
-        'Search your library',
-        "Don't search",
-      ])) !== 0
+      (yield* ask(
+        player.id,
+        `${source.name}: search for up to ${counted(most, 'basic land card')}?`,
+        ['Search your library', "Don't search"],
+      )) !== 0
     )
       continue;
     searched.push(player);

@@ -1,0 +1,84 @@
+{
+  "schemaVersion": 1,
+  "card": "Abstract Performance",
+  "supportCards": [
+    {
+      "name": "Scenario Salve",
+      "typeLine": "Sorcery",
+      "manaCost": "{1}",
+      "oracleText": "You gain 3 life."
+    },
+    {
+      "name": "Scenario Ogre",
+      "typeLine": "Creature — Ogre",
+      "manaCost": "{3}",
+      "power": "4",
+      "toughness": "4"
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "abstract-performance-the-hidden-pile",
+      "title": "Abstract Performance: the pile P2 leaves",
+      "clauses": [1],
+      "instructions": ["P2 buries the face-up pile. Cast Scenario Salve from the other one."],
+      "expectedOutcome": "P1 gains 3 life and puts the other three cards into hand.",
+      "seats": {
+        "P1": {
+          "libraryTop": [
+            "Scenario Salve",
+            "Island",
+            "Swamp",
+            "Plains",
+            "Scenario Ogre",
+            "Forest",
+            "Forest",
+            "Forest"
+          ],
+          "hand": ["Abstract Performance"],
+          "battlefield": ["Mountain", "Mountain", "Mountain", "Mountain", "Mountain", "Island"]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/^Cast Abstract Performance/"
+        },
+        {
+          "player": "P1",
+          "choose": "/P2/"
+        },
+        {
+          "player": "P2",
+          "choose": "/^The face-up pile/"
+        },
+        {
+          "player": "P1",
+          "choose": "/^Cast Scenario Salve/"
+        }
+      ],
+      "expect": [
+        {
+          "life": {
+            "player": "P1",
+            "equals": 43
+          }
+        },
+        {
+          "zone": {
+            "player": "P1",
+            "zone": "hand",
+            "has": ["Island", "Swamp", "Plains"]
+          }
+        },
+        {
+          "zone": {
+            "player": "P1",
+            "zone": "graveyard",
+            "has": ["Scenario Ogre", "Forest", "Forest", "Forest"]
+          }
+        }
+      ]
+    }
+  ]
+}

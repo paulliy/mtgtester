@@ -408,6 +408,13 @@ function validateTargets(
         message: 'a limit on the whole group requires a counted creature or graveyard target',
       });
     if (
+      (spec.differentManaValues !== undefined &&
+        (spec.count === undefined || spec.kind !== 'cardInGraveyard')) ||
+      (spec.sharePermanentType !== undefined &&
+        (spec.count === undefined || spec.kind !== 'permanent'))
+    )
+      issues.push({ path: at, message: 'a comparison between targets requires a counted slot' });
+    if (
       spec.shareCreatureType !== undefined &&
       ((spec.shareCreatureType as unknown) !== true ||
         spec.count === undefined ||
@@ -1889,6 +1896,15 @@ function paysOneSacrifice(costs: unknown): boolean {
   );
 }
 
+/** "As an additional cost to cast this spell, discard a card" (Grab the Prize), and nothing like it. */
+function discardsOneCard(costs: unknown): boolean {
+  if (!Array.isArray(costs)) return false;
+  const discards = costs.filter(
+    (cost) => (cost as { kind?: unknown } | null)?.kind === 'discardCard',
+  );
+  return discards.length === 1 && ((discards[0] as { count?: unknown }).count ?? 1) === 1;
+}
+
 /**
  * The scope a nested ability inherits from the construct around it: a station cost's tapped
  * power for its activated ability (`actions/apply.ts`), and the energy actually paid for the
@@ -1906,7 +1922,10 @@ function nestedScope(
         ? record['spellAdditionalCosts']
         : [];
   const costObject =
-    key === 'ability' && takesOneObject(record['costs']) ? ['costObject' as const] : [];
+    (key === 'ability' && takesOneObject(record['costs'])) ||
+    (key === 'spellAbility' && discardsOneCard(sacrificeCosts))
+      ? ['costObject' as const]
+      : [];
   // "If mana from a Treasure was spent to activate this ability" (Forsworn Paladin).
   const mana: ScopeField[] =
     key === 'ability' &&

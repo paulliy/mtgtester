@@ -51,6 +51,8 @@ import {
 import { resolveTriggerDeed } from './trigger-deeds';
 import { resolveTriggerGambit } from './trigger-gambits';
 import { resolveSorceryAct, type ActTools } from './sorcery-acts';
+import { resolveSorceryBoard } from './sorcery-boards';
+import { resolveSorceryCast } from './sorcery-casts';
 import { resolveSorceryGame } from './sorcery-games';
 import { colorsOf, resolveTriggerFeat } from './trigger-feats';
 import { PROTECTED_CARD_TYPES, type ProtectionQuality } from '../cards/continuous-types';
@@ -1931,14 +1933,13 @@ function* chooseDrawReplacement(
 /** Choose what a protection effect protects from: a color, or whatever else it offers. */
 function* chooseProtection(
   playerId: PlayerId,
-  forWhat: string,
+  prompt: string,
   qualities: readonly ProtectionQuality[],
-  what: 'color' | 'card type',
 ): GameGen<ProtectionQuality> {
   const outcome = yield {
     decisionType: 'general' as const,
     player: playerId,
-    prompt: `Choose a ${what} for ${forWhat}'s protection.`,
+    prompt,
     options: qualities.map((quality) => ({
       type: 'chooseColor',
       description: `Protection from ${quality}`,
@@ -2411,6 +2412,7 @@ function* paySpellAdditionalCostsNow(
 ): GameGen<CostPaymentFacts> {
   let returnedAttacker: AttackedDefender | undefined;
   let sacrificed: SacrificedFacts | undefined;
+  let costObject: CostObject | undefined;
   let sacrificedCardId: string | undefined;
   function* pickCost<T extends EngineCardObject | EnginePermanent>(
     spec: ChooseCardSpec<T>,
@@ -2523,10 +2525,11 @@ function* paySpellAdditionalCostsNow(
         break;
       }
 
-      case 'discardCard':
+      case 'discardCard': {
         // A filtered discard (retrace's land card) must follow the joint payment's assignment.
         if (cost.selector !== undefined && preparedChoices === undefined)
           throw new Error('engine bug: a filtered discard cost was paid without assignments');
+        const held = [...player.hand];
         yield* discardCards(
           ctx,
           player,
@@ -2537,7 +2540,12 @@ function* paySpellAdditionalCostsNow(
             : (card, ordinal) => assigned(card.id, costIndex, ordinal),
           'cost',
         );
+        // "If the discarded card wasn't a land card" (Grab the Prize): the one it took.
+        const [gone, ...more] = held.filter((card) => !player.hand.includes(card));
+        if (gone !== undefined && more.length === 0)
+          costObject ??= cardCostObject(gone, cardZoneCandidate(ctx, gone, player.id));
         break;
+      }
       case 'exileOtherCardsFromGraveyard': {
         for (let i = 0; i < cost.count; i++) {
           const options = player.graveyard.filter(
@@ -2707,6 +2715,7 @@ function* paySpellAdditionalCostsNow(
   return {
     ...sacrificedFacts(sacrificed),
     ...(sacrificedCardId === undefined ? {} : { sacrificedCardId }),
+    ...(costObject === undefined ? {} : { costObject }),
     ...(returnedAttacker === undefined ? {} : { returnedAttacker }),
   };
 }
@@ -4920,7 +4929,13 @@ function* executeAbilityEffects(
       case 'grantProtectionEachUntilEot': {
         const from: ProtectionQuality[] =
           effect.chosenColor === true
-            ? [yield* chooseProtection(controller.id, source.name, ALL_COLORS, 'color')]
+            ? [
+                yield* chooseProtection(
+                  controller.id,
+                  `${source.name}: choose a color to give protection from.`,
+                  ALL_COLORS,
+                ),
+              ]
             : effect.colorsOf === undefined
               ? effect.colors
               : colorsOf(
@@ -4939,11 +4954,10 @@ function* executeAbilityEffects(
         if (permanent === undefined) break;
         const from = yield* chooseProtection(
           controller.id,
-          permanent.name,
+          `Choose a ${effect.choose === 'cardType' ? 'card type' : 'color'} for ${permanent.name}'s protection.`,
           effect.choose === 'cardType'
             ? (Object.keys(PROTECTED_CARD_TYPES) as ProtectionQuality[])
             : [...ALL_COLORS, ...(effect.or ?? [])],
-          effect.choose === 'cardType' ? 'card type' : 'color',
         );
         grantProtection(ctx, source, [permanent], [from]);
         break;
@@ -5093,7 +5107,7 @@ function* executeAbilityEffects(
         for (let i = 0; i < extra; i++) {
           const card = yield* chooseCard(ctx, {
             player: holder.id,
-            prompt: `${source.name}: choose a card in your hand to exile (${i + 1} of ${extra})`,
+            prompt: `${source.name}: choose a card in your hand to exile${pickOf(i, extra)}`,
             cards: holder.hand,
             type: 'exile',
             verb: 'Exile',
@@ -8176,7 +8190,10 @@ function* executeAbilityEffects(
           selectMatches(offBattlefieldCandidate(ctx, card, owner.id), effect.filter, from),
         );
         ctx.rng.shuffle(matching);
-        const chosen = matching.slice(0, effect.count);
+        const chosen = matching.slice(
+          0,
+          typeof effect.count === 'number' ? effect.count : amountOf(effect.count),
+        );
         if (chosen.length === 0) {
           noop(ctx, 'returnRandomFromGraveyard', 'nothingQualifies');
           break;
@@ -10157,6 +10174,54 @@ function* executeAbilityEffects(
           attach: (equipment, host) => attachPermanent(ctx, equipment, host),
           canAttach: (equipment, host) => canAttach(ctx, equipment, host),
         });
+        break;
+      case 'exileTopsForPlay':
+      case 'exileGraveyardsToCast':
+      case 'buryExiled':
+      case 'castOrBurnChoice':
+      case 'castFromUnchosenPile':
+      case 'playFromOnePile':
+      case 'exileTopPerTarget':
+      case 'plotOneOfTop':
+      case 'copyExiledOnDamage':
+      case 'castCopyOfExiled':
+        yield* resolveSorceryCast(ctx, source, controller, effect, sorceryTools());
+        break;
+      case 'returnThenAttach':
+      case 'payEnergyToReturn':
+      case 'damageYouByManaValues':
+      case 'returnWithSharedCounters':
+      case 'landAndKindFromTop':
+      case 'putCreatureWithBonus':
+      case 'searchThenIfCheaper':
+      case 'searchBasicToAnimate':
+      case 'splitFoundBasics':
+      case 'chosenOpponentDoes':
+      case 'destroyThenReveal':
+      case 'limitSpellsThisTurn':
+      case 'payEnergyToSpare':
+      case 'payEnergyToDestroy':
+      case 'tapThenStunForEnergy':
+      case 'sacrificeLandsForCards':
+      case 'combatAfterSecondMain':
+      case 'combatForChosen':
+      case 'borrowAllCreatures':
+      case 'burnPlayerAndCreatures':
+      case 'damageThenOnDeath':
+      case 'burnAndUnmake':
+      case 'winOrReturnSeventh':
+      case 'lendEquipment':
+      case 'detachEquipment':
+      case 'redistributeLife':
+      case 'banSpellTypes':
+      case 'exileAllButConvokedKinds':
+      case 'basePtPerSpellCard':
+      case 'animateWithCounters':
+      case 'destroyThenBorrowCopies':
+      case 'manifestDreadTimes':
+      case 'humbledOrCopied':
+      case 'timeOrMoney':
+        yield* resolveSorceryBoard(ctx, source, controller, effect, sorceryTools());
         break;
       case 'alternatePicks':
       case 'bidLife':
@@ -18942,7 +19007,7 @@ function* addManaFromAbility(
   const outcome = yield {
     decisionType: 'general',
     player: controller.id,
-    prompt: `${source.name}: distribute all ${amount} mana among the allowed colors. Return manaSplit counts whose sum is exactly ${amount}.`,
+    prompt: `${source.name}: divide ${amount} mana among the colors.`,
     options: palette.map((sym) => ({
       type: 'addMana',
       description: `Distribute ${amount} mana (allowed: {${sym}} and the other listed colors)`,
@@ -21059,6 +21124,7 @@ export function endUntilEotEffects(ctx: GameContext): void {
     }
     if (card.playableUntilEotBy !== undefined) delete card.playableUntilEotBy;
     delete card.castOnlyUntilEot;
+    delete card.playableFree;
     delete card.spendAsAnyColorUntilEot;
     delete card.spendAsAnyTypeWhileExiled;
   }
@@ -22342,8 +22408,17 @@ function* searchLibraryAnyNumber(
     destination.zone === 'battlefield'
       ? `onto the battlefield${destination.tapped === true ? ' tapped' : ''}`
       : destination.zone === 'libraryTop'
-        ? 'on top of your library'
+        ? effect.onePutAt === undefined
+          ? 'on top of your library'
+          : `${['first', 'second', 'third', 'fourth', 'fifth'][effect.onePutAt - 1] ?? `number ${effect.onePutAt}`} from the top of your library`
         : `into your ${destination.zone}`;
+  // A search for just "a card" must find one (CR 701.23d), so it isn't "up to" anything.
+  const wanted =
+    effect.onePutAt !== undefined
+      ? 'a card'
+      : max === Infinity
+        ? 'any number of cards'
+        : `up to ${counted(max, 'card')}`;
   const chosen: EngineCardObject[] = [];
   const manaValueOf = (card: EngineCardObject): number =>
     spellManaValue(getDefByOracleId(ctx, card.oracleId, card.name), undefined);
@@ -22363,7 +22438,7 @@ function* searchLibraryAnyNumber(
     const outcome = yield {
       decisionType: 'general',
       player: player.id,
-      prompt: `${source.name}: search your library for ${max === Infinity ? 'any number of' : `up to ${max}`} cards to put ${where}${
+      prompt: `${source.name}: search your library for ${wanted} to put ${where}${
         picked.length === 0 ? '' : ` (chosen so far: ${picked.join(', ')})`
       }.`,
       presentationSource: presentedSource(ctx, source),

@@ -484,7 +484,8 @@ export type RuleStatic =
       category: 'any' | 'noncreature' | 'nonartifact';
       limit: number;
       /** "Enchanted player can't cast more than one spell each turn" (Curse of Exhaustion). */
-      who?: 'enchantedPlayer';
+      /** `you`: "you can cast only one more spell this turn" (Irencrag Feat). */
+      who?: 'enchantedPlayer' | 'you';
     }
   /** "Each player can't draw more than one card each turn" (Spirit of the Labyrinth). */
   | { kind: 'drawLimit'; who: 'all' | 'opponents'; limit: number }

@@ -1,0 +1,76 @@
+{
+  "schemaVersion": 1,
+  "card": "Mnemonic Betrayal",
+  "supportCards": [
+    {
+      "name": "Scenario Salve",
+      "typeLine": "Sorcery",
+      "manaCost": "{1}",
+      "oracleText": "You gain 3 life."
+    },
+    {
+      "name": "Scenario Ogre",
+      "typeLine": "Creature — Ogre",
+      "manaCost": "{3}",
+      "power": "4",
+      "toughness": "4"
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "mnemonic-betrayal-one-cast-one-returned",
+      "title": "Mnemonic Betrayal: one spell cast, one card returned",
+      "clauses": [1, 2],
+      "instructions": [
+        "Exile P2's Scenario Salve and Scenario Ogre. Cast Scenario Salve and move to the end step."
+      ],
+      "expectedOutcome": "P1 gains 3 life and Scenario Ogre returns to P2's graveyard.",
+      "continue": {
+        "throughCombat": true,
+        "toPostcombatMain": true,
+        "toEndStep": true
+      },
+      "seats": {
+        "P1": {
+          "battlefield": ["Mountain", "Island", "Swamp", "Mountain"],
+          "hand": ["Mnemonic Betrayal"]
+        },
+        "P2": {
+          "graveyard": ["Scenario Salve", "Scenario Ogre"]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/^Cast Mnemonic Betrayal/"
+        },
+        {
+          "player": "P1",
+          "choose": "/^Cast Scenario Salve/"
+        }
+      ],
+      "expect": [
+        {
+          "life": {
+            "player": "P1",
+            "equals": 43
+          }
+        },
+        {
+          "zone": {
+            "player": "P2",
+            "zone": "graveyard",
+            "has": ["Scenario Salve", "Scenario Ogre"]
+          }
+        },
+        {
+          "zone": {
+            "player": "P1",
+            "zone": "exile",
+            "has": ["Mnemonic Betrayal"]
+          }
+        }
+      ]
+    }
+  ]
+}

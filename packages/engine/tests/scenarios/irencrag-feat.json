@@ -1,0 +1,58 @@
+{
+  "schemaVersion": 1,
+  "card": "Irencrag Feat",
+  "supportCards": [
+    {
+      "name": "Scenario Epic",
+      "typeLine": "Sorcery",
+      "manaCost": "{5}",
+      "oracleText": "You gain 5 life."
+    },
+    {
+      "name": "Scenario Salute",
+      "typeLine": "Instant",
+      "manaCost": "{0}",
+      "oracleText": "You gain 2 life."
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "irencrag-feat-one-more-spell",
+      "title": "Irencrag Feat: one more spell",
+      "clauses": [1],
+      "instructions": ["Cast Irencrag Feat, then Scenario Epic with the mana."],
+      "expectedOutcome": "P1 gains 5 life and can't cast Scenario Salute.",
+      "seats": {
+        "P1": {
+          "hand": ["Irencrag Feat", "Scenario Epic", "Scenario Salute"],
+          "battlefield": ["Mountain", "Mountain", "Mountain", "Mountain"]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/^Cast Irencrag Feat/"
+        },
+        {
+          "player": "P1",
+          "choose": "/^Cast Scenario Epic/"
+        }
+      ],
+      "expect": [
+        {
+          "life": {
+            "player": "P1",
+            "equals": 45
+          }
+        },
+        {
+          "zone": {
+            "player": "P1",
+            "zone": "hand",
+            "has": ["Scenario Salute"]
+          }
+        }
+      ]
+    }
+  ]
+}

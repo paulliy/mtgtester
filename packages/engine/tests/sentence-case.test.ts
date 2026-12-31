@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import type { GameEvent } from '@mtg/shared';
-import { sentenceCase, withSentenceCase } from '../src/cards/grammar/sentence-case';
+import { sentenceCase, withPrintedCase } from '../src/cards/grammar/sentence-case';
 import { formatSpectatorLog } from '../src/index';
 
 describe('sentenceCase', () => {
@@ -26,11 +26,31 @@ describe('sentenceCase', () => {
     const cost = { description: 'pay {G}' };
     const printed = { effects: [], description: 'Draw a card' };
     const value = { cost, printed, granted: [{ effects: [], description: '{t}: draw a card' }] };
-    const cased = withSentenceCase(value);
+    const cased = withPrintedCase(value, '');
     expect(cased.granted[0]!.description).toBe('{T}: Draw a card');
     expect(cased.cost).toBe(cost);
     expect(cased.printed).toBe(printed);
-    expect(withSentenceCase(cased)).toBe(cased);
+    expect(withPrintedCase(cased, '')).toBe(cased);
+  });
+});
+
+describe('printed capitals', () => {
+  it.each([
+    [
+      'Create x 1/1 red elemental creature tokens with haste',
+      'Tempting offer — Create X 1/1 red Elemental creature tokens with haste.',
+      'Create X 1/1 red Elemental creature tokens with haste',
+    ],
+    // A phrase used inside a sentence keeps its small first letter.
+    [
+      'reveal a merfolk card from your hand',
+      'Reveal a Merfolk card from your hand or pay {3}.',
+      'reveal a Merfolk card from your hand',
+    ],
+    // Not printed word for word: the X and the later sentences are still fixed.
+    ['gets +x/+0. sacrifice it', 'Something else.', 'gets +X/+0. Sacrifice it'],
+  ])('gives "%s" the capitals of its card', (description, oracleText, printed) => {
+    expect(withPrintedCase({ description }, oracleText)).toEqual({ description: printed });
   });
 });
 

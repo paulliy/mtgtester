@@ -166,7 +166,7 @@ describe('PR02 replicate choice-copy follow-ups', () => {
     let changed = false;
     const originalDivision = { ...original.divisionAmounts };
     resolveReplicateTrigger(ctx, (decision) => {
-      if (/copy 1 of 1.*slot 1.*target 1/i.test(decision.prompt)) {
+      if (/choose target 2 of 3 for the copy/i.test(decision.prompt)) {
         const index = decision.options.findIndex((entry) =>
           entry.description.includes('Count target C'),
         );
@@ -175,7 +175,7 @@ describe('PR02 replicate choice-copy follow-ups', () => {
           return index;
         }
       }
-      if (/copy 1 of 1.*slot 1.*target 2/i.test(decision.prompt)) {
+      if (/choose target 3 of 3 for the copy/i.test(decision.prompt)) {
         return decision.options.findIndex((entry) =>
           entry.description.includes('Keep Count target B'),
         );
@@ -200,27 +200,31 @@ describe('PR02 replicate choice-copy follow-ups', () => {
     let swapCandidateAvailable = false;
     resolveReplicateTrigger(ctx, (decision) => {
       prompts.push(decision.prompt);
-      if (/copy 1 of 2.*slot 1.*target 1/i.test(decision.prompt)) {
+      if (/choose target 2 of 3 for copy 1 of 2/i.test(decision.prompt)) {
         const swap = decision.options.findIndex(
           (entry) => entry.description === 'Target Count target B',
         );
         swapCandidateAvailable = swap >= 0;
         return swap;
       }
-      if (/copy 1 of 2.*slot 1.*target 2/i.test(decision.prompt)) {
+      if (/choose target 3 of 3 for copy 1 of 2/i.test(decision.prompt)) {
         return decision.options.findIndex((entry) => entry.description === 'Target Count target A');
       }
-      if (/copy 2 of 2.*slot 1.*target 1/i.test(decision.prompt)) {
+      if (/choose target 2 of 3 for copy 2 of 2/i.test(decision.prompt)) {
         return decision.options.findIndex((entry) => entry.description === 'Target Count target D');
       }
-      if (/copy 2 of 2.*slot 1.*target 2/i.test(decision.prompt)) {
+      if (/choose target 3 of 3 for copy 2 of 2/i.test(decision.prompt)) {
         return decision.options.findIndex((entry) => entry.description === 'Target Count target C');
       }
       return 0;
     });
 
-    expect(prompts.some((prompt) => /copy 1 of 2.*slot 1.*target 1/i.test(prompt))).toBe(true);
-    expect(prompts.some((prompt) => /copy 2 of 2.*slot 1.*target 1/i.test(prompt))).toBe(true);
+    expect(prompts.some((prompt) => /choose target 2 of 3 for copy 1 of 2/i.test(prompt))).toBe(
+      true,
+    );
+    expect(prompts.some((prompt) => /choose target 2 of 3 for copy 2 of 2/i.test(prompt))).toBe(
+      true,
+    );
     expect(swapCandidateAvailable).toBe(true);
     const copies = replicateCopies(ctx);
     expect(copies).toHaveLength(2);
@@ -273,7 +277,7 @@ describe('PR02 replicate choice-copy follow-ups', () => {
     pump(moveObject(ctx, departed, { zone: 'graveyard' }));
     let sawKeep = false;
     resolveReplicateTrigger(ctx, (decision) => {
-      if (!decision.prompt.includes('choose a target for copy 1 of 1')) return 0;
+      if (!decision.prompt.includes('choose a target for the copy')) return 0;
       sawKeep ||= decision.options.some((entry) =>
         entry.description.includes('Keep Original target'),
       );

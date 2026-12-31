@@ -1,0 +1,76 @@
+{
+  "schemaVersion": 1,
+  "card": "Shatterskull Smashing // Shatterskull, the Hammer Pass",
+  "supportCards": [
+    {
+      "name": "Scenario Colossus",
+      "typeLine": "Creature — Giant",
+      "manaCost": "{6}",
+      "power": "7",
+      "toughness": "7"
+    },
+    {
+      "name": "Scenario Ogre",
+      "typeLine": "Creature — Ogre",
+      "manaCost": "{3}",
+      "power": "4",
+      "toughness": "4"
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "shatterskull-smashing-x-is-six",
+      "title": "Shatterskull Smashing // Shatterskull, the Hammer Pass: X is 6",
+      "clauses": [1],
+      "instructions": [
+        "Cast Shatterskull Smashing with X = 6 on P2's two creatures, 7 and 5 damage."
+      ],
+      "expectedOutcome": "Both die.",
+      "seats": {
+        "P1": {
+          "hand": ["Shatterskull Smashing // Shatterskull, the Hammer Pass"],
+          "battlefield": [
+            "Mountain",
+            "Mountain",
+            "Mountain",
+            "Mountain",
+            "Mountain",
+            "Mountain",
+            "Mountain",
+            "Mountain"
+          ]
+        },
+        "P2": {
+          "battlefield": ["Scenario Colossus", "Scenario Ogre"]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/^Cast Shatterskull Smashing.*X=6/"
+        },
+        {
+          "player": "P1",
+          "choose": "/^Target.*Scenario Colossus/"
+        },
+        {
+          "player": "P1",
+          "choose": "/^Target.*Scenario Ogre/"
+        },
+        {
+          "player": "P1",
+          "choose": "/7/"
+        }
+      ],
+      "expect": [
+        {
+          "zone": {
+            "player": "P2",
+            "zone": "graveyard",
+            "has": ["Scenario Colossus", "Scenario Ogre"]
+          }
+        }
+      ]
+    }
+  ]
+}

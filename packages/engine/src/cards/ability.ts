@@ -812,6 +812,10 @@ export interface TargetSpec {
   differentNames?: true;
   /** "Any number of target creatures with equal toughness" (V.A.T.S.), a `count` slot. */
   equalToughness?: true;
+  /** "… creature cards that each have a different mana value" (Agadeem's Awakening), a `count` slot. */
+  differentManaValues?: true;
+  /** "Two target permanents that share a permanent type" (Role Reversal), a `count` slot. */
+  sharePermanentType?: true;
   /** "Two target creatures you control that share a creature type" (Secret Tunnel), a `count` slot. */
   shareCreatureType?: true;
   /**
@@ -1117,7 +1121,10 @@ export interface TokenCopyFields {
 
 /** How long, and with what mana, an exiled card may be played by the player who exiled it. */
 export interface ExilePlayTerms {
-  until: 'endOfTurn' | 'endOfYourNextTurn' | 'yourNextEndStep' | 'whileExiled';
+  /** `yourNextTurn`: during that turn only, not before it (Galvanic Relay). */
+  until: 'endOfTurn' | 'endOfYourNextTurn' | 'yourNextTurn' | 'yourNextEndStep' | 'whileExiled';
+  /** "Without paying its mana cost." */
+  free?: true;
   /** "You may cast that card": a land can't be played. */
   castOnly?: true;
   spend?: 'anyColor' | 'anyType';
@@ -2956,6 +2963,108 @@ export type Effect =
   | { op: 'shuffleAwayThenReveal' }
   /** Winnowing. */
   | { op: 'winnowCreatures' }
+  /** Glimpse the Impossible, Mind's Desire, Dream Harvest, Stolen Goods, Galvanic Relay. */
+  | {
+      op: 'exileTopsForPlay';
+      /** Whose library; yours by default. */
+      target?: EffectRef;
+      fromEachOpponent?: true;
+      /** Exactly one of these three says when to stop. */
+      count?: Value;
+      totalReaches?: number;
+      untilNonland?: true;
+      playUntil: ExilePlayTerms['until'];
+      free?: true;
+      castOnly?: true;
+      /** "If any remain exiled at the next end step, put them into your graveyard, then create …" */
+      leftoverToken?: TokenSpec;
+    }
+  /** Mnemonic Betrayal; Shadow of the Enemy's `stays` exiled. */
+  | { op: 'exileGraveyardsToCast'; target?: EffectRef; filter?: Selector; stays?: true }
+  /** What is left of those cards at the end step. Engine-built only. */
+  | { op: 'buryExiled'; objectIds: string[]; tokenEach?: TokenSpec }
+  /** Ensnared by the Mara. */
+  | { op: 'castOrBurnChoice'; count: number }
+  /** Abstract Performance. */
+  | { op: 'castFromUnchosenPile'; count: number }
+  /** Brilliant Ultimatum. */
+  | { op: 'playFromOnePile'; count: number }
+  /** Soulfire Eruption. */
+  | { op: 'exileTopPerTarget'; targetSlot: number }
+  /** Make Your Own Luck. */
+  | { op: 'plotOneOfTop'; count: number }
+  /** Surge to Victory. */
+  | { op: 'copyExiledOnDamage'; target: EffectRef; whenDamage: Ability }
+  /** Its trigger. Engine-built only. */
+  | { op: 'castCopyOfExiled'; objectId: string }
+  /** Unfinished Business. */
+  | { op: 'returnThenAttach'; target: EffectRef; targetSlot: number }
+  /** Jolted Awake. */
+  | { op: 'payEnergyToReturn'; targetSlot: number }
+  /** Command the Dreadhorde. */
+  | { op: 'damageYouByManaValues'; targetSlot: number }
+  /** Call of the Death-Dweller. */
+  | { op: 'returnWithSharedCounters'; targetSlot: number; counters: string[] }
+  /** Bounty of Skemfar. */
+  | { op: 'landAndKindFromTop'; count: number; kinds: [Selector] }
+  /** Turntimber Symbiosis. */
+  | { op: 'putCreatureWithBonus'; count: number; bonusUpTo: number; counterCount: number }
+  /** Anchor to Reality. */
+  | { op: 'searchThenIfCheaper'; filter: Selector; than: Value; then: Effect[] }
+  /** Emergent Sequence. */
+  | { op: 'searchBasicToAnimate'; changes: CharacteristicChange[]; plusCounters: Value }
+  /** Verdant Mastery. */
+  | { op: 'splitFoundBasics'; count: number; yours: number; oneTheirs?: true }
+  /** Ingenious Mastery: the chosen opponent is the "you" of `then`. */
+  | { op: 'chosenOpponentDoes'; then: Effect[] }
+  /** Indomitable Creativity. */
+  | { op: 'destroyThenReveal'; targetSlot: number; until: Selector }
+  /** Irencrag Feat. */
+  | { op: 'limitSpellsThisTurn'; moreSpells: number }
+  /** Localized Destruction. */
+  | { op: 'payEnergyToSpare' }
+  /** Wrath of the Skies. */
+  | { op: 'payEnergyToDestroy'; selector: Selector }
+  /** Suppression Ray. */
+  | { op: 'tapThenStunForEnergy'; tapThem: Effect[] }
+  /** Nahiri's Lithoforming. */
+  | { op: 'sacrificeLandsForCards'; count: Value }
+  /** World at War. */
+  | { op: 'combatAfterSecondMain' }
+  /** Last Night Together. */
+  | { op: 'combatForChosen'; targetSlot: number }
+  /** Call for Aid. */
+  | { op: 'borrowAllCreatures'; target: EffectRef }
+  /** Lavalanche. */
+  | { op: 'burnPlayerAndCreatures'; target: EffectRef; amount: Value }
+  /** Ghired's Belligerence, Reckless Blaze. */
+  | { op: 'damageThenOnDeath'; damageBy: Effect[]; then: Effect[]; onlyYours?: true }
+  /** Burn from Within. */
+  | { op: 'burnAndUnmake'; target: EffectRef; amount: Value }
+  /** Approach of the Second Sun. */
+  | { op: 'winOrReturnSeventh'; life: Value }
+  /** Unexpected Request. */
+  | { op: 'lendEquipment'; target: EffectRef }
+  /** Its end step half. Engine-built only. */
+  | { op: 'detachEquipment'; objectId: string }
+  /** Reverse the Sands. */
+  | { op: 'redistributeLife' }
+  /** Single Combat: until the end of your next turn. */
+  | { op: 'banSpellTypes'; types: string[] }
+  /** Everything Comes to Dust. */
+  | { op: 'exileAllButConvokedKinds' }
+  /** Candlekeep Inspiration. */
+  | { op: 'basePtPerSpellCard' }
+  /** Rise and Shine: one of `target` and `selector`. */
+  | { op: 'animateWithCounters'; target?: EffectRef; selector?: Selector; counterCount: number }
+  /** Red Sun's Twilight. */
+  | { op: 'destroyThenBorrowCopies'; targetSlot: number }
+  /** Valgavoth's Onslaught. */
+  | { op: 'manifestDreadTimes'; count: Value }
+  /** Hunted by The Family. */
+  | { op: 'humbledOrCopied'; targetSlot: number }
+  /** Expropriate. */
+  | { op: 'timeOrMoney' }
   /** Memories Returning. */
   | { op: 'alternatePicks'; count: number }
   /** Pain's Reward, Illicit Auction; the high bidder is the "you" of `then`. */
@@ -3525,7 +3634,7 @@ export type Effect =
   | {
       op: 'returnRandomFromGraveyard';
       filter: Selector;
-      count: number;
+      count: number | Value;
       to: 'hand' | 'battlefield';
       /** "If it's a creature card, put it onto the battlefield. Otherwise, …" (Deadbridge Chant). */
       battlefieldIf?: Selector;

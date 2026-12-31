@@ -1,0 +1,73 @@
+{
+  "schemaVersion": 1,
+  "card": "Reverse the Sands",
+  "supportCards": [
+    {
+      "name": "Scenario Gift",
+      "typeLine": "Sorcery",
+      "manaCost": "{1}",
+      "oracleText": "You gain 5 life."
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "reverse-the-sands-trades-totals",
+      "title": "Reverse the Sands: P2 gets your total",
+      "clauses": [1],
+      "instructions": ["Gain 5 life, then give yourself P2's 40 and P2 your 45."],
+      "expectedOutcome": "P1 has 40 life and P2 has 45.",
+      "seats": {
+        "P1": {
+          "hand": ["Reverse the Sands", "Scenario Gift"],
+          "battlefield": [
+            "Mountain",
+            "Mountain",
+            "Mountain",
+            "Mountain",
+            "Mountain",
+            "Mountain",
+            "Plains",
+            "Plains",
+            "Mountain"
+          ]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/^Cast Scenario Gift/"
+        },
+        {
+          "player": "P1",
+          "choose": "/^Cast Reverse the Sands/"
+        },
+        {
+          "player": "P1",
+          "choose": "P1 gets P2's 40 life"
+        },
+        {
+          "player": "P1",
+          "choose": "P2 gets P1's 45 life"
+        },
+        {
+          "player": "P1",
+          "choose": "P3 gets P3's 40 life"
+        }
+      ],
+      "expect": [
+        {
+          "life": {
+            "player": "P1",
+            "equals": 40
+          }
+        },
+        {
+          "life": {
+            "player": "P2",
+            "equals": 45
+          }
+        }
+      ]
+    }
+  ]
+}

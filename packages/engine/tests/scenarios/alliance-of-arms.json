@@ -1,0 +1,60 @@
+{
+  "schemaVersion": 1,
+  "card": "Alliance of Arms",
+  "supportCards": [],
+  "scenarios": [
+    {
+      "id": "alliance-of-arms-three-mana-together",
+      "title": "Alliance of Arms: three mana together",
+      "clauses": [1],
+      "instructions": ["Pay 2. P2 pays 1."],
+      "expectedOutcome": "Each player creates three Soldiers.",
+      "seats": {
+        "P1": {
+          "battlefield": ["Plains", "Mountain", "Mountain"],
+          "hand": ["Alliance of Arms"]
+        },
+        "P2": {
+          "battlefield": ["Mountain"]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/^Cast Alliance of Arms/"
+        },
+        {
+          "player": "P1",
+          "choose": "/2/"
+        },
+        {
+          "player": "P2",
+          "choose": "/1/"
+        }
+      ],
+      "expect": [
+        {
+          "zone": {
+            "player": "P1",
+            "zone": "battlefield",
+            "has": ["Soldier", "Soldier", "Soldier"]
+          }
+        },
+        {
+          "zone": {
+            "player": "P2",
+            "zone": "battlefield",
+            "has": ["Soldier", "Soldier", "Soldier"]
+          }
+        },
+        {
+          "zone": {
+            "player": "P4",
+            "zone": "battlefield",
+            "has": ["Soldier", "Soldier", "Soldier"]
+          }
+        }
+      ]
+    }
+  ]
+}

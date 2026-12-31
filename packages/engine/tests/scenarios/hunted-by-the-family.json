@@ -1,0 +1,91 @@
+{
+  "schemaVersion": 1,
+  "card": "Hunted by The Family",
+  "supportCards": [
+    {
+      "name": "Scenario Mammoth",
+      "typeLine": "Creature — Elephant",
+      "manaCost": "{5}",
+      "power": "5",
+      "toughness": "5"
+    },
+    {
+      "name": "Scenario Ogre",
+      "typeLine": "Creature — Ogre",
+      "manaCost": "{3}",
+      "power": "4",
+      "toughness": "4"
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "hunted-by-the-family-one-of-each",
+      "title": "Hunted by The Family: one Human and one copy",
+      "clauses": [1],
+      "instructions": [
+        "Choose P2's Scenario Mammoth and P3's Scenario Ogre. P2 makes a Human, P3 lets you copy."
+      ],
+      "expectedOutcome": "Scenario Mammoth is a 1/1 and P1 has a Scenario Ogre.",
+      "seats": {
+        "P1": {
+          "hand": ["Hunted by The Family"],
+          "battlefield": [
+            "Mountain",
+            "Mountain",
+            "Mountain",
+            "Mountain",
+            "Mountain",
+            "Island",
+            "Island"
+          ]
+        },
+        "P2": {
+          "battlefield": ["Scenario Mammoth"]
+        },
+        "P3": {
+          "battlefield": ["Scenario Ogre"]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/^Cast Hunted by The Family/"
+        },
+        {
+          "player": "P1",
+          "choose": "/^Target.*Scenario Mammoth/"
+        },
+        {
+          "player": "P1",
+          "choose": "/^Target.*Scenario Ogre/"
+        },
+        {
+          "player": "P2",
+          "choose": "/becomes a 1.1 white Human/"
+        },
+        {
+          "player": "P3",
+          "choose": "/creates a token/"
+        }
+      ],
+      "expect": [
+        {
+          "stats": {
+            "card": "Scenario Mammoth",
+            "power": 1,
+            "toughness": 1,
+            "player": "P2"
+          }
+        },
+        {
+          "stats": {
+            "card": "Scenario Ogre",
+            "power": 4,
+            "toughness": 4,
+            "player": "P1"
+          }
+        }
+      ]
+    }
+  ]
+}

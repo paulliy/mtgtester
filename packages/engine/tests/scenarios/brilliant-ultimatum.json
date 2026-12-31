@@ -1,0 +1,91 @@
+{
+  "schemaVersion": 1,
+  "card": "Brilliant Ultimatum",
+  "supportCards": [
+    {
+      "name": "Scenario Salve",
+      "typeLine": "Sorcery",
+      "manaCost": "{1}",
+      "oracleText": "You gain 3 life."
+    },
+    {
+      "name": "Scenario Ogre",
+      "typeLine": "Creature — Ogre",
+      "manaCost": "{3}",
+      "power": "4",
+      "toughness": "4"
+    },
+    {
+      "name": "Scenario Epic",
+      "typeLine": "Sorcery",
+      "manaCost": "{5}",
+      "oracleText": "You gain 5 life."
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "brilliant-ultimatum-two-piles",
+      "title": "Brilliant Ultimatum: a land and a spell from one pile",
+      "clauses": [1],
+      "instructions": ["P2 puts Island and Scenario Ogre in the first pile. Play both."],
+      "expectedOutcome": "Island and Scenario Ogre enter, and the other pile stays exiled.",
+      "seats": {
+        "P1": {
+          "libraryTop": ["Island", "Scenario Ogre", "Scenario Salve", "Scenario Epic", "Swamp"],
+          "hand": ["Brilliant Ultimatum"],
+          "battlefield": ["Plains", "Plains", "Island", "Island", "Island", "Swamp", "Swamp"]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/^Cast Brilliant Ultimatum/"
+        },
+        {
+          "player": "P1",
+          "choose": "/P2/"
+        },
+        {
+          "player": "P2",
+          "choose": "/Island/"
+        },
+        {
+          "player": "P2",
+          "choose": "/Scenario Ogre/"
+        },
+        {
+          "player": "P2",
+          "choose": "The rest are the second pile"
+        },
+        {
+          "player": "P1",
+          "choose": "/^The first pile/"
+        },
+        {
+          "player": "P1",
+          "choose": "/^Play Island/"
+        },
+        {
+          "player": "P1",
+          "choose": "/^Cast Scenario Ogre/"
+        }
+      ],
+      "expect": [
+        {
+          "zone": {
+            "player": "P1",
+            "zone": "battlefield",
+            "has": ["Island", "Scenario Ogre"]
+          }
+        },
+        {
+          "zone": {
+            "player": "P1",
+            "zone": "exile",
+            "has": ["Scenario Salve", "Scenario Epic", "Swamp"]
+          }
+        }
+      ]
+    }
+  ]
+}

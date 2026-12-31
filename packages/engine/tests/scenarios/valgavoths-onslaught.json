@@ -1,0 +1,55 @@
+{
+  "schemaVersion": 1,
+  "card": "Valgavoth's Onslaught",
+  "supportCards": [
+    {
+      "name": "Scenario Bear",
+      "typeLine": "Creature — Bear",
+      "manaCost": "{1}",
+      "power": "2",
+      "toughness": "2"
+    },
+    {
+      "name": "Scenario Ogre",
+      "typeLine": "Creature — Ogre",
+      "manaCost": "{3}",
+      "power": "4",
+      "toughness": "4"
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "valgavoths-onslaught-x-is-one",
+      "title": "Valgavoth's Onslaught: X is 1",
+      "clauses": [1],
+      "instructions": ["Cast Valgavoth's Onslaught with X = 1 and manifest Scenario Ogre."],
+      "expectedOutcome": "The face-down creature is 3/3 and Scenario Bear goes to the graveyard.",
+      "seats": {
+        "P1": {
+          "libraryTop": ["Scenario Ogre", "Scenario Bear"],
+          "hand": ["Valgavoth's Onslaught"],
+          "battlefield": ["Mountain", "Mountain", "Mountain", "Mountain", "Forest"]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/^Cast Valgavoth's Onslaught.*X=1/"
+        },
+        {
+          "player": "P1",
+          "choose": "/Scenario Ogre/"
+        }
+      ],
+      "expect": [
+        {
+          "zone": {
+            "player": "P1",
+            "zone": "graveyard",
+            "has": ["Scenario Bear"]
+          }
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,49 @@
+{
+  "schemaVersion": 1,
+  "card": "Approach of the Second Sun",
+  "supportCards": [],
+  "scenarios": [
+    {
+      "id": "approach-of-the-second-sun-seventh-from-the-top",
+      "title": "Approach of the Second Sun: the first cast",
+      "clauses": [1],
+      "instructions": ["Cast Approach of the Second Sun for the first time."],
+      "expectedOutcome": "P1 gains 7 life and the card goes seventh from the top of the library.",
+      "seats": {
+        "P1": {
+          "hand": ["Approach of the Second Sun"],
+          "battlefield": [
+            "Mountain",
+            "Mountain",
+            "Mountain",
+            "Mountain",
+            "Mountain",
+            "Mountain",
+            "Plains"
+          ]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/^Cast Approach of the Second Sun/"
+        }
+      ],
+      "expect": [
+        {
+          "life": {
+            "player": "P1",
+            "equals": 47
+          }
+        },
+        {
+          "zone": {
+            "player": "P1",
+            "zone": "library",
+            "has": ["Approach of the Second Sun"]
+          }
+        }
+      ]
+    }
+  ]
+}

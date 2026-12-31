@@ -1,0 +1,68 @@
+{
+  "schemaVersion": 1,
+  "card": "Command the Dreadhorde",
+  "supportCards": [
+    {
+      "name": "Scenario Bear",
+      "typeLine": "Creature — Bear",
+      "manaCost": "{1}",
+      "power": "2",
+      "toughness": "2"
+    },
+    {
+      "name": "Scenario Ogre",
+      "typeLine": "Creature — Ogre",
+      "manaCost": "{3}",
+      "power": "4",
+      "toughness": "4"
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "command-the-dreadhorde-two-graveyards",
+      "title": "Command the Dreadhorde: creatures from two graveyards",
+      "clauses": [1],
+      "instructions": ["Target your Scenario Bear and P2's Scenario Ogre."],
+      "expectedOutcome": "P1 is dealt 4 damage and controls both.",
+      "seats": {
+        "P1": {
+          "graveyard": ["Scenario Bear"],
+          "hand": ["Command the Dreadhorde"],
+          "battlefield": ["Mountain", "Mountain", "Mountain", "Mountain", "Swamp", "Swamp"]
+        },
+        "P2": {
+          "graveyard": ["Scenario Ogre"]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/^Cast Command the Dreadhorde/"
+        },
+        {
+          "player": "P1",
+          "choose": "/^Target.*Scenario Bear/"
+        },
+        {
+          "player": "P1",
+          "choose": "/^Target.*Scenario Ogre/"
+        }
+      ],
+      "expect": [
+        {
+          "life": {
+            "player": "P1",
+            "equals": 36
+          }
+        },
+        {
+          "zone": {
+            "player": "P1",
+            "zone": "battlefield",
+            "has": ["Scenario Bear", "Scenario Ogre"]
+          }
+        }
+      ]
+    }
+  ]
+}

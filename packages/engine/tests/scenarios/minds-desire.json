@@ -1,0 +1,46 @@
+{
+  "schemaVersion": 1,
+  "card": "Mind's Desire",
+  "supportCards": [],
+  "scenarios": [
+    {
+      "id": "minds-desire-a-free-card",
+      "title": "Mind's Desire: the shuffled top card",
+      "clauses": [1],
+      "instructions": ["Cast Mind's Desire, exile Plains and play it."],
+      "expectedOutcome": "Plains enters the battlefield.",
+      "seats": {
+        "P1": {
+          "hand": ["Mind's Desire"],
+          "battlefield": ["Mountain", "Mountain", "Mountain", "Mountain", "Island", "Island"]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/^Cast Mind's Desire/"
+        },
+        {
+          "player": "P1",
+          "choose": "/^Play Plains/"
+        }
+      ],
+      "expect": [
+        {
+          "zone": {
+            "player": "P1",
+            "zone": "battlefield",
+            "has": ["Plains"]
+          }
+        },
+        {
+          "zone": {
+            "player": "P1",
+            "zone": "graveyard",
+            "has": ["Mind's Desire"]
+          }
+        }
+      ]
+    }
+  ]
+}

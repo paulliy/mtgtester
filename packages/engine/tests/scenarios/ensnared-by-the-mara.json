@@ -1,0 +1,85 @@
+{
+  "schemaVersion": 1,
+  "card": "Ensnared by the Mara",
+  "supportCards": [
+    {
+      "name": "Scenario Salve",
+      "typeLine": "Sorcery",
+      "manaCost": "{1}",
+      "oracleText": "You gain 3 life."
+    },
+    {
+      "name": "Scenario Ogre",
+      "typeLine": "Creature — Ogre",
+      "manaCost": "{3}",
+      "power": "4",
+      "toughness": "4"
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "ensnared-by-the-mara-three-choices",
+      "title": "Ensnared by the Mara: a free spell and a burn",
+      "clauses": [1],
+      "instructions": ["P2 gives you Scenario Salve. P3 exiles four cards worth 6."],
+      "expectedOutcome": "P1 gains 3 life and P3 is dealt 6 damage.",
+      "seats": {
+        "P1": {
+          "hand": ["Ensnared by the Mara"],
+          "battlefield": ["Mountain", "Mountain", "Mountain", "Mountain"]
+        },
+        "P2": {
+          "libraryTop": ["Island", "Scenario Salve"]
+        },
+        "P3": {
+          "libraryTop": ["Scenario Ogre", "Scenario Ogre", "Island", "Island"]
+        },
+        "P4": {
+          "libraryTop": ["Island", "Island", "Island", "Island"]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/^Cast Ensnared by the Mara/"
+        },
+        {
+          "player": "P2",
+          "choose": "/^Exile cards until/"
+        },
+        {
+          "player": "P1",
+          "choose": "/^Cast Scenario Salve/"
+        },
+        {
+          "player": "P3",
+          "choose": "/^Exile your top/"
+        },
+        {
+          "player": "P4",
+          "choose": "/^Exile your top/"
+        }
+      ],
+      "expect": [
+        {
+          "life": {
+            "player": "P1",
+            "equals": 43
+          }
+        },
+        {
+          "life": {
+            "player": "P3",
+            "equals": 34
+          }
+        },
+        {
+          "life": {
+            "player": "P4",
+            "equals": 40
+          }
+        }
+      ]
+    }
+  ]
+}

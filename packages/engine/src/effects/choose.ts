@@ -7,7 +7,7 @@
  */
 
 import type { GameGen } from '../decisions';
-import { cardOption, plainOption } from '../present';
+import { cardOption, describePick, plainOption } from '../present';
 import { canBeSacrificed } from '../state/queries';
 import type { EngineCardObject, EnginePermanent, GameContext } from '../state/types';
 
@@ -21,7 +21,7 @@ export interface ChooseCardSpec<
   type: string;
   /** Player-facing verb: "Discard", "Return to hand", "Keep on top". */
   verb: string;
-  /** Per-card description; defaults to `"${verb} ${card.name}"`. */
+  /** Per-card description; defaults to `describePick(verb, card.name)`. */
   describe?: (card: T) => string;
   /** When present, adds a "none of these" option and the generator may return `null`. */
   decline?: { type: string; description: string; verb: string };
@@ -49,7 +49,7 @@ export function* chooseCard<T extends EngineCardObject | EnginePermanent>(
     cardOption(ctx, card, {
       viewerId: spec.player,
       type: spec.type,
-      description: spec.describe?.(card) ?? `${spec.verb} ${card.name}`,
+      description: spec.describe?.(card) ?? describePick(spec.verb, card.name),
       verb: spec.verb,
       role: 'select',
     }),

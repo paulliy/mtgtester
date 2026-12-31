@@ -11,6 +11,7 @@ import { createGame } from '../src/state/game';
 import type { EnginePermanent, GameContext } from '../src/state/types';
 import { resolveTopOfStack } from '../src/stack/stack';
 import { conjure, copies, forest, gameConfig, oracle, pump, spawn } from './fixtures';
+import { script } from './script';
 
 const fixture = JSON.parse(
   readFileSync(new URL('./fixtures/coverage-pr09-oracle.json', import.meta.url), 'utf8'),
@@ -136,13 +137,7 @@ describe("New Generation's Technique Sneak cast", () => {
         index: 0,
         targets: new Map(),
       }),
-      (decision) => {
-        const choice = decision.options.findIndex(
-          (candidate) => candidate.description === 'Return to hand Stolen Bear',
-        );
-        if (choice < 0) throw new Error('Sneak offered no choice for the unblocked attacker');
-        return { index: choice, targets: new Map() };
-      },
+      script([{ prompt: /./, choose: 'Return Stolen Bear to hand' }]),
     );
     expect(ctx.state.battlefield.some((permanent) => permanent.id === attacker.id)).toBe(false);
     expect(ctx.state.battlefield.some((permanent) => permanent.id === otherAttacker.id)).toBe(true);

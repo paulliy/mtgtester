@@ -6352,6 +6352,7 @@ export function queueCastTriggers(ctx: GameContext, spell: EngineStackObject): v
   const manaValue = spellManaValue(def, spell.announcedX);
   const castThisTurn = (caster.spellsCastThisTurnRecords ??= []);
   const castFromZone = spell.card?.castFromZone;
+  (caster.spellsCastThisGame ??= {})[def.name] = (caster.spellsCastThisGame[def.name] ?? 0) + 1;
   castThisTurn.push({
     objectId: spell.sourceId,
     candidate,
@@ -6796,7 +6797,7 @@ export function queueKeywordCastTriggers(ctx: GameContext, spell: EngineStackObj
             spell: castSpellSnapshot(ctx, spell, def),
           },
         ],
-        description: `${spell.description}: Replicate ${replicated}`,
+        description: `Replicate ${replicated}`,
       },
     });
   }
@@ -6823,7 +6824,7 @@ export function queueKeywordCastTriggers(ctx: GameContext, spell: EngineStackObj
               spell: castSpellSnapshot(ctx, spell, def),
             },
           ],
-          description: `${spell.description}: Storm (${Math.max(0, before)})`,
+          description: `Storm (${Math.max(0, before)})`,
         },
       });
   }
@@ -6837,7 +6838,7 @@ export function queueKeywordCastTriggers(ctx: GameContext, spell: EngineStackObj
         kind: 'triggered',
         targets: [],
         effects: [effect],
-        description: `${spell.description}: ${name}`,
+        description: name,
       },
     });
   };
@@ -6883,7 +6884,7 @@ export function queueKeywordCastTriggers(ctx: GameContext, spell: EngineStackObj
         kind: 'triggered',
         targets: [],
         effects: [{ op: 'cascade' }],
-        description: spell.description + ': Cascade',
+        description: 'Cascade',
       },
       scope: { spellManaValue: manaValue },
     });

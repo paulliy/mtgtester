@@ -1619,7 +1619,8 @@ describe('Invisible Woman', () => {
     return { prompts, offered, blockable };
   }
 
-  const payPrompts = (prompts: string[]) => prompts.filter((prompt) => /Pay it\?/.test(prompt));
+  const payPrompts = (prompts: string[]) =>
+    prompts.filter((prompt) => /: pay \{.*\}\?$/.test(prompt));
   const targetPrompts = (prompts: string[]) =>
     prompts.filter((prompt) => /choose targets/i.test(prompt));
 
@@ -1737,7 +1738,7 @@ describe('Invisible Woman', () => {
     const target = others[0]!;
     const run = combat(ctx, [target], true, target.id, [wall]);
     // The payment is asked before the target; every creature is on offer, whoever controls it.
-    expect(run.prompts.findIndex((prompt) => /Pay it\?/.test(prompt))).toBeLessThan(
+    expect(run.prompts.findIndex((prompt) => /: pay \{.*\}\?$/.test(prompt))).toBeLessThan(
       run.prompts.findIndex((prompt) => /choose targets/i.test(prompt)),
     );
     expect(targetPrompts(run.prompts)).toHaveLength(1);

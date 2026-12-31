@@ -479,20 +479,51 @@ function finishLibrary(draft: Draft): void {
     });
 }
 
+/** What an effect on "any number of" or "up to N" targets does to the one target a draft picks. */
+const ONE_TARGET: Partial<Record<Effect['op'], string>> = {
+  destroyEachChosen: 'destroy',
+  exileEachChosen: 'exile',
+  tapEachChosen: 'tapTarget',
+  untapEachChosen: 'untapTarget',
+  reanimateEachChosen: 'graveyardToBattlefield',
+  putCountersEachChosen: 'putCounters',
+  grantKeywordEachChosenUntilEot: 'grantKeywordUntilEot',
+};
+
+function asOneTarget(effect: Effect): Effect {
+  const op = ONE_TARGET[effect.op];
+  // A rider ("those permanents are 4/4 creatures") is not drafted.
+  const { targetSlot, ...rest } = effect as Effect & { targetSlot: number };
+  if (
+    op === undefined ||
+    Object.keys(rest).some((key) => !['op', 'counter', 'count', 'keyword'].includes(key))
+  )
+    return effect;
+  return { ...rest, op, target: targetSlot } as Effect;
+}
+
 /**
  * Adds one effect to the draft: what to arrange and what to expect. Returns null when the
  * effect is one the generator does not draft, with the reason.
  */
 function addEffect(
   draft: Draft,
-  effect: Effect,
+  given: Effect,
   ability: Ability,
   sourceName: string,
 ): string | null {
+  const effect = asOneTarget(given);
   const targetSlot = (ref: unknown): { slot: number; spec: TargetSpec } | null =>
     typeof ref === 'number' && ability.targets[ref] !== undefined
       ? { slot: ref, spec: ability.targets[ref]! }
       : null;
+  // "Up to one target Zombie you control": the drafted creature has no such type to choose it by.
+  if (
+    effect !== given &&
+    (effect.op === 'putCounters' || effect.op === 'grantKeywordUntilEot') &&
+    (targetSlot(effect.target)?.spec as { filter?: Selector } | undefined)?.filter !== undefined
+  )
+    return `the ${given.op} effect on a restricted target`;
   const amountOf = (value: Value | number | undefined): number | null => {
     // "For each creature destroyed this way": the arranged permanents an earlier `destroyEach`
     // destroyed, all P2's and nontoken; a count of none would show nothing, so it is refused.
@@ -2483,8 +2514,15 @@ function knownBranch(condition: Condition): boolean | null {
       const { selector } = condition;
       if (selector.kind === 'combatRole') return false;
       if (selector.kind === 'type') return selector.value === 'Creature';
+      if (selector.kind === 'subtype') return false;
       return selector.kind === 'controller' ? selector.who !== 'you' : null;
     }
+    case 'not': {
+      const holds = knownBranch(condition.of);
+      return holds === null ? null : !holds;
+    }
+    case 'targetSpellControllerPoisoned':
+      return false;
     case 'allOf': {
       const parts = condition.of.map(knownBranch);
       return parts.includes(false) ? false : parts.includes(null) ? null : true;
@@ -2519,7 +2557,11 @@ function knownBranch(condition: Condition): boolean | null {
       return ['anyOf', 'subtype', 'type'].includes(condition.selector.kind) ? false : null;
     case 'countPermanents':
       if (condition.scope !== 'you' || condition.cmp !== '>=') return null;
-      return condition.n >= 3 || (condition.n >= 1 && condition.selector.kind === 'subtype')
+      return condition.n >= 3 ||
+        (condition.n >= 1 &&
+          (condition.selector.kind === 'subtype' ||
+            (condition.selector.kind === 'type' &&
+              ['Artifact', 'Enchantment'].includes(condition.selector.value))))
         ? false
         : null;
     case 'compareValues': {
