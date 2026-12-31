@@ -581,6 +581,9 @@ function foldGameState(ctx: GameContext, includeGameState: boolean): void {
       feed(player.graveyard.length);
       feed(player.spellsCastThisTurn);
       feed(player.noncreatureSpellsCastThisTurn);
+      // Apart from the count: a cast raises that first and records the spell after reading the
+      // board, so a pass from between the two had not seen the spell (Leapfrog's flying).
+      feed(player.spellsCastThisTurnRecords?.length ?? 0);
       feed(player.cardsDrawnThisTurn);
       feed(player.cardsDrawnThisDrawStep);
       // "As long as an opponent has three or more poison counters" (Apostle of Invasion). The
