@@ -16,7 +16,6 @@ import {
   ofType,
   withKeyword,
   YOURS,
-  type Selector,
 } from '../selector';
 import { counterSpellTarget } from '../target-builders';
 import { constant } from '../value';

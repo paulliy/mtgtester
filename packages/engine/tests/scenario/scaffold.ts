@@ -555,9 +555,13 @@ function addEffect(
       );
       return null;
     }
+    case 'counterUnlessControllerPays':
     case 'counter': {
-      // P1 counters a free creature spell of its own.
-      const { op: _op, target, exileIfCountered, counteredTo, ...riders } = e;
+      // P1 counters a free creature spell of its own. Its lands pay for the counterspell exactly,
+      // so nothing is left for "unless its controller pays".
+      const { op, target, exileIfCountered, counteredTo, ...rest } = e;
+      const { cost: _cost, ...unpaid } = rest;
+      const riders = op === 'counter' ? rest : unpaid;
       if (Object.values(riders).some((rider) => rider !== undefined))
         return 'a counter effect with a rider';
       if (targetSlot(target)?.spec.kind !== 'spell') return 'a counter without a spell target';
@@ -1161,6 +1165,20 @@ function addEffect(
         draft.expect.push({ keywords: { card: name, has: [keyword], player: owner } });
         draft.outcome.push(`the target ${name} gains ${keywordText(keyword)}`);
       }
+      return null;
+    }
+    case 'graveyardToLibraryEachChosen': {
+      // One card waits in P1's graveyard and is the only one chosen ("up to three target cards").
+      const target = targetSlot(e['targetSlot']);
+      if (target?.spec.kind !== 'cardInGraveyard') return `the ${effect.op} effect`;
+      const spec = graveyardCard(target.spec.filter);
+      if (spec === null) return 'a graveyard card the generator does not make';
+      if (draft.support.has(spec.name)) return 'two returned graveyard cards';
+      draft.support.set(spec.name, spec);
+      (draft.seats.P1.graveyard ??= []).push(spec.name);
+      draft.slotChoice.set(target.slot, spec.name);
+      draft.expect.push({ zone: { player: 'P1', zone: 'graveyard', lacks: [spec.name] } });
+      draft.outcome.push(`${spec.name} leaves P1's graveyard for the library`);
       return null;
     }
     case 'graveyardToHandEachChosen':

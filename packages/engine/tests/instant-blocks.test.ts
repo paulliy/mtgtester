@@ -137,18 +137,11 @@ const refused = (card: string, spec: Play) =>
 const stats = (card: string, power: number, toughness: number) => ({
   stats: { card, power, toughness },
 });
-const on = (card: string, host: string, player: 'P1' | 'P2' = 'P1') => ({
-  card,
-  attachedTo: { player, card: host },
-});
 const counters = (card: string, counter: string, equals: number) => ({
   counters: { card, counter, equals },
 });
 const board = (battlefield: unknown[], hand: string[] = [], rest = {}) =>
   ({ P1: { battlefield, hand, ...rest } }) as Play['seats'];
-const nextTurn = {
-  continue: { throughCombat: true, toPostcombatMain: true, toEndStep: true, throughNextTurn: true },
-} as const;
 
 /** Each of these creatures attacks P2. */
 const attack = (count: number) => p1('Declare attackers', many('P2', count));
@@ -674,7 +667,7 @@ describe('instructions that lean on each other', () => {
     ] as const)
       play(mastery, {
         seats,
-        script,
+        script: [...script],
         expect: [
           inZone('P2', 'exile', { has: ['Lab Titan'] }),
           { event: { type: 'draw', payload: 'P2', count } },
