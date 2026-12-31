@@ -647,6 +647,12 @@ export function withinGroupLimits(
     return candidates.filter((id) => haveDifferentControllers(ctx, [...picked, id]));
   if (spec.differentNames === true)
     return candidates.filter((id) => haveDifferentNames(ctx, [...picked, id]));
+  if (spec.differentManaValues === true) {
+    const taken = new Set(picked.map((id) => targetManaValue(ctx, id)));
+    return candidates.filter((id) => !taken.has(targetManaValue(ctx, id)));
+  }
+  if (spec.sharePermanentType === true)
+    return candidates.filter((id) => shareAPermanentType(ctx, [...picked, id]));
   if (spec.equalToughness === true)
     return candidates.filter((id) => haveEqualToughness(ctx, [...picked, id]));
   if (spec.totalPowerAtMost !== undefined) {
@@ -677,6 +683,10 @@ export function completingGroup(
     const controllers = new Set(candidates.map((id) => controllerOfPermanent(ctx, id)));
     return picked.length + controllers.size >= minimum ? [...candidates] : [];
   }
+  if (spec.sharePermanentType === true && picked.length === 0 && minimum > 1)
+    return candidates.filter((id) =>
+      candidates.some((other) => other !== id && shareAPermanentType(ctx, [id, other])),
+    );
   if (spec.shareCreatureType !== true || minimum <= 1) return [...candidates];
   const typesOf = new Map(
     [...picked, ...candidates].map((id) => [id, new Set(creatureTypesOf(ctx, id))]),
@@ -709,6 +719,27 @@ export function haveDifferentControllers(ctx: GameContext, ids: readonly ObjectI
 }
 
 /** "With different names": no name is shared, and a nameless card shares none (CR 201.2b). */
+const PERMANENT_TYPES: ReadonlySet<string> = new Set([
+  'Artifact',
+  'Battle',
+  'Creature',
+  'Enchantment',
+  'Land',
+  'Planeswalker',
+]);
+
+/** Whether some permanent type (CR 110.4) is on all of these permanents. */
+export function shareAPermanentType(ctx: GameContext, ids: readonly ObjectId[]): boolean {
+  const [first, ...rest] = ids.map((id) => {
+    const perm = ctx.state.battlefield.find((candidate) => candidate.id === id);
+    return perm === undefined
+      ? []
+      : computeCharacteristics(ctx, perm).types.filter((type) => PERMANENT_TYPES.has(type));
+  });
+  return first === undefined || first.some((type) => rest.every((types) => types.includes(type)));
+}
+
+/** Whether these cards or permanents all have different names; one with no name shares none. */
 export function haveDifferentNames(ctx: GameContext, ids: readonly ObjectId[]): boolean {
   const names = ids.flatMap((id) => {
     const name =

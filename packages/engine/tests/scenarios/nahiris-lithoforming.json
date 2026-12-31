@@ -1,0 +1,68 @@
+{
+  "schemaVersion": 1,
+  "card": "Nahiri's Lithoforming",
+  "supportCards": [],
+  "scenarios": [
+    {
+      "id": "nahiris-lithoforming-two-lands",
+      "title": "Nahiri's Lithoforming: two lands for two cards",
+      "clauses": [1],
+      "instructions": [
+        "Cast Nahiri's Lithoforming with X = 2, sacrifice two Mountains, then play Island and Swamp."
+      ],
+      "expectedOutcome": "P1 draws the two lands and plays both tapped.",
+      "seats": {
+        "P1": {
+          "libraryTop": ["Island", "Swamp"],
+          "hand": ["Nahiri's Lithoforming"],
+          "battlefield": ["Mountain", "Mountain", "Mountain", "Mountain"]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/^Cast Nahiri's Lithoforming.*X=2/"
+        },
+        {
+          "player": "P1",
+          "choose": "/Mountain/"
+        },
+        {
+          "player": "P1",
+          "choose": "/Mountain/"
+        },
+        {
+          "player": "P1",
+          "choose": "Play Island"
+        },
+        {
+          "player": "P1",
+          "choose": "Play Swamp"
+        }
+      ],
+      "expect": [
+        {
+          "tapped": {
+            "card": "Island",
+            "player": "P1",
+            "equals": true
+          }
+        },
+        {
+          "tapped": {
+            "card": "Swamp",
+            "player": "P1",
+            "equals": true
+          }
+        },
+        {
+          "zone": {
+            "player": "P1",
+            "zone": "graveyard",
+            "has": ["Mountain", "Mountain"]
+          }
+        }
+      ]
+    }
+  ]
+}

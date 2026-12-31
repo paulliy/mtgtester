@@ -1,0 +1,72 @@
+{
+  "schemaVersion": 1,
+  "card": "Shadow of the Enemy",
+  "supportCards": [
+    {
+      "name": "Scenario Bear",
+      "typeLine": "Creature — Bear",
+      "manaCost": "{1}",
+      "power": "2",
+      "toughness": "2"
+    },
+    {
+      "name": "Scenario Salve",
+      "typeLine": "Sorcery",
+      "manaCost": "{1}",
+      "oracleText": "You gain 3 life."
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "shadow-of-the-enemy-their-creatures",
+      "title": "Shadow of the Enemy: creature cards with any mana",
+      "clauses": [1],
+      "instructions": ["Exile P2's creature cards and cast Scenario Bear."],
+      "expectedOutcome": "Scenario Bear enters under P1's control and Scenario Salve stays in P2's graveyard.",
+      "seats": {
+        "P1": {
+          "battlefield": [
+            "Mountain",
+            "Mountain",
+            "Mountain",
+            "Swamp",
+            "Swamp",
+            "Swamp",
+            "Mountain"
+          ],
+          "hand": ["Shadow of the Enemy"]
+        },
+        "P2": {
+          "graveyard": ["Scenario Bear", "Scenario Salve"]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/^Cast Shadow of the Enemy/",
+          "targets": ["P2"]
+        },
+        {
+          "player": "P1",
+          "choose": "/^Cast Scenario Bear/"
+        }
+      ],
+      "expect": [
+        {
+          "zone": {
+            "player": "P1",
+            "zone": "battlefield",
+            "has": ["Scenario Bear"]
+          }
+        },
+        {
+          "zone": {
+            "player": "P2",
+            "zone": "graveyard",
+            "has": ["Scenario Salve"]
+          }
+        }
+      ]
+    }
+  ]
+}

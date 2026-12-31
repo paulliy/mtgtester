@@ -1,0 +1,55 @@
+{
+  "schemaVersion": 1,
+  "card": "Make Your Own Luck",
+  "supportCards": [
+    {
+      "name": "Scenario Ogre",
+      "typeLine": "Creature — Ogre",
+      "manaCost": "{3}",
+      "power": "4",
+      "toughness": "4"
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "make-your-own-luck-plots-one",
+      "title": "Make Your Own Luck: one card plotted",
+      "clauses": [1],
+      "instructions": ["Look at three cards and plot Scenario Ogre."],
+      "expectedOutcome": "Scenario Ogre is exiled plotted and the lands go to P1's hand.",
+      "seats": {
+        "P1": {
+          "libraryTop": ["Island", "Scenario Ogre", "Swamp"],
+          "hand": ["Make Your Own Luck"],
+          "battlefield": ["Mountain", "Mountain", "Mountain", "Forest", "Island"]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/^Cast Make Your Own Luck/"
+        },
+        {
+          "player": "P1",
+          "choose": "/Scenario Ogre/"
+        }
+      ],
+      "expect": [
+        {
+          "zone": {
+            "player": "P1",
+            "zone": "exile",
+            "has": ["Scenario Ogre"]
+          }
+        },
+        {
+          "zone": {
+            "player": "P1",
+            "zone": "hand",
+            "has": ["Island", "Swamp"]
+          }
+        }
+      ]
+    }
+  ]
+}

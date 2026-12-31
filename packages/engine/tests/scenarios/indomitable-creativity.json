@@ -1,0 +1,57 @@
+{
+  "schemaVersion": 1,
+  "card": "Indomitable Creativity",
+  "supportCards": [
+    {
+      "name": "Scenario Gem",
+      "typeLine": "Artifact",
+      "manaCost": "{1}",
+      "oracleText": "{T}: Add {C}."
+    },
+    {
+      "name": "Scenario Mammoth",
+      "typeLine": "Creature — Elephant",
+      "manaCost": "{5}",
+      "power": "5",
+      "toughness": "5"
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "indomitable-creativity-one-for-another",
+      "title": "Indomitable Creativity: an artifact becomes a creature",
+      "clauses": [1],
+      "instructions": ["Cast Indomitable Creativity with X = 1 on your Scenario Gem."],
+      "expectedOutcome": "P1 reveals cards until Scenario Mammoth, which enters.",
+      "seats": {
+        "P1": {
+          "battlefield": ["Mountain", "Mountain", "Mountain", "Mountain", "Scenario Gem"],
+          "libraryTop": ["Island", "Scenario Mammoth"],
+          "hand": ["Indomitable Creativity"]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/^Cast Indomitable Creativity.*X=1/"
+        }
+      ],
+      "expect": [
+        {
+          "zone": {
+            "player": "P1",
+            "zone": "graveyard",
+            "has": ["Scenario Gem"]
+          }
+        },
+        {
+          "zone": {
+            "player": "P1",
+            "zone": "battlefield",
+            "has": ["Scenario Mammoth"]
+          }
+        }
+      ]
+    }
+  ]
+}

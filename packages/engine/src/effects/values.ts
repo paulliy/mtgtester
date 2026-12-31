@@ -152,6 +152,13 @@ export function evaluateValueIn(ctx: GameContext, value: Value, scope: ValueScop
     case 'negate':
       return -evaluateValueIn(ctx, value.of, scope);
     case 'ifCondition':
+      // "If X is 6 or more" of a spell still being announced: its X is only in this scope.
+      if (
+        value.condition.kind === 'announcedXAtLeast' &&
+        scope.x !== undefined &&
+        !ctx.state.battlefield.some((perm) => perm.cardId === scope.sourceCardId)
+      )
+        return scope.x >= value.condition.n ? evaluateValueIn(ctx, value.of, scope) : 0;
       return evaluateCondition(ctx, value.condition, {
         cardId: scope.sourceCardId ?? '',
         controllerId: scope.controllerId,

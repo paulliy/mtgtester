@@ -1,0 +1,74 @@
+{
+  "schemaVersion": 1,
+  "card": "Open into Wonder",
+  "supportCards": [
+    {
+      "name": "Scenario Bear",
+      "typeLine": "Creature — Bear",
+      "manaCost": "{1}",
+      "power": "2",
+      "toughness": "2"
+    },
+    {
+      "name": "Scenario Ogre",
+      "typeLine": "Creature — Ogre",
+      "manaCost": "{3}",
+      "power": "4",
+      "toughness": "4"
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "open-into-wonder-past-the-wall",
+      "title": "Open into Wonder: past a blocker",
+      "clauses": [1],
+      "instructions": [
+        "Cast Open into Wonder with X = 1 on Scenario Bear and attack P2, who controls Scenario Ogre."
+      ],
+      "expectedOutcome": "P2 loses 2 life and P1 draws a card.",
+      "continue": {
+        "throughCombat": true
+      },
+      "seats": {
+        "P1": {
+          "battlefield": ["Mountain", "Island", "Island", "Scenario Bear"],
+          "libraryTop": ["Island"],
+          "hand": ["Open into Wonder"]
+        },
+        "P2": {
+          "battlefield": ["Scenario Ogre"]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/^Cast Open into Wonder.*X=1/"
+        },
+        {
+          "player": "P1",
+          "choose": "/^Target.*Scenario Bear/"
+        },
+        {
+          "player": "P1",
+          "choose": "Declare attackers",
+          "targets": ["P2"]
+        }
+      ],
+      "expect": [
+        {
+          "life": {
+            "player": "P2",
+            "equals": 38
+          }
+        },
+        {
+          "zone": {
+            "player": "P1",
+            "zone": "hand",
+            "has": ["Island"]
+          }
+        }
+      ]
+    }
+  ]
+}

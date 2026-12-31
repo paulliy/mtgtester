@@ -189,7 +189,7 @@ describe('Card Test Lab viewer-evidence gate', () => {
     expect(labSpec).not.toContain('routeWebSocket');
     expect(labSpec).not.toContain('page.route(');
     expect(labSpec).toContain("trace: 'on'");
-    // It builds every registered scenario, so it takes as long as the check before it.
+    // It builds every scenario too.
   }, 30_000);
 
   it('keeps passing-run traces as retained evidence', () => {

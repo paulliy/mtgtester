@@ -6368,6 +6368,7 @@ export function queueCastTriggers(ctx: GameContext, spell: EngineStackObject): v
   const manaValue = spellManaValue(def, spell.announcedX);
   const castThisTurn = (caster.spellsCastThisTurnRecords ??= []);
   const castFromZone = spell.card?.castFromZone;
+  (caster.spellsCastThisGame ??= {})[def.name] = (caster.spellsCastThisGame[def.name] ?? 0) + 1;
   castThisTurn.push({
     objectId: spell.sourceId,
     candidate,

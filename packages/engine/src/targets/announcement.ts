@@ -58,6 +58,8 @@ export function countTargetsCanComplete(
         spec.totalPowerAtMost !== undefined ||
         spec.differentNames === true ||
         spec.equalToughness === true ||
+        spec.differentManaValues === true ||
+        spec.sharePermanentType === true ||
         spec.differentControllers === true) &&
       picked.some(
         (id, offset) => !withinGroupLimits(ctx, spec, picked.slice(0, offset), [id]).includes(id),

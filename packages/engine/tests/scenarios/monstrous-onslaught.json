@@ -1,0 +1,85 @@
+{
+  "schemaVersion": 1,
+  "card": "Monstrous Onslaught",
+  "supportCards": [
+    {
+      "name": "Scenario Mammoth",
+      "typeLine": "Creature — Elephant",
+      "manaCost": "{5}",
+      "power": "5",
+      "toughness": "5"
+    },
+    {
+      "name": "Scenario Bear",
+      "typeLine": "Creature — Bear",
+      "manaCost": "{1}",
+      "power": "2",
+      "toughness": "2"
+    },
+    {
+      "name": "Scenario Brute",
+      "typeLine": "Creature — Ogre",
+      "manaCost": "{2}{R}",
+      "power": "3",
+      "toughness": "3"
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "monstrous-onslaught-five-damage",
+      "title": "Monstrous Onslaught: 5 damage split in two",
+      "clauses": [1],
+      "instructions": [
+        "With Scenario Mammoth, power 5, deal 2 damage to P2's Scenario Bear and 3 to Scenario Brute."
+      ],
+      "expectedOutcome": "Both die.",
+      "seats": {
+        "P1": {
+          "battlefield": [
+            "Mountain",
+            "Mountain",
+            "Mountain",
+            "Forest",
+            "Forest",
+            "Scenario Mammoth"
+          ],
+          "hand": ["Monstrous Onslaught"]
+        },
+        "P2": {
+          "battlefield": ["Scenario Bear", "Scenario Brute"]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/^Cast Monstrous Onslaught/"
+        },
+        {
+          "player": "P1",
+          "choose": "/^Target.*Scenario Bear/"
+        },
+        {
+          "player": "P1",
+          "choose": "/^Target.*Scenario Brute/"
+        },
+        {
+          "player": "P1",
+          "choose": "Choose no more targets"
+        },
+        {
+          "player": "P1",
+          "choose": "/2/"
+        }
+      ],
+      "expect": [
+        {
+          "zone": {
+            "player": "P2",
+            "zone": "graveyard",
+            "has": ["Scenario Bear", "Scenario Brute"]
+          }
+        }
+      ]
+    }
+  ]
+}

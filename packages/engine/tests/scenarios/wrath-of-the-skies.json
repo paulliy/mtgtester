@@ -1,0 +1,76 @@
+{
+  "schemaVersion": 1,
+  "card": "Wrath of the Skies",
+  "supportCards": [
+    {
+      "name": "Scenario Bear",
+      "typeLine": "Creature — Bear",
+      "manaCost": "{1}",
+      "power": "2",
+      "toughness": "2"
+    },
+    {
+      "name": "Scenario Ogre",
+      "typeLine": "Creature — Ogre",
+      "manaCost": "{3}",
+      "power": "4",
+      "toughness": "4"
+    },
+    {
+      "name": "Scenario Gem",
+      "typeLine": "Artifact",
+      "manaCost": "{1}",
+      "oracleText": "{T}: Add {C}."
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "wrath-of-the-skies-up-to-one",
+      "title": "Wrath of the Skies: mana value 1 or less",
+      "clauses": [1],
+      "instructions": ["Cast Wrath of the Skies with X = 2 and pay 1 energy."],
+      "expectedOutcome": "Scenario Bear and Scenario Gem are destroyed, and Scenario Ogre stays.",
+      "seats": {
+        "P1": {
+          "hand": ["Wrath of the Skies"],
+          "battlefield": ["Mountain", "Mountain", "Plains", "Plains"]
+        },
+        "P2": {
+          "battlefield": ["Scenario Bear", "Scenario Ogre", "Scenario Gem"]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/^Cast Wrath of the Skies.*X=2/"
+        },
+        {
+          "player": "P1",
+          "choose": "/^Pay 1 energy/"
+        }
+      ],
+      "expect": [
+        {
+          "zone": {
+            "player": "P2",
+            "zone": "graveyard",
+            "has": ["Scenario Bear", "Scenario Gem"]
+          }
+        },
+        {
+          "zone": {
+            "player": "P2",
+            "zone": "battlefield",
+            "has": ["Scenario Ogre"]
+          }
+        },
+        {
+          "energy": {
+            "player": "P1",
+            "equals": 1
+          }
+        }
+      ]
+    }
+  ]
+}

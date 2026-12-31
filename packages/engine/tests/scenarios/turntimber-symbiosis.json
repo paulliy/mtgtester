@@ -1,0 +1,72 @@
+{
+  "schemaVersion": 1,
+  "card": "Turntimber Symbiosis // Turntimber, Serpentine Wood",
+  "supportCards": [
+    {
+      "name": "Scenario Bear",
+      "typeLine": "Creature — Bear",
+      "manaCost": "{1}",
+      "power": "2",
+      "toughness": "2"
+    },
+    {
+      "name": "Scenario Mammoth",
+      "typeLine": "Creature — Elephant",
+      "manaCost": "{5}",
+      "power": "5",
+      "toughness": "5"
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "turntimber-symbiosis-three-counters",
+      "title": "Turntimber Symbiosis // Turntimber, Serpentine Wood: a small creature grows",
+      "clauses": [1],
+      "instructions": ["Look at seven cards and choose Scenario Bear, mana value 1."],
+      "expectedOutcome": "Scenario Bear enters as a 5/5.",
+      "seats": {
+        "P1": {
+          "libraryTop": [
+            "Scenario Bear",
+            "Scenario Mammoth",
+            "Island",
+            "Island",
+            "Island",
+            "Island",
+            "Island"
+          ],
+          "hand": ["Turntimber Symbiosis // Turntimber, Serpentine Wood"],
+          "battlefield": [
+            "Mountain",
+            "Mountain",
+            "Mountain",
+            "Mountain",
+            "Forest",
+            "Forest",
+            "Forest"
+          ]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/^Cast Turntimber Symbiosis/"
+        },
+        {
+          "player": "P1",
+          "choose": "/Scenario Bear/"
+        }
+      ],
+      "expect": [
+        {
+          "stats": {
+            "card": "Scenario Bear",
+            "power": 5,
+            "toughness": 5,
+            "player": "P1"
+          }
+        }
+      ]
+    }
+  ]
+}
