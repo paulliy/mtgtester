@@ -1,0 +1,55 @@
+{
+  "schemaVersion": 1,
+  "card": "Commander's Insight",
+  "supportCards": [
+    {
+      "name": "Scenario Chief",
+      "typeLine": "Legendary Creature — Bear",
+      "manaCost": "{2}",
+      "oracleText": "",
+      "power": "3",
+      "toughness": "3"
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "commanders-insight-remembers-the-chief",
+      "title": "Commander’s Insight: a card for the chief",
+      "clauses": [1],
+      "instructions": [
+        "Cast Scenario Chief from the command zone.",
+        "Cast Commander’s Insight with X = 1 on yourself."
+      ],
+      "expectedOutcome": "You drew two cards.",
+      "commanders": {
+        "P1": ["Scenario Chief"]
+      },
+      "seats": {
+        "P1": {
+          "hand": ["Commander's Insight"],
+          "battlefield": ["Island", "Island", "Island", "Island", "Swamp", "Swamp"]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/^Cast Scenario Chief/"
+        },
+        {
+          "player": "P1",
+          "choose": "/^Cast Commander's Insight.*X ?= ?1/",
+          "targets": ["P1"]
+        }
+      ],
+      "expect": [
+        {
+          "event": {
+            "type": "draw",
+            "payload": "P1",
+            "count": 2
+          }
+        }
+      ]
+    }
+  ]
+}

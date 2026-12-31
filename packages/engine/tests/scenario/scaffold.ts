@@ -660,6 +660,27 @@ function addEffect(
       }
       return null;
     }
+    case 'unlessPays': {
+      // Nobody has mana to spare: P1's lands pay for the card exactly and P2 has none, so the
+      // penalty always comes.
+      const { op: _op, payer, target, cost, aid: _aid, then, ...riders } = e;
+      if (Object.values(riders).some((rider) => rider !== undefined))
+        return 'an unless-pays effect with a rider';
+      if (payer !== 'controller' && payer !== 'targetController')
+        return 'an unless-pays effect for another payer';
+      if (payer === 'targetController' && targetSlot(target as number) === null)
+        return 'an unless-pays effect without its target';
+      const price = cost as ParsedManaCost | undefined;
+      if (price === undefined || price.generic < 1) return 'an unless-pays effect without mana';
+      draft.outcome.push(
+        `${payer === 'controller' ? 'P1' : "the target's controller"} can't pay the mana`,
+      );
+      for (const one of then as Effect[]) {
+        const reason = addEffect(draft, one, ability, sourceName);
+        if (reason !== null) return reason;
+      }
+      return null;
+    }
     case 'doubleLifeTotal': {
       // The target player (P1 unless the slot picked another) at the starting 40 goes to 80; an
       // earlier life change would make the doubled amount depend on the order, so it is left out.
@@ -1005,7 +1026,7 @@ function addEffect(
       return null;
     }
     case 'grantKeywordEachUntilEot': {
-      if (!placeTeamAlly(draft, e['selector'] as Selector | undefined, ability))
+      if (!placeTeamAlly(draft, e['selector'] as Selector | undefined, ability, true))
         return 'a keyword for a selection';
       const keyword = e['keyword'] as string;
       draft.expect.push({ keywords: { card: ALLY, has: [keyword], player: 'P1' } });
@@ -2058,21 +2079,55 @@ function selectorMatchesOwnCreature(selector: Selector | undefined, card: Oracle
   return leaf(selector);
 }
 
+/** A selector's leaves, with nested conjunctions opened up. */
+function conjuncts(selector: Selector): Selector[] {
+  return selector.kind === 'allOf' ? selector.of.flatMap(conjuncts) : [selector];
+}
+
 /**
  * Put a 1/1 Ally on P1's battlefield for an effect on "(each) creature(s) you control", once per
- * draft. False when the selector says anything else, or when the extra creature would change the
- * attack the ability needs.
+ * draft. The Ally takes the creature type the selector names ("Assassins, Mercenaries, ... you
+ * control" is met by the first) and, where `counted` allows it, the counter it asks for. False when
+ * the selector says anything else, or when the extra creature would change the attack the ability
+ * needs.
  */
-function placeTeamAlly(draft: Draft, selector: Selector | undefined, ability: Ability): boolean {
-  if (selector?.kind !== 'allOf') return false;
-  const leaves = selector.of.filter((leaf) => leaf.kind !== 'other');
-  const yours = leaves.some((leaf) => leaf.kind === 'controller' && leaf.who === 'you');
-  const creatures = leaves.some((leaf) => leaf.kind === 'type' && leaf.value === 'Creature');
-  if (leaves.length !== 2 || !yours || !creatures) return false;
+function placeTeamAlly(
+  draft: Draft,
+  selector: Selector | undefined,
+  ability: Ability,
+  counted = false,
+): boolean {
+  if (selector === undefined) return false;
   if (ability.trigger !== undefined && ability.trigger.when !== 'enters') return false;
-  if (draft.support.has(ALLY)) return draft.seats.P1.battlefield?.includes(ALLY) === true;
-  draft.support.set(ALLY, creatureSpec(ALLY, 1));
-  (draft.seats.P1.battlefield ??= []).push(ALLY);
+  let yours = false;
+  let subtype: string | undefined;
+  let counter: string | undefined;
+  for (const leaf of conjuncts(selector)) {
+    if (leaf.kind === 'other' || (leaf.kind === 'type' && leaf.value === 'Creature')) continue;
+    if (leaf.kind === 'controller' && leaf.who === 'you') yours = true;
+    else if (leaf.kind === 'subtype' && subtype === undefined) subtype = leaf.value;
+    else if (leaf.kind === 'anyOf' && leaf.of[0]?.kind === 'subtype' && subtype === undefined)
+      subtype = leaf.of[0].value;
+    else if (counted && leaf.kind === 'hasAnyCounter') counter ??= 'charge';
+    else if (counted && leaf.kind === 'hasCounter') counter = leaf.counter;
+    else return false;
+  }
+  if (!yours) return false;
+  const typeLine = `Creature — ${subtype ?? 'Bear'}`;
+  const placed = draft.support.get(ALLY);
+  if (placed !== undefined)
+    return (
+      placed.typeLine === typeLine &&
+      draft.seats.P1.battlefield?.some((entry) =>
+        typeof entry === 'string'
+          ? entry === ALLY && counter === undefined
+          : entry.card === ALLY && counter !== undefined && entry.counters?.[counter] === 1,
+      ) === true
+    );
+  draft.support.set(ALLY, { ...creatureSpec(ALLY, 1), typeLine });
+  (draft.seats.P1.battlefield ??= []).push(
+    counter === undefined ? ALLY : { card: ALLY, counters: { [counter]: 1 } },
+  );
   return true;
 }
 
@@ -2394,14 +2449,56 @@ function knownBranch(condition: Condition): boolean | null {
     case 'castFromGraveyard':
     case 'youAttackedThisTurn':
       return false;
+    // The draft casts from hand for the printed cost, before any opponent has cast a spell.
+    case 'castFromElsewhereThanHand':
+    case 'alternativeCostPaid':
+    case 'opponentCastThisTurn':
+      return false;
+    case 'targetWas': {
+      // The action happens in P1's main phase, where nothing attacks or blocks. A drafted card in a
+      // graveyard is a creature unless the target says otherwise, and P1 aims at P2's permanents.
+      const { selector } = condition;
+      if (selector.kind === 'combatRole') return false;
+      if (selector.kind === 'type') return selector.value === 'Creature';
+      return selector.kind === 'controller' ? selector.who !== 'you' : null;
+    }
+    case 'allOf': {
+      const parts = condition.of.map(knownBranch);
+      return parts.includes(false) ? false : parts.includes(null) ? null : true;
+    }
+    case 'anyOf': {
+      const parts = condition.of.map(knownBranch);
+      return parts.includes(true) ? true : parts.includes(null) ? null : false;
+    }
+    // Every seat starts with an empty hand, only P1 has lands, and nothing but the card happens.
+    case 'opponentControlsMore':
+    case 'opponentHasMoreCardsInHand':
+    case 'mayPayMana':
+    case 'targetSpellTargets':
+      return false;
+    case 'turnHistoryCount':
+      return condition.cmp === '>=' && condition.n >= 1 ? false : null;
+    case 'triggerObjectMatches':
+      return condition.selector.kind === 'subtype' ? false : null;
+    case 'castDuringYourMainPhase':
     case 'yourTurn':
       return true;
     case 'countPermanents':
-      return condition.scope === 'you' && condition.cmp === '>=' && condition.n >= 3 ? false : null;
+      if (condition.scope !== 'you' || condition.cmp !== '>=') return null;
+      return condition.n >= 3 || (condition.n >= 1 && condition.selector.kind === 'subtype')
+        ? false
+        : null;
     case 'compareValues': {
       const n = constant(condition.right);
+      if (condition.left.kind === 'countCardsInZone' && condition.left.zone === 'library')
+        return n === 0 && condition.cmp === '<=' ? false : null;
       if (n === null || n < 1 || condition.cmp !== '>=') return null;
       if (condition.left.kind === 'sacrificedLegendary') return false;
+      if (condition.left.kind === 'treasureManaSpent') return false;
+      // The effect before it destroyed or discarded the one drafted card, a creature.
+      if (condition.left.kind === 'destroyedThisWay') return n === 1;
+      if (condition.left.kind === 'discardedThisWay' && condition.left.measure === 'ofType')
+        return condition.left.type === 'Creature' && n === 1;
       return condition.left.kind === 'lifeTotal' && condition.left.scope === 'you'
         ? STARTING_LIFE >= n
         : null;

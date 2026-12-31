@@ -21,12 +21,13 @@ import { counterSpellTarget } from '../target-builders';
 import { constant } from '../value';
 import { emptyCost } from '../../mana/cost';
 
+import { FEAT_BLOCKS } from './instant-feats';
 import { parseAmount } from './words';
 
 /** Pushes a slot and returns its index. */
 type Slot = (spec: TargetSpec) => number;
 
-type Block = (match: RegExpMatchArray, slot: Slot) => Effect[] | null;
+export type Block = (match: RegExpMatchArray, slot: Slot) => Effect[] | null;
 
 const CREATURE = ofType('Creature');
 const DRAW: Effect = { op: 'draw', count: constant(1) };
@@ -316,7 +317,13 @@ const BLOCKS: readonly (readonly [RegExp, Block])[] = [
       });
       return [
         { op: 'exile', target: first },
-        { op: 'exileEachChosen', targetSlot: other },
+        // The condition is about casting, so a copy exiles only the first (CR 707.10).
+        {
+          op: 'conditionalEffect',
+          condition: { kind: 'castDuringYourMainPhase' },
+          then: [{ op: 'exileEachChosen', targetSlot: other }],
+          else: [],
+        },
       ];
     },
   ],
@@ -393,7 +400,8 @@ export function parseInstantBlock(
   targets: TargetSpec[],
   effects: Effect[],
 ): Effect[] | null {
-  const body = text.trim().replace(/\.$/, '');
+  // Dropped reminder text leaves a space before the comma: "{e}{e} , then" (Aether Spike).
+  const body = text.trim().replace(/\.$/, '').replace(/ ,/g, ',');
   // "Corrupted — Counter that spell instead if …" (Bring the Ending) replaces the line before it.
   const corrupted = body.match(
     /^counter that spell instead if its controller has (\w+) or more poison counters$/,
@@ -412,7 +420,7 @@ export function parseInstantBlock(
       },
     ];
   }
-  for (const [pattern, read] of BLOCKS) {
+  for (const [pattern, read] of [...BLOCKS, ...FEAT_BLOCKS]) {
     const match = body.match(pattern);
     if (match === null) continue;
     const slots: TargetSpec[] = [];

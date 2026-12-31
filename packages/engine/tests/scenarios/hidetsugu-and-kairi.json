@@ -1,0 +1,73 @@
+{
+  "schemaVersion": 1,
+  "card": "Hidetsugu and Kairi",
+  "supportCards": [
+    {
+      "name": "Scenario Epic",
+      "typeLine": "Sorcery",
+      "manaCost": "{5}",
+      "oracleText": "You gain 5 life."
+    },
+    {
+      "name": "Scenario Doom",
+      "typeLine": "Instant",
+      "manaCost": "{1}",
+      "oracleText": "Destroy target creature."
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "hidetsugu-and-kairi-one-last-spell",
+      "title": "Hidetsugu and Kairi: life loss and a free spell",
+      "clauses": [3],
+      "instructions": [
+        "Destroy Hidetsugu and Kairi with Scenario Epic, mana value 5, on top. Target P2 and cast Scenario Epic."
+      ],
+      "expectedOutcome": "P2 loses 5 life and P1 gains 5.",
+      "seats": {
+        "P1": {
+          "hand": ["Scenario Doom"],
+          "battlefield": ["Hidetsugu and Kairi", "Mountain"],
+          "libraryTop": ["Scenario Epic"]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/^Cast Scenario Doom/",
+          "targets": ["Hidetsugu and Kairi"]
+        },
+        {
+          "player": "P1",
+          "choose": "/^Targets for/",
+          "targets": ["P2"]
+        },
+        {
+          "player": "P1",
+          "choose": "/Cast Scenario Epic/"
+        }
+      ],
+      "expect": [
+        {
+          "life": {
+            "player": "P1",
+            "equals": 45
+          }
+        },
+        {
+          "life": {
+            "player": "P2",
+            "equals": 35
+          }
+        },
+        {
+          "zone": {
+            "player": "P1",
+            "zone": "graveyard",
+            "has": ["Scenario Epic"]
+          }
+        }
+      ]
+    }
+  ]
+}

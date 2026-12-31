@@ -35,6 +35,7 @@ import { parseSubject, type SlotAllocator } from './subject';
 import type { CountSlotAllocator } from './subject';
 import { readTokenAbility } from './token-abilities';
 import { DEED_BODIES } from './trigger-deeds';
+import { GAMBIT_BODIES } from './trigger-gambits';
 import { FEAT_BODIES } from './trigger-feats';
 import { RITE_BODIES } from './trigger-rites';
 import { parseAmount } from './words';
@@ -318,7 +319,13 @@ export function parseTriggerFormBody(
             .replace(/\bthis (?:creature|artifact|enchantment|vehicle|permanent)\b/g, '~'),
     )
     .join('"');
-  for (const form of [...BODIES, ...RITE_BODIES, ...FEAT_BODIES, ...DEED_BODIES]) {
+  for (const form of [
+    ...BODIES,
+    ...RITE_BODIES,
+    ...FEAT_BODIES,
+    ...DEED_BODIES,
+    ...GAMBIT_BODIES,
+  ]) {
     const targets: TargetSpec[] = [];
     const alloc: SlotAllocator = (kind, filter, controller, scope, extra) => {
       const narrowed = filter === undefined ? {} : { filter };

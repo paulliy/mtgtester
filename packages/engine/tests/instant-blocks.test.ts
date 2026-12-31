@@ -85,6 +85,18 @@ const support = [
   spell('Lab Refusal', 'Instant', '{R}', 'Counter target spell.'),
   spell('Lab Venom', 'Sorcery', '{1}', 'Each player gets three poison counters.'),
   spell('Lab Gift', 'Sorcery', '{1}', 'Target player draws two cards.'),
+  spell(
+    'Lab Echo',
+    'Instant',
+    '{U}',
+    'Copy target instant or sorcery spell you control. You may choose new targets for the copy.',
+  ),
+  spell(
+    'Lab Spear',
+    'Artifact',
+    '{1}',
+    '{1}: Permanents your opponents control lose hexproof and indestructible until end of turn.',
+  ),
   spell('Lab Sage', 'Artifact', '{1}', '{T}: Draw a card.'),
 ];
 
@@ -380,6 +392,19 @@ describe('rules that last a turn', () => {
       script: [p2('/^Cast Lab Bolt/', ['P1']), cast],
       expect: [life('P1', 37)],
     });
+    // Losing hexproof loses "hexproof from black" too (CR 702.11).
+    const spear = p2('/Lab Spear/');
+    const ruin = p2('/^Cast Lab Ruin/', ['Lab Bear']);
+    const armed = {
+      ...mine,
+      P2: { battlefield: ['Lab Spear', 'Swamp', 'Swamp'], hand: ['Lab Ruin'] },
+    };
+    play(veil, {
+      seats: armed,
+      script: [cast, p1('/^Cast Lab Study/'), spear, ruin],
+      expect: [inZone('P1', 'graveyard', { has: ['Lab Bear'] })],
+    });
+    refused(veil, { seats: armed, script: [cast, p1('/^Cast Lab Study/'), ruin] });
   });
 
   it('autumns-veil — Autumn’s Veil: only blue and black spells are stopped, whoever casts them', () => {
@@ -715,6 +740,24 @@ describe('instructions that lean on each other', () => {
       seats: { ...board(many('Plains', 4), [dust]), P2: theirs },
       script: [study, p1('/^Cast Return to Dust/', ['Lab Trinket']), ...aim('Lab Banner')],
       expect: [],
+    });
+    // A copy wasn't cast, so it exiles only its first target (CR 707.10).
+    play(dust, {
+      seats: {
+        ...board([...many('Plains', 4), 'Island'], [dust, 'Lab Echo']),
+        P2: { battlefield: ['Lab Trinket', 'Lab Banner', 'Lab Ration', 'Lab Sage'] },
+      },
+      script: [
+        p1('/^Cast Return to Dust/', ['Lab Trinket']),
+        ...aim('Lab Banner'),
+        p1('/^Cast Lab Echo/', [dust]),
+        p1('/Lab Ration/'),
+        p1('/Lab Sage/'),
+      ],
+      expect: [
+        inZone('P2', 'exile', { has: ['Lab Trinket', 'Lab Banner', 'Lab Ration'] }),
+        inZone('P2', 'battlefield', { has: ['Lab Sage'] }),
+      ],
     });
   });
 

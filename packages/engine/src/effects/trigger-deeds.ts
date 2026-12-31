@@ -96,6 +96,8 @@ export interface DeedTools {
   run: (effects: Effect[]) => GameGen<void>;
   ref: (ref: EffectRef) => string | null;
   source: () => EnginePermanent | undefined;
+  /** The source as it is, or as it last was: what it exiled stays linked to it (CR 607.2a). */
+  linkedSource: () => { exiledWithIds?: string[] } | undefined;
   /** Tokens this resolution has created. */
   created: () => EnginePermanent[];
   /** The token a copy of the event's object, as it last existed, would be; undefined when it can't be copied. */
@@ -772,14 +774,13 @@ export function* resolveTriggerDeed(
         cardMatches(ctx, source, card, effect.filter),
       );
       const picked = cards[ctx.rng.nextInt(Math.max(1, cards.length))];
-      const holder = tools.source();
+      const holder = tools.linkedSource();
       const exiled =
         picked === undefined
           ? []
           : inExile(ctx, [yield* moveObject(ctx, picked, { zone: 'exile' })]);
       if (holder !== undefined)
         holder.exiledWithIds = [...(holder.exiledWithIds ?? []), ...exiled.map((card) => card.id)];
-      // Without the enchantment, only what this ability itself exiled is still known.
       const linked = new Set(holder?.exiledWithIds ?? exiled.map((card) => card.id));
       yield* castExiledCopies(
         ctx,

@@ -1,0 +1,57 @@
+{
+  "schemaVersion": 1,
+  "card": "Curse of Misfortunes",
+  "supportCards": [
+    {
+      "name": "Scenario Curse",
+      "typeLine": "Enchantment — Aura Curse",
+      "manaCost": "{1}",
+      "oracleText": "Enchant player\nWhenever enchanted player gains life, you gain 1 life."
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "curse-of-misfortunes-another-curse",
+      "title": "Curse of Misfortunes: another Curse for the player",
+      "clauses": [2],
+      "instructions": [
+        "Cast Curse of Misfortunes on P2. In your next upkeep, search for Scenario Curse."
+      ],
+      "expectedOutcome": "Scenario Curse enters attached to P2.",
+      "continue": {
+        "throughUpkeeps": 4
+      },
+      "seats": {
+        "P1": {
+          "hand": ["Curse of Misfortunes"],
+          "battlefield": ["Swamp", "Swamp", "Swamp", "Swamp", "Swamp"],
+          "libraryTop": ["Island", "Scenario Curse"]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/^Cast Curse of Misfortunes/",
+          "targets": ["P2"]
+        },
+        {
+          "player": "P1",
+          "choose": "Search"
+        },
+        {
+          "player": "P1",
+          "choose": "/Scenario Curse/"
+        }
+      ],
+      "expect": [
+        {
+          "zone": {
+            "player": "P1",
+            "zone": "battlefield",
+            "has": ["Curse of Misfortunes", "Scenario Curse"]
+          }
+        }
+      ]
+    }
+  ]
+}

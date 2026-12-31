@@ -1,0 +1,60 @@
+{
+  "schemaVersion": 1,
+  "card": "Enchanter's Bane",
+  "supportCards": [
+    {
+      "name": "Scenario Shrine",
+      "typeLine": "Enchantment",
+      "manaCost": "{4}",
+      "oracleText": "Whenever you gain life, draw a card."
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "enchanters-bane-sacrifice-or-burn",
+      "title": "Enchanter's Bane: an enchantment turns on its owner",
+      "clauses": [1],
+      "instructions": ["At your end step, target P2's Scenario Shrine, mana value 4. P2 keeps it."],
+      "expectedOutcome": "Scenario Shrine deals 4 damage to P2.",
+      "continue": {
+        "throughCombat": true,
+        "toPostcombatMain": true,
+        "toEndStep": true
+      },
+      "seats": {
+        "P1": {
+          "battlefield": ["Enchanter's Bane"]
+        },
+        "P2": {
+          "battlefield": ["Scenario Shrine"]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/^Targets for/",
+          "targets": ["Scenario Shrine"]
+        },
+        {
+          "player": "P2",
+          "choose": "Take 4 damage"
+        }
+      ],
+      "expect": [
+        {
+          "life": {
+            "player": "P2",
+            "equals": 36
+          }
+        },
+        {
+          "zone": {
+            "player": "P2",
+            "zone": "battlefield",
+            "has": ["Scenario Shrine"]
+          }
+        }
+      ]
+    }
+  ]
+}

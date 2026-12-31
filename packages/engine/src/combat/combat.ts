@@ -2357,6 +2357,8 @@ function applyBlockDeclaration(
   assignment: ReadonlyMap<ObjectId, ObjectId | null>,
   extra: ExtraBlocks,
 ): void {
+  const isLegendary = (perm: EnginePermanent): boolean =>
+    computeCharacteristics(ctx, perm).supertypes.includes('Legendary');
   const byAttacker = groupByAttacker(candidates, assignment);
   for (const { blocker } of candidates)
     for (const attackerId of extra.get(blocker.id) ?? [])
@@ -2372,6 +2374,8 @@ function applyBlockDeclaration(
         blocker.statuses.push('blocking');
       }
       attacker.blockedByOrdered.push(blocker.id);
+      if (isLegendary(attacker)) blocker.metLegendInCombatTurn = ctx.state.turnNumber;
+      if (isLegendary(blocker)) attacker.metLegendInCombatTurn = ctx.state.turnNumber;
       emit(
         ctx,
         'block',

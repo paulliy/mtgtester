@@ -104,6 +104,7 @@ import {
   targetLifeTaxFor,
   targetingCostIncreaseFor,
   targetMatchesReduction,
+  subtractTargetedDiscount,
   targetedCostReductionFor,
   targetedReductionAmount,
   validateChosenTargets,
@@ -1353,7 +1354,7 @@ function* proposeCast(
     return (
       planSpellPayment(ctx, player, {
         ...convokeSources,
-        mana: asSpent(subtractGeneric(beforeTargetReduction(all), discount)),
+        mana: asSpent(subtractTargetedDiscount(beforeTargetReduction(all), targeted, discount)),
         costs: castingAdditionalCosts,
         sourceCardId: obj.cardId,
         sourceOracleId: obj.oracleId,
@@ -1400,8 +1401,9 @@ function* proposeCast(
   // CR 601.2f: reductions apply once, to the TOTAL — mana cost with X announced plus every
   // additional cost — exactly as `computePriorityOptions` priced the offered action.
   cost = asSpent(
-    subtractGeneric(
+    subtractTargetedDiscount(
       beforeTargetReduction(allTargets),
+      targeted,
       targetedReductionAmount(ctx, targeted, allTargets),
     ),
   );
@@ -1499,7 +1501,10 @@ function* proposeCast(
       ? { treasureManaSpentToCast: manaPayment.treasureManaSpent }
       : {}),
     ...(manaPayment.creaturesConvoked > 0
-      ? { creaturesConvokedToCast: manaPayment.creaturesConvoked }
+      ? {
+          creaturesConvokedToCast: manaPayment.creaturesConvoked,
+          convokedByIds: manaPayment.convokedByIds,
+        }
       : {}),
     ...(escaped ? { escaped: true } : {}),
     ...(evoked ? { evoked: true } : {}),

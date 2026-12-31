@@ -1712,6 +1712,13 @@ function visit(value: unknown, path: string, issues: AuthoringIssue[], scope?: S
         eventObject: 'permanent',
         providedEventObject: 'permanent',
       });
+    } else if (key === 'then' && record['op'] === 'graveyardToBattlefield') {
+      // A reflexive ability about the permanent that came back (Back for More).
+      visit(entry, `${path}.${key}`, issues, {
+        targets: [],
+        eventObject: 'permanent',
+        providedEventObject: 'permanent',
+      });
     } else if (key === 'whenYouDo') {
       // `entersAsCopy.whenYouDo` is about the copied object: a graveyard card or a permanent.
       const eventObject = record['from'] === 'graveyards' ? 'card' : 'permanent';

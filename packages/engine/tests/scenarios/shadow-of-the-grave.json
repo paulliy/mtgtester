@@ -1,0 +1,71 @@
+{
+  "schemaVersion": 1,
+  "card": "Shadow of the Grave",
+  "supportCards": [
+    {
+      "name": "Scenario Lesson",
+      "typeLine": "Sorcery",
+      "manaCost": "{U}",
+      "oracleText": "Draw a card, then discard a card."
+    },
+    {
+      "name": "Scenario Bear",
+      "typeLine": "Creature — Bear",
+      "manaCost": "{1}",
+      "oracleText": "",
+      "power": "2",
+      "toughness": "2"
+    },
+    {
+      "name": "Scenario Brute",
+      "typeLine": "Creature — Ogre",
+      "manaCost": "{2}",
+      "oracleText": "",
+      "power": "4",
+      "toughness": "4"
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "shadow-of-the-grave-gives-it-back",
+      "title": "Shadow of the Grave: second thoughts",
+      "clauses": [1],
+      "instructions": [
+        "Cast Scenario Lesson and discard Scenario Bear.",
+        "Cast Shadow of the Grave."
+      ],
+      "expectedOutcome": "Scenario Bear is back in your hand. Scenario Brute, which was in the graveyard before this turn, isn’t.",
+      "seats": {
+        "P1": {
+          "hand": ["Shadow of the Grave", "Scenario Lesson", "Scenario Bear"],
+          "battlefield": ["Island", "Swamp", "Swamp"],
+          "graveyard": ["Scenario Brute"]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/^Cast Scenario Lesson/"
+        },
+        {
+          "player": "P1",
+          "choose": "/^Discard Scenario Bear/"
+        },
+        {
+          "player": "P1",
+          "choose": "/^Cast Shadow of the Grave/"
+        }
+      ],
+      "expect": [
+        {
+          "zone": {
+            "player": "P1",
+            "zone": "hand",
+            "has": ["Scenario Bear"],
+            "lacks": ["Scenario Brute"]
+          }
+        }
+      ]
+    }
+  ]
+}

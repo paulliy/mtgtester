@@ -80,6 +80,7 @@ const SUPPORT = [
     '1',
     "Whenever Scenario Slayer deals combat damage to a player, exile target creature that player controls and put a hit counter on that card. That player loses the game if they own three or more exiled cards with hit counters on them. Scenario Slayer's owner shuffles Scenario Slayer into their library.",
   ),
+  spell('Scenario Mine', 'Land', '{T}, Sacrifice this land: You gain 1 life.', '{0}'),
   spell('Scenario Temptation', 'Sorcery', 'The Ring tempts you.'),
   spell('Scenario Grind', 'Sorcery', 'Mill a card.'),
   spell('Scenario Verdure', 'Sorcery', 'You gain 3 life.', '{G}'),
@@ -239,6 +240,47 @@ describe('batch 81', () => {
         },
         script: [cast('Scenario Grind'), cast('Scenario Grind')],
         expect: [tokens('Insect', 1), zone('P1', 'graveyard', ['Forest', 'Island'])],
+      }),
+    ).toEqual([]);
+  });
+  it('crawling-two-costs — lands sacrificed to two activations are two events', () => {
+    expect(
+      play('Crawling Sensation', {
+        seats: {
+          P1: { battlefield: ['Crawling Sensation', 'Scenario Mine', 'Scenario Mine'] },
+          P2: {},
+        },
+        script: [P1('/Scenario Mine/'), P1('/Scenario Mine/')],
+        expect: [tokens('Insect', 1), life('P1', 42)],
+      }),
+    ).toEqual([]);
+    const insects = lastRun!.engine
+      .getState()
+      .battlefield.filter((permanent) => permanent.name === 'Insect');
+    expect(insects).toHaveLength(1);
+  });
+  it('bombardment-gone — cards exiled earlier are copied after it leaves', () => {
+    expect(
+      play('Arcane Bombardment', {
+        seats: {
+          P1: {
+            hand: ['Scenario Salve', 'Scenario Mend'],
+            battlefield: ['Arcane Bombardment', 'Mountain', 'Mountain'],
+            graveyard: ['Scenario Boon'],
+          },
+          P2: { hand: ['Scenario Break'], battlefield: ['Mountain'] },
+        },
+        script: [
+          cast('Scenario Mend'),
+          P1('/Cast .*Scenario Boon/'),
+          cast('Scenario Salve'),
+          P2('/^Cast Scenario Break/', ['Arcane Bombardment']),
+          P1('/Cast .*Scenario Boon/'),
+          P1('/Cast .*Scenario Mend/'),
+        ],
+        expect: [life('P1', 49), zone('P1', 'graveyard', ['Arcane Bombardment'])],
+        turn: { player: 'P4' },
+        continue: { throughPrecombatMains: 1 },
       }),
     ).toEqual([]);
   });

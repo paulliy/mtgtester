@@ -719,7 +719,13 @@ function xWhereDiscountsSettle(ctx: GameContext, def: CardDefinition): number {
 
 /** An active "spells you cast that target a <filter> cost {N} less" reduction (Killian). */
 export interface TargetedCostReduction {
+  /**
+   * The generic mana it takes off, plus one half for a reduction that takes colored mana off too
+   * (Brush Off's own {1}{U}). A cast's discount is a sum of these, so it alone still says which
+   * reductions it is made of: only the spell itself can have a colored one.
+   */
   generic: number;
+  colored?: ParsedManaCost;
   targetFilter: Selector;
   /** The filter matches a spell on the stack, not a permanent (Mystical Dispute). */
   targetsSpell?: true;
@@ -780,13 +786,15 @@ export function targetedCostReductionFor(
       continue;
     const source: SelectorSource = { cardId: entry.sourceCardId, controllerId: entry.controllerId };
     result.push({
-      generic: Math.max(
-        0,
-        evaluateValueIn(ctx, entry.static.amount, {
-          controllerId: entry.controllerId,
-          sourceCardId: entry.sourceCardId,
-        }),
-      ),
+      generic:
+        Math.max(
+          0,
+          evaluateValueIn(ctx, entry.static.amount, {
+            controllerId: entry.controllerId,
+            sourceCardId: entry.sourceCardId,
+          }),
+        ) + (entry.static.coloredAmount === undefined ? 0 : 0.5),
+      ...(entry.static.coloredAmount === undefined ? {} : { colored: entry.static.coloredAmount }),
       targetFilter: entry.static.targetFilter,
       ...(entry.static.targetsSpell === true ? { targetsSpell: true as const } : {}),
       source,
@@ -832,7 +840,18 @@ function achievableDiscounts(reductions: readonly TargetedCostReduction[]): numb
   return [...sums].sort((a, b) => b - a);
 }
 
-/** The generic mana the chosen targets take off a spell's cost (Killian). */
+/** Takes a discount, as `targetedReductionAmount` sums it, off a cost. */
+export function subtractTargetedDiscount(
+  cost: ParsedManaCost,
+  reductions: readonly TargetedCostReduction[],
+  discount: number,
+): ParsedManaCost {
+  const less = subtractGeneric(cost, Math.floor(discount));
+  const colored = reductions.find((reduction) => reduction.colored !== undefined)?.colored;
+  return discount % 1 === 0 || colored === undefined ? less : subtractColored(less, colored);
+}
+
+/** The mana the chosen targets take off a spell's cost (Killian). */
 export function targetedReductionAmount(
   ctx: GameContext,
   reductions: readonly TargetedCostReduction[],
@@ -1614,7 +1633,7 @@ function priorityOptions(ctx: GameContext, player: EnginePlayerState): EngineAct
             : [0];
         const bestTargeted = targeted.reduce((sum, entry) => sum + entry.generic, 0);
         const reduceBest = (c: ParsedManaCost, x: number): ParsedManaCost =>
-          subtractGeneric(reduce(c, x), bestTargeted);
+          subtractTargetedDiscount(reduce(c, x), targeted, bestTargeted);
 
         // Most priority windows offer only "pass", and nearly all the work of building one went to
         // proving that each instant in hand cannot be paid for: gathering the preview's mana sources
@@ -1879,7 +1898,7 @@ function priorityOptions(ctx: GameContext, player: EnginePlayerState): EngineAct
                               slot,
                               discount,
                               increase,
-                              selectionCost: subtractGeneric(fullCost, discount),
+                              selectionCost: subtractTargetedDiscount(fullCost, targeted, discount),
                             })),
                       ),
                     ];

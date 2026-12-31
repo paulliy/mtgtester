@@ -120,6 +120,12 @@ export interface SelectorCandidate {
   plusCountersPutBy?: readonly string[];
   /** Was dealt damage this turn (CR 120.3; -1/-1 counters from infect count, 702.90e). */
   dealtDamageThisTurn?: boolean;
+  /** Dealt damage to anything this turn. */
+  didDamageThisTurn?: boolean;
+  /** Blocked, or was blocked by, a legendary creature this turn. */
+  metLegendInCombatThisTurn?: boolean;
+  /** A graveyard card that was discarded this turn. */
+  discardedThisTurn?: boolean;
   /** EVENT-ONLY: the players this object has dealt damage to this turn. */
   damagedPlayersThisTurn?: readonly string[];
   /** Not summoning sick: controlled continuously since its controller's turn began (CR 302.6). */
@@ -269,6 +275,8 @@ export type Selector =
   | { kind: 'toughnessAtMostX' }
   /** "With odd mana value" (Extinction Event); zero is even. */
   | { kind: 'manaValueParity'; parity: 'odd' | 'even' }
+  /** "Each creature with power of the chosen quality" (Zimone's Hypothesis); zero is even. */
+  | { kind: 'powerParity'; parity: 'odd' | 'even' }
   /**
    * "with mana cost {0} or {1}" (Urza's Saga): the printed mana cost itself, not its mana value,
    * so {X} or no mana cost at all never matches. Not event-only, as for the mana value.
@@ -362,6 +370,12 @@ export type Selector =
   | { kind: 'youPutPlusCounterThisTurn' }
   /** EVENT-ONLY: "that was dealt damage this turn" (You Are Already Dead), infect damage included. */
   | { kind: 'dealtDamageThisTurn' }
+  /** "A creature that dealt damage this turn" (Treacherous Greed), to anything. */
+  | { kind: 'didDamageThisTurn' }
+  /** "That blocked or was blocked by a legendary creature this turn" (You Cannot Pass!). */
+  | { kind: 'metLegendInCombatThisTurn' }
+  /** A graveyard card its owner discarded this turn, cycling included (Shadow of the Grave). */
+  | { kind: 'discardedThisTurn' }
   /** "… that dealt damage to you this turn" (Spear of Heliod): to the ability's controller. */
   | { kind: 'dealtDamageToYouThisTurn' }
   /**
@@ -589,6 +603,10 @@ export function selectorIsEventOnly(selector: Selector): boolean {
     case 'attackingEventPlayer':
     case 'attackingYouOrYourPlaneswalker':
     case 'attackingYou':
+    case 'didDamageThisTurn':
+    case 'metLegendInCombatThisTurn':
+    case 'discardedThisTurn':
+    case 'powerParity':
     case 'dealtDamageThisTurn':
     case 'dealtDamageToYouThisTurn':
     case 'attackedThisTurn':
@@ -712,6 +730,20 @@ export function selectMatches(
     case 'dealtDamageThisTurn':
       gameStateRead();
       return candidate.dealtDamageThisTurn === true;
+    case 'didDamageThisTurn':
+      gameStateRead();
+      return candidate.didDamageThisTurn === true;
+    case 'metLegendInCombatThisTurn':
+      gameStateRead();
+      return candidate.metLegendInCombatThisTurn === true;
+    case 'discardedThisTurn':
+      gameStateRead();
+      return candidate.discardedThisTurn === true;
+    case 'powerParity':
+      return (
+        candidate.powerUnknown !== true &&
+        Math.abs(candidate.power) % 2 === (selector.parity === 'odd' ? 1 : 0)
+      );
     case 'dealtDamageToYouThisTurn':
       return candidate.damagedPlayersThisTurn?.includes(source.controllerId) === true;
     case 'controlledSinceTurnStart':

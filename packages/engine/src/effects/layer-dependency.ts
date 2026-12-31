@@ -122,6 +122,7 @@ export function writesOf(op: ContinuousOp): number {
         'denyKeywords' in op ||
         'removeKeywords' in op ||
         'addWard' in op ||
+        'addHexproofFrom' in op ||
         'addProtection' in op ||
         'addToxic' in op ||
         'addRoomAbilityTrigger' in op ||

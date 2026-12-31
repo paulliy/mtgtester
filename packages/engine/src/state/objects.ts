@@ -6636,7 +6636,16 @@ function bindCastSpell(ctx: GameContext, unbound: Ability, spell: EngineStackObj
           effect.op === 'castSharingTypeElse' ? { ...effect, types: [...types] } : effect,
         ),
       }
-    : triggering;
+    : triggering.effects.some(({ op }) => op === 'tuckSpellThenRevealFree')
+      ? {
+          ...triggering,
+          effects: triggering.effects.map((effect) =>
+            effect.op === 'tuckSpellThenRevealFree'
+              ? { ...effect, stackObjectId: spell.id }
+              : effect,
+          ),
+        }
+      : triggering;
   // "They may pay {2}. If they don't, you may copy that spell" (Wandering Archaic) and "you may
   // pay {3}. If you do, copy that spell" (Mirari) nest the copy.
   const copies = (effect: Effect): boolean =>

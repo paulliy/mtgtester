@@ -1,0 +1,68 @@
+{
+  "schemaVersion": 1,
+  "card": "Unlucky Cabbage Merchant",
+  "supportCards": [],
+  "scenarios": [
+    {
+      "id": "unlucky-cabbage-merchant-my-cabbages",
+      "title": "Unlucky Cabbage Merchant: a land for the Merchant",
+      "clauses": [2],
+      "instructions": ["Cast Unlucky Cabbage Merchant, eat its Food and search for Forest."],
+      "expectedOutcome": "Forest enters tapped, and Unlucky Cabbage Merchant is shuffled into P1's library.",
+      "seats": {
+        "P1": {
+          "hand": ["Unlucky Cabbage Merchant"],
+          "battlefield": ["Mountain", "Mountain", "Mountain", "Forest"],
+          "libraryTop": ["Island"]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/^Cast Unlucky Cabbage Merchant/"
+        },
+        {
+          "player": "P1",
+          "choose": "/Food/"
+        },
+        {
+          "player": "P1",
+          "choose": "Search"
+        },
+        {
+          "player": "P1",
+          "choose": "/Island/"
+        }
+      ],
+      "expect": [
+        {
+          "life": {
+            "player": "P1",
+            "equals": 43
+          }
+        },
+        {
+          "zone": {
+            "player": "P1",
+            "zone": "battlefield",
+            "has": ["Island"]
+          }
+        },
+        {
+          "tapped": {
+            "card": "Island",
+            "player": "P1",
+            "equals": true
+          }
+        },
+        {
+          "zone": {
+            "player": "P1",
+            "zone": "library",
+            "has": ["Unlucky Cabbage Merchant"]
+          }
+        }
+      ]
+    }
+  ]
+}

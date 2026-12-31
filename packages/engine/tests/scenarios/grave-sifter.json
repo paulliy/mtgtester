@@ -1,0 +1,82 @@
+{
+  "schemaVersion": 1,
+  "card": "Grave Sifter",
+  "supportCards": [
+    {
+      "name": "Scenario Bear",
+      "typeLine": "Creature — Bear",
+      "manaCost": "{1}",
+      "power": "2",
+      "toughness": "2"
+    },
+    {
+      "name": "Scenario Ogre",
+      "typeLine": "Creature — Ogre",
+      "manaCost": "{3}",
+      "power": "4",
+      "toughness": "4"
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "grave-sifter-one-type-returns",
+      "title": "Grave Sifter: one creature type comes back",
+      "clauses": [1],
+      "instructions": ["Cast Grave Sifter, choose Bear and return both Scenario Bears."],
+      "expectedOutcome": "Both Bears go to P1's hand and Scenario Ogre stays in the graveyard.",
+      "seats": {
+        "P1": {
+          "hand": ["Grave Sifter"],
+          "battlefield": ["Forest", "Forest", "Forest", "Forest", "Forest", "Forest"],
+          "graveyard": ["Scenario Bear", "Scenario Bear", "Scenario Ogre"]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/^Cast Grave Sifter/"
+        },
+        {
+          "player": "P1",
+          "choose": "Bear"
+        },
+        {
+          "player": "P1",
+          "choose": "/Scenario Bear/"
+        },
+        {
+          "player": "P1",
+          "choose": "/Scenario Bear/"
+        },
+        {
+          "player": "P2",
+          "choose": "Bear"
+        },
+        {
+          "player": "P3",
+          "choose": "Bear"
+        },
+        {
+          "player": "P4",
+          "choose": "Bear"
+        }
+      ],
+      "expect": [
+        {
+          "zone": {
+            "player": "P1",
+            "zone": "hand",
+            "has": ["Scenario Bear", "Scenario Bear"]
+          }
+        },
+        {
+          "zone": {
+            "player": "P1",
+            "zone": "graveyard",
+            "has": ["Scenario Ogre"]
+          }
+        }
+      ]
+    }
+  ]
+}

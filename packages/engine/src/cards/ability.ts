@@ -1414,6 +1414,8 @@ export type Effect =
       count: number | Value;
       /** "A commander creature you control" (Astarion's Thirst). */
       filter?: Selector;
+      /** "On a creature" (Zimone's Hypothesis): whoever controls it. */
+      anyPlayers?: true;
     }
   /**
    * "Return that creature to its owner's hand at end of combat" for a `blocks` trigger (Wall of
@@ -1456,6 +1458,23 @@ export type Effect =
   | { op: 'changeSingleTarget'; target: EffectRef }
   /** "Change a target of target spell or ability to this creature" (Spellskite, CR 115.7b). */
   | { op: 'changeTargetToSource'; target: EffectRef }
+  /** "Gain control of that spell and you may choose new targets for it" (Invert Polarity). */
+  | { op: 'gainControlOfSpell'; target: EffectRef; newTargets?: true }
+  /** "Counter up to one target spell unless its controller pays …" (Repulsive Mutation). */
+  | { op: 'taxEachChosenSpell'; targetSlot: number; amount: Value }
+  /** "Draw cards …, then discard a card for each card drawn this way" (Ancient Excavation). */
+  | { op: 'drawThenDiscardDrawn'; count: Value }
+  /** "Prevent all damage that would be dealt to those permanents this turn" (Mutational Advantage). */
+  | { op: 'shieldEachThisTurn'; selector: Selector }
+  /** "Each creature that convoked this spell connives" (Lethal Scheme). */
+  | { op: 'convokersConnive' }
+  /** "Creatures that were blocked by that creature this combat gain trample" (Ride Down). */
+  | { op: 'grantKeywordToBlockedBy'; target: EffectRef; keyword: KeywordAbility }
+  /**
+   * "Destroy target creature. If its controller has more than four cards in hand, they exile cards
+   * from their hand equal to the difference" (Isildur's Fateful Strike).
+   */
+  | { op: 'destroyAndTrimHand'; target: EffectRef; keep: Value }
   /** "You may choose new targets for target spell or ability" (CR 115.7d); not a copy. */
   | { op: 'chooseNewTargets'; target: EffectRef }
   /** Exile the exact graveyard incarnation that fired this card-zone trigger. */
@@ -1728,6 +1747,8 @@ export type Effect =
       target?: EffectRef;
       filter: Selector;
       count: Value;
+      /** Done with X as the found card's mana value (Yuna's Whistle), when one is found. */
+      then?: Effect[];
       hit: 'hand' | 'battlefield' | 'rest';
       tapped?: true;
       /** "tapped and attacking" (Raph & Mikey): each picks a player its controller attacks. */
@@ -2574,6 +2595,8 @@ export type Effect =
       everyone?: true;
       ways: AvoidWay[];
       loses?: Value;
+      /** "~ deals 3 damage to each opponent who didn't" (Zoyowa Lava-Tongue). */
+      damagesRest?: Value;
       otherwise?: Effect[];
     }
   /**
@@ -2698,6 +2721,78 @@ export type Effect =
   | { op: 'sacrificeOthersReturnEarlier' }
   /** Gilgamesh: one of these Equipment, if any is still here, onto a creature that matches. */
   | { op: 'attachOneOf'; objectIds: string[]; selector: Selector }
+  /** Sigarda's Vanguard. */
+  | { op: 'chooseDifferentPowers'; keyword: KeywordAbility }
+  /** Aven Courier. */
+  | { op: 'copyCounterKindOnto'; target: EffectRef }
+  /** Enchanter's Bane. */
+  | { op: 'damageControllerUnlessSacrificed'; target: EffectRef }
+  /** Mr. Foxglove. */
+  | { op: 'drawHandDifferenceElse'; otherwise: Effect[] }
+  /** Mog, Moogle Warrior. */
+  | { op: 'eachMayDiscardThenDraw'; ifCreature: Effect[]; ifOther: Effect[] }
+  /** Wild Evocation. */
+  | { op: 'eventPlayerUsesRandomCard' }
+  /** Mister Negative. */
+  | { op: 'exchangeLifeThenDrawLost'; target: EffectRef }
+  /** Hidetsugu and Kairi. */
+  | { op: 'exileTopDrainThenCast'; target: EffectRef; filter: Selector }
+  /** Furious Rise. */
+  | { op: 'exileTopPlayableUntilNext' }
+  /** Dead Man's Chest. */
+  | { op: 'exileTopsOfOwnerToCast'; count: Value }
+  /** Master of Predicaments. */
+  | { op: 'guessHandManaValueThenCast'; over: number }
+  /** Gollum, Scheming Guide. */
+  | { op: 'guessTopKind' }
+  /** Leaf-Crowned Elder. */
+  | { op: 'kinshipPlayTop' }
+  /** Radagast the Brown. */
+  | { op: 'lookForKinless'; count: Value }
+  /** Call to the Kindred. */
+  | { op: 'lookTopPutKindred'; count: number }
+  /** Shadow Kin. */
+  | { op: 'millEachThenCopySource'; count: number; hasThisAbility: true }
+  /** Scrounging Bandar. */
+  | { op: 'moveSourceCountersOnto'; target: EffectRef; counter: string }
+  /** The Cyber-Controller. */
+  | { op: 'opponentsMillThenTake'; count: Value; changes: CharacteristicChange[] }
+  /** Starlight Spectacular. */
+  | { op: 'paradePump' }
+  /** Grave Sifter. */
+  | { op: 'playersReturnChosenType' }
+  /** Sensational Spider-Man. */
+  | { op: 'removeCountersThenDraw'; counter: string; max: number }
+  /** Portal Mage; every attacker without a target (Windshaper Planetar). */
+  | { op: 'reselectAttacked'; target?: EffectRef }
+  /** Stillness in Motion. */
+  | { op: 'restockEmptyLibrary'; count: number }
+  /** Aspiring Champion. */
+  | { op: 'revealCreatureThenDamage'; damageIf: Selector }
+  /** Atemsis, All-Seeing. */
+  | { op: 'revealHandThenLose'; different: number }
+  /** Rip, Spawn Hunter. */
+  | { op: 'revealTopDifferentPowers'; count: Value; filter: Selector }
+  /** Deceiver of Form; the source itself, with flying, without `becomers` (Vesuvan Drifter). */
+  | { op: 'revealTopThenCopy'; becomers?: Selector }
+  /** Aurora Awakener. */
+  | { op: 'revealUntilManyMayPut'; count: Value }
+  /** Argentum Masticore. */
+  | { op: 'sacrificeUnlessDiscardThenDestroy' }
+  /** Phyrexian Dreadnought. */
+  | { op: 'sacrificeUnlessTotalPower'; atLeast: number }
+  /** Curse of Misfortunes. */
+  | { op: 'searchCurseOntoEnchantedPlayer' }
+  /** Boreas Charger. */
+  | { op: 'searchDifferenceInLands'; filter: Selector }
+  /** Wild Pair. */
+  | { op: 'searchSameTotal'; total: Value }
+  /** Unlucky Cabbage Merchant. */
+  | { op: 'searchThenTuckSource'; filter: Selector }
+  /** Círdan the Shipwright. */
+  | { op: 'secretVoteForPlayers' }
+  /** Neera, Wild Mage. */
+  | { op: 'tuckSpellThenRevealFree'; stackObjectId?: string }
   /**
    * Baral and Kari Zev: a spell of mana value below `below` from your hand that shares a card type
    * with the spell that was cast (`types`, filled in as the ability triggers), or else `otherwise`.
@@ -3862,6 +3957,8 @@ export type Effect =
       target: EffectRef;
       /** "under its owner's control" (Gift of Immortality); the ability's controller otherwise. */
       under?: 'owner';
+      /** "When you do, …" (Back for More): reflexive, with the returned permanent as its object. */
+      then?: Ability;
       gainsHaste?: true;
       /** What the rest of the ability says about the permanent it put there (Whip of Erebos). */
       stay?: TemporaryStay;
@@ -4519,6 +4616,8 @@ export type Effect =
   | {
       op: 'shuffleTargetIntoLibrary';
       target: EffectRef;
+      /** "Then that player discovers X, where X is its mana value" (Zoyowa's Justice). */
+      ownerDiscovers?: true;
       /** "Then draws two cards" (Oblation): the permanent's owner. */
       ownerDraws?: number;
     }
@@ -4623,7 +4722,8 @@ export type Effect =
    */
   | { op: 'searchBasicsNamedLikeChosenLand'; count: number; destination: SearchDestination }
   | { op: 'mayPayEnergyUpTo'; min: number; max: Value; then?: Effect[] }
-  | { op: 'mayPayEnergy'; amount: Value; then?: Effect[] }
+  /** `otherwise`: "… unless you pay {E}{E}" (Rush of Inspiration). */
+  | { op: 'mayPayEnergy'; amount: Value; then?: Effect[]; otherwise?: Effect[] }
   | { op: 'doublePlayerCounters' }
   /** `players: 'each'`: every player at once (Timetwister); absent, the controller. */
   | { op: 'shuffleHandGraveyardIntoLibrary'; players?: 'each' }
@@ -5386,7 +5486,8 @@ export type Effect =
   /** "Defending player sacrifices a creature with the least power among creatures they control". */
   | { op: 'sacrificeLeastPower'; player: EffectRef }
   /** "Tap any number of untapped Gates you control", then `then` with X as how many (Guild Summit). */
-  | { op: 'tapAnyNumberThen'; selector: Selector; then: Effect[] }
+  /** `counterOnEach`: "put a +1/+1 counter on each of those Vampires" (Urge to Feed). */
+  | { op: 'tapAnyNumberThen'; selector: Selector; then: Effect[]; counterOnEach?: string }
   /** "Attach any number of Equipment you control to target creature you control" (Beatrix). */
   | { op: 'attachAnyNumberTo'; selector: Selector; target: EffectRef }
   /** "Flip three coins", then `then` with X as the flips won (Goblin Traprunner, CR 705). */

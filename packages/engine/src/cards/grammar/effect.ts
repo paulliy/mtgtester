@@ -3259,6 +3259,9 @@ function parseEffectSentenceUntraced(
       return trialSlots === before || half.includes('target');
     });
     if (!splittable) continue;
+    // "Tap target creature and put a stun counter on it": "it" is the target, not a self-subject
+    // head's source, so only a reader of the whole sentence may take it.
+    if (/\btarget\b/.test(halves[0]) && /^put .+ counters? on it$/.test(halves[1])) continue;
     const first = parseEffectSentence(halves[0], alloc, card, opts);
     const second = parseEffectSentence(halves[1], alloc, card, opts);
     if (first !== null && second !== null) return [...first, ...second];

@@ -1,0 +1,57 @@
+{
+  "schemaVersion": 1,
+  "card": "Mr. Foxglove",
+  "supportCards": [
+    {
+      "name": "Scenario Ogre",
+      "typeLine": "Creature — Ogre",
+      "manaCost": "{3}",
+      "power": "4",
+      "toughness": "4"
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "mr-foxglove-cards-for-the-difference",
+      "title": "Mr. Foxglove: cards for the difference",
+      "clauses": [2],
+      "instructions": ["Attack P2, who has three cards in hand while you have one."],
+      "expectedOutcome": "P1 draws two cards.",
+      "continue": {
+        "throughCombat": true
+      },
+      "seats": {
+        "P1": {
+          "hand": ["Scenario Ogre"],
+          "battlefield": ["Mr. Foxglove"],
+          "libraryTop": ["Plains", "Island", "Swamp"]
+        },
+        "P2": {
+          "hand": ["Scenario Ogre", "Scenario Ogre", "Scenario Ogre"]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "Declare attackers",
+          "targets": ["P2"]
+        }
+      ],
+      "expect": [
+        {
+          "zone": {
+            "player": "P1",
+            "zone": "hand",
+            "has": ["Scenario Ogre", "Plains", "Island"]
+          }
+        },
+        {
+          "life": {
+            "player": "P2",
+            "equals": 37
+          }
+        }
+      ]
+    }
+  ]
+}

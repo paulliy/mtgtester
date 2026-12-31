@@ -482,6 +482,12 @@ function gatherEffects(ctx: GameContext): LayerEffect[] {
         op: { layer: 6, addProtection: eff.protectionFrom },
         timestamp: eff.timestamp,
       });
+    } else if (eff.kind === 'grantHexproofFrom' && eff.hexproofFrom !== undefined) {
+      out.push({
+        applies,
+        op: { layer: 6, addHexproofFrom: eff.hexproofFrom },
+        timestamp: eff.timestamp,
+      });
     } else if (eff.kind === 'loseKeywords' && eff.lostKeywords !== undefined) {
       out.push({
         applies,
@@ -851,6 +857,10 @@ export function candidateOf(
       ? {}
       : { plusCountersPutBy: perm.plusCountersPutByThisTurn }),
     dealtDamageThisTurn: perm.dealtDamageTurn === ctx.state.turnNumber,
+    didDamageThisTurn: Object.values(ctx.state.turnHistory?.damageBySource ?? {}).some(
+      (dealt) => (dealt[perm.id] ?? 0) > 0,
+    ),
+    metLegendInCombatThisTurn: perm.metLegendInCombatTurn === ctx.state.turnNumber,
     ...(ctx.state.turnHistory?.damagedPlayers?.[perm.id] === undefined
       ? {}
       : { damagedPlayersThisTurn: ctx.state.turnHistory.damagedPlayers[perm.id] }),
@@ -896,6 +906,7 @@ function lacksAbilities(ctx: GameContext, perm: EnginePermanent, chars: Characte
     chars.triggers.length +
     chars.manaAbilities.length +
     chars.protectionFrom.length +
+    (chars.hexproofFrom?.length ?? 0) +
     (chars.activatedAbilities?.length ?? 0) +
     (chars.grantedRuleStatics?.length ?? 0) +
     (chars.grantedStaticEffects?.length ?? 0) +
@@ -1267,6 +1278,7 @@ function applyOpTo(
         delete chars.grantedRuleStatics;
         delete chars.grantedStaticEffects;
         chars.protectionFrom = [];
+        delete chars.hexproofFrom;
         delete chars.protectionSparingAuras;
         // Its own printed evasion goes; a restriction something else imposes stays (Aqueous Form).
         chars.cantBeBlocked = chars.imposedCantBeBlocked === true;
@@ -1278,6 +1290,8 @@ function applyOpTo(
         chars.activatedAbilities.push(op.addActivatedAbility);
       } else if ('addWard' in op) {
         chars.ward = op.addWard;
+      } else if ('addHexproofFrom' in op) {
+        chars.hexproofFrom = [...new Set([...(chars.hexproofFrom ?? []), ...op.addHexproofFrom])];
       } else if ('addProtection' in op) {
         for (const c of op.addProtection) {
           const had = chars.protectionFrom.includes(c);
@@ -1294,8 +1308,10 @@ function applyOpTo(
         chars.triggers.push(op.addTrigger);
       } else if ('denyKeywords' in op) {
         chars.keywords = chars.keywords.filter((keyword) => !op.denyKeywords.includes(keyword));
+        if (op.denyKeywords.includes('hexproof')) delete chars.hexproofFrom;
       } else if ('removeKeywords' in op) {
         chars.keywords = chars.keywords.filter((keyword) => !op.removeKeywords.includes(keyword));
+        if (op.removeKeywords.includes('hexproof')) delete chars.hexproofFrom;
       } else if ('addKeyword' in op) {
         // Each instance of flanking triggers separately (CR 702.25b).
         if (op.addKeyword === 'flanking') chars.triggers.push(FLANKING_TRIGGER);
@@ -1513,6 +1529,9 @@ function cloneWork(work: WorkMap): WorkMap {
           ? {}
           : { grantedStaticEffects: [...entry.chars.grantedStaticEffects] }),
         protectionFrom: [...entry.chars.protectionFrom],
+        ...(entry.chars.hexproofFrom === undefined
+          ? {}
+          : { hexproofFrom: [...entry.chars.hexproofFrom] }),
         ...(entry.chars.protectionSparingAuras === undefined
           ? {}
           : { protectionSparingAuras: [...entry.chars.protectionSparingAuras] }),
@@ -1687,6 +1706,7 @@ function finishLayer4(ctx: GameContext, work: WorkMap): void {
       delete chars.toxic;
       delete chars.additionalRoomTriggers;
       chars.protectionFrom = [];
+      delete chars.hexproofFrom;
       delete chars.protectionSparingAuras;
     }
 
