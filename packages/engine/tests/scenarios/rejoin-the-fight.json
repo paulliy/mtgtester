@@ -1,0 +1,64 @@
+{
+  "schemaVersion": 1,
+  "card": "Rejoin the Fight",
+  "supportCards": [
+    {
+      "name": "Scenario Bear",
+      "typeLine": "Creature — Bear",
+      "manaCost": "{1}",
+      "power": "2",
+      "toughness": "2"
+    },
+    {
+      "name": "Scenario Ogre",
+      "typeLine": "Creature — Ogre",
+      "manaCost": "{3}",
+      "power": "4",
+      "toughness": "4"
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "rejoin-the-fight-opponents-choose",
+      "title": "Rejoin the Fight: two creature cards to choose from",
+      "clauses": [1],
+      "instructions": [
+        "Mill Scenario Bear, Scenario Ogre and Island. P2 chooses Scenario Bear and P3 the other."
+      ],
+      "expectedOutcome": "Both creatures enter under P1's control.",
+      "seats": {
+        "P1": {
+          "libraryTop": ["Scenario Bear", "Scenario Ogre", "Island"],
+          "hand": ["Rejoin the Fight"],
+          "battlefield": ["Mountain", "Mountain", "Mountain", "Mountain", "Mountain", "Swamp"]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/^Cast Rejoin the Fight/"
+        },
+        {
+          "player": "P2",
+          "choose": "/Scenario Bear/"
+        }
+      ],
+      "expect": [
+        {
+          "zone": {
+            "player": "P1",
+            "zone": "battlefield",
+            "has": ["Scenario Bear", "Scenario Ogre"]
+          }
+        },
+        {
+          "zone": {
+            "player": "P1",
+            "zone": "graveyard",
+            "has": ["Island"]
+          }
+        }
+      ]
+    }
+  ]
+}

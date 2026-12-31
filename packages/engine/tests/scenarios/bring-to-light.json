@@ -1,0 +1,54 @@
+{
+  "schemaVersion": 1,
+  "card": "Bring to Light",
+  "supportCards": [
+    {
+      "name": "Scenario Brute",
+      "typeLine": "Creature — Ogre",
+      "manaCost": "{2}{R}",
+      "power": "3",
+      "toughness": "3"
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "bring-to-light-three-colors",
+      "title": "Bring to Light: three colors of mana",
+      "clauses": [1],
+      "instructions": [
+        "Cast Bring to Light with green, blue and red mana, and find Scenario Brute, mana value 3."
+      ],
+      "expectedOutcome": "Scenario Brute is cast without paying its mana cost.",
+      "seats": {
+        "P1": {
+          "libraryTop": ["Scenario Brute"],
+          "hand": ["Bring to Light"],
+          "battlefield": ["Mountain", "Mountain", "Mountain", "Forest", "Island"]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/^Cast Bring to Light/"
+        },
+        {
+          "player": "P1",
+          "choose": "/Scenario Brute/"
+        },
+        {
+          "player": "P1",
+          "choose": "/Cast Scenario Brute/"
+        }
+      ],
+      "expect": [
+        {
+          "zone": {
+            "player": "P1",
+            "zone": "battlefield",
+            "has": ["Scenario Brute"]
+          }
+        }
+      ]
+    }
+  ]
+}

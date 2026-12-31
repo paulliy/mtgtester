@@ -1,0 +1,53 @@
+{
+  "schemaVersion": 1,
+  "card": "Fiery Gambit",
+  "supportCards": [
+    {
+      "name": "Scenario Mammoth",
+      "typeLine": "Creature — Elephant",
+      "manaCost": "{5}",
+      "power": "5",
+      "toughness": "5"
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "fiery-gambit-stop-while-ahead",
+      "title": "Fiery Gambit: a win or nothing",
+      "clauses": [1],
+      "instructions": ["Cast Fiery Gambit on P2's Scenario Mammoth."],
+      "expectedOutcome": "A lost first flip ends the spell with no effect.",
+      "seats": {
+        "P1": {
+          "hand": ["Fiery Gambit"],
+          "battlefield": ["Mountain", "Mountain", "Mountain"]
+        },
+        "P2": {
+          "battlefield": ["Scenario Mammoth"]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/^Cast Fiery Gambit/",
+          "targets": ["Scenario Mammoth"]
+        }
+      ],
+      "expect": [
+        {
+          "zone": {
+            "player": "P2",
+            "zone": "battlefield",
+            "has": ["Scenario Mammoth"]
+          }
+        },
+        {
+          "life": {
+            "player": "P2",
+            "equals": 40
+          }
+        }
+      ]
+    }
+  ]
+}

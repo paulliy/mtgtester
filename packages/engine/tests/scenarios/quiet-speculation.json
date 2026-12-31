@@ -1,0 +1,66 @@
+{
+  "schemaVersion": 1,
+  "card": "Quiet Speculation",
+  "supportCards": [
+    {
+      "name": "Scenario Echo",
+      "typeLine": "Sorcery",
+      "manaCost": "{1}",
+      "oracleText": "You gain 2 life.\nFlashback {1}"
+    },
+    {
+      "name": "Scenario Salve",
+      "typeLine": "Sorcery",
+      "manaCost": "{1}",
+      "oracleText": "You gain 3 life."
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "quiet-speculation-finds-flashback",
+      "title": "Quiet Speculation: cards with flashback",
+      "clauses": [1],
+      "instructions": [
+        "Cast Quiet Speculation on yourself and find Scenario Echo, then cast it with flashback."
+      ],
+      "expectedOutcome": "P1 gains 2 life.",
+      "seats": {
+        "P1": {
+          "battlefield": ["Mountain", "Island", "Mountain"],
+          "libraryTop": ["Scenario Echo", "Scenario Salve"],
+          "hand": ["Quiet Speculation"]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/^Cast Quiet Speculation/",
+          "targets": ["P1"]
+        },
+        {
+          "player": "P1",
+          "choose": "/Scenario Echo/"
+        },
+        {
+          "player": "P1",
+          "choose": "/^Cast Scenario Echo/"
+        }
+      ],
+      "expect": [
+        {
+          "life": {
+            "player": "P1",
+            "equals": 42
+          }
+        },
+        {
+          "zone": {
+            "player": "P1",
+            "zone": "exile",
+            "has": ["Scenario Echo"]
+          }
+        }
+      ]
+    }
+  ]
+}

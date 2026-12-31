@@ -1,0 +1,63 @@
+{
+  "schemaVersion": 1,
+  "card": "Tempt with Reflections",
+  "supportCards": [
+    {
+      "name": "Scenario Ogre",
+      "typeLine": "Creature — Ogre",
+      "manaCost": "{3}",
+      "power": "4",
+      "toughness": "4"
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "tempt-with-reflections-one-opponent-accepts",
+      "title": "Tempt with Reflections: one opponent takes the offer",
+      "clauses": [1],
+      "instructions": ["Cast Tempt with Reflections on Scenario Ogre. Only P2 accepts."],
+      "expectedOutcome": "P1 has three Scenario Ogres and P2 has one.",
+      "seats": {
+        "P1": {
+          "battlefield": ["Mountain", "Mountain", "Mountain", "Island", "Scenario Ogre"],
+          "hand": ["Tempt with Reflections"]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/^Cast Tempt with Reflections/",
+          "targets": ["Scenario Ogre"]
+        },
+        {
+          "player": "P2",
+          "choose": "/^Accept/"
+        },
+        {
+          "player": "P3",
+          "choose": "Decline"
+        },
+        {
+          "player": "P4",
+          "choose": "Decline"
+        }
+      ],
+      "expect": [
+        {
+          "zone": {
+            "player": "P1",
+            "zone": "battlefield",
+            "has": ["Scenario Ogre", "Scenario Ogre", "Scenario Ogre"]
+          }
+        },
+        {
+          "zone": {
+            "player": "P2",
+            "zone": "battlefield",
+            "has": ["Scenario Ogre"]
+          }
+        }
+      ]
+    }
+  ]
+}

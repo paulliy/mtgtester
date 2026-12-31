@@ -129,16 +129,19 @@ const PERMANENT_CARD = not(anyOf(ofType('Instant'), ofType('Sorcery')));
 const permanentWith = (ctx: GameContext, id: string | null): EnginePermanent | undefined =>
   ctx.state.battlefield.find((permanent) => permanent.id === id);
 
-const livingPlayer = (ctx: GameContext, id: string | null): EnginePlayerState | undefined =>
+export const livingPlayer = (ctx: GameContext, id: string | null): EnginePlayerState | undefined =>
   ctx.state.players.find((one) => one.id === (id as unknown) && !one.hasLost);
 
-const inExile = (ctx: GameContext, moved: readonly ({ id: string } | null)[]): EngineCardObject[] =>
+export const inExile = (
+  ctx: GameContext,
+  moved: readonly ({ id: string } | null)[],
+): EngineCardObject[] =>
   moved.flatMap((card) => {
     const exiled = ctx.state.exile.find((one) => one.id === card?.id);
     return exiled === undefined ? [] : [exiled];
   });
 
-const cardMatches = (
+export const cardMatches = (
   ctx: GameContext,
   source: EffectSource,
   card: EngineCardObject,
@@ -149,15 +152,15 @@ const cardMatches = (
     controllerId: source.controllerId,
   });
 
-const manaValueOf = (ctx: GameContext, card: EngineCardObject): number =>
+export const manaValueOf = (ctx: GameContext, card: EngineCardObject): number =>
   cardZoneCandidate(ctx, card, card.ownerId).manaValue ?? 0;
 
-const creaturesOf = (ctx: GameContext, playerId: PlayerId): EnginePermanent[] =>
+export const creaturesOf = (ctx: GameContext, playerId: PlayerId): EnginePermanent[] =>
   ctx.state.battlefield.filter(
     (one) => one.controllerId === playerId && isCreaturePermanent(ctx, one),
   );
 
-function* ask(player: PlayerId, prompt: string, options: string[]): GameGen<number> {
+export function* ask(player: PlayerId, prompt: string, options: string[]): GameGen<number> {
   const answer = yield {
     decisionType: 'general' as const,
     player,
@@ -170,7 +173,7 @@ function* ask(player: PlayerId, prompt: string, options: string[]): GameGen<numb
   return answer.index;
 }
 
-function* choosePlayerOf(
+export function* choosePlayerOf(
   player: PlayerId,
   prompt: string,
   among: readonly EnginePlayerState[],
@@ -192,7 +195,7 @@ function* choosePlayerOf(
 }
 
 /** Any number of these, one at a time. */
-function* chooseAny<T extends EngineCardObject | EnginePermanent>(
+export function* chooseAny<T extends EngineCardObject | EnginePermanent>(
   ctx: GameContext,
   spec: {
     player: PlayerId;
@@ -224,7 +227,7 @@ function* chooseAny<T extends EngineCardObject | EnginePermanent>(
   return chosen;
 }
 
-function* mayCastFree(
+export function* mayCastFree(
   ctx: GameContext,
   source: EffectSource,
   player: EnginePlayerState,
@@ -1015,7 +1018,12 @@ export function* resolveTriggerGambit(
       yield* sacrificeUnlessTotalPower(ctx, source, player, tools.source(), effect.atLeast, tools);
       return;
     case 'searchCurseOntoEnchantedPlayer': {
-      const cursed = livingPlayer(ctx, tools.source()?.attachedTo ?? null);
+      // Destroyed in response, it still knows whom it enchanted (CR 608.2h).
+      const here = tools.source();
+      const cursed = livingPlayer(
+        ctx,
+        here === undefined ? (source.lastKnownFacts?.attachedToObjectId ?? null) : here.attachedTo,
+      );
       if (
         (yield* ask(player.id, `${source.name}: search your library for a Curse card?`, [
           'Search',

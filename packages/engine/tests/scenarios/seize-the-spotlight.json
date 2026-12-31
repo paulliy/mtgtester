@@ -1,0 +1,82 @@
+{
+  "schemaVersion": 1,
+  "card": "Seize the Spotlight",
+  "supportCards": [
+    {
+      "name": "Scenario Ogre",
+      "typeLine": "Creature — Ogre",
+      "manaCost": "{3}",
+      "power": "4",
+      "toughness": "4"
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "seize-the-spotlight-fame-and-fortune",
+      "title": "Seize the Spotlight: one fame and two fortunes",
+      "clauses": [1],
+      "instructions": [
+        "P2 chooses fame, P3 and P4 fortune. Take Scenario Ogre and attack P2 with it."
+      ],
+      "expectedOutcome": "P1 draws two cards, gets two Treasures, and P2 loses 4 life.",
+      "continue": {
+        "throughCombat": true
+      },
+      "seats": {
+        "P1": {
+          "libraryTop": ["Island", "Swamp"],
+          "hand": ["Seize the Spotlight"],
+          "battlefield": ["Mountain", "Mountain", "Mountain"]
+        },
+        "P2": {
+          "battlefield": ["Scenario Ogre"]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/^Cast Seize the Spotlight/"
+        },
+        {
+          "player": "P2",
+          "choose": "/^Fame/"
+        },
+        {
+          "player": "P3",
+          "choose": "/^Fortune/"
+        },
+        {
+          "player": "P4",
+          "choose": "/^Fortune/"
+        },
+        {
+          "player": "P1",
+          "choose": "Declare attackers",
+          "targets": ["P2"]
+        }
+      ],
+      "expect": [
+        {
+          "zone": {
+            "player": "P1",
+            "zone": "hand",
+            "has": ["Island", "Swamp"]
+          }
+        },
+        {
+          "zone": {
+            "player": "P1",
+            "zone": "battlefield",
+            "has": ["Treasure", "Treasure"]
+          }
+        },
+        {
+          "life": {
+            "player": "P2",
+            "equals": 36
+          }
+        }
+      ]
+    }
+  ]
+}

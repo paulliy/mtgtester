@@ -1,0 +1,66 @@
+{
+  "schemaVersion": 1,
+  "card": "Sinister Waltz",
+  "supportCards": [
+    {
+      "name": "Scenario Bear",
+      "typeLine": "Creature — Bear",
+      "manaCost": "{1}",
+      "power": "2",
+      "toughness": "2"
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "sinister-waltz-two-of-three",
+      "title": "Sinister Waltz: two of three at random",
+      "clauses": [1],
+      "instructions": ["Target three Scenario Bears."],
+      "expectedOutcome": "Two enter the battlefield and one goes to the bottom of P1's library.",
+      "seats": {
+        "P1": {
+          "graveyard": ["Scenario Bear", "Scenario Bear", "Scenario Bear"],
+          "hand": ["Sinister Waltz"],
+          "battlefield": ["Mountain", "Mountain", "Mountain", "Swamp", "Mountain"]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/^Cast Sinister Waltz/"
+        },
+        {
+          "player": "P1",
+          "choose": "/^Target/"
+        },
+        {
+          "player": "P1",
+          "choose": "/^Target/"
+        }
+      ],
+      "expect": [
+        {
+          "zone": {
+            "player": "P1",
+            "zone": "battlefield",
+            "has": ["Scenario Bear", "Scenario Bear"]
+          }
+        },
+        {
+          "zone": {
+            "player": "P1",
+            "zone": "graveyard",
+            "lacks": ["Scenario Bear"]
+          }
+        },
+        {
+          "zone": {
+            "player": "P1",
+            "zone": "library",
+            "has": ["Scenario Bear"]
+          }
+        }
+      ]
+    }
+  ]
+}

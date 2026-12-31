@@ -1,0 +1,71 @@
+{
+  "schemaVersion": 1,
+  "card": "Another Round",
+  "supportCards": [
+    {
+      "name": "Scenario Greeter",
+      "typeLine": "Creature — Human",
+      "manaCost": "{1}",
+      "power": "1",
+      "toughness": "1",
+      "oracleText": "When Scenario Greeter enters, you gain 1 life."
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "another-round-blinks-twice",
+      "title": "Another Round: two rounds with X = 1",
+      "clauses": [1],
+      "instructions": ["Cast Another Round with X = 1 and blink Scenario Greeter both times."],
+      "expectedOutcome": "P1 gains 2 life.",
+      "seats": {
+        "P1": {
+          "battlefield": [
+            "Mountain",
+            "Mountain",
+            "Mountain",
+            "Mountain",
+            "Mountain",
+            "Mountain",
+            "Plains",
+            "Scenario Greeter"
+          ],
+          "hand": ["Another Round"]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/^Cast Another Round.*X=1/"
+        },
+        {
+          "player": "P1",
+          "choose": "/Scenario Greeter/"
+        },
+        {
+          "player": "P1",
+          "choose": "/Scenario Greeter/"
+        },
+        {
+          "player": "P1",
+          "choose": "/Scenario Greeter: When/"
+        }
+      ],
+      "expect": [
+        {
+          "life": {
+            "player": "P1",
+            "equals": 42
+          }
+        },
+        {
+          "zone": {
+            "player": "P1",
+            "zone": "battlefield",
+            "has": ["Scenario Greeter"]
+          }
+        }
+      ]
+    }
+  ]
+}

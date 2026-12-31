@@ -1,0 +1,58 @@
+{
+  "schemaVersion": 1,
+  "card": "The Great Aurora",
+  "supportCards": [],
+  "scenarios": [
+    {
+      "id": "the-great-aurora-everything-is-shuffled",
+      "title": "The Great Aurora: nine lands become nine cards",
+      "clauses": [1],
+      "instructions": [
+        "Cast The Great Aurora with nine lands and put nothing onto the battlefield."
+      ],
+      "expectedOutcome": "P1 draws nine cards and The Great Aurora is exiled.",
+      "seats": {
+        "P1": {
+          "hand": ["The Great Aurora"],
+          "battlefield": [
+            "Mountain",
+            "Mountain",
+            "Mountain",
+            "Mountain",
+            "Mountain",
+            "Mountain",
+            "Forest",
+            "Forest",
+            "Forest"
+          ]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/^Cast The Great Aurora/"
+        },
+        {
+          "player": "P1",
+          "choose": "Put no more"
+        }
+      ],
+      "expect": [
+        {
+          "zone": {
+            "player": "P1",
+            "zone": "battlefield",
+            "lacks": ["Forest", "Mountain"]
+          }
+        },
+        {
+          "zone": {
+            "player": "P1",
+            "zone": "exile",
+            "has": ["The Great Aurora"]
+          }
+        }
+      ]
+    }
+  ]
+}

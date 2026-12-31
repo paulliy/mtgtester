@@ -1,0 +1,69 @@
+{
+  "schemaVersion": 1,
+  "card": "Green Sun's Twilight",
+  "supportCards": [
+    {
+      "name": "Scenario Ogre",
+      "typeLine": "Creature — Ogre",
+      "manaCost": "{3}",
+      "power": "4",
+      "toughness": "4"
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "green-suns-twilight-x-is-five",
+      "title": "Green Sun's Twilight: X is 5",
+      "clauses": [1],
+      "instructions": [
+        "Cast Green Sun's Twilight with X = 5. Put Scenario Ogre onto the battlefield and Island into your hand."
+      ],
+      "expectedOutcome": "The other four cards go to the bottom.",
+      "seats": {
+        "P1": {
+          "libraryTop": ["Scenario Ogre", "Island", "Swamp", "Swamp", "Swamp", "Swamp"],
+          "hand": ["Green Sun's Twilight"],
+          "battlefield": ["Mountain", "Mountain", "Mountain", "Mountain", "Mountain", "Forest"]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/^Cast Green Sun's Twilight.*X=5/"
+        },
+        {
+          "player": "P1",
+          "choose": "/Scenario Ogre/"
+        },
+        {
+          "player": "P1",
+          "choose": "/Island/"
+        },
+        {
+          "player": "P1",
+          "choose": "Onto the battlefield"
+        },
+        {
+          "player": "P1",
+          "choose": "Into your hand"
+        }
+      ],
+      "expect": [
+        {
+          "zone": {
+            "player": "P1",
+            "zone": "battlefield",
+            "has": ["Scenario Ogre"]
+          }
+        },
+        {
+          "zone": {
+            "player": "P1",
+            "zone": "hand",
+            "has": ["Island"]
+          }
+        }
+      ]
+    }
+  ]
+}

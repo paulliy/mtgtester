@@ -1,0 +1,35 @@
+{
+  "schemaVersion": 1,
+  "card": "Clowning Around",
+  "supportCards": [],
+  "scenarios": [
+    {
+      "id": "clowning-around-a-roll",
+      "title": "Clowning Around: two Clown Robots and a roll",
+      "clauses": [1],
+      "instructions": ["Cast Clowning Around."],
+      "expectedOutcome": "P1 has two Clown Robots, plus one more on a 1 or a 2.",
+      "seats": {
+        "P1": {
+          "hand": ["Clowning Around"],
+          "battlefield": ["Mountain", "Plains"]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/^Cast Clowning Around/"
+        }
+      ],
+      "expect": [
+        {
+          "zone": {
+            "player": "P1",
+            "zone": "battlefield",
+            "has": ["Clown Robot", "Clown Robot"]
+          }
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,58 @@
+{
+  "schemaVersion": 1,
+  "card": "Retether",
+  "supportCards": [
+    {
+      "name": "Scenario Armor",
+      "typeLine": "Enchantment — Aura",
+      "manaCost": "{W}",
+      "oracleText": "Enchant creature\nEnchanted creature gets +1/+1."
+    },
+    {
+      "name": "Scenario Bear",
+      "typeLine": "Creature — Bear",
+      "manaCost": "{1}",
+      "power": "2",
+      "toughness": "2"
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "retether-an-aura-returns",
+      "title": "Retether: an Aura finds a creature",
+      "clauses": [1],
+      "instructions": ["Cast Retether. Scenario Armor returns attached to Scenario Bear."],
+      "expectedOutcome": "Scenario Bear is 3/3.",
+      "seats": {
+        "P1": {
+          "battlefield": ["Mountain", "Mountain", "Mountain", "Plains", "Scenario Bear"],
+          "graveyard": ["Scenario Armor"],
+          "hand": ["Retether"]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/^Cast Retether/"
+        }
+      ],
+      "expect": [
+        {
+          "stats": {
+            "card": "Scenario Bear",
+            "power": 3,
+            "toughness": 3,
+            "player": "P1"
+          }
+        },
+        {
+          "zone": {
+            "player": "P1",
+            "zone": "battlefield",
+            "has": ["Scenario Armor"]
+          }
+        }
+      ]
+    }
+  ]
+}

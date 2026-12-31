@@ -24,6 +24,8 @@ import {
   attachPermanent,
   canAttach,
   createTokensThatMayDevour,
+  paysEntersUnlessDiscard,
+  type CopyTokenSpec,
   moveObject,
   moveObjects,
 } from '../state/objects';
@@ -672,16 +674,18 @@ export function* resolveTriggerDeed(
         ]);
       return;
     }
-    case 'createCopiedToken':
-      yield* createTokensThatMayDevour(
-        ctx,
-        effect.spec,
-        tokenCreationMultiplierFor(ctx, player.id),
-        player.id,
-        false,
-        true,
-      );
+    case 'createCopiedToken': {
+      const { spec } = effect;
+      // Each token pays the entry cost it copied (Mox Diamond), or is never created (CR 707.5).
+      const cost = (spec as CopyTokenSpec).copyDefinition?.entersUnlessDiscard;
+      const copied = { ...source, name: spec.name } as unknown as EnginePermanent;
+      let entering = tokenCreationMultiplierFor(ctx, player.id);
+      if (cost !== undefined)
+        for (let n = entering; n > 0; n--)
+          if (!(yield* paysEntersUnlessDiscard(ctx, copied, player.id, cost))) entering--;
+      yield* createTokensThatMayDevour(ctx, spec, entering, player.id, false, true);
       return;
+    }
     case 'counterExileThenMayCast': {
       const targetId = tools.ref(effect.target);
       const cardId = ctx.state.stack.find((entry) => entry.id === targetId)?.card?.cardId;

@@ -6,20 +6,20 @@ Each of the 5917 cards in the [EDHREC ready list](edhrec-ready-list.md) that is 
 
 | Failing slot | Cards | Share of slots |
 | ------------ | ----: | -------------: |
-| line | 3823 | 19.34% |
-| subject | 999 | 4.58% |
-| effect | 638 | 2.77% |
+| line | 3877 | 19.50% |
+| subject | 985 | 4.54% |
+| effect | 601 | 2.65% |
 | cost | 171 | 0.59% |
 | target | 98 | 0.37% |
 | trigger event | 74 | 0.28% |
 | condition | 65 | 0.21% |
-| amount | 37 | 0.11% |
-| card filter | 8 | 0.02% |
+| amount | 35 | 0.10% |
+| card filter | 7 | 0.02% |
 | spell filter | 4 | 0.02% |
 
 `line` means no slot recorded a failure inside the line: the line matched no sentence shape at all.
 
-## line (3823)
+## line (3877)
 
 - 11 × `modular n` (Arcbound Ravager, Arcbound Crusher, Scrapyard Recombiner)
 - 10 × `when this land enters, it deals n damage to target opponent` (Abraded Bluffs, Bristling Backwoods, Jagged Barrens)
@@ -37,7 +37,7 @@ Each of the 5917 cards in the [EDHREC ready list](edhrec-ready-list.md) that is 
 - 5 × `suspend n—{m}` (Search for Tomorrow, Sol Talisman, Ancestral Vision)
 - 5 × `prowess` (Stormcatch Mentor, Queen Brahne, Monastery Swiftspear)
 
-## subject (999)
+## subject (985)
 
 - 26 × `target creature you control` (Bridgeworks Battle, Tyvar's Stand, Sylvan Safekeeper)
 - 25 × `~` (Yahenni, Undying Partisan, Paradise Druid, Poison Dart Frog)
@@ -55,19 +55,19 @@ Each of the 5917 cards in the [EDHREC ready list](edhrec-ready-list.md) that is 
 - 5 × `that creature` (Tragic Slip, Reyav, Master Smith, Ogre Battledriver)
 - 5 × `creatures with different powers` (Augur of Autumn, Redemption Choir, Leinore, Autumn Sovereign)
 
-## effect (638)
+## effect (601)
 
 - 12 × `look at the top n cards of your library` (Experimental Augury, Flow State, Kamahl's Druidic Vow)
 - 7 × `attacking` (Ilharg, the Raze-Boar, Persistent Marshstalker, Minion of the Mighty)
 - 7 × `ninjutsu {m}{m}` (Ingenious Infiltrator, Ninja of the Deep Hours, Moonsnare Specialist)
 - 7 × `attach it to target creature you control` (Celestial Armor, Maul of the Skyclaves, Cliffhaven Kitesail)
-- 6 × `reveal the top n cards of your library` (Genesis Wave, Genesis Hydra, Bounty of Skemfar)
 - 6 × `exile the top n cards of your library` (Sword of Forge and Frontier, Ignite the Future, Commune with Lava)
 - 5 × `target player draws n cards` (Blue Sun's Zenith, Damnable Pact, Stroke of Genius)
 - 5 × `each player shuffles their hand` (Echo of Eons, Timetwister, Day's Undoing)
 - 5 × `living weapon` (Bitterthorn, Nissa's Animus, Batterbone, Lashwrithe)
 - 4 × `eternalize {m}{m}{m}` (Fanatic of Rhonas, Timeless Witness, Adorned Pouncer)
 - 4 × `adapt n` (Evolution Witness, Benthic Biomancer, Zegana, Utopian Speaker)
+- 4 × `reveal the top n cards of your library` (Genesis Wave, Genesis Hydra, Bounty of Skemfar)
 - 4 × `enchantments` (Bane of Progress, Fade from History, Death Begets Life)
 - 4 × `that player adds n mana of any type that land produced` (Mana Flare, Heartbeat of Spring, Dictate of Karametra)
 - 4 × `sacrifice it unless you pay {m}` (Gateway Plaza, Rupture Spire, Transguild Promenade)
@@ -145,7 +145,7 @@ Each of the 5917 cards in the [EDHREC ready list](edhrec-ready-list.md) that is 
 - 1 × `a counter was put on ~ this turn` (Wakka, Devoted Guardian)
 - 1 × `a nonland permanent left the battlefield this turn or a spell was warped this turn` (Elegy Acolyte)
 
-## amount (37)
+## amount (35)
 
 - 10 × `its power` (Threefold Thunderhulk, Itzquinth, Firstborn of Gishath, Widespread Brutality)
 - 2 × `the power of target creature you control` (Soul's Majesty, Wall of Reverence)
@@ -160,15 +160,14 @@ Each of the 5917 cards in the [EDHREC ready list](edhrec-ready-list.md) that is 
 - 1 × `twice the number of vehicles you control` (Surgehacker Mech)
 - 1 × `the power of the creature that died` (Death's Presence)
 - 1 × `the amount of damage dealt to it this turn` (Tangled Colony)
-- 1 × `the greatest mana value of a commander they own on the battlefield or in the command zone` (Imposing Grandeur)
-- 1 × `the difference between those players' life totals` (Profane Transfusion)
+- 1 × `twice the number of creature cards in your graveyard` (Siegfried, Famed Swordsman)
+- 1 × `any number of` (Flux)
 
-## card filter (8)
+## card filter (7)
 
 - 2 × `creature card with mana value n` (Kinscaer Sentry, Paladin Elizabeth Taggerdy)
 - 1 × `spell` (Sunken Palace)
 - 1 × `island, pirate,` (Mary Read and Anne Bonny)
-- 1 × `number of zombie creature cards equal to the number of zombies sacrificed this way` (Empty the Laboratory)
 - 1 × `nonbattle permanent` (Invasion of Tolvada)
 - 1 × `artifact, enchantment, and planeswalker` (Triumphant Reckoning)
 - 1 × `green` (Revive)

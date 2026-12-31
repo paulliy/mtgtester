@@ -1,0 +1,102 @@
+{
+  "schemaVersion": 1,
+  "card": "Emergent Ultimatum",
+  "supportCards": [
+    {
+      "name": "Scenario Cub",
+      "typeLine": "Creature — Bear",
+      "manaCost": "{G}",
+      "power": "1",
+      "toughness": "1"
+    },
+    {
+      "name": "Scenario Brute",
+      "typeLine": "Creature — Ogre",
+      "manaCost": "{2}{R}",
+      "power": "3",
+      "toughness": "3"
+    },
+    {
+      "name": "Scenario Lion",
+      "typeLine": "Creature — Cat",
+      "manaCost": "{W}",
+      "power": "2",
+      "toughness": "1"
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "emergent-ultimatum-an-opponent-says-no",
+      "title": "Emergent Ultimatum: one of three goes back",
+      "clauses": [1],
+      "instructions": [
+        "Find Scenario Cub, Scenario Brute and Scenario Lion. P2 shuffles away Scenario Brute, and you cast the other two."
+      ],
+      "expectedOutcome": "Scenario Cub and Scenario Lion enter the battlefield.",
+      "seats": {
+        "P1": {
+          "libraryTop": ["Scenario Cub", "Scenario Brute", "Scenario Lion"],
+          "hand": ["Emergent Ultimatum"],
+          "battlefield": ["Swamp", "Swamp", "Forest", "Forest", "Forest", "Island", "Island"]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/^Cast Emergent Ultimatum/"
+        },
+        {
+          "player": "P1",
+          "choose": "/Scenario Cub/"
+        },
+        {
+          "player": "P1",
+          "choose": "/Scenario Brute/"
+        },
+        {
+          "player": "P1",
+          "choose": "/Scenario Lion/"
+        },
+        {
+          "player": "P1",
+          "choose": "/P2/"
+        },
+        {
+          "player": "P2",
+          "choose": "/Scenario Brute/"
+        },
+        {
+          "player": "P1",
+          "choose": "/Cast Scenario Cub/"
+        },
+        {
+          "player": "P1",
+          "choose": "/Cast Scenario Lion/"
+        }
+      ],
+      "expect": [
+        {
+          "zone": {
+            "player": "P1",
+            "zone": "battlefield",
+            "has": ["Scenario Cub", "Scenario Lion"]
+          }
+        },
+        {
+          "zone": {
+            "player": "P1",
+            "zone": "library",
+            "has": ["Scenario Brute"]
+          }
+        },
+        {
+          "zone": {
+            "player": "P1",
+            "zone": "exile",
+            "has": ["Emergent Ultimatum"]
+          }
+        }
+      ]
+    }
+  ]
+}

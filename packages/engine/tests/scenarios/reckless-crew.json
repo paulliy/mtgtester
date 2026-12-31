@@ -1,0 +1,47 @@
+{
+  "schemaVersion": 1,
+  "card": "Reckless Crew",
+  "supportCards": [
+    {
+      "name": "Scenario Blade",
+      "typeLine": "Artifact — Equipment",
+      "manaCost": "{1}",
+      "oracleText": "Equipped creature gets +2/+0.\nEquip {1}"
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "reckless-crew-arms-a-dwarf",
+      "title": "Reckless Crew: a Dwarf for each Equipment",
+      "clauses": [1],
+      "instructions": ["Cast Reckless Crew with one Scenario Blade and attach it to the Dwarf."],
+      "expectedOutcome": "P1 creates one Dwarf Berserker, now 4/1.",
+      "seats": {
+        "P1": {
+          "battlefield": ["Mountain", "Mountain", "Mountain", "Mountain", "Scenario Blade"],
+          "hand": ["Reckless Crew"]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/^Cast Reckless Crew/"
+        },
+        {
+          "player": "P1",
+          "choose": "/Scenario Blade/"
+        }
+      ],
+      "expect": [
+        {
+          "stats": {
+            "card": "Dwarf Berserker",
+            "power": 4,
+            "toughness": 1,
+            "player": "P1"
+          }
+        }
+      ]
+    }
+  ]
+}

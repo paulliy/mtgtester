@@ -62140,6 +62140,1026 @@
         }
       ],
       "gameplayAiScenarioIds": []
+    },
+    "4baa6145-216e-476b-b178-aaaa1e633701": {
+      "name": "Tempt with Discovery",
+      "oracleSha256": "b4fdac6c336f04aee55e431c4923f81902b081dd64c1057c83d12bc320f019ac",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "Tempting offer — Search your library for a land card and put it onto the battlefield. Each opponent may search their library for a land card and put it onto the battlefield. For each opponent who searches a library this way, search your library for a land card and put it onto the battlefield. Then each player who searched a library this way shuffles.",
+          "implementation": [
+            "interpreter: each opponent may search too, and you search again for each who does"
+          ],
+          "engineTestIds": [
+            "cards/tempt-with-discovery.test.ts::tempt-with-discovery-one-opponent-accepts"
+          ],
+          "viewerScenarioIds": ["tempt-with-discovery-one-opponent-accepts"]
+        }
+      ],
+      "gameplayAiScenarioIds": []
+    },
+    "76c142ef-0f07-4215-8d11-d25f7114c70d": {
+      "name": "Tempt with Reflections",
+      "oracleSha256": "c9b7539acaf0a8fd14f99bde33c2e0c36748f70ecab3ec86cdee4292f9b73ef2",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "Tempting offer — Choose target creature you control. Create a token that's a copy of that creature. Each opponent may create a token that's a copy of that creature. For each opponent who does, create a token that's a copy of that creature.",
+          "implementation": [
+            "interpreter: copies your creature, and once more for each opponent who takes a copy"
+          ],
+          "engineTestIds": [
+            "cards/tempt-with-reflections.test.ts::tempt-with-reflections-one-opponent-accepts"
+          ],
+          "viewerScenarioIds": ["tempt-with-reflections-one-opponent-accepts"]
+        }
+      ],
+      "gameplayAiScenarioIds": []
+    },
+    "10aff3f6-8347-4e1b-b8e7-c204c9e46657": {
+      "name": "Wheel of Misfortune",
+      "oracleSha256": "3356e8fa40af8ae10809511eaa4da04b0073b7d15a91440ad21d78543ca83bf1",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "Each player secretly chooses a number 0 or greater, then all players reveal those numbers simultaneously and determine the highest and lowest numbers revealed this way. Wheel of Misfortune deals damage equal to the highest number to each player who chose that number. Each player who didn't choose the lowest number discards their hand, then draws seven cards.",
+          "implementation": [
+            "interpreter: secret numbers: the highest is damaged, all but the lowest wheel"
+          ],
+          "engineTestIds": ["cards/wheel-of-misfortune.test.ts::wheel-of-misfortune-four-numbers"],
+          "viewerScenarioIds": ["wheel-of-misfortune-four-numbers"]
+        }
+      ],
+      "gameplayAiScenarioIds": []
+    },
+    "3d1b09a3-f151-4218-974b-02bb6159247a": {
+      "name": "Seize the Spotlight",
+      "oracleSha256": "d19b3db4d0bf4dcf2b4c3ba968b6bd5c61a93cc5f4d750228ae1e121acf0d6db",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "Each opponent chooses fame or fortune. For each player who chose fame, gain control of a creature that player controls until end of turn. Untap those creatures and they gain haste until end of turn. For each player who chose fortune, you draw a card and create a Treasure token.",
+          "implementation": [
+            "interpreter: each opponent lends a creature or gives you a card and a Treasure"
+          ],
+          "engineTestIds": [
+            "cards/seize-the-spotlight.test.ts::seize-the-spotlight-fame-and-fortune"
+          ],
+          "viewerScenarioIds": ["seize-the-spotlight-fame-and-fortune"]
+        }
+      ],
+      "gameplayAiScenarioIds": []
+    },
+    "66e42be3-5125-41b4-9efe-8a6a66899bb6": {
+      "name": "Ringsight",
+      "oracleSha256": "5bf471181cb608d08f3d5f7214a412dbb6aa96bf4a680b295789e1161541eb5a",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "The Ring tempts you. Search your library for a card that shares a color with a legendary creature you control, reveal it, put it into your hand, then shuffle.",
+          "implementation": [
+            "interpreter: searches for a card sharing a color with your legendary creatures"
+          ],
+          "engineTestIds": ["cards/ringsight.test.ts::ringsight-shares-a-color"],
+          "viewerScenarioIds": ["ringsight-shares-a-color"]
+        }
+      ],
+      "gameplayAiScenarioIds": []
+    },
+    "3b6ef144-bb98-4686-9718-204f1c3cf020": {
+      "name": "Worldsoul's Rage",
+      "oracleSha256": "4742f0c31cd203e3b9f37f1145f486639440f17086f0cd229a7928ec0370adb3",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "Worldsoul's Rage deals X damage to any target. Put up to X land cards from your hand and/or graveyard onto the battlefield tapped.",
+          "implementation": [
+            "interpreter: X damage, then up to X lands from hand and graveyard enter tapped"
+          ],
+          "engineTestIds": ["cards/worldsouls-rage.test.ts::worldsouls-rage-two-lands"],
+          "viewerScenarioIds": ["worldsouls-rage-two-lands"]
+        }
+      ],
+      "gameplayAiScenarioIds": []
+    },
+    "fecbbc79-2f74-46b3-a049-45736f904f58": {
+      "name": "Prisoner's Dilemma",
+      "oracleSha256": "0cbf777b5144efacf34dae815f0f2a0e1c3ce02f00347aa4946675b1694a70c0",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "Each opponent secretly chooses silence or snitch, then the choices are revealed. If each opponent chose silence, Prisoner's Dilemma deals 4 damage to each of them. If each opponent chose snitch, Prisoner's Dilemma deals 8 damage to each of them. Otherwise, Prisoner's Dilemma deals 12 damage to each opponent who chose silence.",
+          "implementation": [
+            "interpreter: each opponent secretly picks silence or snitch, and the answers set the damage"
+          ],
+          "engineTestIds": ["cards/prisoners-dilemma.test.ts::prisoners-dilemma-one-betrayed"],
+          "viewerScenarioIds": ["prisoners-dilemma-one-betrayed"]
+        },
+        {
+          "oracleText": "Flashback {5}{R}{R}",
+          "implementation": ["interpreter: other printed line"],
+          "engineTestIds": [],
+          "viewerScenarioIds": []
+        }
+      ],
+      "gameplayAiScenarioIds": []
+    },
+    "b693c24f-07d9-40fa-aa4a-8f7ba61f3452": {
+      "name": "Retether",
+      "oracleSha256": "3e08330e88e45211635a20b303a69dea17367c3537658ce644a090978394a790",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "Return each Aura card from your graveyard to the battlefield. Only creatures can be enchanted this way. (Aura cards that can't enchant a creature on the battlefield remain in your graveyard.)",
+          "implementation": ["interpreter: returns your Auras onto creatures"],
+          "engineTestIds": ["cards/retether.test.ts::retether-an-aura-returns"],
+          "viewerScenarioIds": ["retether-an-aura-returns"]
+        }
+      ],
+      "gameplayAiScenarioIds": []
+    },
+    "dbe792f9-22be-4972-b418-99a6190c4421": {
+      "name": "Transmute Artifact",
+      "oracleSha256": "41b80d3e61a11defa6425dcdc48b1a5d20c6f27a53457859dac5fdab898ac71d",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "Sacrifice an artifact. If you do, search your library for an artifact card. If that card's mana value is less than or equal to the sacrificed artifact's mana value, put it onto the battlefield. If it's greater, you may pay {X}, where X is the difference. If you do, put it onto the battlefield. If you don't, put it into its owner's graveyard. Then shuffle.",
+          "implementation": [
+            "interpreter: finds an artifact and pays the difference in mana value, or loses it"
+          ],
+          "engineTestIds": [
+            "cards/transmute-artifact.test.ts::transmute-artifact-pays-the-difference"
+          ],
+          "viewerScenarioIds": ["transmute-artifact-pays-the-difference"]
+        }
+      ],
+      "gameplayAiScenarioIds": []
+    },
+    "8095ca78-db19-4724-a6ff-eacc85fa2274": {
+      "name": "Another Round",
+      "oracleSha256": "6f02ee65902101ae4e5013180be118c2d1ae17ce20a3f78479d4f2e1e2ab3787",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "Exile any number of creatures you control, then return them to the battlefield under their owner's control. Then repeat this process X more times.",
+          "implementation": [
+            "interpreter: exiles any number of your creatures and returns them, again and again"
+          ],
+          "engineTestIds": ["cards/another-round.test.ts::another-round-blinks-twice"],
+          "viewerScenarioIds": ["another-round-blinks-twice"]
+        }
+      ],
+      "gameplayAiScenarioIds": []
+    },
+    "9d2aea05-f55c-4355-950f-bfdc4e985e80": {
+      "name": "Selvala's Stampede",
+      "oracleSha256": "a668ff5ac1d4b353af02770b4c4e1bf3519ae631dd44c64b825d72388ae34d11",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "Council's dilemma — Starting with you, each player votes for wild or free. Reveal cards from the top of your library until you reveal a creature card for each wild vote. Put those creature cards onto the battlefield, then shuffle the rest into your library. You may put a permanent card from your hand onto the battlefield for each free vote.",
+          "implementation": [
+            "interpreter: votes for wild reveal creatures, votes for free put permanents from hand"
+          ],
+          "engineTestIds": [
+            "cards/selvalas-stampede.test.ts::selvalas-stampede-three-wild-one-free"
+          ],
+          "viewerScenarioIds": ["selvalas-stampede-three-wild-one-free"]
+        }
+      ],
+      "gameplayAiScenarioIds": []
+    },
+    "615b4189-e800-408b-99e0-71ae7089b937": {
+      "name": "Dance with Calamity",
+      "oracleSha256": "f0363e3eae2fe9d461954f0446ae8f01e7c946728be1a10e8070080d14666ad6",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "Shuffle your library. As many times as you choose, you may exile the top card of your library. If the total mana value of the cards exiled this way is 13 or less, you may cast any number of spells from among those cards without paying their mana costs.",
+          "implementation": [
+            "interpreter: exiles cards until you stop, and casts them if they total 13 or less"
+          ],
+          "engineTestIds": ["cards/dance-with-calamity.test.ts::dance-with-calamity-stops-in-time"],
+          "viewerScenarioIds": ["dance-with-calamity-stops-in-time"]
+        }
+      ],
+      "gameplayAiScenarioIds": []
+    },
+    "591edddc-3736-44cf-9719-117c24ff3980": {
+      "name": "Make an Example",
+      "oracleSha256": "1d4f3f137c5e1d91a45924223b2b02caf025e2143fbe26ed89aa5d92327fba2d",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "Each opponent separates the creatures they control into two piles. For each opponent, you choose one of their piles. Each opponent sacrifices the creatures in their chosen pile. (Piles can be empty.)",
+          "implementation": [
+            "interpreter: opponents split their creatures into piles and you choose the sacrifices"
+          ],
+          "engineTestIds": ["cards/make-an-example.test.ts::make-an-example-one-pile"],
+          "viewerScenarioIds": ["make-an-example-one-pile"]
+        }
+      ],
+      "gameplayAiScenarioIds": []
+    },
+    "67183256-23cc-4af5-991e-d7148e942c63": {
+      "name": "Bring to Light",
+      "oracleSha256": "dd109c3e3c9833c4a664b54f749afbc99c49e0823cd20e9336f916098b1f1efc",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "Converge — Search your library for a creature, instant, or sorcery card with mana value less than or equal to the number of colors of mana spent to cast this spell, exile that card, then shuffle. You may cast that card without paying its mana cost.",
+          "implementation": ["interpreter: casts a found card limited by the colors of mana spent"],
+          "engineTestIds": ["cards/bring-to-light.test.ts::bring-to-light-three-colors"],
+          "viewerScenarioIds": ["bring-to-light-three-colors"]
+        }
+      ],
+      "gameplayAiScenarioIds": []
+    },
+    "7aa34ef4-5e11-491b-8dbe-6ef80e0ad26c": {
+      "name": "Disorienting Choice",
+      "oracleSha256": "df30680242640a33a9bcf50820a4a9a41ada1b9edf234b8a9d2d31e8fea4ec51",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "For each opponent, choose up to one target artifact or enchantment that player controls. For each permanent chosen this way, its controller may exile it. Then if one or more of the chosen permanents are still on the battlefield, you search your library for up to that many land cards, put them onto the battlefield tapped, then shuffle.",
+          "implementation": ["interpreter: targets are exiled, or else give you lands"],
+          "engineTestIds": [
+            "cards/disorienting-choice.test.ts::disorienting-choice-one-exiles-one-keeps"
+          ],
+          "viewerScenarioIds": ["disorienting-choice-one-exiles-one-keeps"]
+        }
+      ],
+      "gameplayAiScenarioIds": []
+    },
+    "01c2b66a-66d1-4282-a078-b1fa737c57f4": {
+      "name": "Pir's Whim",
+      "oracleSha256": "91140d3ca70f95f6c47265382b1bec4cd3d505e7f9af66410dc9f8b20ab5f558",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "For each player, choose friend or foe. Each friend searches their library for a land card, puts it onto the battlefield tapped, then shuffles. Each foe sacrifices an artifact or enchantment of their choice.",
+          "implementation": [
+            "interpreter: friends find lands, foes sacrifice an artifact or enchantment"
+          ],
+          "engineTestIds": ["cards/pirs-whim.test.ts::pirs-whim-a-friend-and-foes"],
+          "viewerScenarioIds": ["pirs-whim-a-friend-and-foes"]
+        }
+      ],
+      "gameplayAiScenarioIds": []
+    },
+    "1c2d6b55-653a-41fd-8a5e-6463a992640b": {
+      "name": "Virtus's Maneuver",
+      "oracleSha256": "cd4c29a25c330998746cdb8d52b72759bf4c3da62ee776b5fdd49ae084db0f5e",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "For each player, choose friend or foe. Each friend returns a creature card from their graveyard to their hand. Each foe sacrifices a creature of their choice.",
+          "implementation": [
+            "interpreter: friends return a creature card, foes sacrifice a creature"
+          ],
+          "engineTestIds": ["cards/virtuss-maneuver.test.ts::virtuss-maneuver-a-friend-and-foes"],
+          "viewerScenarioIds": ["virtuss-maneuver-a-friend-and-foes"]
+        }
+      ],
+      "gameplayAiScenarioIds": []
+    },
+    "c3575cf9-847a-472c-94b3-ef70712c297d": {
+      "name": "Khorvath's Fury",
+      "oracleSha256": "082c90b9fe267009beb1432a0db5ff94f72abeee4363cc91c114860824341bbd",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "For each player, choose friend or foe. Each friend discards all cards from their hand, then draws that many cards plus one. Khorvath's Fury deals damage to each foe equal to the number of cards in their hand.",
+          "implementation": ["interpreter: friends renew their hands, foes are damaged for theirs"],
+          "engineTestIds": ["cards/khorvaths-fury.test.ts::khorvaths-fury-a-friend-and-foes"],
+          "viewerScenarioIds": ["khorvaths-fury-a-friend-and-foes"]
+        }
+      ],
+      "gameplayAiScenarioIds": []
+    },
+    "8b834f83-951b-4b5c-b9f1-3d860baa3c0e": {
+      "name": "Winnowing",
+      "oracleSha256": "65bbe7578b16b0f7a3f83b8c6df96272cb97d69061ee9cb49196f3065238cfb7",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "Convoke (Your creatures can help cast this spell. Each creature you tap while casting this spell pays for {1} or one mana of that creature's color.)",
+          "implementation": [
+            "interpreter: one creature stays for each player, with those sharing its types"
+          ],
+          "engineTestIds": ["cards/winnowing.test.ts::winnowing-keeps-the-bears"],
+          "viewerScenarioIds": ["winnowing-keeps-the-bears"]
+        },
+        {
+          "oracleText": "For each player, you choose a creature that player controls. Then each player sacrifices all other creatures they control that don't share a creature type with the chosen creature they control.",
+          "implementation": ["interpreter: other printed line"],
+          "engineTestIds": [],
+          "viewerScenarioIds": []
+        }
+      ],
+      "gameplayAiScenarioIds": []
+    },
+    "4abda0ad-0a2b-4bd9-81c7-56329e62311d": {
+      "name": "Stick Together",
+      "oracleSha256": "62dd73e98a0a61683ff51628dbb660aa842479dc1f4cddc26131a5683660ef67",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "Each player chooses a party from among creatures they control, then sacrifices the rest. (To choose a party, choose up to one each of Cleric, Rogue, Warrior, and Wizard.)",
+          "implementation": ["interpreter: each player keeps a party and sacrifices the rest"],
+          "engineTestIds": ["cards/stick-together.test.ts::stick-together-the-party-stays"],
+          "viewerScenarioIds": ["stick-together-the-party-stays"]
+        }
+      ],
+      "gameplayAiScenarioIds": []
+    },
+    "c9ef02d6-717d-4f2a-aa10-0af717d6360f": {
+      "name": "Imposing Grandeur",
+      "oracleSha256": "7860fcf6d7a1be0691998ed1cce0d8c06ba386afec4e9ab95b8df028458f1257",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "Each player may discard their hand and draw cards equal to the greatest mana value of a commander they own on the battlefield or in the command zone.",
+          "implementation": [
+            "interpreter: each player may renew their hand for a commander's mana value"
+          ],
+          "engineTestIds": ["cards/imposing-grandeur.test.ts::imposing-grandeur-no-commander"],
+          "viewerScenarioIds": ["imposing-grandeur-no-commander"]
+        }
+      ],
+      "gameplayAiScenarioIds": []
+    },
+    "2eaee808-b72a-4950-ab4f-ab8e8d12f838": {
+      "name": "Profane Transfusion",
+      "oracleSha256": "fb74a2a1b327ba44378911df8f711138325b7286c602b8739965d74a4166bcc1",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "Two target players exchange life totals. You create an X/X colorless Horror artifact creature token, where X is the difference between those players' life totals.",
+          "implementation": [
+            "interpreter: exchanges life totals and makes a Horror of the difference"
+          ],
+          "engineTestIds": ["cards/profane-transfusion.test.ts::profane-transfusion-five-apart"],
+          "viewerScenarioIds": ["profane-transfusion-five-apart"]
+        }
+      ],
+      "gameplayAiScenarioIds": []
+    },
+    "50a228a2-c8b6-4416-b0ab-417926a9b9b6": {
+      "name": "Warp World",
+      "oracleSha256": "7b0e90df048e1d0ced5e0d86f7a5d524e72f929d3c4e2ea82a938b25d4270382",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "Each player shuffles all permanents they own into their library, then reveals that many cards from the top of their library. Each player puts all artifact, creature, and land cards revealed this way onto the battlefield, then does the same for enchantment cards, then puts all cards revealed this way that weren't put onto the battlefield on the bottom of their library.",
+          "implementation": [
+            "interpreter: everything is shuffled away and as many cards are revealed"
+          ],
+          "engineTestIds": ["cards/warp-world.test.ts::warp-world-a-new-world"],
+          "viewerScenarioIds": ["warp-world-a-new-world"]
+        }
+      ],
+      "gameplayAiScenarioIds": []
+    },
+    "efc12acf-ffef-40a6-b2ce-fe93e89ad840": {
+      "name": "Plague of Vermin",
+      "oracleSha256": "cfba9f7f680c9ef331933330f509bf9e1d4170f5c508c5b7b172c21e9ed2fbfb",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "Starting with you, each player may pay any amount of life. Repeat this process until no one pays life. Each player creates a 1/1 black Rat creature token for each 1 life they paid this way.",
+          "implementation": ["interpreter: rounds of life payments become Rats"],
+          "engineTestIds": ["cards/plague-of-vermin.test.ts::plague-of-vermin-two-rounds"],
+          "viewerScenarioIds": ["plague-of-vermin-two-rounds"]
+        }
+      ],
+      "gameplayAiScenarioIds": []
+    },
+    "cb91e09e-f7fb-44bc-b78f-de29705bd2d6": {
+      "name": "Mob Verdict",
+      "oracleSha256": "82884d4bd5d2a9fbaae2ae1f559a622fbe09bdf94c72d7517bf2b85c7c98b77d",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "Secret council — Each player secretly votes for another player, then those votes are revealed. For each vote an opponent received, Mob Verdict deals 2 damage to that player and each creature that player controls. For each vote you received, draw a card.",
+          "implementation": ["interpreter: secret votes for players deal damage and draw cards"],
+          "engineTestIds": ["cards/mob-verdict.test.ts::mob-verdict-two-votes"],
+          "viewerScenarioIds": ["mob-verdict-two-votes"]
+        }
+      ],
+      "gameplayAiScenarioIds": []
+    },
+    "58d944fb-d1ba-4141-baaf-37dd10978656": {
+      "name": "Truth or Consequences",
+      "oracleSha256": "a44f3e8940ba291024c0915afd5153d4dc8741322f6c4ceb93a205ceec19ae4b",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "Secret council — Each player secretly votes for truth or consequences, then those votes are revealed. You draw cards equal to the number of truth votes. Then choose an opponent at random. Truth or Consequences deals 3 damage to that player for each consequences vote.",
+          "implementation": ["interpreter: secret votes draw cards or damage a random opponent"],
+          "engineTestIds": ["cards/truth-or-consequences.test.ts::truth-or-consequences-all-truth"],
+          "viewerScenarioIds": ["truth-or-consequences-all-truth"]
+        }
+      ],
+      "gameplayAiScenarioIds": []
+    },
+    "b6756608-a618-4e26-a090-ea8fc992def1": {
+      "name": "Game of Chaos",
+      "oracleSha256": "a30d189996c04bceecc5c5c34bbb0ecaca82e9118fa2b32564af6fc9db8c3225",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "Flip a coin. If you win the flip, you gain 1 life and target opponent loses 1 life, and you decide whether to flip again. If you lose the flip, you lose 1 life and that opponent gains 1 life, and that player decides whether to flip again. Double the life stakes with each flip.",
+          "implementation": ["interpreter: a coin duel for stakes that double"],
+          "engineTestIds": ["cards/game-of-chaos.test.ts::game-of-chaos-one-flip"],
+          "viewerScenarioIds": ["game-of-chaos-one-flip"]
+        }
+      ],
+      "gameplayAiScenarioIds": []
+    },
+    "92ac8aa4-e23c-4ed9-8317-c249a17ce3d2": {
+      "name": "Eventide's Shadow",
+      "oracleSha256": "ff7192ca07e6a7ca1a91a942d855b0d5822dda4361462e234bc6f5c24089556e",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "Remove any number of counters from among permanents on the battlefield. You draw cards and lose life equal to the number of counters removed this way.",
+          "implementation": [
+            "interpreter: removes any counters, then draws and loses life for each"
+          ],
+          "engineTestIds": ["cards/eventides-shadow.test.ts::eventides-shadow-three-counters"],
+          "viewerScenarioIds": ["eventides-shadow-three-counters"]
+        }
+      ],
+      "gameplayAiScenarioIds": []
+    },
+    "89e90361-822f-42b6-9ed9-d94e6d24fb95": {
+      "name": "Attempted Murder",
+      "oracleSha256": "14b2238485e5c7f0124d2590e6fdef64b28cb0b8e896757d9320fcf7a14c2700",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "Choose target creature. Roll X six-sided dice. For each even result, put two -1/-1 counters on that creature. For each odd result, create a 1/2 blue Bird creature token with flying named Storm Crow.",
+          "implementation": ["interpreter: rolls X dice for counters and Storm Crows"],
+          "engineTestIds": ["cards/attempted-murder.test.ts::attempted-murder-three-dice"],
+          "viewerScenarioIds": ["attempted-murder-three-dice"]
+        }
+      ],
+      "gameplayAiScenarioIds": []
+    },
+    "14421f6a-2cd6-4438-9ac9-dc06d2c7befb": {
+      "name": "Circuits Act",
+      "oracleSha256": "1874ef54a81b48c349e09269b6248bbc8d24429794848d269daadf0937eff66f",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "Roll three six-sided dice. For each different result, create a 1/1 white Clown Robot artifact creature token.",
+          "implementation": ["interpreter: a Clown Robot for each different result"],
+          "engineTestIds": ["cards/circuits-act.test.ts::circuits-act-three-dice"],
+          "viewerScenarioIds": ["circuits-act-three-dice"]
+        }
+      ],
+      "gameplayAiScenarioIds": []
+    },
+    "9ae778b4-f8dd-4dec-b949-5b8c29120512": {
+      "name": "Clowning Around",
+      "oracleSha256": "2a65b528d9932537d6547d52e1bf5dc28cc2376b55a72e0a55bb7b610848d9a7",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "Create two 1/1 white Clown Robot artifact creature tokens, then roll a six-sided die. If the result is equal to or less than the number of Robots you control, create a 1/1 white Clown Robot artifact creature token.",
+          "implementation": ["interpreter: two Clown Robots, and perhaps a third by the die"],
+          "engineTestIds": ["cards/clowning-around.test.ts::clowning-around-a-roll"],
+          "viewerScenarioIds": ["clowning-around-a-roll"]
+        }
+      ],
+      "gameplayAiScenarioIds": []
+    },
+    "d22ea32b-2128-4dcc-8b1c-c4c52f0b2f45": {
+      "name": "Rejoin the Fight",
+      "oracleSha256": "d797acf6f6119d041be0a5da90bddaa27a8c4f6b2588cc73dc21bbd84f1ee731",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "Mill three cards. Then starting with the next opponent in turn order, each opponent chooses a creature card in your graveyard that hasn't been chosen. Return each card chosen this way to the battlefield under your control.",
+          "implementation": [
+            "interpreter: mills, then each opponent chooses a creature card to return"
+          ],
+          "engineTestIds": ["cards/rejoin-the-fight.test.ts::rejoin-the-fight-opponents-choose"],
+          "viewerScenarioIds": ["rejoin-the-fight-opponents-choose"]
+        }
+      ],
+      "gameplayAiScenarioIds": []
+    },
+    "f9ee4c80-20fb-4322-be02-1c78d37d7a99": {
+      "name": "Invoke Despair",
+      "oracleSha256": "d211b0eb3f96851bce049309503705017c8be046cb0b324d62554fa219f5cf79",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "Target opponent sacrifices a creature of their choice. If they can't, they lose 2 life and you draw a card. Then repeat this process for an enchantment and a planeswalker.",
+          "implementation": [
+            "interpreter: three kinds of permanent, each sacrificed or paid for with life and a card"
+          ],
+          "engineTestIds": ["cards/invoke-despair.test.ts::invoke-despair-one-creature"],
+          "viewerScenarioIds": ["invoke-despair-one-creature"]
+        }
+      ],
+      "gameplayAiScenarioIds": []
+    },
+    "3c9f3f26-339e-459e-9847-4e33aafb6f9b": {
+      "name": "Squee's Revenge",
+      "oracleSha256": "c5a7039c1abfb3c4c0e5081a430a95a081b665e0b158a351eb1a7cfe8260a0fa",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "Choose a number. Flip a coin that many times or until you lose a flip, whichever comes first. If you win all the flips, draw two cards for each flip.",
+          "implementation": ["interpreter: draws only if every chosen flip is won"],
+          "engineTestIds": ["cards/squees-revenge.test.ts::squees-revenge-a-single-flip"],
+          "viewerScenarioIds": ["squees-revenge-a-single-flip"]
+        }
+      ],
+      "gameplayAiScenarioIds": []
+    },
+    "78497c54-7179-41b7-9454-7b915fd96cd5": {
+      "name": "Fiery Gambit",
+      "oracleSha256": "0daa851f608386376870448df9868d7aba102e73f4cafec419eae8907fa71f22",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "Flip a coin until you lose a flip or choose to stop flipping. If you lose a flip, Fiery Gambit has no effect. If you win one or more flips, Fiery Gambit deals 3 damage to target creature. If you win two or more flips, Fiery Gambit deals 6 damage to each opponent. If you win three or more flips, draw nine cards and untap all lands you control.",
+          "implementation": [
+            "interpreter: flips until you stop, with rewards for one, two and three wins"
+          ],
+          "engineTestIds": ["cards/fiery-gambit.test.ts::fiery-gambit-stop-while-ahead"],
+          "viewerScenarioIds": ["fiery-gambit-stop-while-ahead"]
+        }
+      ],
+      "gameplayAiScenarioIds": []
+    },
+    "6cdc6548-cb32-437f-850a-9002542ad3d5": {
+      "name": "Memories Returning",
+      "oracleSha256": "4fe479e37bafa1bccf961e7a46776e51a2e6536d983e5298e694d20badaf2e07",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "Reveal the top five cards of your library. Put one of them into your hand. Then choose an opponent. They put one on the bottom of your library. Then you put one into your hand. Then they put one on the bottom of your library. Put the other into your hand.",
+          "implementation": [
+            "interpreter: you and an opponent take turns with five revealed cards"
+          ],
+          "engineTestIds": [
+            "cards/memories-returning.test.ts::memories-returning-five-cards-in-turns"
+          ],
+          "viewerScenarioIds": ["memories-returning-five-cards-in-turns"]
+        },
+        {
+          "oracleText": "Flashback {7}{U}{U}",
+          "implementation": ["interpreter: other printed line"],
+          "engineTestIds": [],
+          "viewerScenarioIds": []
+        }
+      ],
+      "gameplayAiScenarioIds": []
+    },
+    "048bdc4a-4d26-420c-88ed-23a073c30fff": {
+      "name": "Unexpected Results",
+      "oracleSha256": "390fe46e4dc652cb2acceec79b002ac3bf0d6a5ee7b499603766d737292058a3",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "Shuffle your library, then reveal the top card. If it's a nonland card, you may cast it without paying its mana cost. If it's a land card, you may put it onto the battlefield and return Unexpected Results to its owner's hand.",
+          "implementation": ["interpreter: shuffles, then plays the top card free"],
+          "engineTestIds": ["cards/unexpected-results.test.ts::unexpected-results-a-shuffled-card"],
+          "viewerScenarioIds": ["unexpected-results-a-shuffled-card"]
+        }
+      ],
+      "gameplayAiScenarioIds": []
+    },
+    "a97f2f2a-5a8c-4f8a-99d1-83ebc4b0bdba": {
+      "name": "Retraced Image",
+      "oracleSha256": "3f454de833b5664209748dd6db5e150911c35215192ce0d23c711ad33aec5e11",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "Reveal a card in your hand, then put that card onto the battlefield if it has the same name as a permanent.",
+          "implementation": ["interpreter: a card sharing a name with a permanent enters"],
+          "engineTestIds": ["cards/retraced-image.test.ts::retraced-image-same-name"],
+          "viewerScenarioIds": ["retraced-image-same-name"]
+        }
+      ],
+      "gameplayAiScenarioIds": []
+    },
+    "55281479-9d30-4f3e-afd0-66b0df5de68c": {
+      "name": "Dire-Strain Rampage",
+      "oracleSha256": "4e4e6a62dc9e0f08fb9bae29b78eea041aa491bf94237ddaf0ad9ed66adba971",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "Destroy target artifact, enchantment, or land. If a land was destroyed this way, its controller may search their library for up to two basic land cards, put them onto the battlefield tapped, then shuffle. Otherwise, its controller may search their library for a basic land card, put it onto the battlefield tapped, then shuffle.",
+          "implementation": [
+            "interpreter: destroys a permanent, and its controller finds one or two basics"
+          ],
+          "engineTestIds": [
+            "cards/dire-strain-rampage.test.ts::dire-strain-rampage-a-land-for-two"
+          ],
+          "viewerScenarioIds": ["dire-strain-rampage-a-land-for-two"]
+        },
+        {
+          "oracleText": "Flashback {3}{R}{G}",
+          "implementation": ["interpreter: other printed line"],
+          "engineTestIds": [],
+          "viewerScenarioIds": []
+        }
+      ],
+      "gameplayAiScenarioIds": []
+    },
+    "8af798a9-2198-4f39-aa6d-5420a0f1203c": {
+      "name": "The Nipton Lottery",
+      "oracleSha256": "8ba61bd90c1e840751f773e43ba945321bf50a589849bde7dde0f904170db3b2",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "Choose a creature at random. You gain control of that creature until end of turn. Untap it. It gains haste until end of turn. Then destroy all other creatures.",
+          "implementation": [
+            "interpreter: a random creature is yours this turn and the rest are destroyed"
+          ],
+          "engineTestIds": ["cards/the-nipton-lottery.test.ts::the-nipton-lottery-one-winner"],
+          "viewerScenarioIds": ["the-nipton-lottery-one-winner"]
+        }
+      ],
+      "gameplayAiScenarioIds": []
+    },
+    "0c1d5e6b-f6b6-4dc6-9bc1-3cc00b78da36": {
+      "name": "Life's Finale",
+      "oracleSha256": "86e7ad1c075c65867c176d1d7793cc9b1484a28a9ecab1a4c1948d5cc0898ac2",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "Destroy all creatures, then search target opponent's library for up to three creature cards and put them into their graveyard. Then that player shuffles.",
+          "implementation": [
+            "interpreter: destroys all creatures and buries three creature cards from a library"
+          ],
+          "engineTestIds": ["cards/lifes-finale.test.ts::lifes-finale-buries-a-library"],
+          "viewerScenarioIds": ["lifes-finale-buries-a-library"]
+        }
+      ],
+      "gameplayAiScenarioIds": []
+    },
+    "938f48a9-766e-41d3-a425-9c3a6adf675b": {
+      "name": "Quiet Speculation",
+      "oracleSha256": "eaa642b3dbdc847cbf1ff55c89725d139840cf1775be9fe353a3161443a107d3",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "Search target player's library for up to three cards with flashback and put them into that player's graveyard. Then the player shuffles.",
+          "implementation": [
+            "interpreter: finds up to three cards with flashback for the graveyard"
+          ],
+          "engineTestIds": ["cards/quiet-speculation.test.ts::quiet-speculation-finds-flashback"],
+          "viewerScenarioIds": ["quiet-speculation-finds-flashback"]
+        }
+      ],
+      "gameplayAiScenarioIds": []
+    },
+    "ced584a8-7548-4b4e-8ccf-04b66d255539": {
+      "name": "Reckless Crew",
+      "oracleSha256": "d59d5738b17ac80a90b07d0951495568230fa59fc466f68c8ab274529225e40a",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "Create X 2/1 red Dwarf Berserker creature tokens, where X is the number of Vehicles you control plus the number of Equipment you control. For each of those tokens, you may attach an Equipment you control to it.",
+          "implementation": [
+            "interpreter: a Dwarf for each Vehicle and Equipment, each taking an Equipment"
+          ],
+          "engineTestIds": ["cards/reckless-crew.test.ts::reckless-crew-arms-a-dwarf"],
+          "viewerScenarioIds": ["reckless-crew-arms-a-dwarf"]
+        }
+      ],
+      "gameplayAiScenarioIds": []
+    },
+    "b9d7341e-10e7-43f9-bee2-e8053b287acd": {
+      "name": "The Great Aurora",
+      "oracleSha256": "2f49bf7cf3b3cb9142359a4bdc622dacece24bf621f4fec17e67f7b2c96bc687",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "Each player shuffles all cards from their hand and all permanents they own into their library, then draws that many cards. Each player may put any number of land cards from their hand onto the battlefield. Exile The Great Aurora.",
+          "implementation": [
+            "interpreter: everyone shuffles everything away, draws as many and puts lands down"
+          ],
+          "engineTestIds": [
+            "cards/the-great-aurora.test.ts::the-great-aurora-everything-is-shuffled"
+          ],
+          "viewerScenarioIds": ["the-great-aurora-everything-is-shuffled"]
+        }
+      ],
+      "gameplayAiScenarioIds": []
+    },
+    "f4b30f6c-09ac-407e-9c72-da64d212ce93": {
+      "name": "Guided Passage",
+      "oracleSha256": "d788b6280fb728773ca1ae242ac7156560e6fee1ba2df1f2a8ec94ba061e0d99",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "Reveal the cards in your library. An opponent chooses from among them a creature card, a land card, and a noncreature, nonland card. You put the chosen cards into your hand. Then shuffle.",
+          "implementation": [
+            "interpreter: an opponent picks a creature, a land and another card from the library"
+          ],
+          "engineTestIds": ["cards/guided-passage.test.ts::guided-passage-an-opponent-picks"],
+          "viewerScenarioIds": ["guided-passage-an-opponent-picks"]
+        }
+      ],
+      "gameplayAiScenarioIds": []
+    },
+    "36a7d1a6-4eb8-4ddc-942c-00fd2acbf2ee": {
+      "name": "Sinister Waltz",
+      "oracleSha256": "05d65a1af7f63ed10bdfe6cffbea786bbca92b88389df2b2bfb3c7e0ddced47b",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "Choose three target creature cards in your graveyard. Return two of them at random to the battlefield and put the other on the bottom of your library.",
+          "implementation": [
+            "interpreter: two of three targets return at random and the third goes to the bottom"
+          ],
+          "engineTestIds": ["cards/sinister-waltz.test.ts::sinister-waltz-two-of-three"],
+          "viewerScenarioIds": ["sinister-waltz-two-of-three"]
+        }
+      ],
+      "gameplayAiScenarioIds": []
+    },
+    "de3764b9-9572-4f5c-8c90-82dedec47557": {
+      "name": "Celebrate the Harvest",
+      "oracleSha256": "b47b61698971c219b0aea6997b855ee7450ad76469aa5ab38000c8839854b040",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "Search your library for up to X basic land cards, where X is the number of different powers among creatures you control. Put those cards onto the battlefield tapped, then shuffle.",
+          "implementation": ["interpreter: a basic land for each different power"],
+          "engineTestIds": [
+            "cards/celebrate-the-harvest.test.ts::celebrate-the-harvest-two-powers"
+          ],
+          "viewerScenarioIds": ["celebrate-the-harvest-two-powers"]
+        }
+      ],
+      "gameplayAiScenarioIds": []
+    },
+    "506714a8-b9c2-443a-a9e8-ef9130e674ba": {
+      "name": "Choice of Damnations",
+      "oracleSha256": "4e979b84d874fec7c00bf8d570d132a4ed27b628a1abc78c313ab99030ef2e57",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "Target opponent chooses a number. You may have that player lose that much life. If you don't, that player sacrifices all but that many permanents of their choice.",
+          "implementation": [
+            "interpreter: the opponent names a number and you choose what it means"
+          ],
+          "engineTestIds": [
+            "cards/choice-of-damnations.test.ts::choice-of-damnations-one-permanent-left"
+          ],
+          "viewerScenarioIds": ["choice-of-damnations-one-permanent-left"]
+        }
+      ],
+      "gameplayAiScenarioIds": []
+    },
+    "3e229329-65e4-4240-959a-b97b26908c0e": {
+      "name": "From the Ashes",
+      "oracleSha256": "9baa5db67840eace465f917be5c2e6fe076005ac118439d07946d1547ea56012",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "Destroy all nonbasic lands. For each land destroyed this way, its controller may search their library for a basic land card and put it onto the battlefield. Then each player who searched their library this way shuffles.",
+          "implementation": ["interpreter: nonbasic lands become basic lands"],
+          "engineTestIds": ["cards/from-the-ashes.test.ts::from-the-ashes-basics-rise"],
+          "viewerScenarioIds": ["from-the-ashes-basics-rise"]
+        }
+      ],
+      "gameplayAiScenarioIds": []
+    },
+    "5b8b1f03-9e2e-40f2-97e0-c9fb8d780d56": {
+      "name": "Wave of Vitriol",
+      "oracleSha256": "2a6d305d94fe994ef82c54c57f4e823612dd7c22266fdee3d14197a7afd222e3",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "Each player sacrifices all artifacts, enchantments, and nonbasic lands they control. For each land sacrificed this way, its controller may search their library for a basic land card and put it onto the battlefield tapped. Then each player who searched their library this way shuffles.",
+          "implementation": [
+            "interpreter: artifacts, enchantments and nonbasic lands go, and basics come"
+          ],
+          "engineTestIds": ["cards/wave-of-vitriol.test.ts::wave-of-vitriol-washes-away"],
+          "viewerScenarioIds": ["wave-of-vitriol-washes-away"]
+        }
+      ],
+      "gameplayAiScenarioIds": []
+    },
+    "c85ba59f-2851-4c75-86db-da798334850c": {
+      "name": "Cultural Exchange",
+      "oracleSha256": "ffee1c1041768eee70548ca30d8e2cdba39dbac92fc564440e15cadd2cf03e34",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "Choose any number of creatures target player controls. Choose the same number of creatures another target player controls. Those players exchange control of those creatures. (This effect lasts indefinitely.)",
+          "implementation": ["interpreter: two players exchange equal numbers of creatures"],
+          "engineTestIds": ["cards/cultural-exchange.test.ts::cultural-exchange-one-for-one"],
+          "viewerScenarioIds": ["cultural-exchange-one-for-one"]
+        }
+      ],
+      "gameplayAiScenarioIds": []
+    },
+    "5f186092-0f87-4a0f-ac45-fff5359c93ae": {
+      "name": "Ignite Memories",
+      "oracleSha256": "07aa051fd1b75143fe8c6cb2dfcd8125bc7d1e59df1fc8130c93db7a0ee162ff",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "Target player reveals a card at random from their hand. Ignite Memories deals damage to that player equal to that card's mana value.",
+          "implementation": ["interpreter: damage for the mana value of a random card in hand"],
+          "engineTestIds": ["cards/ignite-memories.test.ts::ignite-memories-a-random-card"],
+          "viewerScenarioIds": ["ignite-memories-a-random-card"]
+        },
+        {
+          "oracleText": "Storm (When you cast this spell, copy it for each spell cast before it this turn. You may choose new targets for the copies.)",
+          "implementation": ["interpreter: other printed line"],
+          "engineTestIds": [],
+          "viewerScenarioIds": []
+        }
+      ],
+      "gameplayAiScenarioIds": []
+    },
+    "4608c663-e088-40ca-a915-b6e39253eb98": {
+      "name": "Pain's Reward",
+      "oracleSha256": "879467f3edd31d6d232d659f5a4fa51fd8a84c76bf0c93f852f584946728616b",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "Each player may bid life. You start the bidding with a bid of any number. In turn order, each player may top the high bid. The bidding ends if the high bid stands. The high bidder loses life equal to the high bid and draws four cards.",
+          "implementation": ["interpreter: players bid life and the high bidder draws four"],
+          "engineTestIds": ["cards/pains-reward.test.ts::pains-reward-outbid"],
+          "viewerScenarioIds": ["pains-reward-outbid"]
+        }
+      ],
+      "gameplayAiScenarioIds": []
+    },
+    "dea8c725-455e-4668-877a-df388fe22255": {
+      "name": "Illicit Auction",
+      "oracleSha256": "7b842700cbe724aef1053416e42bf90022c79db431f6b9b1d0bfe80d5e18fcc6",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "Each player may bid life for control of target creature. You start the bidding with a bid of 0. In turn order, each player may top the high bid. The bidding ends if the high bid stands. The high bidder loses life equal to the high bid and gains control of the creature. (This effect lasts indefinitely.)",
+          "implementation": ["interpreter: players bid life for a creature"],
+          "engineTestIds": ["cards/illicit-auction.test.ts::illicit-auction-sold"],
+          "viewerScenarioIds": ["illicit-auction-sold"]
+        }
+      ],
+      "gameplayAiScenarioIds": []
+    },
+    "22504fd0-0353-4ef0-baf4-4b7be28d1a66": {
+      "name": "Spark of Creativity",
+      "oracleSha256": "6e4778eda1a3055f93c3df6872add4ecf3ccdac234edf10e4d265d51b3e0b804",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "Choose target creature. Exile the top card of your library. You may have Spark of Creativity deal damage to that creature equal to the exiled card's mana value. If you don't, you may play that card until end of turn.",
+          "implementation": [
+            "interpreter: the exiled card's mana value is dealt as damage, or it may be played"
+          ],
+          "engineTestIds": ["cards/spark-of-creativity.test.ts::spark-of-creativity-burns"],
+          "viewerScenarioIds": ["spark-of-creativity-burns"]
+        }
+      ],
+      "gameplayAiScenarioIds": []
+    },
+    "230ee0b4-eb75-457f-b171-72d585cfb5aa": {
+      "name": "Thieves' Auction",
+      "oracleSha256": "0ce1c64516819ddebec46c112dcb35d0ede7e7ae4a6a85edc88d3453fd626d83",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "Exile all nontoken permanents. Starting with you, each player chooses one of the exiled cards and puts it onto the battlefield tapped under their control. Repeat this process until all cards exiled this way have been chosen.",
+          "implementation": ["interpreter: players take turns taking the exiled permanents"],
+          "engineTestIds": ["cards/thieves-auction.test.ts::thieves-auction-first-pick"],
+          "viewerScenarioIds": ["thieves-auction-first-pick"]
+        }
+      ],
+      "gameplayAiScenarioIds": []
+    },
+    "35fe3c61-8eaa-465d-ac34-63efda72fef2": {
+      "name": "Scrambleverse",
+      "oracleSha256": "31752acd8846de5f0fad8552a760ca6735f69376024ea22b65283016ef6e209d",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "For each nonland permanent, choose a player at random. Then each player gains control of each permanent for which they were chosen. Untap those permanents.",
+          "implementation": [
+            "interpreter: each nonland permanent goes to a random player and untaps"
+          ],
+          "engineTestIds": ["cards/scrambleverse.test.ts::scrambleverse-random-owners"],
+          "viewerScenarioIds": ["scrambleverse-random-owners"]
+        }
+      ],
+      "gameplayAiScenarioIds": []
+    },
+    "bb0eb9c2-c26d-452d-9e02-fc0bec2655c4": {
+      "name": "Extract Brain",
+      "oracleSha256": "0b464e22a15ea8467859ca1ad28f1c9a02b82055f5865c31517bf21e925f8a5e",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "Target opponent chooses X cards from their hand. Look at those cards. You may cast a spell from among them without paying its mana cost.",
+          "implementation": [
+            "interpreter: casts one of the cards an opponent offers from their hand"
+          ],
+          "engineTestIds": ["cards/extract-brain.test.ts::extract-brain-one-of-two"],
+          "viewerScenarioIds": ["extract-brain-one-of-two"]
+        }
+      ],
+      "gameplayAiScenarioIds": []
+    },
+    "0221330a-3e7a-40aa-9c78-85c88a4c1a53": {
+      "name": "Green Sun's Twilight",
+      "oracleSha256": "3b894059faf146eb3edf78ce207f7c862c86827118339eda96c3d191c5c84644",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "Reveal the top X plus one cards of your library. Choose a creature card and/or a land card from among them. Put those cards into your hand and the rest on the bottom of your library in a random order. If X is 5 or more, instead put the chosen cards onto the battlefield or into your hand and the rest on the bottom of your library in a random order.",
+          "implementation": [
+            "interpreter: a creature and a land from the top, onto the battlefield if X is 5 or more"
+          ],
+          "engineTestIds": ["cards/green-suns-twilight.test.ts::green-suns-twilight-x-is-five"],
+          "viewerScenarioIds": ["green-suns-twilight-x-is-five"]
+        }
+      ],
+      "gameplayAiScenarioIds": []
+    },
+    "84f3736f-5b2a-40f9-8c3b-c18f8c637c22": {
+      "name": "Empty the Laboratory",
+      "oracleSha256": "16a224bbe920816a50403bc41e76515b909ecb5b71ce5942966594b8ba6c2efe",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "Sacrifice X Zombies, then reveal cards from the top of your library until you reveal a number of Zombie creature cards equal to the number of Zombies sacrificed this way. Put those cards onto the battlefield and the rest on the bottom of your library in a random order.",
+          "implementation": ["interpreter: sacrifices X Zombies and reveals until as many enter"],
+          "engineTestIds": [
+            "cards/empty-the-laboratory.test.ts::empty-the-laboratory-a-better-zombie"
+          ],
+          "viewerScenarioIds": ["empty-the-laboratory-a-better-zombie"]
+        }
+      ],
+      "gameplayAiScenarioIds": []
+    },
+    "0eecdfb3-3b05-4051-a660-060ff6df80ef": {
+      "name": "Emergent Ultimatum",
+      "oracleSha256": "ba293ec82ce4aa54ade6cceea80c6a5389340b570177389a29e9776da8b0e470",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "Search your library for up to three monocolored cards with different names and exile them. An opponent chooses one of those cards. Shuffle that card into your library. You may cast the other cards without paying their mana costs. Exile Emergent Ultimatum.",
+          "implementation": [
+            "interpreter: exiles three one-colored cards, an opponent returns one, the rest are cast"
+          ],
+          "engineTestIds": [
+            "cards/emergent-ultimatum.test.ts::emergent-ultimatum-an-opponent-says-no"
+          ],
+          "viewerScenarioIds": ["emergent-ultimatum-an-opponent-says-no"]
+        }
+      ],
+      "gameplayAiScenarioIds": []
+    },
+    "0635ab65-fc1a-4e43-9e11-3a1ad3093830": {
+      "name": "Ecological Appreciation",
+      "oracleSha256": "0db0246d4291af38d6f35728c23ccd40259bcb5c6d54b3ded1cd223702331281",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "Search your library and graveyard for up to four creature cards with different names that each have mana value X or less and reveal them. An opponent chooses two of those cards. Shuffle the chosen cards into your library and put the rest onto the battlefield. Exile Ecological Appreciation.",
+          "implementation": [
+            "interpreter: finds four creature cards, an opponent shuffles two in, the rest enter"
+          ],
+          "engineTestIds": [
+            "cards/ecological-appreciation.test.ts::ecological-appreciation-three-found"
+          ],
+          "viewerScenarioIds": ["ecological-appreciation-three-found"]
+        }
+      ],
+      "gameplayAiScenarioIds": []
+    },
+    "0d49187a-1c37-4c3a-afc2-fac2bbc6b29a": {
+      "name": "Portent of Calamity",
+      "oracleSha256": "a2447b4fb0875df5fa3ecaf1032e348d9ea0d23f9adbab004f270a3bb431c9a9",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "Reveal the top X cards of your library. For each card type, you may exile a card of that type from among them. Put the rest into your graveyard. You may cast a spell from among the exiled cards without paying its mana cost if you exiled four or more cards this way. Then put the rest of the exiled cards into your hand.",
+          "implementation": [
+            "interpreter: exiles a card of each type, and four or more allow a free spell"
+          ],
+          "engineTestIds": ["cards/portent-of-calamity.test.ts::portent-of-calamity-four-types"],
+          "viewerScenarioIds": ["portent-of-calamity-four-types"]
+        }
+      ],
+      "gameplayAiScenarioIds": []
     }
   }
 }

@@ -1,0 +1,56 @@
+{
+  "schemaVersion": 1,
+  "card": "Dance with Calamity",
+  "supportCards": [],
+  "scenarios": [
+    {
+      "id": "dance-with-calamity-stops-in-time",
+      "title": "Dance with Calamity: stops under 13",
+      "clauses": [1],
+      "instructions": ["Exile the top card twice, then stop."],
+      "expectedOutcome": "P1 exiles two cards.",
+      "seats": {
+        "P1": {
+          "hand": ["Dance with Calamity"],
+          "battlefield": [
+            "Mountain",
+            "Mountain",
+            "Mountain",
+            "Mountain",
+            "Mountain",
+            "Mountain",
+            "Mountain",
+            "Mountain"
+          ]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/^Cast Dance with Calamity/"
+        },
+        {
+          "player": "P1",
+          "choose": "Exile the top card"
+        },
+        {
+          "player": "P1",
+          "choose": "Exile the top card"
+        },
+        {
+          "player": "P1",
+          "choose": "Stop"
+        }
+      ],
+      "expect": [
+        {
+          "zone": {
+            "player": "P1",
+            "zone": "graveyard",
+            "has": ["Dance with Calamity"]
+          }
+        }
+      ]
+    }
+  ]
+}

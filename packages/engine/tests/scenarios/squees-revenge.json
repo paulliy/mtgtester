@@ -1,0 +1,40 @@
+{
+  "schemaVersion": 1,
+  "card": "Squee's Revenge",
+  "supportCards": [],
+  "scenarios": [
+    {
+      "id": "squees-revenge-a-single-flip",
+      "title": "Squee's Revenge: one flip",
+      "clauses": [1],
+      "instructions": ["Choose 0 flips."],
+      "expectedOutcome": "P1 wins all of no flips and draws nothing.",
+      "seats": {
+        "P1": {
+          "libraryTop": ["Island"],
+          "hand": ["Squee's Revenge"],
+          "battlefield": ["Mountain", "Island", "Mountain"]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/^Cast Squee's Revenge/"
+        },
+        {
+          "player": "P1",
+          "choose": "/^Choose 0$/"
+        }
+      ],
+      "expect": [
+        {
+          "zone": {
+            "player": "P1",
+            "zone": "hand",
+            "lacks": ["Island"]
+          }
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,58 @@
+{
+  "schemaVersion": 1,
+  "card": "Guided Passage",
+  "supportCards": [
+    {
+      "name": "Scenario Ogre",
+      "typeLine": "Creature — Ogre",
+      "manaCost": "{3}",
+      "power": "4",
+      "toughness": "4"
+    },
+    {
+      "name": "Scenario Salve",
+      "typeLine": "Sorcery",
+      "manaCost": "{1}",
+      "oracleText": "You gain 3 life."
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "guided-passage-an-opponent-picks",
+      "title": "Guided Passage: three cards P2 picks",
+      "clauses": [1],
+      "instructions": ["Have P2 choose. P2 picks Scenario Ogre, Island and Scenario Salve."],
+      "expectedOutcome": "All three go to P1's hand.",
+      "seats": {
+        "P1": {
+          "libraryTop": ["Scenario Ogre", "Island", "Scenario Salve"],
+          "hand": ["Guided Passage"],
+          "battlefield": ["Forest", "Island", "Mountain"]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/^Cast Guided Passage/"
+        },
+        {
+          "player": "P1",
+          "choose": "/P2/"
+        },
+        {
+          "player": "P2",
+          "choose": "/Island/"
+        }
+      ],
+      "expect": [
+        {
+          "zone": {
+            "player": "P1",
+            "zone": "hand",
+            "has": ["Scenario Ogre", "Island", "Scenario Salve"]
+          }
+        }
+      ]
+    }
+  ]
+}
