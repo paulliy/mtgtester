@@ -1,0 +1,61 @@
+{
+  "schemaVersion": 1,
+  "card": "Forth Eorlingas!",
+  "supportCards": [],
+  "scenarios": [
+    {
+      "id": "forth-eorlingas-riders-take-the-crown",
+      "title": "Forth Eorlingas!: two Knights connect",
+      "clauses": [1, 2],
+      "instructions": ["Cast Forth Eorlingas! with X = 2. Attack P2 and P3."],
+      "expectedOutcome": "P1 becomes the monarch once.",
+      "continue": {
+        "throughCombat": true
+      },
+      "seats": {
+        "P1": {
+          "hand": ["Forth Eorlingas!"],
+          "battlefield": ["Mountain", "Mountain", "Mountain", "Plains"]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/^Cast Forth Eorlingas!.*X=2/"
+        },
+        {
+          "player": "P1",
+          "choose": "Declare attackers",
+          "targets": ["P2", "P3"]
+        }
+      ],
+      "expect": [
+        {
+          "zone": {
+            "player": "P1",
+            "zone": "battlefield",
+            "has": ["Human Knight", "Human Knight"]
+          }
+        },
+        {
+          "life": {
+            "player": "P2",
+            "equals": 38
+          }
+        },
+        {
+          "life": {
+            "player": "P3",
+            "equals": 38
+          }
+        },
+        {
+          "event": {
+            "type": "monarch",
+            "count": 1
+          }
+        }
+      ]
+    }
+  ]
+}

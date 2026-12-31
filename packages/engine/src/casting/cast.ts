@@ -478,6 +478,7 @@ export function* chooseCountTargets(
       );
       if (candidates.length === 0) break;
       const canStop =
+        spec.oneFromEach !== true &&
         picked.length >= bounds.min &&
         countTargetsCanComplete(
           ctx,
@@ -1531,6 +1532,10 @@ function* proposeCast(
     ...(manaPayment.colorsOfManaSpent > 0
       ? { colorsOfManaSpentToCast: manaPayment.colorsOfManaSpent }
       : {}),
+    ...(manaPayment.blackManaSpent > 0 ? { blackManaSpentToCast: manaPayment.blackManaSpent } : {}),
+    ...(manaPayment.desertManaSpent > 0
+      ? { desertManaSpentToCast: manaPayment.desertManaSpent }
+      : {}),
     ...(manaPayment.artifactManaSpent > 0
       ? { artifactManaSpentToCast: manaPayment.artifactManaSpent }
       : {}),
@@ -1615,6 +1620,8 @@ function* proposeCast(
       treasureManaSpent: manaPayment.treasureManaSpent,
       snowManaSpent: manaPayment.snowManaSpent,
       colorsOfManaSpent: manaPayment.colorsOfManaSpent,
+      blackManaSpent: manaPayment.blackManaSpent,
+      desertManaSpent: manaPayment.desertManaSpent,
       ...costFacts,
     },
   });

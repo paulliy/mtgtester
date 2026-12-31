@@ -91,6 +91,11 @@ export function getDefByOracleId(
   return def;
 }
 
+/** What a delayed triggered ability is called: the card whose effect made it (CR 603.7d-f). */
+export function delayedSourceName(ctx: GameContext, sourceOracleId: OracleId): string {
+  return ctx.defs.get(sourceOracleId)?.name ?? 'Delayed Trigger';
+}
+
 /**
  * A representative Scryfall printing id for image lookup; null for cards with none (tokens).
  * The one lookup every image-carrying projection (`view/spectator.ts`, `present.ts`) must share
@@ -2354,7 +2359,10 @@ export function grantedSpellKeywords(
   spell: SpellBeingCast,
 ): GrantedSpellKeyword[] {
   let candidate: SelectorCandidate | undefined;
-  return gatherRuleStatics(ctx).flatMap(({ static: rule, controllerId, sourceCardId }) => {
+  const printed = spell.def.ruleStatics.flatMap((rule) =>
+    rule.kind === 'hasSpellKeyword' ? [rule.grants] : [],
+  );
+  const granted = gatherRuleStatics(ctx).flatMap(({ static: rule, controllerId, sourceCardId }) => {
     if (rule.kind !== 'spellsHaveKeyword' || controllerId !== casterId) return [];
     candidate ??= spellCandidate(ctx, casterId, spell.def, spell.cardId);
     return rule.filter === undefined ||
@@ -2362,6 +2370,7 @@ export function grantedSpellKeywords(
       ? [rule.grants]
       : [];
   });
+  return [...printed, ...granted];
 }
 
 /** The spell being priced or timed: the face cast, and the card it is cast from. */

@@ -6,6 +6,7 @@
 import type { ObjectId } from '@mtg/shared';
 
 import type { Effect, EffectRef } from '../cards/ability';
+import { eventObjectScope } from '../cards/source-identity';
 import type { Value } from '../cards/value';
 import type { GameGen } from '../decisions';
 import { emit } from '../log/log';
@@ -64,7 +65,7 @@ export type CreatureActEffect = Extract<
 
 /** What the resolving ability lends: its referents, and running more of its instructions. */
 export interface CreatureActTools {
-  run: (effects: Effect[], more?: { as?: string; chosen?: EnginePermanent }) => GameGen<void>;
+  run: (effects: Effect[], more?: { as?: string }) => GameGen<void>;
   ref: (ref: EffectRef) => string | null;
   amount: (value: Value) => number;
   source: () => EnginePermanent | undefined;
@@ -213,7 +214,16 @@ export function* resolveCreatureAct(
       for (const perm of before.keys()) attachPermanent(ctx, perm, host);
       // One already attached to it doesn't become attached (CR 701.3b).
       if ([...before].some(([perm, was]) => was !== host.id && perm.attachedTo === host.id))
-        yield* tools.run([{ op: 'reflexiveTrigger', then: effect.then }], { chosen: host });
+        ctx.state.pendingTriggers.push({
+          controllerId: source.controllerId,
+          sourceCardId: source.cardId,
+          ...(source.id === undefined ? {} : { sourceObjectId: source.id }),
+          sourceOracleId: source.oracleId as never,
+          sourceName: source.name,
+          ability: effect.then,
+          triggerObjectCardId: host.cardId,
+          scope: eventObjectScope(ctx, host),
+        });
       return;
     }
     case 'destroyThenAmass': {

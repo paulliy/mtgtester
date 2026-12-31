@@ -441,7 +441,9 @@ export function* finishSpellCard(ctx: GameContext, spell: EngineStackObject): Ga
     if (exiled !== null && exiled.zone === 'exile')
       returnAtNextEndStep(ctx, exiled as EngineCardObject, spell.returnsAfterResolving);
   } else if (spell.exileOnResolution) {
-    yield* moveObject(ctx, card, { zone: 'exile' });
+    const exiled = yield* moveObject(ctx, card, { zone: 'exile' });
+    const host = ctx.state.battlefield.find((perm) => perm.id === spell.encodeOn);
+    if (exiled?.zone === 'exile' && host !== undefined) encodeOnCreature(ctx, exiled, host);
   } else if ((spell.optionalCostCounts?.buyback ?? 0) > 0) {
     // Buyback (CR 702.27a): "put this card into your hand as it resolves" — its owner's hand.
     yield* moveObject(ctx, card, { zone: 'hand' });
@@ -470,6 +472,28 @@ export function* finishSpellCard(ctx: GameContext, spell: EngineStackObject): Ga
   } else {
     yield* moveObject(ctx, card, { zone: 'graveyard' });
   }
+}
+
+/** The creature's own ability, whoever controls it later, for as long as both stay (CR 702.99c). */
+function encodeOnCreature(ctx: GameContext, card: EngineObject, host: EnginePermanent): void {
+  ctx.state.effects.push({
+    id: `eff-${ctx.state.nextObjectNum++}`,
+    sourceId: card.cardId,
+    description: `${card.name} is encoded on ${host.name}`,
+    targetCardIds: [host.cardId],
+    targetObjectIds: [host.id],
+    kind: 'grantAbility',
+    ability: {
+      kind: 'triggered',
+      trigger: { when: 'dealsCombatDamageToPlayer', subject: { kind: 'self' } },
+      targets: [],
+      effects: [{ op: 'castCopyOfExiled', objectId: card.id }],
+      description: `Whenever this creature deals combat damage to a player, you may copy ${card.name}, and you may cast the copy without paying its mana cost.`,
+    },
+    duration: 'permanent',
+    timestamp: ctx.state.nextTimestamp++,
+  });
+  emit(ctx, 'encoded', { name: card.name, target: host.name }, host.controllerId);
 }
 
 /**

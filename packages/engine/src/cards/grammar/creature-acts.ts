@@ -325,17 +325,12 @@ const BODIES: ReadonlyMap<string, (r: Reading) => Result> = new Map<string, (r: 
             }),
             then: triggered(
               [
+                // The bearer deals it, so it stays the trigger object while the target is another.
                 {
-                  op: 'forEachChosen',
+                  op: 'dealDamageEachChosen',
                   targetSlot: 0,
-                  then: [
-                    {
-                      op: 'dealDamage',
-                      target: 'triggerObject',
-                      source: 'triggerObject',
-                      amount: { kind: 'powerOfTriggerObject' },
-                    },
-                  ],
+                  source: 'triggerObject',
+                  amount: { kind: 'powerOfTriggerObject' },
                 },
               ],
               {

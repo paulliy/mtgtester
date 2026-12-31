@@ -20,6 +20,7 @@ import {
   playersInApnapOrder,
   grantedSpellKeywords,
   type PermanentGains,
+  delayedSourceName,
 } from './queries';
 /**
  * Object identity and zone movement (CR 400.7, brief §5.2). A card changing zones becomes
@@ -1037,6 +1038,8 @@ export function makePermanent(
     treasureManaSpent: (obj as EngineCardObject).treasureManaSpentToCast ?? 0,
     artifactManaSpent: (obj as EngineCardObject).artifactManaSpentToCast ?? 0,
     colorsOfManaSpent: (obj as EngineCardObject).colorsOfManaSpentToCast ?? 0,
+    blackManaSpent: (obj as EngineCardObject).blackManaSpentToCast ?? 0,
+    desertManaSpent: (obj as EngineCardObject).desertManaSpentToCast ?? 0,
     // How the spell that becomes it was cast (impending's time counters, CR 702.176a): the spell
     // has left the stack, and the permanent isn't on the battlefield yet.
     sourceCastState: enteringCastState(obj),
@@ -5969,7 +5972,7 @@ function queueObjectEventTriggers(
       controllerId: delayed.controllerId,
       sourceCardId: delayed.sourceCardId,
       sourceOracleId: delayed.sourceOracleId,
-      sourceName: 'Delayed Trigger',
+      sourceName: delayedSourceName(ctx, delayed.sourceOracleId),
       ability: delayed.ability,
       triggerObjectCardId: matchingSubject.permanent.cardId,
       ...(Object.keys(scope).length > 0 ? { scope } : {}),
@@ -6509,7 +6512,7 @@ export function queueCastTriggers(ctx: GameContext, spell: EngineStackObject): v
       controllerId: delayed.controllerId,
       sourceCardId: delayed.sourceCardId,
       sourceOracleId: delayed.sourceOracleId,
-      sourceName: 'Delayed Trigger',
+      sourceName: delayedSourceName(ctx, delayed.sourceOracleId),
       ability: bindCastSpell(ctx, delayed.ability, spell),
       scope: {
         spellManaValue: manaValue,
@@ -6954,6 +6957,15 @@ export function queueKeywordCastTriggers(ctx: GameContext, spell: EngineStackObj
     def,
     cardId: spell.sourceCardId,
   })) {
+    // Gravestorm (CR 702.69a): a copy for each permanent put into a graveyard this turn.
+    if (grant.ability === 'gravestorm') {
+      const buried = ctx.state.turnHistory?.permanentsToGraveyards ?? 0;
+      keywordTrigger(`Gravestorm (${buried})`, {
+        op: 'replicateCopies',
+        count: buried,
+        spell: castSpellSnapshot(ctx, spell, def),
+      });
+    }
     if (grant.ability === 'ripple')
       keywordTrigger(`Ripple ${grant.cards}`, {
         op: 'ripple',
@@ -7078,7 +7090,8 @@ export function* movePermanentsTogether(
     buried?.add(perm.id);
   }
   // Revolt, for each permanent of the event (`queueLeaveBattlefieldTriggers` does the single moves).
-  for (const perm of permanents) recordLeftBattlefield(ctx, perm);
+  for (const perm of permanents)
+    recordLeftBattlefield(ctx, perm, destinations.get(perm.id) === 'graveyard');
   const pendingStart = ctx.state.pendingTriggers.length;
   if (reason === 'sacrifice') {
     for (const permanent of permanents) recordSacrifice(ctx, permanent);
@@ -7141,7 +7154,7 @@ function queueLeaveBattlefieldTriggers(ctx: GameContext, obj: EngineObject, to: 
   const perm = obj as EnginePermanent;
   if (perm.controllerId === undefined) return;
   // Revolt: "if a permanent left the battlefield under your control this turn".
-  recordLeftBattlefield(ctx, perm);
+  recordLeftBattlefield(ctx, perm, to === 'graveyard');
   // "leaves the battlefield" — for any destination, read with last-known information.
   queueTriggersForEvent(ctx, 'leavesBattlefield', [{ permanent: perm, toZone: to }]);
   // "dies" means battlefield → graveyard (CR 700.4). The pre-move battlefield object
@@ -7233,7 +7246,13 @@ export function recordAttackedHistory(
 }
 
 /** Revolt: "if a permanent left the battlefield under your control this turn". */
-function recordLeftBattlefield(ctx: GameContext, perm: EnginePermanent): void {
+function recordLeftBattlefield(ctx: GameContext, perm: EnginePermanent, buried: boolean): void {
+  if (buried) {
+    const history = (ctx.state.turnHistory ??= {});
+    history.permanentsToGraveyards = (history.permanentsToGraveyards ?? 0) + 1;
+    if (computeCharacteristics(ctx, perm).types.includes('Artifact'))
+      history.artifactsToGraveyards = (history.artifactsToGraveyards ?? 0) + 1;
+  }
   ((ctx.state.turnHistory ??= {}).permanentLeftBattlefield ??= {})[perm.controllerId] = true;
   // Void: as it last existed on the battlefield (CR 603.10a).
   if (
@@ -7273,6 +7292,10 @@ function recordGraveyardHistory(ctx: GameContext, card: EngineObject, from: Zone
   if (from === to) return;
   if (from === 'graveyard') recordCardLeftGraveyard(ctx, card.ownerId);
   if (to !== 'graveyard') return;
+  if (from === 'hand' || from === 'library') {
+    const counts = ((ctx.state.turnHistory ??= {}).cardsToGraveyardFromHandOrLibrary ??= {});
+    counts[card.ownerId] = (counts[card.ownerId] ?? 0) + 1;
+  }
   // The printed card types; a card a test registers no definition for falls back to its own
   // front-face type line.
   const types =

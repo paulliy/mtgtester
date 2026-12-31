@@ -296,9 +296,10 @@ A random game showed the bot tapping over a hundred creatures, one decision each
 
 In a random game four bots with empty hands copied Chain of Smog more than 6,000 times.
 
-| Kind         | Case                  | For         | What it tests                                |
-| ------------ | --------------------- | ----------- | -------------------------------------------- |
-| one decision | `end-the-empty-chain` | `chainStop` | Decline a free copy when every hand is empty |
+| Kind         | Case                  | For          | What it tests                                |
+| ------------ | --------------------- | ------------ | -------------------------------------------- |
+| one decision | `end-the-empty-chain` | `chainStop`  | Decline a free copy when every hand is empty |
+| one decision | `let-the-bid-stand`   | `repeatStop` | Refuse to bid more life than you have        |
 
 ### Added with ADR 0044
 

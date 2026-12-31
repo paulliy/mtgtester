@@ -238,10 +238,21 @@ export interface AlternativeCast {
    * attacked. `freerunning` (CR 702.173a) and `web-slinging` (CR 702.188a) are wholly their
    * condition and their cost, and are named so the player sees which way to cast it is offered.
    * `prowl` (CR 702.76a) is only ever given by another card (Hunting Velociraptor).
+   * `harmonize` (CR 702.180a) is turned into one choice per power among the creatures that could be
+   * tapped for it, and `awaken` (CR 702.113a) is an `overload` alternative with its own ability.
    * `flash` is the spell's own "as though it had flash" for a price or under a condition (Rout),
    * offered only when it couldn't be cast at this time otherwise.
    */
-  mechanic?: 'warp' | 'mayhem' | 'freerunning' | 'web-slinging' | 'sneak' | 'flash' | 'prowl';
+  mechanic?:
+    | 'awaken'
+    | 'harmonize'
+    | 'warp'
+    | 'mayhem'
+    | 'freerunning'
+    | 'web-slinging'
+    | 'sneak'
+    | 'flash'
+    | 'prowl';
   /** "If you cast a spell this way, that creature enters with a finality counter on it." */
   entersWithCounter?: string;
   /** The spell can be cast this way only with X this high or lower (Silver Scrutiny). */
@@ -580,6 +591,8 @@ export interface ManaEntry {
   hasteWhen?: ManaHasteGrant;
   /** This mana was produced by a permanent with the Treasure subtype. */
   fromTreasure?: true;
+  /** A Desert made it (Cataclysmic Prospecting). */
+  fromDesert?: true;
   /** An artifact made this mana (Coin of Mastery). */
   fromArtifact?: true;
   /** A snow permanent made this mana (CR 107.4h): it can pay {S}. */
@@ -835,6 +848,11 @@ export interface TargetSpec {
    * permanents share a controller.
    */
   differentControllers?: true;
+  /**
+   * "For each opponent, … target permanent that player controls" (Blatant Thievery): under
+   * `differentControllers`, no stopping while an opponent without one still has a legal target.
+   */
+  oneFromEach?: true;
   /**
    * "Target cards from THEIR graveyard" (Loaming Shaman) — for a `cardInGraveyard` slot, the
    * index of an EARLIER ordinary slot holding the player whose graveyard this searches, instead
@@ -3258,6 +3276,22 @@ export type Effect =
   | { op: 'plotOneOfTop'; count: number }
   /** Surge to Victory. */
   | { op: 'copyExiledOnDamage'; target: EffectRef; whenDamage: Ability }
+  /** Cipher (CR 702.99a): exile this spell's card encoded on a creature you control. */
+  | { op: 'cipherEncode' }
+  /** Hide in Plain Sight. */
+  | { op: 'cloakChosenFromTop'; look: number; count: number }
+  /** March from Velis Vel: a nonbasic land type is chosen, and your lands with it are the copies. */
+  | { op: 'copyOntoLandsOfType'; target: EffectRef }
+  /** Chaotic Transformation: this slot and the ones right after it, `slotsInARow` in all. */
+  | { op: 'exileForLibraryKin'; targetSlot: number; slotsInARow: number }
+  /** "When excess damage is dealt to the creature an opponent controls this way, …" (`second`). */
+  | { op: 'fightForExcess'; first: EffectRef; second: EffectRef; then: Ability }
+  /** Ghastly Conscription. */
+  | { op: 'manifestGraveyardPile'; target: EffectRef }
+  /** Time travel (CR 701.56a). */
+  | { op: 'timeTravel' }
+  /** Anzrag's Rampage. */
+  | { op: 'topCreatureForTheTurn'; count: Value }
   /** Its trigger. Engine-built only. */
   | { op: 'castCopyOfExiled'; objectId: string }
   /** Unfinished Business. */
@@ -3980,7 +4014,13 @@ export type Effect =
    * `ruleStatics` is the same for a rule: "You may cast creature spells this turn as though they
    * had flash" (Winding Canyons).
    */
-  | { op: 'thisTurnAbility'; abilities: Ability[]; ruleStatics?: RuleStatic[] }
+  | {
+      op: 'thisTurnAbility';
+      abilities: Ability[];
+      ruleStatics?: RuleStatic[];
+      /** It lasts until your next turn instead (Don't Move). */
+      untilYourNextTurn?: true;
+    }
   | { op: 'gainLife'; amount: Value } // controller gains
   /** "Each player gains N life", in APNAP order (CR 101.4). */
   | { op: 'eachPlayerGainsLife'; amount: Value }

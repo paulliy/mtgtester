@@ -36,6 +36,7 @@ import {
   getDefByOracleId,
   maximumHandSizeOf,
   triggersOf,
+  delayedSourceName,
 } from '../state/queries';
 import type {
   EffectExpiry,
@@ -205,6 +206,8 @@ function forgetLastTurn(ctx: GameContext, ap: EnginePlayerState): void {
   ])
     endCopiesUntilNextTurn(ctx, perm, ap.id);
   delete ap.noMaximumHandSizeUntilNextTurn;
+  if (ap.emblems.some((emblem) => emblem.thisTurn?.untilYourNextTurn === true))
+    ap.emblems = ap.emblems.filter((emblem) => emblem.thisTurn?.untilYourNextTurn !== true);
   // "During their last turn" (O-Kagachi): the attacks of the turn now beginning start afresh.
   const attacks = ctx.state.attackedOnOwnTurns?.[ap.id];
   if (attacks !== undefined)
@@ -584,7 +587,7 @@ export function queueStepTriggers(
         controllerId: delayed.controllerId,
         sourceCardId: delayed.sourceCardId,
         sourceOracleId: delayed.sourceOracleId,
-        sourceName: 'Delayed Trigger',
+        sourceName: delayedSourceName(ctx, delayed.sourceOracleId),
         ability: delayed.ability,
         ...(delayed.targetId !== undefined ? { triggerObjectCardId: delayed.targetId } : {}),
         ...(delayed.affectedPlayerId !== undefined || delayed.targetObjectId !== undefined
@@ -803,7 +806,9 @@ export function* cleanupStep(ctx: GameContext): GameGen<void> {
     ctx.state.delayedTriggers = ctx.state.delayedTriggers.filter((dt) => dt.expiry !== 'cleanup');
     for (const player of ctx.state.players)
       if (player.emblems.some((emblem) => emblem.thisTurn !== undefined))
-        player.emblems = player.emblems.filter((emblem) => emblem.thisTurn === undefined);
+        player.emblems = player.emblems.filter(
+          ({ thisTurn }) => thisTurn === undefined || thisTurn.untilYourNextTurn === true,
+        );
     // End of TURN: "you don't lose this mana as steps and phases end" runs out here too, so
     // cleanup drains persistent mana as well (Klauth's is explicitly "until end of turn").
     emptyManaPools(ctx, true);

@@ -30,6 +30,8 @@ export const POLICY_FIXES = [
   'crewStop',
   /** A free Chain that only makes players discard (Chain of Smog) is copied while hands can still shrink. */
   'chainStop',
+  /** An offer accepted over and over in one turn is refused, and life is bid only up to a budget. */
+  'repeatStop',
 ] as const;
 export type PolicyFix = (typeof POLICY_FIXES)[number];
 

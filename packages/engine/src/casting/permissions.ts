@@ -1,14 +1,25 @@
 import type { PlayerId } from '@mtg/shared';
 import { evaluateCondition } from '../cards/condition';
 import type { AbilityCost, AlternativeCast } from '../cards/ability';
-import { allOf, ofSubtype, ofType, powerAtLeast, selectMatches } from '../cards/selector';
+import {
+  allOf,
+  ofSubtype,
+  ofType,
+  powerAtLeast,
+  powerAtMost,
+  selectMatches,
+  YOURS,
+} from '../cards/selector';
 import type { CardDefinition } from '../cards/definition';
+import { constant } from '../cards/value';
 import type { ParsedManaCost } from '../mana/cost';
 import { manaCostTextOf, subtractGeneric } from '../mana/cost';
 import {
   cardZoneCandidate,
+  effectivePT,
   gatherRuleStatics,
   grantedSpellKeywords,
+  isCreaturePermanent,
   spellCandidate,
   type SpellBeingCast,
 } from '../state/queries';
@@ -70,7 +81,57 @@ export function withGrantedCasts(
   if (def.types.includes('Land') && card.zone !== 'graveyard') return def;
   const counted = withCountedCosts(ctx, def, casterId);
   const costed = withGrantedReplicate(ctx, card, counted, casterId);
-  return withGrantedAlternatives(ctx, card, withGrantedGraveyardCasts(ctx, card, costed), casterId);
+  return withGrantedAlternatives(
+    ctx,
+    card,
+    withHarmonize(ctx, withGrantedGraveyardCasts(ctx, card, costed), casterId),
+    casterId,
+  );
+}
+
+/**
+ * Harmonize (CR 702.180a): its cost, then that cost less the power of one untapped creature, which
+ * is tapped as part of paying it. Creatures with the same power are the same offer.
+ */
+function withHarmonize(ctx: GameContext, def: CardDefinition, casterId: PlayerId): CardDefinition {
+  if (def.alternativeCasts?.some(({ mechanic }) => mechanic === 'harmonize') !== true) return def;
+  const powers = [
+    ...new Set(
+      ctx.state.battlefield.flatMap((perm) =>
+        perm.controllerId === casterId && !perm.tapped && isCreaturePermanent(ctx, perm)
+          ? [effectivePT(ctx, perm).power]
+          : [],
+      ),
+    ),
+  ].sort((a, b) => a - b);
+  return {
+    ...def,
+    alternativeCasts: def.alternativeCasts.flatMap((alt): AlternativeCast[] =>
+      alt.mechanic !== 'harmonize'
+        ? [alt]
+        : [
+            { ...alt, description: 'harmonize' },
+            ...powers.map((power) => ({
+              ...alt,
+              discount: constant(power),
+              costs: [
+                ...(alt.costs ?? []),
+                {
+                  kind: 'tapOther' as const,
+                  selector: allOf(
+                    YOURS,
+                    ofType('Creature'),
+                    powerAtLeast(power),
+                    powerAtMost(power),
+                  ),
+                  allowSelf: true,
+                },
+              ],
+              description: `harmonize, tapping a creature with power ${power}`,
+            })),
+          ],
+    ),
+  };
 }
 
 /**

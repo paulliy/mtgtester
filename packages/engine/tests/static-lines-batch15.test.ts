@@ -320,7 +320,7 @@ describe('warp', () => {
         script: [
           p1(`/^Cast Eusocial Engineering.*${mode}/`),
           p1('/^Copy Eusocial Engineering/'),
-          ...(mode === 'warp' ? [p1('/^Delayed Trigger: Warp/')] : []),
+          ...(mode === 'warp' ? [p1('/^Eusocial Engineering: Warp/')] : []),
         ],
         continue: toEnd,
         expect: [
@@ -620,7 +620,7 @@ describe('sneak on a creature', () => {
         script: [
           p1('/^Cast Scenario Rider.*[Dd]ash/'),
           p1('Declare attackers', n('P2', 3)),
-          p1('/^Delayed Trigger: Dash/'),
+          p1('/^Scenario Rider: Dash/'),
         ],
         continue: toEnd,
         expect: [

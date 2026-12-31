@@ -65,6 +65,8 @@ function copiedPaymentFacts(
       treasureManaSpent: 0,
       snowManaSpent: 0,
       colorsOfManaSpent: 0,
+      blackManaSpent: 0,
+      desertManaSpent: 0,
     },
   };
 }

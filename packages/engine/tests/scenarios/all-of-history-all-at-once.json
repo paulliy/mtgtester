@@ -1,0 +1,75 @@
+{
+  "schemaVersion": 1,
+  "card": "All of History, All at Once",
+  "supportCards": [
+    {
+      "name": "Scenario Gem",
+      "typeLine": "Artifact",
+      "manaCost": "{1}",
+      "oracleText": "{T}: Add {C}."
+    },
+    {
+      "name": "Scenario Salve",
+      "typeLine": "Sorcery",
+      "manaCost": "{1}",
+      "oracleText": "You gain 3 life."
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "all-of-history-all-at-once-storms-through-time",
+      "title": "All of History, All at Once: a second spell this turn",
+      "clauses": [1, 2],
+      "instructions": [
+        "Cast Scenario Salve, then All of History, All at Once. Remove a time counter each time."
+      ],
+      "expectedOutcome": "Scenario Gem has 1 time counter left.",
+      "seats": {
+        "P1": {
+          "hand": ["All of History, All at Once", "Scenario Salve"],
+          "battlefield": [
+            "Mountain",
+            "Mountain",
+            "Island",
+            "Island",
+            {
+              "card": "Scenario Gem",
+              "counters": {
+                "time": 3
+              }
+            },
+            "Mountain"
+          ]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/^Cast Scenario Salve/"
+        },
+        {
+          "player": "P1",
+          "choose": "/^Cast All of History, All at Once/"
+        },
+        {
+          "player": "P1",
+          "choose": "/^Remove a time counter/"
+        },
+        {
+          "player": "P1",
+          "choose": "/^Remove a time counter/"
+        }
+      ],
+      "expect": [
+        {
+          "counters": {
+            "card": "Scenario Gem",
+            "counter": "time",
+            "equals": 1,
+            "player": "P1"
+          }
+        }
+      ]
+    }
+  ]
+}

@@ -53,6 +53,7 @@ const FIXED_BY: Record<PolicyFix, string[]> = {
   commanderValue: ['altar-the-beast-not-the-commander', 'swords-the-commander'],
   crewStop: ['crew-with-two-not-the-team'],
   chainStop: ['end-the-empty-chain'],
+  repeatStop: ['let-the-bid-stand'],
 };
 
 /**

@@ -1,0 +1,58 @@
+{
+  "schemaVersion": 1,
+  "card": "Cataclysmic Prospecting",
+  "supportCards": [
+    {
+      "name": "Scenario Bear",
+      "typeLine": "Creature — Bear",
+      "manaCost": "{1}",
+      "power": "2",
+      "toughness": "2"
+    },
+    {
+      "name": "Scenario Dunes",
+      "typeLine": "Land — Desert",
+      "oracleText": "{T}: Add {R}."
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "cataclysmic-prospecting-gold-from-the-desert",
+      "title": "Cataclysmic Prospecting: two mana from Deserts",
+      "clauses": [1],
+      "instructions": ["Cast Cataclysmic Prospecting with X = 2, paying with two Deserts."],
+      "expectedOutcome": "Scenario Bear dies, and P1 creates two tapped Treasures.",
+      "seats": {
+        "P1": {
+          "hand": ["Cataclysmic Prospecting"],
+          "battlefield": ["Mountain", "Mountain", "Scenario Dunes", "Scenario Dunes"]
+        },
+        "P2": {
+          "battlefield": ["Scenario Bear"]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/^Cast Cataclysmic Prospecting.*X=2/"
+        }
+      ],
+      "expect": [
+        {
+          "zone": {
+            "player": "P2",
+            "zone": "graveyard",
+            "has": ["Scenario Bear"]
+          }
+        },
+        {
+          "zone": {
+            "player": "P1",
+            "zone": "battlefield",
+            "has": ["Treasure", "Treasure"]
+          }
+        }
+      ]
+    }
+  ]
+}

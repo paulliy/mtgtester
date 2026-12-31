@@ -11,6 +11,7 @@ import { NO_ATTACK_TARGET } from '@mtg/shared';
 import type { CardKnowledge, CardTraits } from './card-knowledge';
 import { decide, decideScored, evaluate } from './evaluate';
 import { manaValueOfCost } from './policy';
+import { HeuristicDecisionProvider } from './provider';
 import { Rng } from './rng';
 
 function view(overrides: Partial<PlayerView> = {}): PlayerView {
@@ -1187,6 +1188,50 @@ describe('review fixes', () => {
     ).toBe(1);
     // Any other Chain is copied as before.
     expect(answers('Chain of Smog', 1, 5)).toBe(answers('Chain Lightning', 1, 5));
+  });
+
+  it('bids the least life that wins, up to a quarter of its own', () => {
+    const top = (high: number, type: string, say: string): DecisionRequest =>
+      request(
+        [
+          { id: 0, type: 'decline', description: "Don't bid" },
+          ...[1, 2, 3, 4].map((n) => ({
+            id: n,
+            type,
+            description: say.replace('N', String(high + n)),
+          })),
+        ],
+        { prompt: `Illicit Auction: P2 bids ${high} life. Top it?` },
+      );
+    const answer = (asked: DecisionRequest, fixes?: []) =>
+      decide(asked, view({ life: 40 }), new Rng('a'), fixes === undefined ? {} : { fixes })
+        .actionId;
+    for (const [type, say] of [
+      ['chooseNumber', 'Choose N'],
+      ['bidLife', 'Bid N life'],
+    ] as const) {
+      expect(answer(top(0, type, say))).toBe(1);
+      expect(answer(top(9, type, say))).toBe(1);
+      expect(answer(top(10, type, say))).toBe(0);
+      expect(answer(top(45, type, say), [])).not.toBe(0);
+    }
+  });
+
+  it('stops accepting an offer that keeps coming round in one turn', () => {
+    const offer = (stakes: number, turn: number) =>
+      request(
+        [
+          { id: 0, type: 'acceptTrigger', description: 'Yes' },
+          { id: 1, type: 'declineTrigger', description: 'No' },
+        ],
+        { prompt: `Copy the token for ${stakes}?`, turn },
+      );
+    const provider = new HeuristicDecisionProvider('a', () => view());
+    const answers = Array.from({ length: 30 }, (_, n) => provider.decide(offer(n, 4)).actionId);
+    expect(answers.indexOf(1)).toBe(25);
+    expect(answers.slice(25)).toEqual([1, 1, 1, 1, 1]);
+    // A new turn starts over, and another offer is not affected.
+    expect(provider.decide(offer(0, 5)).actionId).toBe(0);
   });
 
   it('counters a counterspell aimed at its own spell (the top of the stack is the last entry)', () => {

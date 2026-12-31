@@ -1,0 +1,75 @@
+{
+  "schemaVersion": 1,
+  "card": "Ignite the Future",
+  "supportCards": [
+    {
+      "name": "Scenario Ogre",
+      "typeLine": "Creature — Ogre",
+      "manaCost": "{3}",
+      "power": "4",
+      "toughness": "4"
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "ignite-the-future-free-from-the-graveyard",
+      "title": "Ignite the Future: cast with flashback",
+      "clauses": [1, 2],
+      "instructions": ["Cast Ignite the Future with flashback, then cast Scenario Ogre for free."],
+      "expectedOutcome": "Scenario Ogre is on the battlefield.",
+      "seats": {
+        "P1": {
+          "graveyard": ["Ignite the Future"],
+          "battlefield": [
+            "Mountain",
+            "Mountain",
+            "Mountain",
+            "Mountain",
+            "Mountain",
+            "Mountain",
+            "Mountain",
+            "Mountain"
+          ],
+          "libraryTop": ["Scenario Ogre", "Island", "Swamp"]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/^Cast Ignite the Future/"
+        },
+        {
+          "player": "P1",
+          "choose": "/^Cast Scenario Ogre/"
+        },
+        {
+          "player": "P1",
+          "choose": "/^Play Island/"
+        }
+      ],
+      "expect": [
+        {
+          "zone": {
+            "player": "P1",
+            "zone": "battlefield",
+            "has": ["Scenario Ogre", "Island"]
+          }
+        },
+        {
+          "zone": {
+            "player": "P1",
+            "zone": "exile",
+            "has": ["Ignite the Future"]
+          }
+        },
+        {
+          "zone": {
+            "player": "P1",
+            "zone": "exile",
+            "has": ["Swamp"]
+          }
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,71 @@
+{
+  "schemaVersion": 1,
+  "card": "Ominous Harvest",
+  "supportCards": [
+    {
+      "name": "Scenario Crush",
+      "typeLine": "Instant",
+      "manaCost": "{1}",
+      "oracleText": "Destroy target permanent."
+    },
+    {
+      "name": "Scenario Bear",
+      "typeLine": "Creature — Bear",
+      "manaCost": "{1}",
+      "power": "2",
+      "toughness": "2"
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "ominous-harvest-one-body-one-copy",
+      "title": "Ominous Harvest: a creature died this turn",
+      "clauses": [1, 2],
+      "instructions": [
+        "Destroy P2's Scenario Bear, then cast Ominous Harvest targeting yourself. Keep the target of the copy."
+      ],
+      "expectedOutcome": "P1 draws two cards and loses 2 life.",
+      "seats": {
+        "P1": {
+          "hand": ["Ominous Harvest", "Scenario Crush"],
+          "battlefield": ["Mountain", "Mountain", "Swamp", "Mountain"],
+          "libraryTop": ["Island", "Plains"]
+        },
+        "P2": {
+          "battlefield": ["Scenario Bear"]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/^Cast Scenario Crush/",
+          "targets": ["Scenario Bear"]
+        },
+        {
+          "player": "P1",
+          "choose": "/^Cast Ominous Harvest/",
+          "targets": ["P1"]
+        },
+        {
+          "player": "P1",
+          "choose": "Keep P1 as the target"
+        }
+      ],
+      "expect": [
+        {
+          "zone": {
+            "player": "P1",
+            "zone": "hand",
+            "has": ["Island", "Plains"]
+          }
+        },
+        {
+          "life": {
+            "player": "P1",
+            "equals": 38
+          }
+        }
+      ]
+    }
+  ]
+}

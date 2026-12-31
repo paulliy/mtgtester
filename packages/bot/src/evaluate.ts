@@ -43,6 +43,8 @@ export interface ScoredAction {
 export interface EvaluateOptions {
   /** How many times this action's source ability has already been chosen this turn (item 5). */
   repeatCount?: (action: LegalAction) => number;
+  /** Times this seat already said yes to this same offer this turn. */
+  timesAccepted?: number;
   /**
    * Bounds for ADR 0024's combat search, and the switch that turns it off. Absent everywhere in
    * normal play — it exists so the sweep that tunes those bounds can run both arms against the
@@ -81,6 +83,7 @@ function policyContext(
     ...(opts.steering === undefined ? {} : { steering: resolveSteering(opts.steering)! }),
     ...(opts.mulligansTaken === undefined ? {} : { mulligansTaken: opts.mulligansTaken }),
     ...(opts.repeatCount === undefined ? {} : { repeatCount: opts.repeatCount }),
+    ...(opts.timesAccepted === undefined ? {} : { timesAccepted: opts.timesAccepted }),
     fixes: new Set(opts.fixes ?? DEFAULT_POLICY_FIXES),
   };
 }

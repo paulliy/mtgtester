@@ -55,6 +55,7 @@ import { resolveTriggerMove } from './trigger-moves';
 import { resolveSorceryAct, type ActTools } from './sorcery-acts';
 import { resolveSorceryBoard } from './sorcery-boards';
 import { resolveSorceryCast } from './sorcery-casts';
+import { resolveSorceryRite } from './sorcery-rites';
 import { resolveSorceryGame } from './sorcery-games';
 import { colorsOf, resolveTriggerFeat } from './trigger-feats';
 import { PROTECTED_CARD_TYPES, type ProtectionQuality } from '../cards/continuous-types';
@@ -1064,6 +1065,8 @@ export function* dealDamageToCreature(
   target.dealtDamageTurn = ctx.state.turnNumber;
   noteDamageBySource(ctx, source, amount, { permanentId: target.id });
   if (!opts.combat) ctx.damagedThisWay?.add(target.id);
+  if (amount > neededToKill)
+    ctx.excessDealt?.set(target.id, (ctx.excessDealt.get(target.id) ?? 0) + amount - neededToKill);
   if (source.id !== undefined && target.damagedByThisTurn?.includes(source.id) !== true)
     (target.damagedByThisTurn ??= []).push(source.id);
   // Infect and wither (CR 702.90c, 702.80a) deal damage to a creature as -1/-1 counters.
@@ -2051,7 +2054,7 @@ function grantProtection(
 }
 
 /** Take a time counter off a suspended card; losing the last one lets its owner play it. */
-function removeSuspendCounter(ctx: GameContext, card: EngineCardObject): void {
+export function removeSuspendCounter(ctx: GameContext, card: EngineCardObject): void {
   const ownerId = card.ownerId;
   card.timeCounters = (card.timeCounters ?? 0) - 1;
   emit(
@@ -5167,13 +5170,8 @@ function* executeAbilityEffects(
               more?.as === undefined ? source : { ...source, controllerId: more.as as PlayerId },
               { ...ability, effects },
               targets,
-              more?.chosen?.cardId ?? triggerObjectCardId,
-              {
-                ...extraScope,
-                ...(more?.chosen === undefined
-                  ? {}
-                  : { eventObjectId: more.chosen.id, triggerObjectId: more.chosen.id }),
-              },
+              triggerObjectCardId,
+              extraScope,
               countTargets,
               divisionAmounts,
             ),
@@ -7991,6 +7989,7 @@ function* executeAbilityEffects(
             sourceCardId: source.cardId,
             ...(source.id === undefined ? {} : { sourceObjectId: source.id }),
             sourceOracleId: source.oracleId as never,
+            ...(effect.untilYourNextTurn === true ? { untilYourNextTurn: true as const } : {}),
           },
         });
         break;
@@ -10442,6 +10441,16 @@ function* executeAbilityEffects(
       case 'copyExiledOnDamage':
       case 'castCopyOfExiled':
         yield* resolveSorceryCast(ctx, source, controller, effect, sorceryTools());
+        break;
+      case 'cipherEncode':
+      case 'cloakChosenFromTop':
+      case 'copyOntoLandsOfType':
+      case 'exileForLibraryKin':
+      case 'fightForExcess':
+      case 'manifestGraveyardPile':
+      case 'timeTravel':
+      case 'topCreatureForTheTurn':
+        yield* resolveSorceryRite(ctx, source, controller, effect, sorceryTools());
         break;
       case 'returnThenAttach':
       case 'payEnergyToReturn':
@@ -15438,7 +15447,7 @@ function* executeAbilityEffects(
         const outcome = yield {
           decisionType: 'general',
           player: controller.id,
-          prompt: `${source.name}: choose how much energy to pay (one decision).`,
+          prompt: `${source.name}: choose how much energy to pay.`,
           options,
         };
         const paid = outcome.index === 0 ? 0 : effect.min + outcome.index - 1;
@@ -21498,6 +21507,8 @@ export function* payManaCost(
   artifactManaSpent: number;
   snowManaSpent: number;
   colorsOfManaSpent: number;
+  blackManaSpent: number;
+  desertManaSpent: number;
   manaSpent: number;
   /** Creatures tapped for convoke: each paid one mana of the cost (CR 702.51a). */
   creaturesConvoked: number;
@@ -21580,7 +21591,9 @@ export function* payManaCost(
     if (perm === undefined) throw new Error('engine bug: payment source vanished');
     // Read before the cost is paid: a Treasure's cost sacrifices it, so by the time its mana is
     // added the permanent is gone and its subtypes are unreadable.
-    const fromTreasure = computeCharacteristics(ctx, perm).subtypes.includes('Treasure');
+    const { subtypes } = computeCharacteristics(ctx, perm);
+    const fromTreasure = subtypes.includes('Treasure');
+    const fromDesert = subtypes.includes('Desert');
     const fromArtifact = computeCharacteristics(ctx, perm).types.includes('Artifact');
     const lastKnownTraits = combatDamageTraits(ctx, perm);
     // The mana half of the activation cost (CR 601.2h — costs are paid before the ability does
@@ -21743,6 +21756,7 @@ export function* payManaCost(
         : { uncounterableWhen: source.uncounterableWhen }),
       ...(source.hasteWhen === undefined ? {} : { hasteWhen: source.hasteWhen }),
       ...(fromTreasure ? { fromTreasure: true as const } : {}),
+      ...(fromDesert ? { fromDesert: true as const } : {}),
       ...(fromArtifact ? { fromArtifact: true as const } : {}),
       ...(source.snow === true ? { snow: true as const } : {}),
       ...(source.creature === true ? { creature: true as const } : {}),
@@ -21851,6 +21865,9 @@ export function* payManaCost(
         .filter((entry) => entry.convoked !== true && entry.symbol !== 'C')
         .map((entry) => entry.symbol),
     ).size,
+    blackManaSpent: spent.filter((entry) => entry.convoked !== true && entry.symbol === 'B').length,
+    desertManaSpent: spent.filter((entry) => entry.fromDesert === true && entry.convoked !== true)
+      .length,
     manaSpent,
     creaturesConvoked: spent.filter((entry) => entry.convoked === true).length,
     convokedByIds,

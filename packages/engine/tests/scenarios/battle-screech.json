@@ -1,0 +1,58 @@
+{
+  "schemaVersion": 1,
+  "card": "Battle Screech",
+  "supportCards": [
+    {
+      "name": "Scenario Lion",
+      "typeLine": "Creature — Cat",
+      "manaCost": "{W}",
+      "power": "2",
+      "toughness": "1"
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "battle-screech-three-white-creatures",
+      "title": "Battle Screech: flashback by tapping creatures",
+      "clauses": [1, 2],
+      "instructions": ["Cast Battle Screech from your graveyard, tapping three white creatures."],
+      "expectedOutcome": "P1 creates two Birds, and Battle Screech is exiled.",
+      "seats": {
+        "P1": {
+          "graveyard": ["Battle Screech"],
+          "battlefield": ["Scenario Lion", "Scenario Lion", "Scenario Lion"]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/^Cast Battle Screech/"
+        },
+        {
+          "player": "P1",
+          "choose": "Tap Scenario Lion"
+        },
+        {
+          "player": "P1",
+          "choose": "Tap Scenario Lion"
+        }
+      ],
+      "expect": [
+        {
+          "zone": {
+            "player": "P1",
+            "zone": "battlefield",
+            "has": ["Bird", "Bird"]
+          }
+        },
+        {
+          "zone": {
+            "player": "P1",
+            "zone": "exile",
+            "has": ["Battle Screech"]
+          }
+        }
+      ]
+    }
+  ]
+}

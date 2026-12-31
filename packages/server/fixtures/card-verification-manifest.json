@@ -67647,6 +67647,690 @@
         }
       ],
       "gameplayAiScenarioIds": []
+    },
+    "61978202-538b-4f92-acfc-e95f4a6ce466": {
+      "name": "Wild Ride",
+      "oracleSha256": "1dafbd3b6407ec10d89e8b48ffd4e376fda9abbfc3642145390eb8b5900d986e",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "Target creature gets +3/+0 and gains haste until end of turn.",
+          "implementation": [
+            "interpreter: harmonize taps a creature to reduce the cost by its power"
+          ],
+          "engineTestIds": ["cards/wild-ride.test.ts::wild-ride-harmonizes-with-an-ogre"],
+          "viewerScenarioIds": ["wild-ride-harmonizes-with-an-ogre"]
+        },
+        {
+          "oracleText": "Harmonize {4}{R} (You may cast this card from your graveyard for its harmonize cost. You may tap a creature you control to reduce that cost by {X}, where X is its power. Then exile this spell.)",
+          "implementation": [
+            "interpreter: harmonize taps a creature to reduce the cost by its power"
+          ],
+          "engineTestIds": ["cards/wild-ride.test.ts::wild-ride-harmonizes-with-an-ogre"],
+          "viewerScenarioIds": ["wild-ride-harmonizes-with-an-ogre"]
+        }
+      ],
+      "gameplayAiScenarioIds": []
+    },
+    "cf2355f3-11d2-4b03-b663-9fad6b07e4b2": {
+      "name": "Roamer's Routine",
+      "oracleSha256": "057bfec871d4745ee9c762ec3bfaa48df5baa0bb978d60ad08aa489a5b12cd6c",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "Search your library for a basic land card, put it onto the battlefield tapped, then shuffle.",
+          "implementation": [
+            "interpreter: harmonize taps a creature to reduce the cost by its power"
+          ],
+          "engineTestIds": [
+            "cards/roamers-routine.test.ts::roamers-routine-finds-a-forest-twice-as-cheap"
+          ],
+          "viewerScenarioIds": ["roamers-routine-finds-a-forest-twice-as-cheap"]
+        },
+        {
+          "oracleText": "Harmonize {4}{G} (You may cast this card from your graveyard for its harmonize cost. You may tap a creature you control to reduce that cost by {X}, where X is its power. Then exile this spell.)",
+          "implementation": [
+            "interpreter: harmonize taps a creature to reduce the cost by its power"
+          ],
+          "engineTestIds": [
+            "cards/roamers-routine.test.ts::roamers-routine-finds-a-forest-twice-as-cheap"
+          ],
+          "viewerScenarioIds": ["roamers-routine-finds-a-forest-twice-as-cheap"]
+        }
+      ],
+      "gameplayAiScenarioIds": []
+    },
+    "c5da5c31-0cf1-4393-8701-eda7880ecebc": {
+      "name": "Unending Whisper",
+      "oracleSha256": "cbd14641f498caaa23e43da8263dc32c4568976e215d16897f47007d205bbc5a",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "Draw a card.",
+          "implementation": [
+            "interpreter: harmonize taps a creature to reduce the cost by its power"
+          ],
+          "engineTestIds": ["cards/unending-whisper.test.ts::unending-whisper-whispers-again"],
+          "viewerScenarioIds": ["unending-whisper-whispers-again"]
+        },
+        {
+          "oracleText": "Harmonize {5}{U} (You may cast this card from your graveyard for its harmonize cost. You may tap a creature you control to reduce that cost by {X}, where X is its power. Then exile this spell.)",
+          "implementation": [
+            "interpreter: harmonize taps a creature to reduce the cost by its power"
+          ],
+          "engineTestIds": ["cards/unending-whisper.test.ts::unending-whisper-whispers-again"],
+          "viewerScenarioIds": ["unending-whisper-whispers-again"]
+        }
+      ],
+      "gameplayAiScenarioIds": []
+    },
+    "54dd35ee-6f89-460d-9370-72bc3fa6840a": {
+      "name": "Part the Waterveil",
+      "oracleSha256": "239168c357f03d7554aa69c899a55950c09c71a709fade89245d98f830c06eb4",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "Take an extra turn after this one. Exile Part the Waterveil.",
+          "implementation": [
+            "interpreter: awaken puts counters on a targeted land that becomes a 0/0 Elemental with haste"
+          ],
+          "engineTestIds": ["cards/part-the-waterveil.test.ts::part-the-waterveil-wakes-a-land"],
+          "viewerScenarioIds": ["part-the-waterveil-wakes-a-land"]
+        },
+        {
+          "oracleText": "Awaken 6—{6}{U}{U}{U} (If you cast this spell for {6}{U}{U}{U}, also put six +1/+1 counters on target land you control and it becomes a 0/0 Elemental creature with haste. It's still a land.)",
+          "implementation": [
+            "interpreter: awaken puts counters on a targeted land that becomes a 0/0 Elemental with haste"
+          ],
+          "engineTestIds": ["cards/part-the-waterveil.test.ts::part-the-waterveil-wakes-a-land"],
+          "viewerScenarioIds": ["part-the-waterveil-wakes-a-land"]
+        }
+      ],
+      "gameplayAiScenarioIds": []
+    },
+    "fb34b671-b61a-47e2-90fa-dbe5cf6d3743": {
+      "name": "Boiling Earth",
+      "oracleSha256": "6a9708b95f1c33f1738bc0a1f517a6ba0320a3f8753736bdc122735be3af6efd",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "Boiling Earth deals 1 damage to each creature your opponents control.",
+          "implementation": [
+            "interpreter: awaken puts counters on a targeted land that becomes a 0/0 Elemental with haste"
+          ],
+          "engineTestIds": ["cards/boiling-earth.test.ts::boiling-earth-wakes-a-land-too"],
+          "viewerScenarioIds": ["boiling-earth-wakes-a-land-too"]
+        },
+        {
+          "oracleText": "Awaken 4—{6}{R} (If you cast this spell for {6}{R}, also put four +1/+1 counters on target land you control and it becomes a 0/0 Elemental creature with haste. It's still a land.)",
+          "implementation": [
+            "interpreter: awaken puts counters on a targeted land that becomes a 0/0 Elemental with haste"
+          ],
+          "engineTestIds": ["cards/boiling-earth.test.ts::boiling-earth-wakes-a-land-too"],
+          "viewerScenarioIds": ["boiling-earth-wakes-a-land-too"]
+        }
+      ],
+      "gameplayAiScenarioIds": []
+    },
+    "81d62f0a-b2ba-4e87-9003-e5472bd1101f": {
+      "name": "Illicit Shipment",
+      "oracleSha256": "cfb46a4fe53bccf8fe0b44b16c3cfb93637ddb78936c3f1d18b2116c25c000d5",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "Casualty 3 (As you cast this spell, you may sacrifice a creature with power 3 or greater. When you do, copy this spell.)",
+          "implementation": [
+            "interpreter: casualty copies the spell when a creature with enough power is sacrificed"
+          ],
+          "engineTestIds": ["cards/illicit-shipment.test.ts::illicit-shipment-two-for-an-ogre"],
+          "viewerScenarioIds": ["illicit-shipment-two-for-an-ogre"]
+        },
+        {
+          "oracleText": "Search your library for a card, put it into your hand, then shuffle.",
+          "implementation": [
+            "interpreter: casualty copies the spell when a creature with enough power is sacrificed"
+          ],
+          "engineTestIds": ["cards/illicit-shipment.test.ts::illicit-shipment-two-for-an-ogre"],
+          "viewerScenarioIds": ["illicit-shipment-two-for-an-ogre"]
+        }
+      ],
+      "gameplayAiScenarioIds": []
+    },
+    "76bc6518-dea4-4a5c-a8a7-352cd297197b": {
+      "name": "Ominous Harvest",
+      "oracleSha256": "f21f305e64443a932b251f7644864794b31782eee6a4a6c703f867daf0c84154",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "Gravestorm (When you cast this spell, copy it for each permanent put into a graveyard from the battlefield this turn.)",
+          "implementation": [
+            "interpreter: gravestorm copies the spell for each permanent put into a graveyard this turn"
+          ],
+          "engineTestIds": ["cards/ominous-harvest.test.ts::ominous-harvest-one-body-one-copy"],
+          "viewerScenarioIds": ["ominous-harvest-one-body-one-copy"]
+        },
+        {
+          "oracleText": "Target player draws a card and loses 1 life.",
+          "implementation": [
+            "interpreter: gravestorm copies the spell for each permanent put into a graveyard this turn"
+          ],
+          "engineTestIds": ["cards/ominous-harvest.test.ts::ominous-harvest-one-body-one-copy"],
+          "viewerScenarioIds": ["ominous-harvest-one-body-one-copy"]
+        }
+      ],
+      "gameplayAiScenarioIds": []
+    },
+    "ab1379b7-0016-4d2a-a83b-952666e43b89": {
+      "name": "Hymn of the Faller",
+      "oracleSha256": "6b4a3641890ac5af31eb6ad653254c03a9d9792dc29bcc81727b0d9aff2622ea",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "Surveil 1, then you draw a card and lose 1 life. (To surveil 1, look at the top card of your library. You may put it into your graveyard.)",
+          "implementation": [
+            "interpreter: an extra draw when a nonland permanent left or a spell was warped"
+          ],
+          "engineTestIds": ["cards/hymn-of-the-faller.test.ts::hymn-of-the-faller-draws-another"],
+          "viewerScenarioIds": ["hymn-of-the-faller-draws-another"]
+        },
+        {
+          "oracleText": "Void — If a nonland permanent left the battlefield this turn or a spell was warped this turn, draw another card.",
+          "implementation": [
+            "interpreter: an extra draw when a nonland permanent left or a spell was warped"
+          ],
+          "engineTestIds": ["cards/hymn-of-the-faller.test.ts::hymn-of-the-faller-draws-another"],
+          "viewerScenarioIds": ["hymn-of-the-faller-draws-another"]
+        }
+      ],
+      "gameplayAiScenarioIds": []
+    },
+    "42510758-6167-420b-bb70-65f914b7a259": {
+      "name": "Decode Transmissions",
+      "oracleSha256": "22d5c76ac7331a0a76f3cc3f6e9032700f20f9f143dbdb9ef0ac3193aa36e47c",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "You draw two cards and lose 2 life.",
+          "implementation": ["interpreter: opponents lose the life instead under void"],
+          "engineTestIds": [
+            "cards/decode-transmissions.test.ts::decode-transmissions-opponents-pay-instead"
+          ],
+          "viewerScenarioIds": ["decode-transmissions-opponents-pay-instead"]
+        },
+        {
+          "oracleText": "Void — If a nonland permanent left the battlefield this turn or a spell was warped this turn, instead you draw two cards and each opponent loses 2 life.",
+          "implementation": ["interpreter: opponents lose the life instead under void"],
+          "engineTestIds": [
+            "cards/decode-transmissions.test.ts::decode-transmissions-opponents-pay-instead"
+          ],
+          "viewerScenarioIds": ["decode-transmissions-opponents-pay-instead"]
+        }
+      ],
+      "gameplayAiScenarioIds": []
+    },
+    "5207621d-aecf-40ae-8108-2bd571e3a427": {
+      "name": "Wibbly-wobbly, Timey-wimey",
+      "oracleSha256": "7954db06002eaf5d16e981d514766aacc9b02d6419aa6ae2d6c087787183ec72",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "Time travel. (For each suspended card you own and each permanent you control with a time counter on it, you may add or remove a time counter.)",
+          "implementation": [
+            "interpreter: time travel adds or removes a time counter on each chosen permanent or suspended card"
+          ],
+          "engineTestIds": [
+            "cards/wibbly-wobbly-timey-wimey.test.ts::wibbly-wobbly-timey-wimey-forward-and-back"
+          ],
+          "viewerScenarioIds": ["wibbly-wobbly-timey-wimey-forward-and-back"]
+        },
+        {
+          "oracleText": "Draw a card.",
+          "implementation": [
+            "interpreter: time travel adds or removes a time counter on each chosen permanent or suspended card"
+          ],
+          "engineTestIds": [
+            "cards/wibbly-wobbly-timey-wimey.test.ts::wibbly-wobbly-timey-wimey-forward-and-back"
+          ],
+          "viewerScenarioIds": ["wibbly-wobbly-timey-wimey-forward-and-back"]
+        }
+      ],
+      "gameplayAiScenarioIds": []
+    },
+    "48f80047-a4f9-4ebb-a97a-cad157b9bb64": {
+      "name": "All of History, All at Once",
+      "oracleSha256": "ff8eeda0263d1e49db139caaf8a0cfa9f00418df3cf80eb118e6f7334707b283",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "Time travel. (For each suspended card you own and each permanent you control with a time counter on it, you may add or remove a time counter.)",
+          "implementation": ["interpreter: time travel, copied by storm"],
+          "engineTestIds": [
+            "cards/all-of-history-all-at-once.test.ts::all-of-history-all-at-once-storms-through-time"
+          ],
+          "viewerScenarioIds": ["all-of-history-all-at-once-storms-through-time"]
+        },
+        {
+          "oracleText": "Storm (When you cast this spell, copy it for each spell cast before it this turn.)",
+          "implementation": ["interpreter: time travel, copied by storm"],
+          "engineTestIds": [
+            "cards/all-of-history-all-at-once.test.ts::all-of-history-all-at-once-storms-through-time"
+          ],
+          "viewerScenarioIds": ["all-of-history-all-at-once-storms-through-time"]
+        }
+      ],
+      "gameplayAiScenarioIds": []
+    },
+    "c8d22139-7b25-4bb1-b0d9-d4c622401edf": {
+      "name": "Germination Practicum",
+      "oracleSha256": "5a86917647a2dc99abc2be6505e72772d535e7c11188ea30be859c23867959d7",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "Put two +1/+1 counters on each creature you control.",
+          "implementation": [
+            "interpreter: paradigm exiles the spell and offers a copy each first main phase"
+          ],
+          "engineTestIds": [
+            "cards/germination-practicum.test.ts::germination-practicum-grows-every-turn"
+          ],
+          "viewerScenarioIds": ["germination-practicum-grows-every-turn"]
+        },
+        {
+          "oracleText": "Paradigm (Then exile this spell. After you first resolve a spell with this name, you may cast a copy of it from exile without paying its mana cost at the beginning of each of your first main phases.)",
+          "implementation": [
+            "interpreter: paradigm exiles the spell and offers a copy each first main phase"
+          ],
+          "engineTestIds": [
+            "cards/germination-practicum.test.ts::germination-practicum-grows-every-turn"
+          ],
+          "viewerScenarioIds": ["germination-practicum-grows-every-turn"]
+        }
+      ],
+      "gameplayAiScenarioIds": []
+    },
+    "f4c57454-d36f-4f38-b7ac-76477a516c3e": {
+      "name": "Decorum Dissertation",
+      "oracleSha256": "21e328465ecec5dfcc98d12506951c798f2df5dded837a18b8726c6f950428c0",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "Target player draws two cards and loses 2 life.",
+          "implementation": [
+            "interpreter: paradigm exiles the spell and offers a copy each first main phase"
+          ],
+          "engineTestIds": [
+            "cards/decorum-dissertation.test.ts::decorum-dissertation-reads-it-again"
+          ],
+          "viewerScenarioIds": ["decorum-dissertation-reads-it-again"]
+        },
+        {
+          "oracleText": "Paradigm (Then exile this spell. After you first resolve a spell with this name, you may cast a copy of it from exile without paying its mana cost at the beginning of each of your first main phases.)",
+          "implementation": [
+            "interpreter: paradigm exiles the spell and offers a copy each first main phase"
+          ],
+          "engineTestIds": [
+            "cards/decorum-dissertation.test.ts::decorum-dissertation-reads-it-again"
+          ],
+          "viewerScenarioIds": ["decorum-dissertation-reads-it-again"]
+        }
+      ],
+      "gameplayAiScenarioIds": []
+    },
+    "7bbc5f3a-f8fb-47e8-837e-ce319bc489de": {
+      "name": "Whispering Madness",
+      "oracleSha256": "39d1655b39854524cd98e88c211380c39fb2e8f1980b59b02cbb8153d53b508c",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "Each player discards their hand, then draws cards equal to the greatest number of cards a player discarded this way.",
+          "implementation": [
+            "interpreter: cipher encodes the card on a creature, whose combat damage offers a copy"
+          ],
+          "engineTestIds": [
+            "cards/whispering-madness.test.ts::whispering-madness-encoded-on-a-bear"
+          ],
+          "viewerScenarioIds": ["whispering-madness-encoded-on-a-bear"]
+        },
+        {
+          "oracleText": "Cipher (Then you may exile this spell card encoded on a creature you control. Whenever that creature deals combat damage to a player, its controller may cast a copy of the encoded card without paying its mana cost.)",
+          "implementation": [
+            "interpreter: cipher encodes the card on a creature, whose combat damage offers a copy"
+          ],
+          "engineTestIds": [
+            "cards/whispering-madness.test.ts::whispering-madness-encoded-on-a-bear"
+          ],
+          "viewerScenarioIds": ["whispering-madness-encoded-on-a-bear"]
+        }
+      ],
+      "gameplayAiScenarioIds": []
+    },
+    "e3444fcf-70ed-4d6e-aea9-030af15cad56": {
+      "name": "Throes of Chaos",
+      "oracleSha256": "9095ab7502513f9d745605df09723bc6a239e117b8fa9301e47a2cf74fc3801e",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "Cascade (When you cast this spell, exile cards from the top of your library until you exile a nonland card that costs less. You may cast it without paying its mana cost. Put the exiled cards on the bottom in a random order.)",
+          "implementation": ["interpreter: a spell whose whole effect is cascade"],
+          "engineTestIds": ["cards/throes-of-chaos.test.ts::throes-of-chaos-cascades-into-an-ogre"],
+          "viewerScenarioIds": ["throes-of-chaos-cascades-into-an-ogre"]
+        },
+        {
+          "oracleText": "Retrace (You may cast this card from your graveyard by discarding a land card in addition to paying its other costs.)",
+          "implementation": ["interpreter: other printed line"],
+          "engineTestIds": [],
+          "viewerScenarioIds": []
+        }
+      ],
+      "gameplayAiScenarioIds": []
+    },
+    "e73131cd-b454-405b-9539-9d777e232b9e": {
+      "name": "Battle Screech",
+      "oracleSha256": "58b6519c5e1439c23cfee319ffb90938890ff5c9706ca839df6d67f2812c5e26",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "Create two 1/1 white Bird creature tokens with flying.",
+          "implementation": ["interpreter: flashback paid by tapping three white creatures"],
+          "engineTestIds": ["cards/battle-screech.test.ts::battle-screech-three-white-creatures"],
+          "viewerScenarioIds": ["battle-screech-three-white-creatures"]
+        },
+        {
+          "oracleText": "Flashback—Tap three untapped white creatures you control. (You may cast this card from your graveyard for its flashback cost. Then exile it.)",
+          "implementation": ["interpreter: flashback paid by tapping three white creatures"],
+          "engineTestIds": ["cards/battle-screech.test.ts::battle-screech-three-white-creatures"],
+          "viewerScenarioIds": ["battle-screech-three-white-creatures"]
+        }
+      ],
+      "gameplayAiScenarioIds": []
+    },
+    "c95309e9-5c2f-4518-b2fd-825d3d0a4ae0": {
+      "name": "Sundering Eruption // Volcanic Fissure",
+      "oracleSha256": "ccf99440656e0d3511b3736faff370c311bfaeeb13afe958fcd834637b3ac956",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "Destroy target land. Its controller may search their library for a basic land card, put it onto the battlefield tapped, then shuffle. Creatures without flying can't block this turn.",
+          "implementation": [
+            "interpreter: destroys a land and stops creatures without flying from blocking"
+          ],
+          "engineTestIds": [
+            "cards/sundering-eruption.test.ts::sundering-eruption-no-ground-blockers"
+          ],
+          "viewerScenarioIds": ["sundering-eruption-no-ground-blockers"]
+        }
+      ],
+      "gameplayAiScenarioIds": []
+    },
+    "915aa871-4c5e-4799-9a07-d7b855df4e7a": {
+      "name": "Ignite the Future",
+      "oracleSha256": "0f09ae5e8e974a9e22504565ffbd49fe90a6c71430e7a5c83f775c628b0756a9",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "Exile the top three cards of your library. Until the end of your next turn, you may play those cards. If this spell was cast from a graveyard, you may play cards this way without paying their mana costs.",
+          "implementation": [
+            "interpreter: plays the exiled cards, free when cast from a graveyard"
+          ],
+          "engineTestIds": [
+            "cards/ignite-the-future.test.ts::ignite-the-future-free-from-the-graveyard"
+          ],
+          "viewerScenarioIds": ["ignite-the-future-free-from-the-graveyard"]
+        },
+        {
+          "oracleText": "Flashback {7}{R} (You may cast this card from your graveyard for its flashback cost. Then exile it.)",
+          "implementation": [
+            "interpreter: plays the exiled cards, free when cast from a graveyard"
+          ],
+          "engineTestIds": [
+            "cards/ignite-the-future.test.ts::ignite-the-future-free-from-the-graveyard"
+          ],
+          "viewerScenarioIds": ["ignite-the-future-free-from-the-graveyard"]
+        }
+      ],
+      "gameplayAiScenarioIds": []
+    },
+    "35807c14-4647-482f-9ba1-6d640fd5e8d8": {
+      "name": "Forth Eorlingas!",
+      "oracleSha256": "0bc9ba8875406d0eba6c202d2c18948fae4cdef9f43d5a145e88c0ee1c5e4273",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "Create X 2/2 red Human Knight creature tokens with trample and haste.",
+          "implementation": [
+            "interpreter: creates X Knights and watches this turn's combat damage"
+          ],
+          "engineTestIds": ["cards/forth-eorlingas.test.ts::forth-eorlingas-riders-take-the-crown"],
+          "viewerScenarioIds": ["forth-eorlingas-riders-take-the-crown"]
+        },
+        {
+          "oracleText": "Whenever one or more creatures you control deal combat damage to one or more players this turn, you become the monarch.",
+          "implementation": [
+            "interpreter: creates X Knights and watches this turn's combat damage"
+          ],
+          "engineTestIds": ["cards/forth-eorlingas.test.ts::forth-eorlingas-riders-take-the-crown"],
+          "viewerScenarioIds": ["forth-eorlingas-riders-take-the-crown"]
+        }
+      ],
+      "gameplayAiScenarioIds": []
+    },
+    "affa0b6c-a9fd-49fc-b9ce-9a3486af8320": {
+      "name": "Welcome the Dead",
+      "oracleSha256": "2cd6992c764138ae34f4ab25e5a53f706bf67e8dc75fb07b2db9e88de0f29bea",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "Draw two cards, then discard a card and you lose 2 life. Create X tapped 2/2 black Zombie Druid creature tokens, where X is the number of cards that were put into your graveyard from your hand or library this turn.",
+          "implementation": [
+            "interpreter: counts the cards put into your graveyard from hand or library this turn"
+          ],
+          "engineTestIds": [
+            "cards/welcome-the-dead.test.ts::welcome-the-dead-counts-this-turns-dead"
+          ],
+          "viewerScenarioIds": ["welcome-the-dead-counts-this-turns-dead"]
+        },
+        {
+          "oracleText": "Flashback {5}{B} (You may cast this card from your graveyard for its flashback cost. Then exile it.)",
+          "implementation": ["interpreter: other printed line"],
+          "engineTestIds": [],
+          "viewerScenarioIds": []
+        }
+      ],
+      "gameplayAiScenarioIds": []
+    },
+    "23cf095c-d43e-4a80-9bc5-f0f46ff885c4": {
+      "name": "Don't Move",
+      "oracleSha256": "398b4e1dc6a44853a1de7cd982b13d7e337a046978aa025421c57b8872bb73e0",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "Destroy all tapped creatures. Until your next turn, whenever a creature becomes tapped, destroy it.",
+          "implementation": [
+            "interpreter: destroys tapped creatures now and any that become tapped until your next turn"
+          ],
+          "engineTestIds": ["cards/dont-move.test.ts::dont-move-nobody-moves"],
+          "viewerScenarioIds": ["dont-move-nobody-moves"]
+        }
+      ],
+      "gameplayAiScenarioIds": []
+    },
+    "33a162f3-e781-494f-ab8f-12a84801a694": {
+      "name": "Foreboding Fruit",
+      "oracleSha256": "66437b0840e194818c8649244151532178611b809a0feec22e9899462fa2894a",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "Target player draws two cards and loses 2 life.",
+          "implementation": ["interpreter: adamant creates a Food for three black mana"],
+          "engineTestIds": ["cards/foreboding-fruit.test.ts::foreboding-fruit-three-black-mana"],
+          "viewerScenarioIds": ["foreboding-fruit-three-black-mana"]
+        },
+        {
+          "oracleText": "Adamant — If at least three black mana was spent to cast this spell, create a Food token. (It's an artifact with \"{2}, {T}, Sacrifice this token: You gain 3 life.\")",
+          "implementation": ["interpreter: adamant creates a Food for three black mana"],
+          "engineTestIds": ["cards/foreboding-fruit.test.ts::foreboding-fruit-three-black-mana"],
+          "viewerScenarioIds": ["foreboding-fruit-three-black-mana"]
+        }
+      ],
+      "gameplayAiScenarioIds": []
+    },
+    "76dc9452-4e81-4152-bb4d-cdec6db767ed": {
+      "name": "Cataclysmic Prospecting",
+      "oracleSha256": "c74317e96629cf8705aff4fc3c8a8129abbff36901c49f0065e802317ef70248",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "Cataclysmic Prospecting deals X damage to each creature. For each mana from a Desert spent to cast this spell, create a tapped Treasure token.",
+          "implementation": ["interpreter: creates a Treasure for each mana from a Desert spent"],
+          "engineTestIds": [
+            "cards/cataclysmic-prospecting.test.ts::cataclysmic-prospecting-gold-from-the-desert"
+          ],
+          "viewerScenarioIds": ["cataclysmic-prospecting-gold-from-the-desert"]
+        }
+      ],
+      "gameplayAiScenarioIds": []
+    },
+    "96e081d2-ec72-41fc-ad81-2e31ab823ae0": {
+      "name": "Breaking of the Fellowship",
+      "oracleSha256": "b1c5e6e624181c551d4606a17f43908cedd73f2b11b41e3b7e43e83ec11dea0c",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "Target creature an opponent controls deals damage equal to its power to another target creature that player controls. The Ring tempts you.",
+          "implementation": [
+            "interpreter: one creature deals its power to another with the same controller"
+          ],
+          "engineTestIds": [
+            "cards/breaking-of-the-fellowship.test.ts::breaking-of-the-fellowship-friends-fall-out"
+          ],
+          "viewerScenarioIds": ["breaking-of-the-fellowship-friends-fall-out"]
+        }
+      ],
+      "gameplayAiScenarioIds": []
+    },
+    "0a744206-04c4-46cb-b64d-cf192c9324df": {
+      "name": "Rhino's Rampage",
+      "oracleSha256": "cdc63b1140957eb2a8d6db3f201f0668a4b55c66e99bf84aca73586afbd4d5c8",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "Target creature you control gets +1/+0 until end of turn. It fights target creature an opponent controls. When excess damage is dealt to the creature an opponent controls this way, destroy up to one target noncreature artifact with mana value 3 or less.",
+          "implementation": [
+            "interpreter: fights, and excess damage destroys a noncreature artifact"
+          ],
+          "engineTestIds": ["cards/rhinos-rampage.test.ts::rhinos-rampage-tramples-the-gem"],
+          "viewerScenarioIds": ["rhinos-rampage-tramples-the-gem"]
+        }
+      ],
+      "gameplayAiScenarioIds": []
+    },
+    "a754458d-55b5-44c2-98de-8bf26b82c1b1": {
+      "name": "Chaotic Transformation",
+      "oracleSha256": "a0e46b68402f80f95cb4ce2c5ef70a99c2c130e139d3945e0e325aade5718c61",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "Exile up to one target artifact, up to one target creature, up to one target enchantment, up to one target planeswalker, and/or up to one target land. For each permanent exiled this way, its controller reveals cards from the top of their library until they reveal a card that shares a card type with it, puts that card onto the battlefield, then shuffles.",
+          "implementation": [
+            "interpreter: exiles one permanent of each type and replaces it with a card of a shared type"
+          ],
+          "engineTestIds": [
+            "cards/chaotic-transformation.test.ts::chaotic-transformation-trades-two-permanents"
+          ],
+          "viewerScenarioIds": ["chaotic-transformation-trades-two-permanents"]
+        }
+      ],
+      "gameplayAiScenarioIds": []
+    },
+    "25ba6f57-3d50-4c3e-ab55-284e91d684a6": {
+      "name": "March from Velis Vel",
+      "oracleSha256": "1cddef43e70426f5e53edd5dca26142708604859c247d53ddc86ad5031ffe412",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "Choose a nonbasic land type. Each land you control of that type becomes a copy of target creature you control until end of turn and gains haste until end of turn.",
+          "implementation": [
+            "interpreter: lands of the chosen type become copies until end of turn"
+          ],
+          "engineTestIds": [
+            "cards/march-from-velis-vel.test.ts::march-from-velis-vel-the-dunes-march"
+          ],
+          "viewerScenarioIds": ["march-from-velis-vel-the-dunes-march"]
+        },
+        {
+          "oracleText": "Flashback {4}{U} (You may cast this card from your graveyard for its flashback cost. Then exile it.)",
+          "implementation": ["interpreter: other printed line"],
+          "engineTestIds": [],
+          "viewerScenarioIds": []
+        }
+      ],
+      "gameplayAiScenarioIds": []
+    },
+    "94b15f1d-827b-45e9-a684-5d0c52ea0a09": {
+      "name": "Hide in Plain Sight",
+      "oracleSha256": "cb8cdc14d0e6c0719ed5cc349f83d69357d5ef717fe16468aebcd3f45cdc43ef",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "Look at the top five cards of your library, cloak two of them, and put the rest on the bottom of your library in a random order. (To cloak a card, put it onto the battlefield face down as a 2/2 creature with ward {2}. Turn it face up any time for its mana cost if it's a creature card.)",
+          "implementation": ["interpreter: cloaks two of the top five cards"],
+          "engineTestIds": [
+            "cards/hide-in-plain-sight.test.ts::hide-in-plain-sight-two-cloaked-cards"
+          ],
+          "viewerScenarioIds": ["hide-in-plain-sight-two-cloaked-cards"]
+        }
+      ],
+      "gameplayAiScenarioIds": []
+    },
+    "3bf20e68-0e19-4242-bfba-a8a1bb244685": {
+      "name": "Ghastly Conscription",
+      "oracleSha256": "7c914bc0e901879da0e754cd235d9e82e8620fda4a9f192b822e68264cf23434",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "Exile all creature cards from target player's graveyard in a face-down pile, shuffle that pile, then manifest those cards. (To manifest a card, put it onto the battlefield face down as a 2/2 creature. Turn it face up any time for its mana cost if it's a creature card.)",
+          "implementation": [
+            "interpreter: manifests a player's creature cards in a shuffled face-down pile"
+          ],
+          "engineTestIds": [
+            "cards/ghastly-conscription.test.ts::ghastly-conscription-marches-as-strangers"
+          ],
+          "viewerScenarioIds": ["ghastly-conscription-marches-as-strangers"]
+        }
+      ],
+      "gameplayAiScenarioIds": []
+    },
+    "ce690a21-8117-420e-be00-cd6d9923a812": {
+      "name": "Anzrag's Rampage",
+      "oracleSha256": "553988f602c98c72ed3fd3b21d0af8eb09450979b25dc167d52571e6c915a761",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "Destroy all artifacts you don't control, then exile the top X cards of your library, where X is the number of artifacts that were put into graveyards from the battlefield this turn. You may put a creature card exiled this way onto the battlefield. It gains haste. Return it to your hand at the beginning of the next end step.",
+          "implementation": [
+            "interpreter: looks as deep as the artifacts destroyed and borrows a creature for the turn"
+          ],
+          "engineTestIds": [
+            "cards/anzrags-rampage.test.ts::anzrags-rampage-two-artifacts-one-ogre"
+          ],
+          "viewerScenarioIds": ["anzrags-rampage-two-artifacts-one-ogre"]
+        }
+      ],
+      "gameplayAiScenarioIds": []
+    },
+    "8bb51dd2-cc62-48ea-ae8e-52351073a8c9": {
+      "name": "Blatant Thievery",
+      "oracleSha256": "4616eca5d8462395d50f9bcd0c61e223c87b76d55916ba44775adf6f19a933c7",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "For each opponent, gain control of target permanent that player controls.",
+          "implementation": ["interpreter: gains control of one permanent for each opponent"],
+          "engineTestIds": ["cards/blatant-thievery.test.ts::blatant-thievery-one-from-everyone"],
+          "viewerScenarioIds": ["blatant-thievery-one-from-everyone"]
+        }
+      ],
+      "gameplayAiScenarioIds": []
     }
   }
 }

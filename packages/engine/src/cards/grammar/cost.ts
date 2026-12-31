@@ -650,6 +650,20 @@ export function parseGraveyardAlternativeCosts(costText: string): AbilityCost[] 
     const count = parseAmount(exileOther[1] as string);
     return count === null ? null : [{ kind: 'exileOtherCardsFromGraveyard', count }];
   }
+  // "Tap three untapped white creatures you control" (Battle Screech): one creature at a time.
+  const tapped = costText.match(
+    /^tap (two|three|four|five) untapped (white|blue|black|red|green) creatures you control$/,
+  );
+  if (tapped !== null)
+    return Array.from({ length: parseAmount(tapped[1] as string) as number }, () => ({
+      kind: 'tapOther' as const,
+      selector: allOf(
+        YOURS,
+        ofType('Creature'),
+        ofColor(COLOR_WORDS[tapped[2] as string] as Color),
+      ),
+      allowSelf: true,
+    }));
   return spellPayable(parseActivationCosts(costText));
 }
 

@@ -12,7 +12,7 @@ import type { GameGen } from '../decisions';
 import { chooseCard } from '../effects/choose';
 import { drawCards } from '../effects/resolve';
 import { emit, debug } from '../log/log';
-import { describePick } from '../present';
+import { counted, describePick } from '../present';
 import { moveObject } from '../state/objects';
 import { playersInApnapOrder, requireModeled } from '../state/queries';
 import type { EngineCardObject, EnginePlayerState, GameContext } from '../state/types';
@@ -29,7 +29,7 @@ function* bottomCards(ctx: GameContext, player: EnginePlayerState, count: number
     const outcome = yield {
       decisionType: 'bottomCards',
       player: player.id,
-      prompt: `Keeping after ${player.mulligansTaken} mulligan(s): put ${count - i} more card(s) on the bottom of your library. Choose one.`,
+      prompt: `Keeping after ${counted(player.mulligansTaken, 'mulligan')}: put ${count - i} more ${count - i === 1 ? 'card' : 'cards'} on the bottom of your library. Choose one.`,
       options: player.hand.map((card) => ({
         type: 'bottomCard',
         description: describePick('Put on bottom', card.name),
@@ -71,7 +71,7 @@ export function* runOpeningHands(ctx: GameContext): GameGen<void> {
         prompt:
           player.mulligansTaken === 0
             ? 'Keep this hand or mulligan? (Your first mulligan is free in multiplayer.)'
-            : `Keep this hand or mulligan? (You have mulliganed ${player.mulligansTaken} time(s); keeping will bottom ${Math.max(0, player.mulligansTaken - 1)} card(s).)`,
+            : `Keep this hand or mulligan? (You have taken ${counted(player.mulligansTaken, 'mulligan')}. Keeping puts ${counted(Math.max(0, player.mulligansTaken - 1), 'card')} on the bottom.)`,
         options: [
           { type: 'keep', description: 'Keep this hand' },
           { type: 'mulligan', description: 'Mulligan' },

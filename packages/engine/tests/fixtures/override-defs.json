@@ -33435,25 +33435,6 @@
     "compose": "append"
   },
   {
-    "oracleId": "ad9d969e-def5-45a3-b65b-0c776f62ef0e",
-    "name": "Into the Time Vortex",
-    "handledLines": [
-      "instant/sorcery with no interpretable effect"
-    ],
-    "def": {
-      "keywords": [
-        "cascade",
-        "rebound"
-      ],
-      "spellAbility": {
-        "description": "Cascade; rebound",
-        "effects": [],
-        "kind": "spell",
-        "targets": []
-      }
-    }
-  },
-  {
     "oracleId": "adc1f850-9217-4a90-8e6a-02ed226ef8df",
     "name": "Urdnan, Dromoka Warrior",
     "handledLines": [
@@ -50274,8 +50255,7 @@
     "oracleId": "fd4f0315-567a-4cc5-bc7e-88a9d2cee910",
     "name": "Improvisation Capstone",
     "handledLines": [
-      "unrecognized rules text: \"Exile cards from the top of your library until you exile cards with total mana value 4 or greater. You may cast any number of spells from among them without paying their mana costs.\"",
-      "unrecognized rules text: \"Paradigm\""
+      "unrecognized rules text: \"Exile cards from the top of your library until you exile cards with total mana value 4 or greater. You may cast any number of spells from among them without paying their mana costs.\""
     ],
     "def": {
       "spellAbility": {
@@ -72404,8 +72384,7 @@
     "oracleId": "oracle-improvisation-capstone",
     "name": "Improvisation Capstone",
     "handledLines": [
-      "unrecognized rules text: \"Exile cards from the top of your library until you exile cards with total mana value 4 or greater. You may cast any number of spells from among them without paying their mana costs.\"",
-      "unrecognized rules text: \"Paradigm\""
+      "unrecognized rules text: \"Exile cards from the top of your library until you exile cards with total mana value 4 or greater. You may cast any number of spells from among them without paying their mana costs.\""
     ],
     "def": {
       "spellAbility": {
@@ -73102,25 +73081,6 @@
           }
         }
       ]
-    }
-  },
-  {
-    "oracleId": "oracle-into-the-time-vortex",
-    "name": "Into the Time Vortex",
-    "handledLines": [
-      "instant/sorcery with no interpretable effect"
-    ],
-    "def": {
-      "keywords": [
-        "cascade",
-        "rebound"
-      ],
-      "spellAbility": {
-        "description": "Cascade; rebound",
-        "effects": [],
-        "kind": "spell",
-        "targets": []
-      }
     }
   },
   {

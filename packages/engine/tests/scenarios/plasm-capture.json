@@ -67,7 +67,7 @@
         {
           "event": {
             "type": "manaAdded",
-            "payload": "Delayed Trigger",
+            "payload": "Plasm Capture",
             "count": 1
           }
         }

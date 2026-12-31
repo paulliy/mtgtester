@@ -244,6 +244,14 @@ export const WEIGHTS = {
 
     /** Resolution choices: accepting a may-trigger beats declining it. */
     acceptOptional: 1,
+    /**
+     * After this many yeses to one offer in a turn the answer is no. Far more than a real turn's
+     * triggers, and under half the engine's 100-deep limit on token chains, which two Lucy
+     * MacLeans copying each other reached.
+     */
+    offerRepeatLimit: 25,
+    /** The most of its life a seat bids in an auction. */
+    lifeBidShare: 0.25,
     choiceBase: 20,
     /** An "another target" action whose slots cannot all get different objects. */
     impossibleTargets: -100,

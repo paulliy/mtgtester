@@ -21,6 +21,8 @@ export type ScopeField =
   | 'treasureManaSpent'
   | 'snowManaSpent'
   | 'colorsOfManaSpent'
+  | 'blackManaSpent'
+  | 'desertManaSpent'
   | 'energyPaid'
   | 'dieRolled'
   | 'damageDealtThisWay'
@@ -53,6 +55,7 @@ export const VALUE_SCOPE_NEEDS: Record<Value['kind'], ScopeField | null> = {
   sum: null,
   cardsDiscardedThisTurn: null,
   plusCountersYouPutOnYours: null,
+  turnTally: null,
   countPermanents: null,
   countTappedPermanents: null,
   countPermanentsControlledByTarget: null,
@@ -99,6 +102,8 @@ export const VALUE_SCOPE_NEEDS: Record<Value['kind'], ScopeField | null> = {
   treasureManaSpent: 'treasureManaSpent',
   snowManaSpent: 'snowManaSpent',
   colorsOfManaSpent: 'colorsOfManaSpent',
+  blackManaSpent: 'blackManaSpent',
+  desertManaSpent: 'desertManaSpent',
   energyPaid: 'energyPaid',
   dieRolled: 'dieRolled',
   damageDealtThisWay: 'damageDealtThisWay',

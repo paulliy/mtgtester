@@ -164,6 +164,32 @@
       "fixes": ["chainStop"]
     },
     {
+      "id": "local-heuristic-before-repeat-stop",
+      "kind": "local",
+      "policy": "heuristic",
+      "fixes": [
+        "ownStack",
+        "neverYield",
+        "lethalTargets",
+        "lethalValue",
+        "castOrder",
+        "landColors",
+        "attackReserve",
+        "scarceAnswer",
+        "faceDamage",
+        "costChoices",
+        "commanderValue",
+        "crewStop",
+        "chainStop"
+      ]
+    },
+    {
+      "id": "fix-repeat-stop",
+      "kind": "local",
+      "policy": "heuristic",
+      "fixes": ["repeatStop"]
+    },
+    {
       "id": "bot-led-never",
       "kind": "bot-led",
       "escalation": []
