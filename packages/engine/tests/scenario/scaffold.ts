@@ -1018,6 +1018,20 @@ function addEffect(
       draft.outcome.push(`P1 creates an Incubator token with ${n} +1/+1 counter(s)`);
       return null;
     }
+    case 'amass': {
+      // With no Army, one is made first (CR 701.47a). What comes after it is a hand-written case.
+      const n = amountOf(e['count'] as Value);
+      if (n === null || n === 0) return 'amassing a non-constant count';
+      if (e['then'] !== undefined || e['thenWithArmy'] !== undefined)
+        return 'an amass with a follow-up';
+      const army = `${String(e['subtype'])} Army`;
+      draft.expect.push(
+        { stats: { card: army, power: n, toughness: n, player: 'P1' } },
+        { counters: { card: army, counter: '+1/+1', equals: n, player: 'P1' } },
+      );
+      draft.outcome.push(`P1 creates a ${n}/${n} ${army}`);
+      return null;
+    }
     case 'explore': {
       // The source explores and reveals a nonland page (CR 701.44a): a +1/+1 counter on it, and
       // the page goes to the graveyard by choice.
@@ -1275,6 +1289,8 @@ function addEffect(
       // One card waits in P1's graveyard and is the only one chosen ("up to three target cards").
       const target = targetSlot(e['targetSlot']);
       if (target?.spec.kind !== 'cardInGraveyard') return `the ${effect.op} effect`;
+      if (target.spec.atMostControlledBy !== undefined)
+        return 'a target count that reads the board';
       const spec = graveyardCard(target.spec.filter);
       if (spec === null) return 'a graveyard card the generator does not make';
       if (draft.support.has(spec.name)) return 'two returned graveyard cards';
@@ -1294,6 +1310,8 @@ function addEffect(
       if (target?.spec.kind !== 'cardInGraveyard') return `the ${effect.op} effect`;
       if (Object.keys(e).some((key) => !['op', 'target', 'targetSlot'].includes(key)))
         return `a ${effect.op} effect with a rider`;
+      if (target.spec.atMostControlledBy !== undefined)
+        return 'a target count that reads the board';
       const spec = graveyardCard(target.spec.filter);
       if (spec === null) return 'a graveyard card the generator does not make';
       if (draft.support.has(spec.name)) return 'two returned graveyard cards';
@@ -2430,6 +2448,10 @@ interface Watcher {
   p4Life: number;
   /** P1 gains this much life from it, for a "whenever you gain life" trigger. */
   p1Life?: number;
+  /** This many cards are drawn from it, by P4 when `toP4` is set and by P1 otherwise. */
+  draws?: number;
+  /** It targets P4 without moving P4's life. */
+  toP4?: true;
 }
 
 /** "You gain 1 life.", for a "whenever you gain life" trigger. */
@@ -2445,6 +2467,33 @@ const GAIN_WATCHER: Watcher = {
   p4Life: 0,
   p1Life: 1,
 };
+
+/**
+ * A spell that draws as many cards as a "whenever … draws a card" or "draws their second card each
+ * turn" trigger counts to, for its player; null when the trigger asks for anything else.
+ */
+function drawWatcher(trigger: Record<string, unknown> | undefined): Watcher | null {
+  if (trigger?.['when'] !== 'drawsCard') return null;
+  if (Object.keys(trigger).some((key) => !['when', 'player', 'ordinalThisTurn'].includes(key)))
+    return null;
+  const count = (trigger['ordinalThisTurn'] as number | undefined) ?? 1;
+  const cards = count === 1 ? 'a card' : `${count === 2 ? 'two' : 'three'} cards`;
+  if (count > 3) return null;
+  const opponent = trigger['player'] === 'opponent';
+  return {
+    spec: {
+      name: 'Scaffold Lesson',
+      typeLine: 'Sorcery',
+      manaCost: '{U}',
+      oracleText: opponent ? `Target player draws ${cards}.` : `Draw ${cards}.`,
+    },
+    lands: ['Island'],
+    play: false,
+    p4Life: 0,
+    draws: count,
+    ...(opponent && { toP4: true }),
+  };
+}
 
 /** "During your turn", which the cast in P1's own main phase meets. */
 const duringYourTurn = (condition: unknown): boolean =>
@@ -2815,6 +2864,7 @@ function draftPart(
     part.start === 'watch' &&
     (head?.['when'] === 'castsSpell' ||
       head?.['when'] === 'playsLand' ||
+      (head?.['when'] === 'drawsCard' && head['player'] !== 'opponent') ||
       head?.['subjectControllerIsEventPlayer'] === true)
   )
     draft.eventPlayer = 'P1';
@@ -2869,6 +2919,7 @@ function draftPart(
       draft.expect.unshift({ zone: { player: 'P1', zone: 'battlefield', has: [card.name] } });
   } else if (part.start === 'watch') {
     const watcher = part.watch!;
+    const targetsP4 = watcher.p4Life !== 0 || watcher.toP4 === true;
     p1.battlefield = [card.name, ...watcher.lands, ...(p1.battlefield ?? [])];
     p1.hand = [watcher.spec.name, ...(p1.hand ?? [])];
     draft.support.set(watcher.spec.name, watcher.spec);
@@ -2880,10 +2931,13 @@ function draftPart(
       : {
           match: (description, type) =>
             type === 'castSpell' && description.startsWith(`Cast ${watcher.spec.name} (`),
-          ...(watcher.p4Life !== 0 && { targets: ['P4'] }),
+          ...(targetsP4 && { targets: ['P4'] }),
         };
+    // The watcher's own draw comes first, off the top of whatever the effect needs there.
+    if (watcher.draws !== undefined && watcher.toP4 !== true && p1.libraryTop !== undefined)
+      p1.libraryTop = [...Array<string>(watcher.draws).fill('Wastes'), ...p1.libraryTop];
     instructions.push(
-      `${watcher.play ? 'Play' : 'Cast'} ${watcher.spec.name}${watcher.p4Life !== 0 ? ' targeting P4' : ''} with ${card.name} on the battlefield, and let everything resolve.`,
+      `${watcher.play ? 'Play' : 'Cast'} ${watcher.spec.name}${targetsP4 ? ' targeting P4' : ''} with ${card.name} on the battlefield, and let everything resolve.`,
     );
     const copies = draft.copiesOfWatched ?? 0;
     if (copies > 0 && (watcher.play || /Sorcery|Instant/.test(watcher.spec.typeLine)))
@@ -3913,6 +3967,7 @@ export function scaffoldCard(card: OracleCard, resolve: CardResolver): ScaffoldR
       (trigger?.when === 'playsLand' && (lander === 'you' || lander === 'each')) ||
       (trigger?.when === 'expends' && lander === 'you') ||
       (trigger?.when === 'gainsLife' && lander === 'you') ||
+      (trigger?.when === 'drawsCard' && drawWatcher(trigger) !== null) ||
       (trigger?.when === 'playerDealtDamage' && lander === 'opponent');
     if (watches) {
       const candidates = triggerLines.filter((line) =>
@@ -3924,9 +3979,11 @@ export function scaffoldCard(card: OracleCard, resolve: CardResolver): ScaffoldR
               ? /\bexpend\b/i.test(lines[line - 1]!)
               : trigger.when === 'gainsLife'
                 ? /\bgains?\b.*\blife\b/i.test(lines[line - 1]!)
-                : trigger.when === 'playerDealtDamage'
-                  ? /\bdamage\b/i.test(lines[line - 1]!)
-                  : /\bcasts?\b/i.test(lines[line - 1]!),
+                : trigger.when === 'drawsCard'
+                  ? /\bdraws?\b/i.test(lines[line - 1]!)
+                  : trigger.when === 'playerDealtDamage'
+                    ? /\bdamage\b/i.test(lines[line - 1]!)
+                    : /\bcasts?\b/i.test(lines[line - 1]!),
       );
       parts.push({
         part,
@@ -4023,7 +4080,8 @@ export function scaffoldCard(card: OracleCard, resolve: CardResolver): ScaffoldR
       // The first support card whose draft passes; an effect gap stops the search at once.
       result = { gap: 'no support card fires this trigger' };
       const gains = (part.ability.trigger as { when?: string } | undefined)?.when === 'gainsLife';
-      for (const watch of gains ? [GAIN_WATCHER] : WATCHERS) {
+      const draws = drawWatcher(part.ability.trigger as Record<string, unknown> | undefined);
+      for (const watch of gains ? [GAIN_WATCHER] : draws !== null ? [draws] : WATCHERS) {
         const tried = attempt({ ...part, watch });
         if (
           tried.scenario !== undefined ||

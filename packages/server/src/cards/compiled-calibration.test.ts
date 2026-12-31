@@ -70,19 +70,31 @@ describe('the calibration set', () => {
 });
 
 describe('choosing calibration cases for a trial', () => {
+  // Made up, because the committed set shrinks each time the engine learns to read one of its cards.
+  const pool: CalibrationCase[] = Array.from({ length: 12 }, (_, at) => `Card ${at + 1}`).flatMap(
+    (name) =>
+      (['same', 'different'] as const).map((expected) => ({
+        id: `${name}~${expected}`,
+        name,
+        expected,
+        origin: 'test',
+        def: {},
+      })),
+  );
+
   it('is repeatable, takes one case per card, and leans to wrong cases', () => {
-    const picked = pickCases(committed, 'chunk-001', 10, new Set());
-    expect(pickCases(committed, 'chunk-001', 10, new Set())).toEqual(picked);
+    const picked = pickCases(pool, 'chunk-001', 10, new Set());
+    expect(pickCases(pool, 'chunk-001', 10, new Set())).toEqual(picked);
     expect(picked).toHaveLength(10);
     expect(new Set(picked.map((item) => item.name)).size).toBe(10);
     expect(picked.filter((item) => item.expected === 'different')).toHaveLength(6);
-    expect(pickCases(committed, 'chunk-002', 10, new Set())).not.toEqual(picked);
+    expect(pickCases(pool, 'chunk-002', 10, new Set())).not.toEqual(picked);
   });
 
   it('leaves out a card the trial compiles itself', () => {
-    const first = pickCases(committed, 'chunk-001', 10, new Set());
+    const first = pickCases(pool, 'chunk-001', 10, new Set());
     const excluded = new Set([first[0]!.name]);
-    const again = pickCases(committed, 'chunk-001', 10, excluded);
+    const again = pickCases(pool, 'chunk-001', 10, excluded);
     expect(again.map((item) => item.name)).not.toContain(first[0]!.name);
     expect(again).toHaveLength(10);
   });
