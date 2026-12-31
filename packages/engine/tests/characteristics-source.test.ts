@@ -46,6 +46,9 @@ const ALLOWED: Record<string, string> = {
     '(search, look-at-top, reanimation targets). No continuous effect reaches those, so printed ' +
     'characteristics are the only ones they have',
   'effects/resolve.ts': 'reads cards in exile for playExiledCardFree (not battlefield permanents)',
+  'effects/curtain-acts.ts':
+    'names the creature cards a player owns in any zone (Sphinx Ambassador), and asks whether the ' +
+    'card just drawn is an instant or sorcery (God-Eternal Kefnet)',
   'view/spectator.ts':
     'cardView projects cards in hands, graveyards and exile, whose printed types are the only ' +
     'types they have (ADR 0032 decision 2); permanentView uses computeCharacteristics',

@@ -278,6 +278,19 @@ const CASES: Case[] = [
     COMBAT,
   ],
   [
+    'the owner can name a card they do not have',
+    AMBASSADOR,
+    { P1: { battlefield: [AMBASSADOR] }, P2: { libraryTop: [OGRE] } },
+    [
+      attack('P2'),
+      P1('/Scenario Ogre/'),
+      by('P2', 'Name some other card'),
+      P1('/^Put Scenario Ogre/'),
+    ],
+    [zone('P1', 'battlefield', [OGRE])],
+    COMBAT,
+  ],
+  [
     'copies only for what the spell could target',
     PERFORMER,
     {

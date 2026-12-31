@@ -193,16 +193,15 @@ function* searchThenOwnerNames(
       }),
     ),
   ].sort((a, b) => a.localeCompare(b));
-  const named =
-    names.length === 0
-      ? undefined
-      : names[
-          yield* ask(
-            owner.id,
-            `${source.name}: ${player.id} searched your library. Choose a card name.`,
-            names.map((name) => `Name ${name}`),
-          )
-        ];
+  // Any card can be named: one that no creature card of theirs has is as good as every other.
+  const named: string | undefined =
+    names[
+      yield* ask(
+        owner.id,
+        `${source.name}: ${player.id} searched your library. Choose a card name.`,
+        [...names.map((name) => `Name ${name}`), 'Name some other card'],
+      )
+    ];
   if (named !== undefined)
     emit(ctx, 'cardNamed', { source: source.name, player: owner.id, name: named }, owner.id);
   if (
