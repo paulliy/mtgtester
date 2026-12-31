@@ -5929,6 +5929,7 @@ function interpretSplitCard(card: OracleCard): CardDefinition | null {
     const rightEffects = rightAbility.effects.map((effect) => offsetEffectSlots(effect, offset));
     const slotLinked = (spec: TargetSpec): boolean =>
       spec.graveyardOwnerSlot !== undefined ||
+      spec.relatedTo !== undefined ||
       spec.differentPlayerTargetSlots !== undefined ||
       spec.perPlayer === true;
     if (
@@ -8637,6 +8638,22 @@ function interpretOracleCard(card: OracleCard): CardDefinition {
           continue;
         }
       }
+    }
+    // Plumb the Forbidden: the same shape, paid with creatures. "When you do" goes on the stack
+    // above the spell, as replicate's trigger does.
+    if (
+      isSpell &&
+      optionalAdditionalCost === undefined &&
+      lower ===
+        'as an additional cost to cast this spell, you may sacrifice one or more creatures. when you do, copy this spell for each creature sacrificed this way'
+    ) {
+      optionalAdditionalCost = {
+        mechanic: 'replicate',
+        cost: emptyCost(),
+        costs: [{ kind: 'sacrificeOther', selector: ofType('Creature') }],
+        repeatable: true,
+      };
+      continue;
     }
     // "Buyback {3}" (CR 702.27a): an optional additional cost; a spell whose buyback was paid goes
     // to its owner's hand instead of the graveyard as it resolves (`stack/stack.ts`). "Buyback—Discard

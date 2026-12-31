@@ -1,6 +1,6 @@
 import { protectedCardType } from '../cards/continuous-types';
 import { readScopeToken, withReadScope } from '../effects/layer-cache';
-import { playerLifeLocked } from './phasing';
+import { playerLifeGainLocked, playerLifeLocked } from './phasing';
 import {
   offBattlefieldSubtypes,
   offBattlefieldSupertypes,
@@ -2380,6 +2380,15 @@ export function spellCostIncreaseFor(
   return total;
 }
 
+/** What an exiled card says its own casting costs more (Soul Partition). */
+export function exiledCastTax(card: EngineCardObject, casterId: PlayerId): number {
+  return card.zone === 'exile' &&
+    card.castTax !== undefined &&
+    card.castTax.controllerId !== casterId
+    ? card.castTax.amount
+    : 0;
+}
+
 /** Has `playerId` already cast a spell matching `filter` this turn ("the first … each turn")? */
 export function castMatchingSpellThisTurn(
   ctx: GameContext,
@@ -2982,6 +2991,8 @@ export function activatingAbilitiesBlockedFor(
   statics: readonly RuleStaticEntry[] = gatherRuleStatics(ctx),
   manaAbility = false,
 ): boolean {
+  // Trickbind: this object's activated abilities, mana abilities among them, for the turn.
+  if (permanent.abilitiesOffTurn === ctx.state.turnNumber) return true;
   return statics.some((entry) => {
     if (entry.static.kind !== 'cantActivateAbilities') return false;
     if (manaAbility && entry.static.exceptManaAbilities === true) return false;
@@ -3229,7 +3240,7 @@ export function opponentsWhoCanGainLife(ctx: GameContext, playerId: PlayerId): E
     (player) =>
       player.id !== playerId &&
       !player.hasLost &&
-      !playerLifeLocked(ctx, player.id) &&
+      !playerLifeGainLocked(ctx, player.id) &&
       !lifeGainProhibited(ctx, player.id),
   );
 }

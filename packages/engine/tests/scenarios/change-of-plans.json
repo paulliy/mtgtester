@@ -1,0 +1,66 @@
+{
+  "schemaVersion": 1,
+  "card": "Change of Plans",
+  "supportCards": [
+    {
+      "name": "Scenario Bear",
+      "typeLine": "Creature — Bear",
+      "manaCost": "{1}",
+      "oracleText": "",
+      "power": "2",
+      "toughness": "2"
+    },
+    {
+      "name": "Scenario Toy",
+      "typeLine": "Artifact",
+      "manaCost": "{1}",
+      "oracleText": ""
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "change-of-plans-slips-away",
+      "title": "Change of Plans: never here",
+      "clauses": [1],
+      "instructions": [
+        "Cast Change of Plans on Scenario Bear with X as 1.",
+        "It connives, and you discard Scenario Toy.",
+        "Let it phase out."
+      ],
+      "expectedOutcome": "Scenario Bear has phased out.",
+      "seats": {
+        "P1": {
+          "hand": ["Change of Plans"],
+          "battlefield": ["Scenario Bear", "Island", "Island", "Island"],
+          "libraryTop": ["Scenario Toy"]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/^Cast Change of Plans.*X ?= ?1/"
+        },
+        {
+          "player": "P1",
+          "choose": "/^Phase out Scenario Bear/"
+        }
+      ],
+      "expect": [
+        {
+          "zone": {
+            "player": "P1",
+            "zone": "graveyard",
+            "has": ["Scenario Toy"]
+          }
+        },
+        {
+          "zone": {
+            "player": "P1",
+            "zone": "battlefield",
+            "lacks": ["Scenario Bear"]
+          }
+        }
+      ]
+    }
+  ]
+}

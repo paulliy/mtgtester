@@ -1,0 +1,65 @@
+{
+  "schemaVersion": 1,
+  "card": "Everybody Lives!",
+  "supportCards": [
+    {
+      "name": "Scenario Bear",
+      "typeLine": "Creature — Bear",
+      "manaCost": "{1}",
+      "oracleText": "",
+      "power": "2",
+      "toughness": "2"
+    },
+    {
+      "name": "Scenario Drain",
+      "typeLine": "Sorcery",
+      "manaCost": "{B}",
+      "oracleText": "Each opponent loses 5 life."
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "everybody-lives-stops-the-drain",
+      "title": "Everybody Lives!: just this once",
+      "clauses": [1],
+      "instructions": ["Cast Everybody Lives!, then Scenario Drain."],
+      "expectedOutcome": "Nobody loses life, and Scenario Bear has hexproof and indestructible.",
+      "seats": {
+        "P1": {
+          "hand": ["Everybody Lives!", "Scenario Drain"],
+          "battlefield": ["Scenario Bear", "Plains", "Plains", "Swamp"]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/^Cast Everybody Lives/"
+        },
+        {
+          "player": "P1",
+          "choose": "/^Cast Scenario Drain/"
+        }
+      ],
+      "expect": [
+        {
+          "life": {
+            "player": "P2",
+            "equals": 40
+          }
+        },
+        {
+          "life": {
+            "player": "P3",
+            "equals": 40
+          }
+        },
+        {
+          "keywords": {
+            "card": "Scenario Bear",
+            "has": ["hexproof", "indestructible"]
+          }
+        }
+      ]
+    }
+  ]
+}

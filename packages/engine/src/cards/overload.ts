@@ -42,6 +42,7 @@ const targetFields = {
   dealtCombatDamageBySource: 'unsupported',
   onlyInYourMainPhase: 'unsupported',
   spellWasntCast: 'unsupported',
+  relatedTo: 'unsupported',
   opponentChooses: 'unsupported',
   perPlayer: 'unsupported',
   controllerPlayer: 'unsupported',

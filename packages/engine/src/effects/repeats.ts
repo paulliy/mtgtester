@@ -34,6 +34,7 @@ import type {
 import { permanentManaValue } from '../targets/legality';
 import { chooseCard } from './choose';
 import { computeCharacteristics } from './continuous';
+import { exileUntilTakenOrNamesakes, payLifeToLookDeeper } from './instant-acts';
 import { revealCard } from './library-reveal';
 import {
   combatDamageTraits,
@@ -73,6 +74,12 @@ export function* repeatProcess(
   loop: Extract<Effect, { op: 'repeatProcess' }>['loop'],
 ): GameGen<void> {
   switch (loop) {
+    case 'exileUntilTakenOrNamesakes':
+      yield* exileUntilTakenOrNamesakes(ctx, source, player);
+      return;
+    case 'payLifeToLookDeeper':
+      yield* payLifeToLookDeeper(ctx, source, player);
+      return;
     // Ad Nauseam: life may go to 0 or less while the process repeats (CR 704.3).
     case 'revealToHandLosingLife':
       do {

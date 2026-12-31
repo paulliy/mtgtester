@@ -1,0 +1,96 @@
+{
+  "schemaVersion": 1,
+  "card": "Siphon Insight",
+  "supportCards": [
+    {
+      "name": "Scenario Torch",
+      "typeLine": "Artifact",
+      "manaCost": "{R}",
+      "oracleText": ""
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "siphon-insight-borrows-a-torch",
+      "title": "Siphon Insight: borrowed ideas",
+      "clauses": [1],
+      "instructions": [
+        "Cast Siphon Insight on P2 and exile Scenario Torch, which costs {R}.",
+        "Cast Scenario Torch with your Swamp."
+      ],
+      "expectedOutcome": "You control P2’s Scenario Torch.",
+      "seats": {
+        "P1": {
+          "hand": ["Siphon Insight"],
+          "battlefield": ["Island", "Swamp", "Swamp"]
+        },
+        "P2": {
+          "libraryTop": ["Scenario Torch", "Island"]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/^Cast Siphon Insight/",
+          "targets": ["P2"]
+        },
+        {
+          "player": "P1",
+          "choose": "/Scenario Torch/"
+        },
+        {
+          "player": "P1",
+          "choose": "/^Cast Scenario Torch/"
+        }
+      ],
+      "expect": [
+        {
+          "zone": {
+            "player": "P1",
+            "zone": "battlefield",
+            "has": ["Scenario Torch"]
+          }
+        }
+      ]
+    },
+    {
+      "id": "siphon-insight-flashback",
+      "title": "Siphon Insight: again, from the graveyard",
+      "clauses": [2],
+      "instructions": [
+        "Cast Siphon Insight from your graveyard for its flashback cost.",
+        "Exile Scenario Torch."
+      ],
+      "expectedOutcome": "Siphon Insight is in exile after it resolves.",
+      "seats": {
+        "P1": {
+          "graveyard": ["Siphon Insight"],
+          "battlefield": ["Island", "Swamp", "Swamp"]
+        },
+        "P2": {
+          "libraryTop": ["Scenario Torch", "Island"]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/^Cast Siphon Insight/",
+          "targets": ["P2"]
+        },
+        {
+          "player": "P1",
+          "choose": "/Scenario Torch/"
+        }
+      ],
+      "expect": [
+        {
+          "zone": {
+            "player": "P1",
+            "zone": "exile",
+            "has": ["Siphon Insight"]
+          }
+        }
+      ]
+    }
+  ]
+}

@@ -6,20 +6,20 @@ Each of the 5917 cards in the [EDHREC ready list](edhrec-ready-list.md) that is 
 
 | Failing slot | Cards | Share of slots |
 | ------------ | ----: | -------------: |
-| line | 3729 | 19.04% |
-| subject | 1034 | 4.70% |
-| effect | 684 | 2.91% |
+| line | 3746 | 19.11% |
+| subject | 1029 | 4.68% |
+| effect | 676 | 2.87% |
 | cost | 165 | 0.58% |
-| target | 104 | 0.39% |
+| target | 103 | 0.38% |
 | trigger event | 74 | 0.28% |
-| condition | 71 | 0.22% |
+| condition | 68 | 0.22% |
 | amount | 44 | 0.13% |
 | card filter | 8 | 0.02% |
 | spell filter | 4 | 0.02% |
 
 `line` means no slot recorded a failure inside the line: the line matched no sentence shape at all.
 
-## line (3729)
+## line (3746)
 
 - 11 × `modular n` (Arcbound Ravager, Arcbound Crusher, Scrapyard Recombiner)
 - 10 × `when this land enters, it deals n damage to target opponent` (Abraded Bluffs, Bristling Backwoods, Jagged Barrens)
@@ -37,11 +37,11 @@ Each of the 5917 cards in the [EDHREC ready list](edhrec-ready-list.md) that is 
 - 5 × `suspend n—{m}` (Search for Tomorrow, Sol Talisman, Ancestral Vision)
 - 5 × `prowess` (Stormcatch Mentor, Queen Brahne, Monastery Swiftspear)
 
-## subject (1034)
+## subject (1029)
 
 - 26 × `target creature you control` (Bridgeworks Battle, Tyvar's Stand, Sylvan Safekeeper)
 - 25 × `~` (Yahenni, Undying Partisan, Paradise Druid, Poison Dart Frog)
-- 19 × `target creature` (Basilisk Gate, Renegade Tactics, Timberwatch Elf)
+- 18 × `target creature` (Basilisk Gate, Renegade Tactics, Timberwatch Elf)
 - 11 × `opponent` (Fanatic of Mogis, Zhur-Taa Druid, Goblin Chainwhirler)
 - 10 × `this creature enters or` (Stitcher's Supplier, Patron of the Arts, Vinereap Mentor)
 - 9 × `cards in your hand` (Sea Gate Restoration, Castle Locthwain, Alandra, Sky Dreamer)
@@ -55,9 +55,9 @@ Each of the 5917 cards in the [EDHREC ready list](edhrec-ready-list.md) that is 
 - 5 × `that creature` (Tragic Slip, Reyav, Master Smith, Ogre Battledriver)
 - 5 × `creatures with different powers` (Augur of Autumn, Redemption Choir, Leinore, Autumn Sovereign)
 
-## effect (684)
+## effect (676)
 
-- 15 × `look at the top n cards of your library` (Experimental Augury, Lim-Dûl's Vault, Flow State)
+- 14 × `look at the top n cards of your library` (Experimental Augury, Flow State, Gilgamesh, Master-at-Arms)
 - 8 × `attacking` (Ilharg, the Raze-Boar, Doors of Durin, Persistent Marshstalker)
 - 7 × `ninjutsu {m}{m}` (Ingenious Infiltrator, Ninja of the Deep Hours, Moonsnare Specialist)
 - 7 × `attach it to target creature you control` (Celestial Armor, Maul of the Skyclaves, Cliffhaven Kitesail)
@@ -91,7 +91,7 @@ Each of the 5917 cards in the [EDHREC ready list](edhrec-ready-list.md) that is 
 - 1 × `{m}{m}, exile this card from your graveyard: put a flying counter, a deathtouch counter, and a lifelink counter on target creature. activate only as a sorcery` (Qarsi Revenant)
 - 1 × `when this creature enters, create n tokens that are copies of target noncreature permanent, except they're p/t dragon creatures in addition to their other types, and they have flying` (Astral Dragon)
 
-## target (104)
+## target (103)
 
 - 13 × `creatures` (Protection Magic, Cauldron of Souls, Swashbuckler Extraordinaire)
 - 5 × `creatures you control` (Eerie Interlude, Guardian of Faith, Verdurous Gearhulk)
@@ -127,7 +127,7 @@ Each of the 5917 cards in the [EDHREC ready list](edhrec-ready-list.md) that is 
 - 1 × `whenever a spell or ability an opponent controls destroys a noncreature permanent you control, you may destroy target permanent that opponent controls` (Karmic Justice)
 - 1 × `whenever n or more zombies you control deal combat damage to n or more of your opponents, you may draw cards equal to the number of opponents dealt damage this way. if you do, discard that many cards` (Hordewing Skaab)
 
-## condition (71)
+## condition (68)
 
 - 5 × `this land entered this turn or if you control a basic land` (Dark Fortress, Gleaming Bastion, Hidden Lair)
 - 3 × `n or more mana was spent to cast that spell` (Exhibition Tidecaller, Thunderdrum Soloist, Muse Seeker)
@@ -143,7 +143,7 @@ Each of the 5917 cards in the [EDHREC ready list](edhrec-ready-list.md) that is 
 - 1 × `it's your main phase` (All-Out Assault)
 - 1 × `your devotion to green and white is less than n` (Karametra, God of Harvests)
 - 1 × `you waterbend {m}` (Waterbending Lesson)
-- 1 × `it remains exiled, and you may spend mana as though it were mana of any color to cast that spell` (Siphon Insight)
+- 1 × `a counter was put on ~ this turn` (Wakka, Devoted Guardian)
 
 ## amount (44)
 

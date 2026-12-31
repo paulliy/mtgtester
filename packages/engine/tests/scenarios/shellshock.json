@@ -1,0 +1,80 @@
+{
+  "schemaVersion": 1,
+  "card": "Shellshock",
+  "supportCards": [
+    {
+      "name": "Scenario Bear",
+      "typeLine": "Creature — Bear",
+      "manaCost": "{1}",
+      "oracleText": "",
+      "power": "2",
+      "toughness": "2"
+    },
+    {
+      "name": "Scenario Cub",
+      "typeLine": "Creature — Bear",
+      "manaCost": "{1}",
+      "oracleText": "",
+      "power": "2",
+      "toughness": "2"
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "shellshock-hits-two-players",
+      "title": "Shellshock: one each",
+      "clauses": [1],
+      "instructions": ["Cast Shellshock with X as 2 on P2’s Scenario Bear and P3’s Scenario Cub."],
+      "expectedOutcome": "Both die, and you have two Mutagen tokens.",
+      "seats": {
+        "P1": {
+          "hand": ["Shellshock"],
+          "battlefield": ["Mountain", "Mountain", "Mountain"]
+        },
+        "P2": {
+          "battlefield": ["Scenario Bear"]
+        },
+        "P3": {
+          "battlefield": ["Scenario Cub"]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/^Cast Shellshock.*X ?= ?2/"
+        },
+        {
+          "player": "P1",
+          "choose": "/^Target Scenario Bear/"
+        },
+        {
+          "player": "P1",
+          "choose": "/^Target Scenario Cub/"
+        }
+      ],
+      "expect": [
+        {
+          "zone": {
+            "player": "P2",
+            "zone": "graveyard",
+            "has": ["Scenario Bear"]
+          }
+        },
+        {
+          "zone": {
+            "player": "P3",
+            "zone": "graveyard",
+            "has": ["Scenario Cub"]
+          }
+        },
+        {
+          "event": {
+            "type": "tokenCreated",
+            "payload": "Mutagen",
+            "count": 2
+          }
+        }
+      ]
+    }
+  ]
+}

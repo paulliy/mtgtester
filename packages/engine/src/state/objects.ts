@@ -314,6 +314,11 @@ export interface MoveDestination {
    */
   withCounters?: Record<string, number>;
   /**
+   * Battlefield only: one more of each kind of counter whose card type it enters as (Semester's
+   * End: a +1/+1 counter on a creature, a loyalty counter on a planeswalker).
+   */
+  counterByType?: Record<string, string>;
+  /**
    * Battlefield only: the moving effect gives it these card types in addition to its others
    * ("They're artifacts in addition to their other types"). The effect is in place as it enters,
    * so enters triggers see the new types, and it lasts for as long as it stays this object.
@@ -2176,15 +2181,23 @@ export function* moveObject(
           };
     // One that may enter as a copy has its counters placed once that is decided, below.
     const mayEnterAsCopy = target.faceDown !== true && def.entersAsCopy !== undefined;
+    const givenCounters =
+      target.counterByType === undefined
+        ? target.withCounters
+        : withMoreCounters(
+            target.withCounters,
+            Object.fromEntries(
+              Object.entries(target.counterByType).flatMap(([type, counter]) =>
+                def.types.includes(type) ? [[counter, 1]] : [],
+              ),
+            ),
+          );
     const entryCounters =
       target.faceDown === true ||
       mayEnterAsCopy ||
       (def.devour === undefined && def.entersTakingCounters !== true)
-        ? target.withCounters
-        : withMoreCounters(
-            target.withCounters,
-            yield* devoursAsItEnters(ctx, incoming, controllerId),
-          );
+        ? givenCounters
+        : withMoreCounters(givenCounters, yield* devoursAsItEnters(ctx, incoming, controllerId));
     const counterTotals = mayEnterAsCopy
       ? undefined
       : yield* chooseEnteringCounterTotals(
@@ -6253,6 +6266,24 @@ export function queueCastTriggers(ctx: GameContext, spell: EngineStackObject): v
     (ctx.state.phase === 'precombatMain' || ctx.state.phase === 'postcombatMain')
   )
     spell.castDuringOwnMainPhase = true;
+  // "If you controlled a Faerie as you cast this spell": the same kind of fact.
+  const controlled = spell.ability?.effects.flatMap((effect) =>
+    effect.op === 'conditionalEffect' && effect.condition.kind === 'controlledAsYouCast'
+      ? [effect.condition.selector]
+      : [],
+  )[0];
+  if (
+    controlled !== undefined &&
+    ctx.state.battlefield.some(
+      (perm) =>
+        perm.controllerId === caster.id &&
+        matchesSelector(ctx, perm, controlled, {
+          cardId: spell.sourceCardId,
+          controllerId: caster.id,
+        }),
+    )
+  )
+    spell.controlledAsCast = true;
   // A spell's type is read off its printed characteristics — it is on the stack, not the
   // battlefield, so the layer engine has produced nothing for it (CR 608.2 has not run yet).
   if (!def.types.includes('Creature')) caster.noncreatureSpellsCastThisTurn += 1;

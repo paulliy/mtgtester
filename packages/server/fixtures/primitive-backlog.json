@@ -19,6 +19,7 @@
     "Counterspell riders",
     "Cross-player hand and graveyard comparison values",
     "Damage prevention variants",
+    "Damage-would-kill replacement: exile instead",
     "Devour",
     "Division/halving Value",
     "Dynamic mana-value comparand in selectors",
@@ -73,34 +74,6 @@
     },
     {
       "rank": 2,
-      "feature": "Cast a card from other zones with a rider",
-      "description": "Add cast-from-opponent-graveyard and reveal-top-then-cast-if-equal-mana-value ops.",
-      "cards": 2,
-      "weightedCards": 2,
-      "weightedDecks": 77559,
-      "slotShare": 0.00009225,
-      "xmageKnown": 1,
-      "members": [
-        {
-          "name": "Tinybones, the Pickpocket",
-          "rank": 2616,
-          "decks": 63463,
-          "xmageBucket": "xmage-known-classes",
-          "trial": "docs/reviews/card-compiler-trial-02",
-          "reason": "No effect lets its controller cast a nonland permanent card from the damaged player's graveyard; castForLifeFromZones covers only artifacts from the controller's own zones."
-        },
-        {
-          "name": "Release to the Wind",
-          "rank": 9149,
-          "decks": 14096,
-          "xmageBucket": "xmage-custom-classes",
-          "trial": "docs/reviews/card-compiler-trial-01",
-          "reason": "The schema has no way to say that the card's owner (not its controller) may cast the exiled card without paying its mana cost for as long as it remains exiled; the exile half alone would be an incomplete card."
-        }
-      ]
-    },
-    {
-      "rank": 3,
       "feature": "Voting generalization",
       "description": "Add per-vote effects for council's dilemma and a players-finish-voting trigger.",
       "cards": 2,
@@ -124,6 +97,26 @@
           "xmageBucket": "xmage-custom-classes",
           "trial": "docs/reviews/card-compiler-trial-02",
           "reason": "The schema has no trigger for players finishing a vote, and no way to read which opponents voted for a choice the controller did not vote for."
+        }
+      ]
+    },
+    {
+      "rank": 3,
+      "feature": "Cast a card from other zones with a rider",
+      "description": "Add cast-from-opponent-graveyard and reveal-top-then-cast-if-equal-mana-value ops.",
+      "cards": 1,
+      "weightedCards": 1,
+      "weightedDecks": 63463,
+      "slotShare": 0.00007549,
+      "xmageKnown": 1,
+      "members": [
+        {
+          "name": "Tinybones, the Pickpocket",
+          "rank": 2616,
+          "decks": 63463,
+          "xmageBucket": "xmage-known-classes",
+          "trial": "docs/reviews/card-compiler-trial-02",
+          "reason": "No effect lets its controller cast a nonland permanent card from the damaged player's graveyard; castForLifeFromZones covers only artifacts from the controller's own zones."
         }
       ]
     },
@@ -413,26 +406,6 @@
           "xmageBucket": "xmage-known-classes",
           "trial": "docs/reviews/card-compiler-trial-02",
           "reason": "The schema has no optional 'may tap two creatures and/or Treasures' choice (tapping as a trigger cost) that branches to draw a card or sacrifice the enchantment."
-        }
-      ]
-    },
-    {
-      "rank": 16,
-      "feature": "Damage-would-kill replacement: exile instead",
-      "description": "Add a this-turn replacement exiling creatures damaged by the effect that would die.",
-      "cards": 1,
-      "weightedCards": 1,
-      "weightedDecks": 9259,
-      "slotShare": 0.00001101,
-      "xmageKnown": 1,
-      "members": [
-        {
-          "name": "Fiery Annihilation",
-          "rank": 11671,
-          "decks": 9259,
-          "xmageBucket": "xmage-known-classes",
-          "trial": "docs/reviews/card-compiler-trial-02",
-          "reason": "The schema cannot select an Equipment attached to the chosen target creature (the attachedToSource selector is relative to the source, not another target), and it has no 'if that creature would die this turn, exile it instead' replacement."
         }
       ]
     }
@@ -742,6 +715,10 @@
       "by": "modeled"
     },
     {
+      "name": "Fiery Annihilation",
+      "by": "modeled"
+    },
+    {
       "name": "Final-Word Phantom",
       "by": "modeled"
     },
@@ -991,6 +968,10 @@
     },
     {
       "name": "Recommission",
+      "by": "modeled"
+    },
+    {
+      "name": "Release to the Wind",
       "by": "modeled"
     },
     {

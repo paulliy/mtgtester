@@ -1,0 +1,77 @@
+{
+  "schemaVersion": 1,
+  "card": "Plasm Capture",
+  "supportCards": [
+    {
+      "name": "Scenario Brute",
+      "typeLine": "Creature — Ogre",
+      "manaCost": "{2}",
+      "oracleText": "",
+      "power": "4",
+      "toughness": "4"
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "plasm-capture-stores-the-mana",
+      "title": "Plasm Capture: saved for later",
+      "clauses": [1],
+      "instructions": [
+        "Let P2 cast Scenario Brute, and counter it with Plasm Capture.",
+        "At your next first main phase, add {R}{R}."
+      ],
+      "expectedOutcome": "Scenario Brute is in P2’s graveyard, and you got two red mana.",
+      "turn": {
+        "player": "P2",
+        "number": 5
+      },
+      "continue": {
+        "throughPrecombatMains": 3
+      },
+      "end": {
+        "turn": 8
+      },
+      "seats": {
+        "P1": {
+          "hand": ["Plasm Capture"],
+          "battlefield": ["Island", "Island", "Forest", "Forest"]
+        },
+        "P2": {
+          "hand": ["Scenario Brute"],
+          "battlefield": ["Swamp", "Swamp"]
+        }
+      },
+      "script": [
+        {
+          "player": "P2",
+          "choose": "/^Cast Scenario Brute/"
+        },
+        {
+          "player": "P1",
+          "choose": "/^Cast Plasm Capture/",
+          "targets": ["Scenario Brute"]
+        },
+        {
+          "player": "P1",
+          "choose": "/{R}/"
+        }
+      ],
+      "expect": [
+        {
+          "zone": {
+            "player": "P2",
+            "zone": "graveyard",
+            "has": ["Scenario Brute"]
+          }
+        },
+        {
+          "event": {
+            "type": "manaAdded",
+            "payload": "Delayed Trigger",
+            "count": 1
+          }
+        }
+      ]
+    }
+  ]
+}

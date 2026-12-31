@@ -1,0 +1,92 @@
+{
+  "schemaVersion": 1,
+  "card": "Lim-Dûl's Vault",
+  "supportCards": [
+    {
+      "name": "Scenario Brute",
+      "typeLine": "Creature — Ogre",
+      "manaCost": "{2}",
+      "oracleText": "",
+      "power": "4",
+      "toughness": "4"
+    },
+    {
+      "name": "Scenario Insight",
+      "typeLine": "Sorcery",
+      "manaCost": "{U}",
+      "oracleText": "Draw a card."
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "lim-duls-vault-looks-deeper",
+      "title": "Lim-Dûl’s Vault: five more",
+      "clauses": [1],
+      "instructions": [
+        "Cast Lim-Dûl’s Vault and see five Islands.",
+        "Pay 1 life to see the next five cards, and keep them.",
+        "Cast Scenario Insight to draw a card."
+      ],
+      "expectedOutcome": "You’re at 39 life, and you drew Scenario Brute.",
+      "seats": {
+        "P1": {
+          "hand": ["Lim-Dûl's Vault", "Scenario Insight"],
+          "battlefield": ["Island", "Island", "Swamp"],
+          "libraryTop": [
+            "Island",
+            "Island",
+            "Island",
+            "Island",
+            "Island",
+            "Scenario Brute",
+            "Scenario Brute",
+            "Scenario Brute",
+            "Scenario Brute",
+            "Scenario Brute"
+          ]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/^Cast Lim-D/"
+        },
+        {
+          "player": "P1",
+          "choose": "/^Pay 1 life/"
+        },
+        {
+          "player": "P1",
+          "choose": "/^Keep the current bottom/"
+        },
+        {
+          "player": "P1",
+          "choose": "/^Keep these/"
+        },
+        {
+          "player": "P1",
+          "choose": "/^Keep the current top/"
+        },
+        {
+          "player": "P1",
+          "choose": "/^Cast Scenario Insight/"
+        }
+      ],
+      "expect": [
+        {
+          "life": {
+            "player": "P1",
+            "equals": 39
+          }
+        },
+        {
+          "zone": {
+            "player": "P1",
+            "zone": "hand",
+            "has": ["Scenario Brute"]
+          }
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,76 @@
+{
+  "schemaVersion": 1,
+  "card": "Signal the Clans",
+  "supportCards": [
+    {
+      "name": "Scenario Bear",
+      "typeLine": "Creature — Bear",
+      "manaCost": "{1}",
+      "oracleText": "",
+      "power": "2",
+      "toughness": "2"
+    },
+    {
+      "name": "Scenario Cub",
+      "typeLine": "Creature — Bear",
+      "manaCost": "{1}",
+      "oracleText": "",
+      "power": "2",
+      "toughness": "2"
+    },
+    {
+      "name": "Scenario Brute",
+      "typeLine": "Creature — Ogre",
+      "manaCost": "{2}",
+      "oracleText": "",
+      "power": "4",
+      "toughness": "4"
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "signal-the-clans-finds-three",
+      "title": "Signal the Clans: who’ll answer?",
+      "clauses": [1],
+      "instructions": [
+        "Cast Signal the Clans and find Scenario Bear, Scenario Cub and Scenario Brute."
+      ],
+      "expectedOutcome": "One of the three, chosen at random, is in your hand: here it’s Scenario Bear.",
+      "seed": "signal-1",
+      "seats": {
+        "P1": {
+          "hand": ["Signal the Clans"],
+          "battlefield": ["Mountain", "Forest"],
+          "libraryTop": ["Scenario Bear", "Scenario Cub", "Scenario Brute"]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/^Cast Signal the Clans/"
+        },
+        {
+          "player": "P1",
+          "choose": "/^Find Scenario Bear/"
+        },
+        {
+          "player": "P1",
+          "choose": "/^Find Scenario Cub/"
+        },
+        {
+          "player": "P1",
+          "choose": "/^Find Scenario Brute/"
+        }
+      ],
+      "expect": [
+        {
+          "zone": {
+            "player": "P1",
+            "zone": "hand",
+            "has": ["Scenario Bear"]
+          }
+        }
+      ]
+    }
+  ]
+}

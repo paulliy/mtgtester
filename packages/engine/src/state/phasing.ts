@@ -29,6 +29,14 @@ function playerFullyProtected(ctx: GameContext, playerId: PlayerId): boolean {
 /** "Your life total can't change": Teferi's Protection, or a static they control (Platinum Emperion). */
 export function playerLifeLocked(ctx: GameContext, playerId: PlayerId): boolean {
   return (
+    playerLifeGainLocked(ctx, playerId) ||
+    gatherRuleStatics(ctx).some((entry) => entry.static.kind === 'cantLoseLife')
+  );
+}
+
+/** The part of that lock that stops life gain too: "can't lose life" alone does not. */
+export function playerLifeGainLocked(ctx: GameContext, playerId: PlayerId): boolean {
+  return (
     playerFullyProtected(ctx, playerId) ||
     gatherRuleStatics(ctx).some(
       (entry) => entry.static.kind === 'lifeTotalCantChange' && entry.controllerId === playerId,

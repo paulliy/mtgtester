@@ -123,7 +123,8 @@ export function* chooseNewTargets(
     return (
       spec.differentPlayerTargetSlots === undefined &&
       spec.differentFromSlots === undefined &&
-      spec.graveyardOwnerSlot === undefined
+      spec.graveyardOwnerSlot === undefined &&
+      spec.relatedTo === undefined
     );
   });
   const judged = new Map<string, boolean>();

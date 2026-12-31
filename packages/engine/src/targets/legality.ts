@@ -234,6 +234,23 @@ export function targetIsLegal(
     return false;
   if (spec.differentFromSlots?.some((slot) => context.chosenTargets?.[slot] === candidate))
     return false;
+  if (spec.relatedTo !== undefined) {
+    const chosen = context.chosenTargets?.[spec.relatedTo.slot];
+    // Before the earlier target is chosen, a preview may show every candidate.
+    if (chosen === undefined) {
+      if (context.phase !== 'preview' && context.phase !== undefined) return false;
+    } else {
+      const other = findPermanent(ctx, chosen);
+      const self = findPermanent(ctx, candidate);
+      if (other === undefined || self === undefined) return false;
+      if (
+        spec.relatedTo.how === 'attached'
+          ? self.attachedTo !== other.id
+          : self.controllerId !== other.controllerId
+      )
+        return false;
+    }
+  }
   const source = {
     cardId: context.sourceCardId ?? '',
     controllerId,
