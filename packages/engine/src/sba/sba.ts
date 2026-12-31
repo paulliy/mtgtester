@@ -482,9 +482,12 @@ function* sbaPass(ctx: GameContext, resume?: object): GameGen<boolean> {
           prompt: `You control ${group.length} legendary permanents named ${name}. Choose one to keep; the rest go to their owners' graveyards.`,
           options: group.map((p) => ({
             type: 'keepLegend',
-            // One an effect renamed is told apart by the name on its card (Witness Protection).
+            // One an effect renamed is told apart by the name on its card (Witness Protection), and
+            // by its object id only when that name is no help either.
             description:
-              p.name === name ? `Keep ${name} (${p.id})` : `Keep ${name} (${p.name}, ${p.id})`,
+              p.name !== name && group.filter((other) => other.name === p.name).length === 1
+                ? `Keep ${name} (${p.name})`
+                : `Keep ${name} (${p.id})`,
             payload: p.id,
           })),
         };
