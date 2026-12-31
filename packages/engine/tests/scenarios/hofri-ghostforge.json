@@ -1,0 +1,65 @@
+{
+  "schemaVersion": 1,
+  "card": "Hofri Ghostforge",
+  "supportCards": [
+    {
+      "name": "Scenario Bear",
+      "typeLine": "Creature — Bear",
+      "manaCost": "{1}",
+      "power": "2",
+      "toughness": "2"
+    },
+    {
+      "name": "Scenario Doom",
+      "typeLine": "Instant",
+      "manaCost": "{1}",
+      "oracleText": "Destroy target creature."
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "hofri-ghostforge-back-as-a-spirit",
+      "title": "Hofri Ghostforge: a Spirit copy of the dead",
+      "clauses": [2],
+      "instructions": ["Destroy your Scenario Bear."],
+      "expectedOutcome": "Scenario Bear is exiled, and its Spirit copy gets +1/+1.",
+      "seats": {
+        "P1": {
+          "hand": ["Scenario Doom"],
+          "battlefield": ["Hofri Ghostforge", "Scenario Bear", "Mountain"]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/^Cast Scenario Doom/",
+          "targets": ["Scenario Bear"]
+        }
+      ],
+      "expect": [
+        {
+          "zone": {
+            "player": "P1",
+            "zone": "exile",
+            "has": ["Scenario Bear"]
+          }
+        },
+        {
+          "stats": {
+            "card": "Scenario Bear",
+            "power": 3,
+            "toughness": 3,
+            "player": "P1"
+          }
+        },
+        {
+          "keywords": {
+            "card": "Scenario Bear",
+            "player": "P1",
+            "has": ["haste"]
+          }
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,70 @@
+{
+  "schemaVersion": 1,
+  "card": "Kaervek, the Punisher",
+  "supportCards": [
+    {
+      "name": "Scenario Shock",
+      "typeLine": "Instant",
+      "manaCost": "{R}",
+      "oracleText": "Scenario Shock deals 2 damage to any target."
+    },
+    {
+      "name": "Scenario Hex",
+      "typeLine": "Sorcery",
+      "manaCost": "{B}",
+      "oracleText": "You gain 3 life."
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "kaervek-the-punisher-crime-pays",
+      "title": "Kaervek, the Punisher: a copy of a black card",
+      "clauses": [1],
+      "instructions": ["Deal 2 damage to P2, a crime. Exile Scenario Hex and pay for its copy."],
+      "expectedOutcome": "The copy gains 3 life, and P1 loses 2 for casting it.",
+      "seats": {
+        "P1": {
+          "hand": ["Scenario Shock"],
+          "battlefield": ["Kaervek, the Punisher", "Mountain", "Swamp"],
+          "graveyard": ["Scenario Hex"]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/^Cast Scenario Shock/",
+          "targets": ["P2"]
+        },
+        {
+          "player": "P1",
+          "choose": "Target Scenario Hex"
+        },
+        {
+          "player": "P1",
+          "choose": "/^Cast the copy/"
+        }
+      ],
+      "expect": [
+        {
+          "life": {
+            "player": "P1",
+            "equals": 41
+          }
+        },
+        {
+          "life": {
+            "player": "P2",
+            "equals": 38
+          }
+        },
+        {
+          "zone": {
+            "player": "P1",
+            "zone": "exile",
+            "has": ["Scenario Hex"]
+          }
+        }
+      ]
+    }
+  ]
+}

@@ -34,6 +34,7 @@ import { graveyardCardTarget } from '../target-builders';
 import { parseSubject, type SlotAllocator } from './subject';
 import type { CountSlotAllocator } from './subject';
 import { readTokenAbility } from './token-abilities';
+import { DEED_BODIES } from './trigger-deeds';
 import { FEAT_BODIES } from './trigger-feats';
 import { RITE_BODIES } from './trigger-rites';
 import { parseAmount } from './words';
@@ -296,7 +297,10 @@ export interface Reading extends TriggerFormTools {
 }
 
 export type Result =
-  Effect[] | { effects: Effect[]; optional: true } | { effects: Effect[]; targetsX: Value } | null;
+  | Effect[]
+  | { effects: Effect[]; optional: true }
+  | { effects: Effect[]; targetsX: Value; optional?: true }
+  | null;
 
 export function parseTriggerFormBody(
   body: string,
@@ -314,7 +318,7 @@ export function parseTriggerFormBody(
             .replace(/\bthis (?:creature|artifact|enchantment|vehicle|permanent)\b/g, '~'),
     )
     .join('"');
-  for (const form of [...BODIES, ...RITE_BODIES, ...FEAT_BODIES]) {
+  for (const form of [...BODIES, ...RITE_BODIES, ...FEAT_BODIES, ...DEED_BODIES]) {
     const targets: TargetSpec[] = [];
     const alloc: SlotAllocator = (kind, filter, controller, scope, extra) => {
       const narrowed = filter === undefined ? {} : { filter };

@@ -36,6 +36,7 @@ import {
 import { noteSlotFailure } from './diagnostics';
 import { parseAnswerHead, parseEachAttackerHead } from './answer-forms';
 import { parseTriggerFormHead } from './trigger-forms';
+import { parseTriggerDeedHead } from './trigger-deeds';
 import { parseTriggerFeatHead } from './trigger-feats';
 import { parseTriggerRiteHead } from './trigger-rites';
 import { parseEventFormHead } from './event-forms';
@@ -1154,7 +1155,8 @@ export function parseTriggerHead(
     parseAnswerHead(line, card, (text) => parseTriggerHead(text, card)) ??
     parseTriggerFormHead(line, (text) => parseTriggerHead(text, card)) ??
     parseTriggerRiteHead(line, (text) => parseTriggerHead(text, card)) ??
-    parseTriggerFeatHead(line);
+    parseTriggerFeatHead(line) ??
+    parseTriggerDeedHead(line);
   if (event !== null) return { implicitCondition: undefined, eventCondition: undefined, ...event };
   noteSlotFailure('trigger event', line);
   return null;

@@ -1,0 +1,71 @@
+{
+  "schemaVersion": 1,
+  "card": "Deep Gnome Terramancer",
+  "supportCards": [
+    {
+      "name": "Scenario Growth",
+      "typeLine": "Sorcery",
+      "manaCost": "{1}",
+      "oracleText": "Search your library for a basic land card, put it onto the battlefield, then shuffle."
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "deep-gnome-terramancer-a-land-not-played",
+      "title": "Deep Gnome Terramancer: a Plains when an opponent ramps",
+      "clauses": [2],
+      "instructions": [
+        "P2 puts Island onto the battlefield with Scenario Growth. Search for Plains."
+      ],
+      "expectedOutcome": "The Island wasn't played, so Plains enters tapped under P1's control.",
+      "turn": {
+        "player": "P2"
+      },
+      "seats": {
+        "P1": {
+          "battlefield": ["Deep Gnome Terramancer"],
+          "libraryTop": ["Plains"]
+        },
+        "P2": {
+          "hand": ["Scenario Growth"],
+          "battlefield": ["Mountain"],
+          "libraryTop": ["Island"]
+        }
+      },
+      "script": [
+        {
+          "player": "P2",
+          "choose": "/^Cast Scenario Growth/"
+        },
+        {
+          "player": "P2",
+          "choose": "/Island/"
+        },
+        {
+          "player": "P1",
+          "choose": "/^(Yes|Use|Pay|Copy|Exile|Put|Add|Do|Return|Sacrifice|Look)/"
+        },
+        {
+          "player": "P1",
+          "choose": "/Plains/"
+        }
+      ],
+      "expect": [
+        {
+          "zone": {
+            "player": "P1",
+            "zone": "battlefield",
+            "has": ["Plains"]
+          }
+        },
+        {
+          "tapped": {
+            "card": "Plains",
+            "player": "P1",
+            "equals": true
+          }
+        }
+      ]
+    }
+  ]
+}

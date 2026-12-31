@@ -1,0 +1,82 @@
+{
+  "schemaVersion": 1,
+  "card": "Rootweaver Druid",
+  "supportCards": [],
+  "scenarios": [
+    {
+      "id": "rootweaver-druid-shared-basics",
+      "title": "Rootweaver Druid: a land from each searcher",
+      "clauses": [1],
+      "instructions": [
+        "Cast Rootweaver Druid. P2 finds Island and Swamp and gives you Island; P3 and P4 don't search."
+      ],
+      "expectedOutcome": "Island enters tapped under P1's control and Swamp under P2's.",
+      "seats": {
+        "P1": {
+          "hand": ["Rootweaver Druid"],
+          "battlefield": ["Forest", "Forest", "Forest"]
+        },
+        "P2": {
+          "libraryTop": ["Island", "Swamp"]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/^Cast Rootweaver Druid/"
+        },
+        {
+          "player": "P2",
+          "choose": "Search"
+        },
+        {
+          "player": "P2",
+          "choose": "/Find Island/"
+        },
+        {
+          "player": "P2",
+          "choose": "/Find Swamp/"
+        },
+        {
+          "player": "P2",
+          "choose": "/more/"
+        },
+        {
+          "player": "P2",
+          "choose": "/Give Island/"
+        },
+        {
+          "player": "P3",
+          "choose": "Don't search"
+        },
+        {
+          "player": "P4",
+          "choose": "Don't search"
+        }
+      ],
+      "expect": [
+        {
+          "zone": {
+            "player": "P1",
+            "zone": "battlefield",
+            "has": ["Island"]
+          }
+        },
+        {
+          "zone": {
+            "player": "P2",
+            "zone": "battlefield",
+            "has": ["Swamp"]
+          }
+        },
+        {
+          "tapped": {
+            "card": "Island",
+            "player": "P1",
+            "equals": true
+          }
+        }
+      ]
+    }
+  ]
+}

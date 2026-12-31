@@ -1,0 +1,55 @@
+{
+  "schemaVersion": 1,
+  "card": "Sanctuary Warden",
+  "supportCards": [],
+  "scenarios": [
+    {
+      "id": "sanctuary-warden-a-counter-for-a-card",
+      "title": "Sanctuary Warden: a shield for a card and a Citizen",
+      "clauses": [2, 3],
+      "instructions": ["Cast Sanctuary Warden and remove one of its shield counters."],
+      "expectedOutcome": "P1 draws Plains and creates a Citizen. One shield counter remains.",
+      "seats": {
+        "P1": {
+          "hand": ["Sanctuary Warden"],
+          "battlefield": ["Plains", "Plains", "Plains", "Plains", "Plains", "Plains"],
+          "libraryTop": ["Island"]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/^Cast Sanctuary Warden/"
+        },
+        {
+          "player": "P1",
+          "choose": "/Sanctuary Warden/"
+        }
+      ],
+      "expect": [
+        {
+          "zone": {
+            "player": "P1",
+            "zone": "hand",
+            "has": ["Island"]
+          }
+        },
+        {
+          "zone": {
+            "player": "P1",
+            "zone": "battlefield",
+            "has": ["Citizen"]
+          }
+        },
+        {
+          "counters": {
+            "card": "Sanctuary Warden",
+            "counter": "shield",
+            "equals": 1,
+            "player": "P1"
+          }
+        }
+      ]
+    }
+  ]
+}

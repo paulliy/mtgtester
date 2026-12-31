@@ -7139,6 +7139,19 @@ export function parseTriggerLine(line: string, card: OracleCard): Ability[] | nu
     body = iff[2] as string;
   } else if (
     iff !== null &&
+    iff[1] === 'it had two or more +1/+1 counters on it' &&
+    heads.every((head) => head.when === 'dies' && head.subject.kind === 'self')
+  ) {
+    // Ochre Jelly: the counters it had as it last existed (CR 603.10a).
+    condition = {
+      kind: 'compareValues',
+      left: { kind: 'countersOnSelf', counter: '+1/+1' },
+      cmp: '>=',
+      right: constant(2),
+    };
+    body = iff[2] as string;
+  } else if (
+    iff !== null &&
     heads.every((head) => head.when === 'attacks') &&
     /^you attacked with creatures with total power \d+ or greater this combat$/.test(iff[1]!)
   ) {

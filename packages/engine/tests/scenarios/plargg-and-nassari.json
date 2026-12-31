@@ -1,0 +1,111 @@
+{
+  "schemaVersion": 1,
+  "card": "Plargg and Nassari",
+  "supportCards": [
+    {
+      "name": "Scenario Salve",
+      "typeLine": "Sorcery",
+      "manaCost": "{1}",
+      "oracleText": "You gain 3 life."
+    },
+    {
+      "name": "Scenario Mend",
+      "typeLine": "Instant",
+      "manaCost": "{1}",
+      "oracleText": "You gain 1 life."
+    },
+    {
+      "name": "Scenario Bear",
+      "typeLine": "Creature — Bear",
+      "manaCost": "{1}",
+      "power": "2",
+      "toughness": "2"
+    },
+    {
+      "name": "Scenario Ogre",
+      "typeLine": "Creature — Ogre",
+      "manaCost": "{3}",
+      "power": "4",
+      "toughness": "4"
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "plargg-and-nassari-two-of-the-others",
+      "title": "Plargg and Nassari: free spells an opponent leaves",
+      "clauses": [1],
+      "instructions": [
+        "In your upkeep each player exiles a nonland card. An opponent takes one away; cast two of the others."
+      ],
+      "expectedOutcome": "Two of the three remaining spells are cast without paying.",
+      "turn": {
+        "player": "P4"
+      },
+      "continue": {
+        "throughPrecombatMains": 1
+      },
+      "seats": {
+        "P1": {
+          "battlefield": ["Plargg and Nassari"],
+          "libraryTop": ["Plains", "Scenario Salve"]
+        },
+        "P2": {
+          "libraryTop": ["Scenario Ogre"]
+        },
+        "P3": {
+          "libraryTop": ["Scenario Bear"]
+        },
+        "P4": {
+          "libraryTop": ["Scenario Mend"]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "Choose P2"
+        },
+        {
+          "player": "P2",
+          "choose": "/Scenario Ogre/"
+        },
+        {
+          "player": "P1",
+          "choose": "/Cast Scenario Bear/"
+        },
+        {
+          "player": "P1",
+          "choose": "/Cast Scenario Salve/"
+        }
+      ],
+      "expect": [
+        {
+          "zone": {
+            "player": "P2",
+            "zone": "exile",
+            "has": ["Scenario Ogre"]
+          }
+        },
+        {
+          "zone": {
+            "player": "P1",
+            "zone": "battlefield",
+            "has": ["Scenario Bear"]
+          }
+        },
+        {
+          "life": {
+            "player": "P1",
+            "equals": 43
+          }
+        },
+        {
+          "zone": {
+            "player": "P4",
+            "zone": "exile",
+            "has": ["Scenario Mend"]
+          }
+        }
+      ]
+    }
+  ]
+}

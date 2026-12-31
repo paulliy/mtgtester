@@ -1,0 +1,64 @@
+{
+  "schemaVersion": 1,
+  "card": "Ochre Jelly",
+  "supportCards": [
+    {
+      "name": "Scenario Doom",
+      "typeLine": "Instant",
+      "manaCost": "{1}",
+      "oracleText": "Destroy target creature."
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "ochre-jelly-splits-in-half",
+      "title": "Ochre Jelly: half as many counters",
+      "clauses": [3],
+      "instructions": ["Destroy Ochre Jelly, which has five +1/+1 counters."],
+      "expectedOutcome": "At the next end step a copy enters with two +1/+1 counters.",
+      "continue": {
+        "throughCombat": true,
+        "toPostcombatMain": true,
+        "toEndStep": true
+      },
+      "seats": {
+        "P1": {
+          "hand": ["Scenario Doom"],
+          "battlefield": [
+            {
+              "card": "Ochre Jelly",
+              "counters": {
+                "+1/+1": 5
+              }
+            },
+            "Mountain"
+          ]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/^Cast Scenario Doom/",
+          "targets": ["Ochre Jelly"]
+        }
+      ],
+      "expect": [
+        {
+          "counters": {
+            "card": "Ochre Jelly",
+            "counter": "+1/+1",
+            "equals": 2,
+            "player": "P1"
+          }
+        },
+        {
+          "zone": {
+            "player": "P1",
+            "zone": "graveyard",
+            "has": ["Ochre Jelly"]
+          }
+        }
+      ]
+    }
+  ]
+}

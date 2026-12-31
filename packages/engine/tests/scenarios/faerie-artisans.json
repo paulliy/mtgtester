@@ -1,0 +1,61 @@
+{
+  "schemaVersion": 1,
+  "card": "Faerie Artisans",
+  "supportCards": [
+    {
+      "name": "Scenario Bear",
+      "typeLine": "Creature — Bear",
+      "manaCost": "{1}",
+      "power": "2",
+      "toughness": "2"
+    },
+    {
+      "name": "Scenario Ogre",
+      "typeLine": "Creature — Ogre",
+      "manaCost": "{3}",
+      "power": "4",
+      "toughness": "4"
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "faerie-artisans-only-the-latest-copy",
+      "title": "Faerie Artisans: the newest copy stays",
+      "clauses": [2],
+      "instructions": ["P2 casts Scenario Bear, then Scenario Ogre."],
+      "expectedOutcome": "P1's copy of Scenario Bear is exiled as the copy of Scenario Ogre is made.",
+      "turn": {
+        "player": "P2"
+      },
+      "seats": {
+        "P1": {
+          "battlefield": ["Faerie Artisans"]
+        },
+        "P2": {
+          "hand": ["Scenario Bear", "Scenario Ogre"],
+          "battlefield": ["Mountain", "Mountain", "Mountain", "Mountain"]
+        }
+      },
+      "script": [
+        {
+          "player": "P2",
+          "choose": "/^Cast Scenario Bear/"
+        },
+        {
+          "player": "P2",
+          "choose": "/^Cast Scenario Ogre/"
+        }
+      ],
+      "expect": [
+        {
+          "zone": {
+            "player": "P1",
+            "zone": "battlefield",
+            "has": ["Scenario Ogre"],
+            "lacks": ["Scenario Bear"]
+          }
+        }
+      ]
+    }
+  ]
+}

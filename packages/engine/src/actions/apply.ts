@@ -324,6 +324,7 @@ function* applyPriorityActionBody(
       const played = yield* moveObject(ctx, obj, {
         zone: 'battlefield',
         controllerId: player.id,
+        played: true,
         ...(mdfc?.kind === 'mdfc' ? { face: 'back' as const } : {}),
       });
       if (gains !== undefined && played !== null && played.zone === 'battlefield')
@@ -950,6 +951,10 @@ function* applyPriorityActionBody(
       perm.faceDown = false;
       delete perm.manifested;
       delete perm.faceDownWard;
+      ctx.state.effects = ctx.state.effects.filter(
+        (entry) =>
+          entry.whileFaceDown !== true || entry.targetObjectIds?.includes(perm.id) !== true,
+      );
       const faceUp = getDefByOracleId(ctx, perm.oracleId, perm.name);
       perm.name = faceUp.name;
       emit(ctx, 'turnedFaceUp', { name: perm.name, cardId: perm.cardId }, player.id);
