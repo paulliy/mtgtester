@@ -253,6 +253,7 @@ export const SOURCE_FILES = [
   'packages/engine/src/cards/grammar/follow-ups.ts',
   'packages/engine/src/cards/grammar/linked-abilities.ts',
   'packages/engine/src/cards/grammar/instant-blocks.ts',
+  'packages/engine/src/cards/grammar/instant-feats.ts',
   'packages/engine/src/cards/grammar/instructions.ts',
   'packages/engine/src/cards/grammar/linked-sentences.ts',
   'packages/engine/src/cards/grammar/mass.ts',
