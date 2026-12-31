@@ -285,15 +285,36 @@ function withTemporaryCasts(
   );
   const granted: AlternativeCast[] = [
     ...(ctx.state.temporaryGraveyardCasts?.[card.cardId] ?? []),
-    ...(manaCost === null ? [] : foraged.slice(0, 1)).flatMap(({ entersWithCounter }) =>
-      FORAGE_WAYS.map(({ cost, text }) => ({
-        kind: 'nonMana' as const,
-        from: 'graveyard' as const,
-        manaCost: manaCost!,
-        costs: [cost],
-        entersWithCounter,
-        description: `Forage: ${text}`,
-      })),
+    ...foraged.slice(0, 1).flatMap(({ entersWithCounter }) =>
+      FORAGE_WAYS.flatMap(({ cost, text }): AlternativeCast[] => [
+        ...(manaCost === null
+          ? []
+          : [
+              {
+                kind: 'nonMana' as const,
+                from: 'graveyard' as const,
+                manaCost,
+                costs: [cost],
+                entersWithCounter,
+                description: `Forage: ${text}`,
+              },
+            ]),
+        // Foraging is an additional cost, so it's paid beside an alternative one (Mulldrifter's
+        // evoke, CR 118.9d).
+        ...(def.alternativeCasts ?? []).flatMap((own): AlternativeCast[] =>
+          own.kind !== 'nonMana' || own.from !== undefined
+            ? []
+            : [
+                {
+                  ...own,
+                  from: 'graveyard',
+                  costs: [...(own.costs ?? []), cost],
+                  entersWithCounter,
+                  description: `${own.evoked === true ? 'Evoke' : own.dashed === true ? 'Dash' : own.impended === true ? 'Impending' : (own.mechanic ?? 'Alternate cost')}, and forage: ${text}`,
+                },
+              ],
+        ),
+      ]),
     ),
   ];
   if (granted.length === 0) return def;

@@ -1,0 +1,64 @@
+{
+  "schemaVersion": 1,
+  "card": "Wild Unraveling",
+  "supportCards": [
+    {
+      "name": "Scenario Study Hall",
+      "typeLine": "Sorcery",
+      "manaCost": "{1}",
+      "oracleText": "You gain 3 life."
+    },
+    {
+      "name": "Scenario Brute",
+      "typeLine": "Creature — Ogre",
+      "manaCost": "{2}",
+      "oracleText": "",
+      "power": "4",
+      "toughness": "4"
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "wild-unraveling-blights-a-brute",
+      "title": "Wild Unraveling: counters for a counter",
+      "clauses": [1, 2],
+      "instructions": [
+        "Cast Scenario Study Hall.",
+        "In response, cast Wild Unraveling on it, blighting Scenario Brute."
+      ],
+      "expectedOutcome": "Scenario Study Hall is countered and Scenario Brute is 2/2.",
+      "seats": {
+        "P1": {
+          "hand": ["Wild Unraveling", "Scenario Study Hall"],
+          "battlefield": ["Island", "Island", "Scenario Brute", "Swamp"]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/^Cast Scenario Study Hall/"
+        },
+        {
+          "player": "P1",
+          "choose": "/^Cast Wild Unraveling.*blight 2/",
+          "targets": ["Scenario Study Hall"]
+        }
+      ],
+      "expect": [
+        {
+          "life": {
+            "player": "P1",
+            "equals": 40
+          }
+        },
+        {
+          "stats": {
+            "card": "Scenario Brute",
+            "power": 2,
+            "toughness": 2
+          }
+        }
+      ]
+    }
+  ]
+}

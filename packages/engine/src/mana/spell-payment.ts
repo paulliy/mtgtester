@@ -8,6 +8,7 @@ import { candidateOf, computeCharacteristics, matchesSelector } from '../effects
 import { evaluateValueIn } from '../effects/values';
 import {
   allowanceFor,
+  blightable,
   cardZoneCandidate,
   convokeSourcesFor,
   manaSourcesFor,
@@ -52,6 +53,7 @@ export interface SpellPaymentChoice {
     | 'returnUnblockedAttacker'
     | 'returnPermanentToHand'
     | 'removeAnyCounterFromAmong'
+    | 'blight'
     | 'discardCard'
     | 'revealCardFromHand'
     | 'exileCardFromHand'
@@ -167,6 +169,14 @@ export function planSpellPayment(
             Object.values(permanent.counters).some((held) => held > 0) &&
             matchesSelector(ctx, permanent, cost.selector, source),
         );
+        break;
+      case 'blight':
+        // The creature may also tap for mana or be sacrificed for another part of the cost.
+        if (request.activation === true) return null;
+        if (cost.count === 0) continue;
+        kind = cost.kind;
+        resource = 'counter';
+        candidates = blightable(ctx, player.id);
         break;
       case 'returnUnblockedAttacker':
         kind = cost.kind;
@@ -538,7 +548,8 @@ export function* chooseSpellPayment(
       kind === 'sacrificeOther' ||
       kind === 'returnUnblockedAttacker' ||
       kind === 'returnPermanentToHand' ||
-      kind === 'removeAnyCounterFromAmong'
+      kind === 'removeAnyCounterFromAmong' ||
+      kind === 'blight'
         ? ctx.state.battlefield
         : kind === 'exileOtherCardsFromGraveyard'
           ? player.graveyard
@@ -570,11 +581,13 @@ export function* chooseSpellPayment(
             ? 'Return to hand'
             : kind === 'removeAnyCounterFromAmong'
               ? 'Remove a counter from'
-              : kind === 'discardCard'
-                ? 'Discard'
-                : kind === 'revealCardFromHand'
-                  ? 'Reveal'
-                  : 'Exile';
+              : kind === 'blight'
+                ? 'Blight'
+                : kind === 'discardCard'
+                  ? 'Discard'
+                  : kind === 'revealCardFromHand'
+                    ? 'Reveal'
+                    : 'Exile';
     const chosen = yield* chooseCard(ctx, {
       player: player.id,
       prompt: `${player.id}: choose a card to ${verb.toLowerCase()} as ${request.activation === true ? 'an activation' : 'a spell'} cost.`,

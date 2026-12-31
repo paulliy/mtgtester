@@ -248,6 +248,14 @@ export type Condition =
    * target as it was when this began to resolve, before the previous sentence moved it (CR 608.2h).
    */
   | { kind: 'targetWas'; target: number; selector: Selector }
+  /** "If that spell targets a commander you control" (Bane's Contingency): the spell in this slot. */
+  | { kind: 'targetSpellTargets'; target: number; selector: Selector }
+  /** "If its controller has three or more poison counters" (Bring the Ending): that spell's. */
+  | { kind: 'targetSpellControllerPoisoned'; target: number; atLeast: number }
+  /** "If the {1}{B} cost was paid" (Baleful Mastery): the spell's alternative cost (CR 118.9). */
+  | { kind: 'alternativeCostPaid' }
+  /** "If an opponent has cast a blue or black spell this turn" (Veil of Summer). */
+  | { kind: 'opponentCastThisTurn'; selector: Selector }
   /** "If a player is dealt damage this way" (Play with Fire): the chosen target is a player. */
   | { kind: 'targetIsPlayer'; target: number }
   /**
@@ -584,6 +592,10 @@ export function isChoiceCondition(condition: Condition): boolean {
     case 'sourceMatches':
     case 'targetWas':
     case 'targetIsPlayer':
+    case 'targetSpellTargets':
+    case 'targetSpellControllerPoisoned':
+    case 'alternativeCostPaid':
+    case 'opponentCastThisTurn':
     case 'compareValues':
     case 'chosenOptionIs':
     case 'controlsYourCommander':
@@ -1091,6 +1103,32 @@ export function evaluateCondition(
       const facts = sourceObjectFacts(ctx, scope);
       return facts !== undefined && selectMatches(facts.candidate, condition.selector, source);
     }
+    case 'targetSpellTargets':
+    case 'targetSpellControllerPoisoned': {
+      const chosen = (scope as ValueScope).targets?.[condition.target];
+      const spell = ctx.state.stack.find((entry) => entry.id === chosen);
+      if (spell === undefined) return false;
+      if (condition.kind === 'targetSpellControllerPoisoned')
+        return (
+          (ctx.state.players.find((player) => player.id === spell.controllerId)?.poisonCounters ??
+            0) >= condition.atLeast
+        );
+      return [...spell.targets, ...Object.values(spell.countTargets ?? {}).flat()].some((id) => {
+        const permanent = ctx.state.battlefield.find((perm) => perm.id === id);
+        return (
+          permanent !== undefined &&
+          selectPermanents(ctx, condition.selector, source).includes(permanent)
+        );
+      });
+    }
+    case 'alternativeCostPaid':
+      return source.sourceCastState?.alternativeCostPaid === true;
+    case 'opponentCastThisTurn':
+      return opponentsOf(ctx, source.controllerId).some((opponent) =>
+        (opponent.spellsCastThisTurnRecords ?? []).some(({ candidate }) =>
+          selectMatches(candidate, condition.selector, source),
+        ),
+      );
     case 'targetIsPlayer': {
       const chosen = (scope as ValueScope).targets?.[condition.target];
       return ctx.state.players.some((player) => player.id === chosen);

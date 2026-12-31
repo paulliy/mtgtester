@@ -219,7 +219,10 @@ function legalFreeCastSelections(
             ...costsInstead(definition),
           ];
           for (let i = 0; i < optionalCostCount; i++)
-            costs.push({ kind: 'mana', cost: withX(optional!.cost, 0) });
+            costs.push(
+              { kind: 'mana', cost: withX(optional!.cost, 0) },
+              ...(optional!.costs ?? []),
+            );
           costs.push(...casualties.slice(0, casualtyPaid));
           const commanderTax =
             card.zone === 'command' ? 2 * (previewPlayer.commanderCastCount[card.cardId] ?? 0) : 0;

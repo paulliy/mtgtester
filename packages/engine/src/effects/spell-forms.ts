@@ -59,7 +59,10 @@ export function* clearStack(
   // The top of the stack first: what is there as this resolves, never this spell itself.
   const ids = ctx.state.stack
     .filter(
-      (entry) => entry.id !== own && (effect.whose === 'all' || theirs.has(entry.controllerId)),
+      (entry) =>
+        entry.id !== own &&
+        (effect.whose === 'all' || theirs.has(entry.controllerId)) &&
+        (effect.spellsOnly !== true || entry.kind === 'spell'),
     )
     .map((entry) => entry.id)
     .reverse();
