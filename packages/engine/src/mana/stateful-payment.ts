@@ -1593,13 +1593,22 @@ export function searchPayment(
     if (extended && sacrificing && ownAbilities.some((ability) => ability.condition !== undefined))
       return handBack;
     const permanentOf = new Map(ctx.state.battlefield.map((p) => [p.cardId, p]));
+    // "Any color among legendary creatures and planeswalkers you control" (Mox Amber) can change once
+    // a Treasure is gone. A plan is still exact where the source only taps: `orderForActivation`
+    // activates such sources before anything leaves, when they make what they make now. A "no" is
+    // not a proof, since a departure could change the colors. Without this one Mox Amber sent
+    // every payment beside a Treasure to the searches, which replay at most `bounds.activations`
+    // sources: {34} from 140 Treasures never came back (league game repeat93-26).
+    let movesWithBoard = false;
     // Re-deriving each source's production only reads the board, so one read scope digests it
     // once rather than once per characteristics query.
     const productionDiffers = withReadScope(ctx, () => {
       for (const source of rootSources) {
         if (source.convoke === true || source.productionSpec === undefined) continue;
-        if (sacrificing && !BOARD_BLIND_DYNAMIC.has(source.productionSpec.dynamic ?? ''))
-          return true;
+        if (sacrificing && !BOARD_BLIND_DYNAMIC.has(source.productionSpec.dynamic ?? '')) {
+          if (!tapOnlySource(bare(source))) return true;
+          movesWithBoard = true;
+        }
         const perm = permanentOf.get(source.cardId);
         if (perm === undefined) return true;
         const production = resolveProduction(ctx, source.productionSpec, perm);
@@ -1621,8 +1630,10 @@ export function searchPayment(
     const solve = (stage: readonly ManaSource[]): PaymentPlan | null =>
       planPayment(cost, payer.manaEntries, stage, allows, lifeBudget(ctx, payer, lifeReserved));
     if (!extended) {
+      const plan = solve(rootSources);
+      if (plan === null && movesWithBoard) return handBack;
       if (trace) trace.staticSolve = true;
-      return solve(rootSources);
+      return plan;
     }
     // Tap another creature only where the board cannot pay without it, and sacrifice one only
     // where neither can: the same preference the searches keep by running in phases.
@@ -1642,6 +1653,7 @@ export function searchPayment(
       }
     }
     if (
+      movesWithBoard ||
       !rootSources.every(
         (source) =>
           tapRepeatSource(bare(source)) ||
