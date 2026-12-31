@@ -2201,7 +2201,7 @@ export function coverageFlows(h: Helpers): Record<string, Flow> {
         logLines(page, /will take an extra turn after this one \(Final Fortune\)/),
       ).toHaveCount(1);
       // The extra turn's end step: its delayed trigger takes P1 out of the game.
-      await expect(logLines(page, /^loses the game \(Delayed Trigger/)).toHaveCount(1);
+      await expect(logLines(page, /^loses the game \(a delayed trigger/)).toHaveCount(1);
       await expect(logLines(page, /P1 is eliminated/)).toHaveCount(1);
     },
     'final-fortune-not-this-turn': async (page) => {
@@ -8591,8 +8591,9 @@ export function coverageFlows(h: Helpers): Record<string, Flow> {
           new RegExp(`choose permanent ${(index % 3) + 1} of 3 to tap`),
         );
         const confirm = confirmButton(page);
-        await expect(question.or(confirm).first()).toBeVisible({ timeout: 30_000 });
-        if (!(await question.first().isVisible())) await confirm.click();
+        // Only the cast itself is confirmed first. Later on, a Confirm with no question is the last
+        // answer's button on its way out.
+        if (index === 0) await confirm.click();
         await expect(question.first()).toBeVisible({ timeout: 30_000 });
         await permanent(page, 'P1', elf).and(actionable(page)).first().click();
         await confirm.click();
