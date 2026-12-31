@@ -25,9 +25,12 @@ export function priorityHelpers(
 ) {
   async function advanceUntil(page: Page, target: Locator, stackOnly: boolean): Promise<void> {
     const frontier = frontiers.get(page)!;
-    const pass = page
-      .getByRole('button', { name: 'Pass priority', exact: true })
-      .and(page.locator('button:enabled'));
+    // Tied to one decision: a slow click must not land on the next decision's button.
+    const passFor = (requestId: string) =>
+      page
+        .locator(`[data-request-id="${requestId}"]`)
+        .getByRole('button', { name: 'Pass priority', exact: true })
+        .and(page.locator('button:enabled'));
     const reminder = page.getByRole('button', { name: 'Pass anyway', exact: true });
     let submitted = '';
     await expect
@@ -37,6 +40,7 @@ export function priorityHelpers(
           // Look for the button before the target. The answer to the last action renders both at once,
           // so a button seen first is never the new decision's while the target still reads as absent.
           const requestId = frontier.requestId;
+          const pass = passFor(requestId);
           const canPass = await pass.isVisible();
           if (await target.isVisible()) return true;
           if (

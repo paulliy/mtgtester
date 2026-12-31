@@ -333,20 +333,25 @@ jobs:
   # system packages are installed once. Each suite runs when its label picked it; the table suite
   # runs even when the lab suites fail.
   viewer-evidence:
-    name: Viewer / Card Test Lab evidence and table e2e
+    name: Viewer / Card Test Lab evidence and table e2e${{ needs.changes.outputs.lab_full == 'true' && format(' ({0}/4)', matrix.part) || '' }}
     needs: changes
     if: needs.changes.outputs.code == 'true' && needs.changes.outputs.e2e == 'true'
     runs-on: ubuntu-latest
-    # Every lab scenario (ci:lab-verbose, the weekly run) takes over an hour on its own, before the
-    # setup, browser, site and table suites; a sampled lab fits well inside the hour.
-    timeout-minutes: ${{ needs.changes.outputs.lab_full == 'true' && 150 || 60 }}
+    # Every lab scenario (ci:lab-verbose, the weekly run) takes close to three hours in one job, so
+    # a full lab plays as four parts side by side; the first part also runs the other suites. A
+    # sampled lab is one job and fits well inside the hour.
+    timeout-minutes: ${{ needs.changes.outputs.lab_full == 'true' && 90 || 60 }}
+    strategy:
+      fail-fast: false
+      matrix:
+        part: ${{ fromJSON(needs.changes.outputs.lab_full == 'true' && '[1, 2, 3, 4]' || '[1]') }}
     env:
       LAB: ${{ needs.changes.outputs.lab }}
       LAB_FULL: ${{ needs.changes.outputs.lab_full }}
       LAB_SAMPLE: ${{ needs.changes.outputs.lab_sample }}
       LAB_LATEST: ${{ needs.changes.outputs.lab_latest }}
-      SETUP: ${{ needs.changes.outputs.setup }}
-      TABLE: ${{ needs.changes.outputs.table }}
+      SETUP: ${{ needs.changes.outputs.setup == 'true' && matrix.part == 1 }}
+      TABLE: ${{ needs.changes.outputs.table == 'true' && matrix.part == 1 }}
     steps:
       # History for the lab sample: the merge base's scenario index and last week's (ADR 0037).
       - uses: actions/checkout@v4
@@ -379,6 +384,15 @@ jobs:
           [[ "$LAB_SAMPLE" == "true" ]] && args+=(--sample)
           [[ "$LAB_LATEST" == "true" ]] && args+=(--latest)
           bun run lab:select "${args[@]}"
+          echo "LAB_SELECTION=lab-selection/selection.json" >> "$GITHUB_ENV"
+      # A full lab: this part's share of the catalog. The four parts together play every scenario.
+      - name: Select this part of the Card Test Lab
+        if: env.LAB == 'true' && env.LAB_FULL == 'true'
+        env:
+          SEED: ${{ github.sha }}
+          PART: ${{ matrix.part }}
+        run: |
+          bun run lab:select --seed "$SEED" --part "$PART/4" --out lab-selection/selection.json
           echo "LAB_SELECTION=lab-selection/selection.json" >> "$GITHUB_ENV"
       # Real frontend + real lab backend, no mocked transport. The config boots both servers.
       - if: env.LAB == 'true'
@@ -423,7 +437,7 @@ jobs:
         if: failure()
         continue-on-error: true
         with:
-          name: card-test-lab-traces
+          name: card-test-lab-traces-${{ matrix.part }}
           path: |
             test-results/
             lab-selection/

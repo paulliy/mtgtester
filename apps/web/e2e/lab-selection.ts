@@ -2,8 +2,9 @@
  * The Card Test Lab sample a CI run plays (ADR 0037). `scripts/card-test-lab-sample.ts select`
  * writes the selection file and CI points `LAB_SELECTION` at it; `playwright.config.ts` turns its
  * excluded titles into `grepInvert`, and each spec's completeness check reads the selected IDs.
- * With `LAB_SELECTION` unset (every local run, the weekly run and `ci:lab-verbose`) nothing is
- * filtered and every completeness check demands the full catalog, as before.
+ * With `LAB_SELECTION` unset (every local run) nothing is filtered and every completeness check
+ * demands the full catalog, as before. The weekly run and `ci:lab-verbose` play the full catalog in
+ * four parts, each with its own selection.
  */
 import { readFileSync } from 'node:fs';
 import { expect } from '@playwright/test';

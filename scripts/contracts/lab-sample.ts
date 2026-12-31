@@ -19,7 +19,21 @@ export interface LabScenario {
 }
 
 export type LabSelectionReason =
-  'changed' | 'mentioned' | 'latest' | `engine:${string}` | `family:${string}`;
+  'changed' | 'mentioned' | 'latest' | 'part' | `engine:${string}` | `family:${string}`;
+
+export interface LabPart {
+  index: number;
+  count: number;
+}
+
+/** Reads `--part 2/4`. */
+export function parseLabPart(text: string): LabPart {
+  const match = /^(\d+)\/(\d+)$/.exec(text);
+  const part = { index: Number(match?.[1]), count: Number(match?.[2]) };
+  if (match === null || part.index < 1 || part.index > part.count)
+    throw new Error(`lab sample: --part must look like 2/4, not ${text}`);
+  return part;
+}
 
 export interface LabSelectionInput {
   scenarios: readonly LabScenario[];
@@ -35,6 +49,11 @@ export interface LabSelectionInput {
   latest: ReadonlySet<string>;
   /** Draw the per-family sample (`ci:lab`). Without it only the targeted scenarios run. */
   sample: boolean;
+  /**
+   * One part of a full run, split so its parts can play side by side: every `count`-th scenario of
+   * the catalog, starting at `index` (1-based). The parts together select every scenario.
+   */
+  part?: LabPart;
   /** Primitives drawn per family, and scenarios drawn per touched primitive. */
   perFamily: number;
   /**
@@ -88,7 +107,9 @@ export function selectLabScenarios(input: LabSelectionInput): LabSelection {
     reasons.set(id, set);
   };
   const readers = new Map<string, string[]>();
-  for (const scenario of scenarios) {
+  const { part } = input;
+  for (const [position, scenario] of scenarios.entries()) {
+    if (part !== undefined && position % part.count === part.index - 1) add(scenario.id, 'part');
     if (input.changed.has(scenario.id)) add(scenario.id, 'changed');
     if (input.mentioned.has(scenario.id) || input.mentioned.has(scenario.title))
       add(scenario.id, 'mentioned');

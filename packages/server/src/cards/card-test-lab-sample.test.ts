@@ -15,6 +15,7 @@ import {
   parseLabIndex,
   parseUnifiedDiff,
   pick,
+  parseLabPart,
   selectLabScenarios,
   specTests,
   stringLiterals,
@@ -111,6 +112,15 @@ describe('selectLabScenarios', () => {
     );
     expect(new Set(effects)).toEqual(new Set(['family:Effect.dealDamage', 'family:Effect.draw']));
     expect(() => selectLabScenarios(input({ perFamily: 0 }))).toThrow(/perFamily/);
+  });
+
+  it('splits a full run into parts that together play every scenario once', () => {
+    const parts = [1, 2, 3].map((index) =>
+      ids(selectLabScenarios(input({ part: { index, count: 3 } }))),
+    );
+    expect(parts).toEqual([['a', 'd'], ['b', 'e'], ['c']]);
+    expect(parseLabPart('2/4')).toEqual({ index: 2, count: 4 });
+    for (const bad of ['0/4', '5/4', '2', 'a/b']) expect(() => parseLabPart(bad)).toThrow(/--part/);
   });
 
   it('leaves out a hand-titled test only when every scenario it names is unselected', () => {
