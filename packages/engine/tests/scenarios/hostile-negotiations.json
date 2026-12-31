@@ -1,0 +1,116 @@
+{
+  "schemaVersion": 1,
+  "card": "Hostile Negotiations",
+  "supportCards": [
+    {
+      "name": "Scenario Bear",
+      "typeLine": "Creature — Bear",
+      "manaCost": "{1}",
+      "oracleText": "",
+      "power": "2",
+      "toughness": "2"
+    },
+    {
+      "name": "Scenario Brute",
+      "typeLine": "Creature — Ogre",
+      "manaCost": "{2}",
+      "oracleText": "",
+      "power": "4",
+      "toughness": "4"
+    },
+    {
+      "name": "Scenario Cub",
+      "typeLine": "Creature — Bear",
+      "manaCost": "{1}",
+      "oracleText": "",
+      "power": "2",
+      "toughness": "2"
+    },
+    {
+      "name": "Scenario Colossus",
+      "typeLine": "Creature — Giant",
+      "manaCost": "{6}",
+      "oracleText": "",
+      "power": "6",
+      "toughness": "6"
+    },
+    {
+      "name": "Scenario Toy",
+      "typeLine": "Artifact",
+      "manaCost": "{1}",
+      "oracleText": ""
+    },
+    {
+      "name": "Scenario Font",
+      "typeLine": "Artifact",
+      "manaCost": "{1}",
+      "oracleText": "{1}: You gain 1 life."
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "hostile-negotiations-two-piles",
+      "title": "Hostile Negotiations: your move",
+      "clauses": [1],
+      "instructions": [
+        "Cast Hostile Negotiations and turn the first pile face up.",
+        "Have P2 choose. They take the face-down pile for you."
+      ],
+      "expectedOutcome": "You keep the second pile and lose 3 life. The first pile is in your graveyard.",
+      "seats": {
+        "P1": {
+          "hand": ["Hostile Negotiations"],
+          "battlefield": ["Swamp", "Swamp", "Swamp", "Swamp"],
+          "libraryTop": [
+            "Scenario Bear",
+            "Scenario Brute",
+            "Scenario Cub",
+            "Scenario Colossus",
+            "Scenario Toy",
+            "Scenario Font"
+          ]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/^Cast Hostile Negotiations/"
+        },
+        {
+          "player": "P1",
+          "choose": "/^Turn pile 1/"
+        },
+        {
+          "player": "P1",
+          "choose": "/P2/"
+        },
+        {
+          "player": "P2",
+          "choose": "/face-down pile/"
+        }
+      ],
+      "expect": [
+        {
+          "zone": {
+            "player": "P1",
+            "zone": "hand",
+            "has": ["Scenario Colossus", "Scenario Toy", "Scenario Font"]
+          }
+        },
+        {
+          "zone": {
+            "player": "P1",
+            "zone": "graveyard",
+            "has": ["Scenario Bear", "Scenario Brute", "Scenario Cub"]
+          }
+        },
+        {
+          "life": {
+            "player": "P1",
+            "equals": 37
+          }
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,79 @@
+{
+  "schemaVersion": 1,
+  "card": "Invoke Calamity",
+  "supportCards": [
+    {
+      "name": "Scenario Study Hall",
+      "typeLine": "Sorcery",
+      "manaCost": "{1}",
+      "oracleText": "You gain 3 life."
+    },
+    {
+      "name": "Scenario Lesson",
+      "typeLine": "Sorcery",
+      "manaCost": "{U}",
+      "oracleText": "Draw a card, then discard a card."
+    },
+    {
+      "name": "Scenario Lecture",
+      "typeLine": "Sorcery",
+      "manaCost": "{4}{U}",
+      "oracleText": "Draw three cards."
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "invoke-calamity-casts-two",
+      "title": "Invoke Calamity: free of charge",
+      "clauses": [1],
+      "instructions": [
+        "Cast Invoke Calamity.",
+        "Cast Scenario Lecture (mana value 5) from your graveyard, then Scenario Study Hall from your hand."
+      ],
+      "expectedOutcome": "You drew three cards and gained 3 life, and both spells are in exile with Invoke Calamity.",
+      "seats": {
+        "P1": {
+          "hand": ["Invoke Calamity", "Scenario Study Hall"],
+          "battlefield": ["Mountain", "Mountain", "Mountain", "Mountain", "Mountain"],
+          "graveyard": ["Scenario Lecture"]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/^Cast Invoke Calamity/"
+        },
+        {
+          "player": "P1",
+          "choose": "/^Cast Scenario Lecture/"
+        },
+        {
+          "player": "P1",
+          "choose": "/^Cast Scenario Study Hall/"
+        }
+      ],
+      "expect": [
+        {
+          "life": {
+            "player": "P1",
+            "equals": 43
+          }
+        },
+        {
+          "event": {
+            "type": "draw",
+            "payload": "P1",
+            "count": 3
+          }
+        },
+        {
+          "zone": {
+            "player": "P1",
+            "zone": "exile",
+            "has": ["Scenario Lecture", "Scenario Study Hall", "Invoke Calamity"]
+          }
+        }
+      ]
+    }
+  ]
+}

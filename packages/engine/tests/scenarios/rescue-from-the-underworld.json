@@ -1,0 +1,70 @@
+{
+  "schemaVersion": 1,
+  "card": "Rescue from the Underworld",
+  "supportCards": [
+    {
+      "name": "Scenario Bear",
+      "typeLine": "Creature — Bear",
+      "manaCost": "{1}",
+      "oracleText": "",
+      "power": "2",
+      "toughness": "2"
+    },
+    {
+      "name": "Scenario Colossus",
+      "typeLine": "Creature — Giant",
+      "manaCost": "{6}",
+      "oracleText": "",
+      "power": "6",
+      "toughness": "6"
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "rescue-from-the-underworld-brings-both",
+      "title": "Rescue from the Underworld: two for one",
+      "clauses": [1, 2],
+      "instructions": [
+        "Cast Rescue from the Underworld on Scenario Colossus in your graveyard, sacrificing Scenario Bear.",
+        "Go to your next turn."
+      ],
+      "expectedOutcome": "Both creatures are on the battlefield, and the spell is in exile.",
+      "continue": {
+        "throughPrecombatMains": 4
+      },
+      "end": {
+        "turn": 8
+      },
+      "seats": {
+        "P1": {
+          "hand": ["Rescue from the Underworld"],
+          "battlefield": ["Scenario Bear", "Swamp", "Swamp", "Swamp", "Swamp", "Swamp"],
+          "graveyard": ["Scenario Colossus"]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/^Cast Rescue from the Underworld/",
+          "targets": ["Scenario Colossus"]
+        }
+      ],
+      "expect": [
+        {
+          "zone": {
+            "player": "P1",
+            "zone": "battlefield",
+            "has": ["Scenario Bear", "Scenario Colossus"]
+          }
+        },
+        {
+          "zone": {
+            "player": "P1",
+            "zone": "exile",
+            "has": ["Rescue from the Underworld"]
+          }
+        }
+      ]
+    }
+  ]
+}

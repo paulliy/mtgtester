@@ -2181,17 +2181,16 @@ export function* moveObject(
           };
     // One that may enter as a copy has its counters placed once that is decided, below.
     const mayEnterAsCopy = target.faceDown !== true && def.entersAsCopy !== undefined;
+    const countersForTypes = (types: readonly string[]): Record<string, number> =>
+      Object.fromEntries(
+        Object.entries(target.counterByType ?? {}).flatMap(([type, counter]) =>
+          types.includes(type) ? [[counter, 1]] : [],
+        ),
+      );
     const givenCounters =
-      target.counterByType === undefined
+      target.counterByType === undefined || mayEnterAsCopy
         ? target.withCounters
-        : withMoreCounters(
-            target.withCounters,
-            Object.fromEntries(
-              Object.entries(target.counterByType).flatMap(([type, counter]) =>
-                def.types.includes(type) ? [[counter, 1]] : [],
-              ),
-            ),
-          );
+        : withMoreCounters(target.withCounters, countersForTypes(def.types));
     const entryCounters =
       target.faceDown === true ||
       mayEnterAsCopy ||
@@ -2338,6 +2337,7 @@ export function* moveObject(
         copyConfigs.length === 0 ? null : { def: entryDef, losesAbilities: loseAbilities === true },
         [
           devoured,
+          countersForTypes(types),
           ...copyConfigs.flatMap(
             ({ entersWithCounters, countersOnlyIf, addCounterByType: byType }) => [
               entersWithCounters !== undefined && countersApply(countersOnlyIf)
@@ -2500,7 +2500,10 @@ export function* moveObject(
       ? FACE_DOWN_PERMANENT_NAME
       : obj.zone === 'battlefield' && (obj as EnginePermanent).faceDown === true
         ? (ctx.defs.get(obj.oracleId)?.name ?? obj.name)
-        : obj.name,
+        : // A card exiled face down that goes to a hand is never shown (CR 406.3).
+          target.zone === 'hand' && (obj as EngineCardObject).faceDownVisibleTo !== undefined
+          ? 'Face-down card'
+          : obj.name,
     from,
     to: target.zone,
     owner: obj.ownerId,

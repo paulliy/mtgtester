@@ -1,0 +1,64 @@
+{
+  "schemaVersion": 1,
+  "card": "Stunning Reversal",
+  "supportCards": [
+    {
+      "name": "Scenario Sting",
+      "typeLine": "Instant",
+      "manaCost": "{R}",
+      "oracleText": "Scenario Sting deals 3 damage to any target."
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "stunning-reversal-from-the-brink",
+      "title": "Stunning Reversal: not today",
+      "clauses": [1, 2],
+      "instructions": [
+        "At 2 life, cast Stunning Reversal.",
+        "Deal 3 damage to yourself with Scenario Sting."
+      ],
+      "expectedOutcome": "You draw seven cards and are at 1 life. Stunning Reversal is in exile.",
+      "seats": {
+        "P1": {
+          "life": 2,
+          "hand": ["Stunning Reversal", "Scenario Sting"],
+          "battlefield": ["Swamp", "Swamp", "Swamp", "Swamp", "Mountain"]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/^Cast Scenario Sting/",
+          "targets": ["P1"]
+        },
+        {
+          "player": "P1",
+          "choose": "/^Cast Stunning Reversal/"
+        }
+      ],
+      "expect": [
+        {
+          "life": {
+            "player": "P1",
+            "equals": 1
+          }
+        },
+        {
+          "event": {
+            "type": "draw",
+            "payload": "P1",
+            "count": 7
+          }
+        },
+        {
+          "zone": {
+            "player": "P1",
+            "zone": "exile",
+            "has": ["Stunning Reversal"]
+          }
+        }
+      ]
+    }
+  ]
+}

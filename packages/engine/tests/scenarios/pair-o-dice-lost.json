@@ -1,0 +1,75 @@
+{
+  "schemaVersion": 1,
+  "card": "Pair o' Dice Lost",
+  "supportCards": [
+    {
+      "name": "Scenario Bear",
+      "typeLine": "Creature — Bear",
+      "manaCost": "{1}",
+      "oracleText": "",
+      "power": "2",
+      "toughness": "2"
+    },
+    {
+      "name": "Scenario Brute",
+      "typeLine": "Creature — Ogre",
+      "manaCost": "{2}",
+      "oracleText": "",
+      "power": "4",
+      "toughness": "4"
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "pair-o-dice-lost-pays-out",
+      "title": "Pair o’ Dice Lost: lucky roll",
+      "clauses": [1],
+      "instructions": ["Cast Pair o’ Dice Lost.", "Return Scenario Bear, then stop."],
+      "expectedOutcome": "Scenario Bear is in your hand, and Pair o’ Dice Lost is in exile.",
+      "seats": {
+        "P1": {
+          "hand": ["Pair o' Dice Lost"],
+          "battlefield": ["Forest", "Forest", "Forest", "Forest", "Forest"],
+          "graveyard": ["Scenario Bear", "Scenario Brute"]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/^Cast Pair o' Dice Lost/"
+        },
+        {
+          "player": "P1",
+          "choose": "/^Return Scenario Bear/"
+        },
+        {
+          "player": "P1",
+          "choose": "/^Return no more/"
+        }
+      ],
+      "expect": [
+        {
+          "zone": {
+            "player": "P1",
+            "zone": "hand",
+            "has": ["Scenario Bear"]
+          }
+        },
+        {
+          "zone": {
+            "player": "P1",
+            "zone": "graveyard",
+            "has": ["Scenario Brute"]
+          }
+        },
+        {
+          "zone": {
+            "player": "P1",
+            "zone": "exile",
+            "has": ["Pair o' Dice Lost"]
+          }
+        }
+      ]
+    }
+  ]
+}

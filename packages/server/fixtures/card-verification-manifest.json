@@ -60092,6 +60092,345 @@
         }
       ],
       "gameplayAiScenarioIds": []
+    },
+    "2c438ecb-b127-4450-9395-2d1eea294f30": {
+      "name": "Domineering Will",
+      "oracleSha256": "843b3429d75a8c74ea561003f73e7fcf0e1d239c51ce26e3faefa8e54671f381",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "Target player gains control of up to three target nonattacking creatures until end of turn. Untap those creatures. They block this turn if able.",
+          "implementation": [
+            "engine: another player takes up to three creatures, untapped and made to block"
+          ],
+          "engineTestIds": [
+            "cards/domineering-will.test.ts::domineering-will-hands-over-a-brute",
+            "instant-trades.test.ts::domineering-will — Domineering Will: another player gets them, up to three"
+          ],
+          "viewerScenarioIds": ["domineering-will-hands-over-a-brute"]
+        }
+      ],
+      "gameplayAiScenarioIds": []
+    },
+    "53467cf4-5db2-4b9c-af2b-03b044c558cd": {
+      "name": "This Is How It Ends",
+      "oracleSha256": "8b1ef8f5fa6aef44667183f5f676535ab49f3924dbd70166d03a971a9143d058",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "Target creature's owner shuffles it into their library, then faces a villainous choice — They lose 5 life, or they shuffle another creature they own into their library.",
+          "implementation": ["engine: the owner shuffles it in, then faces a villainous choice"],
+          "engineTestIds": [
+            "cards/this-is-how-it-ends.test.ts::this-is-how-it-ends-costs-five",
+            "instant-trades.test.ts::this-is-how-it-ends — This Is How It Ends: the owner may give up another creature"
+          ],
+          "viewerScenarioIds": ["this-is-how-it-ends-costs-five"]
+        }
+      ],
+      "gameplayAiScenarioIds": []
+    },
+    "1a240953-26e0-429f-9663-dcfe5bc2c1c7": {
+      "name": "Chaos Mutation",
+      "oracleSha256": "8b31aa65cf96aae547cb0fe5331dd64ab059e11c0cbe772e2390976ffb22f2dd",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "Exile any number of target creatures controlled by different players. For each creature exiled this way, its controller reveals cards from the top of their library until they reveal a creature card, puts that card onto the battlefield, then puts the rest on the bottom of their library in a random order.",
+          "implementation": [
+            "engine: exile creatures of different players, each replaced from its library"
+          ],
+          "engineTestIds": [
+            "cards/chaos-mutation.test.ts::chaos-mutation-rerolls-two",
+            "instant-trades.test.ts::chaos-mutation — Chaos Mutation: one creature per player, and a library may run dry"
+          ],
+          "viewerScenarioIds": ["chaos-mutation-rerolls-two"]
+        }
+      ],
+      "gameplayAiScenarioIds": []
+    },
+    "41d16975-d6c0-4343-bea2-4f360ead9a1c": {
+      "name": "Wild Magic Surge",
+      "oracleSha256": "ee153eaa0f1d7d5dd936953af4981b39c8ec48bcf692a37749dfd1cd7897d17c",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "Destroy target permanent an opponent controls. Its controller reveals cards from the top of their library until they reveal a permanent card that shares a card type with that permanent. They put that card onto the battlefield and the rest on the bottom of their library in a random order.",
+          "implementation": ["engine: destroy it, then a permanent card that shares a type enters"],
+          "engineTestIds": [
+            "cards/wild-magic-surge.test.ts::wild-magic-surge-finds-an-artifact",
+            "instant-trades.test.ts::wild-magic-surge — Wild Magic Surge: skips cards that share no type, even instants"
+          ],
+          "viewerScenarioIds": ["wild-magic-surge-finds-an-artifact"]
+        }
+      ],
+      "gameplayAiScenarioIds": []
+    },
+    "640a7d2c-42c4-4ea7-bd5b-72f12a65785e": {
+      "name": "Synthetic Destiny",
+      "oracleSha256": "7c00a7efa7717806ff6af6d1fd32af6d634f8e892a234a1f64e6d0796952372d",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "Exile all creatures you control. At the beginning of the next end step, reveal cards from the top of your library until you reveal that many creature cards, put all creature cards revealed this way onto the battlefield, then shuffle the rest of the revealed cards into your library.",
+          "implementation": [
+            "engine: exile your creatures, and reveal as many at the next end step"
+          ],
+          "engineTestIds": [
+            "cards/synthetic-destiny.test.ts::synthetic-destiny-trades-up",
+            "instant-trades.test.ts::synthetic-destiny — Synthetic Destiny: as many creatures as were exiled, no more"
+          ],
+          "viewerScenarioIds": ["synthetic-destiny-trades-up"]
+        }
+      ],
+      "gameplayAiScenarioIds": []
+    },
+    "3db00947-d568-45d7-82cd-b54b4fcb1312": {
+      "name": "Stunning Reversal",
+      "oracleSha256": "3416581cfdb4ef62d7a18596a7161d3b3de9f04943103eb51cb26f17692df69f",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "The next time you would lose the game this turn, instead draw seven cards and your life total becomes 1.",
+          "implementation": ["engine: the next loss this turn becomes seven cards and 1 life"],
+          "engineTestIds": [
+            "cards/stunning-reversal.test.ts::stunning-reversal-from-the-brink",
+            "instant-trades.test.ts::stunning-reversal — Stunning Reversal: works once, and only this turn"
+          ],
+          "viewerScenarioIds": ["stunning-reversal-from-the-brink"]
+        },
+        {
+          "oracleText": "Exile Stunning Reversal.",
+          "implementation": ["interpreter: exile it as it resolves"],
+          "engineTestIds": ["cards/stunning-reversal.test.ts::stunning-reversal-from-the-brink"],
+          "viewerScenarioIds": ["stunning-reversal-from-the-brink"]
+        }
+      ],
+      "gameplayAiScenarioIds": []
+    },
+    "c915f815-77d7-4e08-b178-82b29a58bb03": {
+      "name": "Fleeting Reflection",
+      "oracleSha256": "87882244bae99da5d2315aff8e7f64f78cffd3207babe7df96b886d03c4d331e",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "Target creature you control gains hexproof until end of turn. Untap that creature. Until end of turn, it becomes a copy of up to one other target creature.",
+          "implementation": ["engine: hexproof, untap, and a copy until end of turn"],
+          "engineTestIds": [
+            "cards/fleeting-reflection.test.ts::fleeting-reflection-mirrors-a-colossus",
+            "instant-trades.test.ts::fleeting-reflection — Fleeting Reflection: no copy is needed, and it ends with the turn"
+          ],
+          "viewerScenarioIds": ["fleeting-reflection-mirrors-a-colossus"]
+        }
+      ],
+      "gameplayAiScenarioIds": []
+    },
+    "6562ab6b-6f18-42fd-9365-f058a71465cc": {
+      "name": "Pair o' Dice Lost",
+      "oracleSha256": "0e0d18c045d19f23d2df4ebc37815f238dda980dd5674cf8484a0a271d87ce7f",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "Roll two six-sided dice. Return any number of cards with total mana value X or less from your graveyard to your hand, where X is the total of those results. Exile Pair o' Dice Lost.",
+          "implementation": ["engine: roll two dice, and return cards worth that much"],
+          "engineTestIds": [
+            "cards/pair-o-dice-lost.test.ts::pair-o-dice-lost-pays-out",
+            "instant-trades.test.ts::pair-o-dice-lost — Pair o’ Dice Lost: a card worth more than the roll stays"
+          ],
+          "viewerScenarioIds": ["pair-o-dice-lost-pays-out"]
+        }
+      ],
+      "gameplayAiScenarioIds": []
+    },
+    "e16cbcbd-b03a-404c-8d1e-0a05848181d9": {
+      "name": "Showstopping Surprise",
+      "oracleSha256": "d6695da9fc699576bc68549284a3f52dd718ac32aa6d4325448cc52abf086be0",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "Choose target creature you control. Turn it face up if it's face down. Then it deals damage equal to its power to each other creature.",
+          "implementation": [
+            "engine: turn it face up, then its power in damage to each other creature"
+          ],
+          "engineTestIds": [
+            "cards/showstopping-surprise.test.ts::showstopping-surprise-clears-the-stage",
+            "instant-trades.test.ts::showstopping-surprise — Showstopping Surprise: turns a face-down creature up first"
+          ],
+          "viewerScenarioIds": ["showstopping-surprise-clears-the-stage"]
+        }
+      ],
+      "gameplayAiScenarioIds": []
+    },
+    "7217ea53-3685-48d6-9df1-58a551f8c979": {
+      "name": "Rescue from the Underworld",
+      "oracleSha256": "5dfd15496012be7d4a8fe535b7f3c8b5fa78f7002f6dcf3c9144145a16c50255",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "As an additional cost to cast this spell, sacrifice a creature.",
+          "implementation": ["interpreter: sacrifice a creature as an additional cost"],
+          "engineTestIds": [
+            "cards/rescue-from-the-underworld.test.ts::rescue-from-the-underworld-brings-both",
+            "instant-trades.test.ts::rescue-from-the-underworld — Rescue from the Underworld: a card that left the graveyard stays gone"
+          ],
+          "viewerScenarioIds": ["rescue-from-the-underworld-brings-both"]
+        },
+        {
+          "oracleText": "Choose target creature card in your graveyard. Return that card and the sacrificed card to the battlefield under your control at the beginning of your next upkeep. Exile Rescue from the Underworld.",
+          "implementation": ["engine: both cards return at your next upkeep"],
+          "engineTestIds": [
+            "cards/rescue-from-the-underworld.test.ts::rescue-from-the-underworld-brings-both",
+            "instant-trades.test.ts::rescue-from-the-underworld — Rescue from the Underworld: a card that left the graveyard stays gone"
+          ],
+          "viewerScenarioIds": ["rescue-from-the-underworld-brings-both"]
+        }
+      ],
+      "gameplayAiScenarioIds": []
+    },
+    "cbf68ddd-596f-4b2d-b93c-3b7976ba4d37": {
+      "name": "Fumble",
+      "oracleSha256": "8996e9872c19133d88e5138167d75584a082b3a341359613de71abea02987ac3",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "Return target creature to its owner's hand. Gain control of all Auras and Equipment that were attached to it, then attach them to another creature.",
+          "implementation": [
+            "engine: return the creature, take what it wore, and put it on another"
+          ],
+          "engineTestIds": [
+            "cards/fumble.test.ts::fumble-steals-the-blade",
+            "instant-trades.test.ts::fumble — Fumble: with no other creature, you still take the Equipment"
+          ],
+          "viewerScenarioIds": ["fumble-steals-the-blade"]
+        }
+      ],
+      "gameplayAiScenarioIds": []
+    },
+    "c5cbd852-c42f-4592-a0bb-a8bffa2dd2f4": {
+      "name": "Hostile Negotiations",
+      "oracleSha256": "036dc83970889a08bc851cbfa5d46b384ccb3ac043d8b06d5c7e5260962c3152",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "Exile the top three cards of your library in a face-down pile, then exile the top three cards of your library in another face-down pile. Look at the cards in each pile, then turn a pile of your choice face up. An opponent chooses one of those piles. Put that pile into your hand and the other into your graveyard. You lose 3 life.",
+          "implementation": ["engine: two face-down piles, one turned up, and an opponent picks"],
+          "engineTestIds": [
+            "cards/hostile-negotiations.test.ts::hostile-negotiations-two-piles",
+            "instant-trades.test.ts::hostile-negotiations — Hostile Negotiations: the opponent may take the face-up pile"
+          ],
+          "viewerScenarioIds": ["hostile-negotiations-two-piles"]
+        }
+      ],
+      "gameplayAiScenarioIds": []
+    },
+    "ef72af33-37fc-48ed-90d8-547c90e1609d": {
+      "name": "Trap the Trespassers",
+      "oracleSha256": "a6e45d72c66c5efb70e53c2d8c783c0aab2eb511d15497a9b50ca57e63905a52",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "Secret council — Each player secretly votes for a creature you don't control, then those votes are revealed. For each creature with one or more votes, put that many stun counters on it, then tap it. (If a permanent with a stun counter would become untapped, remove one from it instead.)",
+          "implementation": ["engine: secret votes become stun counters"],
+          "engineTestIds": [
+            "cards/trap-the-trespassers.test.ts::trap-the-trespassers-counts-the-votes",
+            "instant-trades.test.ts::trap-the-trespassers — Trap the Trespassers: your own creatures can’t be voted for"
+          ],
+          "viewerScenarioIds": ["trap-the-trespassers-counts-the-votes"]
+        }
+      ],
+      "gameplayAiScenarioIds": []
+    },
+    "b20eae3d-d0ff-42c3-a060-d06629506781": {
+      "name": "Inventory Management",
+      "oracleSha256": "a7fe42e4677bf1fd0015c240126c831a2d0d746bb902fad460f1350aa3780edd",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "Split second (As long as this spell is on the stack, players can't cast spells or activate abilities that aren't mana abilities.)",
+          "implementation": ["interpreter: split second"],
+          "engineTestIds": [
+            "cards/inventory-management.test.ts::inventory-management-moves-the-blade"
+          ],
+          "viewerScenarioIds": ["inventory-management-moves-the-blade"]
+        },
+        {
+          "oracleText": "For each Aura and Equipment you control, you may attach it to a creature you control.",
+          "implementation": ["engine: move each Aura and Equipment you like"],
+          "engineTestIds": [
+            "cards/inventory-management.test.ts::inventory-management-moves-the-blade",
+            "instant-trades.test.ts::inventory-management — Inventory Management: each may stay where it is, and nobody can respond"
+          ],
+          "viewerScenarioIds": ["inventory-management-moves-the-blade"]
+        }
+      ],
+      "gameplayAiScenarioIds": []
+    },
+    "5b3f041e-ad4a-47ea-bdc4-1be2353f2e18": {
+      "name": "Invoke Calamity",
+      "oracleSha256": "f94f27b9eda704fdac44b1eafbae93cee2ab8d86c0363ef7b157881a804435aa",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "You may cast up to two instant and/or sorcery spells with total mana value 6 or less from your graveyard and/or hand without paying their mana costs. If those spells would be put into your graveyard, exile them instead. Exile Invoke Calamity.",
+          "implementation": ["engine: two free spells from hand or graveyard, then exile"],
+          "engineTestIds": [
+            "cards/invoke-calamity.test.ts::invoke-calamity-casts-two",
+            "instant-trades.test.ts::invoke-calamity — Invoke Calamity: the two spells share the six mana"
+          ],
+          "viewerScenarioIds": ["invoke-calamity-casts-two"]
+        }
+      ],
+      "gameplayAiScenarioIds": []
+    },
+    "ceaa0e02-2dec-412d-86aa-c1129fd0fb08": {
+      "name": "Aurelia's Fury",
+      "oracleSha256": "7bfc34a02578be1b231072c2aca88e7893e377e6954cab13a83a9bde88cf6b26",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "Aurelia's Fury deals X damage divided as you choose among any number of targets. Tap each creature dealt damage this way. Players dealt damage this way can't cast noncreature spells this turn.",
+          "implementation": ["engine: divided damage that taps creatures and quiets players"],
+          "engineTestIds": [
+            "cards/aurelias-fury.test.ts::aurelias-fury-freezes-the-table",
+            "instant-trades.test.ts::aurelias-fury — Aurelia’s Fury: a player dealt damage can still cast creatures"
+          ],
+          "viewerScenarioIds": ["aurelias-fury-freezes-the-table"]
+        }
+      ],
+      "gameplayAiScenarioIds": []
+    },
+    "71faaee5-70ff-449c-85c8-560eb189a0a7": {
+      "name": "Unexplained Absence",
+      "oracleSha256": "89258b6b32239705600c33024ddc44fe8d929c5bbb1270b9240537d65ef50589",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "For each player, exile up to one target nonland permanent that player controls. For each permanent exiled this way, its controller cloaks the top card of their library. (To cloak a card, put it onto the battlefield face down as a 2/2 creature with ward {2}. Turn it face up any time for its mana cost if it's a creature card.)",
+          "implementation": ["engine: one permanent of each player, and a cloaked card for each"],
+          "engineTestIds": [
+            "cards/unexplained-absence.test.ts::unexplained-absence-two-vanish",
+            "instant-trades.test.ts::unexplained-absence — Unexplained Absence: one permanent per player, and the owner’s controller cloaks"
+          ],
+          "viewerScenarioIds": ["unexplained-absence-two-vanish"]
+        }
+      ],
+      "gameplayAiScenarioIds": []
+    },
+    "bac0fcee-9c1a-46b7-86c8-ffbfcc1e96de": {
+      "name": "Become Anonymous",
+      "oracleSha256": "b6ec70395c32ee0524d3afa8d0d64393671a4b418bbcbaaf2c59578a4aec3c0a",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "Exile target nontoken creature you own and the top two cards of your library in a face-down pile, shuffle that pile, then cloak those cards. They enter tapped. (To cloak a card, put it onto the battlefield face down as a 2/2 creature with ward {2}. Turn it face up any time for its mana cost if it's a creature card.)",
+          "implementation": ["engine: a shuffled pile, cloaked tapped"],
+          "engineTestIds": [
+            "cards/become-anonymous.test.ts::become-anonymous-three-strangers",
+            "instant-trades.test.ts::become-anonymous — Become Anonymous: a token, or a creature another player owns, can’t be hidden"
+          ],
+          "viewerScenarioIds": ["become-anonymous-three-strangers"]
+        }
+      ],
+      "gameplayAiScenarioIds": []
     }
   }
 }

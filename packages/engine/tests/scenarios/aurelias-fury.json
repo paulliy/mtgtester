@@ -1,0 +1,67 @@
+{
+  "schemaVersion": 1,
+  "card": "Aurelia's Fury",
+  "supportCards": [
+    {
+      "name": "Scenario Brute",
+      "typeLine": "Creature — Ogre",
+      "manaCost": "{2}",
+      "oracleText": "",
+      "power": "4",
+      "toughness": "4"
+    },
+    {
+      "name": "Scenario Sip",
+      "typeLine": "Instant",
+      "manaCost": "{1}",
+      "oracleText": "You gain 3 life."
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "aurelias-fury-freezes-the-table",
+      "title": "Aurelia’s Fury: sit this one out",
+      "clauses": [1],
+      "instructions": ["Cast Aurelia’s Fury with X as 2, 1 damage each to P2 and Scenario Brute."],
+      "expectedOutcome": "Scenario Brute is tapped, P2 is at 39 life, and P2 can’t cast noncreature spells this turn.",
+      "seats": {
+        "P1": {
+          "hand": ["Aurelia's Fury"],
+          "battlefield": ["Plains", "Mountain", "Mountain", "Mountain"]
+        },
+        "P2": {
+          "battlefield": ["Scenario Brute"]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/^Cast Aurelia's Fury.*X ?= ?2/"
+        },
+        {
+          "player": "P1",
+          "choose": "/^Target P2/"
+        },
+        {
+          "player": "P1",
+          "choose": "/^Target Scenario Brute/"
+        }
+      ],
+      "expect": [
+        {
+          "life": {
+            "player": "P2",
+            "equals": 39
+          }
+        },
+        {
+          "tapped": {
+            "card": "Scenario Brute",
+            "equals": true,
+            "player": "P2"
+          }
+        }
+      ]
+    }
+  ]
+}

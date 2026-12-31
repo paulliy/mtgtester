@@ -1197,6 +1197,29 @@ function addEffect(
       }
       return null;
     }
+    case 'gainControlTarget': {
+      // An opponent's creature (or planeswalker, …) moves to P1's side of the table.
+      if (e['recipient'] !== undefined || e['ifChanged'] !== undefined)
+        return 'a control change for another player';
+      const target = targetSlot(e['target']);
+      if (target === null) return 'gainControlTarget on a non-target';
+      if ((target.spec as { controller?: string }).controller === 'you')
+        return "control of P1's own permanent";
+      // An untap or a keyword after it would be arranged on a permanent of P1's own.
+      if (ability.effects.length > 1) return 'a control change with another instruction';
+      const name = permanentFor(
+        (target.spec.kind as string) === 'permanent' ? 'creature' : target.spec.kind,
+        true,
+      );
+      if (name === null) return `gainControlTarget on a ${target.spec.kind} slot`;
+      placeTarget(draft, target.slot, name, 2);
+      draft.expect.push(
+        { zone: { player: 'P1', zone: 'battlefield', has: [name] } },
+        { zone: { player: ownerOf(name), zone: 'battlefield', lacks: [name] } },
+      );
+      draft.outcome.push(`P1 gains control of the target ${name}`);
+      return null;
+    }
     case 'graveyardToLibraryEachChosen': {
       // One card waits in P1's graveyard and is the only one chosen ("up to three target cards").
       const target = targetSlot(e['targetSlot']);

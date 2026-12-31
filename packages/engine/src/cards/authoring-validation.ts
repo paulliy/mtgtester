@@ -1953,6 +1953,13 @@ function nestedScope(
   // "That player" in a villainous choice is whoever faces it.
   if (key === 'options' && record['op'] === 'villainousChoice' && owningScope !== undefined)
     return { ...owningScope, eventPlayer: true };
+  // "Then faces a villainous choice": what follows is about the permanent's owner.
+  if (
+    key === 'ownerThen' &&
+    record['op'] === 'shuffleTargetIntoLibrary' &&
+    owningScope !== undefined
+  )
+    return { ...owningScope, eventPlayer: true };
   // "For each flip you lose, ~ deals 3 damage to that player" (Mutalith Vortex Beast).
   if (
     (key === 'onWin' || key === 'onLose') &&

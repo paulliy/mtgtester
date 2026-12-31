@@ -1,0 +1,72 @@
+{
+  "schemaVersion": 1,
+  "card": "Domineering Will",
+  "supportCards": [
+    {
+      "name": "Scenario Bear",
+      "typeLine": "Creature — Bear",
+      "manaCost": "{1}",
+      "oracleText": "",
+      "power": "2",
+      "toughness": "2"
+    },
+    {
+      "name": "Scenario Brute",
+      "typeLine": "Creature — Ogre",
+      "manaCost": "{2}",
+      "oracleText": "",
+      "power": "4",
+      "toughness": "4"
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "domineering-will-hands-over-a-brute",
+      "title": "Domineering Will: under new management",
+      "clauses": [1],
+      "instructions": ["Cast Domineering Will on yourself, choosing P2’s tapped Scenario Brute."],
+      "expectedOutcome": "You control Scenario Brute, untapped, until end of turn.",
+      "seats": {
+        "P1": {
+          "hand": ["Domineering Will"],
+          "battlefield": ["Island", "Island", "Island", "Island"]
+        },
+        "P2": {
+          "battlefield": [
+            {
+              "card": "Scenario Brute",
+              "tapped": true
+            }
+          ]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/^Cast Domineering Will/",
+          "targets": ["P1"]
+        },
+        {
+          "player": "P1",
+          "choose": "/^Target Scenario Brute/"
+        }
+      ],
+      "expect": [
+        {
+          "zone": {
+            "player": "P1",
+            "zone": "battlefield",
+            "has": ["Scenario Brute"]
+          }
+        },
+        {
+          "tapped": {
+            "card": "Scenario Brute",
+            "equals": false,
+            "player": "P1"
+          }
+        }
+      ]
+    }
+  ]
+}

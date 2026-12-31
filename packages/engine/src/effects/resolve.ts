@@ -318,6 +318,7 @@ import {
 } from '../present';
 import { millForCreature, setHandsAside, takeHandsBack, turnRoomDoor } from './table-acts';
 import { phaseOutAnyOf, resolveInstantAct } from './instant-acts';
+import { resolveInstantTrade, stunDamaged, watchDamage } from './instant-trades';
 import {
   castFromGraveyardAsOnlySpell,
   collectEvidence,
@@ -2400,6 +2401,7 @@ function* paySpellAdditionalCostsNow(
 ): GameGen<CostPaymentFacts> {
   let returnedAttacker: AttackedDefender | undefined;
   let sacrificed: SacrificedFacts | undefined;
+  let sacrificedCardId: string | undefined;
   function* pickCost<T extends EngineCardObject | EnginePermanent>(
     spec: ChooseCardSpec<T>,
   ): GameGen<T | null> {
@@ -2665,7 +2667,10 @@ function* paySpellAdditionalCostsNow(
           const permanent = chosen as EnginePermanent;
           // Its last known power and toughness, for "the sacrificed creature's power" (CR 608.2h).
           // The spell's own cost comes before an added casualty cost, so the first one stands.
-          if (count === 1) sacrificed ??= sacrificedFactsOf(ctx, permanent);
+          if (count === 1) {
+            sacrificed ??= sacrificedFactsOf(ctx, permanent);
+            sacrificedCardId ??= permanent.cardId;
+          }
           emit(ctx, 'sacrifice', { name: permanent.name, cardId: permanent.cardId }, player.id);
           yield* moveObject(ctx, permanent, { zone: 'graveyard', reason: 'sacrifice' });
         }
@@ -2691,6 +2696,7 @@ function* paySpellAdditionalCostsNow(
   }
   return {
     ...sacrificedFacts(sacrificed),
+    ...(sacrificedCardId === undefined ? {} : { sacrificedCardId }),
     ...(returnedAttacker === undefined ? {} : { returnedAttacker }),
   };
 }
@@ -4942,6 +4948,30 @@ function* executeAbilityEffects(
             legalChosenPermanents(slot).flatMap((one) => findPermanent(ctx, one.id) ?? []),
         });
         break;
+      case 'swapForRevealed':
+      case 'exileEachRevealLater':
+      case 'replaceNextGameLoss':
+      case 'rollToReturnCards':
+      case 'turnTargetFaceUp':
+      case 'returnWithCostCardAtUpkeep':
+      case 'bounceKeepingAttachments':
+      case 'twoFaceDownPiles':
+      case 'secretVoteToStun':
+      case 'mayAttachEach':
+      case 'castSeveralFree':
+      case 'exileEachChosenCloakTops':
+      case 'cloakTargetAmongTops':
+      case 'eventPlayerShufflesOwnCreature':
+        yield* resolveInstantTrade(ctx, source, controller, effect, {
+          target: ref,
+          chosen: (slot) =>
+            legalChosenPermanents(slot).flatMap((one) => findPermanent(ctx, one.id) ?? []),
+          matching: (selector) => affectedBy(ctx, source, selector),
+          destroy: (permanents) => destroySimultaneously(ctx, source, permanents, false),
+          eventPlayer: () => ref('eventPlayer') as unknown as PlayerId | null,
+          costCardId: scope.sacrificedCardId,
+        });
+        break;
       case 'damageEachChosenThen': {
         const amount = amountOf(effect.amount);
         const earlier = ctx.damagedThisWay;
@@ -5446,17 +5476,24 @@ function* executeAbilityEffects(
         const taken = legalChosenPermanents(effect.targetSlot);
         const duration = resolveControlChangeDuration(ctx, source, effect.duration);
         if (duration === null) break;
+        const taker =
+          effect.newController === undefined
+            ? source.controllerId
+            : (ref(effect.newController) as unknown as PlayerId | null);
+        if (taker === null) break;
         for (const permanent of taken) {
-          const change = permanent.controllerId !== source.controllerId;
-          changeController(ctx, permanent, source.controllerId, duration);
+          const change = permanent.controllerId !== taker;
+          changeController(ctx, permanent, taker, duration);
           if (change)
             emit(ctx, 'gainControl', {
               source: source.name,
               target: permanent.name,
-              newController: source.controllerId,
+              newController: taker,
             });
         }
         if (effect.untap === true) for (const permanent of taken) untapPermanent(ctx, permanent);
+        if (effect.mustBlock === true)
+          for (const permanent of taken) permanent.mustBlockThisTurn = true;
         if (effect.grantHaste === true)
           for (const permanent of taken)
             ctx.state.effects.push({
@@ -5912,6 +5949,7 @@ function* executeAbilityEffects(
         // `divisionAmounts`; a target that left before resolution is simply skipped, same as
         // any other target (CR 608.2b) rather than redistributing its share.
         const spec = ability.targets[effect.targetSlot];
+        const watch = effect.stunsDamaged === true ? watchDamage(ctx) : undefined;
         for (const id of countTargets?.[effect.targetSlot] ?? []) {
           const amount = divisionAmounts?.[id] ?? 0;
           if (amount <= 0) continue;
@@ -5919,8 +5957,10 @@ function* executeAbilityEffects(
             continue;
           }
           const currentId = movedReferent(id);
-          if (currentId !== null) yield* dealDamageToObject(ctx, source, currentId, amount);
+          if (currentId === null) continue;
+          yield* dealDamageToObject(ctx, source, currentId, amount);
         }
+        if (watch !== undefined) stunDamaged(ctx, watch());
         break;
       }
       case 'targetIntoOwnersLibrary': {
@@ -6958,9 +6998,14 @@ function* executeAbilityEffects(
         break;
       case 'returnExiledCards': {
         // A card that left exile meanwhile is a new object and stays where it is (CR 400.7).
-        const cards = ctx.state.exile.filter((card) => effect.objectIds.includes(card.id));
+        const cards = (
+          effect.fromGraveyard === true
+            ? ctx.state.players.flatMap((player) => player.graveyard)
+            : ctx.state.exile
+        ).filter((card) => effect.objectIds.includes(card.id));
         const returned = yield* moveObjects(ctx, cards, {
           zone: 'battlefield',
+          ...(effect.fromGraveyard === true ? { controllerId: controller.id } : {}),
           ...(effect.tapped === true ? { entersTapped: true } : {}),
           ...(effect.withCounter === undefined
             ? {}
@@ -8335,7 +8380,7 @@ function* executeAbilityEffects(
         // CR 701.12c, 119.7, 119.8: no exchange if either couldn't gain or lose their part of it.
         if (
           difference === 0 ||
-          playerLifeLocked(ctx, low.id) ||
+          playerLifeGainLocked(ctx, low.id) ||
           playerLifeLocked(ctx, high.id) ||
           lifeGainProhibited(ctx, low.id)
         )
@@ -8361,8 +8406,9 @@ function* executeAbilityEffects(
         // CR 701.12a, 119.7-8: no exchange if the player couldn't gain or lose their part of it.
         if (
           difference !== 0 &&
-          (playerLifeLocked(ctx, player.id) ||
-            (difference > 0 && lifeGainProhibited(ctx, player.id)))
+          (difference > 0
+            ? playerLifeGainLocked(ctx, player.id) || lifeGainProhibited(ctx, player.id)
+            : playerLifeLocked(ctx, player.id))
         )
           break;
         ctx.state.effects.push({
@@ -14749,6 +14795,8 @@ function* executeAbilityEffects(
         if (effect.ownerDraws !== undefined) yield* drawCards(ctx, owner, effect.ownerDraws);
         if (effect.ownerDiscovers === true)
           yield* discover(ctx, { ...source, controllerId: owner.id }, owner.id, manaValue);
+        if (effect.ownerThen !== undefined)
+          yield* runWith(effect.ownerThen, { eventPlayerId: owner.id });
         break;
       }
       case 'eventPlayerMayDraw': {
@@ -20708,6 +20756,7 @@ function thisCopyAbility(
 /** End all until-end-of-turn effects (cleanup, CR 514.2). */
 export function endUntilEotEffects(ctx: GameContext): void {
   delete ctx.state.playerHexproofTurn;
+  delete ctx.state.gameLossReplacements;
   delete ctx.state.hexproofFromColors;
   delete ctx.state.flashPermissionTurn;
   delete ctx.state.spellsProhibitedTurn;
@@ -21194,6 +21243,7 @@ export interface CostPaymentFacts {
   sacrificedToughness?: number;
   sacrificedManaValue?: number;
   sacrificedLegendary?: number;
+  sacrificedCardId?: string;
   sacrificedCardTypes?: number;
   /** How much of the mana came from Treasures (Forsworn Paladin). */
   treasureManaSpent?: number;

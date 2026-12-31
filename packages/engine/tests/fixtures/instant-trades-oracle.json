@@ -1,0 +1,579 @@
+{
+  "schemaVersion": 1,
+  "source": "packages/server/fixtures/edhrec-pinned-oracle.json",
+  "pinnedAt": "2026-12-31",
+  "cards": [
+    {
+      "sha256": "7bfc34a02578be1b231072c2aca88e7893e377e6954cab13a83a9bde88cf6b26",
+      "card": {
+        "oracleId": "ceaa0e02-2dec-412d-86aa-c1129fd0fb08",
+        "scryfallId": "1a3465b6-ee7f-4553-bbf1-85fae9734b67",
+        "name": "Aurelia's Fury",
+        "manaCost": "{X}{R}{W}",
+        "cmc": 2,
+        "colors": [
+          "R",
+          "W"
+        ],
+        "colorIdentity": [
+          "R",
+          "W"
+        ],
+        "typeLine": "Instant",
+        "supertypes": [],
+        "types": [
+          "Instant"
+        ],
+        "subtypes": [],
+        "oracleText": "Aurelia's Fury deals X damage divided as you choose among any number of targets. Tap each creature dealt damage this way. Players dealt damage this way can't cast noncreature spells this turn.",
+        "power": null,
+        "toughness": null,
+        "loyalty": null,
+        "defense": null,
+        "keywords": [],
+        "layout": "normal",
+        "commanderLegality": "legal",
+        "isBasicLand": false
+      }
+    },
+    {
+      "sha256": "b6ec70395c32ee0524d3afa8d0d64393671a4b418bbcbaaf2c59578a4aec3c0a",
+      "card": {
+        "oracleId": "bac0fcee-9c1a-46b7-86c8-ffbfcc1e96de",
+        "scryfallId": "f321777f-399b-4f80-9baf-da6a0aaa325a",
+        "name": "Become Anonymous",
+        "manaCost": "{2}{U}{U}",
+        "cmc": 4,
+        "colors": [
+          "U"
+        ],
+        "colorIdentity": [
+          "U"
+        ],
+        "typeLine": "Instant",
+        "supertypes": [],
+        "types": [
+          "Instant"
+        ],
+        "subtypes": [],
+        "oracleText": "Exile target nontoken creature you own and the top two cards of your library in a face-down pile, shuffle that pile, then cloak those cards. They enter tapped. (To cloak a card, put it onto the battlefield face down as a 2/2 creature with ward {2}. Turn it face up any time for its mana cost if it's a creature card.)",
+        "power": null,
+        "toughness": null,
+        "loyalty": null,
+        "defense": null,
+        "keywords": [
+          "Cloak"
+        ],
+        "layout": "normal",
+        "commanderLegality": "legal",
+        "isBasicLand": false
+      }
+    },
+    {
+      "sha256": "8b31aa65cf96aae547cb0fe5331dd64ab059e11c0cbe772e2390976ffb22f2dd",
+      "card": {
+        "oracleId": "1a240953-26e0-429f-9663-dcfe5bc2c1c7",
+        "scryfallId": "ccaa5e8d-7113-4b9a-af63-ea61b93a8e5e",
+        "name": "Chaos Mutation",
+        "manaCost": "{3}{U}{R}",
+        "cmc": 5,
+        "colors": [
+          "R",
+          "U"
+        ],
+        "colorIdentity": [
+          "R",
+          "U"
+        ],
+        "typeLine": "Instant",
+        "supertypes": [],
+        "types": [
+          "Instant"
+        ],
+        "subtypes": [],
+        "oracleText": "Exile any number of target creatures controlled by different players. For each creature exiled this way, its controller reveals cards from the top of their library until they reveal a creature card, puts that card onto the battlefield, then puts the rest on the bottom of their library in a random order.",
+        "power": null,
+        "toughness": null,
+        "loyalty": null,
+        "defense": null,
+        "keywords": [],
+        "layout": "normal",
+        "commanderLegality": "legal",
+        "isBasicLand": false
+      }
+    },
+    {
+      "sha256": "843b3429d75a8c74ea561003f73e7fcf0e1d239c51ce26e3faefa8e54671f381",
+      "card": {
+        "oracleId": "2c438ecb-b127-4450-9395-2d1eea294f30",
+        "scryfallId": "e8c3836d-a08b-424c-aefe-e1585161edf7",
+        "name": "Domineering Will",
+        "manaCost": "{3}{U}",
+        "cmc": 4,
+        "colors": [
+          "U"
+        ],
+        "colorIdentity": [
+          "U"
+        ],
+        "typeLine": "Instant",
+        "supertypes": [],
+        "types": [
+          "Instant"
+        ],
+        "subtypes": [],
+        "oracleText": "Target player gains control of up to three target nonattacking creatures until end of turn. Untap those creatures. They block this turn if able.",
+        "power": null,
+        "toughness": null,
+        "loyalty": null,
+        "defense": null,
+        "keywords": [],
+        "layout": "normal",
+        "commanderLegality": "legal",
+        "isBasicLand": false
+      }
+    },
+    {
+      "sha256": "87882244bae99da5d2315aff8e7f64f78cffd3207babe7df96b886d03c4d331e",
+      "card": {
+        "oracleId": "c915f815-77d7-4e08-b178-82b29a58bb03",
+        "scryfallId": "8f8c931e-219f-4032-b55b-b5975fbea1e7",
+        "name": "Fleeting Reflection",
+        "manaCost": "{1}{U}",
+        "cmc": 2,
+        "colors": [
+          "U"
+        ],
+        "colorIdentity": [
+          "U"
+        ],
+        "typeLine": "Instant",
+        "supertypes": [],
+        "types": [
+          "Instant"
+        ],
+        "subtypes": [],
+        "oracleText": "Target creature you control gains hexproof until end of turn. Untap that creature. Until end of turn, it becomes a copy of up to one other target creature.",
+        "power": null,
+        "toughness": null,
+        "loyalty": null,
+        "defense": null,
+        "keywords": [],
+        "layout": "normal",
+        "commanderLegality": "legal",
+        "isBasicLand": false
+      }
+    },
+    {
+      "sha256": "8996e9872c19133d88e5138167d75584a082b3a341359613de71abea02987ac3",
+      "card": {
+        "oracleId": "cbf68ddd-596f-4b2d-b93c-3b7976ba4d37",
+        "scryfallId": "64019dd4-b00b-4521-a869-e302f23167da",
+        "name": "Fumble",
+        "manaCost": "{1}{U}",
+        "cmc": 2,
+        "colors": [
+          "U"
+        ],
+        "colorIdentity": [
+          "U"
+        ],
+        "typeLine": "Instant",
+        "supertypes": [],
+        "types": [
+          "Instant"
+        ],
+        "subtypes": [],
+        "oracleText": "Return target creature to its owner's hand. Gain control of all Auras and Equipment that were attached to it, then attach them to another creature.",
+        "power": null,
+        "toughness": null,
+        "loyalty": null,
+        "defense": null,
+        "keywords": [],
+        "layout": "normal",
+        "commanderLegality": "legal",
+        "isBasicLand": false
+      }
+    },
+    {
+      "sha256": "036dc83970889a08bc851cbfa5d46b384ccb3ac043d8b06d5c7e5260962c3152",
+      "card": {
+        "oracleId": "c5cbd852-c42f-4592-a0bb-a8bffa2dd2f4",
+        "scryfallId": "f827a9a0-7b72-49e2-85fa-adcce1e8fdda",
+        "name": "Hostile Negotiations",
+        "manaCost": "{3}{B}",
+        "cmc": 4,
+        "colors": [
+          "B"
+        ],
+        "colorIdentity": [
+          "B"
+        ],
+        "typeLine": "Instant",
+        "supertypes": [],
+        "types": [
+          "Instant"
+        ],
+        "subtypes": [],
+        "oracleText": "Exile the top three cards of your library in a face-down pile, then exile the top three cards of your library in another face-down pile. Look at the cards in each pile, then turn a pile of your choice face up. An opponent chooses one of those piles. Put that pile into your hand and the other into your graveyard. You lose 3 life.",
+        "power": null,
+        "toughness": null,
+        "loyalty": null,
+        "defense": null,
+        "keywords": [],
+        "layout": "normal",
+        "commanderLegality": "legal",
+        "isBasicLand": false
+      }
+    },
+    {
+      "sha256": "a7fe42e4677bf1fd0015c240126c831a2d0d746bb902fad460f1350aa3780edd",
+      "card": {
+        "oracleId": "b20eae3d-d0ff-42c3-a060-d06629506781",
+        "scryfallId": "7a1acb59-a679-4c6d-8458-8fe5556b9d4d",
+        "name": "Inventory Management",
+        "manaCost": "{R}{W}",
+        "cmc": 2,
+        "colors": [
+          "R",
+          "W"
+        ],
+        "colorIdentity": [
+          "R",
+          "W"
+        ],
+        "typeLine": "Instant",
+        "supertypes": [],
+        "types": [
+          "Instant"
+        ],
+        "subtypes": [],
+        "oracleText": "Split second (As long as this spell is on the stack, players can't cast spells or activate abilities that aren't mana abilities.)\nFor each Aura and Equipment you control, you may attach it to a creature you control.",
+        "power": null,
+        "toughness": null,
+        "loyalty": null,
+        "defense": null,
+        "keywords": [
+          "Split second"
+        ],
+        "layout": "normal",
+        "commanderLegality": "legal",
+        "isBasicLand": false
+      }
+    },
+    {
+      "sha256": "f94f27b9eda704fdac44b1eafbae93cee2ab8d86c0363ef7b157881a804435aa",
+      "card": {
+        "oracleId": "5b3f041e-ad4a-47ea-bdc4-1be2353f2e18",
+        "scryfallId": "fe666c86-6734-4c47-9244-bcd26b54068d",
+        "name": "Invoke Calamity",
+        "manaCost": "{1}{R}{R}{R}{R}",
+        "cmc": 5,
+        "colors": [
+          "R"
+        ],
+        "colorIdentity": [
+          "R"
+        ],
+        "typeLine": "Instant",
+        "supertypes": [],
+        "types": [
+          "Instant"
+        ],
+        "subtypes": [],
+        "oracleText": "You may cast up to two instant and/or sorcery spells with total mana value 6 or less from your graveyard and/or hand without paying their mana costs. If those spells would be put into your graveyard, exile them instead. Exile Invoke Calamity.",
+        "power": null,
+        "toughness": null,
+        "loyalty": null,
+        "defense": null,
+        "keywords": [],
+        "layout": "normal",
+        "commanderLegality": "legal",
+        "isBasicLand": false
+      }
+    },
+    {
+      "sha256": "0e0d18c045d19f23d2df4ebc37815f238dda980dd5674cf8484a0a271d87ce7f",
+      "card": {
+        "oracleId": "6562ab6b-6f18-42fd-9365-f058a71465cc",
+        "scryfallId": "567665f3-4227-4f3c-bfbe-4e9576f32b50",
+        "name": "Pair o' Dice Lost",
+        "manaCost": "{3}{G}{G}",
+        "cmc": 5,
+        "colors": [
+          "G"
+        ],
+        "colorIdentity": [
+          "G"
+        ],
+        "typeLine": "Instant",
+        "supertypes": [],
+        "types": [
+          "Instant"
+        ],
+        "subtypes": [],
+        "oracleText": "Roll two six-sided dice. Return any number of cards with total mana value X or less from your graveyard to your hand, where X is the total of those results. Exile Pair o' Dice Lost.",
+        "power": null,
+        "toughness": null,
+        "loyalty": null,
+        "defense": null,
+        "keywords": [],
+        "layout": "normal",
+        "commanderLegality": "legal",
+        "isBasicLand": false
+      }
+    },
+    {
+      "sha256": "5dfd15496012be7d4a8fe535b7f3c8b5fa78f7002f6dcf3c9144145a16c50255",
+      "card": {
+        "oracleId": "7217ea53-3685-48d6-9df1-58a551f8c979",
+        "scryfallId": "2e46aa9c-7a29-4eb4-bc44-a201c22824d2",
+        "name": "Rescue from the Underworld",
+        "manaCost": "{4}{B}",
+        "cmc": 5,
+        "colors": [
+          "B"
+        ],
+        "colorIdentity": [
+          "B"
+        ],
+        "typeLine": "Instant",
+        "supertypes": [],
+        "types": [
+          "Instant"
+        ],
+        "subtypes": [],
+        "oracleText": "As an additional cost to cast this spell, sacrifice a creature.\nChoose target creature card in your graveyard. Return that card and the sacrificed card to the battlefield under your control at the beginning of your next upkeep. Exile Rescue from the Underworld.",
+        "power": null,
+        "toughness": null,
+        "loyalty": null,
+        "defense": null,
+        "keywords": [],
+        "layout": "normal",
+        "commanderLegality": "legal",
+        "isBasicLand": false
+      }
+    },
+    {
+      "sha256": "d6695da9fc699576bc68549284a3f52dd718ac32aa6d4325448cc52abf086be0",
+      "card": {
+        "oracleId": "e16cbcbd-b03a-404c-8d1e-0a05848181d9",
+        "scryfallId": "1ffdad45-0111-4c6a-bfb0-25aeee7aea1d",
+        "name": "Showstopping Surprise",
+        "manaCost": "{3}{R}{R}",
+        "cmc": 5,
+        "colors": [
+          "R"
+        ],
+        "colorIdentity": [
+          "R"
+        ],
+        "typeLine": "Instant",
+        "supertypes": [],
+        "types": [
+          "Instant"
+        ],
+        "subtypes": [],
+        "oracleText": "Choose target creature you control. Turn it face up if it's face down. Then it deals damage equal to its power to each other creature.",
+        "power": null,
+        "toughness": null,
+        "loyalty": null,
+        "defense": null,
+        "keywords": [],
+        "layout": "normal",
+        "commanderLegality": "legal",
+        "isBasicLand": false
+      }
+    },
+    {
+      "sha256": "3416581cfdb4ef62d7a18596a7161d3b3de9f04943103eb51cb26f17692df69f",
+      "card": {
+        "oracleId": "3db00947-d568-45d7-82cd-b54b4fcb1312",
+        "scryfallId": "6714197d-7420-43a1-8b08-4e1fd6355b54",
+        "name": "Stunning Reversal",
+        "manaCost": "{3}{B}",
+        "cmc": 4,
+        "colors": [
+          "B"
+        ],
+        "colorIdentity": [
+          "B"
+        ],
+        "typeLine": "Instant",
+        "supertypes": [],
+        "types": [
+          "Instant"
+        ],
+        "subtypes": [],
+        "oracleText": "The next time you would lose the game this turn, instead draw seven cards and your life total becomes 1.\nExile Stunning Reversal.",
+        "power": null,
+        "toughness": null,
+        "loyalty": null,
+        "defense": null,
+        "keywords": [],
+        "layout": "normal",
+        "commanderLegality": "legal",
+        "isBasicLand": false
+      }
+    },
+    {
+      "sha256": "7c00a7efa7717806ff6af6d1fd32af6d634f8e892a234a1f64e6d0796952372d",
+      "card": {
+        "oracleId": "640a7d2c-42c4-4ea7-bd5b-72f12a65785e",
+        "scryfallId": "78ab1d69-da01-424b-9d09-ef985aef4cbd",
+        "name": "Synthetic Destiny",
+        "manaCost": "{4}{U}{U}",
+        "cmc": 6,
+        "colors": [
+          "U"
+        ],
+        "colorIdentity": [
+          "U"
+        ],
+        "typeLine": "Instant",
+        "supertypes": [],
+        "types": [
+          "Instant"
+        ],
+        "subtypes": [],
+        "oracleText": "Exile all creatures you control. At the beginning of the next end step, reveal cards from the top of your library until you reveal that many creature cards, put all creature cards revealed this way onto the battlefield, then shuffle the rest of the revealed cards into your library.",
+        "power": null,
+        "toughness": null,
+        "loyalty": null,
+        "defense": null,
+        "keywords": [],
+        "layout": "normal",
+        "commanderLegality": "legal",
+        "isBasicLand": false
+      }
+    },
+    {
+      "sha256": "8b1ef8f5fa6aef44667183f5f676535ab49f3924dbd70166d03a971a9143d058",
+      "card": {
+        "oracleId": "53467cf4-5db2-4b9c-af2b-03b044c558cd",
+        "scryfallId": "250f6265-c0c8-4f51-bea8-408caf0a58d8",
+        "name": "This Is How It Ends",
+        "manaCost": "{3}{B}",
+        "cmc": 4,
+        "colors": [
+          "B"
+        ],
+        "colorIdentity": [
+          "B"
+        ],
+        "typeLine": "Instant",
+        "supertypes": [],
+        "types": [
+          "Instant"
+        ],
+        "subtypes": [],
+        "oracleText": "Target creature's owner shuffles it into their library, then faces a villainous choice — They lose 5 life, or they shuffle another creature they own into their library.",
+        "power": null,
+        "toughness": null,
+        "loyalty": null,
+        "defense": null,
+        "keywords": [],
+        "layout": "normal",
+        "commanderLegality": "legal",
+        "isBasicLand": false
+      }
+    },
+    {
+      "sha256": "a6e45d72c66c5efb70e53c2d8c783c0aab2eb511d15497a9b50ca57e63905a52",
+      "card": {
+        "oracleId": "ef72af33-37fc-48ed-90d8-547c90e1609d",
+        "scryfallId": "a077a046-300b-41d2-b891-c57ebe983ba2",
+        "name": "Trap the Trespassers",
+        "manaCost": "{2}{U}",
+        "cmc": 3,
+        "colors": [
+          "U"
+        ],
+        "colorIdentity": [
+          "U"
+        ],
+        "typeLine": "Instant",
+        "supertypes": [],
+        "types": [
+          "Instant"
+        ],
+        "subtypes": [],
+        "oracleText": "Secret council — Each player secretly votes for a creature you don't control, then those votes are revealed. For each creature with one or more votes, put that many stun counters on it, then tap it. (If a permanent with a stun counter would become untapped, remove one from it instead.)",
+        "power": null,
+        "toughness": null,
+        "loyalty": null,
+        "defense": null,
+        "keywords": [
+          "Secret council"
+        ],
+        "layout": "normal",
+        "commanderLegality": "legal",
+        "isBasicLand": false
+      }
+    },
+    {
+      "sha256": "89258b6b32239705600c33024ddc44fe8d929c5bbb1270b9240537d65ef50589",
+      "card": {
+        "oracleId": "71faaee5-70ff-449c-85c8-560eb189a0a7",
+        "scryfallId": "78f526d3-1e1f-4430-9824-ad377fd0d312",
+        "name": "Unexplained Absence",
+        "manaCost": "{3}{W}",
+        "cmc": 4,
+        "colors": [
+          "W"
+        ],
+        "colorIdentity": [
+          "W"
+        ],
+        "typeLine": "Instant",
+        "supertypes": [],
+        "types": [
+          "Instant"
+        ],
+        "subtypes": [],
+        "oracleText": "For each player, exile up to one target nonland permanent that player controls. For each permanent exiled this way, its controller cloaks the top card of their library. (To cloak a card, put it onto the battlefield face down as a 2/2 creature with ward {2}. Turn it face up any time for its mana cost if it's a creature card.)",
+        "power": null,
+        "toughness": null,
+        "loyalty": null,
+        "defense": null,
+        "keywords": [
+          "Cloak"
+        ],
+        "layout": "normal",
+        "commanderLegality": "legal",
+        "isBasicLand": false
+      }
+    },
+    {
+      "sha256": "ee153eaa0f1d7d5dd936953af4981b39c8ec48bcf692a37749dfd1cd7897d17c",
+      "card": {
+        "oracleId": "41d16975-d6c0-4343-bea2-4f360ead9a1c",
+        "scryfallId": "c4c89d88-9d40-46b6-bee0-6bc2e2ca8ba1",
+        "name": "Wild Magic Surge",
+        "manaCost": "{R}{R}",
+        "cmc": 2,
+        "colors": [
+          "R"
+        ],
+        "colorIdentity": [
+          "R"
+        ],
+        "typeLine": "Instant",
+        "supertypes": [],
+        "types": [
+          "Instant"
+        ],
+        "subtypes": [],
+        "oracleText": "Destroy target permanent an opponent controls. Its controller reveals cards from the top of their library until they reveal a permanent card that shares a card type with that permanent. They put that card onto the battlefield and the rest on the bottom of their library in a random order.",
+        "power": null,
+        "toughness": null,
+        "loyalty": null,
+        "defense": null,
+        "keywords": [],
+        "layout": "normal",
+        "commanderLegality": "legal",
+        "isBasicLand": false
+      }
+    }
+  ]
+}

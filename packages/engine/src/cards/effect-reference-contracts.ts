@@ -23,6 +23,7 @@ type ReferenceField =
   | 'targetSlot'
   | 'bSlot'
   | 'secondSlot'
+  | 'newController'
   | 'cardsSlot'
   | 'playerSlot'
   | 'controlledBy'
@@ -162,6 +163,20 @@ export const EFFECT_REFERENCE_CONTRACTS = {
   phaseOutAnyOfChosen: { targetSlot: many(permanent) },
   damageEachChosenThen: { targetSlot: many(permanent) },
   searchDifferentNamesAtRandom: {},
+  swapForRevealed: { target: optionalRef(permanent), targetSlot: optionalRef(many(permanent)) },
+  exileEachRevealLater: {},
+  replaceNextGameLoss: {},
+  rollToReturnCards: {},
+  turnTargetFaceUp: { target: permanent },
+  returnWithCostCardAtUpkeep: { target: graveyard },
+  bounceKeepingAttachments: { target: permanent },
+  twoFaceDownPiles: {},
+  secretVoteToStun: {},
+  mayAttachEach: {},
+  castSeveralFree: {},
+  exileEachChosenCloakTops: { targetSlot: many(permanent) },
+  cloakTargetAmongTops: { target: permanent },
+  eventPlayerShufflesOwnCreature: {},
   shieldEachThisTurn: {},
   convokersConnive: {},
   grantKeywordToBlockedBy: { target: permanent },
@@ -630,7 +645,7 @@ export const EFFECT_REFERENCE_CONTRACTS = {
   conniveEachChosen: { targetSlot: many(permanent) },
   tapEachChosen: { targetSlot: many(permanent) },
   untapEachChosen: { targetSlot: many(permanent) },
-  gainControlEachChosen: { targetSlot: many(permanent) },
+  gainControlEachChosen: { targetSlot: many(permanent), newController: optionalRef(player) },
   blinkEachChosen: { targetSlot: many(permanent) },
   regainControlOfOwnCreatures: {},
   exileTargetGraveyardAndBuffIfCreature: { targetSlot: graveyard },
@@ -822,6 +837,7 @@ const REFERENCE_FIELDS: ReadonlySet<string> = new Set<ReferenceField>([
   'targetSlot',
   'bSlot',
   'secondSlot',
+  'newController',
   'cardsSlot',
   'playerSlot',
   'controlledBy',

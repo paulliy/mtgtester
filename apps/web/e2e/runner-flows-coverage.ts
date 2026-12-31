@@ -18453,5 +18453,132 @@ export function coverageFlows(h: Helpers): Record<string, Flow> {
       await cardChoice(page, 'Scenario Brute', 'Find').click();
       await passStackUntil(page, hand(page, 'Scenario Bear'));
     },
+    'domineering-will-hands-over-a-brute': async (page) => {
+      await startCast(page, 'Domineering Will');
+      await page.locator('.human-zone > header, .human-zone .seat-header').first().click();
+      await chooseUpTo(page, ['Scenario Brute'], false);
+      await passStackUntil(page, permanent(page, 'P1', 'Scenario Brute').first());
+    },
+    'this-is-how-it-ends-costs-five': async (page) => {
+      await castTargeting(page, 'This Is How It Ends', ['P2', 'Scenario Brute']);
+      await passStackUntil(page, life(page, 'P2').filter({ hasText: '35' }));
+      await expect(permanent(page, 'P2', 'Scenario Brute')).toHaveCount(0);
+    },
+    'chaos-mutation-rerolls-two': async (page) => {
+      await startCast(page, 'Chaos Mutation');
+      await chooseUpTo(page, ['Scenario Bear', 'Scenario Colossus'], false);
+      await passStackUntil(page, permanent(page, 'P1', 'Scenario Brute').first());
+      await passStackUntil(page, permanent(page, 'P2', 'Scenario Cub').first());
+    },
+    'wild-magic-surge-finds-an-artifact': async (page) => {
+      await castTargeting(page, 'Wild Magic Surge', ['P2', 'Scenario Toy']);
+      await passStackUntil(page, permanent(page, 'P2', 'Scenario Font').first());
+      await passStackUntil(page, inZone(page, 'P2', 'Graveyard', 'Scenario Toy'));
+    },
+    'synthetic-destiny-trades-up': async (page) => {
+      await castOnly(page, 'Synthetic Destiny');
+      await passStackUntil(page, inZone(page, 'P1', 'Exile', 'Scenario Bear'));
+      await passUntil(page, permanent(page, 'P1', 'Scenario Colossus'));
+      await passStackUntil(page, permanent(page, 'P1', 'Scenario Brute').first());
+    },
+    'stunning-reversal-from-the-brink': async (page) => {
+      await castOnly(page, 'Stunning Reversal');
+      await passStackUntil(page, inZone(page, 'P1', 'Exile', 'Stunning Reversal'));
+      await startCast(page, 'Scenario Sting');
+      await page.locator('.human-zone > header, .human-zone .seat-header').first().click();
+      if (await visibleSoon(confirmButton(page))) await confirmButton(page).click();
+      await passStackUntil(page, life(page, 'P1').filter({ hasText: '1' }));
+    },
+    'fleeting-reflection-mirrors-a-colossus': async (page) => {
+      await startCast(page, 'Fleeting Reflection');
+      await permanent(page, 'P1', 'Scenario Bear').first().click();
+      await chooseUpTo(page, ['Scenario Colossus'], false);
+      await passStackUntil(page, permanent(page, 'P1', 'Scenario Colossus').first());
+      await expect(keyword(page, 'P1', 'Scenario Colossus', 'hexproof')).toHaveCount(1);
+    },
+    'pair-o-dice-lost-pays-out': async (page) => {
+      await castOnly(page, "Pair o' Dice Lost");
+      await passStackUntil(page, cardChoice(page, 'Scenario Bear', 'Return'));
+      await cardChoice(page, 'Scenario Bear', 'Return').click();
+      await passStackUntil(page, page.getByRole('button', { name: /^Done/ }).first());
+      await page.getByRole('button', { name: /^Done/ }).first().click();
+      await passStackUntil(page, hand(page, 'Scenario Bear'));
+      await passStackUntil(page, inZone(page, 'P1', 'Exile', "Pair o' Dice Lost"));
+    },
+    'showstopping-surprise-clears-the-stage': async (page) => {
+      await castTargeting(page, 'Showstopping Surprise', ['P1', 'Scenario Brute']);
+      await passStackUntil(page, inZone(page, 'P2', 'Graveyard', 'Scenario Bear'));
+      await passStackUntil(page, inZone(page, 'P1', 'Graveyard', 'Scenario Cub'));
+      await passStackUntil(page, permanent(page, 'P1', 'Scenario Brute'));
+    },
+    'rescue-from-the-underworld-brings-both': async (page) => {
+      await startCast(page, 'Rescue from the Underworld');
+      await inZone(page, 'P1', 'Graveyard', 'Scenario Colossus').click();
+      if (await visibleSoon(confirmButton(page))) await confirmButton(page).click();
+      await passStackUntil(page, inZone(page, 'P1', 'Exile', 'Rescue from the Underworld'));
+      await passUntil(page, permanent(page, 'P1', 'Scenario Colossus'));
+      await passStackUntil(page, permanent(page, 'P1', 'Scenario Bear').first());
+    },
+    'fumble-steals-the-blade': async (page) => {
+      await castTargeting(page, 'Fumble', ['P2', 'Scenario Brute']);
+      await passStackUntil(page, powerToughness(page, 'P1', 'Scenario Bear', '3/3'));
+      await passStackUntil(page, permanent(page, 'P1', 'Scenario Blade').first());
+    },
+    'hostile-negotiations-two-piles': async (page) => {
+      await castOnly(page, 'Hostile Negotiations');
+      await passStackUntil(page, page.getByRole('button', { name: /^Turn pile 1/ }).first());
+      await page
+        .getByRole('button', { name: /^Turn pile 1/ })
+        .first()
+        .click();
+      await passStackUntil(page, panelPlayer(page, 'P2'));
+      await panelPlayer(page, 'P2').click();
+      await passStackUntil(page, hand(page, 'Scenario Colossus'));
+      await passStackUntil(page, life(page, 'P1').filter({ hasText: '37' }));
+      await passStackUntil(page, inZone(page, 'P1', 'Graveyard', 'Scenario Bear'));
+    },
+    'trap-the-trespassers-counts-the-votes': async (page) => {
+      await castOnly(page, 'Trap the Trespassers');
+      await passStackUntil(page, cardChoice(page, 'Scenario Brute', 'Vote'));
+      await cardChoice(page, 'Scenario Brute', 'Vote').click();
+      await passStackUntil(page, tapBadge(page, 'P2', 'Scenario Brute').first());
+      await expect(tapBadge(page, 'P3', 'Scenario Bear').first()).toBeVisible();
+    },
+    'inventory-management-moves-the-blade': async (page) => {
+      await castOnly(page, 'Inventory Management');
+      await passStackUntil(page, cardChoice(page, 'Scenario Brute', 'Attach to'));
+      await cardChoice(page, 'Scenario Brute', 'Attach to').click();
+      await passStackUntil(page, powerToughness(page, 'P1', 'Scenario Brute', '5/5'));
+      await passStackUntil(page, powerToughness(page, 'P1', 'Scenario Bear', '2/2'));
+    },
+    'invoke-calamity-casts-two': async (page) => {
+      await castOnly(page, 'Invoke Calamity');
+      await passStackUntil(page, cardChoice(page, 'Scenario Lecture', 'Cast for free'));
+      await cardChoice(page, 'Scenario Lecture', 'Cast for free').click();
+      await passStackUntil(page, cardChoice(page, 'Scenario Study Hall', 'Cast for free'));
+      await cardChoice(page, 'Scenario Study Hall', 'Cast for free').click();
+      await passStackUntil(page, inZone(page, 'P1', 'Exile', 'Scenario Lecture'));
+      await passStackUntil(page, inZone(page, 'P1', 'Exile', 'Scenario Study Hall'));
+      await passStackUntil(page, life(page, 'P1').filter({ hasText: '43' }));
+    },
+    'aurelias-fury-freezes-the-table': async (page) => {
+      await castWithXChoosing(page, "Aurelia's Fury", 2, ['P2', 'Scenario Brute']);
+      await passStackUntil(page, life(page, 'P2').filter({ hasText: '39' }));
+      await expect(tapBadge(page, 'P2', 'Scenario Brute').first()).toBeVisible();
+    },
+    'unexplained-absence-two-vanish': async (page) => {
+      await startCast(page, 'Unexplained Absence');
+      await chooseUpTo(page, ['Scenario Toy', 'Scenario Flag'], false);
+      await passStackUntil(page, inZone(page, 'P2', 'Exile', 'Scenario Toy'));
+      await passStackUntil(page, permanent(page, 'P2', 'Face-down permanent').first());
+      await passStackUntil(page, permanent(page, 'P3', 'Face-down permanent').first());
+    },
+    'become-anonymous-three-strangers': async (page) => {
+      await castTargeting(page, 'Become Anonymous', ['P1', 'Scenario Colossus']);
+      await passStackUntil(page, permanent(page, 'P1', 'Scenario Brute').first());
+      await expect(tapBadge(page, 'P1', 'Scenario Brute').first()).toBeVisible();
+      await passStackUntil(page, powerToughness(page, 'P1', 'Scenario Colossus', '2/2'));
+      await passStackUntil(page, powerToughness(page, 'P1', 'Scenario Bear', '2/2'));
+    },
   };
 }

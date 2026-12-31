@@ -1377,6 +1377,8 @@ export interface EngineState extends GameState {
    */
   nextSpellPaymentAids?: Record<PlayerId, ('convoke' | 'improvise')[]>;
   playerHexproofTurn?: Record<PlayerId, number>;
+  /** "The next time you would lose the game this turn, instead …" (Stunning Reversal), oldest first. */
+  gameLossReplacements?: { playerId: PlayerId; source: string; draw: number; life: number }[];
   /** "Hexproof from blue and from black until end of turn" (Veil of Summer), for these objects. */
   hexproofFromColors?: { playerId: PlayerId; colors: Color[] }[];
   /**
