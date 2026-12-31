@@ -272,7 +272,7 @@ async function verifyOptionalLife(
   const pass = page.getByRole('button', { name: 'Pass priority', exact: true });
   const passAnyway = page.getByRole('button', { name: 'Pass anyway', exact: true });
   const over = page.getByText(/game over/i).first();
-  const pay = page.getByRole('button', { name: 'Pay 2 life and add 2 counter(s)', exact: true });
+  const pay = page.getByRole('button', { name: 'Pay 2 life and add 2 counters', exact: true });
   let responded = false;
   let choices = 0;
   let originalId: string | undefined;
@@ -281,7 +281,7 @@ async function verifyOptionalLife(
       .poll(
         async () =>
           (await over.isVisible()) ||
-          (offeredDescriptions.includes('Pay 2 life and add 2 counter(s)') &&
+          (offeredDescriptions.includes('Pay 2 life and add 2 counters') &&
             (await pay.isVisible())) ||
           (offeredTypes.includes('pass') && (await pass.isVisible())),
       )
@@ -314,7 +314,7 @@ async function verifyOptionalLife(
       continue;
     }
     const before = requestId;
-    if (offeredDescriptions.includes('Pay 2 life and add 2 counter(s)')) {
+    if (offeredDescriptions.includes('Pay 2 life and add 2 counters')) {
       choices++;
       await (decline ? page.getByRole('button', { name: 'Decline', exact: true }) : pay).click();
     } else {
@@ -6630,7 +6630,7 @@ test('Mask of Memory: equip it, connect, then draw two and discard a card', asyn
   await page.getByRole('button', { name: 'Yes', exact: true }).click();
 
   // The hand is Lab Hex plus the two drawn Forests; discarding is the player's choice.
-  await expect(page.getByText(/Discard a card \(1 of 1\)/i)).toBeVisible({ timeout: 15_000 });
+  await expect(page.getByText('Discard a card.', { exact: true })).toBeVisible({ timeout: 15_000 });
   await page
     .locator('.panel-group')
     .filter({ hasText: 'Lab Hex' })
@@ -7656,7 +7656,7 @@ test('Fallen Ideal: sacrifice for a pump, then sacrifice the creature to get the
   // The ability has no mana cost, so there is no payment to configure; the sacrifice is chosen
   // from your creatures, the enchanted one included.
   await confirm(page);
-  await expect(page.getByText(/choose permanent 1 of 1 to sacrifice/)).toBeVisible();
+  await expect(page.getByText(/choose a permanent to sacrifice/)).toBeVisible();
   await permanent(page, 'Lab Ox').click();
   await expect(page.getByText('Sacrifice Lab Ox')).toBeVisible();
   await confirm(page);

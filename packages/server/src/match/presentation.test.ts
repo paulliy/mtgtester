@@ -61,6 +61,13 @@ describe('playerFacingPrompt', () => {
     expect(
       playerFacingPrompt('Wall of Runes — When Wall of Runes enters, scry 1.: scry — keep Forest?'),
     ).toBe('Wall of Runes — When Wall of Runes enters, scry 1. Scry — keep Forest?');
+    expect(
+      playerFacingPrompt(
+        'Momo, Playful Pet — When Momo leaves the battlefield: Scry 2.: scry — keep Forest on top?',
+      ),
+    ).toBe(
+      'Momo, Playful Pet — When Momo leaves the battlefield: Scry 2. Scry — keep Forest on top?',
+    );
     expect(playerFacingPrompt('M.O.D.O.K.: choose one.')).toBe('M.O.D.O.K.: choose one.');
   });
 

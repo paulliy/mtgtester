@@ -342,7 +342,7 @@ describe('white-black-control discard-choice cards — pinned Oracle', () => {
         return allModes;
       },
       (decision) => {
-        if (decision.prompt.startsWith('Discard a card (')) {
+        if (decision.prompt.startsWith('Discard a card')) {
           discardDecisionOrder.push(decision.player);
           expect(all.ctx.state.eventLog.some((event) => event.type === 'discard')).toBe(false);
           for (const [id, names] of originalHands)

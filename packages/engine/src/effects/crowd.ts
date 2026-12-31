@@ -10,7 +10,7 @@ import { selectMatches } from '../cards/selector';
 import type { GameGen } from '../decisions';
 import { emit } from '../log/log';
 import { canPay, parseManaCost, withX } from '../mana/cost';
-import { plainOption } from '../present';
+import { plainOption, pickOf } from '../present';
 import {
   attachPermanent,
   canAttach,
@@ -240,7 +240,7 @@ export function* returnFromGraveyard(
     while (chosen.length < count) {
       const card = yield* chooseCard(ctx, {
         player: player.id,
-        prompt: `${source.name}: return a card from your graveyard to the battlefield (${chosen.length + 1} of ${count})`,
+        prompt: `${source.name}: return a card from your graveyard to the battlefield${pickOf(chosen.length, count)}`,
         cards: cards.filter((candidate) => !chosen.includes(candidate)),
         type: 'chooseCard',
         verb: 'Return',

@@ -1,8 +1,10 @@
 import { describe, expect, it } from 'vitest';
+import { parseManaCost } from '../src/mana/cost';
 import { executeAbility } from '../src/effects/resolve';
 import { queueCastTriggers } from '../src/state/objects';
 import { createGame } from '../src/state/game';
 import type { EngineStackObject, GameContext } from '../src/state/types';
+import { script } from './script';
 import { copies, conjure, forest, gameConfig, oracle, pick, pump, spawn } from './fixtures';
 
 const rhysticStudy = (): ReturnType<typeof oracle> =>
@@ -95,6 +97,12 @@ function resolvePending(
   );
 }
 
+function parsedCost(text: string) {
+  const { cost } = parseManaCost(text);
+  if (cost === null) throw new Error(`bad test cost ${text}`);
+  return cost;
+}
+
 describe('unlessPays', () => {
   it('uses the cast-event player and resolves the wrapped effect when they decline', () => {
     const ctx = pod();
@@ -113,6 +121,62 @@ describe('unlessPays', () => {
     expect(p1.library).toHaveLength(cardsBefore - 1);
     expect(p2.manaEntries).toHaveLength(0);
     expect(study.controllerId).toBe('P1');
+  });
+
+  it('says that paying is what stops the effect', () => {
+    const ctx = pod();
+    spawn(ctx, 'P1', rhysticStudy());
+    const pending = queueOpponentCast(ctx);
+    const p2 = ctx.state.players.find((player) => player.id === 'P2');
+    if (p2 === undefined) throw new Error('test players missing');
+    p2.manaEntries = [{ symbol: 'C' }];
+    const prompts: string[] = [];
+    resolvePending(ctx, pending, (decision) => {
+      prompts.push(decision.prompt);
+      return pick(decision, 'Pay {1}');
+    });
+    expect(prompts).toEqual([expect.stringMatching(/: pay \{1\} to stop its effect\?$/)]);
+  });
+
+  it.each([
+    [[{ op: 'sacrifice', target: 'source' }], 'Test Source: pay {1} or sacrifice it?'],
+    [[{ op: 'loseGame' }], 'Test Source: pay {1} or lose the game?'],
+  ] as const)('names what is lost when only a label is shown (%j)', (then, prompt) => {
+    const ctx = pod();
+    const source = spawn(ctx, 'P1', rhysticStudy());
+    const p1 = ctx.state.players.find((player) => player.id === 'P1');
+    if (p1 === undefined) throw new Error('test players missing');
+    p1.manaEntries = [{ symbol: 'C' }];
+    pump(
+      executeAbility(
+        ctx,
+        {
+          cardId: source.id,
+          name: 'Test Source',
+          oracleId: source.oracleId,
+          controllerId: 'P1',
+        },
+        {
+          kind: 'triggered',
+          trigger: { when: 'upkeep', player: 'you' },
+          targets: [],
+          effects: [
+            {
+              op: 'unlessPays',
+              payer: 'controller',
+              cost: parsedCost('{1}'),
+              then: [...then],
+            },
+          ],
+          description: 'test',
+        },
+        [],
+      ),
+      script([{ prompt, choose: 'Pay {1}' }]),
+    );
+    expect(p1.manaEntries).toEqual([]);
+    expect(ctx.state.battlefield).toContain(source);
+    expect(p1.hasLost).toBe(false);
   });
 
   it("charges Esper Sentinel's CURRENT power, not a printed number", () => {

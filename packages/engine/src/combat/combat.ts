@@ -1696,7 +1696,7 @@ function* chooseAttackerSet(
       prompt:
         attempt === 1
           ? `Choose which of ${ap.id}'s creatures attack: ${pool.length} eligible creature${pool.length === 1 ? '' : 's'}`
-          : `Choose which of ${ap.id}'s creatures attack — fix the flagged problem(s) and resubmit`,
+          : `Choose which of ${ap.id}'s creatures attack — fix the flagged problems and try again`,
       options: [buildAttackSetOption(subjects)],
       presentationAttackDeclaration: {
         subjects,
@@ -1761,7 +1761,7 @@ function* assignChosenAttackers(
       prompt:
         attempt === 1
           ? `Choose what each of the ${members.length} creature${members.length === 1 ? '' : 's'} ${chooserId} chose attacks`
-          : 'Choose what each chosen creature attacks — fix the flagged problem(s) and resubmit',
+          : 'Choose what each chosen creature attacks — fix the flagged problems and try again',
       options: [buildAttackOption(subjects)],
       presentationAttackDeclaration: {
         subjects,
@@ -1884,7 +1884,7 @@ function* declareAttackers(ctx: GameContext): GameGen<void> {
         prompt:
           attempt === 1
             ? `Declare attackers: ${eligible.length} eligible creature${eligible.length === 1 ? '' : 's'}`
-            : 'Declare attackers — fix the flagged problem(s) and resubmit',
+            : 'Declare attackers — fix the flagged problems and try again',
         options: [buildAttackOption(subjects)],
         presentationAttackDeclaration: {
           subjects,
@@ -2618,7 +2618,7 @@ function* declareBlockers(ctx: GameContext): GameGen<void> {
         prompt:
           attempt === 1
             ? `Declare blockers${chosenFor ? ` for ${defenderId}` : ''}: ${candidates.length} eligible creature${candidates.length === 1 ? '' : 's'}`
-            : 'Declare blockers — fix the flagged problem(s) and resubmit',
+            : 'Declare blockers — fix the flagged problems and try again',
         options: [buildBlockOption(subjects, chosenFor ? defenderId : undefined)],
         presentationBlockDeclaration: {
           subjects,

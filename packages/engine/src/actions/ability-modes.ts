@@ -55,6 +55,22 @@ export function abilityModeLabel(modes: AbilityModes, selection: readonly number
     .join('; ');
 }
 
+/**
+ * An ability's text once its modes are announced: "When Momo leaves the battlefield, choose one — •
+ * … • Scry 2" becomes "When Momo leaves the battlefield: Scry 2". The announced mode is public
+ * (CR 700.2b), and the whole list would bury it in every later prompt. Text with no printed list
+ * keeps its wording and names the mode after it.
+ */
+export function announcedDescription(text: string, modeLabel: string | undefined): string {
+  if (modeLabel === undefined) return text;
+  const list = /(?:^|,? )choose [^•]*—\s*\n•[\s\S]*$/i.exec(text);
+  if (list === null) return `${text} [mode: ${modeLabel}]`;
+  const head = text.slice(0, list.index).trim().replace(/:$/, '');
+  // A full stop, as printed text has: a prompt that adds its question starts a new sentence there.
+  const mode = /[.!?]["”)]*$/.test(modeLabel) ? modeLabel : `${modeLabel}.`;
+  return head === '' ? mode : `${head}: ${mode}`;
+}
+
 /** The announced ability: the chosen modes' effects, with `modes` itself removed. */
 export function abilityForModes(ability: Ability, selection: readonly number[]): Ability {
   const { modes, ...rest } = ability;
