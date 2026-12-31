@@ -5899,6 +5899,11 @@ function queueObjectEventTriggers(
     if (delayed.leavesTo !== undefined && matchingSubject.toZone !== delayed.leavesTo) continue;
     if (delayed.ownedByYou === true && matchingSubject.permanent.ownerId !== delayed.controllerId)
       continue;
+    if (
+      delayed.controlledByYou === true &&
+      matchingSubject.permanent.controllerId !== delayed.controllerId
+    )
+      continue;
 
     const scope: TriggerScope = {
       ...eventObjectScope(ctx, matchingSubject.permanent),

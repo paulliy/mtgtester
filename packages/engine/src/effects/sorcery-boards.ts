@@ -488,7 +488,8 @@ function combatForChosen(
 function borrowAllCreatures(ctx: GameContext, source: EffectSource, lender: PlayerId): void {
   const creatures = creaturesOf(ctx, lender);
   borrow(ctx, source, creatures);
-  for (const perm of creatures) perm.cantBeSacrificedTurn = ctx.state.turnNumber;
+  for (const perm of creatures)
+    perm.cantBeSacrificedBy = { playerId: source.controllerId, turn: ctx.state.turnNumber };
   (ctx.state.attackRequirements ??= []).push({
     id: `ar-${ctx.state.nextObjectNum++}`,
     controllerId: source.controllerId,
@@ -531,7 +532,6 @@ function* damageThenOnDeath(
   const { permanents } = watch();
   for (const perm of permanentsWith(ctx, [...permanents])) {
     if (!typesOf(ctx, perm).includes('Creature')) continue;
-    if (effect.onlyYours === true && perm.controllerId !== source.controllerId) continue;
     ctx.state.delayedTriggers.push({
       id: `dt-${ctx.state.nextObjectNum++}`,
       sourceCardId: source.cardId,
@@ -546,6 +546,7 @@ function* damageThenOnDeath(
         effects: effect.then,
         description: `${perm.name} was dealt damage this way and died`,
       },
+      ...(effect.onlyYours === true ? { controlledByYou: true as const } : {}),
       expiry: 'cleanup',
     });
   }
