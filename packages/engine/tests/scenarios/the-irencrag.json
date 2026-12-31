@@ -1,0 +1,64 @@
+{
+  "schemaVersion": 1,
+  "card": "The Irencrag",
+  "supportCards": [
+    {
+      "name": "Scenario Hero",
+      "typeLine": "Legendary Creature — Human",
+      "manaCost": "{2}",
+      "oracleText": "",
+      "power": "3",
+      "toughness": "3"
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "the-irencrag-becomes-everflame",
+      "title": "The Irencrag: a hero’s legacy",
+      "clauses": [1, 2],
+      "instructions": [
+        "Cast Scenario Hero.",
+        "Let The Irencrag become Everflame, Heroes’ Legacy.",
+        "Equip Scenario Hero."
+      ],
+      "expectedOutcome": "Scenario Hero is a 6/6.",
+      "seats": {
+        "P1": {
+          "hand": ["Scenario Hero"],
+          "battlefield": [
+            "The Irencrag",
+            "Mountain",
+            "Mountain",
+            "Mountain",
+            "Mountain",
+            "Mountain"
+          ]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/^Cast Scenario Hero/"
+        },
+        {
+          "player": "P1",
+          "choose": "/^(Yes|Do it)/"
+        },
+        {
+          "player": "P1",
+          "choose": "/Equip/",
+          "targets": ["Scenario Hero"]
+        }
+      ],
+      "expect": [
+        {
+          "stats": {
+            "card": "Scenario Hero",
+            "power": 6,
+            "toughness": 6
+          }
+        }
+      ]
+    }
+  ]
+}

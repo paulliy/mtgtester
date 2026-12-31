@@ -1,0 +1,79 @@
+{
+  "schemaVersion": 1,
+  "card": "War Cadence",
+  "supportCards": [
+    {
+      "name": "Scenario Brute",
+      "typeLine": "Creature — Ogre",
+      "manaCost": "{3}",
+      "oracleText": "",
+      "power": "4",
+      "toughness": "4"
+    },
+    {
+      "name": "Scenario Wall",
+      "typeLine": "Creature — Wall",
+      "manaCost": "{1}",
+      "oracleText": "",
+      "power": "1",
+      "toughness": "6"
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "war-cadence-charges-a-toll",
+      "title": "War Cadence: pay to stand",
+      "clauses": [1],
+      "instructions": [
+        "Activate War Cadence with X=2.",
+        "Attack P2 with both Scenario Brutes.",
+        "P2 blocks one of them and pays {2}."
+      ],
+      "expectedOutcome": "The other Scenario Brute deals 4 damage, and P2 is at 36.",
+      "continue": {
+        "throughCombat": true,
+        "toPostcombatMain": true
+      },
+      "end": "gameOver",
+      "seats": {
+        "P1": {
+          "battlefield": [
+            "War Cadence",
+            "Scenario Brute",
+            "Scenario Brute",
+            "Mountain",
+            "Mountain",
+            "Mountain"
+          ]
+        },
+        "P2": {
+          "battlefield": ["Scenario Wall", "Scenario Wall", "Plains", "Plains"]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/X=2/"
+        },
+        {
+          "player": "P1",
+          "choose": "Declare attackers",
+          "targets": ["P2", "P2"]
+        },
+        {
+          "player": "P2",
+          "choose": "Declare blockers",
+          "targets": ["Scenario Brute#1", "__no_block__"]
+        }
+      ],
+      "expect": [
+        {
+          "life": {
+            "player": "P2",
+            "equals": 36
+          }
+        }
+      ]
+    }
+  ]
+}

@@ -38,6 +38,7 @@ export type GrantedSpellKeyword =
   | { ability: 'ripple'; cards: number }
   | { ability: 'demonstrate' }
   | { ability: 'casualty'; power: number }
+  | { ability: 'gravestorm' }
   | { ability: 'prowl'; cost: ParsedManaCost }
   /** "The replicate cost is equal to its mana cost" (Hatchery Sliver). */
   | { ability: 'replicate' };
@@ -576,6 +577,8 @@ export type RuleStatic =
       anyManaAbility?: true;
       /** "A land with the same name as the exiled card" (Extraplanar Lens, CR 607.2a). */
       namedLikeExiled?: true;
+      /** "… and this enchantment deals 1 damage to the player" who tapped it (Overabundance). */
+      damage?: number;
       add:
         | { kind: 'fixed'; units: ManaUnit[] }
         /** "An additional {G} for each Elf on the battlefield" (Elvish Guidance). */
@@ -897,6 +900,8 @@ export type RuleStatic =
   | { kind: 'improvise' }
   /** "You may tap any number of untapped creatures you control. … costs {1} less … for each" (Explosive Singularity). */
   | { kind: 'tapCreaturesDiscount' }
+  /** Casualty or gravestorm printed on the spell itself. */
+  | { kind: 'hasSpellKeyword'; grants: GrantedSpellKeyword }
   /** "Spend only mana produced by creatures to cast this spell" (Myr Superion). */
   | { kind: 'onlyCreatureMana' }
   /**

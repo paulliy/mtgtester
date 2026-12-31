@@ -8,7 +8,12 @@ import type { GameGen } from '../decisions';
 import { cardOption, plainOption } from '../present';
 import { chooseCard } from './choose';
 import { emit } from '../log/log';
-import { moveObject, spellManaValue, playerById } from '../state/objects';
+import {
+  moveObject,
+  playerById,
+  queuePlayerTriggersForEvent,
+  spellManaValue,
+} from '../state/objects';
 import { getDefByOracleId, hasProtectionFrom, playersInApnapOrder } from '../state/queries';
 import type { EngineCardObject, GameContext } from '../state/types';
 import { offBattlefieldCandidate } from '../targets/legality';
@@ -306,6 +311,7 @@ export function* discover(
     ctx,
     exiled.filter((card) => card !== hit),
   );
+  queuePlayerTriggersForEvent(ctx, 'discovers', controllerId, maximum);
   return hitManaValue;
 }
 

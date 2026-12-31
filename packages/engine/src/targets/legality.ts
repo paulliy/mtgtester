@@ -256,8 +256,9 @@ export function targetIsLegal(
     if (chosen === undefined) {
       if (context.phase !== 'preview' && context.phase !== undefined) return false;
     } else {
-      const other = findPermanent(ctx, chosen);
       const self = findPermanent(ctx, candidate);
+      if (spec.relatedTo.how === 'controlledByPlayer') return self?.controllerId === chosen;
+      const other = findPermanent(ctx, chosen);
       if (other === undefined || self === undefined) return false;
       if (
         spec.relatedTo.how === 'manaValueAtMost'

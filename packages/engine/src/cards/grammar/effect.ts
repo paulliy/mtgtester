@@ -1368,6 +1368,10 @@ export function parseManaSpendClause(clause: string, card: OracleCard): ManaRest
     return { purposes: ['castSpell', 'activateAbility'], filter: spell, description };
   }
 
+  // Sunken Palace.
+  if (clause === 'cast a spell or activate an ability')
+    return { purposes: ['castSpell', 'activateAbility'], description };
+
   // "activate abilities" (Cryptic Trilobite): of any source.
   if (clause === 'activate abilities') return { purposes: ['activateAbility'], description };
 

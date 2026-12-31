@@ -1,0 +1,72 @@
+{
+  "schemaVersion": 1,
+  "card": "Aegis Angel",
+  "supportCards": [
+    {
+      "name": "Scenario Bear",
+      "typeLine": "Creature — Bear",
+      "manaCost": "{1}",
+      "power": "2",
+      "toughness": "2"
+    },
+    {
+      "name": "Scenario Crush",
+      "typeLine": "Instant",
+      "manaCost": "{1}",
+      "oracleText": "Destroy target permanent."
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "aegis-angel-guards-a-bear",
+      "title": "Aegis Angel: indestructible",
+      "clauses": [2],
+      "instructions": ["Target Scenario Bear with Aegis Angel's ability, then try to destroy it."],
+      "expectedOutcome": "Scenario Bear is indestructible and stays.",
+      "seats": {
+        "P1": {
+          "hand": ["Aegis Angel", "Scenario Crush"],
+          "battlefield": [
+            "Mountain",
+            "Mountain",
+            "Mountain",
+            "Mountain",
+            "Plains",
+            "Plains",
+            "Scenario Bear",
+            "Plains"
+          ]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/^Cast Aegis Angel/"
+        },
+        {
+          "player": "P1",
+          "choose": "/^Targets for/",
+          "targets": ["Scenario Bear"]
+        },
+        {
+          "player": "P1",
+          "choose": "Pass priority"
+        },
+        {
+          "player": "P1",
+          "choose": "/^Cast Scenario Crush/",
+          "targets": ["Scenario Bear"]
+        }
+      ],
+      "expect": [
+        {
+          "zone": {
+            "player": "P1",
+            "zone": "battlefield",
+            "has": ["Scenario Bear"]
+          }
+        }
+      ]
+    }
+  ]
+}

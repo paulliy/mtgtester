@@ -1,0 +1,65 @@
+{
+  "schemaVersion": 1,
+  "card": "All Will Be One",
+  "supportCards": [
+    {
+      "name": "Scenario Growth Spell",
+      "typeLine": "Sorcery",
+      "manaCost": "{1}",
+      "oracleText": "Put two +1/+1 counters on target creature."
+    },
+    {
+      "name": "Scenario Bear",
+      "typeLine": "Creature — Bear",
+      "manaCost": "{1}",
+      "oracleText": "",
+      "power": "2",
+      "toughness": "2"
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "all-will-be-one-burns",
+      "title": "All Will Be One: counters that hurt",
+      "clauses": [1],
+      "instructions": [
+        "Cast Scenario Growth Spell on your Scenario Bear.",
+        "Target P2 with the trigger."
+      ],
+      "expectedOutcome": "Scenario Bear is a 4/4, and P2 is dealt 2 damage.",
+      "seats": {
+        "P1": {
+          "hand": ["Scenario Growth Spell"],
+          "battlefield": ["All Will Be One", "Scenario Bear", "Mountain"]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/^Cast Scenario Growth Spell/",
+          "targets": ["Scenario Bear"]
+        },
+        {
+          "player": "P1",
+          "choose": "/^Targets for/",
+          "targets": ["P2"]
+        }
+      ],
+      "expect": [
+        {
+          "life": {
+            "player": "P2",
+            "equals": 38
+          }
+        },
+        {
+          "stats": {
+            "card": "Scenario Bear",
+            "power": 4,
+            "toughness": 4
+          }
+        }
+      ]
+    }
+  ]
+}

@@ -1,4 +1,5 @@
 import { targetingSourceFields } from '../targets/context';
+import { describeTargetForLog } from '../targets/division';
 import { castingPreviewContext } from './preview';
 import { countTargetsCanComplete } from '../targets/announcement';
 import type { ObjectId, PlayerId } from '@mtg/shared';
@@ -428,6 +429,33 @@ export function* resolveFreeCard(
     costsInstead,
   );
   if (selections.length === 0) return;
+  const base = (selection: (typeof selections)[number]): string =>
+    `Cast ${selection.definition.name}` +
+    (selection.modes === undefined
+      ? ''
+      : ' — ' +
+        selection.modes
+          .map(
+            (mode) =>
+              selection.definition.spellAbility?.modes?.options[mode]?.description ??
+              `mode ${mode + 1}`,
+          )
+          .join('; ')) +
+    (selection.optionalCostCount === 0
+      ? ''
+      : ` — ${selection.definition.optionalAdditionalCost?.mechanic} ${selection.optionalCostCount}`) +
+    (selection.additionalCostChoice === undefined
+      ? ''
+      : ` — ${selection.definition.spellAdditionalCostChoices?.[selection.additionalCostChoice]?.description}`) +
+    (selection.casualtyPaid === 0 ? '' : ` — ${casualtyLabel(selection.casualtyPaid)}`);
+  const shown = selections.map(base);
+  /** Two ways to cast it that read the same differ in their targets, so those are named. */
+  const describe = (selection: (typeof selections)[number]): string => {
+    const text = base(selection);
+    return selection.targets.size > 0 && shown.filter((other) => other === text).length > 1
+      ? `${text} targeting ${[...selection.targets.values()].map((id) => describeTargetForLog(ctx, id)).join(' and ')}`
+      : text;
+  };
   const outcome = yield {
     decisionType: 'chooseTargets',
     player: controllerId,
@@ -439,25 +467,7 @@ export function* resolveFreeCard(
           : `Configure ${card.name}, cast for ${manaCostTextOf(manaInstead)}.`,
     options: selections.map((selection) => ({
       type: 'castFree',
-      description:
-        `Cast ${selection.definition.name}` +
-        (selection.modes === undefined
-          ? ''
-          : ' — ' +
-            selection.modes
-              .map(
-                (mode) =>
-                  selection.definition.spellAbility?.modes?.options[mode]?.description ??
-                  `mode ${mode + 1}`,
-              )
-              .join('; ')) +
-        (selection.optionalCostCount === 0
-          ? ''
-          : ` — ${selection.definition.optionalAdditionalCost?.mechanic} ${selection.optionalCostCount}`) +
-        (selection.additionalCostChoice === undefined
-          ? ''
-          : ` — ${selection.definition.spellAdditionalCostChoices?.[selection.additionalCostChoice]?.description}`) +
-        (selection.casualtyPaid === 0 ? '' : ` — ${casualtyLabel(selection.casualtyPaid)}`),
+      description: describe(selection),
       ...(selection.targets.size === 0
         ? {}
         : { targets: [...selection.targets].map(([slot, id]) => ({ slot, options: [id] })) }),

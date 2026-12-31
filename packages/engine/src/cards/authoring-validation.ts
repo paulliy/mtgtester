@@ -208,7 +208,9 @@ function validateTargets(
         spec.relatedTo.slot >= slot ||
         targets[spec.relatedTo.slot] === undefined ||
         targets[spec.relatedTo.slot]!.count !== undefined ||
-        !['sameController', 'attached', 'manaValueAtMost'].includes(spec.relatedTo.how))
+        !['sameController', 'attached', 'manaValueAtMost', 'controlledByPlayer'].includes(
+          spec.relatedTo.how,
+        ))
     )
       issues.push({
         path: `${at}.relatedTo`,
@@ -434,6 +436,8 @@ function validateTargets(
       ((spec.everyController as unknown) !== true || spec.differentControllers !== true)
     )
       issues.push({ path: at, message: 'every controller requires different controllers' });
+    if (spec.oneFromEach !== undefined && spec.differentControllers !== true)
+      issues.push({ path: at, message: 'one from each requires different controllers' });
     if (spec.graveyardOwnerSlot !== undefined) {
       const dependency = targets[spec.graveyardOwnerSlot];
       if (
@@ -594,6 +598,8 @@ function abilityScopeFields(
     fields.add('treasureManaSpent');
     fields.add('snowManaSpent');
     fields.add('colorsOfManaSpent');
+    fields.add('blackManaSpent');
+    fields.add('desertManaSpent');
   }
   return fields;
 }
@@ -703,7 +709,8 @@ function visit(value: unknown, path: string, issues: AuthoringIssue[], scope?: S
     if (
       ability?.kind !== 'spell' ||
       !Array.isArray(ability.targets) ||
-      ability.targets.length !== 0
+      // Awaken is offered the same way, and does target.
+      (ability.targets.length !== 0 && record['mechanic'] !== 'awaken')
     ) {
       issues.push({
         path: `${path}.ability`,
@@ -1726,8 +1733,11 @@ function visit(value: unknown, path: string, issues: AuthoringIssue[], scope?: S
       owningScope !== undefined
     ) {
       visit(entry, `${path}.${key}`, issues, { ...owningScope, eventObject: 'permanent' });
-    } else if ((key === 'then' || key === 'thenWithArmy') && record['op'] === 'amass') {
-      // Both are about the Army that was amassed, their trigger object.
+    } else if (
+      ((key === 'then' || key === 'thenWithArmy') && record['op'] === 'amass') ||
+      (key === 'then' && record['op'] === 'attachChosenThenReflexive')
+    ) {
+      // About the Army that was amassed, or the bearer (Thorin), their trigger object.
       visit(entry, `${path}.${key}`, issues, {
         ...(owningScope ?? { targets: [] }),
         eventObject: 'permanent',

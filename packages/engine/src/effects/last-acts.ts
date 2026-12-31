@@ -18,6 +18,7 @@ import type {
 } from '../state/types';
 import { grantExiledPlay } from './borrowed-casts';
 import { computeCharacteristics } from './continuous';
+import type { ObjectFacts } from '../cards/source-identity';
 import type { EffectSource } from './resolve';
 
 type LastAct = Extract<
@@ -35,6 +36,8 @@ type LastAct = Extract<
 
 interface LastTools {
   triggerObject: () => EnginePermanent | undefined;
+  /** The trigger object as it last existed, when it has left the battlefield. */
+  departed: () => ObjectFacts | undefined;
   matching: (selector: Selector) => EnginePermanent[];
 }
 
@@ -110,12 +113,14 @@ export function* resolveLastAct(
       return;
     }
     case 'tapLandsSharingMana': {
+      // The land as it is, or as it last was if it has left (CR 608.2h).
       const land = tools.triggerObject();
-      if (land === undefined) return;
-      const types = producibleTypes(ctx, land);
+      const gone = tools.departed();
+      const types = land === undefined ? new Set(gone?.producibleMana) : producibleTypes(ctx, land);
+      const tapper = land?.controllerId ?? gone?.candidate.controllerId;
       const tapping = state.battlefield.filter(
         (perm) =>
-          perm.controllerId === land.controllerId &&
+          perm.controllerId === tapper &&
           !perm.tapped &&
           computeCharacteristics(ctx, perm).types.includes('Land') &&
           [...producibleTypes(ctx, perm)].some((type) => types.has(type)),

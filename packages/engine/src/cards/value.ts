@@ -98,6 +98,8 @@ export interface ValueScope {
   colorsOfManaSpent?: number;
   /** The colors themselves, for "if {G}{W} was spent to cast this spell" (Mythos of Nethroi). */
   manaColorsSpent?: readonly string[];
+  blackManaSpent?: number;
+  desertManaSpent?: number;
   /** Life paid to activate the ability that fired an `activatesAbility` trigger (Verrak). */
   lifePaid?: number;
   /** Energy paid by a preceding variable-payment effect in this same resolution. */
@@ -230,6 +232,8 @@ export type TriggerScope = Pick<
   | 'snowManaSpent'
   | 'colorsOfManaSpent'
   | 'manaColorsSpent'
+  | 'blackManaSpent'
+  | 'desertManaSpent'
   | 'eventPlayerId'
   | 'attackGroupIds'
   | 'eventGroupIds'
@@ -255,6 +259,12 @@ export type TriggerScope = Pick<
   | 'x'
   | 'convokedByIds'
 >;
+
+/**
+ * `artifactsToGraveyards`: artifacts put into graveyards from the battlefield (Anzrag's Rampage).
+ * `cardsToYourGraveyard`: cards put into yours from your hand or library (Welcome the Dead).
+ */
+export type TurnTally = 'artifactsToGraveyards' | 'cardsToYourGraveyard';
 
 export type Value =
   | { kind: 'const'; n: number }
@@ -293,6 +303,10 @@ export type Value =
   | { kind: 'powerOfTwo'; of: Value }
   /** "For each card you've discarded this turn" (Change of Fortune). */
   | { kind: 'cardsDiscardedThisTurn' }
+  /** "Each +1/+1 counter you've put on creatures under your control this turn" (Iridescent Hornbeetle). */
+  | { kind: 'plusCountersYouPutOnYours' }
+  /** A count kept for the turn (see `turnTally`). */
+  | { kind: 'turnTally'; tally: TurnTally }
   /** "Half the number of Zombies you control, rounded down" (Endless Ranks of the Dead). */
   | {
       kind: 'half';
@@ -331,6 +345,8 @@ export type Value =
        * source itself.
        */
       host?: 'attachedTo';
+      /** "Other than Animal Friend": filled in by the engine with the Aura granting the ability. */
+      exceptId?: string;
     }
   /**
    * Cards matching printed characteristics in a non-battlefield zone. Unlike
@@ -476,6 +492,8 @@ export type Value =
   | { kind: 'snowManaSpent' }
   /** "The number of colors of mana spent to cast this spell" (Painful Truths, Pentad Prism). */
   | { kind: 'colorsOfManaSpent' }
+  | { kind: 'blackManaSpent' }
+  | { kind: 'desertManaSpent' }
   | { kind: 'energyPaid' }
   /** "Equal to the result": the die a `rollDie` earlier in this resolution rolled (CR 706). */
   | { kind: 'dieRolled' }
@@ -753,6 +771,8 @@ export function isDynamicValue(value: Value): boolean {
     case 'treasureManaSpent':
     case 'snowManaSpent':
     case 'colorsOfManaSpent':
+    case 'blackManaSpent':
+    case 'desertManaSpent':
     case 'energyPaid':
     case 'dieRolled':
     case 'damageDealtThisWay':
@@ -784,6 +804,8 @@ export function isDynamicValue(value: Value): boolean {
     case 'manaValueOfAffected':
     case 'cardsDrawnThisTurn':
     case 'cardsDiscardedThisTurn':
+    case 'plusCountersYouPutOnYours':
+    case 'turnTally':
     case 'ifCondition':
     case 'powerOfSource':
     case 'toughnessOfSource':
@@ -857,6 +879,8 @@ export function layerEvaluable(value: Value): boolean {
     case 'cardsDrawnThisTurn':
     case 'cardsDiscardedThisTurn':
     case 'countersOnObject':
+    case 'plusCountersYouPutOnYours':
+    case 'turnTally':
     case 'countersOnSelf':
     case 'allCountersOnSelf':
     case 'greatestManaValueAmong':
@@ -987,6 +1011,8 @@ export function needsScope(value: Value): boolean {
     case 'treasureManaSpent':
     case 'snowManaSpent':
     case 'colorsOfManaSpent':
+    case 'blackManaSpent':
+    case 'desertManaSpent':
     case 'energyPaid':
     case 'dieRolled':
     case 'damageDealtThisWay':
@@ -1018,6 +1044,8 @@ export function needsScope(value: Value): boolean {
     case 'manaValueOfAffected':
     case 'cardsDrawnThisTurn':
     case 'cardsDiscardedThisTurn':
+    case 'plusCountersYouPutOnYours':
+    case 'turnTally':
     case 'ifCondition':
     case 'powerOfSource':
     case 'toughnessOfSource':
@@ -1182,6 +1210,12 @@ export function evaluateValue(ctx: GameContext, value: Value, scope?: LayerValue
         evaluateValue(ctx, value.addend, scope),
         value.how,
       );
+    case 'turnTally':
+      return scope === undefined ? 0 : turnTally(ctx, value.tally, scope.controllerId as PlayerId);
+    case 'plusCountersYouPutOnYours':
+      return (
+        ctx.state.turnHistory?.plusCountersOnOwnCreatures?.[scope?.controllerId as PlayerId] ?? 0
+      );
     case 'cardsDiscardedThisTurn':
       return (
         ctx.state.players.find((p) => p.id === scope?.controllerId)?.discardedCardsThisTurn ?? 0
@@ -1340,6 +1374,8 @@ export function evaluateValue(ctx: GameContext, value: Value, scope?: LayerValue
     case 'treasureManaSpent':
     case 'snowManaSpent':
     case 'colorsOfManaSpent':
+    case 'blackManaSpent':
+    case 'desertManaSpent':
     case 'energyPaid':
     case 'dieRolled':
     case 'damageDealtThisWay':
@@ -1398,4 +1434,11 @@ export function evaluateValue(ctx: GameContext, value: Value, scope?: LayerValue
     default:
       return assertNever(value, 'layer Value');
   }
+}
+
+/** A count kept for the turn, for `playerId` where it's theirs. */
+export function turnTally(ctx: GameContext, of: TurnTally, playerId: PlayerId): number {
+  return of === 'artifactsToGraveyards'
+    ? (ctx.state.turnHistory?.artifactsToGraveyards ?? 0)
+    : (ctx.state.turnHistory?.cardsToGraveyardFromHandOrLibrary?.[playerId] ?? 0);
 }

@@ -8,7 +8,7 @@ import { assertNever } from '../utils/assert-never';
 
 type Fields<T> = Record<keyof T, true>;
 const fields = {
-  damageController: { op: true, amount: true } satisfies Fields<
+  damageController: { op: true, amount: true, sourceCardId: true } satisfies Fields<
     Extract<ManaRider, { op: 'damageController' }>
   >,
   gainLife: { op: true, amount: true } satisfies Fields<Extract<ManaRider, { op: 'gainLife' }>>,

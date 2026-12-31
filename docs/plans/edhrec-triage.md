@@ -6,20 +6,20 @@ Each of the 5917 cards in the [EDHREC ready list](edhrec-ready-list.md) that is 
 
 | Failing slot | Cards | Share of slots |
 | ------------ | ----: | -------------: |
-| line | 4057 | 19.91% |
-| subject | 897 | 4.33% |
-| effect | 530 | 2.49% |
-| cost | 185 | 0.62% |
-| target | 92 | 0.36% |
-| trigger event | 61 | 0.26% |
-| condition | 55 | 0.19% |
-| amount | 29 | 0.09% |
-| card filter | 7 | 0.02% |
+| line | 4114 | 20.07% |
+| subject | 875 | 4.26% |
+| effect | 507 | 2.43% |
+| cost | 184 | 0.62% |
+| target | 90 | 0.36% |
+| trigger event | 58 | 0.26% |
+| condition | 52 | 0.18% |
+| amount | 27 | 0.09% |
+| card filter | 6 | 0.01% |
 | spell filter | 4 | 0.02% |
 
 `line` means no slot recorded a failure inside the line: the line matched no sentence shape at all.
 
-## line (4057)
+## line (4114)
 
 - 11 × `modular n` (Arcbound Ravager, Arcbound Crusher, Scrapyard Recombiner)
 - 10 × `when this land enters, it deals n damage to target opponent` (Abraded Bluffs, Bristling Backwoods, Jagged Barrens)
@@ -37,10 +37,10 @@ Each of the 5917 cards in the [EDHREC ready list](edhrec-ready-list.md) that is 
 - 5 × `suspend n—{m}` (Search for Tomorrow, Sol Talisman, Ancestral Vision)
 - 5 × `prowess` (Stormcatch Mentor, Queen Brahne, Monastery Swiftspear)
 
-## subject (897)
+## subject (875)
 
 - 26 × `target creature you control` (Bridgeworks Battle, Tyvar's Stand, Sylvan Safekeeper)
-- 25 × `~` (Yahenni, Undying Partisan, Paradise Druid, Poison Dart Frog)
+- 24 × `~` (Yahenni, Undying Partisan, Paradise Druid, Poison Dart Frog)
 - 18 × `target creature` (Basilisk Gate, Renegade Tactics, Timberwatch Elf)
 - 11 × `opponent` (Fanatic of Mogis, Zhur-Taa Druid, Goblin Chainwhirler)
 - 10 × `this creature enters or` (Stitcher's Supplier, Patron of the Arts, Vinereap Mentor)
@@ -55,9 +55,9 @@ Each of the 5917 cards in the [EDHREC ready list](edhrec-ready-list.md) that is 
 - 5 × `you may` (Altered Ego, Progenitor Mimic, Copycrook)
 - 5 × `cards in their hand` (Sword of War and Peace, Dreamborn Muse, Iron Maiden)
 
-## effect (530)
+## effect (507)
 
-- 10 × `look at the top n cards of your library` (Experimental Augury, Flow State, Kamahl's Druidic Vow)
+- 9 × `look at the top n cards of your library` (Experimental Augury, Flow State, Kamahl's Druidic Vow)
 - 7 × `attacking` (Ilharg, the Raze-Boar, Persistent Marshstalker, Minion of the Mighty)
 - 7 × `ninjutsu {m}{m}` (Ingenious Infiltrator, Ninja of the Deep Hours, Moonsnare Specialist)
 - 7 × `attach it to target creature you control` (Celestial Armor, Maul of the Skyclaves, Cliffhaven Kitesail)
@@ -66,14 +66,14 @@ Each of the 5917 cards in the [EDHREC ready list](edhrec-ready-list.md) that is 
 - 5 × `living weapon` (Bitterthorn, Nissa's Animus, Batterbone, Lashwrithe)
 - 4 × `eternalize {m}{m}{m}` (Fanatic of Rhonas, Timeless Witness, Adorned Pouncer)
 - 4 × `adapt n` (Evolution Witness, Benthic Biomancer, Zegana, Utopian Speaker)
-- 4 × `exile the top n cards of your library` (Sword of Forge and Frontier, Ignite the Future, Commune with Lava)
 - 4 × `enchantments` (Bane of Progress, Fade from History, Death Begets Life)
 - 4 × `that player adds n mana of any type that land produced` (Mana Flare, Heartbeat of Spring, Dictate of Karametra)
 - 4 × `sacrifice it unless you pay {m}` (Gateway Plaza, Rupture Spire, Transguild Promenade)
 - 4 × `regenerate this creature` (Blight Mamba, Hunted Troll, Skeletal Changeling)
 - 3 × `shuffle` (Eldritch Evolution, Scapeshift, White Orchid Phantom)
+- 3 × `put target creature card from your graveyard on top of your library` (Mortuary Mire, Volrath's Stronghold, Haunted Crossroads)
 
-## cost (185)
+## cost (184)
 
 - 5 × `enchanted land has "{m}` (Abundant Growth, Squirrel Nest, Gift of Paradise)
 - 4 × `all slivers have "{m}` (Gemhide Sliver, Crypt Sliver, Clot Sliver)
@@ -91,7 +91,7 @@ Each of the 5917 cards in the [EDHREC ready list](edhrec-ready-list.md) that is 
 - 1 × `{m}{m}, exile this card from your graveyard: put a flying counter, a deathtouch counter, and a lifelink counter on target creature. activate only as a sorcery` (Qarsi Revenant)
 - 1 × `when this creature enters, create n tokens that are copies of target noncreature permanent, except they're p/t dragon creatures in addition to their other types, and they have flying` (Astral Dragon)
 
-## target (92)
+## target (90)
 
 - 13 × `creatures` (Protection Magic, Cauldron of Souls, Swashbuckler Extraordinaire)
 - 5 × `creatures you control` (Eerie Interlude, Guardian of Faith, Verdurous Gearhulk)
@@ -109,7 +109,7 @@ Each of the 5917 cards in the [EDHREC ready list](edhrec-ready-list.md) that is 
 - 1 × `artifact, target creature, target enchantment,` (Decimate)
 - 1 × `noncreature permanents` (Terastodon)
 
-## trigger event (61)
+## trigger event (58)
 
 - 4 × `whenever enchanted land is tapped for mana, its controller adds an additional n mana of any color` (Fertile Ground, Trace of Abundance, Buried in the Garden)
 - 2 × `whenever enchanted land is tapped for mana, its controller adds an additional n mana in any combination of colors` (Dawn's Reflection, Market Festival)
@@ -127,7 +127,7 @@ Each of the 5917 cards in the [EDHREC ready list](edhrec-ready-list.md) that is 
 - 1 × `whenever n or more zombies you control deal combat damage to n or more of your opponents, you may draw cards equal to the number of opponents dealt damage this way. if you do, discard that many cards` (Hordewing Skaab)
 - 1 × `whenever n or more nontoken merfolk you control become tapped, create a p/t blue merfolk creature token with hexproof` (Deeproot Pilgrimage)
 
-## condition (55)
+## condition (52)
 
 - 5 × `this land entered this turn or if you control a basic land` (Dark Fortress, Gleaming Bastion, Hidden Lair)
 - 3 × `n or more mana was spent to cast that spell` (Exhibition Tidecaller, Thunderdrum Soloist, Muse Seeker)
@@ -135,7 +135,6 @@ Each of the 5917 cards in the [EDHREC ready list](edhrec-ready-list.md) that is 
 - 2 × `this creature remains on the battlefield` (Tishana's Tidebinder, Sower of Temptation)
 - 1 × `your devotion to red is less than n` (Purphoros, God of the Forge)
 - 1 × `you control a legendary creature` (The Shire)
-- 1 × `it's the first end step of the turn` (Y'shtola Rhul)
 - 1 × `your devotion to white is less than n` (Heliod, God of the Sun)
 - 1 × `your devotion to green is less than n` (Nylea, God of the Hunt)
 - 1 × `your devotion to green and white is less than n` (Karametra, God of Harvests)
@@ -144,10 +143,11 @@ Each of the 5917 cards in the [EDHREC ready list](edhrec-ready-list.md) that is 
 - 1 × `a nonland permanent left the battlefield this turn or a spell was warped this turn` (Elegy Acolyte)
 - 1 × `you don't control another dinosaur` (Pugnacious Hammerskull)
 - 1 × `it's the first instant spell` (Alania, Divergent Storm)
+- 1 × `it's not your turn` (Ghost Town)
 
-## amount (29)
+## amount (27)
 
-- 9 × `its power` (Threefold Thunderhulk, Itzquinth, Firstborn of Gishath, Widespread Brutality)
+- 8 × `its power` (Threefold Thunderhulk, Itzquinth, Firstborn of Gishath, Widespread Brutality)
 - 2 × `the power of target creature you control` (Soul's Majesty, Wall of Reverence)
 - 2 × `that much` (Foul-Tongue Shriek, Amazing Alliance)
 - 2 × `that many` (Illuminate History, Whirlpool Rider)
@@ -163,10 +163,9 @@ Each of the 5917 cards in the [EDHREC ready list](edhrec-ready-list.md) that is 
 - 1 × `any number of` (Flux)
 - 1 × `the mana value of target artifact or creature you control` (Fateful Handoff)
 
-## card filter (7)
+## card filter (6)
 
 - 2 × `creature card with mana value n` (Kinscaer Sentry, Paladin Elizabeth Taggerdy)
-- 1 × `spell` (Sunken Palace)
 - 1 × `island, pirate,` (Mary Read and Anne Bonny)
 - 1 × `nonbattle permanent` (Invasion of Tolvada)
 - 1 × `artifact, enchantment, and planeswalker` (Triumphant Reckoning)

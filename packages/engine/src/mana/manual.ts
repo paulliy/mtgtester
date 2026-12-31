@@ -19,7 +19,7 @@ import type { ManaEntry } from '../cards/ability';
 import type { EngineActionOption } from '../decisions';
 import { manaSourcesFor } from '../state/queries';
 import type { EnginePlayerState, GameContext } from '../state/types';
-import { sacrificesArePayable, type ManaSource, type PaymentPlan } from './cost';
+import { describeManaCost, sacrificesArePayable, type ManaSource, type PaymentPlan } from './cost';
 import { emptyPool, selectEntriesToSpend } from './pool';
 
 /** A choice set larger than this ("two mana in any combination of colors") is not offered. */
@@ -107,6 +107,10 @@ function describeSymbols(symbols: readonly (Color | 'C')[]): string {
   return symbols.map((symbol) => `{${symbol}}`).join('');
 }
 
+/** What sets one of two abilities that add the same mana apart. */
+const describeActivation = ({ manaCost }: ManaSource): string =>
+  manaCost === undefined ? 'its other ability' : `for ${describeManaCost(manaCost)}`;
+
 /**
  * All the mana `player`'s hand-only sources could add, every alternative at once: an upper bound,
  * for asking whether that mana would let them do anything automatic payment can't.
@@ -136,6 +140,8 @@ export function manualManaOptions(
     const outcomes = outcomesFor(source);
     if (outcomes === null) continue;
     for (const symbols of outcomes) {
+      // Sunken Palace adds {U} two ways: the second one says what it costs.
+      const label = `${perm.name}: add ${describeSymbols(symbols)}`;
       const payload: ActivateManaAbilityPayload = {
         kind: 'activateManaAbility',
         cardId: source.cardId,
@@ -144,9 +150,21 @@ export function manualManaOptions(
       };
       options.push({
         type: 'activateManaAbility',
-        description: `${perm.name}: add ${describeSymbols(symbols)}`,
+        description: options.some(
+          (option) =>
+            option.description === label &&
+            option.interaction?.kind === 'source' &&
+            option.interaction.sourceId === perm.id,
+        )
+          ? `${label} (${describeActivation(source)})`
+          : label,
         payload,
-        data: { sourceName: perm.name, symbols, abilityCosts: source.costs },
+        data: {
+          sourceName: perm.name,
+          symbols,
+          abilityCosts: source.costs,
+          ...(source.manaCost === undefined ? {} : { manaCost: describeManaCost(source.manaCost) }),
+        },
         interaction: { kind: 'source', sourceId: perm.id, sourceCardId: perm.cardId },
       });
     }

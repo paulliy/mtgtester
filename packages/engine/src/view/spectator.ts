@@ -28,7 +28,7 @@ import type {
   SpectatorState,
 } from '@mtg/shared';
 import { COMMANDER_DAMAGE_LETHAL } from '@mtg/shared';
-import { faceDownExileVisibleTo, isExiledFaceDown } from './face-down';
+import { faceDownExileVisibleTo, faceDownPermanentVisibleTo, isExiledFaceDown } from './face-down';
 import { computeCharacteristics } from '../effects/continuous';
 import { manaSourcesFor, scryfallIdOf } from '../state/queries';
 import { copyImageFace, knownHandOf, playerById } from '../state/objects';
@@ -91,8 +91,12 @@ function permanentView(ctx: GameContext, perm: EnginePermanent): SpectatorPerman
   return {
     id: perm.id,
     // The spectator projection sees everything; `buildPlayerBoardState` redacts a face-down
-    // permanent for everyone but its controller (CR 708.5).
-    name: perm.faceDown === true ? (ctx.defs.get(perm.oracleId)?.name ?? perm.name) : perm.name,
+    // permanent for everyone but its controller (CR 708.5). An effect that renames a permanent
+    // (The Irencrag, Witness Protection) shows on its tile.
+    name:
+      perm.faceDown === true
+        ? (ctx.defs.get(perm.oracleId)?.name ?? perm.name)
+        : (chars.name ?? perm.name),
     typeLine: perm.typeLine,
     manaCost: perm.manaCost,
     oracleText: perm.oracleText,
@@ -496,7 +500,8 @@ export function buildPlayerBoardState(ctx: GameContext, playerId: string): Playe
       };
     }),
     battlefield: spectator.battlefield.map((permanent) =>
-      !permanent.statuses.includes('faceDown') || permanent.controller === playerId
+      !permanent.statuses.includes('faceDown') ||
+      faceDownPermanentVisibleTo(ctx, permanent, playerId)
         ? permanent
         : // eslint-disable-next-line no-restricted-syntax -- a player projection or its redaction table, not a TokenSpec
           disclose(permanent, FACE_DOWN_PERMANENT_FIELDS, {
@@ -660,6 +665,11 @@ export function formatSpectatorLine(event: GameEvent): SpectatorLogLine | null {
       return {
         ...base,
         text: `removes a time counter from ${str(p, 'name') ?? 'a suspended card'} (${num(p, 'counters') ?? 0} left)`,
+      };
+    case 'suspendTimeCounterAdded':
+      return {
+        ...base,
+        text: `puts a time counter on ${str(p, 'name') ?? 'a suspended card'} (${num(p, 'counters') ?? 0} now)`,
       };
     case 'foretold':
       return { ...base, text: 'foretells a card' };

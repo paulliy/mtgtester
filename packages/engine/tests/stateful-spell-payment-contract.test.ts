@@ -782,10 +782,10 @@ describe('the mana planner on the stops main still had (bug 16)', () => {
     );
 
     it('a static a permanent leaving can start keeps the sacrifice bounds off', () => {
-      const holder = (condition: unknown) => [
+      const holder = (condition: unknown, keyword = 'haste') => [
         {
           staticEffects: [
-            { affects: { kind: 'self' }, op: { layer: 6, addKeyword: 'flying' }, condition },
+            { affects: { kind: 'self' }, op: { layer: 6, addKeyword: keyword }, condition },
           ],
           ruleStatics: [],
         },
@@ -816,6 +816,9 @@ describe('the mana planner on the stops main still had (bug 16)', () => {
         leavingPermanentsKeepProduction(holder({ kind: 'controlsYourCommander' }), false),
       ).toBe(true);
       expect(leavingPermanentsKeepProduction(holder({ kind: 'yourTurn' }), false)).toBe(true);
+      // A combat keyword reaches a payment only through a gate that reads keywords or power.
+      expect(leavingPermanentsKeepProduction(holder(devotion, 'flying'), false)).toBe(true);
+      expect(leavingPermanentsKeepProduction(holder(devotion, 'flying'), true)).toBe(false);
     });
 
     it('a damage replacement and a life tax give no production back when they end (fuzz-552)', () => {

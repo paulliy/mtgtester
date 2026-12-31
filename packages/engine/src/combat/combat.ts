@@ -1972,6 +1972,14 @@ function* declareAttackers(ctx: GameContext): GameGen<void> {
     ctx.state.attackersThisTurn[ap.id] = [
       ...new Set([...before, ...declared.map((attacker) => attacker.id)]),
     ];
+    const attacked = ((ctx.state.attackedOnOwnTurns ??= {})[ap.id] ??= { latest: [], before: [] });
+    // Attacking a planeswalker isn't attacking its controller (CR 506.2).
+    for (const { attacking, attackingPlaneswalker } of declared)
+      if (attacking !== null && attackingPlaneswalker === null)
+        if (!attacked.latest.includes(attacking)) attacked.latest.push(attacking);
+    (((ctx.state.turnHistory ??= {}).attackPowers ??= {})[ap.id] ??= []).push(
+      declared.reduce((sum, attacker) => sum + effectivePT(ctx, attacker).power, 0),
+    );
   }
   const defendingPlayers = [...new Set(declared.map((a) => a.attacking as PlayerId))];
   for (const defId of defendingPlayers) {
@@ -2041,6 +2049,9 @@ function blockCandidatesFor(
         return requirements === 0 ? [] : [[attacker.id, requirements] as const];
       }),
     );
+    // A block that costs anything is never required (CR 509.1c).
+    if (ctx.state.turnHistory?.blockTax !== undefined)
+      return { candidates: able.map((entry) => ({ ...entry, mustBlock: false })) };
     const mustBlock = (blocker: EnginePermanent): boolean => blocker.mustBlockThisTurn === true;
     /** Attackers this creature must block this turn if able (Grappling Hook), one requirement each. */
     const owed = (blocker: EnginePermanent, attackerId: ObjectId): number =>
@@ -2104,6 +2115,26 @@ function blockCandidatesFor(
       requirements: { problem, most },
     };
   });
+}
+
+/** "Can't block unless their controller pays {X} for each blocking creature" (War Cadence). */
+const blockTaxFor = (ctx: GameContext, blocking: number): ParsedManaCost => ({
+  ...emptyCost(),
+  generic: blocking * (ctx.state.turnHistory?.blockTax ?? 0),
+});
+
+/** Whether the creatures' controller can pay for this many of them to block (CR 509.1d-f). */
+function canPayBlockTax(ctx: GameContext, defenderId: PlayerId, blocking: number): boolean {
+  const cost = blockTaxFor(ctx, blocking);
+  if (cost.generic === 0) return true;
+  const player = playerById(ctx, defenderId);
+  return canPay(
+    cost,
+    player.manaEntries,
+    manaSourcesFor(ctx, defenderId),
+    allowanceFor(ctx, defenderId, { kind: 'other' }),
+    player.life,
+  );
 }
 
 /** How many creatures may block an attacker, when any do. */
@@ -2261,6 +2292,14 @@ function validateBlockDeclaration(
   const blocking = candidates.filter(
     ({ blocker }) => (assignment.get(blocker.id) ?? null) !== null,
   );
+  const defenderId = blocking[0]?.blocker.controllerId;
+  if (defenderId !== undefined && !canPayBlockTax(ctx, defenderId, blocking.length))
+    for (const { blocker } of blocking)
+      violations.push({
+        subjectId: blocker.id,
+        kind: 'blockTax',
+        message: `Not enough mana to pay for every blocking creature at once`,
+      });
   const lone = blocking.length === 1 ? blocking[0]?.blocker : undefined;
   if (lone !== undefined && cantActAlone(ctx, lone, 'cantBlockAlone'))
     violations.push({
@@ -2440,6 +2479,16 @@ function applyBlockDeclaration(
     );
     queueRingBlockedTriggers(ctx, attacker, blockers);
   }
+}
+
+function* payBlockTax(
+  ctx: GameContext,
+  defenderId: PlayerId,
+  assignment: ReadonlyMap<ObjectId, ObjectId | null>,
+): GameGen<void> {
+  const blocking = [...assignment.values()].filter((attackerId) => attackerId !== null).length;
+  const cost = blockTaxFor(ctx, blocking);
+  if (cost.generic > 0) yield* payManaCost(ctx, playerById(ctx, defenderId), cost);
 }
 
 /**
@@ -2681,6 +2730,7 @@ function* declareBlockers(ctx: GameContext): GameGen<void> {
       if (violations.length === 0) {
         const extra = yield* chooseExtraBlocks(ctx, block, incoming, lastAssignment, chooser);
         applyBlockDeclaration(ctx, defenderId, candidates, lastAssignment, extra);
+        yield* payBlockTax(ctx, defenderId, lastAssignment);
         applied = true;
         break;
       }
@@ -2691,6 +2741,7 @@ function* declareBlockers(ctx: GameContext): GameGen<void> {
       const repaired = repairBlockDeclaration(ctx, block, lastAssignment);
       const extra = yield* chooseExtraBlocks(ctx, block, incoming, repaired, chooser);
       applyBlockDeclaration(ctx, defenderId, candidates, repaired, extra);
+      yield* payBlockTax(ctx, defenderId, repaired);
       emit(
         ctx,
         'blockDeclarationRepaired',

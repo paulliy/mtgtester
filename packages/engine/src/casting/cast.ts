@@ -7,6 +7,7 @@ import { controllersOf } from '../targets/legality';
 import { castingPreviewContext } from './preview';
 import { castingCheckpoint } from './checkpoint';
 import { countBounds, isCountSlot } from '../targets/count-bounds';
+import { controlledLimit } from '../effects/loose-ends';
 import { describeTargetForLog, dividedOver } from '../targets/division';
 import { countTargetsCanComplete, type CountedTargetChoices } from '../targets/announcement';
 import { chooseSpellPayment, paidColorsRead, planSpellPayment } from '../mana/spell-payment';
@@ -57,6 +58,7 @@ import {
   queueCastTriggers,
   queueKeywordCastTriggers,
   noteCrime,
+  queueOtherTargetedTriggers,
   queueTriggersForEvent,
   recordCardLeftGraveyard,
   removeFromCurrentZone,
@@ -265,6 +267,7 @@ export function queueBecomesTargetedTriggers(
       };
     });
   queueTriggersForEvent(ctx, 'becomesTargeted', subjects);
+  queueOtherTargetedTriggers(ctx, sourceControllerId, [...new Set(targets)], stackId);
 }
 
 function validatePlayFromZonePermission(
@@ -443,7 +446,11 @@ export function* chooseCountTargets(
       divided === undefined
         ? undefined
         : evaluateValueIn(ctx, divided.total, { controllerId: playerId, sourceCardId, x });
-    const maximum = Math.min(bounds.max, total ?? Infinity);
+    const maximum = Math.min(
+      bounds.max,
+      total ?? Infinity,
+      controlledLimit(ctx, spec, ordinaryTargets, playerId),
+    );
     const picked: ObjectId[] = [];
     // Arena: an opponent the controller picks chooses among their own permanents.
     const chooserId =
@@ -477,6 +484,7 @@ export function* chooseCountTargets(
       );
       if (candidates.length === 0) break;
       const canStop =
+        spec.oneFromEach !== true &&
         picked.length >= bounds.min &&
         countTargetsCanComplete(
           ctx,
@@ -1531,6 +1539,10 @@ function* proposeCast(
     ...(manaPayment.colorsOfManaSpent > 0
       ? { colorsOfManaSpentToCast: manaPayment.colorsOfManaSpent }
       : {}),
+    ...(manaPayment.blackManaSpent > 0 ? { blackManaSpentToCast: manaPayment.blackManaSpent } : {}),
+    ...(manaPayment.desertManaSpent > 0
+      ? { desertManaSpentToCast: manaPayment.desertManaSpent }
+      : {}),
     ...(manaPayment.artifactManaSpent > 0
       ? { artifactManaSpentToCast: manaPayment.artifactManaSpent }
       : {}),
@@ -1618,6 +1630,8 @@ function* proposeCast(
       ...(paidColorsRead(printedSpellDef).length > 0
         ? { manaColorsSpent: manaPayment.manaColorsSpent }
         : {}),
+      blackManaSpent: manaPayment.blackManaSpent,
+      desertManaSpent: manaPayment.desertManaSpent,
       ...costFacts,
     },
   });

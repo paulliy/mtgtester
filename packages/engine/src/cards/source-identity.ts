@@ -47,6 +47,8 @@ export interface ObjectFacts extends SourceCastState {
   manaValue: number;
   counters: Record<string, number>;
   tapped: boolean;
+  /** Every type of mana it could produce, noted only for a waiting ability that asks (Mana Web). */
+  producibleMana?: string[];
   loseAbilities?: boolean;
   hadToAttackThisCombat: boolean;
   /**

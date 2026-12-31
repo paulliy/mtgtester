@@ -44,6 +44,7 @@ import type {
   AbilityCost,
   ActivatedAbility,
   AlternativeCast,
+  CharacteristicChange,
   MdfcLandFace,
   WardCost,
 } from './ability';
@@ -156,7 +157,12 @@ import { parseForEachCount } from './grammar/amount-forms';
 import { collectSlotDiagnostics, type SlotFailure } from './grammar/diagnostics';
 import type { Condition } from './condition';
 import { countPermanents } from './condition';
-import { CREATURE_TYPE_BY_LOWER, CREATURE_TYPES, LAND_TYPES } from './creature-types';
+import {
+  CREATURE_TYPE_BY_LOWER,
+  CREATURE_TYPES,
+  LAND_TYPES,
+  NONBASIC_LAND_TYPES,
+} from './creature-types';
 import { parseCharacteristicPredicates } from './grammar/characteristics';
 import { parsePermissionStatic } from './grammar/permission-statics';
 import { parseStaticSentence } from './grammar/static-sentence';
@@ -1301,6 +1307,21 @@ function parseManaProduction(effectText: string, card: OracleCard): ManaAbilityS
       return { ...base, restriction };
     }
   }
+  // "Add {U}. Put a time counter on Trenzalore Clocktower." is one mana ability (CR 605.1a).
+  {
+    const m = effectText.match(/^(add [^.]+)\. put an? ([a-z]+) counter on (?:~|this land)$/);
+    if (m !== null) {
+      const base = parseManaProduction(m[1] as string, card);
+      if (base === null) return null;
+      return {
+        ...base,
+        onActivate: [
+          ...(base.onActivate ?? []),
+          { op: 'putCounters', target: 'source', counter: m[2] as string, count: 1 },
+        ],
+      };
+    }
+  }
   // "If that mana is spent on an instant or sorcery spell, that spell can't be countered"
   // (Boseiju, Who Shelters All), "… on a creature spell, it gains haste" (Hall of the Bandit
   // Lord): the mana itself is unrestricted, and no ability triggers (CR 106.6).
@@ -1792,21 +1813,35 @@ function parseActivatedLine(line: string, card: OracleCard): ActivatedAbility | 
   };
 }
 
-/** The land types that aren't basic land types (CR 205.3i). */
-const NONBASIC_LAND_TYPES = [
-  'Cave',
-  'Desert',
-  'Gate',
-  'Lair',
-  'Locus',
-  'Mine',
-  'Planet',
-  'Power-Plant',
-  'Sphere',
-  'Tower',
-  'Town',
-  "Urza's",
+/** "It becomes a 0/0 Elemental creature with haste. It's still a land." */
+const AWAKENED: CharacteristicChange[] = [
+  { op: { layer: 4, addTypes: ['Creature'], addSubtypes: ['Elemental'] } },
+  { op: { layer: 6, addKeyword: 'haste' } },
+  { op: { layer: 7, sublayer: 'b', power: constant(0), toughness: constant(0) } },
 ];
+
+/** A spell cast for its awaken cost: its own instructions, then the land's (CR 702.113a). */
+function awakenedAbility(
+  targets: readonly TargetSpec[],
+  effects: readonly Effect[],
+  counters: number,
+): Ability {
+  const land = targets.length;
+  return {
+    kind: 'spell',
+    targets: [...targets, { kind: 'land', controller: 'you' }],
+    effects: [
+      ...effects,
+      { op: 'putCounters', target: land, counter: '+1/+1', count: constant(counters) },
+      {
+        op: 'changeCharacteristics',
+        target: land,
+        duration: 'permanent',
+        changes: AWAKENED,
+      },
+    ],
+  };
+}
 
 /**
  * "This land is every nonbasic land type" (Planar Nexus): a characteristic-defining ability, so the
@@ -2370,6 +2405,23 @@ export function parseQuotedGrant(
 ): ContinuousOp[] | null {
   const shortName = selfName.split(',')[0] as string;
   const names = (card.oracleText.match(/"[^"]*"/g) ?? []).some((text) => text.includes(shortName));
+  // "… for each Aura and Equipment attached to this creature other than Animal Friend": the one
+  // name a quoted ability may use, since the layers can say which permanent grants it.
+  if (/ attached to this creature other than ~\.?$/.test(quoted)) {
+    const ops = parseQuotedAbility(quoted.replace(/ other than ~/, ''), card);
+    return ops?.length === 1 && ops[0] !== undefined && 'addTrigger' in ops[0]
+      ? [
+          {
+            ...ops[0],
+            addTrigger: {
+              ...ops[0].addTrigger,
+              description: `${ops[0].addTrigger.description} other than ${selfName}.`,
+            },
+            exceptGranter: true,
+          },
+        ]
+      : null;
+  }
   if (names && quoted.includes('~')) return null;
   return parseQuotedAbility(quoted, card);
 }
@@ -3168,7 +3220,7 @@ const ENCHANTED_LAND_MANA_RIDER_RE =
  * as the land's mana ability resolves, to the player who tapped it.
  */
 const SAME_TYPE_LAND_MANA_RIDER_RE =
-  /^whenever (you tap|a player taps) a land for mana, (?:add|that player adds) one mana of any type that land produced$/;
+  /^whenever (you tap|a player taps) a land for mana, (?:add|that player adds) one mana of any type that land produced(?:, and (?:~|this enchantment) deals (\d+) damage to the player)?$/;
 /** "Whenever you tap a Swamp for mana, add an additional {B}" (Nirkana Revenant, Crypt Ghast). */
 const TAPPED_LAND_FIXED_MANA_RIDER_RE =
   /^whenever you tap an? ([a-z]+) for mana, add (?:an additional )?((?:\{[wubrgc]\})+)$/;
@@ -5469,6 +5521,8 @@ function parseRuleStaticLine(lower: string, card: OracleCard): RuleStatic[] | nu
           kind: 'manaActivationRider',
           // "a player taps a land": every land, and the mana goes to whoever tapped it.
           source: m[1] === 'you tap' ? allOf(ofType('Land'), YOURS) : ofType('Land'),
+          // Overabundance: part of the same triggered mana ability (CR 605.1b).
+          ...(m[2] === undefined ? {} : { damage: Number(m[2]) }),
           add: { kind: 'oneOfProducedTypes' },
         },
       ];
@@ -6241,7 +6295,10 @@ function parseKeywordAlternative(lower: string): AlternativeCast | null {
   const text = m[2]!.toUpperCase();
   const cost = parseManaCost(text as never);
   if (cost.cost === null || cost.unsupportedSymbols.length > 0) return null;
-  const mechanic = m[1] as Exclude<NonNullable<AlternativeCast['mechanic']>, 'flash' | 'prowl'>;
+  const mechanic = m[1] as Exclude<
+    NonNullable<AlternativeCast['mechanic']>,
+    'awaken' | 'flash' | 'harmonize' | 'prowl'
+  >;
   const base = { kind: 'nonMana' as const, manaCost: cost.cost, mechanic };
   switch (mechanic) {
     case 'warp':
@@ -6502,6 +6559,7 @@ function interpretOracleCard(card: OracleCard): CardDefinition {
   let entersAsCopy: CardDefinition['entersAsCopy'];
   /** The way to cast it that needs a commander as its target (Timely Ward). */
   let flashTargetsCommander: AlternativeCast | undefined;
+  let awakened = 0;
   let alternativeCasts: import('./ability').AlternativeCast[] | undefined =
     mdfcLandFace === null ? undefined : [mdfcLandFace];
 
@@ -6751,7 +6809,7 @@ function interpretOracleCard(card: OracleCard): CardDefinition {
     // "Choose a color. White creatures you control gain protection from the chosen color …" (Brave
     // the Elements): one color, chosen as the grant resolves.
     .replace(
-      /\b(C|c)hoose a color\. ([^.\n]+? gain protection from) the chosen color (until end of turn)/g,
+      /\b(?<!you may )(C|c)hoose a color\. ([^.\n]+? gain protection from) the chosen color (until end of turn)/g,
       '$2 the color of your choice $3',
     )
     // "This land becomes a 3/4 Elemental creature until end of turn. It's still a land.": the
@@ -6931,6 +6989,59 @@ function interpretOracleCard(card: OracleCard): CardDefinition {
       if (alternativeCasts === undefined) alternativeCasts = [];
       alternativeCasts.push(retraceCast(costResult.cost));
       continue;
+    }
+    // Harmonize (CR 702.180a): `withHarmonize` offers it once for each creature worth tapping.
+    // Awaken (CR 702.113a): its ability is the spell's own and the land's, joined once both are read.
+    {
+      const harmonize = lower.match(/^harmonize ((?:\{[^}]+\})+)$/);
+      const awaken = lower.match(/^awaken (\d+)[\u2014\u2013-]((?:\{[^}]+\})+)$/);
+      const price = harmonize?.[1] ?? awaken?.[2];
+      const cost =
+        price === undefined || !isSpell ? null : parseManaCost(price.toUpperCase() as never).cost;
+      if (cost !== null) {
+        alternativeCasts ??= [];
+        if (awaken === null)
+          alternativeCasts.push({
+            kind: 'nonMana',
+            from: 'graveyard',
+            mechanic: 'harmonize',
+            manaCost: cost,
+            exileOnResolution: true,
+            description: line,
+          });
+        else {
+          awakened = Number(awaken[1]);
+          alternativeCasts.push({
+            kind: 'overload',
+            mechanic: 'awaken',
+            manaCost: cost,
+            description: line,
+          });
+        }
+        continue;
+      }
+    }
+    // Casualty and gravestorm printed on the spell itself, as `spellsHaveKeyword` grants them.
+    if (isSpell) {
+      const casualty = lower.match(/^casualty (\d+)$/);
+      if (casualty !== null || lower === 'gravestorm') {
+        ruleStatics.push({
+          kind: 'hasSpellKeyword',
+          grants:
+            casualty === null
+              ? { ability: 'gravestorm' }
+              : { ability: 'casualty', power: Number(casualty[1]) },
+        });
+        continue;
+      }
+      if (lower === 'paradigm') {
+        spellEffects.push({ op: 'capstoneParadigm', minimumManaValue: 0 });
+        continue;
+      }
+      if (lower === 'cipher') {
+        spellEffects.push({ op: 'cipherEncode' });
+        continue;
+      }
     }
     // "Flashback—Sacrifice three creatures" (Dread Return): a flashback cost with no mana at all.
     {
@@ -9528,10 +9639,18 @@ function interpretOracleCard(card: OracleCard): CardDefinition {
       reasons.push(`non-numeric power/toughness "${card.toughness}"`);
   }
 
+  // Throes of Chaos: a spell that is nothing but its cascade does nothing as it resolves.
+  const onlyCasts = keywords.includes('cascade');
   // A spell that parsed to zero effects does nothing when it resolves â€” that is almost
   // certainly a modeling gap, not a real no-op card. A modal spell's `effects` list is
   // deliberately empty (its modes carry the effects instead), so it is exempted here.
-  if (isSpell && spellEffects.length === 0 && spellModes === undefined && reasons.length === 0) {
+  if (
+    isSpell &&
+    spellEffects.length === 0 &&
+    spellModes === undefined &&
+    !onlyCasts &&
+    reasons.length === 0
+  ) {
     reasons.push('instant/sorcery with no interpretable effect');
   }
 
@@ -9643,7 +9762,7 @@ function interpretOracleCard(card: OracleCard): CardDefinition {
               }
             : {}),
         spellAbility:
-          (isSpell && (spellEffects.length > 0 || spellModes !== undefined)) ||
+          (isSpell && (spellEffects.length > 0 || spellModes !== undefined || onlyCasts)) ||
           (card.subtypes.includes('Aura') && spellTargets.length > 0)
             ? {
                 kind: 'spell',
@@ -9664,18 +9783,22 @@ function interpretOracleCard(card: OracleCard): CardDefinition {
         ...(alternativeCasts
           ? {
               alternativeCasts: alternativeCasts.map((cast) =>
-                cast === flashTargetsCommander
-                  ? {
-                      ...cast,
-                      ability: {
-                        kind: 'spell' as const,
-                        targets: spellTargets.map((target, slot) =>
-                          slot === 0 ? { ...target, filter: withCommander(target.filter) } : target,
-                        ),
-                        effects: spellEffects,
-                      },
-                    }
-                  : cast,
+                cast.mechanic === 'awaken'
+                  ? { ...cast, ability: awakenedAbility(spellTargets, spellEffects, awakened) }
+                  : cast === flashTargetsCommander
+                    ? {
+                        ...cast,
+                        ability: {
+                          kind: 'spell' as const,
+                          targets: spellTargets.map((target, slot) =>
+                            slot === 0
+                              ? { ...target, filter: withCommander(target.filter) }
+                              : target,
+                          ),
+                          effects: spellEffects,
+                        },
+                      }
+                    : cast,
               ),
             }
           : {}),

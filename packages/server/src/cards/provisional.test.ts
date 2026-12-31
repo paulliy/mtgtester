@@ -18,21 +18,21 @@ import {
 } from './provisional';
 import { loadProvisionalCatalog } from './provisional-load';
 import { unmodeledCardNames } from '../match/setup';
+import { UNREAD_NAME, UNREAD_PATCH_TEXT, UNREAD_ROW } from './unread-card.fixtures';
 
 const REPO = resolve(__dirname, '../../../..');
 const PINNED = JSON.parse(
   readFileSync(join(REPO, 'packages/server/fixtures/edhrec-pinned-oracle.json'), 'utf8'),
 ) as Array<{ card: OracleCard }>;
 const cardNamed = (name: string): OracleCard => {
+  if (name === UNREAD_NAME) return UNREAD_ROW.card;
   const row = PINNED.find((r) => r.card.name === name);
   if (row === undefined) throw new Error(`${name} is not pinned`);
   return row.card;
 };
 
-/** A real checked patch from the queue: Trenzalore Clocktower's compiled activated ability. */
-const CLOCKTOWER = 'Trenzalore Clocktower';
-const CLOCKTOWER_PATCH =
-  'docs/reviews/card-compiler-trial-chunk-005/patches/trenzalore-clocktower.json';
+/** A card the engine can't read, and the patch that models it. */
+const CLOCKTOWER = UNREAD_NAME;
 
 const sha = (text: string): string => createHash('sha256').update(text).digest('hex');
 
@@ -53,7 +53,7 @@ function fixtureRoot(
   build: (clocktower: Entry, patchText: string) => { entries: Entry[]; demoted?: unknown },
 ): string {
   const root = mkdtempSync(join(tmpdir(), 'provisional-'));
-  const patchText = readFileSync(join(REPO, CLOCKTOWER_PATCH), 'utf8');
+  const patchText = UNREAD_PATCH_TEXT;
   mkdirSync(join(root, 'patches'), { recursive: true });
   writeFileSync(join(root, 'patches/clocktower.json'), patchText);
   const clocktower: Entry = {

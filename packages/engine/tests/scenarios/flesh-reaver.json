@@ -1,0 +1,43 @@
+{
+  "schemaVersion": 1,
+  "card": "Flesh Reaver",
+  "supportCards": [],
+  "scenarios": [
+    {
+      "id": "flesh-reaver-hurts-both-ways",
+      "title": "Flesh Reaver: an unblocked hit",
+      "clauses": [1],
+      "instructions": ["Attack P2 with Flesh Reaver."],
+      "expectedOutcome": "P2 loses 4 life, and so does P1.",
+      "continue": {
+        "throughCombat": true
+      },
+      "seats": {
+        "P1": {
+          "battlefield": ["Flesh Reaver"]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "Declare attackers",
+          "targets": ["P2"]
+        }
+      ],
+      "expect": [
+        {
+          "life": {
+            "player": "P2",
+            "equals": 36
+          }
+        },
+        {
+          "life": {
+            "player": "P1",
+            "equals": 36
+          }
+        }
+      ]
+    }
+  ]
+}

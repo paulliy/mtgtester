@@ -35,6 +35,7 @@ import {
   stableSelector,
 } from './payment-stability';
 import type { Condition } from '../cards/condition';
+import type { Characteristics } from '../cards/continuous-types';
 import type { Selector } from '../cards/selector';
 import { countWork } from '../work-counters';
 
@@ -140,6 +141,18 @@ function ceilingSource(source: ManaSource, units: ManaUnit[]): ManaSource {
   return { ...unlinked, units };
 }
 
+/**
+ * The mana abilities a payment can activate. One that only works by hand with priority (Wall of
+ * Roots, Lion's Eye Diamond) is never among the sources (`manaSourcesFor`), so its cost and
+ * production say nothing about a payment. Reading them dropped every bound, and one Wall of Roots
+ * beside a Treasure halted the game on an unpayable spell (random deck 7393).
+ */
+function paymentAbilities(chars: Characteristics): Characteristics['manaAbilities'] {
+  return chars.manaAbilities.filter(
+    (ability) => ability.manualOnly !== true && ability.onlyAsInstant !== true,
+  );
+}
+
 export function needsStatefulManaPayment(
   ctx: GameContext,
   player: EnginePlayerState,
@@ -149,7 +162,7 @@ export function needsStatefulManaPayment(
   const charsOf = battlefieldCharacteristics(ctx);
   const abilities = ctx.state.battlefield
     .filter((p) => p.controllerId === player.id)
-    .flatMap((p) => charsOf(p).manaAbilities);
+    .flatMap((p) => paymentAbilities(charsOf(p)));
   return (
     abilities.some((a) => !activationInvariantProduction(a)) ||
     (abilities.some((a) => (a.onActivate?.length ?? 0) > 0) &&
@@ -622,7 +635,7 @@ export function searchPayment(
   const ownCharacteristics = ctx.state.battlefield
     .filter((permanent) => permanent.controllerId === player.id)
     .map(charsOf);
-  const ownAbilities = ownCharacteristics.flatMap((chars) => chars.manaAbilities);
+  const ownAbilities = ownCharacteristics.flatMap(paymentAbilities);
   const payerBudget = lifeBudget(ctx, player, lifeReserved);
   /** Pips a payment may leave to life, so no mana need be found for them. */
   const lifePips = pipsPayableWithLife(cost, payerBudget);
@@ -655,7 +668,7 @@ export function searchPayment(
     (permanent) =>
       onlyCreaturesSacrificed &&
       !isCreature(permanent) &&
-      charsOf(permanent).manaAbilities.every((ability) =>
+      paymentAbilities(charsOf(permanent)).every((ability) =>
         (ability.costs ?? []).every((cost) => STAYING_COST_KINDS.has(cost.kind)),
       ),
   );
@@ -772,7 +785,8 @@ export function searchPayment(
       (permanent.controlChanges ?? []).some(
         (change) =>
           change.duration.kind === 'whileSourceOnBattlefield' ||
-          change.duration.kind === 'whileAttachedSource',
+          change.duration.kind === 'whileAttachedSource' ||
+          change.duration.kind === 'whileCounter',
       ),
     );
   // Power counts in both only for a selector that reads it: "the number of Elves" (Wirewood
@@ -814,7 +828,7 @@ export function searchPayment(
   // only try every subset of activations proving so (fuzz-11: {2}{B} and 32 life at 29 life,
   // sixteen lands, halted after a minute).
   const lifeCanRise = ownCharacteristics.some((chars) =>
-    chars.manaAbilities.some((ability) =>
+    paymentAbilities(chars).some((ability) =>
       (ability.onActivate ?? []).some(
         (effect) =>
           effect.op === 'gainLife' ||

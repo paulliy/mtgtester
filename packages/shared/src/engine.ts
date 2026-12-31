@@ -237,6 +237,8 @@ export interface CombatViolation {
     | 'minBlockers'
     | 'maxBlockers'
     | 'blockRequirement'
+    /** War Cadence: not enough mana to pay for every blocking creature. */
+    | 'blockTax'
     | 'attackWithAll'
     | 'mustAttack';
   message: string;

@@ -1,0 +1,58 @@
+{
+  "schemaVersion": 1,
+  "card": "Germination Practicum",
+  "supportCards": [
+    {
+      "name": "Scenario Bear",
+      "typeLine": "Creature — Bear",
+      "manaCost": "{1}",
+      "power": "2",
+      "toughness": "2"
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "germination-practicum-grows-every-turn",
+      "title": "Germination Practicum: a copy on your next turn",
+      "clauses": [1, 2],
+      "instructions": ["Cast Germination Practicum. At your next first main phase, cast the copy."],
+      "expectedOutcome": "Scenario Bear has four +1/+1 counters.",
+      "continue": {
+        "throughPrecombatMains": 4
+      },
+      "seats": {
+        "P1": {
+          "battlefield": ["Mountain", "Mountain", "Mountain", "Forest", "Forest", "Scenario Bear"],
+          "hand": ["Germination Practicum"]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/^Cast Germination Practicum/"
+        },
+        {
+          "player": "P1",
+          "choose": "/^Cast the copy/"
+        }
+      ],
+      "expect": [
+        {
+          "counters": {
+            "card": "Scenario Bear",
+            "counter": "+1/+1",
+            "equals": 4,
+            "player": "P1"
+          }
+        },
+        {
+          "zone": {
+            "player": "P1",
+            "zone": "exile",
+            "has": ["Germination Practicum"]
+          }
+        }
+      ]
+    }
+  ]
+}

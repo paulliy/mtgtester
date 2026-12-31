@@ -814,7 +814,7 @@ export function resolveDynamicUnits(
 export function producibleTypes(ctx: GameContext, perm: EnginePermanent): Set<string> {
   return new Set(
     computeCharacteristics(ctx, perm).manaAbilities.flatMap((ability) =>
-      resolveDynamicUnits(ctx, ability, perm).units.flat(),
+      resolveDynamicUnits(ctx, resolveConditionalUnits(ctx, ability, perm), perm).units.flat(),
     ),
   );
 }
@@ -1926,6 +1926,18 @@ function manaSources(
         return alternatives.map((made, alternative) => {
           const next = {
             ...rest,
+            ...(rider.damage === undefined
+              ? {}
+              : {
+                  onActivate: [
+                    ...(rest.onActivate ?? []),
+                    {
+                      op: 'damageController' as const,
+                      amount: rider.damage,
+                      sourceCardId: entry.sourceCardId,
+                    },
+                  ],
+                }),
             units: made.units,
             ...(made.linked === true ? { linked: true as const } : {}),
             stateDependentProduction: true as const,
@@ -2377,7 +2389,10 @@ export function grantedSpellKeywords(
   spell: SpellBeingCast,
 ): GrantedSpellKeyword[] {
   let candidate: SelectorCandidate | undefined;
-  return gatherRuleStatics(ctx).flatMap(({ static: rule, controllerId, sourceCardId }) => {
+  const printed = spell.def.ruleStatics.flatMap((rule) =>
+    rule.kind === 'hasSpellKeyword' ? [rule.grants] : [],
+  );
+  const granted = gatherRuleStatics(ctx).flatMap(({ static: rule, controllerId, sourceCardId }) => {
     if (rule.kind !== 'spellsHaveKeyword' || controllerId !== casterId) return [];
     candidate ??= spellCandidate(ctx, casterId, spell.def, spell.cardId);
     return rule.filter === undefined ||
@@ -2385,6 +2400,7 @@ export function grantedSpellKeywords(
       ? [rule.grants]
       : [];
   });
+  return [...printed, ...granted];
 }
 
 /** The spell being priced or timed: the face cast, and the card it is cast from. */
@@ -3052,6 +3068,12 @@ export function activatingAbilitiesBlockedFor(
 ): boolean {
   // Trickbind: this object's activated abilities, mana abilities among them, for the turn.
   if (permanent.abilitiesOffTurn === ctx.state.turnNumber) return true;
+  if (
+    ctx.state.blockRestrictions?.some(
+      (entry) => entry.detained === true && entry.objectIds.includes(permanent.id),
+    ) === true
+  )
+    return true;
   return statics.some((entry) => {
     if (entry.static.kind !== 'cantActivateAbilities') return false;
     if (manaAbility && entry.static.exceptManaAbilities === true) return false;
