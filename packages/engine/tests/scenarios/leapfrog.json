@@ -1,0 +1,83 @@
+{
+  "schemaVersion": 1,
+  "card": "Leapfrog",
+  "supportCards": [
+    {
+      "name": "Scenario Tonic",
+      "typeLine": "Instant",
+      "manaCost": "{U}",
+      "oracleText": "You gain 3 life."
+    },
+    {
+      "name": "Scenario Pup",
+      "typeLine": "Creature — Dog",
+      "manaCost": "{U}",
+      "oracleText": "",
+      "power": "1",
+      "toughness": "1"
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "leapfrog-flies-after-an-instant",
+      "title": "Leapfrog: takes off at your first instant",
+      "clauses": [1],
+      "instructions": ["Cast Scenario Tonic with Maskwood Nexus on your side."],
+      "expectedOutcome": "You gain 3 life, and Leapfrog has flying for the rest of the turn.",
+      "seats": {
+        "P1": {
+          "hand": ["Scenario Tonic"],
+          "battlefield": ["Leapfrog", "Maskwood Nexus", "Island"]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/^Cast Scenario Tonic/"
+        }
+      ],
+      "expect": [
+        {
+          "keywords": {
+            "card": "Leapfrog",
+            "has": ["flying"]
+          }
+        }
+      ]
+    },
+    {
+      "id": "leapfrog-stays-down-after-a-creature",
+      "title": "Leapfrog: a creature spell doesn’t count",
+      "clauses": [1],
+      "instructions": ["Cast Scenario Pup with Maskwood Nexus on your side."],
+      "expectedOutcome": "Scenario Pup is on the battlefield, and Leapfrog doesn’t have flying.",
+      "seats": {
+        "P1": {
+          "hand": ["Scenario Pup"],
+          "battlefield": ["Leapfrog", "Maskwood Nexus", "Island"]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/^Cast Scenario Pup/"
+        }
+      ],
+      "expect": [
+        {
+          "zone": {
+            "player": "P1",
+            "zone": "battlefield",
+            "has": ["Scenario Pup"]
+          }
+        },
+        {
+          "keywords": {
+            "card": "Leapfrog",
+            "lacks": ["flying"]
+          }
+        }
+      ]
+    }
+  ]
+}

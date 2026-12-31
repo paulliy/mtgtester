@@ -1453,6 +1453,7 @@ export const SOURCE_FILES = [
   'packages/engine/tests/scenarios/lazotep-quarry.json',
   'packages/engine/tests/scenarios/leadership-vacuum.json',
   'packages/engine/tests/scenarios/leaf-crowned-elder.json',
+  'packages/engine/tests/scenarios/leapfrog.json',
   'packages/engine/tests/scenarios/legate-lanius-caesars-ace.json',
   'packages/engine/tests/scenarios/legion-loyalty.json',
   'packages/engine/tests/scenarios/legions-initiative.json',

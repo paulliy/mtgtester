@@ -589,7 +589,7 @@ describe('Treasure boards', () => {
   });
 
   it('stateful-planner-treasure-departure — a static that reads an artifact count keeps a Treasure board on the search', () => {
-    // "As long as you control three or fewer artifacts, lands you control have flying": it strips
+    // "As long as you control three or fewer artifacts, lands you control have haste": it strips
     // nothing, so a leaving Treasure gives nothing back, but sacrificing one changes the count it
     // reads (`departuresCannotAddCapacity`). Main's bound refuses that board; so does the static solve.
     const treasures = (withStatic: boolean) =>
@@ -598,13 +598,13 @@ describe('Treasure boards', () => {
         spawn(c, 'P1', forest());
         for (let i = 0; i < 3; i++) spawn(c, 'P1', treasure());
         if (!withStatic) return;
-        const counter = spawn(c, 'P1', artifact('Test Counter', 'Flying'));
+        const counter = spawn(c, 'P1', artifact('Test Counter', 'Haste'));
         c.defs.set(counter.oracleId, {
           ...c.defs.get(counter.oracleId)!,
           staticEffects: [
             {
               affects: { kind: 'type', value: 'Land' },
-              op: { layer: 6, addKeyword: 'flying' },
+              op: { layer: 6, addKeyword: 'haste' },
               condition: {
                 kind: 'countPermanents',
                 selector: { kind: 'type', value: 'Artifact' },
@@ -718,6 +718,62 @@ describe('Treasure boards', () => {
     );
     expect(ctx.state.stack.some((entry) => entry.description.includes(spell.name))).toBe(true);
     expect(ctx.state.battlefield.some((p) => p.name === 'Test Martyr')).toBe(false);
+  });
+
+  it('stateful-planner-by-hand — an ability no payment can activate leaves the bound alone (random deck 7393)', () => {
+    const ctx = board((c) => {
+      for (let i = 0; i < 5; i++) spawn(c, 'P1', forest());
+      for (let i = 0; i < 4; i++) spawn(c, 'P1', treasure());
+      spawn(c, 'P1', orchard());
+      const wall = spawn(
+        c,
+        'P1',
+        oracle({
+          name: 'Wall of Roots',
+          typeLine: 'Creature — Plant Wall',
+          manaCost: '{1}{G}',
+          oracleText:
+            'Defender\nPut a -0/-1 counter on this creature: Add {G}. Activate only once each turn.',
+          power: '0',
+          toughness: '5',
+        }),
+      );
+      expect(c.defs.get(wall.oracleId)!.manaAbilities[0]!.manualOnly).toBe(true);
+    });
+    const before = engineWork();
+    expect(solve(ctx, '{8}{G}{G}{G}').outcome).toEqual({ plan: null });
+    expect(solve(ctx, '{8}{G}{G}').names).toHaveLength(10);
+    expect(engineWorkSince(before).manaPlannerStates).toBe(0);
+  });
+
+  it('stateful-planner-delirium-keyword — a combat keyword that may start keeps the bound, haste does not', () => {
+    const deliriumBoard = (keyword: string) =>
+      board((c) => {
+        for (let i = 0; i < 4; i++) spawn(c, 'P1', forest());
+        for (let i = 0; i < 3; i++) spawn(c, 'P1', treasure());
+        spawn(c, 'P1', orchard());
+        const swine = spawn(
+          c,
+          'P1',
+          oracle({
+            name: `Test ${keyword} Swine`,
+            typeLine: 'Creature — Boar',
+            oracleText: `Delirium — This creature has ${keyword} as long as there are four or more card types among cards in your graveyard.`,
+            power: '6',
+            toughness: '6',
+          }),
+        );
+        expect(c.defs.get(swine.oracleId)!.staticEffects).toMatchObject([
+          { op: { layer: 6, addKeyword: keyword } },
+        ]);
+      });
+    for (const keyword of ['trample', 'first strike']) {
+      const ctx = deliriumBoard(keyword);
+      expect(solve(ctx, '{7}{G}{G}')).toMatchObject({ static: true, outcome: { plan: null } });
+      expect(solve(ctx, '{6}{G}{G}').names).toHaveLength(8);
+    }
+    // Haste could let a creature tap for mana, so a departure that starts it is not ruled out.
+    expect(solve(deliriumBoard('haste'), '{G}').static).toBe(false);
   });
 
   it('stateful-planner-treasure-cast — a real cast pays from the static plan and sacrifices only what it used', () => {
