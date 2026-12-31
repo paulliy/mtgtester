@@ -713,9 +713,9 @@ function canBeDealtDamage(ctx: GameContext, perm: EnginePermanent): boolean {
 
 /** Names the moment this damage is dealt: one combat damage step, or one instruction. */
 function damageMoment(ctx: GameContext, event: DamageEvent): string {
-  const { turnNumber, step, instructionNum } = ctx.state;
+  const { turnNumber, step, instructionNum, combatPhasesThisTurn } = ctx.state;
   return event.combat
-    ? `${turnNumber}:${step}`
+    ? `${turnNumber}:${combatPhasesThisTurn ?? 0}:${step}`
     : `${turnNumber}:instruction-${instructionNum ?? 0}`;
 }
 

@@ -105,9 +105,11 @@ function* bidLife(
   if (bidder === other) return high;
   for (;;) {
     const next = high.winner === bidder ? other : bidder;
-    // A bid may be more life than its player has; those are offered one at a time.
+    // A bid may be more life than its player has. One more than either player's life is as high as a
+    // single raise needs to go, and a higher one is there again on the next turn to bid.
     const least = high.bid + 1;
-    const most = Math.max(least, playerById(ctx, next).life);
+    const lives = [bidder, other].map((id) => playerById(ctx, id).life);
+    const most = Math.max(least, ...lives.map((life) => life + 1));
     const bids = Array.from({ length: most - least + 1 }, (_, i) => least + i);
     const outcome = yield {
       decisionType: 'general',
