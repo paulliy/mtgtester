@@ -7,6 +7,10 @@ import { resolve } from 'node:path';
 import { describe, expect, it } from 'vitest';
 import { interpretCard } from '@mtg/engine';
 import {
+  CALIBRATION_PATH,
+  type CalibrationCase,
+} from '../../../../scripts/card-compiler/calibration';
+import {
   baselineCard,
   compileTarget,
   pinnedPool,
@@ -93,8 +97,12 @@ describe('smoke games for a patch', () => {
   }, 60_000);
 
   it('still pass for a patch that means the wrong thing: smoke is a crash net', () => {
-    // Trial 01's audit found this patch wrong (its mana may only activate abilities).
-    const runs = smokeTest(targetOf('Thran Turbine'), patchOf('thran-turbine').def);
+    // Broken on purpose for the calibration set: it leaves out one of the card's effects.
+    const { cases } = JSON.parse(readFileSync(resolve(root, CALIBRATION_PATH), 'utf8')) as {
+      cases: CalibrationCase[];
+    };
+    const broken = cases.find((item) => item.id === 'pilfer~drop-effect-n')!;
+    const runs = smokeTest(targetOf('Pilfer'), broken.def);
     expect(runs.every((result) => result.ok)).toBe(true);
   }, 60_000);
 });
