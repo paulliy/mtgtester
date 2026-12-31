@@ -45,6 +45,7 @@ import type {
   SkippedPart,
 } from '../state/types';
 import { allOf, ofType, YOURS } from '../cards/selector';
+import { pickOf } from '../present';
 import { emptyManaPools, runPrioritySequence } from './priority';
 
 function setPhase(ctx: GameContext, phase: Phase, step: Step | null): void {
@@ -366,7 +367,7 @@ function* untapStep(ctx: GameContext, skipped: boolean, additional: boolean): Ga
     for (let pick = 1; pick <= limit.max; pick++) {
       const chosen = yield* chooseCard(ctx, {
         player: ap.id,
-        prompt: `${name}: choose a permanent to untap (${pick} of ${limit.max}).`,
+        prompt: `${name}: choose a permanent to untap${pickOf(pick - 1, limit.max)}.`,
         cards: left,
         type: 'untapChoice',
         verb: 'Untap',

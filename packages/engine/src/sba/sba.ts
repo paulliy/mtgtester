@@ -675,13 +675,12 @@ function findBattlefieldSba(ctx: GameContext): BattlefieldSba | undefined {
         return { kind: 'equipmentUnattached', perm };
     }
 
-    // A noncreature, nonbattle permanent that is no longer an Aura, Equipment or Fortification
-    // (Song of the Dryads on Control Magic) becomes unattached and stays (CR 704.5p).
+    // A permanent that is no longer an Aura, Equipment or Fortification (Song of the Dryads on
+    // Control Magic) becomes unattached and stays (CR 704.5p). So does a creature: a Servo that
+    // was a copy of an Equipment until end of turn.
     if (
       perm.attachedTo !== null &&
       perm.bestowed !== true &&
-      !chars.types.includes('Creature') &&
-      !chars.types.includes('Battle') &&
       !chars.subtypes.some((t) => t === 'Aura' || t === 'Equipment' || t === 'Fortification')
     )
       return { kind: 'nonAttachmentUnattached', perm };

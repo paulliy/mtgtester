@@ -278,7 +278,7 @@
             "targets": []
           },
           "when": {
-            "description": "cast a dragon creature spell",
+            "description": "cast a Dragon creature spell",
             "filter": {
               "kind": "allOf",
               "of": [
@@ -1714,7 +1714,7 @@
       },
       {
         "restriction": {
-          "description": "cast a dragon spell or an omen spell",
+          "description": "cast a Dragon spell or an Omen spell",
           "filter": {
             "kind": "anyOf",
             "of": [
@@ -2385,7 +2385,7 @@
       {
         "hasteWhen": {
           "when": {
-            "description": "a dragon creature spell",
+            "description": "a Dragon creature spell",
             "filter": {
               "kind": "allOf",
               "of": [
@@ -2930,7 +2930,7 @@
     "toughness": 2,
     "triggers": [
       {
-        "description": "ETB behold a Dragon: Treasure",
+        "description": "When Sarkhan enters, you may behold a Dragon. If you do, create a Treasure token.",
         "effects": [
           {
             "condition": {
@@ -5179,7 +5179,7 @@
       },
       {
         "restriction": {
-          "description": "cast a dragon creature spell",
+          "description": "cast a Dragon creature spell",
           "filter": {
             "kind": "allOf",
             "of": [
@@ -6791,7 +6791,7 @@
           "kind": "spell",
           "targets": []
         },
-        "description": "Overload {6}{u}",
+        "description": "Overload {6}{U}",
         "kind": "overload",
         "manaCost": {
           "colored": {
@@ -6992,7 +6992,7 @@
           }
         ],
         "restriction": {
-          "description": "cast dragon spells or activate abilities of dragons",
+          "description": "cast Dragon spells or activate abilities of Dragons",
           "filter": {
             "kind": "subtype",
             "value": "Dragon"
@@ -7488,7 +7488,7 @@
       },
       {
         "restriction": {
-          "description": "cast dragon creature spells",
+          "description": "cast Dragon creature spells",
           "filter": {
             "kind": "allOf",
             "of": [

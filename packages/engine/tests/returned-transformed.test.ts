@@ -629,7 +629,7 @@ describe('mana, ward and cascade', () => {
       }),
       script: [
         p1('/^Cast Lab Cascade/'),
-        p1('/Put onto battlefield Island/'),
+        p1('/Put Island onto the battlefield/'),
         p1('/^Cast Lab Bear/'),
       ],
       expect: [

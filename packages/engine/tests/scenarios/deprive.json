@@ -37,7 +37,7 @@
         },
         {
           "player": "P1",
-          "choose": "/^Return to hand Island/"
+          "choose": "/^Return Island to hand/"
         }
       ],
       "expect": [

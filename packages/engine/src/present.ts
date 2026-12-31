@@ -37,6 +37,30 @@ export function costPick(index: number, count: number, noun: string): string {
   return count === 1 ? `a ${noun}` : `${noun} ${index + 1} of ${count}`;
 }
 
+/** "an Island", "a Swamp": `phrase` behind its article. */
+export function withArticle(phrase: string): string {
+  return `${/^[aeiou]/i.test(phrase) ? 'an' : 'a'} ${phrase}`;
+}
+
+/** A sentence that follows a colon or "to": "Draw a card" is asked as "choose a player to draw a card". */
+export function midSentence(phrase: string): string {
+  return phrase.replace(/^[A-Z](?=[a-z]|\s)/, (letter) => letter.toLowerCase());
+}
+
+/**
+ * A button's verb and the card it acts on, as a sentence: "Put on bottom" and Shock make "Put
+ * Shock on the bottom". A verb that doesn't end in a place just goes first ("Discard Shock").
+ */
+export function describePick(verb: string, name: string): string {
+  const placed = /^(Put|Return|Keep) ((?:on|onto|in|into|to) .+)$/.exec(verb);
+  if (placed === null) return `${verb} ${name}`;
+  const place = placed[2]!.replace(
+    /^(\w+) (?=(?:bottom|graveyard|battlefield|face-down|face-up)\b)/,
+    '$1 the ',
+  );
+  return `${placed[1]} ${name} ${place}`;
+}
+
 /** Build a `PresentedCard` from any card-shaped engine object (hand/graveyard/exile card or permanent). */
 export function presentedCard(
   ctx: GameContext,

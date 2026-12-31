@@ -96,7 +96,7 @@ function activate(ctx: GameContext, cardId: string, returnName: string) {
     }),
     (decision) => {
       const index = decision.options.findIndex(
-        (candidate) => candidate.description === `Return to hand ${returnName}`,
+        (candidate) => candidate.description === `Return ${returnName} to hand`,
       );
       if (index < 0) throw new Error(`no return choice for ${returnName}`);
       return { index, targets: new Map() };
@@ -305,7 +305,7 @@ describe('ninjutsu', () => {
           activated = true;
           return { index: ninjutsu, targets: new Map() };
         }
-        const returned = descriptions.indexOf(`Return to hand ${scout.name}`);
+        const returned = descriptions.indexOf(`Return ${scout.name} to hand`);
         if (returned >= 0) return { index: returned, targets: new Map() };
         // "You may draw a card": yes.
         const yes = descriptions.findIndex((text) => /^(yes|draw)/i.test(text));

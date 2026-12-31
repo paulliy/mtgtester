@@ -3870,7 +3870,7 @@ describe('Changing Loyalty', () => {
       prompts.push(decision.prompt ?? '');
       return optionMatching(decision, /Target Loyalty Rival Bear/);
     });
-    expect(prompts).toContain('Changing Loyalty: choose a target for copy 1 of 1.');
+    expect(prompts).toContain('Changing Loyalty: choose a target for the copy.');
     const onOx = attachedTo(ctx, ox.id);
     const onBear = attachedTo(ctx, bear.id);
     expect(onOx).toHaveLength(1);

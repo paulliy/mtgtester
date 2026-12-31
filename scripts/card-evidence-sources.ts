@@ -1864,6 +1864,7 @@ export const SOURCE_FILES = [
   'packages/engine/tests/scenarios/sadistic-shell-game.json',
   'packages/engine/tests/scenarios/safe-passage.json',
   'packages/engine/tests/scenarios/saffi-eriksdotter.json',
+  'packages/engine/tests/scenarios/saheeli-sublime-artificer.json',
   'packages/engine/tests/scenarios/sail-into-the-west.json',
   'packages/engine/tests/scenarios/samurais-katana.json',
   'packages/engine/tests/scenarios/samut-tyrant-of-naktamun.json',

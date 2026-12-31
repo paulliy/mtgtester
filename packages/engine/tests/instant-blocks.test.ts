@@ -195,7 +195,7 @@ describe('what a spell costs besides mana', () => {
     // A land tapped for this very spell is a land you can return.
     play('Deprive', {
       ...answered('Deprive', { battlefield: islands(2) }, studying),
-      script: [study, p1('/^Cast Deprive/', ['Lab Study']), p1('/^Return to hand Island/')],
+      script: [study, p1('/^Cast Deprive/', ['Lab Study']), p1('/^Return Island to hand/')],
       expect: [life('P2', 40), inZone('P1', 'hand', { has: ['Island'] })],
     });
   });

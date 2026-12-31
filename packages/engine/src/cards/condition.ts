@@ -51,6 +51,7 @@ import type { ParsedManaCost } from '../mana/cost';
 import { computeCharacteristics, selectPermanents } from '../effects/continuous';
 import type { Selector, SelectorSource } from './selector';
 import { gameStateRead, ofType, selectMatches, tappedState } from './selector';
+import { withArticle } from '../present';
 import type { PlayerId } from '@mtg/shared';
 import type { EnginePermanent, EnginePlayerState } from '../state/types';
 
@@ -1437,18 +1438,21 @@ export function* resolveCondition(
         ? {
             decisionType: 'general',
             player: player.id,
-            prompt: `${sourceName}: behold a ${label} by revealing a ${label} card from your hand?`,
+            prompt: `${sourceName}: behold ${withArticle(label)} by revealing ${withArticle(label)} card from your hand?`,
             options: [
-              { type: 'revealCard', description: `Reveal a ${label} card` },
+              { type: 'revealCard', description: `Reveal ${withArticle(label)} card` },
               { type: 'decline', description: "Don't reveal" },
             ],
           }
         : {
             decisionType: 'general',
             player: player.id,
-            prompt: `${sourceName} is entering. Reveal a ${label} card from your hand to have it enter untapped?`,
+            prompt: `${sourceName} is entering. Reveal ${withArticle(label)} card from your hand to have it enter untapped?`,
             options: [
-              { type: 'revealCard', description: `Reveal a ${label} card (enters untapped)` },
+              {
+                type: 'revealCard',
+                description: `Reveal ${withArticle(label)} card (enters untapped)`,
+              },
               { type: 'decline', description: "Don't reveal (enters tapped)" },
             ],
           };
@@ -1466,7 +1470,7 @@ export function* resolveCondition(
       const outcome = yield {
         decisionType: 'general',
         player: player.id,
-        prompt: `${sourceName}: may pay ${describeManaCost(condition.cost)}. Pay it?`,
+        prompt: `${sourceName}: pay ${describeManaCost(condition.cost)}?`,
         options: [
           { type: 'payMana', description: `Pay ${describeManaCost(condition.cost)}` },
           { type: 'decline', description: "Don't pay" },
