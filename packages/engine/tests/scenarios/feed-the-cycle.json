@@ -1,0 +1,63 @@
+{
+  "schemaVersion": 1,
+  "card": "Feed the Cycle",
+  "supportCards": [
+    {
+      "name": "Scenario Colossus",
+      "typeLine": "Creature — Giant",
+      "manaCost": "{6}",
+      "oracleText": "",
+      "power": "6",
+      "toughness": "6"
+    },
+    {
+      "name": "Scenario Snack",
+      "typeLine": "Artifact — Food",
+      "manaCost": "{1}",
+      "oracleText": ""
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "feed-the-cycle-eats-a-snack",
+      "title": "Feed the Cycle: a snack instead of {B}",
+      "clauses": [1, 2],
+      "instructions": [
+        "Cast Feed the Cycle on Scenario Colossus, sacrificing Scenario Snack to forage."
+      ],
+      "expectedOutcome": "Scenario Colossus is destroyed, and Scenario Snack is in your graveyard.",
+      "seats": {
+        "P1": {
+          "hand": ["Feed the Cycle"],
+          "battlefield": ["Scenario Snack", "Swamp", "Swamp"]
+        },
+        "P2": {
+          "battlefield": ["Scenario Colossus"]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/^Cast Feed the Cycle.*sacrifice a Food/",
+          "targets": ["Scenario Colossus"]
+        }
+      ],
+      "expect": [
+        {
+          "zone": {
+            "player": "P2",
+            "zone": "graveyard",
+            "has": ["Scenario Colossus"]
+          }
+        },
+        {
+          "zone": {
+            "player": "P1",
+            "zone": "graveyard",
+            "has": ["Scenario Snack"]
+          }
+        }
+      ]
+    }
+  ]
+}

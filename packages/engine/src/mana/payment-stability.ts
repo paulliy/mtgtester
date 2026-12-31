@@ -615,6 +615,7 @@ const RULES_IRRELEVANT_TO_PRODUCTION: ReadonlySet<string> = new Set([
   'mayExertAsItAttacks',
   'cantAttackOwner',
   'cantBeCountered',
+  'cantBeTargetedBySpells',
   'cantBeSacrificed',
   'opponentsCantCauseSacrifice',
   'cantBeTargetedByOpponentAbilities',

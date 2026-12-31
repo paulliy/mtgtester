@@ -1,0 +1,54 @@
+{
+  "schemaVersion": 1,
+  "card": "Needle Drop",
+  "supportCards": [
+    {
+      "name": "Scenario Zap",
+      "typeLine": "Instant",
+      "manaCost": "{1}",
+      "oracleText": "Scenario Zap deals 1 damage to any target."
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "needle-drop-follows-a-zap",
+      "title": "Needle Drop: same spot again",
+      "clauses": [1, 2],
+      "instructions": ["Cast Scenario Zap on P2.", "Cast Needle Drop on P2."],
+      "expectedOutcome": "P2 is at 38 life, and you drew a card.",
+      "seats": {
+        "P1": {
+          "hand": ["Needle Drop", "Scenario Zap"],
+          "battlefield": ["Mountain", "Mountain"]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/^Cast Scenario Zap/",
+          "targets": ["P2"]
+        },
+        {
+          "player": "P1",
+          "choose": "/^Cast Needle Drop/",
+          "targets": ["P2"]
+        }
+      ],
+      "expect": [
+        {
+          "life": {
+            "player": "P2",
+            "equals": 38
+          }
+        },
+        {
+          "event": {
+            "type": "draw",
+            "payload": "P1",
+            "count": 1
+          }
+        }
+      ]
+    }
+  ]
+}

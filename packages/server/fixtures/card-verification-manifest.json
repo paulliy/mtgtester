@@ -57473,6 +57473,441 @@
       ],
       "gameplayAiScenarioIds": []
     },
+    "1065eceb-9150-4ea4-bd6d-acaabda14e00": {
+      "name": "Deprive",
+      "oracleSha256": "a464f12641116391a70eee59f97f326d7db24c7ae7564cbc1ab7385cd968fede",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "As an additional cost to cast this spell, return a land you control to its owner's hand.",
+          "implementation": ["engine: return a permanent you control to hand as a spell cost"],
+          "engineTestIds": [
+            "cards/deprive.test.ts::deprive-returns-a-land",
+            "instant-blocks.test.ts::returns-as-a-cost — Familiar’s Ruse and Deprive: a creature or a land goes back to hand"
+          ],
+          "viewerScenarioIds": ["deprive-returns-a-land"]
+        },
+        {
+          "oracleText": "Counter target spell.",
+          "implementation": ["interpreter: counter"],
+          "engineTestIds": ["cards/deprive.test.ts::deprive-returns-a-land"],
+          "viewerScenarioIds": ["deprive-returns-a-land"]
+        }
+      ],
+      "gameplayAiScenarioIds": []
+    },
+    "6e26a525-2584-490d-b106-621c1a30e1fd": {
+      "name": "Forbid",
+      "oracleSha256": "67e8b23da67c7d2f0e1fc0425c4a200e9d22750b7d88376cc01c650166ca01a5",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "Buyback—Discard two cards. (You may discard two cards in addition to any other costs as you cast this spell. If you do, put this card into your hand as it resolves.)",
+          "implementation": ["engine: buyback paid by discarding cards"],
+          "engineTestIds": [
+            "cards/forbid.test.ts::forbid-comes-back",
+            "instant-blocks.test.ts::forbid-buyback — Forbid: two discarded cards bring it back, and are optional"
+          ],
+          "viewerScenarioIds": ["forbid-comes-back"]
+        },
+        {
+          "oracleText": "Counter target spell.",
+          "implementation": ["interpreter: counter"],
+          "engineTestIds": ["cards/forbid.test.ts::forbid-comes-back"],
+          "viewerScenarioIds": ["forbid-comes-back"]
+        }
+      ],
+      "gameplayAiScenarioIds": []
+    },
+    "c338eedb-9b70-4b77-b5d6-8ea74b7bea3e": {
+      "name": "Feed the Cycle",
+      "oracleSha256": "600e1fb2b5150073ffbb16307773eebd3f77625ea1abe9e72a55275dc8d2614b",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "As an additional cost to cast this spell, forage or pay {B}. (To forage, exile three cards from your graveyard or sacrifice a Food.)",
+          "implementation": ["engine: forage, or pay mana, as a spell cost"],
+          "engineTestIds": [
+            "cards/feed-the-cycle.test.ts::feed-the-cycle-eats-a-snack",
+            "instant-blocks.test.ts::feed-the-cycle-forages — Feed the Cycle: three cards, a Food, or {B}"
+          ],
+          "viewerScenarioIds": ["feed-the-cycle-eats-a-snack"]
+        },
+        {
+          "oracleText": "Destroy target creature or planeswalker.",
+          "implementation": ["interpreter: destroy"],
+          "engineTestIds": ["cards/feed-the-cycle.test.ts::feed-the-cycle-eats-a-snack"],
+          "viewerScenarioIds": ["feed-the-cycle-eats-a-snack"]
+        }
+      ],
+      "gameplayAiScenarioIds": []
+    },
+    "dd1a4219-437b-494f-ae0e-1d3181ffcd63": {
+      "name": "Wild Unraveling",
+      "oracleSha256": "1385428a68954b643be609835dcf9e65cda79695d2a8e6bc3b724765f62ffd9a",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "As an additional cost to cast this spell, blight 2 or pay {1}. (To blight 2, put two -1/-1 counters on a creature you control.)",
+          "implementation": ["engine: blight, or pay mana, as a spell cost"],
+          "engineTestIds": [
+            "cards/wild-unraveling.test.ts::wild-unraveling-blights-a-brute",
+            "instant-blocks.test.ts::blight-or-pay — Wild Unraveling and Bogslither’s Embrace: counters on your creature, or mana"
+          ],
+          "viewerScenarioIds": ["wild-unraveling-blights-a-brute"]
+        },
+        {
+          "oracleText": "Counter target spell.",
+          "implementation": ["interpreter: counter"],
+          "engineTestIds": ["cards/wild-unraveling.test.ts::wild-unraveling-blights-a-brute"],
+          "viewerScenarioIds": ["wild-unraveling-blights-a-brute"]
+        }
+      ],
+      "gameplayAiScenarioIds": []
+    },
+    "76e6c0e7-593a-4b4a-9eb6-a912f9c3f26f": {
+      "name": "Ertai's Scorn",
+      "oracleSha256": "4ae3e48bf65d709ef7990e5f753bed32b5c482d0fafdb6b8db5be25bae3add44",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "This spell costs {U} less to cast if an opponent cast two or more spells this turn.",
+          "implementation": ["engine: a colored discount after an opponent’s second spell"],
+          "engineTestIds": [
+            "cards/ertais-scorn.test.ts::ertais-scorn-costs-less",
+            "instant-blocks.test.ts::colored-discounts — Ertai’s Scorn and Even the Score: less blue mana after a busy opponent’s turn"
+          ],
+          "viewerScenarioIds": ["ertais-scorn-costs-less"]
+        },
+        {
+          "oracleText": "Counter target spell.",
+          "implementation": ["interpreter: counter"],
+          "engineTestIds": ["cards/ertais-scorn.test.ts::ertais-scorn-costs-less"],
+          "viewerScenarioIds": ["ertais-scorn-costs-less"]
+        }
+      ],
+      "gameplayAiScenarioIds": []
+    },
+    "dc671205-f2fa-454f-9957-921a6069ad53": {
+      "name": "High Tide",
+      "oracleSha256": "ee7de86c08647e5fd10f4ae159096fc91d5a2e56b95dec8d50b518f53e1f5cb6",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "Until end of turn, whenever a player taps an Island for mana, that player adds an additional {U}.",
+          "implementation": ["engine: a mana rule that lasts the turn"],
+          "engineTestIds": [
+            "cards/high-tide.test.ts::high-tide-doubles-an-island",
+            "instant-blocks.test.ts::tides — High Tide and Bubbling Muck: each player’s Islands or Swamps make one more"
+          ],
+          "viewerScenarioIds": ["high-tide-doubles-an-island"]
+        }
+      ],
+      "gameplayAiScenarioIds": []
+    },
+    "002965be-a36f-4a09-9ce0-c6535bca1703": {
+      "name": "Veil of Summer",
+      "oracleSha256": "fde105b1e726adf2bdd8b0dbd4102e817d19860fb43e3aa8bd90eeab6e30ee86",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "Draw a card if an opponent has cast a blue or black spell this turn. Spells you control can't be countered this turn. You and permanents you control gain hexproof from blue and from black until end of turn. (You and they can't be the targets of blue or black spells or abilities your opponents control.)",
+          "implementation": [
+            "engine: a card after an opponent’s blue or black spell; your spells can’t be countered; hexproof from two colors"
+          ],
+          "engineTestIds": [
+            "cards/veil-of-summer.test.ts::veil-of-summer-stops-a-denial",
+            "instant-blocks.test.ts::veil-of-summer — Veil of Summer: a card after a blue or black spell, and nothing blue or black gets through"
+          ],
+          "viewerScenarioIds": ["veil-of-summer-stops-a-denial"]
+        }
+      ],
+      "gameplayAiScenarioIds": []
+    },
+    "03f5946b-e000-4b39-a49f-1c31668b51bd": {
+      "name": "Autumn's Veil",
+      "oracleSha256": "282f62d5d1b3e2c97f3056284b78da4ed9f8123f27d5185b534506b69e0aa84a",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "Spells you control can't be countered by blue or black spells this turn, and creatures you control can't be the targets of blue or black spells this turn.",
+          "implementation": [
+            "engine: blue and black spells can’t counter your spells or target your creatures this turn"
+          ],
+          "engineTestIds": [
+            "cards/autumns-veil.test.ts::autumns-veil-stops-a-denial",
+            "instant-blocks.test.ts::autumns-veil — Autumn’s Veil: only blue and black spells are stopped, whoever casts them"
+          ],
+          "viewerScenarioIds": ["autumns-veil-stops-a-denial"]
+        }
+      ],
+      "gameplayAiScenarioIds": []
+    },
+    "4ff07b7c-e97a-4b57-bcf1-2f22c37a8bd6": {
+      "name": "Flare of Fortitude",
+      "oracleSha256": "77e8fee65ddfdf97780fb9d8e9d519465b01b46700f1598694a5ea04468d6045",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "You may sacrifice a nontoken white creature rather than pay this spell's mana cost.",
+          "implementation": ["interpreter: alternative cost"],
+          "engineTestIds": [],
+          "viewerScenarioIds": []
+        },
+        {
+          "oracleText": "Until end of turn, your life total can't change, and permanents you control gain hexproof and indestructible.",
+          "implementation": [
+            "engine: life total can’t change this turn; hexproof and indestructible"
+          ],
+          "engineTestIds": [
+            "cards/flare-of-fortitude.test.ts::flare-of-fortitude-holds-still",
+            "instant-blocks.test.ts::salvation-and-fortitude — Surge of Salvation and Flare of Fortitude: hexproof, and damage or life held still"
+          ],
+          "viewerScenarioIds": ["flare-of-fortitude-holds-still"]
+        }
+      ],
+      "gameplayAiScenarioIds": []
+    },
+    "8c983da8-1436-4c06-af9c-91b72cab48c1": {
+      "name": "Counterflux",
+      "oracleSha256": "e7524d82ee3334e69a475b1e4e248bcfbcb39d67d7fc68c52f33866ed1904e15",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "This spell can't be countered.",
+          "implementation": ["interpreter: can’t be countered"],
+          "engineTestIds": [],
+          "viewerScenarioIds": []
+        },
+        {
+          "oracleText": "Counter target spell you don't control.",
+          "implementation": ["interpreter: counter target spell you don’t control"],
+          "engineTestIds": [
+            "cards/counterflux.test.ts::counterflux-counters-everything",
+            "instant-blocks.test.ts::counterflux-overload — Counterflux: one spell you don’t control, or each of them"
+          ],
+          "viewerScenarioIds": ["counterflux-counters-everything"]
+        },
+        {
+          "oracleText": "Overload {1}{U}{U}{R} (You may cast this spell for its overload cost. If you do, change \"target\" in its text to \"each.\")",
+          "implementation": ["engine: overload counters each of them"],
+          "engineTestIds": [
+            "cards/counterflux.test.ts::counterflux-counters-everything",
+            "instant-blocks.test.ts::counterflux-overload — Counterflux: one spell you don’t control, or each of them"
+          ],
+          "viewerScenarioIds": ["counterflux-counters-everything"]
+        }
+      ],
+      "gameplayAiScenarioIds": []
+    },
+    "8089c3eb-99a8-40ca-882a-c1d4e30075ee": {
+      "name": "Bane's Contingency",
+      "oracleSha256": "222b9052c0c3fb3c9f8941ca4ff4cb52461fcce1618d7f8728aabdc19238fbc5",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "Counter target spell. If that spell targets a commander you control, instead counter that spell, scry 2, then draw a card.",
+          "implementation": ["engine: a scry and a card when the spell targets your commander"],
+          "engineTestIds": [
+            "cards/banes-contingency.test.ts::banes-contingency-saves-a-commander",
+            "instant-blocks.test.ts::banes-contingency — Bane’s Contingency: a scry and a card only when your commander was the target"
+          ],
+          "viewerScenarioIds": ["banes-contingency-saves-a-commander"]
+        }
+      ],
+      "gameplayAiScenarioIds": []
+    },
+    "57b37690-0fb6-4e78-9210-4a529a6ade7c": {
+      "name": "Bring the Ending",
+      "oracleSha256": "0c3bc898695daa144677c1dc4f1efc1e240d2d819eaafe92e2400be98914f3e5",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "Counter target spell unless its controller pays {2}.",
+          "implementation": ["interpreter: counter unless its controller pays"],
+          "engineTestIds": [
+            "cards/bring-the-ending.test.ts::bring-the-ending-to-the-poisoned",
+            "instant-blocks.test.ts::bring-the-ending — Bring the Ending: a poisoned player can’t pay for the spell"
+          ],
+          "viewerScenarioIds": ["bring-the-ending-to-the-poisoned"]
+        },
+        {
+          "oracleText": "Corrupted — Counter that spell instead if its controller has three or more poison counters.",
+          "implementation": [
+            "engine: counters outright when that player has three poison counters"
+          ],
+          "engineTestIds": [
+            "cards/bring-the-ending.test.ts::bring-the-ending-to-the-poisoned",
+            "instant-blocks.test.ts::bring-the-ending — Bring the Ending: a poisoned player can’t pay for the spell"
+          ],
+          "viewerScenarioIds": ["bring-the-ending-to-the-poisoned"]
+        }
+      ],
+      "gameplayAiScenarioIds": []
+    },
+    "39412e6d-2837-4729-abf9-e64a5ba87e40": {
+      "name": "Power Sink",
+      "oracleSha256": "ece5ed74b9e9cb6bed1a2493b92f595579d8d7c5de774e8f5d9472ca23ffc282",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "Counter target spell unless its controller pays {X}. If that player doesn't, they tap all lands with mana abilities they control and lose all unspent mana.",
+          "implementation": ["engine: whoever doesn’t pay taps their lands and loses their mana"],
+          "engineTestIds": [
+            "cards/power-sink.test.ts::power-sink-taps-the-lands",
+            "instant-blocks.test.ts::power-sink — Power Sink: whoever doesn’t pay is left with tapped lands"
+          ],
+          "viewerScenarioIds": ["power-sink-taps-the-lands"]
+        }
+      ],
+      "gameplayAiScenarioIds": []
+    },
+    "a9abed25-9256-4fc7-8afb-edb4286e18f4": {
+      "name": "Dina's Guidance",
+      "oracleSha256": "268f1a8e5383b121fa92f0526c80235bb3538aaea030da09c86ee40a0e194ad5",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "Search your library for a creature card, reveal it, put it into your hand or graveyard, then shuffle.",
+          "implementation": ["engine: search for a creature card, to hand or graveyard"],
+          "engineTestIds": [
+            "cards/dinas-guidance.test.ts::dinas-guidance-buries-a-colossus",
+            "instant-blocks.test.ts::dinas-guidance — Dina’s Guidance: the creature card goes to hand or graveyard"
+          ],
+          "viewerScenarioIds": ["dinas-guidance-buries-a-colossus"]
+        }
+      ],
+      "gameplayAiScenarioIds": []
+    },
+    "ebb445f7-75da-4af4-9153-93d419c838e0": {
+      "name": "Turn the Earth",
+      "oracleSha256": "40c240981369d43af0af6dfb5f3ae98956567e08a93d7a6c467f479211b9948e",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "Choose up to three target cards in graveyards. The owners of those cards shuffle them into their libraries. You gain 2 life.",
+          "implementation": ["engine: targeted graveyard cards are shuffled away by their owners"],
+          "engineTestIds": [
+            "cards/turn-the-earth.test.ts::turn-the-earth-empties-a-graveyard",
+            "instant-blocks.test.ts::turn-the-earth — Turn the Earth: cards of several players go home, and nobody else shuffles"
+          ],
+          "viewerScenarioIds": ["turn-the-earth-empties-a-graveyard"]
+        },
+        {
+          "oracleText": "Flashback {1}{G} (You may cast this card from your graveyard for its flashback cost. Then exile it.)",
+          "implementation": ["interpreter: flashback"],
+          "engineTestIds": [],
+          "viewerScenarioIds": []
+        }
+      ],
+      "gameplayAiScenarioIds": []
+    },
+    "8622a2b2-fe07-41bd-bef3-e60731e0d701": {
+      "name": "Needle Drop",
+      "oracleSha256": "73aaf18b75cc98891aa422ff10161992133c39f2f0e7a7b63fbfcf730868e41d",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "Needle Drop deals 1 damage to any target that was dealt damage this turn.",
+          "implementation": ["engine: any target dealt damage this turn, players included"],
+          "engineTestIds": [
+            "cards/needle-drop.test.ts::needle-drop-follows-a-zap",
+            "instant-blocks.test.ts::needle-drop — Needle Drop: only what was dealt damage this turn, player or creature"
+          ],
+          "viewerScenarioIds": ["needle-drop-follows-a-zap"]
+        },
+        {
+          "oracleText": "Draw a card.",
+          "implementation": ["interpreter: draw"],
+          "engineTestIds": ["cards/needle-drop.test.ts::needle-drop-follows-a-zap"],
+          "viewerScenarioIds": ["needle-drop-follows-a-zap"]
+        }
+      ],
+      "gameplayAiScenarioIds": []
+    },
+    "ca8f6e19-6ef3-4d77-8312-867767ffeda6": {
+      "name": "Terrifying Presence",
+      "oracleSha256": "217141034911f8c6dd4f75d542c8d249927b3db9cde400fbb2a0da755f2c7f13",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "Prevent all combat damage that would be dealt by creatures other than target creature this turn.",
+          "implementation": ["engine: only the target’s combat damage isn’t prevented"],
+          "engineTestIds": [
+            "cards/terrifying-presence.test.ts::terrifying-presence-spares-one",
+            "instant-blocks.test.ts::terrifying-presence — Terrifying Presence: only the target deals combat damage"
+          ],
+          "viewerScenarioIds": ["terrifying-presence-spares-one"]
+        }
+      ],
+      "gameplayAiScenarioIds": []
+    },
+    "adfcdadd-ddda-477b-8e72-0cae2430fb63": {
+      "name": "Baleful Mastery",
+      "oracleSha256": "a965dcde6be60ca34a2cb5d83cbef5f8a070b9b692d2a96c7604b71915eb99ee",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "You may pay {1}{B} rather than pay this spell's mana cost.",
+          "implementation": ["interpreter: alternative cost"],
+          "engineTestIds": [
+            "cards/baleful-mastery.test.ts::baleful-mastery-on-the-cheap",
+            "instant-blocks.test.ts::baleful-mastery — Baleful Mastery: an opponent draws only for the cheaper cost"
+          ],
+          "viewerScenarioIds": ["baleful-mastery-on-the-cheap"]
+        },
+        {
+          "oracleText": "If the {1}{B} cost was paid, an opponent draws a card.",
+          "implementation": ["engine: an opponent draws when that cost was paid"],
+          "engineTestIds": [
+            "cards/baleful-mastery.test.ts::baleful-mastery-on-the-cheap",
+            "instant-blocks.test.ts::baleful-mastery — Baleful Mastery: an opponent draws only for the cheaper cost"
+          ],
+          "viewerScenarioIds": ["baleful-mastery-on-the-cheap"]
+        },
+        {
+          "oracleText": "Exile target creature or planeswalker.",
+          "implementation": ["interpreter: exile"],
+          "engineTestIds": ["cards/baleful-mastery.test.ts::baleful-mastery-on-the-cheap"],
+          "viewerScenarioIds": ["baleful-mastery-on-the-cheap"]
+        }
+      ],
+      "gameplayAiScenarioIds": []
+    },
+    "3029df1d-d02a-4fed-8ab4-000a2096f823": {
+      "name": "Return to Dust",
+      "oracleSha256": "db09ebcea4bdfac325434851dea2ee77e746251ec40eb757aea0e72cf313c8ec",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "Exile target artifact or enchantment. If you cast this spell during your main phase, you may exile up to one other target artifact or enchantment.",
+          "implementation": ["engine: a second target only in your own main phase"],
+          "engineTestIds": [
+            "cards/return-to-dust.test.ts::return-to-dust-takes-two",
+            "instant-blocks.test.ts::return-to-dust — Return to Dust: a second target only during your own main phase"
+          ],
+          "viewerScenarioIds": ["return-to-dust-takes-two"]
+        }
+      ],
+      "gameplayAiScenarioIds": []
+    },
+    "7f527852-bf7d-43a3-be0b-784c73ed88aa": {
+      "name": "Whirlpool Whelm",
+      "oracleSha256": "a321f1640106c4ea0db6d6a8b5456dc87b0867f8a1f73fe23423bcd1d6d47bb3",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "Clash with an opponent, then return target creature to its owner's hand. If you win, you may put that creature on top of its owner's library instead. (Each clashing player reveals the top card of their library, then puts that card on their choice of the top or bottom. A player wins if their card had a greater mana value.)",
+          "implementation": ["engine: clash, then hand or library"],
+          "engineTestIds": [
+            "cards/whirlpool-whelm.test.ts::whirlpool-whelm-wins-the-clash",
+            "instant-blocks.test.ts::whirlpool-whelm — Whirlpool Whelm: hand on a loss, and the library only if you win and want it"
+          ],
+          "viewerScenarioIds": ["whirlpool-whelm-wins-the-clash"]
+        }
+      ],
+      "gameplayAiScenarioIds": []
+    },
     "48a773d0-c433-4463-b50f-b6d4604a042c": {
       "name": "Abigale, Eloquent First-Year",
       "oracleSha256": "9ea6876005868bc61993958721c53dc5f4e57c82bedecd3afda5fe012369763f",

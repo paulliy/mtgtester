@@ -15,6 +15,8 @@ export interface SourceCastState {
   convoked?: number;
   /** Addendum: the resolving spell was cast during its caster's main phase. */
   castDuringOwnMainPhase?: boolean;
+  /** The resolving spell was cast for its own printed alternative cost (CR 118.9). */
+  alternativeCostPaid?: boolean;
   castFromGraveyard?: boolean;
   /** Cast, from a zone that is not its owner's hand (Otterball Antics). */
   castFromElsewhereThanHand?: boolean;

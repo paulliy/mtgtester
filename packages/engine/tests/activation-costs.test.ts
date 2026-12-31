@@ -323,7 +323,7 @@ describe('activation costs', () => {
 
   it('costs-refused-elsewhere — these costs stay unread on spells', () => {
     for (const cost of [
-      "return a land you control to its owner's hand",
+      "return a permanent an opponent controls to its owner's hand",
       'exile a creature card from your graveyard',
       'remove a counter from a creature you control',
     ])
