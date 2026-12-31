@@ -68,6 +68,16 @@ const creature = (name: string, manaCost: string, size: string) => ({
   toughness: size,
 });
 const support = [
+  {
+    ...creature('Lab Greeter', '{1}', '2'),
+    oracleText: 'Whenever another creature enters, you gain 1 life.',
+  },
+  spell(
+    'Lab Blink',
+    'Instant',
+    '{W}',
+    'Exile target creature you control, then return that card to the battlefield under your control.',
+  ),
   creature('Lab Bear', '{1}', '2'),
   creature('Lab Cub', '{1}', '2'),
   creature('Lab Brute', '{2}', '4'),
@@ -248,6 +258,24 @@ describe('entering', () => {
         { tapped: { card: 'Lab Drake', equals: true } },
         { keywords: { card: 'Lab Drake', has: ['flying'] } },
       ],
+    });
+  });
+
+  it('the-wondrous-wasp — The Wondrous Wasp: a creature sees the Wasp come back in one resolution', () => {
+    const wasp = 'The Wondrous Wasp';
+    play(wasp, {
+      seats: {
+        ...board(['Plains', ...many('Island', 2)], [wasp, 'Lab Blink']),
+        P2: { battlefield: ['Lab Greeter'] },
+      },
+      script: [
+        p1('/^Cast The Wondrous Wasp/'),
+        p1('/^Target Lab Greeter/'),
+        p1('/^Cast Lab Blink/', [wasp]),
+        p1('/^Choose no/'),
+      ],
+      // Once as it was cast, and once more as it came back.
+      expect: [life('P2', 42)],
     });
   });
 
