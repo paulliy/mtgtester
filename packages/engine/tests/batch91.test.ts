@@ -136,6 +136,22 @@ describe('batch 91: trading one color for another', () => {
     expect(performance.now() - started).toBeLessThan(2000);
   });
 
+  it('activates Cabal Coffers for one black, with floating mana or with lands', () => {
+    const coffers: ManaSource = {
+      ...land('coffers', 'B'),
+      units: [['B'], ['B'], ['B'], ['B']],
+      manaCost: cost('{2}'),
+    };
+    const colorless = [{ symbol: 'C' as const }, { symbol: 'C' as const }];
+    const pay = (pool: typeof colorless, sources: ManaSource[], due = '{B}') =>
+      planPayment(cost(due), pool, sources, () => true, 0)?.tapSources.length;
+    expect(pay(colorless, [coffers])).toBe(1);
+    expect(pay([], [land('l0', 'C'), land('l1', 'C'), coffers])).toBe(3);
+    expect(pay([colorless[0]!], [land('l0', 'C'), coffers])).toBe(2);
+    expect(pay([colorless[0]!], [coffers])).toBeUndefined();
+    expect(pay(colorless, [coffers], '{W}')).toBeUndefined();
+  });
+
   it('agrees with every order of activations on small boards, and pays the least life', () => {
     let seed = Number(process.env['TRADE_SEED'] ?? 91);
     const random = (n: number): number => {
@@ -158,6 +174,18 @@ describe('batch 91: trading one color for another', () => {
                 'f',
                 pick(life === 1 ? ['{1}', '{R}'] : ['{1}']),
                 pick([[COLORS], [['G'], ['B']]]),
+              ),
+            ]
+          : []),
+        ...(random(3) === 0
+          ? [
+              filter(
+                'g',
+                pick(['{2}', '{1}']),
+                pick([
+                  [['B'], ['B'], ['B']],
+                  [['G'], ['U'], ['G']],
+                ]),
               ),
             ]
           : []),
