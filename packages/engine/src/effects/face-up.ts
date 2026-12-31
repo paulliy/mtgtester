@@ -18,6 +18,9 @@ export function* turnPermanentFaceUp(
   perm.faceDown = false;
   delete perm.manifested;
   delete perm.faceDownWard;
+  ctx.state.effects = ctx.state.effects.filter(
+    (entry) => entry.whileFaceDown !== true || entry.targetObjectIds?.includes(perm.id) !== true,
+  );
   const faceUp = getDefByOracleId(ctx, perm.oracleId, perm.name);
   perm.name = faceUp.name;
   emit(ctx, 'turnedFaceUp', { name: perm.name, cardId: perm.cardId }, playerId);

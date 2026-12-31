@@ -1,0 +1,65 @@
+{
+  "schemaVersion": 1,
+  "card": "Deceiver of Form",
+  "supportCards": [
+    {
+      "name": "Scenario Bear",
+      "typeLine": "Creature — Bear",
+      "manaCost": "{1}",
+      "power": "2",
+      "toughness": "2"
+    },
+    {
+      "name": "Scenario Ogre",
+      "typeLine": "Creature — Ogre",
+      "manaCost": "{3}",
+      "power": "4",
+      "toughness": "4"
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "deceiver-of-form-everyone-copies",
+      "title": "Deceiver of Form: the team copies the top card",
+      "clauses": [2],
+      "instructions": [
+        "At combat, reveal Scenario Ogre, copy it with Scenario Bear and leave it on top."
+      ],
+      "expectedOutcome": "Scenario Bear is a 4/4 Scenario Ogre this turn.",
+      "continue": {
+        "throughCombat": true
+      },
+      "seats": {
+        "P1": {
+          "battlefield": ["Deceiver of Form", "Scenario Bear"],
+          "libraryTop": ["Scenario Ogre"]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "Become copies"
+        },
+        {
+          "player": "P1",
+          "choose": "Keep it on top"
+        },
+        {
+          "player": "P1",
+          "choose": "Declare attackers",
+          "targets": ["__no_attack__", "__no_attack__"]
+        }
+      ],
+      "expect": [
+        {
+          "stats": {
+            "card": "Scenario Ogre",
+            "power": 4,
+            "toughness": 4,
+            "player": "P1"
+          }
+        }
+      ]
+    }
+  ]
+}

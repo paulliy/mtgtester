@@ -1,0 +1,58 @@
+{
+  "schemaVersion": 1,
+  "card": "Springheart Nantuko",
+  "supportCards": [
+    {
+      "name": "Scenario Bear",
+      "typeLine": "Creature — Bear",
+      "manaCost": "{1}",
+      "power": "2",
+      "toughness": "2"
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "springheart-nantuko-copy-of-the-host",
+      "title": "Springheart Nantuko: landfall copies the enchanted creature",
+      "clauses": [3],
+      "instructions": ["Play Forest and pay {1}{G}."],
+      "expectedOutcome": "P1 creates a token that's a copy of Scenario Bear.",
+      "seats": {
+        "P1": {
+          "hand": ["Forest"],
+          "battlefield": [
+            "Scenario Bear",
+            {
+              "card": "Springheart Nantuko",
+              "attachedTo": {
+                "player": "P1",
+                "card": "Scenario Bear"
+              }
+            },
+            "Forest",
+            "Forest"
+          ]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/^Play Forest/"
+        },
+        {
+          "player": "P1",
+          "choose": "/^Pay/"
+        }
+      ],
+      "expect": [
+        {
+          "zone": {
+            "player": "P1",
+            "zone": "battlefield",
+            "has": ["Scenario Bear", "Scenario Bear"]
+          }
+        }
+      ]
+    }
+  ]
+}

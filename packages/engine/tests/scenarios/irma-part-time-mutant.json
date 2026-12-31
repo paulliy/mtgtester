@@ -1,0 +1,51 @@
+{
+  "schemaVersion": 1,
+  "card": "Irma, Part-Time Mutant",
+  "supportCards": [
+    {
+      "name": "Scenario Ogre",
+      "typeLine": "Creature — Ogre",
+      "manaCost": "{3}",
+      "power": "4",
+      "toughness": "4"
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "irma-part-time-mutant-becomes-the-ogre",
+      "title": "Irma, Part-Time Mutant: a copy that keeps its name",
+      "clauses": [1],
+      "instructions": ["Move to combat and target Scenario Ogre."],
+      "expectedOutcome": "Irma is a 5/5 copy of Scenario Ogre still named Irma, Part-Time Mutant.",
+      "continue": {
+        "throughCombat": true
+      },
+      "seats": {
+        "P1": {
+          "battlefield": ["Irma, Part-Time Mutant", "Scenario Ogre"]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "Target Scenario Ogre"
+        },
+        {
+          "player": "P1",
+          "choose": "Declare attackers",
+          "targets": ["__no_attack__", "__no_attack__"]
+        }
+      ],
+      "expect": [
+        {
+          "stats": {
+            "card": "Irma, Part-Time Mutant",
+            "power": 5,
+            "toughness": 5,
+            "player": "P1"
+          }
+        }
+      ]
+    }
+  ]
+}

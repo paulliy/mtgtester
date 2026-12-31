@@ -1,0 +1,55 @@
+{
+  "schemaVersion": 1,
+  "card": "Furious Rise",
+  "supportCards": [
+    {
+      "name": "Scenario Ogre",
+      "typeLine": "Creature — Ogre",
+      "manaCost": "{3}",
+      "power": "4",
+      "toughness": "4"
+    },
+    {
+      "name": "Scenario Salve",
+      "typeLine": "Sorcery",
+      "manaCost": "{1}",
+      "oracleText": "You gain 3 life."
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "furious-rise-a-card-to-keep",
+      "title": "Furious Rise: a card to play later",
+      "clauses": [1],
+      "instructions": ["At your end step, exile Scenario Salve from the top of your library."],
+      "expectedOutcome": "P1 may play Scenario Salve until Furious Rise exiles another card.",
+      "continue": {
+        "throughCombat": true,
+        "toPostcombatMain": true,
+        "toEndStep": true
+      },
+      "seats": {
+        "P1": {
+          "battlefield": ["Furious Rise", "Scenario Ogre"],
+          "libraryTop": ["Scenario Salve"]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "Declare attackers",
+          "targets": ["__no_attack__"]
+        }
+      ],
+      "expect": [
+        {
+          "zone": {
+            "player": "P1",
+            "zone": "exile",
+            "has": ["Scenario Salve"]
+          }
+        }
+      ]
+    }
+  ]
+}

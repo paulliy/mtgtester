@@ -1,0 +1,61 @@
+{
+  "schemaVersion": 1,
+  "card": "Gollum, Scheming Guide",
+  "supportCards": [],
+  "scenarios": [
+    {
+      "id": "gollum-scheming-guide-a-wrong-guess",
+      "title": "Gollum, Scheming Guide: a wrong guess about the top card",
+      "clauses": [1],
+      "instructions": ["Attack P2, keep Plains on top, choose land and have P2 guess wrong."],
+      "expectedOutcome": "P1 draws Plains and P2 loses 2 life.",
+      "continue": {
+        "throughCombat": true
+      },
+      "seats": {
+        "P1": {
+          "battlefield": ["Gollum, Scheming Guide"],
+          "libraryTop": ["Plains", "Island"]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "Declare attackers",
+          "targets": ["P2"]
+        },
+        {
+          "player": "P1",
+          "choose": "Keep the current top order"
+        },
+        {
+          "player": "P1",
+          "choose": "Choose land"
+        },
+        {
+          "player": "P1",
+          "choose": "/P2/"
+        },
+        {
+          "player": "P2",
+          "choose": "It isn't a land card"
+        }
+      ],
+      "expect": [
+        {
+          "zone": {
+            "player": "P1",
+            "zone": "hand",
+            "has": ["Plains"]
+          }
+        },
+        {
+          "life": {
+            "player": "P2",
+            "equals": 38
+          }
+        }
+      ]
+    }
+  ]
+}

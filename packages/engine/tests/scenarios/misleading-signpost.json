@@ -1,0 +1,72 @@
+{
+  "schemaVersion": 1,
+  "card": "Misleading Signpost",
+  "supportCards": [
+    {
+      "name": "Scenario Ogre",
+      "typeLine": "Creature — Ogre",
+      "manaCost": "{3}",
+      "power": "4",
+      "toughness": "4"
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "misleading-signpost-points-the-wrong-way",
+      "title": "Misleading Signpost: an attacker takes a wrong turn",
+      "clauses": [2],
+      "instructions": [
+        "P2's Scenario Ogre attacks you. Cast Misleading Signpost and send it at P4."
+      ],
+      "expectedOutcome": "P4 loses 4 life and P1 none.",
+      "turn": {
+        "player": "P2"
+      },
+      "continue": {
+        "throughCombat": true
+      },
+      "seats": {
+        "P1": {
+          "hand": ["Misleading Signpost"],
+          "battlefield": ["Island", "Island", "Island"]
+        },
+        "P2": {
+          "battlefield": ["Scenario Ogre"]
+        }
+      },
+      "script": [
+        {
+          "player": "P2",
+          "choose": "Declare attackers",
+          "targets": ["P1"]
+        },
+        {
+          "player": "P1",
+          "choose": "/^Cast Misleading Signpost/"
+        },
+        {
+          "player": "P1",
+          "choose": "/^(Yes|Use|Do)/"
+        },
+        {
+          "player": "P1",
+          "choose": "/P4/"
+        }
+      ],
+      "expect": [
+        {
+          "life": {
+            "player": "P1",
+            "equals": 40
+          }
+        },
+        {
+          "life": {
+            "player": "P4",
+            "equals": 36
+          }
+        }
+      ]
+    }
+  ]
+}

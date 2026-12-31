@@ -1,0 +1,37 @@
+{
+  "schemaVersion": 1,
+  "card": "Wild Evocation",
+  "supportCards": [],
+  "scenarios": [
+    {
+      "id": "wild-evocation-a-random-land",
+      "title": "Wild Evocation: a random card is used",
+      "clauses": [1],
+      "instructions": ["In your upkeep, reveal the only card in your hand, Forest."],
+      "expectedOutcome": "Forest enters the battlefield.",
+      "turn": {
+        "player": "P4"
+      },
+      "continue": {
+        "throughPrecombatMains": 1
+      },
+      "seats": {
+        "P1": {
+          "hand": ["Forest"],
+          "battlefield": ["Wild Evocation"],
+          "libraryTop": ["Island"]
+        }
+      },
+      "script": [],
+      "expect": [
+        {
+          "zone": {
+            "player": "P1",
+            "zone": "battlefield",
+            "has": ["Forest"]
+          }
+        }
+      ]
+    }
+  ]
+}

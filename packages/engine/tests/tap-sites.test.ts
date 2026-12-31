@@ -27,6 +27,8 @@ const NOT_BECOMING_TAPPED: Record<string, string> = {
     'a copy that enters tapped (Vesuva) never becomes tapped (CR 614.12)',
   'state/objects.ts: else if (!losesAbilities && entryDef.entersTapped) perm.tapped = true; #1':
     'a copy of a permanent that enters tapped enters tapped too; it never becomes tapped (CR 707.5)',
+  'state/objects.ts: if (untilSourceLeaves?.tap === true) permanent.tapped = true; #1':
+    "Oubliette's creature phases in tapped, and becomes-tapped abilities don't trigger (its ruling)",
 };
 
 function sourceFiles(directory: string): string[] {

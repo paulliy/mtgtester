@@ -1,0 +1,71 @@
+{
+  "schemaVersion": 1,
+  "card": "Transcendent Dragon",
+  "supportCards": [
+    {
+      "name": "Scenario Salve",
+      "typeLine": "Sorcery",
+      "manaCost": "{1}",
+      "oracleText": "You gain 3 life."
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "transcendent-dragon-their-spell-for-you",
+      "title": "Transcendent Dragon: a countered spell becomes yours",
+      "clauses": [3],
+      "instructions": [
+        "Cast Transcendent Dragon in response to P2's Scenario Salve, then cast Scenario Salve."
+      ],
+      "expectedOutcome": "P1 gains the 3 life instead of P2.",
+      "turn": {
+        "player": "P2"
+      },
+      "seats": {
+        "P1": {
+          "hand": ["Transcendent Dragon"],
+          "battlefield": ["Island", "Island", "Island", "Island", "Island", "Island"]
+        },
+        "P2": {
+          "hand": ["Scenario Salve"],
+          "battlefield": ["Mountain"]
+        }
+      },
+      "script": [
+        {
+          "player": "P2",
+          "choose": "/^Cast Scenario Salve/"
+        },
+        {
+          "player": "P1",
+          "choose": "/^Cast Transcendent Dragon/"
+        },
+        {
+          "player": "P1",
+          "choose": "/^Cast Scenario Salve/"
+        }
+      ],
+      "expect": [
+        {
+          "life": {
+            "player": "P1",
+            "equals": 43
+          }
+        },
+        {
+          "life": {
+            "player": "P2",
+            "equals": 40
+          }
+        },
+        {
+          "zone": {
+            "player": "P1",
+            "zone": "battlefield",
+            "has": ["Transcendent Dragon"]
+          }
+        }
+      ]
+    }
+  ]
+}

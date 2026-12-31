@@ -1,0 +1,59 @@
+{
+  "schemaVersion": 1,
+  "card": "Light-Paws, Emperor's Voice",
+  "supportCards": [
+    {
+      "name": "Scenario Mantle",
+      "typeLine": "Enchantment — Aura",
+      "manaCost": "{1}",
+      "oracleText": "Enchant creature\nEnchanted creature gets +2/+2."
+    },
+    {
+      "name": "Scenario Shroud",
+      "typeLine": "Enchantment — Aura",
+      "manaCost": "{1}",
+      "oracleText": "Enchant creature\nEnchanted creature gets +1/+1."
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "light-paws-emperors-voice-a-second-aura",
+      "title": "Light-Paws, Emperor's Voice: another Aura for Light-Paws",
+      "clauses": [1],
+      "instructions": ["Cast Scenario Mantle on Light-Paws and find Scenario Shroud."],
+      "expectedOutcome": "Both Auras are attached to Light-Paws, a 5/5.",
+      "seats": {
+        "P1": {
+          "hand": ["Scenario Mantle"],
+          "battlefield": ["Light-Paws, Emperor's Voice", "Mountain"],
+          "libraryTop": ["Plains", "Scenario Shroud", "Scenario Mantle"]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/^Cast Scenario Mantle/",
+          "targets": ["Light-Paws, Emperor's Voice"]
+        },
+        {
+          "player": "P1",
+          "choose": "Search"
+        },
+        {
+          "player": "P1",
+          "choose": "/Scenario Shroud/"
+        }
+      ],
+      "expect": [
+        {
+          "stats": {
+            "card": "Light-Paws, Emperor's Voice",
+            "power": 5,
+            "toughness": 5,
+            "player": "P1"
+          }
+        }
+      ]
+    }
+  ]
+}

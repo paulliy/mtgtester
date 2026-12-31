@@ -1,0 +1,74 @@
+{
+  "schemaVersion": 1,
+  "card": "Starlight Spectacular",
+  "supportCards": [
+    {
+      "name": "Scenario Bear",
+      "typeLine": "Creature — Bear",
+      "manaCost": "{1}",
+      "power": "2",
+      "toughness": "2"
+    },
+    {
+      "name": "Scenario Ogre",
+      "typeLine": "Creature — Ogre",
+      "manaCost": "{3}",
+      "power": "4",
+      "toughness": "4"
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "starlight-spectacular-a-parade",
+      "title": "Starlight Spectacular: a parade of creatures",
+      "clauses": [1],
+      "instructions": [
+        "At combat, choose Scenario Bear first and Scenario Ogre second, then attack P2 with both."
+      ],
+      "expectedOutcome": "Scenario Bear gets nothing and Scenario Ogre gets +1/+1, so P2 loses 7 life.",
+      "continue": {
+        "throughCombat": true
+      },
+      "seats": {
+        "P1": {
+          "battlefield": ["Starlight Spectacular", "Scenario Bear", "Scenario Ogre"]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/Scenario Bear/"
+        },
+        {
+          "player": "P1",
+          "choose": "Declare attackers",
+          "targets": ["P2", "P2"]
+        }
+      ],
+      "expect": [
+        {
+          "stats": {
+            "card": "Scenario Bear",
+            "power": 2,
+            "toughness": 2,
+            "player": "P1"
+          }
+        },
+        {
+          "stats": {
+            "card": "Scenario Ogre",
+            "power": 5,
+            "toughness": 5,
+            "player": "P1"
+          }
+        },
+        {
+          "life": {
+            "player": "P2",
+            "equals": 33
+          }
+        }
+      ]
+    }
+  ]
+}

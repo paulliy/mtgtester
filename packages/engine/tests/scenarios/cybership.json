@@ -1,0 +1,59 @@
+{
+  "schemaVersion": 1,
+  "card": "Cybership",
+  "supportCards": [
+    {
+      "name": "Scenario Bear",
+      "typeLine": "Creature — Bear",
+      "manaCost": "{1}",
+      "power": "2",
+      "toughness": "2"
+    },
+    {
+      "name": "Scenario Ogre",
+      "typeLine": "Creature — Ogre",
+      "manaCost": "{3}",
+      "power": "4",
+      "toughness": "4"
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "cybership-makes-cybermen",
+      "title": "Cybership: face-down Cybermen",
+      "clauses": [2],
+      "instructions": ["Crew Cybership with Scenario Ogre and attack P2."],
+      "expectedOutcome": "The top two cards of P2's library are under P1's control, face down.",
+      "continue": {
+        "throughCombat": true
+      },
+      "seats": {
+        "P1": {
+          "battlefield": ["Cybership", "Scenario Ogre"]
+        },
+        "P2": {
+          "libraryTop": ["Scenario Bear", "Island"]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/[Cc]rew/"
+        },
+        {
+          "player": "P1",
+          "choose": "Declare attackers",
+          "targets": ["P2"]
+        }
+      ],
+      "expect": [
+        {
+          "life": {
+            "player": "P2",
+            "equals": 32
+          }
+        }
+      ]
+    }
+  ]
+}

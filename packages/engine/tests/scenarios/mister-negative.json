@@ -1,0 +1,77 @@
+{
+  "schemaVersion": 1,
+  "card": "Mister Negative",
+  "supportCards": [
+    {
+      "name": "Scenario Tribute",
+      "typeLine": "Sorcery",
+      "manaCost": "{1}",
+      "oracleText": "You gain 4 life."
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "mister-negative-trades-life",
+      "title": "Mister Negative: life totals change places",
+      "clauses": [2],
+      "instructions": ["Gain 4 life, then cast Mister Negative and exchange life totals with P2."],
+      "expectedOutcome": "P1 goes from 44 to 40 life and draws four cards. P2 has 44.",
+      "seats": {
+        "P1": {
+          "hand": ["Scenario Tribute", "Mister Negative"],
+          "battlefield": [
+            "Plains",
+            "Plains",
+            "Plains",
+            "Plains",
+            "Plains",
+            "Plains",
+            "Plains",
+            "Swamp"
+          ],
+          "libraryTop": ["Island", "Island", "Island", "Island"]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/^Cast Scenario Tribute/"
+        },
+        {
+          "player": "P1",
+          "choose": "/^Cast Mister Negative/"
+        },
+        {
+          "player": "P1",
+          "choose": "/^Targets for/",
+          "targets": ["P2"]
+        },
+        {
+          "player": "P1",
+          "choose": "/^(Yes|Use|Exchange|Do)/"
+        }
+      ],
+      "expect": [
+        {
+          "life": {
+            "player": "P1",
+            "equals": 40
+          }
+        },
+        {
+          "life": {
+            "player": "P2",
+            "equals": 44
+          }
+        },
+        {
+          "zone": {
+            "player": "P1",
+            "zone": "hand",
+            "has": ["Island", "Island", "Island", "Island"]
+          }
+        }
+      ]
+    }
+  ]
+}

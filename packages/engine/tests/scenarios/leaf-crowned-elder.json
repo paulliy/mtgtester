@@ -1,0 +1,53 @@
+{
+  "schemaVersion": 1,
+  "card": "Leaf-Crowned Elder",
+  "supportCards": [
+    {
+      "name": "Scenario Treefolk",
+      "typeLine": "Creature — Treefolk",
+      "manaCost": "{4}",
+      "power": "4",
+      "toughness": "5"
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "leaf-crowned-elder-kin-on-top",
+      "title": "Leaf-Crowned Elder: a free relative",
+      "clauses": [1],
+      "instructions": ["In your upkeep, reveal Scenario Treefolk and cast it."],
+      "expectedOutcome": "Scenario Treefolk is cast without paying its mana cost.",
+      "turn": {
+        "player": "P4"
+      },
+      "continue": {
+        "throughPrecombatMains": 1
+      },
+      "seats": {
+        "P1": {
+          "battlefield": ["Leaf-Crowned Elder"],
+          "libraryTop": ["Scenario Treefolk", "Island"]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "Reveal it"
+        },
+        {
+          "player": "P1",
+          "choose": "/Cast Scenario Treefolk/"
+        }
+      ],
+      "expect": [
+        {
+          "zone": {
+            "player": "P1",
+            "zone": "battlefield",
+            "has": ["Scenario Treefolk"]
+          }
+        }
+      ]
+    }
+  ]
+}

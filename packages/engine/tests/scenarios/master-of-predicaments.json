@@ -1,0 +1,59 @@
+{
+  "schemaVersion": 1,
+  "card": "Master of Predicaments",
+  "supportCards": [
+    {
+      "name": "Scenario Epic",
+      "typeLine": "Sorcery",
+      "manaCost": "{5}",
+      "oracleText": "You gain 5 life."
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "master-of-predicaments-a-wrong-guess-about-a-card",
+      "title": "Master of Predicaments: a wrong guess about a card",
+      "clauses": [2],
+      "instructions": ["Hit P2 and choose Scenario Epic, mana value 5. P2 guesses 4 or less."],
+      "expectedOutcome": "P1 casts Scenario Epic for free and gains 5 life.",
+      "continue": {
+        "throughCombat": true
+      },
+      "seats": {
+        "P1": {
+          "hand": ["Scenario Epic"],
+          "battlefield": ["Master of Predicaments"]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "Declare attackers",
+          "targets": ["P2"]
+        },
+        {
+          "player": "P2",
+          "choose": "4 or less"
+        },
+        {
+          "player": "P1",
+          "choose": "/Cast Scenario Epic/"
+        }
+      ],
+      "expect": [
+        {
+          "life": {
+            "player": "P1",
+            "equals": 45
+          }
+        },
+        {
+          "life": {
+            "player": "P2",
+            "equals": 36
+          }
+        }
+      ]
+    }
+  ]
+}

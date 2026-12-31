@@ -1,0 +1,70 @@
+{
+  "schemaVersion": 1,
+  "card": "Black Cat, Cunning Thief",
+  "supportCards": [
+    {
+      "name": "Scenario Salve",
+      "typeLine": "Sorcery",
+      "manaCost": "{1}",
+      "oracleText": "You gain 3 life."
+    },
+    {
+      "name": "Scenario Bear",
+      "typeLine": "Creature — Bear",
+      "manaCost": "{1}",
+      "power": "2",
+      "toughness": "2"
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "black-cat-cunning-thief-steals-two-cards",
+      "title": "Black Cat, Cunning Thief: two cards from their library",
+      "clauses": [1],
+      "instructions": [
+        "Cast Black Cat, target P2 and exile Scenario Salve and Scenario Bear. Then cast Scenario Salve."
+      ],
+      "expectedOutcome": "P1 gains 3 life from P2's card.",
+      "seats": {
+        "P1": {
+          "hand": ["Black Cat, Cunning Thief"],
+          "battlefield": ["Swamp", "Swamp", "Swamp", "Swamp", "Swamp", "Swamp"]
+        },
+        "P2": {
+          "libraryTop": ["Island", "Scenario Salve", "Plains", "Scenario Bear"]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/^Cast Black Cat, Cunning Thief/"
+        },
+        {
+          "player": "P1",
+          "choose": "/^Targets for/",
+          "targets": ["P2"]
+        },
+        {
+          "player": "P1",
+          "choose": "/Scenario Salve/"
+        },
+        {
+          "player": "P1",
+          "choose": "/Scenario Bear/"
+        },
+        {
+          "player": "P1",
+          "choose": "/^Cast Scenario Salve/"
+        }
+      ],
+      "expect": [
+        {
+          "life": {
+            "player": "P1",
+            "equals": 43
+          }
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,50 @@
+{
+  "schemaVersion": 1,
+  "card": "Fatespinner",
+  "supportCards": [
+    {
+      "name": "Scenario Ogre",
+      "typeLine": "Creature — Ogre",
+      "manaCost": "{3}",
+      "power": "4",
+      "toughness": "4"
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "fatespinner-no-combat-this-turn",
+      "title": "Fatespinner: an opponent skips combat",
+      "clauses": [1],
+      "instructions": ["In P2's upkeep, P2 skips combat."],
+      "expectedOutcome": "P2 never attacks, so P1's life total stays 40.",
+      "turn": {
+        "player": "P1"
+      },
+      "continue": {
+        "throughPrecombatMains": 1
+      },
+      "seats": {
+        "P1": {
+          "battlefield": ["Fatespinner"]
+        },
+        "P2": {
+          "battlefield": ["Scenario Ogre"]
+        }
+      },
+      "script": [
+        {
+          "player": "P2",
+          "choose": "/combat phase/"
+        }
+      ],
+      "expect": [
+        {
+          "life": {
+            "player": "P1",
+            "equals": 40
+          }
+        }
+      ]
+    }
+  ]
+}

@@ -81,6 +81,8 @@ function legalFreeCastSelections(
   manaInstead?: ManaPaid,
   /** Other costs paid rather than the mana cost: a discard, {E} equal to its mana value. */
   costsInstead: (definition: CardDefinition) => readonly AbilityCost[] = () => [],
+  /** The X announced for an {X} in `manaInstead`, which already holds it as generic mana. */
+  announcedX?: number,
 ): FreeCastSelection[] {
   const player = ctx.state.players.find((candidate) => candidate.id === controllerId);
   const def = withGrantedReplicate(
@@ -137,9 +139,12 @@ function legalFreeCastSelections(
     // Cast without paying its mana cost, a spell's X is 0 (CR 107.3b).
     const definition = bindSpellX(printed, 0);
     // … so one whose X can't be 0 can't be cast that way (Mind Grind).
-    if ((definition.minX ?? 0) > 0) continue;
+    // Paying a cost with an {X} in it announces that X, so the least one allowed must be payable.
+    const paid = manaPaidFor(manaInstead, definition);
+    const minX = definition.minX ?? 0;
+    if (minX > (announcedX ?? ((paid?.x ?? 0) > 0 ? minX : 0))) continue;
     if (!spellAllowed(definition)) continue;
-    const mana = manaPaidFor(manaInstead, definition);
+    const mana = minX > 0 && (paid?.x ?? 0) > 0 ? withX(paid!, minX) : paid;
     // A face with no mana cost can't be cast by paying it (CR 118.6).
     if (mana === null) continue;
     if (castingSpellsBlockedFor(ctx, controllerId, definition, card)) continue;
@@ -332,8 +337,9 @@ function freeCastXChoices(
   const definition = selection.definition;
   // An {X} in the cost paid instead (a miracle cost made from the mana cost) is announced too.
   if ((manaInstead?.x ?? 0) > 0) {
-    const affordable = [0];
-    for (let x = 1; ; x++) {
+    const least = definition.minX ?? 0;
+    const affordable = [least];
+    for (let x = least + 1; ; x++) {
       const same = legalFreeCastSelections(
         ctx,
         card,
@@ -342,6 +348,8 @@ function freeCastXChoices(
         lifeCost,
         undefined,
         withX(manaInstead!, x),
+        undefined,
+        x,
       ).some(
         (other) =>
           other.definition.name === definition.name &&
@@ -501,7 +509,12 @@ export function* resolveFreeCard(
       card,
       withoutManaCost: true,
       ...(lifeCost > 0 ? { lifeCost } : {}),
-      ...(manaPaid === undefined ? {} : { manaInstead: withX(manaPaid, x) }),
+      ...(manaPaid === undefined
+        ? {}
+        : {
+            manaInstead: withX(manaPaid, x),
+            ...((manaPaid.x ?? 0) > 0 ? { paysX: true as const } : {}),
+          }),
       ...(costsInstead === undefined ? {} : { costsInstead: costsInstead(selection.definition) }),
       ...(exileIfGraveyardFromStack === true ? { exileIfGraveyardFromStack: true } : {}),
     },

@@ -525,6 +525,8 @@ function* proposeCast(
     lifeCost?: number;
     /** A mana cost paid rather than the mana cost (madness, CR 702.35a). */
     manaInstead?: ParsedManaCost;
+    /** That cost has an {X}, which `payload.x` announces. */
+    paysX?: true;
     /** Other costs paid rather than the mana cost: a discard, {E} (Cruelclaw, Amped Raptor). */
     costsInstead?: readonly AbilityCost[];
     exileIfGraveyardFromStack?: true;
@@ -805,6 +807,8 @@ function* proposeCast(
   // for an additional cost ("pay X life", Toxic Deluge) is still chosen (CR 601.2b).
   if (
     (resolutionPermission !== undefined || plotCast || airbendCast) &&
+    // … unless the cost paid has that {X} in it: it is announced as usual (CR 107.3a).
+    resolutionPermission?.paysX !== true &&
     (payload.x ?? 0) !== 0 &&
     (printedSpellDef.manaCost?.x !== undefined || printedSpellDef.announcesX !== true)
   ) {

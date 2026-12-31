@@ -1,0 +1,56 @@
+{
+  "schemaVersion": 1,
+  "card": "Crawling Sensation",
+  "supportCards": [
+    {
+      "name": "Scenario Bear",
+      "typeLine": "Creature — Bear",
+      "manaCost": "{1}",
+      "power": "2",
+      "toughness": "2"
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "crawling-sensation-first-land-each-turn",
+      "title": "Crawling Sensation: an Insect for the first lands",
+      "clauses": [1, 2],
+      "instructions": ["In your upkeep, mill two land cards."],
+      "expectedOutcome": "Both land cards are milled at once, so P1 creates one Insect.",
+      "turn": {
+        "player": "P4"
+      },
+      "continue": {
+        "throughPrecombatMains": 1
+      },
+      "seats": {
+        "P1": {
+          "battlefield": ["Crawling Sensation"],
+          "libraryTop": ["Forest", "Island", "Scenario Bear"]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/^(Yes|Use|Mill|Do)/"
+        }
+      ],
+      "expect": [
+        {
+          "zone": {
+            "player": "P1",
+            "zone": "battlefield",
+            "has": ["Insect"]
+          }
+        },
+        {
+          "zone": {
+            "player": "P1",
+            "zone": "graveyard",
+            "has": ["Forest", "Island"]
+          }
+        }
+      ]
+    }
+  ]
+}

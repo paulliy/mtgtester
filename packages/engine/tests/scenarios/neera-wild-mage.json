@@ -1,0 +1,65 @@
+{
+  "schemaVersion": 1,
+  "card": "Neera, Wild Mage",
+  "supportCards": [
+    {
+      "name": "Scenario Salve",
+      "typeLine": "Sorcery",
+      "manaCost": "{1}",
+      "oracleText": "You gain 3 life."
+    },
+    {
+      "name": "Scenario Epic",
+      "typeLine": "Sorcery",
+      "manaCost": "{5}",
+      "oracleText": "You gain 5 life."
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "neera-wild-mage-a-surprise-instead",
+      "title": "Neera, Wild Mage: another spell instead",
+      "clauses": [1],
+      "instructions": [
+        "Cast Scenario Salve, put it on the bottom of your library and cast Scenario Epic instead."
+      ],
+      "expectedOutcome": "P1 gains 5 life, not 3.",
+      "seats": {
+        "P1": {
+          "hand": ["Scenario Salve"],
+          "battlefield": ["Neera, Wild Mage", "Mountain"],
+          "libraryTop": ["Island", "Scenario Epic"]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/^Cast Scenario Salve/"
+        },
+        {
+          "player": "P1",
+          "choose": "Put it on the bottom"
+        },
+        {
+          "player": "P1",
+          "choose": "/Cast Scenario Epic/"
+        }
+      ],
+      "expect": [
+        {
+          "life": {
+            "player": "P1",
+            "equals": 45
+          }
+        },
+        {
+          "zone": {
+            "player": "P1",
+            "zone": "library",
+            "has": ["Scenario Salve", "Island"]
+          }
+        }
+      ]
+    }
+  ]
+}

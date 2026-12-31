@@ -1,0 +1,61 @@
+{
+  "schemaVersion": 1,
+  "card": "Gilgamesh, Master-at-Arms",
+  "supportCards": [
+    {
+      "name": "Scenario Blade",
+      "typeLine": "Artifact — Equipment",
+      "manaCost": "{1}",
+      "oracleText": "Equipped creature gets +1/+0.\nEquip {1}"
+    },
+    {
+      "name": "Scenario Bear",
+      "typeLine": "Creature — Bear",
+      "manaCost": "{1}",
+      "power": "2",
+      "toughness": "2"
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "gilgamesh-master-at-arms-arms-from-the-library",
+      "title": "Gilgamesh, Master-at-Arms: Equipment from the top six",
+      "clauses": [1],
+      "instructions": [
+        "Cast Gilgamesh, put Scenario Blade onto the battlefield and attach it to him."
+      ],
+      "expectedOutcome": "Gilgamesh is 7/6 with Scenario Blade attached.",
+      "seats": {
+        "P1": {
+          "hand": ["Gilgamesh, Master-at-Arms"],
+          "battlefield": ["Mountain", "Mountain", "Mountain", "Mountain", "Mountain", "Mountain"],
+          "libraryTop": ["Scenario Bear", "Scenario Blade"]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/^Cast Gilgamesh, Master-at-Arms/"
+        },
+        {
+          "player": "P1",
+          "choose": "/Scenario Blade/"
+        },
+        {
+          "player": "P1",
+          "choose": "/Scenario Blade/"
+        }
+      ],
+      "expect": [
+        {
+          "stats": {
+            "card": "Gilgamesh, Master-at-Arms",
+            "power": 7,
+            "toughness": 6,
+            "player": "P1"
+          }
+        }
+      ]
+    }
+  ]
+}

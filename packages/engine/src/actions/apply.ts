@@ -323,6 +323,7 @@ function* applyPriorityActionBody(
       const played = yield* moveObject(ctx, obj, {
         zone: 'battlefield',
         controllerId: player.id,
+        played: true,
         ...(mdfc?.kind === 'mdfc' ? { face: 'back' as const } : {}),
       });
       if (gains !== undefined && played !== null && played.zone === 'battlefield')

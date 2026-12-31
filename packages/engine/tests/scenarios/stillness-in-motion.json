@@ -1,0 +1,51 @@
+{
+  "schemaVersion": 1,
+  "card": "Stillness in Motion",
+  "supportCards": [
+    {
+      "name": "Scenario Bear",
+      "typeLine": "Creature — Bear",
+      "manaCost": "{1}",
+      "power": "2",
+      "toughness": "2"
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "stillness-in-motion-mills-three",
+      "title": "Stillness in Motion: three cards each upkeep",
+      "clauses": [1],
+      "instructions": ["In your upkeep, mill three cards."],
+      "expectedOutcome": "P1 still has a library, so Stillness in Motion stays.",
+      "turn": {
+        "player": "P4"
+      },
+      "continue": {
+        "throughPrecombatMains": 1
+      },
+      "seats": {
+        "P1": {
+          "battlefield": ["Stillness in Motion"],
+          "libraryTop": ["Scenario Bear", "Island", "Swamp", "Plains"]
+        }
+      },
+      "script": [],
+      "expect": [
+        {
+          "zone": {
+            "player": "P1",
+            "zone": "graveyard",
+            "has": ["Scenario Bear", "Island", "Swamp"]
+          }
+        },
+        {
+          "zone": {
+            "player": "P1",
+            "zone": "battlefield",
+            "has": ["Stillness in Motion"]
+          }
+        }
+      ]
+    }
+  ]
+}
