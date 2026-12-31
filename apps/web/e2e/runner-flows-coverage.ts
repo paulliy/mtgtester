@@ -63,7 +63,10 @@ export function coverageFlows(h: Helpers): Record<string, Flow> {
   const life = (page: Page, seat: string): Locator =>
     page.locator(`${seat === 'P1' ? '.human-zone' : `.opponent[data-seat="${seat}"]`} .life-badge`);
   const inZone = (page: Page, seat: string, zone: string, name: string | RegExp): Locator =>
-    seatZone(page, seat, zone).getByRole('img', { name, exact: typeof name === 'string' });
+    seatZone(page, seat, zone)
+      .getByRole('img', { name, exact: typeof name === 'string' })
+      // A card that left the zone is still fading out, and may be back already as a new object.
+      .and(page.locator(':not(.zone-card-leave-active *)'));
   const actionable = (page: Page): Locator => page.locator('.actionable');
   /**
    * P1's clickable graveyard thumbnail for `name` (graveyard activations start there). A card that
