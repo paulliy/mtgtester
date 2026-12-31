@@ -6,12 +6,12 @@ Each of the 5917 cards in the [EDHREC ready list](edhrec-ready-list.md) that is 
 
 | Failing slot | Cards | Share of slots |
 | ------------ | ----: | -------------: |
-| line | 4178 | 20.24% |
-| subject | 853 | 4.21% |
-| effect | 487 | 2.37% |
+| line | 4185 | 20.25% |
+| subject | 850 | 4.21% |
+| effect | 484 | 2.36% |
 | cost | 185 | 0.62% |
 | target | 85 | 0.35% |
-| trigger event | 52 | 0.24% |
+| trigger event | 51 | 0.24% |
 | condition | 41 | 0.15% |
 | amount | 26 | 0.09% |
 | card filter | 6 | 0.01% |
@@ -19,7 +19,7 @@ Each of the 5917 cards in the [EDHREC ready list](edhrec-ready-list.md) that is 
 
 `line` means no slot recorded a failure inside the line: the line matched no sentence shape at all.
 
-## line (4178)
+## line (4185)
 
 - 11 × `modular n` (Arcbound Ravager, Arcbound Crusher, Scrapyard Recombiner)
 - 10 × `when this land enters, it deals n damage to target opponent` (Abraded Bluffs, Bristling Backwoods, Jagged Barrens)
@@ -37,7 +37,7 @@ Each of the 5917 cards in the [EDHREC ready list](edhrec-ready-list.md) that is 
 - 5 × `suspend n—{m}` (Search for Tomorrow, Sol Talisman, Ancestral Vision)
 - 5 × `prowess` (Stormcatch Mentor, Queen Brahne, Monastery Swiftspear)
 
-## subject (853)
+## subject (850)
 
 - 26 × `target creature you control` (Bridgeworks Battle, Tyvar's Stand, Sylvan Safekeeper)
 - 25 × `~` (Yahenni, Undying Partisan, Paradise Druid, Poison Dart Frog)
@@ -55,7 +55,7 @@ Each of the 5917 cards in the [EDHREC ready list](edhrec-ready-list.md) that is 
 - 5 × `you may` (Altered Ego, Progenitor Mimic, Copycrook)
 - 5 × `cards in their hand` (Sword of War and Peace, Dreamborn Muse, Iron Maiden)
 
-## effect (487)
+## effect (484)
 
 - 8 × `look at the top n cards of your library` (Experimental Augury, Flow State, Kamahl's Druidic Vow)
 - 7 × `attacking` (Ilharg, the Raze-Boar, Persistent Marshstalker, Minion of the Mighty)
@@ -109,7 +109,7 @@ Each of the 5917 cards in the [EDHREC ready list](edhrec-ready-list.md) that is 
 - 1 × `artifact, target creature, target enchantment,` (Decimate)
 - 1 × `noncreature permanents` (Terastodon)
 
-## trigger event (52)
+## trigger event (51)
 
 - 4 × `whenever enchanted land is tapped for mana, its controller adds an additional n mana of any color` (Fertile Ground, Trace of Abundance, Buried in the Garden)
 - 2 × `whenever enchanted land is tapped for mana, its controller adds an additional n mana in any combination of colors` (Dawn's Reflection, Market Festival)

@@ -9,6 +9,7 @@
  * behavior is needed â€” a visible failure is more useful than a wrong game (brief Â§6.3),
  * and the reasons form the backlog of mechanics to implement next.
  */
+import { backupAbility } from './grammar/curtain-acts';
 import { setTokenAbilityReader } from './grammar/token-abilities';
 import { assertNever } from '../utils/assert-never';
 import { KEYWORD_COUNTERS } from '../state/counters';
@@ -6517,6 +6518,23 @@ function interpretOracleCard(card: OracleCard): CardDefinition {
   let entersWithDiceTotal: CardDefinition['entersWithDiceTotal'];
   let castRestriction: Condition | undefined;
   let entersUnlessDiscard: CardDefinition['entersUnlessDiscard'];
+  /** What has been read so far of the abilities a backup ability can grant. */
+  const abilityCounts = () => ({
+    keywords: keywords.length,
+    mana: manaAbilities.length,
+    activated: activatedAbilities.length,
+    triggers: triggers.length,
+    rules: ruleStatics.length,
+  });
+  let backup: { n: number; at: ReturnType<typeof abilityCounts>; total?: number } | undefined;
+  /** Every line below "Backup N" has to give an ability that it can grant (CR 702.165a). */
+  const checkBackupLine = (): void => {
+    if (backup === undefined) return;
+    const total = Object.values(abilityCounts()).reduce((sum, count) => sum + count, 0);
+    if (backup.total !== undefined && total === backup.total)
+      reasons.push('unrecognized rules text: "Backup" (an ability below it is not granted)');
+    backup.total = total;
+  };
   let cantBlock = false;
   const graveyardStatics: StaticEffect[] = [];
   let entersTapped = false;
@@ -6921,6 +6939,7 @@ function interpretOracleCard(card: OracleCard): CardDefinition {
       ? stripGenericAbilityLabel(knownAbilityWordStripped)
       : knownAbilityWordStripped;
     if (line.length === 0) continue;
+    checkBackupLine();
     const lower = line.toLowerCase().replace(/\.$/, '');
     // "You may cast this card from your graveyard." (Their Number Is Legion): the card's own
     // permission to be cast from there for its normal costs.
@@ -8501,6 +8520,26 @@ function interpretOracleCard(card: OracleCard): CardDefinition {
         }
       }
     }
+    if (lower === 'enlist' && card.types.includes('Creature')) {
+      ruleStatics.push({ kind: 'enlist' });
+      continue;
+    }
+    // God-Eternal Kefnet: the reveal and the ability linked to it (CR 607.2).
+    if (
+      lower ===
+      'you may reveal the first card you draw each turn as you draw it. whenever you reveal an instant or sorcery card this way, copy that card and you may cast the copy. that copy costs {2} less to cast'
+    ) {
+      ruleStatics.push({ kind: 'copyFirstDrawEachTurn' });
+      continue;
+    }
+    // Backup N (CR 702.165): what is printed below it is gathered once every line is read.
+    {
+      const m = lower.match(/^backup (\d)$/);
+      if (m !== null && card.types.includes('Creature') && backup === undefined) {
+        backup = { n: Number(m[1]), at: abilityCounts() };
+        continue;
+      }
+    }
     // "~ can't attack during extra turns" (Medomai the Ageless).
     if (lower === "~ can't attack during extra turns") {
       ruleStatics.push({
@@ -9695,6 +9734,31 @@ function interpretOracleCard(card: OracleCard): CardDefinition {
         n: stationTier,
       },
     });
+  checkBackupLine();
+  if (backup !== undefined) {
+    const { n, at } = backup;
+    triggers.splice(
+      at.triggers,
+      0,
+      backupAbility(n, [
+        ...keywords
+          .slice(at.keywords)
+          .map((addKeyword) => ({ op: { layer: 6 as const, addKeyword } })),
+        ...manaAbilities
+          .slice(at.mana)
+          .map((addManaAbility) => ({ op: { layer: 6 as const, addManaAbility } })),
+        ...activatedAbilities
+          .slice(at.activated)
+          .map((addActivatedAbility) => ({ op: { layer: 6 as const, addActivatedAbility } })),
+        ...triggers
+          .slice(at.triggers)
+          .map((addTrigger) => ({ op: { layer: 6 as const, addTrigger } })),
+        ...ruleStatics
+          .slice(at.rules)
+          .map((addRuleStatic) => ({ op: { layer: 6 as const, addRuleStatic } })),
+      ]),
+    );
+  }
   if (!linkExileAndReturn(triggers, ruleStatics))
     reasons.push('unrecognized rules text: "return the exiled card" (no single linked exile)');
   if (

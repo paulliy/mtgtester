@@ -683,11 +683,13 @@ export function costReductionFor(
       }
     }
   }
+  const onStack = ctx.state.stack.flatMap(({ card }) => (card === null ? [] : [card]));
+  // "That copy costs {2} less to cast" (God-Eternal Kefnet).
+  generic += onStack.find((card) => card.cardId === castCardId)?.castForLess ?? 0;
   // "It has affinity for artifacts" (Chiss-Goria): an exiled card cast by that permission.
-  const affinity = [
-    ...ctx.state.exile,
-    ...ctx.state.stack.flatMap(({ card }) => (card === null ? [] : [card])),
-  ].find((card) => card.cardId === castCardId)?.castWithAffinity;
+  const affinity = [...ctx.state.exile, ...onStack].find(
+    (card) => card.cardId === castCardId,
+  )?.castWithAffinity;
   if (affinity !== undefined && fromZone === 'exile')
     generic += ctx.state.battlefield.filter(
       (perm) =>

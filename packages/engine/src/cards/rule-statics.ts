@@ -859,6 +859,10 @@ export type RuleStatic =
    * (CR 508.1g, 701.43d). `firstEachTurn`: "If ~ hasn't been exerted this turn" (Combat Celebrant).
    */
   | { kind: 'mayExertAsItAttacks'; firstEachTurn?: true }
+  /** Enlist (CR 702.154): tap a nonattacking creature as this one attacks, and add its power. */
+  | { kind: 'enlist' }
+  /** "You may reveal the first card you draw each turn as you draw it", to copy it (Kefnet). */
+  | { kind: 'copyFirstDrawEachTurn' }
   /**
    * "~ attacks an opponent with the most life among your opponents each combat if able, unless
    * <condition>" (Galactus): a requirement of THIS creature, lost with its abilities. Attacking a

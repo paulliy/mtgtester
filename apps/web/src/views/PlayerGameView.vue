@@ -2997,7 +2997,7 @@ function abandon(): void {
                   <p v-if="targetSlots(selectedAction).length > 0" class="target-instruction">
                     {{
                       canConfirm
-                        ? `All ${targetCount} target${targetCount === 1 ? '' : 's'} selected. Confirm to put it on the stack.`
+                        ? `${targetCount === 1 ? 'Target' : `All ${targetCount} targets`} selected. Confirm to put it on the stack.`
                         : `Target ${selectedTargetCount + 1} of ${targetCount}: click a highlighted card or player.`
                     }}
                   </p>
@@ -4017,7 +4017,8 @@ button.selected,
   display: flex;
   gap: 0.25rem;
 }
-.source-action-row > button:first-child {
+.source-action-row > button:first-child,
+.source-action-row.x-group > button {
   display: flex;
   align-items: center;
   gap: 0.35rem;

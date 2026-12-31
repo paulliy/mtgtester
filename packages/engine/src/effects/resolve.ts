@@ -53,6 +53,7 @@ import { resolveTriggerGambit } from './trigger-gambits';
 import { resolveCreatureAct } from './creature-acts';
 import { resolveCreatureFeat } from './creature-feats';
 import { resolveCodaAct } from './coda-acts';
+import { offerFirstDrawReveal, resolveCurtainAct } from './curtain-acts';
 import { resolveFinaleAct } from './finale-acts';
 import { resolveEpilogueAct } from './epilogue-acts';
 import { resolveTriggerMove } from './trigger-moves';
@@ -383,6 +384,7 @@ import {
   refreshControlEffects,
   copiableDefinition,
   createTokensThatMayDevour,
+  tokenCreatorNow,
   paysEntersUnlessDiscard,
   createTokenGroups,
   incubate,
@@ -486,6 +488,11 @@ export function* enterExtrasAttacking(
   if (combat === null || combat === undefined || defenderIds.length === 0) return;
   for (const token of extras) {
     if (!computeCharacteristics(ctx, token).types.includes('Creature')) continue;
+    // Taken as it was created (Crafty Cutpurse), it's tapped but not attacking (CR 508.4a).
+    if (token.controllerId !== controller.id) {
+      if (tapped) token.tapped = true;
+      continue;
+    }
     const choice = yield* chooseEnteringAttackTarget(
       ctx,
       controller,
@@ -1247,19 +1254,16 @@ export function* dealDamageToPlayer(
   if (opts.combat) {
     const taken = ((ctx.state.turnHistory ??= {}).combatDamageToPlayers ??= {});
     taken[target.id] = (taken[target.id] ?? 0) + amount;
+    // Read once for all the records below: each read walks the whole board, and 896 attacking
+    // Squirrels took half a minute to deal their damage (random deck 8012).
     const dealer = ctx.state.battlefield.find((permanent) => permanent.id === source.id);
     const facts = dealer === undefined ? undefined : computeCharacteristics(ctx, dealer);
     if (facts?.types.includes('Creature') && facts.supertypes.includes('Legendary'))
       ((ctx.state.turnHistory ??= {}).combatDamagedByLegendaryCreature ??= {})[target.id] = true;
-  }
-  // Freerunning (CR 702.173a) and prowl (CR 702.76a) read the source as it dealt the damage.
-  if (opts.combat) {
-    const dealer = ctx.state.battlefield.find((permanent) => permanent.id === source.id);
     recordDamageDealer(ctx, dealer, { combatPlayerId: target.id });
-    if (dealer !== undefined) {
-      const types = computeCharacteristics(ctx, dealer).subtypes.filter((subtype) =>
-        CREATURE_TYPES.includes(subtype),
-      );
+    // Freerunning (CR 702.173a) and prowl (CR 702.76a) read the source as it dealt the damage.
+    if (facts !== undefined) {
+      const types = facts.subtypes.filter((subtype) => CREATURE_TYPES.includes(subtype));
       const seen = ((ctx.state.turnHistory ??= {}).combatDamageCreatureTypes ??= {});
       seen[source.controllerId] = [
         ...new Set([...(seen[source.controllerId] ?? []), ...types]),
@@ -1267,9 +1271,7 @@ export function* dealDamageToPlayer(
     }
     if (
       opts.sourceIsCommander ||
-      (dealer !== undefined &&
-        computeCharacteristics(ctx, dealer).types.includes('Creature') &&
-        computeCharacteristics(ctx, dealer).subtypes.includes('Assassin'))
+      (facts?.types.includes('Creature') && facts.subtypes.includes('Assassin'))
     )
       ((ctx.state.turnHistory ??= {}).assassinOrCommanderDamagedPlayer ??= {})[
         source.controllerId
@@ -1872,8 +1874,15 @@ export function* drawCards(
     player.cardsDrawnThisDrawStep += 1;
     queuePlayerTriggersForEvent(ctx, 'drawsCard', player.id);
     // Opening-hand draws (turn 0) happen before any turn, so none is a turn's first draw.
-    if (player.cardsDrawnThisTurn === 1 && ctx.state.turnNumber > 0)
+    if (player.cardsDrawnThisTurn === 1 && ctx.state.turnNumber > 0) {
       yield* offerMiracleReveal(ctx, player, drawn);
+      const copiers = gatherRuleStatics(ctx).flatMap((entry) =>
+        entry.static.kind === 'copyFirstDrawEachTurn' && entry.controllerId === player.id
+          ? ctx.state.battlefield.filter((perm) => perm.cardId === entry.sourceCardId)
+          : [],
+      );
+      if (copiers.length > 0) yield* offerFirstDrawReveal(ctx, player, drawn, copiers);
+    }
   }
   return drawnCount;
 }
@@ -3623,6 +3632,7 @@ function* createAttachedTokens(
   controllerId: PlayerId,
 ): GameGen<void> {
   const created: EnginePermanent[] = [];
+  controllerId = yield* tokenCreatorNow(ctx, controllerId);
   const order = yield* chooseTokenReplacementOrder(ctx, spec, hosts.length, controllerId);
   for (const attachedTo of hosts)
     for (const group of planTokenCreation(ctx, spec, 1, controllerId, order))
@@ -5420,6 +5430,24 @@ function* executeAbilityEffects(
             }),
           chooseNewTargets: (spell) =>
             chooseNewStackTargets(ctx, spell, spell.controllerId, source.name),
+        });
+        break;
+      case 'backupGrant':
+      case 'castCopyOfDrawnCard':
+      case 'copyForEveryOther':
+      case 'empowerJace':
+      case 'mayCollectEvidenceX':
+      case 'searchThenOwnerNames':
+      case 'takeOpponentsTokensThisTurn':
+        yield* resolveCurtainAct(ctx, source, controller, effect, {
+          target: ref,
+          queueCopy: (original) =>
+            original.kind === 'spell'
+              ? queueSpellCopy(ctx, original, controller.id)
+              : queueAbilityCopy(ctx, stackAbilitySnapshot(original), controller.id),
+          amount: amountOf,
+          addCounters: (perm, counter, count) => addCounters(ctx, source, perm, counter, count),
+          eventPlayer: scope.eventPlayerId,
         });
         break;
       case 'damageEachChosenThen': {
@@ -13401,7 +13429,6 @@ function* executeAbilityEffects(
                 controller.id,
                 effect.tapped === true,
                 false,
-                yield* chooseTokenReplacementOrder(ctx, spec, tokenCount, controller.id),
               );
         createdThisResolution.push(...made);
         createdThisResolutionEvent.push(
@@ -13622,13 +13649,14 @@ function* executeAbilityEffects(
         const count = amountOf(effect.count);
         if (count <= 0) break;
         // The event player (the attacking player) creates them for "that attacking player".
-        const owner =
+        const creator =
           effect.player === 'eventPlayer'
             ? scope.eventPlayerId === undefined
               ? undefined
               : playerById(ctx, scope.eventPlayerId)
             : controller;
-        if (owner === undefined || owner.hasLost) break;
+        if (creator === undefined || creator.hasLost) break;
+        const owner = playerById(ctx, yield* tokenCreatorNow(ctx, creator.id));
         // The tokens are always created. They attack only during combat, under the attacking
         // player's control (CR 506.3b); otherwise they enter and are never attacking.
         const combat = ctx.state.combat;
@@ -14166,8 +14194,11 @@ function* executeAbilityEffects(
         // replacements to all of it once (CR 616.1), and a replacement keeps each token's opponent.
         const opponents = opponentsOf(ctx, controller.id);
         const count = opponents.length;
-        const order = yield* chooseTokenReplacementOrder(ctx, effect.spec, count, controller.id);
-        const groups = planTokenCreation(ctx, effect.spec, count, controller.id, order);
+        const creator = playerById(ctx, yield* tokenCreatorNow(ctx, controller.id));
+        // Another player's tokens don't attack (CR 508.4a).
+        const attacks = effect.attacking === true && creator === controller;
+        const order = yield* chooseTokenReplacementOrder(ctx, effect.spec, count, creator.id);
+        const groups = planTokenCreation(ctx, effect.spec, count, creator.id, order);
         const madeForEach = groups.flatMap((group) =>
           group.added === true ? [] : Array<TokenSpec>(group.count / count).fill(group.spec),
         );
@@ -14176,17 +14207,17 @@ function* executeAbilityEffects(
           // Adeline: "attacking that player or a planeswalker they control" — one choice per
           // opponent for the whole batch; the others name only the player.
           const attackChoice =
-            effect.attacking === true && effect.orPlaneswalker === true
+            attacks && effect.orPlaneswalker === true
               ? yield* chooseEnteringAttackTarget(ctx, controller, source.name, [opponent.id], true)
               : { defenderId: opponent.id, planeswalkerId: null };
           for (const made of madeForEach) {
-            const token = createToken(ctx, made, controller.id, false, false);
+            const token = createToken(ctx, made, creator.id, false, false);
             created.push(token);
-            if (effect.attacking === true) {
+            if (effect.attacking === true) token.tapped = true;
+            if (attacks) {
               // Adeline / Ainok Strike Leader: "tapped AND attacking that player". The token is
               // put onto the battlefield already attacking, so it was never declared as an
               // attacker (CR 508.4) — but it is still tapped, exactly as printed.
-              token.tapped = true;
               token.attacking = attackChoice.defenderId;
               token.attackingPlaneswalker = attackChoice.planeswalkerId;
               token.statuses.push('attacking');
@@ -14206,7 +14237,7 @@ function* executeAbilityEffects(
         for (const group of groups) {
           if (group.added !== true) continue;
           for (let i = 0; i < group.count; i++)
-            extras.push(createToken(ctx, group.spec, controller.id, false, false));
+            extras.push(createToken(ctx, group.spec, creator.id, false, false));
         }
         if (effect.attacking === true)
           yield* enterExtrasAttacking(
@@ -16906,7 +16937,7 @@ function* executeAbilityEffects(
         const owed =
           effect.genericValue === undefined
             ? printed
-            : addGeneric(printed, evaluateValueIn(ctx, effect.genericValue, scope));
+            : addGeneric(printed, Math.max(0, evaluateValueIn(ctx, effect.genericValue, scope)));
         const taxedId = ctx.state.stack.find((entry) => entry.id === t)?.controllerId;
         const paid = yield* counterUnlessPays(
           ctx,
@@ -16972,7 +17003,10 @@ function* executeAbilityEffects(
         const owed =
           effect.genericValue === undefined
             ? effect.cost
-            : addGeneric(effect.cost, evaluateValueIn(ctx, effect.genericValue, scope));
+            : addGeneric(
+                effect.cost,
+                Math.max(0, evaluateValueIn(ctx, effect.genericValue, scope)),
+              );
         const costDescription = describeManaCost(owed);
         const canAfford =
           // A payer who left the game cannot pay (CR 800.4): no prompt, just the unpaid branch.
@@ -21672,6 +21706,7 @@ export function endUntilEotEffects(ctx: GameContext): void {
   delete ctx.state.damageCantBePreventedTurn;
   delete ctx.state.lifeGainProhibitedTurn;
   delete ctx.state.legendRuleOffTurn;
+  delete ctx.state.tokenTakers;
   delete ctx.state.spellsProhibitedPlayers;
   delete ctx.state.noncreatureSpellsProhibitedPlayers;
   delete ctx.state.nextSpellUncounterable;

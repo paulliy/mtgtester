@@ -374,6 +374,7 @@
     "Bontu's Monument": "338a719e0624e3dac50ec993e572d2265d8ea7983422626593b78107b9c7f963",
     "Bonus Round": "89f71fa453d7b3f664e97b24e93db6d2398087c87a5821ea7efb535843ddaedc",
     "Boomerang Basics": "6fa1745354ef56982318403152c37fb34ccaa8960340cb224a48e9a37477f58b",
+    "Boon-Bringer Valkyrie": "6ddfe48ef7cbe271eecdbfee0304667f689cf6923069118313f03a5170c295d6",
     "Boreas Charger": "38e53506fb6d3b5b55227a504e0b14e9628f978313e3defc10392d258b6441cc",
     "Boseiju, Who Endures": "e13a9c4ab62181dc08a0dc0efb251f9bfb97aa8fce2c5545561f0b78e868970f",
     "Boseiju, Who Shelters All": "ea136e5030a48df20c69531487d076fb687257dd13796f329369eba30101561d",
@@ -661,6 +662,7 @@
     "Crackle with Power": "6c5719bdd2ada12101d740fefdbaeb8c7f4c5ad824c7a24f245723caac18f593",
     "Crackling Spellslinger": "5e86fdd366dfef631fd690738eeb2c95d9975ff0e714e08c02ab51251e6af3df",
     "Cradle of Vitality": "4020a3ff450ce3b5fd08f1e87de1c0db86242e5702a57cb0fc8ca4d1563d17e6",
+    "Crafty Cutpurse": "8abf6d69433623ef765fcf3e2846cda4e9fe0949689bbcece8f1726342063dd3",
     "Craig Boone, Novac Guard": "03aa93f7dc349540c9e728b6e5376b8b7bc7c67eb0b1f8b56026541723646a6a",
     "Cranial Plating": "839a622b17160d32a4e55cddfabe41e707f6da95bdc5f96908679d28ae211580",
     "Craterhoof Behemoth": "99afcf161845fe00ebe197831a068d35c643b7a7c88608a22c6e65ec98130292",
@@ -1076,6 +1078,7 @@
     "Esika's Chariot": "e95587af8b88b8daa747e07608e8deb321742ff6acc3dbae7cdc4f666c50cf13",
     "Esix, Fractal Bloom": "fd043d0095decb40c6301a0cd5806394f93b2af879cd5ec90d996aeae78c2efc",
     "Esoteric Duplicator": "a609e285fcc71fb8822cbbd150c52d2b7718f7f13d96eaf72101759d2f3bc49c",
+    "Esper Sentinel": "14b2d3731e0a85e78ff3261ca1e804f546c291a83daeebf1efbb50bce16a7cfe",
     "Espers to Magicite": "4841b5291dceb48859ac50e6aaaa35e64edfbea518161c39ca3b30ffaf6e3664",
     "Essence Flux": "4628d8059cdebbd932d04207481937898a72dfef72c4edf3cd64f6fe47b108b0",
     "Essence Sliver": "a3ecdc6e25a9958a415f6b1b38baf89fa0a1c473b1035f13ed28d9618655b4b1",
@@ -1413,6 +1416,7 @@
     "Goblin Traprunner": "83bfc445a7ee91a8892178c15e4409ecdb4b22e8327a510823e62a0062d8a556",
     "Goblin Wardriver": "a5f8d79474593af80166fbd66eff85f0876c044e012a9b2601bc28c178a22b25",
     "Goblin Welder": "7266efb2481a175db87441067b008b0324fbbf1bb5422f2617d43b8ac30ba0b3",
+    "God-Eternal Kefnet": "94bc424dc99570e3e7d35cff5f74a2a5731bd232382925e23bf3b5954ee5b5cd",
     "God-Eternal Rhonas": "9df5c8f3e19a33b551697b160048537779dba35bd4d3e445302bd8e861ed57e6",
     "God-Pharaoh's Gift": "eaff51fe88a4c5dbc06d6d4b475cb4baceb4c785b9fd5c5f8b09347f6406cef8",
     "Gods Willing": "52131ace2ac3cd83a8fc87e8061122dfd63e735f6502c41f45238b29658da13c",
@@ -1669,6 +1673,7 @@
     "Impulsive Maneuvers": "763f12e6428b867d18dd6a862f9d236ea50489d5ed8efba2f6f55248a7a9a02a",
     "In Search of Greatness": "ed5af4587d02076ecd5aba1c25a6414e244d6f4b36bd7d8f6574e09c15785e78",
     "Incandescent Soulstoke": "e52de4dab5e0f9d17cfe6e50cf3622b31d97b8f5453d315cf9964e3d2146383b",
+    "Incinerator of the Guilty": "a587beafa01babb6d8986c0edf45c88c4a1f7bbf9b51517a50eb79db57b3d82e",
     "Increasing Ambition": "0a8d91527c8bf6f154f53806840949b1ca460a11448d5495a413f4d6c923d8b8",
     "Increasing Confusion": "5a491e7329778286297a0401ece5ec8c47461ccb414dba2c8e8557c15a2fab84",
     "Increasing Devotion": "c30455dfab572a97ebe901236924371ddbdd9f8f17c01e972d6a65c702c3993f",
@@ -2290,6 +2295,7 @@
     "No Mercy": "ecf4b14a1fe10b3a929c3966b53980acdaee35d3ec889342a7f0fe0b0335c8b3",
     "Noble Benefactor": "b63ce010d990083b5152bb1fcfa67a695312063d9abc6f5d86c88dce7c1596e9",
     "Noble Hierarch": "33e9585643fc0d9fc2f6bb6b2a9a44d897086e50c6b4ea1bccc88d4c70547112",
+    "Nomadic Elf": "155339acc5b025e4191b1897e88c3d5ca622f198d82b42f84898ebfae4682e4e",
     "Noosegraf Mob": "d0e8e507f205f21bbe51a883f3620d5ac5cf1671d6c646b6bc0cf330a09af5de",
     "Norika Yamazaki, the Poet": "c8974560d9e351d0a93a1fb037a01f1fcac0c2c33ca5836bbac3aa911b45986b",
     "Norin the Wary": "c54a4f47f123b633cfdac2820bd519913177e00ef46654742871be4472687012",
@@ -2387,6 +2393,7 @@
     "Overwhelming Instinct": "36384c4717eb98cb0c4b0d99f53f8926e38be5eaf929cc46a2d73fc78583599b",
     "Overwhelming Remorse": "c68bf6eb8b507928d7d2ec977a5535cd4bb279792b1acf7e8347464297c87c23",
     "Overwhelming Victory": "6a7b8df987bc106b681c600083b87c1eed0da61848bb790ec6c3dd18513f9930",
+    "Overwrite the Multiverse": "316cb89c760eea9bc2d9c6946416da909dc63c13dfe7b124b5ec6276f1d19df7",
     "Owlbear Cub": "ec1402bc106985b77d290a3b3490e792136d426d389455ebb5dbd0cc67595ba7",
     "Owlin Spiralmancer": "5f8366bf482226fe65e5d42c2359135b20c5a3036be80d9c1f0cbb3b73a52c7e",
     "Ox Drover": "5a22bced12da68a508b9bb21f1d41c40f79f2d1e76919f62b301cb7deda4bf2d",
@@ -2591,6 +2598,7 @@
     "Radagast of Rhosgobel": "56a7d383dc614af2177d149e11436e8e1c7c10fd325e3d7633fc7fbfd6837bfc",
     "Radagast the Brown": "dc5660b5383f4208e4324982e0e6fadb7c13fafe2c8921b7602d2e914ca5f7e9",
     "Radiant Lotus": "405f122a5700ebfa073ab0b5320c45b6de5c4c8b3a7260f216ecf5204019f725",
+    "Radiant Performer": "4a306a961a5cff0ccd9c5eefa24ed86c4273e1d55ae28acf65e011140509ce64",
     "Raffine, Scheming Seer": "5e8a16b23bcb996b7df2a8615af50b09ab616dd9a7a3d303a05b6c2974b43e32",
     "Raffine's Guidance": "44bdca5ef478f6340f60ac4c911274747431dab346b34c92e2d3c2c092759823",
     "Ragavan, Nimble Pilferer": "81603cf20aba624f8e0b93e53359993a31f047d317768f92676a51c5dd6f60dd",
@@ -2798,6 +2806,7 @@
     "Sagu Wildling // Roost Seek": "f997e2d8f7092364903b38c042797174867921f3f62d277c3d8976be2282394b",
     "Saheeli, Radiant Creator": "5fcdbdb1b0038c993dbfaa0905e47e68330a156d06911f6f550ed0be28799102",
     "Saheeli, Sublime Artificer": "22041222bc7cfde403035d47087197fba7f989d871488b4dcf41108c33aa408b",
+    "Saiba Cryptomancer": "9a311f89b287bcaf6f61a61661cc5e47f77d49e40e191e27534a3440d45d7a6f",
     "Sail into the West": "026e83682a1ec7bbf9fd97a7bdeeca88206da7a6d641f92350052bc19f353d7b",
     "Sakashima the Impostor": "99a13a2c370bf22279235303c0264f2cbb39baa20206b74b9fff7dcea90805c5",
     "Saltcrusted Steppe": "d6d507221a3ff2fbc4a9cd04925d7f86f319fba5e866f1c02835ee04cae27d7e",
@@ -2855,6 +2864,7 @@
     "Scion of the Ur-Dragon": "dbe5980e31319f3aac94ba6bf28236026c8ad2797db4604866d424d651b11836",
     "Scorched Ruins": "b3be77125693e472e3039fd69a769321a8bfb4e94aec3b2009e68ec54452f34b",
     "Scorching Dragonfire": "aca3b5a4432c7768e04ebdc77860db75f5f6e060b96fb0573eb4a29a4b05c982",
+    "Scorn-Blade Berserker": "8bc3fed70402c559e1bb8f8d4c43185350e789a07dc6513237831b6e7264a8dc",
     "Scourge of Fleets": "fa65f9abd4c59928149ef4015257611b9c62f9aed5e8ba9f9509a9395d5e1f39",
     "Scourge of Nel Toth": "916146543516b091bb0827cdf88bf07376ab798dfb2d6ed5ce9f3baed4e4d470",
     "Scourge of Valkas": "b870fa6ef4866f453377d14c044c5ebdd8d5a336d798e8f6b63846df5bac377c",
@@ -2917,6 +2927,7 @@
     "Serra Paragon": "72adc4ef59e7a4742090a2cc99a6614a2d3e081728bda213dd4ed1ced2ef81e3",
     "Serum Snare": "405286aba49f9c5ae5c5fca8e171a99fbe631224e3d4b908f73d3d65e070bd65",
     "Servant of the Stinger": "2a760107d58f693a92de696a472d62dae5e7ab7b64357570ec6bc82a30368d70",
+    "Seton, Krosan Protector": "5d1bd352a44efe245ccad3f51b8d1876b95638b6dd556c5a78498622143e1344",
     "Settle the Wreckage": "2c9fee6df6ba26c2bd63f7824720a16224be124d67ff2ba32d2c9959a7bcc408",
     "Sevinne's Reclamation": "ea978adc19e2a860bc8e903b7440f7dc78f8398647b5f4a6472946c7687f8f4f",
     "Shadow in the Warp": "7bc84cd469119a328c55197406d68cfbcee783de416c7c5b872aa51ed01aa9e2",
@@ -3096,6 +3107,7 @@
     "Spellstutter Sprite": "1106886a042983fad82a186cf902a21864fd417b6a568f99ca80ae33105823ac",
     "Spelltwine": "54737a7470cfbfa56ba2c587fa219409c9d94cc4e5735c0f831a37223362369b",
     "Sphere of Safety": "e39ae4d845c091f1baa88b167107dc3105a6abea2de654be433d48dd53b89bc6",
+    "Sphinx Ambassador": "6ec83593cc546e44af57135344db65be567c84ca736c39ae2334c1dc498635db",
     "Sphinx of the Second Sun": "f87df7463be78a4122bee5fc86304441cf43c9e7be45f73105de43f8d2f65087",
     "Sphinx of Uthuun": "f51dfe6a072179c716c78a13469ab9c827531e0aeb5ea9f4d587dada38efac39",
     "Sphinx's Tutelage": "a6a4608901d461db9159b33e687421a989911181384fca4cba8e22f17fc50e19",
@@ -3176,6 +3188,7 @@
     "Stormsurge Kraken": "b2737e28d45704d124e55f6d66bf65ad85f9cee910a3d7448499f85775c663d0",
     "Strategic Betrayal": "783a933285c82e0cb04ef3a0c66d8adcd02848d96e3468d31500850194016c75",
     "Strength-Testing Hammer": "6dbf9c9b4ef0fecfc22f701f5b1c733230da6f063d9b2c1300a24ff9e9713215",
+    "Strict Proctor": "dc9a5024da5d25791aefde04771d502d53ecec2c798aa018720c2b66e17c8359",
     "Stridehangar Automaton": "56e5e6d2e4f80d0ad7b28ce20b828677f596e8a0806efc6e4adf9d6b5eb4582a",
     "Strionic Resonator": "8ceb9b1839c91b8943fe600d6001fc55cfbe67770e70d8ff0f2cf6f47d024794",
     "Stubborn Denial": "bdaa41055aa2184ee87b53e0f78353afe78283a064ccc310e3e6984e5c136f40",
@@ -3802,6 +3815,7 @@
     "Yarok's Fenlurker": "72c4ab7c59cd688f18842124c28e55c761bae640be5928259d8cfdcf789d7d16",
     "Yathan Tombguard": "5ba7d4bbcd3b9d38e72809edaaafdbff70f4f3fce058537427ffab1cf3107b4a",
     "Yavimaya Hollow": "09750ebbceae23ccaa7d2252aa59b27bd09cf56f3b443ee93be8406c6092ed96",
+    "Yavimaya Steelcrusher": "f4751ee12b508aba3827e37f7e54d4c6548c1454b6325eda9d9c37b4f2f87380",
     "Yedora, Grave Gardener": "7187dd26034754509a952b6be578a215bce7f347f4130c5ec19fe958e4d31386",
     "Yenna, Redtooth Regent": "0aff39f72908597550f85b1e742fbf4675be1131c66688fda063ef5905f99a0a",
     "Yennett, Cryptic Sovereign": "0705fa764bb2216f327b0c8f916788f6cc79466cb98a750de325de6433edd6b5",
@@ -14112,6 +14126,38 @@
       "commanderLegality": "legal",
       "isBasicLand": false
     },
+    "14b2d3731e0a85e78ff3261ca1e804f546c291a83daeebf1efbb50bce16a7cfe": {
+      "oracleId": "5def9f38-0a0b-4e8d-9f9d-29dcb46520b4",
+      "scryfallId": "f3537373-ef54-4578-9d05-6216420ee349",
+      "name": "Esper Sentinel",
+      "manaCost": "{W}",
+      "cmc": 1,
+      "colors": [
+        "W"
+      ],
+      "colorIdentity": [
+        "W"
+      ],
+      "typeLine": "Artifact Creature — Human Soldier",
+      "supertypes": [],
+      "types": [
+        "Artifact",
+        "Creature"
+      ],
+      "subtypes": [
+        "Human",
+        "Soldier"
+      ],
+      "oracleText": "Whenever an opponent casts their first noncreature spell each turn, draw a card unless that player pays {X}, where X is this creature's power.",
+      "power": "1",
+      "toughness": "1",
+      "loyalty": null,
+      "defense": null,
+      "keywords": [],
+      "layout": "normal",
+      "commanderLegality": "legal",
+      "isBasicLand": false
+    },
     "14c3720e5b473a2c4ee61d22bc60608480ddac0a8813d4514a828963e8353883": {
       "oracleId": "be5138fd-3e92-42b9-93c5-311e66bd443f",
       "scryfallId": "ffe7071e-a214-44e8-a571-129f0db44f76",
@@ -14471,6 +14517,37 @@
       "oracleText": "At the beginning of each opponent's upkeep, if that player has seven or more cards in hand, this artifact deals 4 damage to that player.",
       "power": null,
       "toughness": null,
+      "loyalty": null,
+      "defense": null,
+      "keywords": [],
+      "layout": "normal",
+      "commanderLegality": "legal",
+      "isBasicLand": false
+    },
+    "155339acc5b025e4191b1897e88c3d5ca622f198d82b42f84898ebfae4682e4e": {
+      "oracleId": "025bbfc8-bccd-4062-b758-7f9e1f8ad420",
+      "scryfallId": "fc4a26f7-36df-4018-8dab-a1294c36b0f0",
+      "name": "Nomadic Elf",
+      "manaCost": "{1}{G}",
+      "cmc": 2,
+      "colors": [
+        "G"
+      ],
+      "colorIdentity": [
+        "G"
+      ],
+      "typeLine": "Creature — Elf Nomad",
+      "supertypes": [],
+      "types": [
+        "Creature"
+      ],
+      "subtypes": [
+        "Elf",
+        "Nomad"
+      ],
+      "oracleText": "{1}{G}: Add one mana of any color.",
+      "power": "2",
+      "toughness": "2",
       "loyalty": null,
       "defense": null,
       "keywords": [],
@@ -27941,6 +28018,37 @@
       "commanderLegality": "legal",
       "isBasicLand": false
     },
+    "316cb89c760eea9bc2d9c6946416da909dc63c13dfe7b124b5ec6276f1d19df7": {
+      "oracleId": "d0372cde-bf30-4a1b-93bb-9ff4ac1c116d",
+      "scryfallId": "c4554f5b-791b-48f6-bf54-ad28699e1beb",
+      "name": "Overwrite the Multiverse",
+      "manaCost": "{4}{B}{B}",
+      "cmc": 6,
+      "colors": [
+        "B"
+      ],
+      "colorIdentity": [
+        "B"
+      ],
+      "typeLine": "Sorcery",
+      "supertypes": [],
+      "types": [
+        "Sorcery"
+      ],
+      "subtypes": [],
+      "oracleText": "Exile all creatures. Empower Jace X, where X is the number of creatures exiled this way. (Put that many loyalty counters on a Jace token you control. If you don't control one, first create a blue Jace planeswalker token with \"[−1]: Surveil 1\" and \"[−3]: Draw a card.\")",
+      "power": null,
+      "toughness": null,
+      "loyalty": null,
+      "defense": null,
+      "keywords": [
+        "Surveil",
+        "Empower Jace"
+      ],
+      "layout": "normal",
+      "commanderLegality": "legal",
+      "isBasicLand": false
+    },
     "31752acd8846de5f0fad8552a760ca6735f69376024ea22b65283016ef6e209d": {
       "oracleId": "35fe3c61-8eaa-465d-ac34-63efda72fef2",
       "scryfallId": "2b61fa9d-3f69-4632-be0e-09924ca88501",
@@ -39441,6 +39549,39 @@
       "commanderLegality": "legal",
       "isBasicLand": false
     },
+    "4a306a961a5cff0ccd9c5eefa24ed86c4273e1d55ae28acf65e011140509ce64": {
+      "oracleId": "ad16f918-5603-437b-b143-49c69ceae17d",
+      "scryfallId": "e8faedf4-1178-4f5d-8f46-7277dfe1ae2c",
+      "name": "Radiant Performer",
+      "manaCost": "{3}{R}{R}",
+      "cmc": 5,
+      "colors": [
+        "R"
+      ],
+      "colorIdentity": [
+        "R"
+      ],
+      "typeLine": "Creature — Human Wizard",
+      "supertypes": [],
+      "types": [
+        "Creature"
+      ],
+      "subtypes": [
+        "Human",
+        "Wizard"
+      ],
+      "oracleText": "Flash\nWhen this creature enters, if you cast it from your hand, choose target spell or ability that targets only a single permanent or player. Copy that spell or ability for each other permanent or player the spell or ability could target. Each copy targets a different one of those permanents and players.",
+      "power": "2",
+      "toughness": "2",
+      "loyalty": null,
+      "defense": null,
+      "keywords": [
+        "Flash"
+      ],
+      "layout": "normal",
+      "commanderLegality": "legal",
+      "isBasicLand": false
+    },
     "4a38adbb017f4bf08d72c0239b8c0af35de21e6fda1e867eed69eb00a45b63fd": {
       "oracleId": "c7476beb-7923-4994-8476-bc69187ecb72",
       "scryfallId": "773acde9-504c-4065-95e0-f96428f05a7d",
@@ -47633,6 +47774,39 @@
       "commanderLegality": "legal",
       "isBasicLand": false
     },
+    "5d1bd352a44efe245ccad3f51b8d1876b95638b6dd556c5a78498622143e1344": {
+      "oracleId": "48d9747f-f9eb-4f71-93c9-e5151a7ff3ea",
+      "scryfallId": "641a3bae-9146-4e70-862a-86a56f7c3816",
+      "name": "Seton, Krosan Protector",
+      "manaCost": "{G}{G}{G}",
+      "cmc": 3,
+      "colors": [
+        "G"
+      ],
+      "colorIdentity": [
+        "G"
+      ],
+      "typeLine": "Legendary Creature — Centaur Druid",
+      "supertypes": [
+        "Legendary"
+      ],
+      "types": [
+        "Creature"
+      ],
+      "subtypes": [
+        "Centaur",
+        "Druid"
+      ],
+      "oracleText": "Tap an untapped Druid you control: Add {G}.",
+      "power": "2",
+      "toughness": "2",
+      "loyalty": null,
+      "defense": null,
+      "keywords": [],
+      "layout": "normal",
+      "commanderLegality": "legal",
+      "isBasicLand": false
+    },
     "5d24a060710a5d70ba3ca16a6c030db3c4f8698c799478ee1be8fc887be0f11d": {
       "oracleId": "72cb5dcd-9b24-435c-921a-3766108374c4",
       "scryfallId": "86798d03-9f2d-46bd-a660-13c8dd5535ce",
@@ -55386,6 +55560,42 @@
       "commanderLegality": "legal",
       "isBasicLand": false
     },
+    "6ddfe48ef7cbe271eecdbfee0304667f689cf6923069118313f03a5170c295d6": {
+      "oracleId": "8652d88f-edca-4235-b942-6e7467608de8",
+      "scryfallId": "84e1cc7d-e645-4b0e-b117-63f93528ed12",
+      "name": "Boon-Bringer Valkyrie",
+      "manaCost": "{3}{W}{W}",
+      "cmc": 5,
+      "colors": [
+        "W"
+      ],
+      "colorIdentity": [
+        "W"
+      ],
+      "typeLine": "Creature — Angel Warrior",
+      "supertypes": [],
+      "types": [
+        "Creature"
+      ],
+      "subtypes": [
+        "Angel",
+        "Warrior"
+      ],
+      "oracleText": "Backup 1 (When this creature enters, put a +1/+1 counter on target creature. If that's another creature, it gains the following abilities until end of turn.)\nFlying, first strike, lifelink",
+      "power": "4",
+      "toughness": "4",
+      "loyalty": null,
+      "defense": null,
+      "keywords": [
+        "Flying",
+        "Lifelink",
+        "Backup",
+        "First strike"
+      ],
+      "layout": "normal",
+      "commanderLegality": "legal",
+      "isBasicLand": false
+    },
     "6de4311fd6dcb40d08caf75daef32a90264a59d68db612c0237c869b5fa49812": {
       "oracleId": "4b2e9aa9-6f91-41de-84b6-e9a89be06a53",
       "scryfallId": "4689b3f2-e4b7-448e-b3d4-ab33194aafb2",
@@ -55717,6 +55927,38 @@
       "loyalty": null,
       "defense": null,
       "keywords": [],
+      "layout": "normal",
+      "commanderLegality": "legal",
+      "isBasicLand": false
+    },
+    "6ec83593cc546e44af57135344db65be567c84ca736c39ae2334c1dc498635db": {
+      "oracleId": "69e1a166-02f7-43f8-b099-dbb01034370c",
+      "scryfallId": "b0937274-d5cb-4790-8c10-804f537c5581",
+      "name": "Sphinx Ambassador",
+      "manaCost": "{5}{U}{U}",
+      "cmc": 7,
+      "colors": [
+        "U"
+      ],
+      "colorIdentity": [
+        "U"
+      ],
+      "typeLine": "Creature — Sphinx",
+      "supertypes": [],
+      "types": [
+        "Creature"
+      ],
+      "subtypes": [
+        "Sphinx"
+      ],
+      "oracleText": "Flying\nWhenever this creature deals combat damage to a player, search that player's library for a card, then that player chooses a card name. If you searched for a creature card that doesn't have that name, you may put it onto the battlefield under your control. Then that player shuffles.",
+      "power": "5",
+      "toughness": "5",
+      "loyalty": null,
+      "defense": null,
+      "keywords": [
+        "Flying"
+      ],
       "layout": "normal",
       "commanderLegality": "legal",
       "isBasicLand": false
@@ -68758,6 +69000,39 @@
         "defense": null
       }
     },
+    "8abf6d69433623ef765fcf3e2846cda4e9fe0949689bbcece8f1726342063dd3": {
+      "oracleId": "2ef53e18-0baf-4eee-b671-4c19b464cbfb",
+      "scryfallId": "117d84f7-45c5-4cfc-a5cd-c44416b48417",
+      "name": "Crafty Cutpurse",
+      "manaCost": "{3}{U}",
+      "cmc": 4,
+      "colors": [
+        "U"
+      ],
+      "colorIdentity": [
+        "U"
+      ],
+      "typeLine": "Creature — Human Pirate",
+      "supertypes": [],
+      "types": [
+        "Creature"
+      ],
+      "subtypes": [
+        "Human",
+        "Pirate"
+      ],
+      "oracleText": "Flash\nWhen this creature enters, each token that would be created under an opponent's control this turn is created under your control instead.",
+      "power": "2",
+      "toughness": "2",
+      "loyalty": null,
+      "defense": null,
+      "keywords": [
+        "Flash"
+      ],
+      "layout": "normal",
+      "commanderLegality": "legal",
+      "isBasicLand": false
+    },
     "8ae13a55d7a76704207c7cb4f9b4e671599232e33e7124604003d2d6e32a5a96": {
       "oracleId": "fef67393-9b7b-495d-8b03-865537386d42",
       "scryfallId": "ac1907e8-0713-47dd-ac42-bf1323c5bec0",
@@ -69409,6 +69684,39 @@
       "loyalty": null,
       "defense": null,
       "keywords": [],
+      "layout": "normal",
+      "commanderLegality": "legal",
+      "isBasicLand": false
+    },
+    "8bc3fed70402c559e1bb8f8d4c43185350e789a07dc6513237831b6e7264a8dc": {
+      "oracleId": "93107139-b743-4d62-b0ac-9997202e0562",
+      "scryfallId": "792e7386-4c2d-4fa9-b499-fa3681f2a50e",
+      "name": "Scorn-Blade Berserker",
+      "manaCost": "{B}",
+      "cmc": 1,
+      "colors": [
+        "B"
+      ],
+      "colorIdentity": [
+        "B"
+      ],
+      "typeLine": "Creature — Human Berserker",
+      "supertypes": [],
+      "types": [
+        "Creature"
+      ],
+      "subtypes": [
+        "Human",
+        "Berserker"
+      ],
+      "oracleText": "Backup 1 (When this creature enters, put a +1/+1 counter on target creature. If that's another creature, it gains the following ability until end of turn.)\n{1}, Sacrifice this creature: Draw a card.",
+      "power": "0",
+      "toughness": "1",
+      "loyalty": null,
+      "defense": null,
+      "keywords": [
+        "Backup"
+      ],
       "layout": "normal",
       "commanderLegality": "legal",
       "isBasicLand": false
@@ -73616,6 +73924,41 @@
       "commanderLegality": "legal",
       "isBasicLand": false
     },
+    "94bc424dc99570e3e7d35cff5f74a2a5731bd232382925e23bf3b5954ee5b5cd": {
+      "oracleId": "41d11144-32fc-4e45-a8db-3edb9dc0ce80",
+      "scryfallId": "5e14060f-9167-4e28-a053-77689e066e30",
+      "name": "God-Eternal Kefnet",
+      "manaCost": "{2}{U}{U}",
+      "cmc": 4,
+      "colors": [
+        "U"
+      ],
+      "colorIdentity": [
+        "U"
+      ],
+      "typeLine": "Legendary Creature — Zombie God",
+      "supertypes": [
+        "Legendary"
+      ],
+      "types": [
+        "Creature"
+      ],
+      "subtypes": [
+        "Zombie",
+        "God"
+      ],
+      "oracleText": "Flying\nYou may reveal the first card you draw each turn as you draw it. Whenever you reveal an instant or sorcery card this way, copy that card and you may cast the copy. That copy costs {2} less to cast.\nWhen God-Eternal Kefnet dies or is put into exile from the battlefield, you may put it into its owner's library third from the top.",
+      "power": "4",
+      "toughness": "5",
+      "loyalty": null,
+      "defense": null,
+      "keywords": [
+        "Flying"
+      ],
+      "layout": "normal",
+      "commanderLegality": "legal",
+      "isBasicLand": false
+    },
     "94c29e27156cb8419ee001ff63c4c3d0a0da2cbe6ea07f817766e82ca540baf4": {
       "oracleId": "769c511c-37ce-4a9d-85f8-1ba91c2daf82",
       "scryfallId": "17054e75-d801-4962-83c1-0b52e7b65f66",
@@ -76119,6 +76462,41 @@
         "Double strike",
         "Flash",
         "Convoke"
+      ],
+      "layout": "normal",
+      "commanderLegality": "legal",
+      "isBasicLand": false
+    },
+    "9a311f89b287bcaf6f61a61661cc5e47f77d49e40e191e27534a3440d45d7a6f": {
+      "oracleId": "15f89b06-5025-4c9f-bf51-e25bc5c2dd6b",
+      "scryfallId": "3934d535-740d-471a-bbf1-c3b26b1cd596",
+      "name": "Saiba Cryptomancer",
+      "manaCost": "{1}{U}",
+      "cmc": 2,
+      "colors": [
+        "U"
+      ],
+      "colorIdentity": [
+        "U"
+      ],
+      "typeLine": "Creature — Moonfolk Ninja",
+      "supertypes": [],
+      "types": [
+        "Creature"
+      ],
+      "subtypes": [
+        "Moonfolk",
+        "Ninja"
+      ],
+      "oracleText": "Flash\nBackup 1 (When this creature enters, put a +1/+1 counter on target creature. If that's another creature, it gains the following ability until end of turn.)\nHexproof",
+      "power": "0",
+      "toughness": "1",
+      "loyalty": null,
+      "defense": null,
+      "keywords": [
+        "Backup",
+        "Hexproof",
+        "Flash"
       ],
       "layout": "normal",
       "commanderLegality": "legal",
@@ -80718,6 +81096,39 @@
       "loyalty": "3",
       "defense": null,
       "keywords": [],
+      "layout": "normal",
+      "commanderLegality": "legal",
+      "isBasicLand": false
+    },
+    "a587beafa01babb6d8986c0edf45c88c4a1f7bbf9b51517a50eb79db57b3d82e": {
+      "oracleId": "9b7d037f-3269-4e3b-9744-a977acb69c67",
+      "scryfallId": "0c6aca64-a554-45c1-9f23-4f7878abeda5",
+      "name": "Incinerator of the Guilty",
+      "manaCost": "{4}{R}{R}",
+      "cmc": 6,
+      "colors": [
+        "R"
+      ],
+      "colorIdentity": [
+        "R"
+      ],
+      "typeLine": "Creature — Dragon",
+      "supertypes": [],
+      "types": [
+        "Creature"
+      ],
+      "subtypes": [
+        "Dragon"
+      ],
+      "oracleText": "Flying, trample\nWhenever this creature deals combat damage to a player, you may collect evidence X. When you do, this creature deals X damage to each creature and planeswalker that player controls. (To collect evidence X, exile cards with total mana value X or greater from your graveyard.)",
+      "power": "6",
+      "toughness": "6",
+      "loyalty": null,
+      "defense": null,
+      "keywords": [
+        "Flying",
+        "Trample"
+      ],
       "layout": "normal",
       "commanderLegality": "legal",
       "isBasicLand": false
@@ -107261,6 +107672,39 @@
       "commanderLegality": "legal",
       "isBasicLand": false
     },
+    "dc9a5024da5d25791aefde04771d502d53ecec2c798aa018720c2b66e17c8359": {
+      "oracleId": "b967870d-9773-4ad5-bf06-c3be5465dab9",
+      "scryfallId": "95f1e36a-6838-49de-b7dc-697cbcd1e892",
+      "name": "Strict Proctor",
+      "manaCost": "{1}{W}",
+      "cmc": 2,
+      "colors": [
+        "W"
+      ],
+      "colorIdentity": [
+        "W"
+      ],
+      "typeLine": "Creature — Spirit Cleric",
+      "supertypes": [],
+      "types": [
+        "Creature"
+      ],
+      "subtypes": [
+        "Spirit",
+        "Cleric"
+      ],
+      "oracleText": "Flying\nWhenever a permanent entering causes a triggered ability to trigger, counter that ability unless its controller pays {2}.",
+      "power": "1",
+      "toughness": "3",
+      "loyalty": null,
+      "defense": null,
+      "keywords": [
+        "Flying"
+      ],
+      "layout": "normal",
+      "commanderLegality": "legal",
+      "isBasicLand": false
+    },
     "dca75f78895d247cf20afd67290f1a0ce53a8c1719ce60e6d8490a6852614b9d": {
       "oracleId": "602cce3e-7033-47d6-aec1-d755f234f270",
       "scryfallId": "6e53f246-8347-4632-9d5b-4aeb12f7b762",
@@ -118245,6 +118689,39 @@
       "loyalty": null,
       "defense": null,
       "keywords": [],
+      "layout": "normal",
+      "commanderLegality": "legal",
+      "isBasicLand": false
+    },
+    "f4751ee12b508aba3827e37f7e54d4c6548c1454b6325eda9d9c37b4f2f87380": {
+      "oracleId": "ad181ee7-756f-4002-9009-023ea6172991",
+      "scryfallId": "25175622-7b68-4916-adf2-3bf2d82e8356",
+      "name": "Yavimaya Steelcrusher",
+      "manaCost": "{1}{R}",
+      "cmc": 2,
+      "colors": [
+        "R"
+      ],
+      "colorIdentity": [
+        "R"
+      ],
+      "typeLine": "Creature — Ape Warrior",
+      "supertypes": [],
+      "types": [
+        "Creature"
+      ],
+      "subtypes": [
+        "Ape",
+        "Warrior"
+      ],
+      "oracleText": "Enlist (As this creature attacks, you may tap a nonattacking creature you control without summoning sickness. When you do, add its power to this creature's until end of turn.)\n{1}, Sacrifice this creature: Destroy target artifact.",
+      "power": "2",
+      "toughness": "2",
+      "loyalty": null,
+      "defense": null,
+      "keywords": [
+        "Enlist"
+      ],
       "layout": "normal",
       "commanderLegality": "legal",
       "isBasicLand": false

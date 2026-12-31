@@ -1,0 +1,92 @@
+{
+  "schemaVersion": 1,
+  "card": "Radiant Performer",
+  "supportCards": [
+    {
+      "name": "Scenario Bolt",
+      "typeLine": "Instant",
+      "manaCost": "{1}",
+      "oracleText": "Scenario Bolt deals 3 damage to any target."
+    },
+    {
+      "name": "Scenario Ogre",
+      "typeLine": "Creature — Ogre",
+      "manaCost": "{3}",
+      "power": "4",
+      "toughness": "4"
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "radiant-performer-a-bolt-for-everyone",
+      "title": "Radiant Performer: every other permanent or player",
+      "clauses": [1, 2],
+      "instructions": ["Cast Scenario Bolt at P2, then Radiant Performer. Copy Scenario Bolt."],
+      "expectedOutcome": "Every player and each creature is dealt 3 damage.",
+      "seats": {
+        "P1": {
+          "hand": ["Radiant Performer", "Scenario Bolt"],
+          "battlefield": ["Mountain", "Mountain", "Mountain", "Mountain", "Mountain", "Mountain"]
+        },
+        "P3": {
+          "battlefield": ["Scenario Ogre"]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/^Cast Scenario Bolt/",
+          "targets": ["P2"]
+        },
+        {
+          "player": "P1",
+          "choose": "/^Cast Radiant Performer/"
+        },
+        {
+          "player": "P1",
+          "choose": "Keep this order"
+        }
+      ],
+      "expect": [
+        {
+          "life": {
+            "player": "P1",
+            "equals": 37
+          }
+        },
+        {
+          "life": {
+            "player": "P2",
+            "equals": 37
+          }
+        },
+        {
+          "life": {
+            "player": "P3",
+            "equals": 37
+          }
+        },
+        {
+          "life": {
+            "player": "P4",
+            "equals": 37
+          }
+        },
+        {
+          "zone": {
+            "player": "P1",
+            "zone": "graveyard",
+            "has": ["Radiant Performer"]
+          }
+        },
+        {
+          "zone": {
+            "player": "P3",
+            "zone": "battlefield",
+            "has": ["Scenario Ogre"]
+          }
+        }
+      ]
+    }
+  ]
+}

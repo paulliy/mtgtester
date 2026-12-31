@@ -1,0 +1,94 @@
+{
+  "schemaVersion": 1,
+  "card": "Overwrite the Multiverse",
+  "supportCards": [
+    {
+      "name": "Scenario Bear",
+      "typeLine": "Creature — Bear",
+      "manaCost": "{1}",
+      "power": "2",
+      "toughness": "2"
+    },
+    {
+      "name": "Scenario Ogre",
+      "typeLine": "Creature — Ogre",
+      "manaCost": "{3}",
+      "power": "4",
+      "toughness": "4"
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "overwrite-the-multiverse-jace-takes-over",
+      "title": "Overwrite the Multiverse: three creatures exiled",
+      "clauses": [1],
+      "instructions": ["Exile three creatures, then activate Jace's second ability."],
+      "expectedOutcome": "Jace had three loyalty counters, so he is gone, and P1 drew Island.",
+      "seats": {
+        "P1": {
+          "battlefield": [
+            "Mountain",
+            "Mountain",
+            "Mountain",
+            "Mountain",
+            "Swamp",
+            "Swamp",
+            "Scenario Bear"
+          ],
+          "libraryTop": ["Island"],
+          "hand": ["Overwrite the Multiverse"]
+        },
+        "P2": {
+          "battlefield": ["Scenario Ogre", "Scenario Bear"]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/^Cast Overwrite the Multiverse/"
+        },
+        {
+          "player": "P1",
+          "choose": "/Draw a card/"
+        }
+      ],
+      "expect": [
+        {
+          "zone": {
+            "player": "P1",
+            "zone": "exile",
+            "has": ["Scenario Bear"]
+          }
+        },
+        {
+          "zone": {
+            "player": "P2",
+            "zone": "exile",
+            "has": ["Scenario Ogre"]
+          }
+        },
+        {
+          "zone": {
+            "player": "P2",
+            "zone": "exile",
+            "has": ["Scenario Bear"]
+          }
+        },
+        {
+          "zone": {
+            "player": "P1",
+            "zone": "hand",
+            "has": ["Island"]
+          }
+        },
+        {
+          "zone": {
+            "player": "P1",
+            "zone": "battlefield",
+            "lacks": ["Jace"]
+          }
+        }
+      ]
+    }
+  ]
+}

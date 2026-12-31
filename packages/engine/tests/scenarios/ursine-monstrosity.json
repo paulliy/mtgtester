@@ -7,7 +7,9 @@
       "id": "ursine-monstrosity-fed-by-a-milled-land",
       "title": "Ursine Monstrosity: one card type",
       "clauses": [2],
-      "instructions": ["Mill Island and attack the chosen opponent."],
+      "instructions": [
+        "Mill Island. Ursine Monstrosity has to attack the opponent chosen at random."
+      ],
       "expectedOutcome": "Ursine Monstrosity is a 4/4 with indestructible.",
       "continue": {
         "throughCombat": true
@@ -18,13 +20,7 @@
           "battlefield": ["Ursine Monstrosity"]
         }
       },
-      "script": [
-        {
-          "player": "P1",
-          "choose": "Declare attackers",
-          "targets": ["P2"]
-        }
-      ],
+      "script": [],
       "expect": [
         {
           "stats": {

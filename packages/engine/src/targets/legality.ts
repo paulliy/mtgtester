@@ -192,6 +192,21 @@ function departedSourceCandidate(ctx: GameContext, entry: EngineStackObject): Se
     .concat(ctx.state.exile)
     .find((object) => object.cardId === entry.sourceCardId);
   if (card !== undefined) return cardZoneCandidate(ctx, card, entry.controllerId);
+  // The Initiative, a dungeon room, the monarch and an emblem are no card: nothing about them
+  // answers "from a creature source" (Echo, Perceptive Prodigy).
+  if (entry.sourceOracleId === '')
+    return {
+      cardId: entry.sourceCardId,
+      controllerId: entry.controllerId,
+      types: [],
+      supertypes: [],
+      subtypes: [],
+      colors: [],
+      power: 0,
+      keywords: [],
+      isToken: false,
+      enteredThisTurn: false,
+    };
   const def = getDefByOracleId(ctx, entry.sourceOracleId, '');
   return {
     cardId: entry.sourceCardId,
@@ -424,6 +439,18 @@ export function targetIsLegal(
       if (kind === 'noncreatureSpell' && isCreatureSpell(ctx, entry)) return false;
       // Only a copy of a spell is a spell that wasn't cast (CR 707.10).
       if (spec.spellWasntCast === true && entry.card !== null) return false;
+      if (spec.targetsOnePermanentOrPlayer === true) {
+        const [only, ...others] = new Set(spellTargetOccurrences(entry).map(({ id }) => id));
+        if (
+          only === undefined ||
+          others.length > 0 ||
+          !(
+            findPermanent(ctx, only) !== undefined ||
+            ctx.state.players.some((player) => player.id === only)
+          )
+        )
+          return false;
+      }
       if (spec.spellHasSingleTarget === true && spellTargetOccurrences(entry).length !== 1)
         return false;
       if (

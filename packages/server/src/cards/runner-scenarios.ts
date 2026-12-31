@@ -2844,6 +2844,19 @@ export const RUNNER_SCENARIO_FILES: ReadonlyArray<{ name: string; file: CardScen
     ),
   },
   {
+    name: 'boon-bringer-valkyrie.json',
+    file: scenarioFile(
+      'boon-bringer-valkyrie.json',
+      readFileSync(
+        new URL(
+          '../../../../packages/engine/tests/scenarios/boon-bringer-valkyrie.json',
+          import.meta.url,
+        ),
+        'utf8',
+      ),
+    ),
+  },
+  {
     name: 'boreas-charger.json',
     file: scenarioFile(
       'boreas-charger.json',
@@ -4892,6 +4905,19 @@ export const RUNNER_SCENARIO_FILES: ReadonlyArray<{ name: string; file: CardScen
       readFileSync(
         new URL(
           '../../../../packages/engine/tests/scenarios/cradle-of-vitality.json',
+          import.meta.url,
+        ),
+        'utf8',
+      ),
+    ),
+  },
+  {
+    name: 'crafty-cutpurse.json',
+    file: scenarioFile(
+      'crafty-cutpurse.json',
+      readFileSync(
+        new URL(
+          '../../../../packages/engine/tests/scenarios/crafty-cutpurse.json',
           import.meta.url,
         ),
         'utf8',
@@ -8149,6 +8175,16 @@ export const RUNNER_SCENARIO_FILES: ReadonlyArray<{ name: string; file: CardScen
     ),
   },
   {
+    name: 'esper-sentinel.json',
+    file: scenarioFile(
+      'esper-sentinel.json',
+      readFileSync(
+        new URL('../../../../packages/engine/tests/scenarios/esper-sentinel.json', import.meta.url),
+        'utf8',
+      ),
+    ),
+  },
+  {
     name: 'espers-to-magicite.json',
     file: scenarioFile(
       'espers-to-magicite.json',
@@ -10531,6 +10567,19 @@ export const RUNNER_SCENARIO_FILES: ReadonlyArray<{ name: string; file: CardScen
     ),
   },
   {
+    name: 'god-eternal-kefnet.json',
+    file: scenarioFile(
+      'god-eternal-kefnet.json',
+      readFileSync(
+        new URL(
+          '../../../../packages/engine/tests/scenarios/god-eternal-kefnet.json',
+          import.meta.url,
+        ),
+        'utf8',
+      ),
+    ),
+  },
+  {
     name: 'god-pharaohs-gift.json',
     file: scenarioFile(
       'god-pharaohs-gift.json',
@@ -12465,6 +12514,19 @@ export const RUNNER_SCENARIO_FILES: ReadonlyArray<{ name: string; file: CardScen
       readFileSync(
         new URL(
           '../../../../packages/engine/tests/scenarios/in-search-of-greatness.json',
+          import.meta.url,
+        ),
+        'utf8',
+      ),
+    ),
+  },
+  {
+    name: 'incinerator-of-the-guilty.json',
+    file: scenarioFile(
+      'incinerator-of-the-guilty.json',
+      readFileSync(
+        new URL(
+          '../../../../packages/engine/tests/scenarios/incinerator-of-the-guilty.json',
           import.meta.url,
         ),
         'utf8',
@@ -17901,6 +17963,19 @@ export const RUNNER_SCENARIO_FILES: ReadonlyArray<{ name: string; file: CardScen
     ),
   },
   {
+    name: 'overwrite-the-multiverse.json',
+    file: scenarioFile(
+      'overwrite-the-multiverse.json',
+      readFileSync(
+        new URL(
+          '../../../../packages/engine/tests/scenarios/overwrite-the-multiverse.json',
+          import.meta.url,
+        ),
+        'utf8',
+      ),
+    ),
+  },
+  {
     name: 'owlbear-cub.json',
     file: scenarioFile(
       'owlbear-cub.json',
@@ -19370,6 +19445,19 @@ export const RUNNER_SCENARIO_FILES: ReadonlyArray<{ name: string; file: CardScen
     ),
   },
   {
+    name: 'radiant-performer.json',
+    file: scenarioFile(
+      'radiant-performer.json',
+      readFileSync(
+        new URL(
+          '../../../../packages/engine/tests/scenarios/radiant-performer.json',
+          import.meta.url,
+        ),
+        'utf8',
+      ),
+    ),
+  },
+  {
     name: 'raffine-scheming-seer.json',
     file: scenarioFile(
       'raffine-scheming-seer.json',
@@ -20825,6 +20913,19 @@ export const RUNNER_SCENARIO_FILES: ReadonlyArray<{ name: string; file: CardScen
     ),
   },
   {
+    name: 'saiba-cryptomancer.json',
+    file: scenarioFile(
+      'saiba-cryptomancer.json',
+      readFileSync(
+        new URL(
+          '../../../../packages/engine/tests/scenarios/saiba-cryptomancer.json',
+          import.meta.url,
+        ),
+        'utf8',
+      ),
+    ),
+  },
+  {
     name: 'sail-into-the-west.json',
     file: scenarioFile(
       'sail-into-the-west.json',
@@ -21245,6 +21346,19 @@ export const RUNNER_SCENARIO_FILES: ReadonlyArray<{ name: string; file: CardScen
       readFileSync(
         new URL(
           '../../../../packages/engine/tests/scenarios/scion-of-the-ur-dragon.json',
+          import.meta.url,
+        ),
+        'utf8',
+      ),
+    ),
+  },
+  {
+    name: 'scorn-blade-berserker.json',
+    file: scenarioFile(
+      'scorn-blade-berserker.json',
+      readFileSync(
+        new URL(
+          '../../../../packages/engine/tests/scenarios/scorn-blade-berserker.json',
           import.meta.url,
         ),
         'utf8',
@@ -21689,6 +21803,19 @@ export const RUNNER_SCENARIO_FILES: ReadonlyArray<{ name: string; file: CardScen
       readFileSync(
         new URL(
           '../../../../packages/engine/tests/scenarios/servant-of-the-stinger.json',
+          import.meta.url,
+        ),
+        'utf8',
+      ),
+    ),
+  },
+  {
+    name: 'seton-krosan-protector.json',
+    file: scenarioFile(
+      'seton-krosan-protector.json',
+      readFileSync(
+        new URL(
+          '../../../../packages/engine/tests/scenarios/seton-krosan-protector.json',
           import.meta.url,
         ),
         'utf8',
@@ -22947,6 +23074,19 @@ export const RUNNER_SCENARIO_FILES: ReadonlyArray<{ name: string; file: CardScen
     ),
   },
   {
+    name: 'sphinx-ambassador.json',
+    file: scenarioFile(
+      'sphinx-ambassador.json',
+      readFileSync(
+        new URL(
+          '../../../../packages/engine/tests/scenarios/sphinx-ambassador.json',
+          import.meta.url,
+        ),
+        'utf8',
+      ),
+    ),
+  },
+  {
     name: 'sphinx-of-the-second-sun.json',
     file: scenarioFile(
       'sphinx-of-the-second-sun.json',
@@ -23590,6 +23730,16 @@ export const RUNNER_SCENARIO_FILES: ReadonlyArray<{ name: string; file: CardScen
           '../../../../packages/engine/tests/scenarios/strength-testing-hammer.json',
           import.meta.url,
         ),
+        'utf8',
+      ),
+    ),
+  },
+  {
+    name: 'strict-proctor.json',
+    file: scenarioFile(
+      'strict-proctor.json',
+      readFileSync(
+        new URL('../../../../packages/engine/tests/scenarios/strict-proctor.json', import.meta.url),
         'utf8',
       ),
     ),
@@ -28168,6 +28318,19 @@ export const RUNNER_SCENARIO_FILES: ReadonlyArray<{ name: string; file: CardScen
       readFileSync(
         new URL(
           '../../../../packages/engine/tests/scenarios/yavimaya-hollow.json',
+          import.meta.url,
+        ),
+        'utf8',
+      ),
+    ),
+  },
+  {
+    name: 'yavimaya-steelcrusher.json',
+    file: scenarioFile(
+      'yavimaya-steelcrusher.json',
+      readFileSync(
+        new URL(
+          '../../../../packages/engine/tests/scenarios/yavimaya-steelcrusher.json',
           import.meta.url,
         ),
         'utf8',

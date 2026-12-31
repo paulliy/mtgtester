@@ -58,6 +58,7 @@ export function triggerEventFamily(
     case 'becomesUnattached':
     case 'finalChapterTriggers':
     case 'exertedAsItAttacks':
+    case 'enteringCausesTrigger':
     case 'turnedFaceUp':
     case 'fights':
     case 'becomesTargeted':
@@ -208,6 +209,7 @@ export function triggerProvidesEventPlayer(when: TriggerHead['when']): boolean {
     case 'becomesUnattached':
     case 'finalChapterTriggers':
     case 'exertedAsItAttacks':
+    case 'enteringCausesTrigger':
     case 'turnedFaceUp':
     case 'fights':
     case 'dealtDamage':

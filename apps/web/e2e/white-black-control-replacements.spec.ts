@@ -48,7 +48,7 @@ async function castAndResolve(page: Page, name: string, target?: Locator): Promi
   if (target !== undefined) {
     await expect(page.getByText(/Target 1 of 1/)).toBeVisible();
     await target.click();
-    await expect(page.getByText(/All 1 target selected/)).toBeVisible();
+    await expect(page.getByText(/Target selected/)).toBeVisible();
   }
   await page.getByRole('button', { name: 'Confirm', exact: true }).click();
   await expect

@@ -4491,47 +4491,6 @@
     "compose": "append"
   },
   {
-    "oracleId": "15f89b06-5025-4c9f-bf51-e25bc5c2dd6b",
-    "name": "Saiba Cryptomancer",
-    "handledLines": [
-      "Backup 1"
-    ],
-    "def": {
-      "triggers": [
-        {
-          "description": "Backup 1 (When this creature enters, put a +1/+1 counter on target creature. If that's another creature, it gains the following ability until end of turn.)",
-          "effects": [
-            {
-              "count": 1,
-              "counter": "+1/+1",
-              "op": "putCounters",
-              "target": 0
-            },
-            {
-              "keyword": "hexproof",
-              "op": "grantKeywordUntilEot",
-              "target": 0
-            }
-          ],
-          "kind": "triggered",
-          "optional": false,
-          "targets": [
-            {
-              "kind": "creature"
-            }
-          ],
-          "trigger": {
-            "subject": {
-              "kind": "self"
-            },
-            "when": "enters"
-          }
-        }
-      ]
-    },
-    "compose": "append"
-  },
-  {
     "oracleId": "1612a08f-fc1f-45cf-ae03-5f021a46869d",
     "name": "In the Trenches",
     "handledLines": [
@@ -26106,57 +26065,6 @@
         "kind": "spell",
         "targets": []
       }
-    },
-    "compose": "append"
-  },
-  {
-    "oracleId": "8652d88f-edca-4235-b942-6e7467608de8",
-    "name": "Boon-Bringer Valkyrie",
-    "handledLines": [
-      "Backup 1"
-    ],
-    "def": {
-      "triggers": [
-        {
-          "description": "Backup 1",
-          "effects": [
-            {
-              "count": 1,
-              "counter": "+1/+1",
-              "op": "putCounters",
-              "target": 0
-            },
-            {
-              "keyword": "flying",
-              "op": "grantKeywordUntilEot",
-              "target": 0
-            },
-            {
-              "keyword": "first strike",
-              "op": "grantKeywordUntilEot",
-              "target": 0
-            },
-            {
-              "keyword": "lifelink",
-              "op": "grantKeywordUntilEot",
-              "target": 0
-            }
-          ],
-          "kind": "triggered",
-          "optional": false,
-          "targets": [
-            {
-              "kind": "creature"
-            }
-          ],
-          "trigger": {
-            "subject": {
-              "kind": "self"
-            },
-            "when": "enters"
-          }
-        }
-      ]
     },
     "compose": "append"
   },
@@ -55664,57 +55572,6 @@
         ]
       }
     }
-  },
-  {
-    "oracleId": "oracle-boon-bringer-valkyrie",
-    "name": "Boon-Bringer Valkyrie",
-    "handledLines": [
-      "Backup 1"
-    ],
-    "def": {
-      "triggers": [
-        {
-          "description": "Backup 1",
-          "effects": [
-            {
-              "count": 1,
-              "counter": "+1/+1",
-              "op": "putCounters",
-              "target": 0
-            },
-            {
-              "keyword": "flying",
-              "op": "grantKeywordUntilEot",
-              "target": 0
-            },
-            {
-              "keyword": "first strike",
-              "op": "grantKeywordUntilEot",
-              "target": 0
-            },
-            {
-              "keyword": "lifelink",
-              "op": "grantKeywordUntilEot",
-              "target": 0
-            }
-          ],
-          "kind": "triggered",
-          "optional": false,
-          "targets": [
-            {
-              "kind": "creature"
-            }
-          ],
-          "trigger": {
-            "subject": {
-              "kind": "self"
-            },
-            "when": "enters"
-          }
-        }
-      ]
-    },
-    "compose": "append"
   },
   {
     "oracleId": "oracle-boros-charm",
@@ -87099,47 +86956,6 @@
       "{1}{U}, Sacrifice two artifacts: Draw a card."
     ],
     "def": {}
-  },
-  {
-    "oracleId": "oracle-saiba-cryptomancer",
-    "name": "Saiba Cryptomancer",
-    "handledLines": [
-      "Backup 1"
-    ],
-    "def": {
-      "triggers": [
-        {
-          "description": "Backup 1 (When this creature enters, put a +1/+1 counter on target creature. If that's another creature, it gains the following ability until end of turn.)",
-          "effects": [
-            {
-              "count": 1,
-              "counter": "+1/+1",
-              "op": "putCounters",
-              "target": 0
-            },
-            {
-              "keyword": "hexproof",
-              "op": "grantKeywordUntilEot",
-              "target": 0
-            }
-          ],
-          "kind": "triggered",
-          "optional": false,
-          "targets": [
-            {
-              "kind": "creature"
-            }
-          ],
-          "trigger": {
-            "subject": {
-              "kind": "self"
-            },
-            "when": "enters"
-          }
-        }
-      ]
-    },
-    "compose": "append"
   },
   {
     "oracleId": "oracle-sakashima-s-protege",

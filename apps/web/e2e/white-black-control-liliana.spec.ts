@@ -103,7 +103,7 @@ async function activateLoyalty(
     } else {
       await permanent(page, target.name).click();
     }
-    await expect(page.getByText(/All 1 target selected/)).toBeVisible();
+    await expect(page.getByText(/Target selected/)).toBeVisible();
   }
   await expect(page.getByText(`Activate ${cardName}`, { exact: true })).toBeVisible();
   await page.getByRole('button', { name: 'Confirm', exact: true }).click();

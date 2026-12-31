@@ -8,6 +8,7 @@ import { describe, expect, it } from 'vitest';
 import { interpretCard } from '@mtg/engine';
 import {
   CALIBRATION_PATH,
+  calibrationTarget,
   type CalibrationCase,
 } from '../../../../scripts/card-compiler/calibration';
 import {
@@ -104,8 +105,9 @@ describe('smoke games for a patch', () => {
     const { cases } = JSON.parse(readFileSync(resolve(root, CALIBRATION_PATH), 'utf8')) as {
       cases: CalibrationCase[];
     };
-    const broken = cases.find((item) => item.id === 'pilfer~drop-effect-n')!;
-    const runs = smokeTest(targetOf('Pilfer'), broken.def);
+    const broken = cases.find((item) => item.id.endsWith('~drop-effect-n'))!;
+    const row = pinnedPool().find(({ card }) => card.name === broken.name)!;
+    const runs = smokeTest(calibrationTarget(row, broken)!, broken.def);
     expect(runs.every((result) => result.ok)).toBe(true);
   }, 60_000);
 });

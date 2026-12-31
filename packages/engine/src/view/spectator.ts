@@ -201,8 +201,9 @@ function commanderViews(ctx: GameContext, player: EnginePlayerState): SpectatorC
       taxGeneric: 2 * castCount,
       scryfallId: visibleObject === null ? null : scryfallIdOf(ctx, visibleObject.oracleId),
       colorIdentity:
+        // A player who has left the game took their cards along: the deck keeps its colors.
         visibleObject === null
-          ? []
+          ? [...player.commanderColorIdentity]
           : [...(ctx.defs.get(visibleObject.oracleId)?.colorIdentity ?? [])],
       ...(visibleObject !== null &&
         ctx.defs.get(visibleObject.oracleId)?.trust === 'provisional' && {
@@ -877,6 +878,13 @@ export function formatSpectatorLine(event: GameEvent): SpectatorLogLine | null {
       };
     case 'lifeBid':
       return { ...base, text: `bids ${num(p, 'amount') ?? 0} life` };
+    case 'cardNamed':
+      return { ...base, text: `names ${str(p, 'name') ?? 'a card'}` };
+    case 'enlisted':
+      return {
+        ...base,
+        text: `taps ${str(p, 'tapped') ?? 'a creature'}, enlisted by ${str(p, 'creature') ?? 'an attacker'}`,
+      };
     case 'choosesVotes':
       return { ...base, text: 'chooses how each player votes this turn' };
     case 'attackersLimited':

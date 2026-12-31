@@ -44,6 +44,7 @@ import { parseLastHead } from './last-acts';
 import { parseEnchantedPlayerMill, parseRelicHead } from './relic-triggers';
 import { parseCreatureActHead } from './creature-acts';
 import { parseCreatureFeatHead } from './creature-feats';
+import { parseCurtainHead } from './curtain-acts';
 import { parseFinaleHead } from './finale-acts';
 import { parseEpilogueHead } from './epilogue-acts';
 import { parseTriggerMoveHead } from './trigger-moves';
@@ -1171,7 +1172,8 @@ export function parseTriggerHead(
     parseCreatureActHead(line) ??
     parseCreatureFeatHead(line) ??
     parseEpilogueHead(line) ??
-    parseFinaleHead(line);
+    parseFinaleHead(line) ??
+    parseCurtainHead(line);
   if (move !== null) return { implicitCondition: undefined, eventCondition: undefined, ...move };
   const result = parseTriggerHeadUntraced(...args);
   if (result !== null) return result;

@@ -1,0 +1,64 @@
+{
+  "schemaVersion": 1,
+  "card": "Saiba Cryptomancer",
+  "supportCards": [
+    {
+      "name": "Scenario Bear",
+      "typeLine": "Creature — Bear",
+      "manaCost": "{1}",
+      "power": "2",
+      "toughness": "2"
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "saiba-cryptomancer-hides-a-bear",
+      "title": "Saiba Cryptomancer: another creature",
+      "clauses": [2, 3],
+      "instructions": ["Put the counter on Scenario Bear."],
+      "expectedOutcome": "Scenario Bear is a 3/3 with hexproof, and Saiba Cryptomancer is still a 0/1.",
+      "seats": {
+        "P1": {
+          "battlefield": ["Mountain", "Island", "Scenario Bear"],
+          "hand": ["Saiba Cryptomancer"]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/^Cast Saiba Cryptomancer/"
+        },
+        {
+          "player": "P1",
+          "choose": "/^Targets for/",
+          "targets": ["Scenario Bear"]
+        }
+      ],
+      "expect": [
+        {
+          "stats": {
+            "card": "Scenario Bear",
+            "power": 3,
+            "toughness": 3,
+            "player": "P1"
+          }
+        },
+        {
+          "keywords": {
+            "card": "Scenario Bear",
+            "player": "P1",
+            "has": ["hexproof"]
+          }
+        },
+        {
+          "stats": {
+            "card": "Saiba Cryptomancer",
+            "power": 0,
+            "toughness": 1,
+            "player": "P1"
+          }
+        }
+      ]
+    }
+  ]
+}

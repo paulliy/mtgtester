@@ -6,6 +6,7 @@
 import type { PlayerId } from '@mtg/shared';
 
 import type { CharacteristicChange, Effect } from '../cards/ability';
+import { PLANESWALKER_TYPES } from '../cards/creature-types';
 import { allOf, ofSubtype, ofType } from '../cards/selector';
 import type { GameGen } from '../decisions';
 import { emit } from '../log/log';
@@ -282,22 +283,13 @@ function* counterAbilitiesThenSilence(
   }
 }
 
-/** Leori: the types any planeswalker card in this game has, on either face, are the ones to name. */
+/** Leori: any planeswalker type can be named (CR 205.3j), so the choices tell nothing of a deck. */
 function* copyChosenTypesLoyalty(
   ctx: GameContext,
   source: EffectSource,
   player: EnginePlayerState,
   tools: CodaActTools,
 ): GameGen<void> {
-  const types = [
-    ...new Set(
-      [...ctx.defs.values()].flatMap((def) =>
-        [def, ...(def.backFace === undefined ? [] : [def.backFace])].flatMap((face) =>
-          face.typeLine.includes('Planeswalker') ? face.subtypes : [],
-        ),
-      ),
-    ),
-  ];
   // Those you could activate first: the default is a type that does something.
   const mine = new Set(
     ctx.state.battlefield
@@ -307,8 +299,9 @@ function* copyChosenTypesLoyalty(
         return chars.types.includes('Planeswalker') ? chars.subtypes : [];
       }),
   );
-  types.sort((a, b) => Number(mine.has(b)) - Number(mine.has(a)) || a.localeCompare(b));
-  if (types.length === 0) return;
+  const types = [...PLANESWALKER_TYPES].sort(
+    (a, b) => Number(mine.has(b)) - Number(mine.has(a)) || a.localeCompare(b),
+  );
   const type =
     types[
       yield* ask(

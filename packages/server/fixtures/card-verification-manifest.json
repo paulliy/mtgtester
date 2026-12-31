@@ -71341,6 +71341,282 @@
         }
       ],
       "gameplayAiScenarioIds": []
+    },
+    "2ef53e18-0baf-4eee-b671-4c19b464cbfb": {
+      "name": "Crafty Cutpurse",
+      "oracleSha256": "8abf6d69433623ef765fcf3e2846cda4e9fe0949689bbcece8f1726342063dd3",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "Flash",
+          "implementation": [
+            "interpreter: tokens created under an opponent's control this turn are created under its controller's"
+          ],
+          "engineTestIds": ["cards/crafty-cutpurse.test.ts::crafty-cutpurse-takes-the-goblins"],
+          "viewerScenarioIds": ["crafty-cutpurse-takes-the-goblins"]
+        },
+        {
+          "oracleText": "When this creature enters, each token that would be created under an opponent's control this turn is created under your control instead.",
+          "implementation": [
+            "interpreter: tokens created under an opponent's control this turn are created under its controller's"
+          ],
+          "engineTestIds": ["cards/crafty-cutpurse.test.ts::crafty-cutpurse-takes-the-goblins"],
+          "viewerScenarioIds": ["crafty-cutpurse-takes-the-goblins"]
+        }
+      ],
+      "gameplayAiScenarioIds": []
+    },
+    "b967870d-9773-4ad5-bf06-c3be5465dab9": {
+      "name": "Strict Proctor",
+      "oracleSha256": "dc9a5024da5d25791aefde04771d502d53ecec2c798aa018720c2b66e17c8359",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "Flying",
+          "implementation": ["interpreter: other printed line"],
+          "engineTestIds": [],
+          "viewerScenarioIds": []
+        },
+        {
+          "oracleText": "Whenever a permanent entering causes a triggered ability to trigger, counter that ability unless its controller pays {2}.",
+          "implementation": [
+            "interpreter: counters each ability an entering permanent triggers unless its controller pays"
+          ],
+          "engineTestIds": ["cards/strict-proctor.test.ts::strict-proctor-taxes-a-herald"],
+          "viewerScenarioIds": ["strict-proctor-taxes-a-herald"]
+        }
+      ],
+      "gameplayAiScenarioIds": []
+    },
+    "93107139-b743-4d62-b0ac-9997202e0562": {
+      "name": "Scorn-Blade Berserker",
+      "oracleSha256": "8bc3fed70402c559e1bb8f8d4c43185350e789a07dc6513237831b6e7264a8dc",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "Backup 1 (When this creature enters, put a +1/+1 counter on target creature. If that's another creature, it gains the following ability until end of turn.)",
+          "implementation": [
+            "interpreter: backup: a counter, and its other abilities to another creature this turn"
+          ],
+          "engineTestIds": [
+            "cards/scorn-blade-berserker.test.ts::scorn-blade-berserker-lends-its-blade"
+          ],
+          "viewerScenarioIds": ["scorn-blade-berserker-lends-its-blade"]
+        },
+        {
+          "oracleText": "{1}, Sacrifice this creature: Draw a card.",
+          "implementation": [
+            "interpreter: backup: a counter, and its other abilities to another creature this turn"
+          ],
+          "engineTestIds": [
+            "cards/scorn-blade-berserker.test.ts::scorn-blade-berserker-lends-its-blade"
+          ],
+          "viewerScenarioIds": ["scorn-blade-berserker-lends-its-blade"]
+        }
+      ],
+      "gameplayAiScenarioIds": []
+    },
+    "8652d88f-edca-4235-b942-6e7467608de8": {
+      "name": "Boon-Bringer Valkyrie",
+      "oracleSha256": "6ddfe48ef7cbe271eecdbfee0304667f689cf6923069118313f03a5170c295d6",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "Backup 1 (When this creature enters, put a +1/+1 counter on target creature. If that's another creature, it gains the following abilities until end of turn.)",
+          "implementation": [
+            "interpreter: backup: a counter, and its keywords to another creature this turn"
+          ],
+          "engineTestIds": [
+            "cards/boon-bringer-valkyrie.test.ts::boon-bringer-valkyrie-brings-the-boon"
+          ],
+          "viewerScenarioIds": ["boon-bringer-valkyrie-brings-the-boon"]
+        },
+        {
+          "oracleText": "Flying, first strike, lifelink",
+          "implementation": [
+            "interpreter: backup: a counter, and its keywords to another creature this turn"
+          ],
+          "engineTestIds": [
+            "cards/boon-bringer-valkyrie.test.ts::boon-bringer-valkyrie-brings-the-boon"
+          ],
+          "viewerScenarioIds": ["boon-bringer-valkyrie-brings-the-boon"]
+        }
+      ],
+      "gameplayAiScenarioIds": []
+    },
+    "15f89b06-5025-4c9f-bf51-e25bc5c2dd6b": {
+      "name": "Saiba Cryptomancer",
+      "oracleSha256": "9a311f89b287bcaf6f61a61661cc5e47f77d49e40e191e27534a3440d45d7a6f",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "Flash",
+          "implementation": ["interpreter: other printed line"],
+          "engineTestIds": [],
+          "viewerScenarioIds": []
+        },
+        {
+          "oracleText": "Backup 1 (When this creature enters, put a +1/+1 counter on target creature. If that's another creature, it gains the following ability until end of turn.)",
+          "implementation": [
+            "interpreter: backup: a counter, and hexproof to another creature this turn"
+          ],
+          "engineTestIds": ["cards/saiba-cryptomancer.test.ts::saiba-cryptomancer-hides-a-bear"],
+          "viewerScenarioIds": ["saiba-cryptomancer-hides-a-bear"]
+        },
+        {
+          "oracleText": "Hexproof",
+          "implementation": [
+            "interpreter: backup: a counter, and hexproof to another creature this turn"
+          ],
+          "engineTestIds": ["cards/saiba-cryptomancer.test.ts::saiba-cryptomancer-hides-a-bear"],
+          "viewerScenarioIds": ["saiba-cryptomancer-hides-a-bear"]
+        }
+      ],
+      "gameplayAiScenarioIds": []
+    },
+    "ad181ee7-756f-4002-9009-023ea6172991": {
+      "name": "Yavimaya Steelcrusher",
+      "oracleSha256": "f4751ee12b508aba3827e37f7e54d4c6548c1454b6325eda9d9c37b4f2f87380",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "Enlist (As this creature attacks, you may tap a nonattacking creature you control without summoning sickness. When you do, add its power to this creature's until end of turn.)",
+          "implementation": [
+            "interpreter: enlist: taps a creature that stays home and adds its power"
+          ],
+          "engineTestIds": [
+            "cards/yavimaya-steelcrusher.test.ts::yavimaya-steelcrusher-enlists-an-ogre"
+          ],
+          "viewerScenarioIds": ["yavimaya-steelcrusher-enlists-an-ogre"]
+        },
+        {
+          "oracleText": "{1}, Sacrifice this creature: Destroy target artifact.",
+          "implementation": ["interpreter: other printed line"],
+          "engineTestIds": [],
+          "viewerScenarioIds": []
+        }
+      ],
+      "gameplayAiScenarioIds": []
+    },
+    "41d11144-32fc-4e45-a8db-3edb9dc0ce80": {
+      "name": "God-Eternal Kefnet",
+      "oracleSha256": "94bc424dc99570e3e7d35cff5f74a2a5731bd232382925e23bf3b5954ee5b5cd",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "Flying",
+          "implementation": ["interpreter: other printed line"],
+          "engineTestIds": [],
+          "viewerScenarioIds": []
+        },
+        {
+          "oracleText": "You may reveal the first card you draw each turn as you draw it. Whenever you reveal an instant or sorcery card this way, copy that card and you may cast the copy. That copy costs {2} less to cast.",
+          "implementation": [
+            "interpreter: reveals the first card drawn each turn to cast a copy for {2} less"
+          ],
+          "engineTestIds": [
+            "cards/god-eternal-kefnet.test.ts::god-eternal-kefnet-copies-the-first-draw"
+          ],
+          "viewerScenarioIds": ["god-eternal-kefnet-copies-the-first-draw"]
+        },
+        {
+          "oracleText": "When God-Eternal Kefnet dies or is put into exile from the battlefield, you may put it into its owner's library third from the top.",
+          "implementation": ["interpreter: other printed line"],
+          "engineTestIds": [],
+          "viewerScenarioIds": []
+        }
+      ],
+      "gameplayAiScenarioIds": []
+    },
+    "9b7d037f-3269-4e3b-9744-a977acb69c67": {
+      "name": "Incinerator of the Guilty",
+      "oracleSha256": "a587beafa01babb6d8986c0edf45c88c4a1f7bbf9b51517a50eb79db57b3d82e",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "Flying, trample",
+          "implementation": ["interpreter: other printed line"],
+          "engineTestIds": [],
+          "viewerScenarioIds": []
+        },
+        {
+          "oracleText": "Whenever this creature deals combat damage to a player, you may collect evidence X. When you do, this creature deals X damage to each creature and planeswalker that player controls. (To collect evidence X, exile cards with total mana value X or greater from your graveyard.)",
+          "implementation": [
+            "interpreter: collects evidence X and deals X to the damaged player's creatures and planeswalkers"
+          ],
+          "engineTestIds": [
+            "cards/incinerator-of-the-guilty.test.ts::incinerator-of-the-guilty-burns-the-evidence"
+          ],
+          "viewerScenarioIds": ["incinerator-of-the-guilty-burns-the-evidence"]
+        }
+      ],
+      "gameplayAiScenarioIds": []
+    },
+    "69e1a166-02f7-43f8-b099-dbb01034370c": {
+      "name": "Sphinx Ambassador",
+      "oracleSha256": "6ec83593cc546e44af57135344db65be567c84ca736c39ae2334c1dc498635db",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "Flying",
+          "implementation": ["interpreter: other printed line"],
+          "engineTestIds": [],
+          "viewerScenarioIds": []
+        },
+        {
+          "oracleText": "Whenever this creature deals combat damage to a player, search that player's library for a card, then that player chooses a card name. If you searched for a creature card that doesn't have that name, you may put it onto the battlefield under your control. Then that player shuffles.",
+          "implementation": [
+            "interpreter: searches the damaged player's library, and they name a card"
+          ],
+          "engineTestIds": ["cards/sphinx-ambassador.test.ts::sphinx-ambassador-guessed-wrong"],
+          "viewerScenarioIds": ["sphinx-ambassador-guessed-wrong"]
+        }
+      ],
+      "gameplayAiScenarioIds": []
+    },
+    "d0372cde-bf30-4a1b-93bb-9ff4ac1c116d": {
+      "name": "Overwrite the Multiverse",
+      "oracleSha256": "316cb89c760eea9bc2d9c6946416da909dc63c13dfe7b124b5ec6276f1d19df7",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "Exile all creatures. Empower Jace X, where X is the number of creatures exiled this way. (Put that many loyalty counters on a Jace token you control. If you don't control one, first create a blue Jace planeswalker token with \"[−1]: Surveil 1\" and \"[−3]: Draw a card.\")",
+          "implementation": ["interpreter: exiles all creatures and empowers a Jace token"],
+          "engineTestIds": [
+            "cards/overwrite-the-multiverse.test.ts::overwrite-the-multiverse-jace-takes-over"
+          ],
+          "viewerScenarioIds": ["overwrite-the-multiverse-jace-takes-over"]
+        }
+      ],
+      "gameplayAiScenarioIds": []
+    },
+    "ad16f918-5603-437b-b143-49c69ceae17d": {
+      "name": "Radiant Performer",
+      "oracleSha256": "4a306a961a5cff0ccd9c5eefa24ed86c4273e1d55ae28acf65e011140509ce64",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "Flash",
+          "implementation": [
+            "interpreter: copies a spell or ability for each other permanent or player it could target"
+          ],
+          "engineTestIds": [
+            "cards/radiant-performer.test.ts::radiant-performer-a-bolt-for-everyone"
+          ],
+          "viewerScenarioIds": ["radiant-performer-a-bolt-for-everyone"]
+        },
+        {
+          "oracleText": "When this creature enters, if you cast it from your hand, choose target spell or ability that targets only a single permanent or player. Copy that spell or ability for each other permanent or player the spell or ability could target. Each copy targets a different one of those permanents and players.",
+          "implementation": [
+            "interpreter: copies a spell or ability for each other permanent or player it could target"
+          ],
+          "engineTestIds": [
+            "cards/radiant-performer.test.ts::radiant-performer-a-bolt-for-everyone"
+          ],
+          "viewerScenarioIds": ["radiant-performer-a-bolt-for-everyone"]
+        }
+      ],
+      "gameplayAiScenarioIds": []
     }
   }
 }

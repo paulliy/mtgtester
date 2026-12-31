@@ -29,9 +29,10 @@ import { runPrettier } from '../cards/prettier';
 import {
   applyPatch,
   canonicalBehavior,
-  compileTarget,
   pinnedPool,
+  withheldTarget,
   type CompileTarget,
+  type PinnedRow,
 } from './lib';
 
 export const CALIBRATION_PATH = 'scripts/card-compiler/calibration.json';
@@ -45,7 +46,14 @@ export interface CalibrationCase {
   expected: 'same' | 'different';
   /** Why the answer is known. */
   origin: string;
+  /** The lines the patch models. The interpreter may read them by now, so they are withheld from it. */
+  lines: string[];
   def: Partial<CardDefinition>;
+}
+
+/** What a case's patch is applied to. */
+export function calibrationTarget(row: PinnedRow, item: CalibrationCase): CompileTarget | null {
+  return withheldTarget(row, item.lines);
 }
 
 const TRIAL_01 = 'docs/reviews/card-compiler-trial-01';
@@ -131,9 +139,8 @@ const TRIAL_02_AUDITED = [
 ];
 
 /**
- * Campaign chunks: patches the chunks' full audits read and found correct. The set
- * shrinks as the grammar learns to read these cards, so refill it from patches whose review in
- * `docs/reviews/compiled-card-queue.json` is `accepted` with status `compiled-checked`.
+ * Campaign chunks: patches the chunks' full audits read and found correct. A card the grammar has
+ * learned to read stays in the set, because its lines are withheld from the interpreter.
  */
 const CAMPAIGN_AUDITED: { slug: string; trial: string }[] = [
   ...[
@@ -242,6 +249,7 @@ const CAMPAIGN_AUDITED: { slug: string; trial: string }[] = [
 
 interface PatchFile {
   name: string;
+  handledLines: string[];
   def: Partial<CardDefinition>;
 }
 
@@ -317,9 +325,11 @@ export function buildCalibrationSet(): CalibrationCase[] {
   for (const { slug, trial, audit } of sources) {
     const patch = JSON.parse(readFileSync(`${trial}/patches/${slug}.json`, 'utf8')) as PatchFile;
     const row = byName.get(patch.name);
-    const target = row === undefined ? null : compileTarget(row);
-    // A card the interpreter has since learned to read cannot carry a patch any more.
-    if (target === null) continue;
+    const lines = patch.handledLines;
+    const target = row === undefined ? null : withheldTarget(row, lines);
+    // A patch leaves the set when it no longer applies: its card got a hand-written override, or
+    // the engine's types moved on.
+    if (target === null || !applyPatch(target, patch.def).ok) continue;
     const wrong = KNOWN_WRONG[slug] ?? campaignWrong.get(slug);
     if (wrong !== undefined) {
       cases.push({
@@ -327,6 +337,7 @@ export function buildCalibrationSet(): CalibrationCase[] {
         name: patch.name,
         expected: 'different',
         origin: wrong,
+        lines,
         def: patch.def,
       });
       continue;
@@ -336,6 +347,7 @@ export function buildCalibrationSet(): CalibrationCase[] {
       name: patch.name,
       expected: 'same',
       origin: `${audit}: correct`,
+      lines,
       def: patch.def,
     });
     const variant = brokenVariant(target, patch.def, used);
@@ -345,6 +357,7 @@ export function buildCalibrationSet(): CalibrationCase[] {
         name: patch.name,
         expected: 'different',
         origin: `broken variant of the ${audit}'s correct patch: ${variant.label}`,
+        lines,
         def: variant.def,
       });
   }

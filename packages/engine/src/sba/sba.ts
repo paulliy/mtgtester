@@ -57,6 +57,7 @@ import {
   applyAttachedControl,
   equipmentAllowsPower,
   stopBlockingAttacker,
+  bindTriggeringStackObject,
   noteUnattached,
   queueStackPutTriggers,
 } from '../state/objects';
@@ -832,7 +833,16 @@ function* placePendingTriggers(ctx: GameContext): GameGen<boolean> {
       }
       const trigger = mine[pick] as PendingTrigger;
       mine = mine.filter((_, i) => i !== pick);
+      const height = s.stack.length;
       yield* pushTriggerOnStack(ctx, trigger);
+      // One that never reached the stack leaves nothing to counter.
+      const placed = s.stack.length > height ? s.stack.at(-1) : undefined;
+      if (placed !== undefined)
+        for (const watcher of trigger.watchedBy ?? [])
+          s.pendingTriggers.push({
+            ...watcher,
+            ability: bindTriggeringStackObject(watcher.ability, placed.id),
+          });
     }
   }
   return true;

@@ -126,7 +126,7 @@ test("Tergrid's Lantern is cast from the back face and makes P2 lose 3 life with
   await lantern.click();
   await expect(page.getByText(/Target 1 of 1/)).toBeVisible();
   await opponent(page, 'P2').click();
-  await expect(page.getByText(/All 1 target selected/)).toBeVisible();
+  await expect(page.getByText(/Target selected/)).toBeVisible();
   await confirm(page);
   await expect(opponent(page, 'P2').getByText('37')).toBeVisible({ timeout: 15_000 });
 });
@@ -140,7 +140,7 @@ test("Bilbo's Gambit gifts P3 a Treasure and returns P2's spell", async ({ page 
   await spell.click();
   await expect(page.getByText(/Target 1 of 1/)).toBeVisible();
   await stack.getByText('Lab Opposing Instant', { exact: true }).click();
-  await expect(page.getByText(/All 1 target selected/)).toBeVisible();
+  await expect(page.getByText(/Target selected/)).toBeVisible();
   await confirm(page);
   const giftChoice = page.getByRole('button', { name: /Promise P3 a gift \(treasure\)/i });
   await expect(giftChoice).toBeVisible();

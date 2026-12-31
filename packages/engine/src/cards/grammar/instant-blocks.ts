@@ -8,6 +8,7 @@ import type { Color } from '@mtg/shared';
 import type { Effect, TargetSpec } from '../ability';
 import type { RuleStatic } from '../rule-statics';
 import { CODA_BLOCKS } from './coda-acts';
+import { CURTAIN_BLOCKS } from './curtain-acts';
 import { EPILOGUE_BLOCKS } from './epilogue-acts';
 import {
   allOf,
@@ -443,6 +444,7 @@ export function parseInstantBlock(
     ...RITE_BLOCKS,
     ...EPILOGUE_BLOCKS,
     ...CODA_BLOCKS,
+    ...CURTAIN_BLOCKS,
   ]) {
     const match = body.match(pattern);
     if (match === null) continue;

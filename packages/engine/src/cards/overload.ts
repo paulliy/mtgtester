@@ -69,6 +69,7 @@ const targetFields = {
   slotGroup: 'unsupported',
   spellTargetsPermanentYouControl: 'unsupported',
   spellHasSingleTarget: 'unsupported',
+  targetsOnePermanentOrPlayer: 'unsupported',
   stackTargetsYouOrCreatureYouControl: 'unsupported',
   stackKind: 'unsupported',
   orSpell: 'unsupported',

@@ -86,9 +86,10 @@ translated from another engine goes through the same gate (`run.ts import`).
 **Calibration.** Steps 6 and 7 are model calls, and a worker that calls every patch "same" would
 produce a trial that looks excellent. So `prepare` mixes ten calibration cases into each trial
 (`calibration.ts`, `calibration.json`): patches a person already judged, entered at step 6 under
-their card's name with an ordinary prompt file. Twenty-eight are audited-correct patches, two are
-the patches the trial 01 audit found wrong, and twenty-five are broken variants of the correct ones
-made with the IR mutation operators. `report` scores them, and `queue` refuses a trial whose check
+their card's name with an ordinary prompt file. They are audited-correct patches, patches an audit
+or a review found wrong, and broken variants of the correct ones made with the IR mutation
+operators. The interpreter reads most of these cards by now, so a case's lines are withheld from it
+(`withheldTarget` in `lib.ts`). `report` scores them, and `queue` refuses a trial whose check
 called a known-wrong case "same": run `recheck`, have fresh workers answer, and `check` again.
 `run.ts calibrate <trial>` adds the cases to a trial that was not prepared here. The first run is in
 `docs/reviews/card-compiler-trial-calibration-01`. A trial keys its cards by name, so `prepare` and

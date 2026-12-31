@@ -23,6 +23,10 @@ const NOT_BECOMING_TAPPED: Record<string, string> = {
     'a myriad copy is created tapped and attacking; it never becomes tapped (CR 702.116a, 508.4)',
   'effects/resolve.ts: if (tapped) token.tapped = true; #1':
     "a replacement's extra token joins a tapped-and-attacking creation event and enters tapped (CR 508.4)",
+  'effects/resolve.ts: if (tapped) token.tapped = true; #2':
+    'an extra token another player takes still enters tapped (CR 508.4a)',
+  'effects/resolve.ts: if (effect.attacking === true) token.tapped = true; #1':
+    'a token another player takes as it is created still enters tapped (CR 508.4a)',
   'state/objects.ts: if (copyConfigs.some((config) => config.tapped === true)) perm.tapped = true; #1':
     'a copy that enters tapped (Vesuva) never becomes tapped (CR 614.12)',
   'state/objects.ts: else if (!losesAbilities && entryDef.entersTapped) perm.tapped = true; #1':

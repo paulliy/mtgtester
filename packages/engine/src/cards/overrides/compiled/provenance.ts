@@ -346,13 +346,6 @@ export const COMPILED_PROVENANCE: Readonly<Record<string, CompiledProvenance>> =
     behaviorSha256: 'e894cebddbfecd8e0c84835170506bcd3de6e44f63a76cad99b4c8d53433d423',
     acceptedBy: 'claude-opus-main-thread',
   },
-  '15f89b06-5025-4c9f-bf51-e25bc5c2dd6b': {
-    source: 'compiler@claude-haiku-5-5',
-    trial: 'docs/reviews/card-compiler-trial-chunk-015',
-    patchSha256: 'f3e9b16d63a631c2ba9a96e4772b4194be7802744bb7b533dcef5192aa09b6b7',
-    behaviorSha256: 'adae388b25d3ce4aa3fd215a66d7c60cae3c2cae4d1da727439e7799351c7744',
-    acceptedBy: 'main-thread',
-  },
   '1612a08f-fc1f-45cf-ae03-5f021a46869d': {
     source: 'compiler@claude-haiku-5-5',
     trial: 'docs/reviews/card-compiler-trial-chunk-012',
@@ -2024,13 +2017,6 @@ export const COMPILED_PROVENANCE: Readonly<Record<string, CompiledProvenance>> =
     trial: 'docs/reviews/card-compiler-trial-chunk-007',
     patchSha256: '99d1c03ea97240a03d3ee6ef793de4390dbba290f46e5550df83083494cfadb9',
     behaviorSha256: 'fe3810110f1681b3e8058aafc4524937c7dd2516a24e21cd5fbdc710124fd29f',
-    acceptedBy: 'main-thread',
-  },
-  '8652d88f-edca-4235-b942-6e7467608de8': {
-    source: 'compiler@claude-haiku-5-5',
-    trial: 'docs/reviews/card-compiler-trial-chunk-011',
-    patchSha256: '484209916e0b2655b35126cda86ff2571d957f73f67f91c03d767296aff1f4f1',
-    behaviorSha256: '77800b9ebff3bdeb7e29ae1ee4958e845cc04010089e6dc8f782ccd5906f71b1',
     acceptedBy: 'main-thread',
   },
   '878b6808-48af-4047-ac35-bfc58bf92e7d': {

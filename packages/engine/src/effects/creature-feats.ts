@@ -107,9 +107,10 @@ function attackRandomOpponent(
   source: EffectSource,
   player: EnginePlayerState,
   self: EnginePermanent | undefined,
+  notTwice: boolean,
 ): boolean {
   const spared =
-    self === undefined
+    self === undefined || !notTwice
       ? []
       : (ctx.state.combatAttacks?.[player.id]?.before ?? [])
           .filter(({ attackerId }) => attackerId === self.id)
@@ -152,12 +153,12 @@ export function* resolveCreatureFeat(
 ): GameGen<void> {
   switch (effect.op) {
     case 'attackRandomOpponent': {
-      const self = tools.source();
       const attacks = attackRandomOpponent(
         ctx,
         source,
         player,
-        effect.notTwice === true ? self : undefined,
+        tools.source(),
+        effect.notTwice === true,
       );
       if (!attacks && effect.notTwice === true)
         yield* tools.run([{ op: 'tapTarget', target: 'source' }]);

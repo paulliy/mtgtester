@@ -555,6 +555,13 @@
       "reason": "The interpreter now reads +X/+X and -X/-X target pumps (batch 34)."
     },
     {
+      "name": "Boon-Bringer Valkyrie",
+      "oracleId": "8652d88f-edca-4235-b942-6e7467608de8",
+      "patchSha256": "484209916e0b2655b35126cda86ff2571d957f73f67f91c03d767296aff1f4f1",
+      "batch": "chunk-011",
+      "reason": "The grammar now reads backup, so the compiled reading claims a line the card no longer leaves unread."
+    },
+    {
       "name": "Bothersome Noisemaker",
       "oracleId": "978e07fd-8b8c-4eab-850e-e4c0e712251e",
       "patchSha256": "f5ccf1904991d6e9a9c0c2eea533108891ce2903a2e8ecc8dffc5adbc0b0704e",
@@ -3549,6 +3556,13 @@
       "patchSha256": "80fbddcb65d8256834c7c9d121fad51ea0812d2f4a39b2a13a116b049ac7463f",
       "batch": "chunk-006",
       "reason": "Codex review on PR #72, 2026-11-17: 'That token gains haste' is modelled as createTokenCopyOf addKeywords, which puts haste in the token's copiable values; a copy of the token wrongly gets haste. No op grants a keyword to the token just created."
+    },
+    {
+      "name": "Saiba Cryptomancer",
+      "oracleId": "15f89b06-5025-4c9f-bf51-e25bc5c2dd6b",
+      "patchSha256": "f3e9b16d63a631c2ba9a96e4772b4194be7802744bb7b533dcef5192aa09b6b7",
+      "batch": "chunk-015",
+      "reason": "The grammar now reads backup, so the compiled reading claims a line the card no longer leaves unread."
     },
     {
       "name": "Sakiko, Mother of Summer",

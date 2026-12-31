@@ -4,7 +4,7 @@
  * another player's hand (Mindleech Mass), copies of cards made in exile (Spelltwine), and cards
  * exiled with a permission to play them later (Hurl Through Hell, Dire Fleet Daredevil).
  */
-import type { ObjectId, PlayerId } from '@mtg/shared';
+import type { ObjectId, OracleId, PlayerId } from '@mtg/shared';
 
 import type { AbilityCost, Effect, ExilePlayTerms } from '../cards/ability';
 import { CREATURE_TYPES } from '../cards/creature-types';
@@ -301,6 +301,47 @@ function copyCardInExile(
   ctx.state.exile.push(card);
   emit(ctx, 'cardCopied', { name: card.name, cardId: card.cardId, zone: 'exile' }, player);
   return card;
+}
+
+/**
+ * "Copy that card and you may cast the copy. That copy costs {2} less" (God-Eternal Kefnet): the
+ * copy is created in, and cast from, its controller's hand (card ruling).
+ */
+export function* castCopyOfHandCard(
+  ctx: GameContext,
+  source: EffectSource,
+  player: EnginePlayerState,
+  original: Extract<Effect, { op: 'castCopyOfDrawnCard' }>['card'],
+  costsLess: number,
+): GameGen<void> {
+  const copy = copyCardInExile(
+    ctx,
+    player.id,
+    original as EngineCardObject,
+    getDefByOracleId(ctx, original.oracleId as OracleId, original.name),
+  );
+  // zone-mutation: the copy is created in hand (CR 707.12), so it never was in exile
+  ctx.state.exile.splice(ctx.state.exile.indexOf(copy), 1);
+  copy.zone = 'hand';
+  copy.castForLess = costsLess;
+  // zone-mutation: see above
+  player.hand.push(copy);
+  const cost = 'itsManaCost' as const;
+  if (freeCardIsCastable(ctx, copy, player.id, Infinity, 0, undefined, cost)) {
+    const chosen = yield* chooseCard(ctx, {
+      player: player.id,
+      prompt: `${source.name}: you may cast the copy of ${copy.name} for {${costsLess}} less.`,
+      cards: [copy],
+      type: 'castFree',
+      verb: 'Cast',
+      describe: (one) => `Cast the copy of ${one.name}`,
+      decline: { type: 'stopCasting', description: "Don't cast it", verb: 'Decline' },
+    });
+    if (chosen !== null)
+      yield* resolveFreeCard(ctx, copy, player.id, Infinity, 0, undefined, undefined, cost);
+  }
+  // zone-mutation: a copy that isn't cast ceases to exist (CR 707.12a)
+  player.hand = player.hand.filter((card) => card !== copy);
 }
 
 /** The cards a `castCardCopies` exiles before it copies them, chosen as it resolves. */

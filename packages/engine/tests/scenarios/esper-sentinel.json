@@ -1,0 +1,64 @@
+{
+  "schemaVersion": 1,
+  "card": "Esper Sentinel",
+  "supportCards": [
+    {
+      "name": "Scenario Gloom",
+      "typeLine": "Enchantment",
+      "manaCost": "{B}",
+      "oracleText": "All creatures get -2/-0."
+    },
+    {
+      "name": "Scenario Tonic",
+      "typeLine": "Instant",
+      "manaCost": "{U}",
+      "oracleText": "You gain 3 life."
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "esper-sentinel-below-zero",
+      "title": "Esper Sentinel: a power below 0 asks for nothing",
+      "clauses": [1],
+      "instructions": [
+        "Cast Scenario Tonic. Scenario Gloom makes P2’s Esper Sentinel a -1/1.",
+        "Pay {0} for its trigger."
+      ],
+      "expectedOutcome": "X is 0, so paying it costs nothing and P2 doesn’t draw. You gain 3 life.",
+      "seats": {
+        "P1": {
+          "hand": ["Scenario Tonic"],
+          "battlefield": ["Scenario Gloom", "Island"]
+        },
+        "P2": {
+          "battlefield": ["Esper Sentinel"]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/^Cast Scenario Tonic/"
+        },
+        {
+          "player": "P1",
+          "choose": "/^Pay {0}/"
+        }
+      ],
+      "expect": [
+        {
+          "life": {
+            "player": "P1",
+            "equals": 43
+          }
+        },
+        {
+          "event": {
+            "type": "cardDrawn",
+            "payload": "P2",
+            "count": 0
+          }
+        }
+      ]
+    }
+  ]
+}

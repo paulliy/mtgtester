@@ -766,6 +766,8 @@ export interface TargetSpec {
   spellTargetsPermanentYouControl?: true;
   /** A stack spell or ability has exactly one targeting occurrence (CR 115.9a, Bolt Bend). */
   spellHasSingleTarget?: true;
+  /** "Targets only a single permanent or player", however often (Radiant Performer). */
+  targetsOnePermanentOrPlayer?: true;
   /**
    * A stack spell or ability that targets the ability's controller or a creature they control
    * (Siren Stormtamer). Checked as it is chosen and again on resolution (CR 608.2b).
@@ -3798,6 +3800,30 @@ export type Effect =
   | { op: 'swapSourceForCastSpell'; stackObjectId?: string }
   /** Elrond of the White Council. */
   | { op: 'voteFellowshipOrAid' }
+  /** Backup (CR 702.165a): the abilities printed below it, if the target is another creature. */
+  | { op: 'backupGrant'; targetSlot: number; changes: CharacteristicChange[] }
+  /** God-Eternal Kefnet: the card as it was when it was revealed (CR 608.2h). */
+  | {
+      op: 'castCopyOfDrawnCard';
+      card: {
+        oracleId: string;
+        name: string;
+        typeLine: string;
+        oracleText: string;
+        manaCost: ManaCostString | null;
+      };
+      costsLess: number;
+    }
+  /** Radiant Performer: a copy for each other permanent or player it could target. */
+  | { op: 'copyForEveryOther'; target: number }
+  /** "Empower Jace N" (Overwrite the Multiverse). */
+  | { op: 'empowerJace'; count: Value }
+  /** Incinerator of the Guilty: `then` triggers with that X once the evidence is collected. */
+  | { op: 'mayCollectEvidenceX'; then: Ability }
+  /** Sphinx Ambassador: in the event player's library. */
+  | { op: 'searchThenOwnerNames' }
+  /** Crafty Cutpurse. */
+  | { op: 'takeOpponentsTokensThisTurn' }
   /** "Put the same number and kind of counters on" the source (Captain Marvel). */
   | { op: 'putSameCountersOnSource' }
   /** "Put a +1/+1 counter on your Ring-bearer" (Galadriel). */
@@ -6753,6 +6779,8 @@ export type ObjectTriggerWhen =
   | 'becomesCrewed'
   /** "You may exert this creature as it attacks. When you do, …" (Glorybringer; CR 607.2h). */
   | 'exertedAsItAttacks'
+  /** "Whenever a permanent entering causes a triggered ability to trigger" (Strict Proctor). */
+  | 'enteringCausesTrigger'
   | 'fights'
   | 'becomesTargeted'
   | 'enchantedPlayerAttacked'

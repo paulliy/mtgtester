@@ -729,6 +729,8 @@ export interface EngineCardObject extends EngineObject, CastRecord {
   playableOnceAs?: string;
   /** "It has affinity for artifacts" once cast that way (Chiss-Goria). */
   castWithAffinity?: string;
+  /** "That copy costs {2} less to cast" (God-Eternal Kefnet). */
+  castForLess?: number;
   /** "Each land played this way enters tapped" (Lightstall Inquisitor). */
   playedTapped?: true;
   /** "When you cast a spell this way" (The Ruinous Powers), for the player who may play it. */
@@ -1256,6 +1258,11 @@ export interface PendingTrigger {
    */
   triggerObjectCardId?: CardId;
   /**
+   * A permanent entering caused this: the abilities that trigger because it triggered (Strict
+   * Proctor), put on the stack above it (CR 603.3b).
+   */
+  watchedBy?: PendingTrigger[];
+  /**
    * Numbers only the event knows — how many objects matched, how much damage was dealt, the
    * mana value of the spell cast. Captured here because the event is over by the time the
    * trigger resolves, so these cannot be re-derived from the board.
@@ -1556,6 +1563,8 @@ export interface EngineState extends GameState {
   lifeGainProhibitedPlayers?: PlayerId[];
   /** The "legend rule" doesn't apply to this player's permanents until the turn ends. */
   legendRuleOffTurn?: Record<PlayerId, number>;
+  /** Crafty Cutpurse: who takes the tokens their opponents would create, on that turn. */
+  tokenTakers?: { playerId: PlayerId; turn: number }[];
   /** Players who can't cast spells this turn, by the turn it applies to (Silence). */
   spellsProhibitedPlayers?: Record<PlayerId, number>;
   /** The same for noncreature spells only (Permission Denied). */

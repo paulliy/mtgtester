@@ -106,6 +106,7 @@ import type {
   EngineEmblem,
   EngineObject,
   EnginePermanent,
+  PendingTrigger,
   EnginePlayerState,
   EngineStackObject,
   GameContext,
@@ -3133,6 +3134,7 @@ export function createToken(
   withCounters?: Record<string, number>,
 ): EnginePermanent {
   if (applyTokenReplacements) {
+    controllerId = tokenCreatorByDefault(ctx, controllerId);
     // The caller asked for `spec`: hand back one of those, not a token a replacement added.
     const { created, named } = createPlannedTokens(
       ctx,
@@ -3875,6 +3877,7 @@ export function createTokens(
   order?: readonly string[],
 ): EnginePermanent[] {
   if (count <= 0) return [];
+  controllerId = tokenCreatorByDefault(ctx, controllerId);
   const groups = plannedTokens(ctx, spec, count, controllerId, countIncludesMultiplier, order);
   return createAsOneEvent(ctx, groups, controllerId, entersTapped);
 }
@@ -3968,6 +3971,58 @@ function* attachedTokenGroups(
   return out;
 }
 
+/** What each of Crafty Cutpurse's effects that applies to a token under `creator`'s control says. */
+const takersFrom = (
+  ctx: GameContext,
+  creator: PlayerId,
+  used: ReadonlySet<object>,
+): { playerId: PlayerId; turn: number }[] =>
+  (ctx.state.tokenTakers ?? []).filter(
+    (one) =>
+      one.turn === ctx.state.turnNumber &&
+      one.playerId !== creator &&
+      !used.has(one) &&
+      ctx.state.players.some((player) => player.id === one.playerId && !player.hasLost),
+  );
+
+/**
+ * Who creates the tokens `creator` would, applied before anything else that changes how they enter
+ * (CR 616.1b): the would-be controller picks among several, and each applies once (CR 614.5).
+ */
+export function* tokenCreatorNow(ctx: GameContext, creator: PlayerId): GameGen<PlayerId> {
+  const used = new Set<object>();
+  for (;;) {
+    const takers = takersFrom(ctx, creator, used);
+    if (takers.length === 0) return creator;
+    let index = 0;
+    if (takers.length > 1)
+      index = (yield {
+        decisionType: 'general',
+        player: creator,
+        prompt: 'Several players would take these tokens. Choose whose effect applies first.',
+        options: takers.map(({ playerId }) => ({
+          type: 'choosePlayer',
+          description: `${playerId} creates them`,
+        })),
+      }).index;
+    const taker = takers[index];
+    if (taker === undefined) throw new Error('invalid token controller choice');
+    used.add(taker);
+    creator = taker.playerId;
+  }
+}
+
+/** "Tokens" made without a choice of whose effect applies first: the earliest does. */
+function tokenCreatorByDefault(ctx: GameContext, creator: PlayerId): PlayerId {
+  const used = new Set<object>();
+  for (;;) {
+    const [taker] = takersFrom(ctx, creator, used);
+    if (taker === undefined) return creator;
+    used.add(taker);
+    creator = taker.playerId;
+  }
+}
+
 /**
  * `createTokens` for a token whose controller chooses something as it enters: what it devours, or
  * what an Aura enchants.
@@ -3975,8 +4030,9 @@ function* attachedTokenGroups(
 export function* createTokensThatMayDevour(
   ...args: Parameters<typeof createTokens>
 ): GameGen<EnginePermanent[]> {
-  const [ctx, spec, count, controllerId, entersTapped = false, multiplied = false] = args;
+  const [ctx, spec, count, creator, entersTapped = false, multiplied = false] = args;
   if (count <= 0) return [];
+  const controllerId = yield* tokenCreatorNow(ctx, creator);
   const order = args[6] ?? (yield* chooseTokenReplacementOrder(ctx, spec, count, controllerId));
   const planned = plannedTokens(ctx, spec, count, controllerId, multiplied, order);
   const attached = yield* attachedTokenGroups(ctx, planned, controllerId);
@@ -4221,9 +4277,16 @@ export function* createTokenGroups(
   tapped = false,
 ): GameGen<EnginePermanent[]> {
   const orders = new Map<PlayerId, string[]>();
-  const living = creators.filter(({ id }) =>
-    ctx.state.players.some((player) => player.id === id && !player.hasLost),
-  );
+  const living: (typeof creators)[number][] = [];
+  for (const { id, tokens } of creators) {
+    if (!ctx.state.players.some((player) => player.id === id && !player.hasLost)) continue;
+    const creator = yield* tokenCreatorNow(ctx, id);
+    const same = living.findIndex((one) => one.id === creator);
+    // One player's tokens are one group, whoever would have created them.
+    if (same >= 0 && creator !== id)
+      living[same] = { id: creator, tokens: [...(living[same]?.tokens ?? []), ...tokens] };
+    else living.push({ id: creator, tokens });
+  }
   const groupsOf = (tokens: (typeof creators)[number]['tokens']): TokenGroup[] =>
     tokens.filter(({ count }) => count > 0).map((token) => ({ ...token, named: true }));
   for (const { id, tokens } of living)
@@ -5366,13 +5429,33 @@ export function queueTriggersForEvent(
 ): void {
   if (when === 'enters' && subjects.length > 0) applyAttachedControl(ctx);
   // Queueing changes only the pending triggers, which no layer reads (`withReadScope`).
+  const queuedBefore = ctx.state.pendingTriggers.length;
   withReadScope(ctx, () => queueObjectEventTriggers(ctx, when, subjects));
+  if (when === 'enters' && ctx.state.pendingTriggers.length > queuedBefore)
+    watchEnteringTriggers(ctx, ctx.state.pendingTriggers.slice(queuedBefore));
   if (when === 'countersPut') notePutCounters(ctx, subjects);
   // After the scope above has closed: noting who put the counters changes what a layer can read.
   if (when === 'enters') {
     const placed = enteredWithCounters(subjects);
     if (placed.length > 0) queueTriggersForEvent(ctx, 'countersPut', placed);
   }
+}
+
+/** "Whenever a permanent entering causes a triggered ability to trigger" (Strict Proctor). */
+function watchEnteringTriggers(ctx: GameContext, caused: readonly PendingTrigger[]): void {
+  const watchedBy = ctx.state.battlefield.flatMap((perm) =>
+    triggersOf(ctx, perm)
+      .filter((ability) => ability.trigger?.when === 'enteringCausesTrigger')
+      .map((ability): PendingTrigger => ({
+        controllerId: perm.controllerId,
+        sourceCardId: perm.cardId,
+        sourceObjectId: perm.id,
+        sourceOracleId: perm.oracleId,
+        sourceName: perm.name,
+        ability,
+      })),
+  );
+  if (watchedBy.length > 0) for (const trigger of caused) trigger.watchedBy = watchedBy;
 }
 
 /**
@@ -6904,7 +6987,10 @@ export function stackAbilitySnapshot(entry: EngineStackObject): StackAbilitySnap
  * Bind "counter that spell or ability" to the object on the stack whose cast or targeting caused
  * the trigger, so it can only ever counter that one.
  */
-function bindTriggeringStackObject(ability: Ability, stackObjectId: string | undefined): Ability {
+export function bindTriggeringStackObject(
+  ability: Ability,
+  stackObjectId: string | undefined,
+): Ability {
   if (
     stackObjectId === undefined ||
     !ability.effects.some(

@@ -524,6 +524,16 @@ const roundLabel = computed(() => {
   min-height: 0;
   height: 100%;
 }
+/* Once both seats of a row are out, the row keeps only its headings and the players still in the
+   game get the height: a winner's board scrolled between three empty ones. */
+@media (min-width: 760.02px) {
+  .seats:has(> .eliminated:nth-child(1)):has(> .eliminated:nth-child(2)):not(:has(.detail)) {
+    grid-template-rows: auto minmax(0, 1fr);
+  }
+  .seats:has(> .eliminated:nth-child(3)):has(> .eliminated:nth-child(4)):not(:has(.detail)) {
+    grid-template-rows: minmax(0, 1fr) auto;
+  }
+}
 /* A seat's open graveyard and exile sit under its board. The rows grow to fit both and the seats
    scroll, rather than the zones squeezing the board to a strip, however many cards they hold. */
 .seats:has(.detail) {

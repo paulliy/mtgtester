@@ -69,6 +69,7 @@ import {
   blockedAttackers,
   stopBlocking,
 } from '../state/objects';
+import { eventObjectScope } from '../cards/source-identity';
 import {
   attackedPlaneswalker,
   controlledPermanents,
@@ -1509,7 +1510,70 @@ function* applyAttackDeclaration(
     ap.id,
     groups.flatMap(({ creatures }) => creatures),
   );
+  yield* offerEnlist(
+    ctx,
+    ap.id,
+    groups.flatMap(({ creatures }) => creatures),
+  );
   yield* payAttackCosts(ctx, ap.id, groups);
+}
+
+/** Enlist (CR 702.154a): each instance may tap one creature that isn't attacking (CR 508.1g). */
+function* offerEnlist(
+  ctx: GameContext,
+  attackingPlayerId: PlayerId,
+  attacking: readonly EnginePermanent[],
+): GameGen<void> {
+  for (const creature of attacking) {
+    const instances = gatherRuleStatics(ctx).filter(
+      (entry) => entry.static.kind === 'enlist' && entry.sourceCardId === creature.cardId,
+    ).length;
+    for (let i = 0; i < instances; i++) {
+      const tapped: EnginePermanent | null = yield* chooseCard<EnginePermanent>(ctx, {
+        player: attackingPlayerId,
+        prompt: `${creature.name}: enlist a creature? Tap it to add its power.`,
+        cards: ctx.state.battlefield
+          .filter(
+            (perm) =>
+              perm.controllerId === attackingPlayerId &&
+              !perm.tapped &&
+              perm.attacking === null &&
+              computeCharacteristics(ctx, perm).types.includes('Creature') &&
+              !isSummoningSick(ctx, perm),
+          )
+          .sort((a, b) => effectivePT(ctx, b).power - effectivePT(ctx, a).power),
+        type: 'enlist',
+        verb: 'Enlist',
+        decline: { type: 'decline', description: "Don't enlist", verb: 'Decline' },
+      });
+      if (tapped === null) break;
+      tapped.tapped = true;
+      queueTriggersForObject(ctx, 'becomesTapped', tapped);
+      emit(ctx, 'enlisted', { creature: creature.name, tapped: tapped.name }, attackingPlayerId);
+      ctx.state.pendingTriggers.push({
+        controllerId: attackingPlayerId,
+        sourceCardId: creature.cardId,
+        sourceObjectId: creature.id,
+        sourceOracleId: creature.oracleId,
+        sourceName: creature.name,
+        triggerObjectCardId: tapped.cardId,
+        scope: eventObjectScope(ctx, tapped),
+        ability: {
+          kind: 'triggered',
+          targets: [],
+          effects: [
+            {
+              op: 'pumpUntilEot',
+              target: 'source',
+              power: { kind: 'powerOfTriggerObject' },
+              toughness: { kind: 'const', n: 0 },
+            },
+          ],
+          description: `Enlist: ${creature.name} gets +X/+0, where X is ${tapped.name}'s power.`,
+        },
+      });
+    }
+  }
 }
 
 /** "You may exert ~ as it attacks" (CR 508.1g): asked once for each such declared attacker. */

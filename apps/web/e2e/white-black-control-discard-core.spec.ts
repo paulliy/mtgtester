@@ -41,7 +41,7 @@ async function cast(page: Page, name: string, targetSeat?: string): Promise<void
   if (targetSeat !== undefined) {
     await expect(page.getByText(/Target 1 of 1/)).toBeVisible({ timeout: 15_000 });
     await opponent(page, targetSeat).locator('header').click();
-    await expect(page.getByText(/All 1 target selected/)).toBeVisible();
+    await expect(page.getByText(/Target selected/)).toBeVisible();
   }
   await page.getByRole('button', { name: 'Confirm', exact: true }).click();
 }
