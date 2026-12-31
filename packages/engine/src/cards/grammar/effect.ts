@@ -7263,7 +7263,9 @@ export function parseTriggerLine(line: string, card: OracleCard): Ability[] | nu
   // (Dingus Staff): the event player is the dying creature's controller as it last existed on
   // the battlefield (CR 603.10a). One dying creature per firing, so not for aggregate heads.
   if (
-    /(?:^| )that (?:creature|land|artifact|enchantment|permanent)'s controller\b/.test(body) &&
+    /(?:^| )that (?:creature|land|artifact|enchantment|permanent)'s controller\b|\btarget player other than its controller\b/.test(
+      body,
+    ) &&
     heads.every(
       (head) =>
         (head.when === 'dies' || head.when === 'enters' || head.when === 'dealtDamage') &&

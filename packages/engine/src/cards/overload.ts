@@ -45,6 +45,7 @@ const targetFields = {
   relatedTo: 'unsupported',
   opponentChooses: 'unsupported',
   chosenByControllerOf: 'unsupported',
+  notEventPlayer: 'unsupported',
   perPlayer: 'unsupported',
   controllerPlayer: 'unsupported',
   slotGroup: 'unsupported',

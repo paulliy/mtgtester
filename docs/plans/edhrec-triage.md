@@ -7,12 +7,12 @@ Each of the 5917 cards in the [EDHREC ready list](edhrec-ready-list.md) that is 
 | Failing slot | Cards | Share of slots |
 | ------------ | ----: | -------------: |
 | line | 3892 | 19.53% |
-| subject | 980 | 4.54% |
+| subject | 968 | 4.51% |
 | effect | 594 | 2.64% |
-| cost | 171 | 0.59% |
+| cost | 184 | 0.62% |
 | target | 98 | 0.37% |
 | trigger event | 73 | 0.28% |
-| condition | 65 | 0.21% |
+| condition | 64 | 0.21% |
 | amount | 33 | 0.10% |
 | card filter | 7 | 0.02% |
 | spell filter | 4 | 0.02% |
@@ -37,7 +37,7 @@ Each of the 5917 cards in the [EDHREC ready list](edhrec-ready-list.md) that is 
 - 5 × `suspend n—{m}` (Search for Tomorrow, Sol Talisman, Ancestral Vision)
 - 5 × `prowess` (Stormcatch Mentor, Queen Brahne, Monastery Swiftspear)
 
-## subject (980)
+## subject (968)
 
 - 26 × `target creature you control` (Bridgeworks Battle, Tyvar's Stand, Sylvan Safekeeper)
 - 25 × `~` (Yahenni, Undying Partisan, Paradise Druid, Poison Dart Frog)
@@ -73,7 +73,7 @@ Each of the 5917 cards in the [EDHREC ready list](edhrec-ready-list.md) that is 
 - 4 × `sacrifice it unless you pay {m}` (Gateway Plaza, Rupture Spire, Transguild Promenade)
 - 4 × `regenerate this creature` (Blight Mamba, Hunted Troll, Skeletal Changeling)
 
-## cost (171)
+## cost (184)
 
 - 5 × `enchanted land has "{m}` (Abundant Growth, Squirrel Nest, Gift of Paradise)
 - 4 × `all slivers have "{m}` (Gemhide Sliver, Crypt Sliver, Clot Sliver)
@@ -127,13 +127,12 @@ Each of the 5917 cards in the [EDHREC ready list](edhrec-ready-list.md) that is 
 - 1 × `whenever a spell or ability an opponent controls destroys a noncreature permanent you control, you may destroy target permanent that opponent controls` (Karmic Justice)
 - 1 × `whenever n or more zombies you control deal combat damage to n or more of your opponents, you may draw cards equal to the number of opponents dealt damage this way. if you do, discard that many cards` (Hordewing Skaab)
 
-## condition (65)
+## condition (64)
 
 - 5 × `this land entered this turn or if you control a basic land` (Dark Fortress, Gleaming Bastion, Hidden Lair)
 - 3 × `n or more mana was spent to cast that spell` (Exhibition Tidecaller, Thunderdrum Soloist, Muse Seeker)
 - 2 × `this equipment is attached to a creature` (Conqueror's Flail, Mirrormind Crown)
 - 2 × `this creature remains on the battlefield` (Tishana's Tidebinder, Sower of Temptation)
-- 2 × `~ remains on the battlefield` (The Wondrous Wasp, Intet, the Dreamer)
 - 1 × `your devotion to red is less than n` (Purphoros, God of the Forge)
 - 1 × `you control a legendary creature` (The Shire)
 - 1 × `it's the first end step of the turn` (Y'shtola Rhul)
@@ -144,6 +143,7 @@ Each of the 5917 cards in the [EDHREC ready list](edhrec-ready-list.md) that is 
 - 1 × `you waterbend {m}` (Waterbending Lesson)
 - 1 × `a counter was put on ~ this turn` (Wakka, Devoted Guardian)
 - 1 × `a nonland permanent left the battlefield this turn or a spell was warped this turn` (Elegy Acolyte)
+- 1 × `you don't control another dinosaur` (Pugnacious Hammerskull)
 
 ## amount (33)
 

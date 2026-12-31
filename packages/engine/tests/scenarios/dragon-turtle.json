@@ -1,0 +1,60 @@
+{
+  "schemaVersion": 1,
+  "card": "Dragon Turtle",
+  "supportCards": [
+    {
+      "name": "Scenario Brute",
+      "typeLine": "Creature — Ogre",
+      "manaCost": "{2}",
+      "oracleText": "",
+      "power": "4",
+      "toughness": "4"
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "dragon-turtle-drags-below",
+      "title": "Dragon Turtle: down we go",
+      "clauses": [1, 2],
+      "instructions": ["On P2’s turn, cast Dragon Turtle and target Scenario Brute."],
+      "expectedOutcome": "Both creatures are tapped.",
+      "turn": {
+        "player": "P2",
+        "number": 5
+      },
+      "seats": {
+        "P1": {
+          "hand": ["Dragon Turtle"],
+          "battlefield": ["Island", "Island", "Island"]
+        },
+        "P2": {
+          "battlefield": ["Scenario Brute"]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/^Cast Dragon Turtle/"
+        },
+        {
+          "player": "P1",
+          "choose": "/^Target Scenario Brute/"
+        }
+      ],
+      "expect": [
+        {
+          "tapped": {
+            "card": "Dragon Turtle",
+            "equals": true
+          }
+        },
+        {
+          "tapped": {
+            "card": "Scenario Brute",
+            "equals": true
+          }
+        }
+      ]
+    }
+  ]
+}

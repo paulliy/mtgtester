@@ -132,6 +132,7 @@ function outlastDepartedPlayer(s: GameContext['state'], departedId: PlayerId): v
   remap(s.blockRestrictions);
   remap(s.noncreatureSpellBans);
   remap(s.attackedOnlyBy);
+  remap(s.doubledDamageTo);
   remap(
     s.effects.filter(
       (entry): entry is typeof entry & { expires: EffectExpiry } => entry.expires !== undefined,
@@ -269,6 +270,15 @@ function* processEliminations(ctx: GameContext): GameGen<void> {
   }
 }
 
+/** "For as long as The Wondrous Wasp remains on the battlefield" is over (CR 611.2b). */
+function endSourceBoundEffects(ctx: GameContext): void {
+  if (!ctx.state.effects.some((effect) => effect.whileSourceObjectId !== undefined)) return;
+  const here = new Set(ctx.state.battlefield.map((perm) => perm.id));
+  ctx.state.effects = ctx.state.effects.filter(
+    ({ whileSourceObjectId }) => whileSourceObjectId === undefined || here.has(whileSourceObjectId),
+  );
+}
+
 /** "For as long as that creature has a shadow counter on it" is over (Minas Morgul, CR 611.2b). */
 function endCounterBoundEffects(ctx: GameContext): void {
   if (!ctx.state.effects.some((effect) => effect.whileCounter !== undefined)) return;
@@ -289,6 +299,7 @@ function endCounterBoundEffects(ctx: GameContext): void {
  */
 function* sbaPass(ctx: GameContext, resume?: object): GameGen<boolean> {
   endCounterBoundEffects(ctx);
+  endSourceBoundEffects(ctx);
   const s = ctx.state;
   let acted = false;
   applyAttachedControl(ctx);
@@ -739,6 +750,14 @@ function* placePendingTriggers(ctx: GameContext): GameGen<boolean> {
   // "This ability triggers only once each turn" (Ability.triggersOncePerTurn): the source's first
   // trigger this turn is the only one, extra-trigger copies included (CR 603.2d).
   const waiting = s.pendingTriggers.filter((trigger) => {
+    // "Do this only once each turn" (CR 603.2h): once it has been done, the ability doesn't trigger.
+    if (
+      trigger.ability.doOnceEachTurn === true &&
+      s.onceEachTurnActionsTaken?.includes(
+        `${trigger.sourceObjectId ?? trigger.sourceCardId}:doOnce:${trigger.ability.description ?? ''}`,
+      ) === true
+    )
+      return false;
     if (trigger.ability.triggersOncePerTurn !== true) return true;
     const key = `${trigger.sourceObjectId ?? trigger.sourceCardId}:triggersOnce:${trigger.ability.description ?? ''}`;
     const taken = (s.onceEachTurnActionsTaken ??= []);

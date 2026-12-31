@@ -1953,6 +1953,12 @@ function nestedScope(
   // "That player" in a villainous choice is whoever faces it.
   if (key === 'options' && record['op'] === 'villainousChoice' && owningScope !== undefined)
     return { ...owningScope, eventPlayer: true };
+  // "Put a +1/+1 counter on it. When you do, exile target creature defending player controls".
+  if (key === 'then' && record['op'] === 'putCountersOnSourceThenReflexive' && owningScope)
+    return {
+      targets: [],
+      ...(owningScope.eventPlayer === true ? { providedEventPlayer: true } : {}),
+    };
   // "Then faces a villainous choice": what follows is about the permanent's owner.
   if (
     key === 'ownerThen' &&

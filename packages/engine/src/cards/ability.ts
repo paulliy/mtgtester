@@ -708,6 +708,8 @@ export type TargetKind =
    * graveyard; TargetSpec can specify another player slot or controller/opponent/any scope.
    */
   | 'cardInGraveyard'
+  /** "Target creature on the battlefield or creature card in a graveyard" (Taskmaster), anyone's. */
+  | 'creatureOrCreatureCard'
   /**
    * "Counter target noncreature spell" (Stubborn Denial) — a spell on the stack whose card is
    * NOT a creature. This common adjective retains its existing kind. General stack-spell
@@ -871,6 +873,8 @@ export interface TargetSpec {
    * an opponent, who picks the target among their own permanents. On a `count` slot of exactly one.
    */
   opponentChooses?: true;
+  /** "Target player other than its controller" (Lucy MacLean): not the event player. */
+  notEventPlayer?: true;
   /** "That opponent chooses target creature" (Mogg Assassin): the controller of this slot's target. */
   chosenByControllerOf?: number;
 }
@@ -998,6 +1002,8 @@ export interface CopyExceptions {
    * no longer has go with it (CR 205.1a). Supertypes stay.
    */
   setTypes?: string[];
+  /** With `setTypes`: "he's a … Human Mercenary Villain creature" (Taskmaster), its only subtypes. */
+  setSubtypes?: string[];
   /** "it has vanishing 3 if that creature doesn't have vanishing" (Flesh Duplicate). */
   vanishingIfNone?: number;
   /** "if it's a creature, it … has changeling" (Moritte of the Frost). */
@@ -1857,7 +1863,9 @@ export type Effect =
       count: Value;
       /** Done with X as the found card's mana value (Yuna's Whistle), when one is found. */
       then?: Effect[];
-      hit: 'hand' | 'battlefield' | 'rest';
+      /** `suspended`: exiled with `timeCounters` time counters, gaining suspend (Sibylline Soothsayer). */
+      hit: 'hand' | 'battlefield' | 'rest' | 'suspended';
+      timeCounters?: number;
       tapped?: true;
       /** "tapped and attacking" (Raph & Mikey): each picks a player its controller attacks. */
       attacking?: true;
@@ -2955,6 +2963,24 @@ export type Effect =
   | { op: 'secretVoteForPlayers' }
   /** Neera, Wild Mage. */
   | { op: 'tuckSpellThenRevealFree'; stackObjectId?: string }
+  /** Taskmaster: the source becomes a copy of the permanent or graveyard card chosen for a slot. */
+  | ({ op: 'becomeCopyOfChosen'; targetSlot: number; untilNextTurn: true } & CopyExceptions)
+  /** Midnight Crusader Shuttle: a creature the event player controls, yours until end of turn. */
+  | { op: 'borrowCreatureToAttack' }
+  /** Quistis Trepe: for its mana cost, with mana of any type, exiled instead of a graveyard. */
+  | { op: 'castTargetFromGraveyardPaying'; target: EffectRef }
+  /** Craig Boone: the creature's controller may take it instead. */
+  | { op: 'damageChosenUnlessController'; targetSlot: number; amount: Value }
+  /** Lightning: dealt to the event player or a permanent they control, until your next turn. */
+  | { op: 'doubleDamageToEventPlayerUntilYourTurn' }
+  /** Cait Sith: the card exiled may be played this turn, and `then`'s X is its mana value. */
+  | { op: 'exileTopToPlayThenReflexive'; then: Ability }
+  /** The Wondrous Wasp: they lose all abilities for as long as the source is on the battlefield. */
+  | { op: 'silenceWhileSourceRemains'; targetSlot: number }
+  /** Taigam: exile the spell whose casting triggered this, with time counters (CR 702.62). */
+  | { op: 'suspendCastSpell'; timeCounters: number; stackObjectId?: string }
+  /** Lucy MacLean: that player creates a copy of the event's token; `ifOpponent` if one did. */
+  | { op: 'targetPlayerCopiesTriggerObject'; target: EffectRef; ifOpponent: Effect[] }
   /** Another Round. */
   | { op: 'blinkAnyRepeatedly'; moreTimes: Value }
   /** Choice of Damnations. */
@@ -3880,6 +3906,8 @@ export type Effect =
       op: 'villainousChoice';
       target?: EffectRef;
       lostLifeAtLeast?: number;
+      /** Only an opponent with the most life, your choice among several (The Master). */
+      mostLife?: true;
       options: [VillainousOption, VillainousOption];
     }
   /**
@@ -5356,7 +5384,8 @@ export type Effect =
    */
   | {
       op: 'eachPlayerLosesFraction';
-      divisor: 2 | 3;
+      /** 10: "a tenth of the creatures they control" (Legate Lanius). */
+      divisor: 2 | 3 | 10;
       round: 'up' | 'down';
       /** "Each opponent loses half their life" (Betor); every player otherwise. */
       scope?: 'opponents' | 'you';

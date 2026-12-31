@@ -326,6 +326,17 @@ export function collectDamageModifiers(ctx: GameContext, event: DamageEvent): Da
     });
   }
 
+  // "If a source would deal damage to that player or a permanent that player controls, it deals
+  // double that damage instead" (Lightning, Army of One). Each such effect applies once.
+  for (const doubling of ctx.state.doubledDamageTo ?? [])
+    if (doubling.playerId === targetControllerId)
+      modifiers.push({
+        kind: 'replacement',
+        id: doubling.id,
+        label: `${doubling.source}: double the damage`,
+        apply: (amount) => amount * 2,
+      });
+
   // "The next time that source would deal damage this turn" (Desperate Gambit).
   const now = damageMoment(ctx, event);
   for (const gamble of ctx.state.gambledDamage ?? []) {
@@ -703,7 +714,9 @@ function canBeDealtDamage(ctx: GameContext, perm: EnginePermanent): boolean {
 /** Names the moment this damage is dealt: one combat damage step, or one instruction. */
 function damageMoment(ctx: GameContext, event: DamageEvent): string {
   const { turnNumber, step, instructionNum } = ctx.state;
-  return event.combat ? `${turnNumber}:${step}` : `${turnNumber}:instruction-${instructionNum ?? 0}`;
+  return event.combat
+    ? `${turnNumber}:${step}`
+    : `${turnNumber}:instruction-${instructionNum ?? 0}`;
 }
 
 /** "When(ever) damage is prevented this way" (New Way Forward, Judgment of Alexander). */
@@ -717,8 +730,7 @@ function queuePreventionTrigger(
   if (thenTrigger === undefined) return;
   const creature = ctx.state.battlefield.find((perm) => sourceIsObject(ctx, source, perm.id));
   const fromCreature =
-    sourceIsPermanent(ctx, source) &&
-    damageSourceCandidate(ctx, source).types.includes('Creature');
+    sourceIsPermanent(ctx, source) && damageSourceCandidate(ctx, source).types.includes('Creature');
   if (thenTrigger.onlyFromCreatures && !fromCreature) return;
   ctx.state.pendingTriggers.push({
     controllerId: effectSource.controllerId,

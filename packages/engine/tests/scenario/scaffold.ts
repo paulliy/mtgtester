@@ -479,6 +479,19 @@ function finishLibrary(draft: Draft): void {
     });
 }
 
+/** Effects on every permanent chosen for a counted slot, and the same effect on a single target. */
+const SINGLE_TARGET_OP: Partial<Record<Effect['op'], Effect['op']>> = {
+  destroyEachChosen: 'destroy',
+  exileEachChosen: 'exile',
+  tapEachChosen: 'tapTarget',
+  untapEachChosen: 'untapTarget',
+  returnToHandEachChosen: 'returnToHand',
+  putCountersEachChosen: 'putCounters',
+  pumpEachChosenUntilEot: 'pumpUntilEot',
+  grantKeywordEachChosenUntilEot: 'grantKeywordUntilEot',
+};
+const COPIED_FIELDS = new Set(['counter', 'count', 'power', 'toughness', 'keyword']);
+
 /**
  * Adds one effect to the draft: what to arrange and what to expect. Returns null when the
  * effect is one the generator does not draft, with the reason.
@@ -530,6 +543,15 @@ function addEffect(
     return n === null || n < 0 ? null : n;
   };
   const e = effect as Effect & Record<string, unknown>;
+  // "Destroy up to one target …": one permanent is chosen, and gets what a single target would.
+  const single = SINGLE_TARGET_OP[effect.op];
+  if (single !== undefined) {
+    const { op: _op, targetSlot: slot, ...rest } = e;
+    if (Object.keys(rest).some((key) => !COPIED_FIELDS.has(key)))
+      return `the ${effect.op} effect with a rider`;
+    const one = { op: single, target: slot, ...rest } as unknown as Effect;
+    return addEffect(draft, one, ability, sourceName);
+  }
   switch (effect.op) {
     case 'draw':
     case 'mill': {

@@ -1021,6 +1021,8 @@ export interface UntilEotEffect extends ContinuousEffect {
   targetObjectIds?: ObjectId[];
   /** It ends once its permanent has none of these counters (Minas Morgul). */
   whileCounter?: string;
+  /** It ends once this object isn't on the battlefield (The Wondrous Wasp). */
+  whileSourceObjectId?: ObjectId;
   kind:
     | 'ptDelta'
     | 'grantKeyword'
@@ -1385,6 +1387,8 @@ export interface EngineState extends GameState {
     attackers: Selector;
     expires: EffectExpiry;
   }[];
+  /** Damage to this player or a permanent they control is doubled (Lightning, Army of One). */
+  doubledDamageTo?: { id: string; source: string; playerId: PlayerId; expires: EffectExpiry }[];
   /** The chain of the reflection being dealt right now, empty for an original damage event. */
   damageChain: string[];
   /** Players protected from dropping below 1 life until the end of the turn (Angel's Grace). */
@@ -1770,6 +1774,10 @@ export interface TurnHistory {
   combatDamagedByLegendaryCreature?: Record<PlayerId, true>;
   /** Players a permanent was put into the hand of from the battlefield (by owner). */
   permanentToHand?: Record<PlayerId, true>;
+  /** Each permanent a counter was put on, one it entered with included (Wakka). */
+  countersPutOn?: Record<ObjectId, true>;
+  /** A nonland permanent left the battlefield, or a spell was warped (void). */
+  voidHappened?: true;
   /** Players who committed a crime (CR 700.13). */
   committedCrime?: Record<PlayerId, true>;
 }

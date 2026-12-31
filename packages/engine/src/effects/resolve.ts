@@ -324,6 +324,7 @@ import {
 import { millForCreature, setHandsAside, takeHandsBack, turnRoomDoor } from './table-acts';
 import { phaseOutAnyOf, resolveInstantAct } from './instant-acts';
 import { resolveBargain } from './bargains';
+import { opponentWithMostLife, resolveNamedAct } from './named-acts';
 import { resolveInstantTrade, stunDamaged, watchDamage } from './instant-trades';
 import {
   castFromGraveyardAsOnlySpell,
@@ -369,6 +370,7 @@ import {
   createTokensForPlayers,
   canAttach,
   moveObject,
+  noteCounterPut,
   moveObjects,
   movePermanentsToGraveyard,
   movePermanentsTogether,
@@ -2909,6 +2911,7 @@ export function* addCounterPlacements(
     );
     placement.perm.counterTimestamps ??= {};
     setCounterCount(placement.perm.counterTimestamps, placement.counter, ctx.state.nextTimestamp++);
+    noteCounterPut(ctx, placement.perm.id);
   }
   for (const { placement, adjustedCount } of planned) {
     emit(ctx, 'counters', {
@@ -5077,6 +5080,21 @@ function* executeAbilityEffects(
             const self = sourceObjectState(ctx, scope);
             return self !== undefined && 'attachedTo' in self ? self.attachedTo : null;
           },
+        });
+        break;
+      case 'borrowCreatureToAttack':
+      case 'castTargetFromGraveyardPaying':
+      case 'damageChosenUnlessController':
+      case 'doubleDamageToEventPlayerUntilYourTurn':
+      case 'exileTopToPlayThenReflexive':
+      case 'silenceWhileSourceRemains':
+      case 'suspendCastSpell':
+      case 'targetPlayerCopiesTriggerObject':
+        yield* resolveNamedAct(ctx, source, controller, effect, {
+          run: (effects) => runWith(effects),
+          ref,
+          amount: amountOf,
+          chosen: legalChosenPermanents,
         });
         break;
       case 'damageEachChosenThen': {
@@ -8624,6 +8642,12 @@ function* executeAbilityEffects(
           }
           if (effect.hit === 'hand')
             for (const card of hits) yield* moveObject(ctx, card, { zone: 'hand' });
+          else if (effect.hit === 'suspended')
+            for (const card of hits) {
+              const exiled = yield* moveObject(ctx, card, { zone: 'exile' });
+              if (exiled?.zone === 'exile')
+                suspendExiledCard(ctx, exiled as EngineCardObject, effect.timeCounters ?? 0);
+            }
           else if (effect.hit === 'battlefield') {
             const owner = effect.underYourControl === true ? controller : player;
             const entered = yield* moveObjects(ctx, hits, {
@@ -9278,6 +9302,10 @@ function* executeAbilityEffects(
           sourceOracleId: source.oracleId,
           sourceName: source.name,
           ability: effect.then,
+          // "Target creature defending player controls" (Auron): still the same player.
+          ...(extraScope?.eventPlayerId === undefined
+            ? {}
+            : { scope: { eventPlayerId: extraScope.eventPlayerId } }),
         });
         break;
       }
@@ -9861,14 +9889,16 @@ function* executeAbilityEffects(
       }
       case 'villainousChoice': {
         const facing =
-          effect.target === undefined
-            ? opponentsOf(ctx, controller.id).filter(
-                (player) =>
-                  (ctx.state.lifeLostThisTurn[player.id] ?? 0) >= (effect.lostLifeAtLeast ?? 0),
-              )
-            : ctx.state.players.filter(
-                (player) => player.id === ref(effect.target as EffectRef) && !player.hasLost,
-              );
+          effect.mostLife === true
+            ? yield* opponentWithMostLife(ctx, source, controller)
+            : effect.target === undefined
+              ? opponentsOf(ctx, controller.id).filter(
+                  (player) =>
+                    (ctx.state.lifeLostThisTurn[player.id] ?? 0) >= (effect.lostLifeAtLeast ?? 0),
+                )
+              : ctx.state.players.filter(
+                  (player) => player.id === ref(effect.target as EffectRef) && !player.hasLost,
+                );
         // CR 701.55d: one player's choice and all it does, then the next player's.
         for (const player of facing) {
           const outcome = yield {
@@ -14001,8 +14031,12 @@ function* executeAbilityEffects(
       }
       case 'becomeCopyOf':
       case 'becomeCopyOfTarget':
+      case 'becomeCopyOfChosen':
       case 'becomeCopyEach': {
-        const copiedId = ref(effect.ref);
+        const copiedId =
+          effect.op === 'becomeCopyOfChosen'
+            ? (chosenReferents(effect.targetSlot)[0] ?? null)
+            : ref(effect.ref);
         // "Becomes a copy of that creature" after it left: its last known copiable values
         // (CR 608.2h, 707.2), as for a token copy.
         const permanent =
@@ -14027,7 +14061,7 @@ function* executeAbilityEffects(
         if (copied === undefined) break;
         let copiers: EnginePermanent[];
         if (effect.op === 'becomeCopyEach') copiers = affectedBy(ctx, source, effect.selector);
-        else if (effect.op === 'becomeCopyOf')
+        else if (effect.op === 'becomeCopyOf' || effect.op === 'becomeCopyOfChosen')
           copiers = ctx.state.battlefield.filter(
             (p) => p.cardId === source.cardId && (source.id === undefined || p.id === source.id),
           );
@@ -14039,7 +14073,8 @@ function* executeAbilityEffects(
         const options: ApplyCopyOptions = {
           ...effect,
           ...(effect.hasThisAbility === true ? thisCopyAbility(ctx, source, ability, effect) : {}),
-          ...(effect.op === 'becomeCopyOfTarget' && effect.untilNextTurn === true
+          ...((effect.op === 'becomeCopyOfTarget' || effect.op === 'becomeCopyOfChosen') &&
+          effect.untilNextTurn === true
             ? { untilNextTurnOf: source.controllerId }
             : {}),
         };
@@ -14055,7 +14090,7 @@ function* executeAbilityEffects(
           emit(ctx, 'becomeCopy', {
             source: effect.op === 'becomeCopyEach' ? name : source.name,
             target: copied.name,
-            untilEot: effect.untilEot === true,
+            untilEot: effect.op !== 'becomeCopyOfChosen' && effect.untilEot === true,
           });
         }
         break;

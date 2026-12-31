@@ -9,7 +9,7 @@ import {
 import type { ObjectId, PlayerId } from '@mtg/shared';
 import type { TargetKind, TargetSpec } from '../cards/ability';
 import { playerFilterAlwaysTrue } from '../cards/effect-reference-contracts';
-import type { Selector } from '../cards/selector';
+import { ofType, type Selector } from '../cards/selector';
 import type { SelectorCandidate } from '../cards/selector';
 import { CREATURE_TYPES } from '../cards/creature-types';
 import {
@@ -68,6 +68,11 @@ export function targetDomainCandidates(ctx: GameContext, kind: TargetKind): Obje
       ];
     case 'cardInGraveyard':
       return playersInApnapOrder(ctx).flatMap((player) => player.graveyard.map((card) => card.id));
+    case 'creatureOrCreatureCard':
+      return [
+        ...ctx.state.battlefield.map((p) => p.id),
+        ...playersInApnapOrder(ctx).flatMap((player) => player.graveyard.map((card) => card.id)),
+      ];
     case 'commanderInCommandZone':
       return playersInApnapOrder(ctx).flatMap((player) =>
         player.commandZone.map((card) => card.id),
@@ -283,6 +288,18 @@ export function targetIsLegal(
         return assertNever(controller, 'target controller');
     }
   };
+  if (kind === 'creatureOrCreatureCard') {
+    const isCard = ctx.state.players.some((player) =>
+      player.graveyard.some((card) => card.id === candidate),
+    );
+    if (isCard)
+      return targetIsLegal(
+        ctx,
+        { kind: 'cardInGraveyard', graveyardOwnerScope: 'any', filter: ofType('Creature') },
+        candidate,
+        context,
+      );
+  }
   if (kind === 'cardInGraveyard') {
     // "Cards in graveyards can't be the targets of spells or abilities" (Ground Seal).
     if (
@@ -449,6 +466,7 @@ export function targetIsLegal(
           context.sourceKind,
         )) &&
       matchesController(player.id) &&
+      (spec.notEventPlayer !== true || player.id !== eventPlayerId) &&
       (spec.dealtCombatDamageBySource !== true ||
         (context.sourceCardId !== undefined &&
           ctx.state.combatDamagePlayersBySource[context.sourceCardId]?.includes(player.id) ===
@@ -529,6 +547,7 @@ export function permanentMatchesKind(
   const types = computeCharacteristics(ctx, perm).types;
   switch (kind) {
     case 'creature':
+    case 'creatureOrCreatureCard':
     case 'spellOrCreature':
       return types.includes('Creature');
     case 'artifact':

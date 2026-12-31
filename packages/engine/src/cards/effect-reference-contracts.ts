@@ -571,6 +571,15 @@ export const EFFECT_REFERENCE_CONTRACTS = {
   searchThenTuckSource: {},
   secretVoteForPlayers: {},
   tuckSpellThenRevealFree: {},
+  becomeCopyOfChosen: { targetSlot: many(permanentOrCard) },
+  borrowCreatureToAttack: {},
+  castTargetFromGraveyardPaying: { target: graveyard },
+  damageChosenUnlessController: { targetSlot: many(permanent) },
+  doubleDamageToEventPlayerUntilYourTurn: {},
+  exileTopToPlayThenReflexive: {},
+  silenceWhileSourceRemains: { targetSlot: many(permanent) },
+  suspendCastSpell: {},
+  targetPlayerCopiesTriggerObject: { target: player },
   lookThenSacrificeToPut: {},
   removeFromAnyNumberThen: {},
   rollEachDie: {},
@@ -1040,6 +1049,8 @@ export function targetDomains(kind: TargetKind): readonly TargetDomain[] {
       return ['spell', 'permanent'];
     case 'cardInGraveyard':
       return ['graveyard'];
+    case 'creatureOrCreatureCard':
+      return ['permanent', 'graveyard'];
     case 'commanderInCommandZone':
       return ['command'];
     case 'anyTarget':

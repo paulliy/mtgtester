@@ -1,0 +1,57 @@
+{
+  "schemaVersion": 1,
+  "card": "Lightning, Army of One",
+  "supportCards": [
+    {
+      "name": "Scenario Blaze",
+      "typeLine": "Sorcery",
+      "manaCost": "{R}{R}",
+      "oracleText": "Scenario Blaze deals 3 damage to any target."
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "lightning-army-of-one-staggers",
+      "title": "Lightning, Army of One: stagger",
+      "clauses": [1, 2],
+      "instructions": ["Attack P2 with Lightning.", "After combat, cast Scenario Blaze on P2."],
+      "expectedOutcome": "Lightning deals 3, and you gain 3. Scenario Blaze then deals 6 instead of 3, so P2 is at 31.",
+      "continue": {
+        "throughCombat": true,
+        "toPostcombatMain": true
+      },
+      "seats": {
+        "P1": {
+          "hand": ["Scenario Blaze"],
+          "battlefield": ["Lightning, Army of One", "Mountain", "Mountain"]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "Declare attackers",
+          "targets": ["P2"]
+        },
+        {
+          "player": "P1",
+          "choose": "/^Cast Scenario Blaze/",
+          "targets": ["P2"]
+        }
+      ],
+      "expect": [
+        {
+          "life": {
+            "player": "P1",
+            "equals": 43
+          }
+        },
+        {
+          "life": {
+            "player": "P2",
+            "equals": 31
+          }
+        }
+      ]
+    }
+  ]
+}
