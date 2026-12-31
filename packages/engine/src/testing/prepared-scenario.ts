@@ -1,5 +1,6 @@
 import type { Phase, PlayerId, Step } from '@mtg/shared';
 import { makePermanent, transformPermanent } from '../state/objects';
+import { defOf } from '../effects/resolve';
 import { subtractGeneric } from '../mana/cost';
 import { preparedScenarioSpell } from '../casting/preview';
 import type { EngineCardObject, EnginePermanent, GameContext } from '../state/types';
@@ -191,6 +192,9 @@ export function prepareScenario(ctx: GameContext, spec: PreparedScenarioSpec): v
         `prepared scenario cannot attach ${permanent.name}: ${host.playerId} controls no ${host.cardName} on the battlefield`,
       );
     }
+    // Only a bestowed Aura is attached to anything: the card on its own is a creature (CR 702.103b).
+    if (defOf(ctx, permanent).alternativeCasts?.some((cast) => cast.kind === 'bestow'))
+      permanent.bestowed = true;
     permanent.attachedTo = target.id;
   }
 

@@ -37,7 +37,7 @@ describe('chooseNewTargets legality pruning', () => {
     ]);
     const originals = mine.slice(0, 8).map((perm) => perm.id);
     const steps = originals.map((_, i) => ({
-      prompt: `target ${i + 1}.`,
+      prompt: `target ${i + 1} of `,
       choose: `Keep Mine ${i} as the target`,
     }));
     const started = performance.now();
@@ -61,8 +61,8 @@ describe('chooseNewTargets legality pruning', () => {
     const { value, decisions } = pump(
       request(ctx, ability, [a.id, b.id]),
       script([
-        { prompt: 'slot 0', choose: 'Keep Alpha' },
-        { prompt: 'slot 1', choose: 'Keep Bravo' },
+        { prompt: 'target 1 of 2', choose: 'Keep Alpha' },
+        { prompt: 'target 2 of 2', choose: 'Keep Bravo' },
       ]),
     );
     expect(value.targets).toEqual([a.id, b.id]);

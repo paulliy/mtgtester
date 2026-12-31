@@ -1360,10 +1360,10 @@ test('Frostboil Snarl: reveal an Island, enter untapped', async ({ page }) => {
   await snarl.click();
 
   await expect(
-    page.getByRole('button', { name: /Reveal a Island or Mountain card \(enters untapped\)/i }),
+    page.getByRole('button', { name: /Reveal an Island or Mountain card \(enters untapped\)/i }),
   ).toBeVisible();
   await page
-    .getByRole('button', { name: /Reveal a Island or Mountain card \(enters untapped\)/i })
+    .getByRole('button', { name: /Reveal an Island or Mountain card \(enters untapped\)/i })
     .click();
 
   await expect(page.getByText(/game over/i).first()).toBeVisible({ timeout: 15_000 });

@@ -95,7 +95,7 @@
         },
         {
           "player": "P1",
-          "choose": "/Return to hand Scenario Rat/"
+          "choose": "/Return Scenario Rat to hand/"
         }
       ],
       "expect": [

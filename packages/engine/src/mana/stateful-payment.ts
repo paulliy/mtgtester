@@ -190,12 +190,25 @@ function describeOutcome(outcome: Outcome): string {
 /** `staticSolve`'s answer when the board is not a static payment. */
 const handBack = Symbol('hand back to the search');
 
-/** How many times `needle` occurs in `text`. */
-function occurrences(text: string, needle: string): number {
-  let count = 0;
-  for (let at = text.indexOf(needle); at >= 0; at = text.indexOf(needle, at + needle.length))
-    count++;
-  return count;
+/**
+ * How many times each of `ids` stands quoted in the JSON `text`, read once whatever their number:
+ * a board of 300 tokens has 600 ids to look for in a state of several megabytes.
+ */
+export function quotedCounts(text: string, ids: ReadonlySet<string>): Map<string, number> {
+  const counts = new Map<string, number>();
+  let longest = 0;
+  for (const id of ids) longest = Math.max(longest, id.length);
+  let open = text.indexOf('"');
+  while (open >= 0) {
+    const close = text.indexOf('"', open + 1);
+    if (close < 0) break;
+    if (close - open - 1 <= longest) {
+      const id = text.slice(open + 1, close);
+      if (ids.has(id)) counts.set(id, (counts.get(id) ?? 0) + 1);
+    }
+    open = close;
+  }
+  return counts;
 }
 
 /**
@@ -233,15 +246,18 @@ export function interchangeablePermanents(
     groups.set(masked, group);
   }
   const classes = new Map<string, string>();
-  let state: string | undefined;
-  for (const [masked, group] of groups) {
-    if (group.length < 2) continue;
-    state ??= JSON.stringify({ ...ctx.state, eventLog: [], sequenceSnapshots: undefined });
+  const paired = [...groups].filter(([, group]) => group.length >= 2);
+  if (paired.length === 0) return classes;
+  const inState = quotedCounts(
+    JSON.stringify({ ...ctx.state, eventLog: [], sequenceSnapshots: undefined }),
+    new Set(paired.flatMap(([, group]) => group.flatMap((member) => [member.id, member.cardId]))),
+  );
+  for (const [masked, group] of paired) {
     for (const member of group) {
-      const unreferenced = [`"${member.id}"`, `"${member.cardId}"`].every(
-        (needle) => occurrences(state!, needle) === occurrences(member.text, needle),
-      );
-      if (unreferenced) classes.set(member.cardId, masked);
+      const ids = new Set([member.id, member.cardId]);
+      const inItself = quotedCounts(member.text, ids);
+      if ([...ids].every((id) => inState.get(id) === inItself.get(id)))
+        classes.set(member.cardId, masked);
     }
   }
   // A class needs two members: one whose partners are all referenced stands alone.

@@ -1007,6 +1007,9 @@ describe('batch 67', () => {
         }),
       ).toEqual([]);
       expect(lastRun!.engine.getState().players[0]!.library[2]!.name).toBe('Scenario Bear');
+      expect(lastRun!.answered.map(({ request }) => request.prompt)).toContain(
+        'Long-Term Plans: search your library for a card to put third from the top of your library.',
+      );
     });
     it('planar-genesis-land — a land goes onto the battlefield', () => {
       expect(

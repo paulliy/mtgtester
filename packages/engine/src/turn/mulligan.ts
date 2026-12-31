@@ -12,6 +12,7 @@ import type { GameGen } from '../decisions';
 import { chooseCard } from '../effects/choose';
 import { drawCards } from '../effects/resolve';
 import { emit, debug } from '../log/log';
+import { describePick } from '../present';
 import { moveObject } from '../state/objects';
 import { playersInApnapOrder, requireModeled } from '../state/queries';
 import type { EngineCardObject, EnginePlayerState, GameContext } from '../state/types';
@@ -31,7 +32,7 @@ function* bottomCards(ctx: GameContext, player: EnginePlayerState, count: number
       prompt: `Keeping after ${player.mulligansTaken} mulligan(s): put ${count - i} more card(s) on the bottom of your library. Choose one.`,
       options: player.hand.map((card) => ({
         type: 'bottomCard',
-        description: `Bottom ${card.name}`,
+        description: describePick('Put on bottom', card.name),
         payload: card.id,
         interaction: { kind: 'choice' as const, subjectId: card.id },
       })),

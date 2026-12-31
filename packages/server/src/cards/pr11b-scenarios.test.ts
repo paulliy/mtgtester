@@ -60,8 +60,8 @@ const PLANS: Record<string, Plan> = {
   'pr11b-valakut-awakening-viewer-redraw': {
     steps: [{ cast: 'Valakut Awakening' }],
     answers: [
-      /Put on bottom PR11b Lab Bear/,
-      /Put on bottom PR11b Lab Relic/,
+      /Put PR11b Lab Bear on the bottom/,
+      /Put PR11b Lab Relic on the bottom/,
       /^Done choosing cards$/,
       /^Choose a new bottom order$/,
       /Put PR11b Lab Relic next on the bottom/,
@@ -357,8 +357,8 @@ const CHECKS: Record<string, (result: Result) => void> = {
   },
   'pr11b-valakut-awakening-viewer-redraw': (r) => {
     expect(r.picked).toEqual([
-      'Put on bottom PR11b Lab Bear',
-      'Put on bottom PR11b Lab Relic',
+      'Put PR11b Lab Bear on the bottom',
+      'Put PR11b Lab Relic on the bottom',
       'Done choosing cards',
       'Choose a new bottom order',
       'Put PR11b Lab Relic next on the bottom',

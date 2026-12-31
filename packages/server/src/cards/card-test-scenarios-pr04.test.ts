@@ -369,7 +369,7 @@ describe('The Thing Card Test Lab scenario', () => {
     expect(hex?.counters).toEqual({ charge: 2 });
     // The Thing connected as a 13/13 (5/5 plus eight counters).
     expect(seat('P2').life).toBe(27);
-    expect(prompts.some((prompt) => /Pay it\?/.test(prompt))).toBe(true);
+    expect(prompts.some((prompt) => /pay \{.*\}\?$/i.test(prompt))).toBe(true);
     // All five lands were tapped: one for Lab Ripple and four for {R}{G}{W}{U}.
     expect(
       state.battlefield.filter((permanent) => /Land/.test(permanent.typeLine) && permanent.tapped),

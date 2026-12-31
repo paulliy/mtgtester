@@ -9,7 +9,7 @@ import type { Effect, EffectRef } from '../cards/ability';
 import { ofType, selectMatches, type Selector } from '../cards/selector';
 import type { GameGen } from '../decisions';
 import { emit } from '../log/log';
-import { playerOption } from '../present';
+import { midSentence, playerOption } from '../present';
 import {
   attachPermanent,
   canAttach,
@@ -348,7 +348,7 @@ export function* resolveTriggerFeat(
         const answer = yield {
           decisionType: 'general' as const,
           player: player.id,
-          prompt: `${source.name}: choose a player to ${gift.description}.`,
+          prompt: `${source.name}: choose a player to ${midSentence(gift.description)}.`,
           options: left.map((one) =>
             playerOption(one.id, one.id, {
               type: 'choosePlayer',

@@ -22,26 +22,46 @@ function isCost(text: string, at: number): boolean {
 }
 
 /**
- * `value` with `sentenceCase` on the description of every ability and mode inside it (whatever
- * has effects). Other descriptions are phrases used inside a sentence. Parts that don't change
- * are shared, not copied.
+ * `text` with the capitals `oracleText` prints: "create x 1/1 red elemental creature tokens" becomes
+ * "create X 1/1 red Elemental creature tokens". The first letter is kept, since many descriptions
+ * are phrases used inside a sentence. Text the card doesn't print word for word still gets its X
+ * and the start of each later sentence.
  */
-export function withSentenceCase<T>(value: T): T {
-  if (value === null || typeof value !== 'object') return value;
-  if (Array.isArray(value)) {
-    const items = value.map((item: unknown) => withSentenceCase(item));
-    return items.some((item, i) => item !== value[i]) ? (items as T) : value;
-  }
-  const source = value as Record<string, unknown>;
-  let copy: Record<string, unknown> | null = null;
-  for (const [key, entry] of Object.entries(source)) {
-    const next =
-      key === 'description' && typeof entry === 'string'
-        ? Array.isArray(source['effects'])
-          ? sentenceCase(entry)
-          : entry
-        : withSentenceCase(entry);
-    if (next !== entry) (copy ??= { ...source })[key] = next;
-  }
-  return (copy ?? value) as T;
+export function printedCase(text: string, oracleText: string, oracleLower: string): string {
+  if (oracleText.includes(text)) return text;
+  const at = oracleLower.indexOf(text.toLowerCase());
+  if (at >= 0) return text.slice(0, 1) + oracleText.slice(at + 1, at + text.length);
+  return text
+    .replace(/\bx\b/g, 'X')
+    .replace(
+      /([\w)}"]\. )([a-z])/g,
+      (_, end: string, letter: string) => end + letter.toUpperCase(),
+    );
+}
+
+/**
+ * `def` with `printedCase` on every description, and `sentenceCase` on the description of every
+ * ability and mode (whatever has effects). Parts that don't change are shared, not copied.
+ */
+export function withPrintedCase<T>(def: T, oracleText: string): T {
+  const lower = oracleText.toLowerCase();
+  const visit = <V>(value: V): V => {
+    if (value === null || typeof value !== 'object') return value;
+    if (Array.isArray(value)) {
+      const items = value.map((item: unknown) => visit(item));
+      return items.some((item, i) => item !== value[i]) ? (items as V) : value;
+    }
+    const source = value as Record<string, unknown>;
+    let copy: Record<string, unknown> | null = null;
+    for (const [key, entry] of Object.entries(source)) {
+      let next = entry;
+      if (key === 'description' && typeof entry === 'string') {
+        const printed = printedCase(entry, oracleText, lower);
+        next = Array.isArray(source['effects']) ? sentenceCase(printed) : printed;
+      } else next = visit(entry);
+      if (next !== entry) (copy ??= { ...source })[key] = next;
+    }
+    return (copy ?? value) as V;
+  };
+  return visit(def);
 }
