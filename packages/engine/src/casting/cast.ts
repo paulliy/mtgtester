@@ -34,6 +34,7 @@ import {
   isProwlCost,
   withGrantedCasts,
   alternativeManaCost,
+  spareAlternativeDiscount,
 } from './permissions';
 
 import { evaluateValueIn } from '../effects/values';
@@ -74,6 +75,8 @@ import {
   spellHasConvoke,
   getDefByOracleId,
   exiledCastTax,
+  exiledLifeCost,
+  exiledTypeAllows,
   spellCostIncreaseFor,
   hasInstantTiming,
   alternativeCostPermissions,
@@ -267,7 +270,13 @@ export function queueBecomesTargetedTriggers(
       };
     });
   queueTriggersForEvent(ctx, 'becomesTargeted', subjects);
-  queueOtherTargetedTriggers(ctx, sourceControllerId, [...new Set(targets)], stackId);
+  queueOtherTargetedTriggers(
+    ctx,
+    sourceControllerId,
+    [...new Set(targets)],
+    stackId,
+    targetingKind,
+  );
 }
 
 function validatePlayFromZonePermission(
@@ -526,7 +535,7 @@ export function* chooseCountTargets(
       let remaining = total;
       for (const [index, targetId] of picked.entries()) {
         const left = picked.length - index;
-        if (left === 1) {
+        if (left === 1 && (divided.upTo !== true || remaining === 1)) {
           divisionAmounts[targetId] = remaining;
           break;
         }
@@ -1109,12 +1118,16 @@ function* proposeCast(
     obj.zone,
     payload.x,
   );
+  const spareDiscount =
+    selectedAlternative?.kind === 'nonMana'
+      ? spareAlternativeDiscount(ctx, player.id, obj.cardId, selectedAlternative)
+      : 0;
   const applyRed = (c: ParsedManaCost): ParsedManaCost => {
     let base = c;
     if (reduction.colored !== undefined) {
       base = subtractColored(base, reduction.colored);
     }
-    return subtractGeneric(base, reduction.generic);
+    return subtractGeneric(base, reduction.generic + spareDiscount);
   };
 
   let cost: ParsedManaCost;
@@ -1253,6 +1266,16 @@ function* proposeCast(
   const exiledFree =
     payload.fromExile === true && obj.playableFree === true && mayPlayExiled(ctx, obj, player.id);
   if (resolutionPermission !== undefined || plotCast || exiledFree) cost = emptyCost();
+  /** The cards exiled together with this one, when casting it counts for all of them. */
+  const exiledGroup =
+    payload.fromExile === true && resolutionPermission === undefined && !plotCast
+      ? obj.playableOneOfType
+      : undefined;
+  if (exiledGroup !== undefined && !exiledTypeAllows(ctx, obj, printedSpellDef.types))
+    throw new Error('a spell of that type was already cast from among those cards');
+  if (exiledFree && resolutionPermission === undefined && !plotCast) {
+    castingAdditionalCosts.push(...exiledLifeCost(obj, printedSpellDef.manaCost));
+  }
   if (airbendCast) cost = obj.airbentFree === true ? emptyCost() : AIRBEND_COST;
   // "Toughness X or less" (Finale of Eternity) is measured against the X announced here.
   abilityDef = bindSpellX(abilityDef, payload.x ?? 0);
@@ -1540,6 +1563,7 @@ function* proposeCast(
       ? { colorsOfManaSpentToCast: manaPayment.colorsOfManaSpent }
       : {}),
     ...(manaPayment.blackManaSpent > 0 ? { blackManaSpentToCast: manaPayment.blackManaSpent } : {}),
+    ...(manaPayment.redManaSpent > 0 ? { redManaSpentToCast: manaPayment.redManaSpent } : {}),
     ...(manaPayment.desertManaSpent > 0
       ? { desertManaSpentToCast: manaPayment.desertManaSpent }
       : {}),
@@ -1631,6 +1655,7 @@ function* proposeCast(
         ? { manaColorsSpent: manaPayment.manaColorsSpent }
         : {}),
       blackManaSpent: manaPayment.blackManaSpent,
+      redManaSpent: manaPayment.redManaSpent,
       desertManaSpent: manaPayment.desertManaSpent,
       ...costFacts,
     },
@@ -1659,6 +1684,8 @@ function* proposeCast(
   // A crime is committed as the spell becomes cast (CR 700.13, 601.2i): after its costs are
   // paid, so a crime payoff sacrificed to pay them does not see it.
   noteCrime(ctx, player.id, allTargets);
+  if (exiledGroup !== undefined)
+    ((ctx.state.castsByType ??= {})[exiledGroup] ??= []).push([...printedSpellDef.types]);
   // "Whenever you cast a Dragon spell" fires now, with the spell already on the stack below
   // it (CR 603.3b), so the trigger resolves first.
   queueCastTriggers(ctx, spellEntry);

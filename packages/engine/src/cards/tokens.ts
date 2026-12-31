@@ -1086,3 +1086,34 @@ export const MUTAVAULT_TOKEN: TokenSpec = {
     },
   ],
 };
+
+/** Smoke Spirits' Aid: the Aura deals the damage, to whoever controlled the creature. */
+export const SMOKE_BLESSING: TokenSpec = {
+  name: 'Smoke Blessing',
+  typeLine: 'Enchantment — Aura',
+  types: ['Enchantment'],
+  subtypes: ['Aura'],
+  colors: ['R'],
+  power: null,
+  toughness: null,
+  triggers: [
+    {
+      kind: 'triggered',
+      trigger: {
+        when: 'dies',
+        subject: { kind: 'permanent', selector: { kind: 'attachedToSource' } },
+      },
+      targets: [],
+      effects: [
+        {
+          op: 'dealDamage',
+          target: { controllerOf: 'triggerObject' },
+          amount: { kind: 'const', n: 1 },
+        },
+        { op: 'createToken', spec: TREASURE, count: { kind: 'const', n: 1 } },
+      ],
+      description:
+        'When enchanted creature dies, this Aura deals 1 damage to its controller and you create a Treasure token.',
+    },
+  ],
+};

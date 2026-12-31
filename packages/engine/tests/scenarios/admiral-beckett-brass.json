@@ -1,0 +1,71 @@
+{
+  "schemaVersion": 1,
+  "card": "Admiral Beckett Brass",
+  "supportCards": [
+    {
+      "name": "Scenario Pirate",
+      "typeLine": "Creature — Human Pirate",
+      "manaCost": "{1}",
+      "power": "2",
+      "toughness": "2"
+    },
+    {
+      "name": "Scenario Ogre",
+      "typeLine": "Creature — Ogre",
+      "manaCost": "{3}",
+      "power": "4",
+      "toughness": "4"
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "admiral-beckett-brass-plunders-an-ogre",
+      "title": "Admiral Beckett Brass: three Pirates connect",
+      "clauses": [2],
+      "instructions": [
+        "Attack P2 with Admiral Beckett Brass and two of Scenario Pirate. At your end step, target Scenario Ogre."
+      ],
+      "expectedOutcome": "P1 controls Scenario Ogre.",
+      "continue": {
+        "throughCombat": true,
+        "toPostcombatMain": true,
+        "toEndStep": true
+      },
+      "seats": {
+        "P1": {
+          "battlefield": ["Admiral Beckett Brass", "Scenario Pirate", "Scenario Pirate"]
+        },
+        "P2": {
+          "battlefield": ["Scenario Ogre"]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "Declare attackers",
+          "targets": ["P2", "P2", "P2"]
+        },
+        {
+          "player": "P2",
+          "choose": "Declare blockers",
+          "targets": ["__no_block__"]
+        }
+      ],
+      "expect": [
+        {
+          "zone": {
+            "player": "P1",
+            "zone": "battlefield",
+            "has": ["Scenario Ogre"]
+          }
+        },
+        {
+          "life": {
+            "player": "P2",
+            "equals": 31
+          }
+        }
+      ]
+    }
+  ]
+}

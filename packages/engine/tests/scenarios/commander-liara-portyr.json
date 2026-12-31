@@ -1,0 +1,70 @@
+{
+  "schemaVersion": 1,
+  "card": "Commander Liara Portyr",
+  "supportCards": [
+    {
+      "name": "Scenario Flash",
+      "typeLine": "Instant",
+      "manaCost": "{2}",
+      "oracleText": "You gain 2 life."
+    },
+    {
+      "name": "Scenario Bear",
+      "typeLine": "Creature — Bear",
+      "manaCost": "{1}",
+      "power": "2",
+      "toughness": "2"
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "commander-liara-portyr-two-players-attacked",
+      "title": "Commander Liara Portyr: X is 2",
+      "clauses": [1],
+      "instructions": ["Attack P2 and P3, then cast Scenario Flash from exile for {0}."],
+      "expectedOutcome": "P1 gains 2 life, and Island stays exiled.",
+      "continue": {
+        "throughCombat": true
+      },
+      "seats": {
+        "P1": {
+          "battlefield": ["Commander Liara Portyr", "Scenario Bear"],
+          "libraryTop": ["Scenario Flash", "Island"]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "Declare attackers",
+          "targets": ["P2", "P3"]
+        },
+        {
+          "player": "P1",
+          "choose": "/^Cast Scenario Flash/"
+        }
+      ],
+      "expect": [
+        {
+          "life": {
+            "player": "P1",
+            "equals": 42
+          }
+        },
+        {
+          "zone": {
+            "player": "P1",
+            "zone": "exile",
+            "has": ["Island"]
+          }
+        },
+        {
+          "zone": {
+            "player": "P1",
+            "zone": "graveyard",
+            "has": ["Scenario Flash"]
+          }
+        }
+      ]
+    }
+  ]
+}

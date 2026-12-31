@@ -454,7 +454,8 @@ export function grantExiledPlay(
       grantedTurn: ctx.state.turnNumber,
       onlyThen: true,
     };
-  if (terms.free === true) card.playableFree = true;
+  if (terms.free === true || terms.forLife === true) card.playableFree = true;
+  if (terms.forLife === true) card.playableForLife = true;
   if (terms.spend === 'anyColor') card.spendAsAnyColorUntilEot = true;
   if (terms.spend === 'anyType') card.spendAsAnyTypeWhileExiled = true;
   // Read only while the card is on the stack, which it reaches as this object's spell.
@@ -469,6 +470,8 @@ export function endPlayUntilEndStep(ctx: GameContext, player: PlayerId): void {
     delete card.playableUntilEotBy;
     delete card.castOnlyUntilEot;
     delete card.playableFree;
+    delete card.playableForLife;
+    delete card.playableOneOfType;
     delete card.spendAsAnyColorUntilEot;
     delete card.spendAsAnyTypeWhileExiled;
   }
@@ -559,7 +562,7 @@ export function* castOneFrom(
   source: EffectSource,
   player: EnginePlayerState,
   cards: readonly EngineCardObject[],
-  effect: Extract<Effect, { op: 'castOneFree' }>,
+  effect: Pick<Extract<Effect, { op: 'castOneFree' }>, 'filter' | 'exileInstead'>,
   below: number,
 ): GameGen<void> {
   const allowed =

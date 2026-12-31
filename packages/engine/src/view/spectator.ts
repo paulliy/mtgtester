@@ -671,6 +671,42 @@ export function formatSpectatorLine(event: GameEvent): SpectatorLogLine | null {
         ...base,
         text: `puts a time counter on ${str(p, 'name') ?? 'a suspended card'} (${num(p, 'counters') ?? 0} now)`,
       };
+    // CR 731.1: day and night are designations of the game, not of a player.
+    case 'dayNight':
+      return { ...base, text: `It becomes ${str(p, 'now') ?? 'day'}` };
+    case 'suspected':
+      return {
+        ...base,
+        text: `${str(p, 'target') ?? 'A creature'} is suspected: it has menace and can't block`,
+      };
+    case 'combatDamageShield':
+      return {
+        ...base,
+        text: `Combat damage that would be dealt to ${str(p, 'player') ?? 'the player'} is prevented this combat`,
+      };
+    case 'planarEvent':
+      return {
+        ...base,
+        text:
+          p['event'] === 'planeswalk'
+            ? 'Planeswalk: nothing happens, as this game has no planar deck'
+            : 'Chaos ensues: nothing happens, as this game has no planar deck',
+      };
+    case 'mustBeBlocked':
+      return {
+        ...base,
+        text: `${str(p, 'target') ?? 'A creature'} must be blocked this turn if able`,
+      };
+    case 'mustBlock':
+      return {
+        ...base,
+        text: `${str(p, 'target') ?? 'A creature'} must block ${str(p, 'attacker') ?? 'an attacker'} this combat if able`,
+      };
+    case 'blockChoice':
+      return {
+        ...base,
+        text: `chooses which creatures block this combat (${sourceName(p, 'source') ?? 'an effect'})`,
+      };
     case 'foretold':
       return { ...base, text: 'foretells a card' };
 

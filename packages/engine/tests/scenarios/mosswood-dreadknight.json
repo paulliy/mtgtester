@@ -1,0 +1,63 @@
+{
+  "schemaVersion": 1,
+  "card": "Mosswood Dreadknight // Dread Whispers",
+  "supportCards": [
+    {
+      "name": "Scenario Crush",
+      "typeLine": "Instant",
+      "manaCost": "{1}",
+      "oracleText": "Destroy target permanent."
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "mosswood-dreadknight-whispers-from-the-grave",
+      "title": "Mosswood Dreadknight // Dread Whispers: cast from the graveyard",
+      "clauses": [2],
+      "instructions": [
+        "Destroy Mosswood Dreadknight, then cast Dread Whispers from the graveyard."
+      ],
+      "expectedOutcome": "P1 draws Island and loses 1 life, and the card goes on an adventure in exile.",
+      "seats": {
+        "P1": {
+          "hand": ["Scenario Crush"],
+          "battlefield": ["Mosswood Dreadknight // Dread Whispers", "Swamp", "Swamp", "Swamp"],
+          "libraryTop": ["Island"]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/^Cast Scenario Crush/",
+          "targets": ["Mosswood Dreadknight // Dread Whispers"]
+        },
+        {
+          "player": "P1",
+          "choose": "/Dread Whispers/"
+        }
+      ],
+      "expect": [
+        {
+          "zone": {
+            "player": "P1",
+            "zone": "hand",
+            "has": ["Island"]
+          }
+        },
+        {
+          "life": {
+            "player": "P1",
+            "equals": 39
+          }
+        },
+        {
+          "zone": {
+            "player": "P1",
+            "zone": "exile",
+            "has": ["Mosswood Dreadknight // Dread Whispers"]
+          }
+        }
+      ]
+    }
+  ]
+}

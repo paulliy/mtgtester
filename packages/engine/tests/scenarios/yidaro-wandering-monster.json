@@ -1,0 +1,99 @@
+{
+  "schemaVersion": 1,
+  "card": "Yidaro, Wandering Monster",
+  "supportCards": [],
+  "scenarios": [
+    {
+      "id": "yidaro-wandering-monster-arrives-on-the-fourth-try",
+      "title": "Yidaro, Wandering Monster: four cyclings",
+      "clauses": [3],
+      "instructions": ["Cycle Yidaro four times."],
+      "expectedOutcome": "The fourth time, Yidaro enters the battlefield.",
+      "seats": {
+        "P1": {
+          "hand": [
+            "Yidaro, Wandering Monster",
+            "Yidaro, Wandering Monster",
+            "Yidaro, Wandering Monster",
+            "Yidaro, Wandering Monster"
+          ],
+          "battlefield": [
+            "Mountain",
+            "Mountain",
+            "Mountain",
+            "Mountain",
+            "Mountain",
+            "Mountain",
+            "Mountain",
+            "Mountain",
+            "Mountain",
+            "Mountain",
+            "Mountain",
+            "Mountain",
+            "Mountain",
+            "Mountain",
+            "Mountain"
+          ]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/Cycling/"
+        },
+        {
+          "player": "P1",
+          "choose": "Pass priority"
+        },
+        {
+          "player": "P1",
+          "choose": "Pass priority"
+        },
+        {
+          "player": "P1",
+          "choose": "/Cycling/"
+        },
+        {
+          "player": "P1",
+          "choose": "Pass priority"
+        },
+        {
+          "player": "P1",
+          "choose": "Pass priority"
+        },
+        {
+          "player": "P1",
+          "choose": "/Cycling/"
+        },
+        {
+          "player": "P1",
+          "choose": "Pass priority"
+        },
+        {
+          "player": "P1",
+          "choose": "Pass priority"
+        },
+        {
+          "player": "P1",
+          "choose": "/Cycling/"
+        }
+      ],
+      "expect": [
+        {
+          "zone": {
+            "player": "P1",
+            "zone": "battlefield",
+            "has": ["Yidaro, Wandering Monster"]
+          }
+        },
+        {
+          "zone": {
+            "player": "P1",
+            "zone": "graveyard",
+            "lacks": ["Yidaro, Wandering Monster"]
+          }
+        }
+      ]
+    }
+  ]
+}

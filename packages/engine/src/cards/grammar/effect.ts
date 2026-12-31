@@ -3738,7 +3738,12 @@ function parseEffectSentenceUntraced(
   // "You win the game" (CR 104.2b).
   if (s === 'you win the game' || s === 'win the game') return [{ op: 'winGame' }];
   // "Investigate" (CR 701.36a): create a Clue token.
-  if (s === 'investigate') return [{ op: 'createToken', spec: CLUE, count: constant(1) }];
+  if (s === 'investigate')
+    return [{ op: 'createToken', spec: CLUE, count: constant(1), investigates: true }];
+  if (s === 'planeswalk') return [{ op: 'planarEvent', event: 'planeswalk' }];
+  if (s === 'chaos ensues') return [{ op: 'planarEvent', event: 'chaos' }];
+  if (s === 'you put a +1/+1 counter on your ring-bearer')
+    return [{ op: 'putCounterOnRingBearer' }];
   // "Each opponent discards a card" / "each player discards two cards": each chooses (CR 701.9).
   {
     const m = s.match(/^each (opponent|player) discards (a card|(\w+) cards)$/);
@@ -8138,7 +8143,14 @@ export function parseEffectSentence(
   const lower = args[0].toLowerCase().replace(/’/g, "'");
   // "Its controller investigates" (Fateful Absence): that player creates a Clue (CR 701.16a).
   if (/^its controller investigates\.?$/.test(lower))
-    return parseEffectSentence('its controller creates a Clue token', args[1], args[2], args[3]);
+    return (
+      parseEffectSentence('its controller creates a Clue token', args[1], args[2], args[3])?.map(
+        (effect) =>
+          effect.op === 'createTokenForPlayer'
+            ? { ...effect, investigates: true as const }
+            : effect,
+      ) ?? null
+    );
   // "If excess damage was dealt to a permanent this way, create that many tapped Treasure
   // tokens" (Bottle-Cap Blast): with no excess, "that many" is zero tokens.
   const excess = lower.match(

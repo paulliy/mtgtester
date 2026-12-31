@@ -150,6 +150,7 @@ const PAYMENT_STATE_KINDS: ReadonlySet<string> = new Set([
   'snowManaSpent',
   'colorsOfManaSpent',
   'blackManaSpent',
+  'redManaSpent',
   'desertManaSpent',
 ]);
 

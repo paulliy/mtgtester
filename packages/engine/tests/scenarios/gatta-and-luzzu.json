@@ -1,0 +1,68 @@
+{
+  "schemaVersion": 1,
+  "card": "Gatta and Luzzu",
+  "supportCards": [
+    {
+      "name": "Scenario Bear",
+      "typeLine": "Creature — Bear",
+      "manaCost": "{1}",
+      "power": "2",
+      "toughness": "2"
+    },
+    {
+      "name": "Scenario Bolt",
+      "typeLine": "Sorcery",
+      "manaCost": "{1}",
+      "oracleText": "Scenario Bolt deals 3 damage to any target."
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "gatta-and-luzzu-turns-a-bolt-into-counters",
+      "title": "Gatta and Luzzu: 3 damage prevented",
+      "clauses": [2],
+      "instructions": ["Target Scenario Bear, then deal 3 damage to it with Scenario Bolt."],
+      "expectedOutcome": "The damage is prevented, and Scenario Bear gets three +1/+1 counters.",
+      "seats": {
+        "P1": {
+          "hand": ["Gatta and Luzzu", "Scenario Bolt"],
+          "battlefield": ["Mountain", "Mountain", "Plains", "Scenario Bear", "Mountain"]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/^Cast Gatta and Luzzu/"
+        },
+        {
+          "player": "P1",
+          "choose": "/^Targets for/",
+          "targets": ["Scenario Bear"]
+        },
+        {
+          "player": "P1",
+          "choose": "/^Cast Scenario Bolt/",
+          "targets": ["Scenario Bear"]
+        }
+      ],
+      "expect": [
+        {
+          "counters": {
+            "card": "Scenario Bear",
+            "counter": "+1/+1",
+            "equals": 3,
+            "player": "P1"
+          }
+        },
+        {
+          "stats": {
+            "card": "Scenario Bear",
+            "power": 5,
+            "toughness": 5,
+            "player": "P1"
+          }
+        }
+      ]
+    }
+  ]
+}

@@ -496,6 +496,8 @@ export function evaluateValueIn(ctx: GameContext, value: Value, scope: ValueScop
       return scopeFact(scope, 'colorsOfManaSpent');
     case 'blackManaSpent':
       return scopeFact(scope, 'blackManaSpent');
+    case 'redManaSpent':
+      return scopeFact(scope, 'redManaSpent');
     case 'desertManaSpent':
       return scopeFact(scope, 'desertManaSpent');
     case 'energyPaid':
@@ -560,6 +562,8 @@ export function evaluateValueIn(ctx: GameContext, value: Value, scope: ValueScop
       const facts = sourceObjectFacts(ctx, scope);
       return facts === undefined ? 0 : counterCount(facts.counters, value.counter);
     }
+    case 'damageTakenBySource':
+      return sourceObjectFacts(ctx, scope)?.damageTaken ?? 0;
     case 'allCountersOnSelf': {
       const facts = sourceObjectFacts(ctx, scope);
       return facts

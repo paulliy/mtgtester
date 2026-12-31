@@ -599,6 +599,7 @@ function abilityScopeFields(
     fields.add('snowManaSpent');
     fields.add('colorsOfManaSpent');
     fields.add('blackManaSpent');
+    fields.add('redManaSpent');
     fields.add('desertManaSpent');
   }
   return fields;

@@ -199,10 +199,23 @@ function isPiledLand(permanent: { boardGroup?: string }): boolean {
 const humanLands = computed(() =>
   human.value === null ? [] : permanentsFor(human.value.seat).filter(isPiledLand),
 );
+/** The abilities each permanent of yours can activate now, by its id. */
+const offersBySource = computed(() => {
+  const bySource = new Map<string, string>();
+  for (const action of request.value?.legalActions ?? []) {
+    if (action.type !== 'activateAbility' || action.interaction?.kind !== 'source') continue;
+    const id = action.interaction.sourceId;
+    bySource.set(id, `${bySource.get(id) ?? ''}${action.description}|`);
+  }
+  return bySource;
+});
 const humanBoardGroups = computed(() =>
   human.value === null
     ? []
-    : groupPermanents(permanentsFor(human.value.seat).filter((p) => !isPiledLand(p))),
+    : groupPermanents(
+        permanentsFor(human.value.seat).filter((p) => !isPiledLand(p)),
+        (permanent) => offersBySource.value.get(permanent.id) ?? '',
+      ),
 );
 const humanLandGroups = computed(() => groupPermanents(humanLands.value));
 const untappedLandCount = computed(() => humanLands.value.filter((land) => !land.tapped).length);

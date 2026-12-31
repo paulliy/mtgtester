@@ -1,0 +1,65 @@
+{
+  "schemaVersion": 1,
+  "card": "Spirit of Resilience",
+  "supportCards": [
+    {
+      "name": "Scenario Ogre",
+      "typeLine": "Creature — Ogre",
+      "manaCost": "{3}",
+      "power": "4",
+      "toughness": "4"
+    },
+    {
+      "name": "Scenario Regrowth",
+      "typeLine": "Sorcery",
+      "manaCost": "{1}",
+      "oracleText": "Return target creature card from your graveyard to your hand."
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "spirit-of-resilience-becomes-the-ogre",
+      "title": "Spirit of Resilience: a creature card leaves",
+      "clauses": [1],
+      "instructions": [
+        "Return Scenario Ogre to your hand, then have Spirit of Resilience become a copy of it."
+      ],
+      "expectedOutcome": "It is a 4/4 Scenario Ogre with a +1/+1 counter, so a 5/5.",
+      "seats": {
+        "P1": {
+          "hand": ["Scenario Regrowth"],
+          "graveyard": ["Scenario Ogre"],
+          "battlefield": ["Spirit of Resilience", "Mountain"]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/^Cast Scenario Regrowth/",
+          "targets": ["Scenario Ogre"]
+        },
+        {
+          "player": "P1",
+          "choose": "/Scenario Ogre/"
+        }
+      ],
+      "expect": [
+        {
+          "stats": {
+            "card": "Scenario Ogre",
+            "power": 5,
+            "toughness": 5,
+            "player": "P1"
+          }
+        },
+        {
+          "zone": {
+            "player": "P1",
+            "zone": "hand",
+            "has": ["Scenario Ogre"]
+          }
+        }
+      ]
+    }
+  ]
+}

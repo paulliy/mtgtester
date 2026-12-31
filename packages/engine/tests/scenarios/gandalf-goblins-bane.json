@@ -1,0 +1,60 @@
+{
+  "schemaVersion": 1,
+  "card": "Gandalf, Goblins' Bane // Flameshape",
+  "supportCards": [],
+  "scenarios": [
+    {
+      "id": "gandalf-goblins-bane-shapes-the-flame",
+      "title": "Gandalf, Goblins' Bane // Flameshape: a Wizard to play with",
+      "clauses": [2],
+      "instructions": ["Cast Flameshape, then Gandalf from exile. Play Island from exile."],
+      "expectedOutcome": "P1 controls Gandalf and Island, and Swamp stays exiled.",
+      "seats": {
+        "P1": {
+          "hand": ["Gandalf, Goblins' Bane // Flameshape"],
+          "battlefield": [
+            "Mountain",
+            "Mountain",
+            "Mountain",
+            "Mountain",
+            "Mountain",
+            "Mountain",
+            "Mountain",
+            "Mountain"
+          ],
+          "libraryTop": ["Island", "Swamp"]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/^Cast Flameshape/"
+        },
+        {
+          "player": "P1",
+          "choose": "/^Cast Gandalf/"
+        },
+        {
+          "player": "P1",
+          "choose": "/^Play Island/"
+        }
+      ],
+      "expect": [
+        {
+          "zone": {
+            "player": "P1",
+            "zone": "battlefield",
+            "has": ["Gandalf, Goblins' Bane // Flameshape", "Island"]
+          }
+        },
+        {
+          "zone": {
+            "player": "P1",
+            "zone": "exile",
+            "has": ["Swamp"]
+          }
+        }
+      ]
+    }
+  ]
+}

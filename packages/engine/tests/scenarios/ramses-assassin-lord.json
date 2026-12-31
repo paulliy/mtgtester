@@ -1,0 +1,50 @@
+{
+  "schemaVersion": 1,
+  "card": "Ramses, Assassin Lord",
+  "supportCards": [
+    {
+      "name": "Scenario Blade",
+      "typeLine": "Creature — Human Assassin",
+      "manaCost": "{1}",
+      "power": "2",
+      "toughness": "2"
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "ramses-assassin-lord-the-contract-is-fulfilled",
+      "title": "Ramses, Assassin Lord: an attacked player loses",
+      "clauses": [3],
+      "instructions": ["Attack P2, who has 1 life, with Scenario Blade."],
+      "expectedOutcome": "P2 loses the game, so P1 wins it.",
+      "end": "gameOver",
+      "continue": {
+        "throughCombat": true
+      },
+      "seats": {
+        "P1": {
+          "battlefield": ["Ramses, Assassin Lord", "Scenario Blade"]
+        },
+        "P2": {
+          "life": 1
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "Declare attackers",
+          "targets": ["__no_attack__", "P2"]
+        }
+      ],
+      "expect": [
+        {
+          "event": {
+            "type": "winGame",
+            "payload": "/\"player\":\"P1\"/",
+            "count": 1
+          }
+        }
+      ]
+    }
+  ]
+}

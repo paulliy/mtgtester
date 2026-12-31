@@ -1,0 +1,70 @@
+{
+  "schemaVersion": 1,
+  "card": "Gwenom, Remorseless",
+  "supportCards": [
+    {
+      "name": "Scenario Ogre",
+      "typeLine": "Creature — Ogre",
+      "manaCost": "{3}",
+      "power": "4",
+      "toughness": "4"
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "gwenom-remorseless-feeds-from-the-library",
+      "title": "Gwenom, Remorseless: a spell for life",
+      "clauses": [2],
+      "instructions": [
+        "Attack P2, then play Island and cast Scenario Ogre from the top of your library."
+      ],
+      "expectedOutcome": "P1 gains 4 life in combat and pays 3 life.",
+      "continue": {
+        "throughCombat": true,
+        "toPostcombatMain": true
+      },
+      "seats": {
+        "P1": {
+          "libraryTop": ["Island", "Scenario Ogre"],
+          "battlefield": ["Gwenom, Remorseless"]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "Declare attackers",
+          "targets": ["P2"]
+        },
+        {
+          "player": "P1",
+          "choose": "/^Play Island/"
+        },
+        {
+          "player": "P1",
+          "choose": "/^Cast Scenario Ogre/"
+        }
+      ],
+      "expect": [
+        {
+          "zone": {
+            "player": "P1",
+            "zone": "battlefield",
+            "has": ["Island", "Scenario Ogre"]
+          }
+        },
+        {
+          "life": {
+            "player": "P1",
+            "equals": 41
+          }
+        },
+        {
+          "life": {
+            "player": "P2",
+            "equals": 36
+          }
+        }
+      ]
+    }
+  ]
+}

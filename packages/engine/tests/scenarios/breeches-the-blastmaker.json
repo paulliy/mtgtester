@@ -1,0 +1,94 @@
+{
+  "schemaVersion": 1,
+  "card": "Breeches, the Blastmaker",
+  "supportCards": [
+    {
+      "name": "Scenario Salve",
+      "typeLine": "Sorcery",
+      "manaCost": "{1}",
+      "oracleText": "You gain 3 life."
+    },
+    {
+      "name": "Scenario Jolt",
+      "typeLine": "Sorcery",
+      "manaCost": "{2}{R}",
+      "oracleText": "Scenario Jolt deals 1 damage to any target."
+    },
+    {
+      "name": "Scenario Gem",
+      "typeLine": "Artifact",
+      "manaCost": "{1}",
+      "oracleText": "{T}: Add {C}."
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "breeches-the-blastmaker-flips-for-the-second-spell",
+      "title": "Breeches, the Blastmaker: a coin flip",
+      "clauses": [2],
+      "instructions": [
+        "Cast Scenario Salve, then Scenario Jolt at P2. Sacrifice Scenario Gem and win the flip. Aim the copy at P3."
+      ],
+      "expectedOutcome": "P2 and P3 are each dealt 1 damage.",
+      "seats": {
+        "P1": {
+          "hand": ["Scenario Salve", "Scenario Jolt"],
+          "battlefield": [
+            "Breeches, the Blastmaker",
+            "Scenario Gem",
+            "Mountain",
+            "Mountain",
+            "Mountain",
+            "Mountain"
+          ]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/^Cast Scenario Salve/"
+        },
+        {
+          "player": "P1",
+          "choose": "/^Cast Scenario Jolt/",
+          "targets": ["P2"]
+        },
+        {
+          "player": "P1",
+          "choose": "/Scenario Gem/"
+        },
+        {
+          "player": "P1",
+          "choose": "Target P3"
+        }
+      ],
+      "expect": [
+        {
+          "zone": {
+            "player": "P1",
+            "zone": "graveyard",
+            "has": ["Scenario Gem"]
+          }
+        },
+        {
+          "life": {
+            "player": "P2",
+            "equals": 39
+          }
+        },
+        {
+          "life": {
+            "player": "P3",
+            "equals": 39
+          }
+        },
+        {
+          "life": {
+            "player": "P1",
+            "equals": 43
+          }
+        }
+      ]
+    }
+  ]
+}

@@ -339,6 +339,17 @@ export function targetIsLegal(
     );
   }
   if (kind === 'cardInGraveyard') {
+    // "… or exiled card with flashback you own" (Sorceress's Schemes).
+    const exiled =
+      spec.orExiledWithFlashback === true
+        ? ctx.state.exile.find((entry) => entry.id === candidate)
+        : undefined;
+    if (exiled !== undefined)
+      return (
+        exiled.ownerId === controllerId &&
+        !isExiledFaceDown(exiled) &&
+        /(?:^|\n)flashback\b/i.test(exiled.oracleText)
+      );
     // "Cards in graveyards can't be the targets of spells or abilities" (Ground Seal).
     if (
       gatherRuleStatics(ctx).some((entry) => entry.static.kind === 'graveyardCardsCantBeTargeted')
@@ -381,6 +392,7 @@ export function targetIsLegal(
             return assertNever(ownerScope, 'graveyard owner');
         }
       }
+      if (player.poisonCounters < (spec.ownerPoisonAtLeast ?? 0)) return false;
       const card = player.graveyard.find((card) => card.id === candidate);
       return (
         card !== undefined &&
@@ -536,6 +548,15 @@ export function targetIsLegal(
     !matchesController(permanent.controllerId)
   )
     return false;
+  if (spec.controllerDamagedBy !== undefined) {
+    const { by, atLeast } = spec.controllerDamagedBy;
+    const dealers = (ctx.state.turnHistory?.combatDamagers ?? []).filter(
+      ({ playerId, dealer }) =>
+        playerId === permanent.controllerId &&
+        selectMatches(dealer, by, { cardId: context.sourceCardId ?? '', controllerId }),
+    );
+    if (new Set(dealers.map(({ objectId }) => objectId)).size < atLeast) return false;
+  }
   // "Untapped" / "tapped" (CR 608.2b: re-checked on resolution through the same predicate).
   if (spec.tapState !== undefined && (spec.tapState === 'tapped') !== permanent.tapped)
     return false;
@@ -597,9 +618,12 @@ export function targetCandidates(
 ): ObjectId[] {
   // Reads only: one layer digest serves every candidate's checks (`withReadScope`).
   return withReadScope(ctx, () =>
-    targetDomainCandidates(ctx, typeof spec === 'string' ? spec : spec.kind).filter((candidate) =>
-      targetIsLegal(ctx, spec, candidate, context),
-    ),
+    [
+      ...targetDomainCandidates(ctx, typeof spec === 'string' ? spec : spec.kind),
+      ...(typeof spec !== 'string' && spec.orExiledWithFlashback === true
+        ? ctx.state.exile.map((card) => card.id)
+        : []),
+    ].filter((candidate) => targetIsLegal(ctx, spec, candidate, context)),
   );
 }
 
@@ -717,6 +741,14 @@ export function withinGroupLimits(
     return candidates.filter((id) => shareACreatureType(ctx, [...picked, id]));
   if (spec.differentControllers === true)
     return candidates.filter((id) => haveDifferentControllers(ctx, [...picked, id]));
+  if (spec.differentOwners === true || spec.sameOwner === true) {
+    const ownerOf = (id: ObjectId): PlayerId | undefined =>
+      ctx.state.players.find((player) => player.graveyard.some((card) => card.id === id))?.id;
+    const taken = new Set(picked.map(ownerOf));
+    if (spec.sameOwner === true)
+      return candidates.filter((id) => taken.size === 0 || taken.has(ownerOf(id)));
+    return candidates.filter((id) => !taken.has(ownerOf(id)));
+  }
   if (spec.differentNames === true)
     return candidates.filter((id) => haveDifferentNames(ctx, [...picked, id]));
   if (spec.differentManaValues === true) {

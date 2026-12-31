@@ -1,0 +1,70 @@
+{
+  "schemaVersion": 1,
+  "card": "Geth's Summons",
+  "supportCards": [
+    {
+      "name": "Scenario Ogre",
+      "typeLine": "Creature — Ogre",
+      "manaCost": "{3}",
+      "power": "4",
+      "toughness": "4"
+    },
+    {
+      "name": "Scenario Bear",
+      "typeLine": "Creature — Bear",
+      "manaCost": "{1}",
+      "power": "2",
+      "toughness": "2"
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "geths-summons-corrupted-summons",
+      "title": "Geth's Summons: one poisoned opponent",
+      "clauses": [1, 2],
+      "instructions": [
+        "Target Scenario Bear in your graveyard and Scenario Ogre in P2's. P3 isn't poisoned."
+      ],
+      "expectedOutcome": "P1 controls both creatures.",
+      "seats": {
+        "P1": {
+          "graveyard": ["Scenario Bear"],
+          "hand": ["Geth's Summons"],
+          "battlefield": ["Mountain", "Mountain", "Swamp", "Swamp"]
+        },
+        "P2": {
+          "graveyard": ["Scenario Ogre"]
+        },
+        "P3": {
+          "graveyard": ["Scenario Ogre"]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/^Cast Geth's Summons/"
+        },
+        {
+          "player": "P1",
+          "choose": "/^Target.*Scenario Bear/"
+        }
+      ],
+      "expect": [
+        {
+          "zone": {
+            "player": "P1",
+            "zone": "battlefield",
+            "has": ["Scenario Bear"]
+          }
+        },
+        {
+          "zone": {
+            "player": "P3",
+            "zone": "graveyard",
+            "has": ["Scenario Ogre"]
+          }
+        }
+      ]
+    }
+  ]
+}

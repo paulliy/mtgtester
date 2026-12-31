@@ -1,0 +1,81 @@
+{
+  "schemaVersion": 1,
+  "card": "Aggressive Biomancy",
+  "supportCards": [
+    {
+      "name": "Scenario Ogre",
+      "typeLine": "Creature — Ogre",
+      "manaCost": "{3}",
+      "power": "4",
+      "toughness": "4"
+    },
+    {
+      "name": "Scenario Bear",
+      "typeLine": "Creature — Bear",
+      "manaCost": "{1}",
+      "power": "2",
+      "toughness": "2"
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "aggressive-biomancy-two-angry-ogres",
+      "title": "Aggressive Biomancy: X is 2",
+      "clauses": [1],
+      "instructions": ["Copy Scenario Ogre twice. One token fights P2's Scenario Bear."],
+      "expectedOutcome": "Scenario Bear dies, and P1 controls three of Scenario Ogre.",
+      "seats": {
+        "P1": {
+          "battlefield": [
+            "Mountain",
+            "Mountain",
+            "Mountain",
+            "Mountain",
+            "Forest",
+            "Island",
+            "Scenario Ogre"
+          ],
+          "hand": ["Aggressive Biomancy"]
+        },
+        "P2": {
+          "battlefield": ["Scenario Bear"]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/^Cast Aggressive Biomancy.*X=2/",
+          "targets": ["Scenario Ogre"]
+        },
+        {
+          "player": "P1",
+          "choose": "/fights up to one/"
+        },
+        {
+          "player": "P1",
+          "choose": "/^Target.*Scenario Bear/"
+        },
+        {
+          "player": "P1",
+          "choose": "Choose no more targets"
+        }
+      ],
+      "expect": [
+        {
+          "zone": {
+            "player": "P1",
+            "zone": "battlefield",
+            "has": ["Scenario Ogre", "Scenario Ogre", "Scenario Ogre"]
+          }
+        },
+        {
+          "zone": {
+            "player": "P2",
+            "zone": "graveyard",
+            "has": ["Scenario Bear"]
+          }
+        }
+      ]
+    }
+  ]
+}

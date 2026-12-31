@@ -1,0 +1,51 @@
+{
+  "schemaVersion": 1,
+  "card": "Into the Night",
+  "supportCards": [],
+  "scenarios": [
+    {
+      "id": "into-the-night-one-more-than-discarded",
+      "title": "Into the Night: two cards discarded",
+      "clauses": [1],
+      "instructions": ["Discard Island and Swamp."],
+      "expectedOutcome": "P1 draws three cards.",
+      "seats": {
+        "P1": {
+          "hand": ["Into the Night", "Island", "Swamp"],
+          "libraryTop": ["Plains", "Forest", "Plains"],
+          "battlefield": ["Mountain", "Mountain", "Mountain", "Mountain"]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/^Cast Into the Night/"
+        },
+        {
+          "player": "P1",
+          "choose": "/Island/"
+        },
+        {
+          "player": "P1",
+          "choose": "/Swamp/"
+        }
+      ],
+      "expect": [
+        {
+          "zone": {
+            "player": "P1",
+            "zone": "hand",
+            "has": ["Plains", "Plains", "Forest"]
+          }
+        },
+        {
+          "zone": {
+            "player": "P1",
+            "zone": "graveyard",
+            "has": ["Island", "Swamp"]
+          }
+        }
+      ]
+    }
+  ]
+}

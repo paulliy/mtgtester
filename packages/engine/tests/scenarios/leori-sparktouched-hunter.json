@@ -1,0 +1,56 @@
+{
+  "schemaVersion": 1,
+  "card": "Leori, Sparktouched Hunter",
+  "supportCards": [],
+  "scenarios": [
+    {
+      "id": "leori-sparktouched-hunter-six-soldiers",
+      "title": "Leori, Sparktouched Hunter: a chosen planeswalker type",
+      "clauses": [2],
+      "instructions": [
+        "Attack P2 and choose Elspeth. After combat, activate the first ability of Elspeth, Sun's Champion."
+      ],
+      "expectedOutcome": "The ability and its copy create three Soldiers each.",
+      "continue": {
+        "throughCombat": true,
+        "toPostcombatMain": true
+      },
+      "seats": {
+        "P1": {
+          "battlefield": ["Leori, Sparktouched Hunter", "Elspeth, Sun's Champion"],
+          "libraryTop": ["Teyo, Geometric Tactician", "Swamp"]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "Declare attackers",
+          "targets": ["P2"]
+        },
+        {
+          "player": "P1",
+          "choose": "Choose Elspeth"
+        },
+        {
+          "player": "P1",
+          "choose": "/Elspeth.*Soldier/"
+        }
+      ],
+      "expect": [
+        {
+          "zone": {
+            "player": "P1",
+            "zone": "battlefield",
+            "has": ["Soldier", "Soldier", "Soldier", "Soldier", "Soldier", "Soldier"]
+          }
+        },
+        {
+          "life": {
+            "player": "P2",
+            "equals": 37
+          }
+        }
+      ]
+    }
+  ]
+}

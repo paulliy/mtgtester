@@ -1,0 +1,63 @@
+{
+  "schemaVersion": 1,
+  "card": "Inside Information",
+  "supportCards": [
+    {
+      "name": "Scenario Ogre",
+      "typeLine": "Creature — Ogre",
+      "manaCost": "{3}",
+      "power": "4",
+      "toughness": "4"
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "inside-information-pays-in-life",
+      "title": "Inside Information: a stolen spell",
+      "clauses": [1],
+      "instructions": [
+        "Exile two cards from P2's library. Play Island and cast Scenario Ogre for life."
+      ],
+      "expectedOutcome": "P1 pays 3 life and controls both.",
+      "seats": {
+        "P1": {
+          "hand": ["Inside Information"],
+          "battlefield": ["Mountain", "Mountain", "Swamp", "Swamp"]
+        },
+        "P2": {
+          "libraryTop": ["Island", "Scenario Ogre"]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/^Cast Inside Information.*X=2/",
+          "targets": ["P2"]
+        },
+        {
+          "player": "P1",
+          "choose": "/^Play Island/"
+        },
+        {
+          "player": "P1",
+          "choose": "/^Cast Scenario Ogre/"
+        }
+      ],
+      "expect": [
+        {
+          "zone": {
+            "player": "P1",
+            "zone": "battlefield",
+            "has": ["Island", "Scenario Ogre"]
+          }
+        },
+        {
+          "life": {
+            "player": "P1",
+            "equals": 37
+          }
+        }
+      ]
+    }
+  ]
+}

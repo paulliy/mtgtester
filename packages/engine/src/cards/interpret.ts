@@ -301,6 +301,7 @@ const ABILITY_WORDS = [
   'undergrowth',
   'valiant',
   'will of the council',
+  'will of the planeswalkers',
   "council's dilemma",
   'command protocols',
   'guardian protocols',
@@ -6747,9 +6748,11 @@ function interpretOracleCard(card: OracleCard): CardDefinition {
   const frontName =
     card.layout === 'transform' ? (card.name.split(' // ')[0] ?? card.name) : card.name;
   // A modal double-faced card's front face names itself by its face name ("Kazuul's Fury deals
-  // …"), though the card keeps its full name.
+  // …"), though the card keeps its full name; so does a creature with an Adventure.
   const selfName =
-    card.layout === 'modal_dfc' ? (card.name.split(' // ')[0] ?? card.name) : frontName;
+    card.layout === 'modal_dfc' || card.layout === 'adventure'
+      ? (card.name.split(' // ')[0] ?? card.name)
+      : frontName;
   // Merged fragments with their printed wording, so an unread line is reported as printed.
   const printedFragments: [merged: string, printed: string][] = [];
   // "X can't be 0." (Mind Grind) limits what may be announced, so it is no instruction.
@@ -7757,11 +7760,7 @@ function interpretOracleCard(card: OracleCard): CardDefinition {
       const m = lower.match(/^miracle ((?:\{[^}]+\})+)(?:\s*\(.*\))?\.?$/);
       if (m !== null && miracle === undefined && !card.types.includes('Land')) {
         const cost = parseManaCost((m[1] as string).toUpperCase() as never);
-        if (
-          cost.cost !== null &&
-          cost.unsupportedSymbols.length === 0 &&
-          cost.cost.x === undefined
-        ) {
+        if (cost.cost !== null && cost.unsupportedSymbols.length === 0) {
           miracle = cost.cost;
           continue;
         }

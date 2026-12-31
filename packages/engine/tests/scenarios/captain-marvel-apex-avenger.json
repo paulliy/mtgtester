@@ -1,0 +1,63 @@
+{
+  "schemaVersion": 1,
+  "card": "Captain Marvel, Apex Avenger",
+  "supportCards": [
+    {
+      "name": "Scenario Bear",
+      "typeLine": "Creature — Bear",
+      "manaCost": "{1}",
+      "power": "2",
+      "toughness": "2"
+    },
+    {
+      "name": "Scenario Boost",
+      "typeLine": "Sorcery",
+      "manaCost": "{1}",
+      "oracleText": "Put two +1/+1 counters on target creature."
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "captain-marvel-apex-avenger-shares-the-counters",
+      "title": "Captain Marvel, Apex Avenger: counters on another creature",
+      "clauses": [2],
+      "instructions": ["Put two +1/+1 counters on Scenario Bear, and the same on Captain Marvel."],
+      "expectedOutcome": "Captain Marvel has two +1/+1 counters.",
+      "seats": {
+        "P1": {
+          "hand": ["Scenario Boost"],
+          "battlefield": ["Captain Marvel, Apex Avenger", "Scenario Bear", "Mountain"]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/^Cast Scenario Boost/",
+          "targets": ["Scenario Bear"]
+        },
+        {
+          "player": "P1",
+          "choose": "/^(Yes|Use|Pay|Copy|Exile|Put|Add|Do|Return|Sacrifice|Look)/"
+        }
+      ],
+      "expect": [
+        {
+          "counters": {
+            "card": "Captain Marvel, Apex Avenger",
+            "counter": "+1/+1",
+            "equals": 2,
+            "player": "P1"
+          }
+        },
+        {
+          "counters": {
+            "card": "Scenario Bear",
+            "counter": "+1/+1",
+            "equals": 2,
+            "player": "P1"
+          }
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,74 @@
+{
+  "schemaVersion": 1,
+  "card": "Odric, Master Tactician",
+  "supportCards": [
+    {
+      "name": "Scenario Bear",
+      "typeLine": "Creature — Bear",
+      "manaCost": "{1}",
+      "power": "2",
+      "toughness": "2"
+    },
+    {
+      "name": "Scenario Ogre",
+      "typeLine": "Creature — Ogre",
+      "manaCost": "{3}",
+      "power": "4",
+      "toughness": "4"
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "odric-master-tactician-commands-the-blocks",
+      "title": "Odric, Master Tactician: four attackers",
+      "clauses": [2],
+      "instructions": [
+        "Attack P2 with Odric and three of Scenario Bear. Choose that Scenario Ogre doesn't block."
+      ],
+      "expectedOutcome": "P2 loses 9 life.",
+      "continue": {
+        "throughCombat": true
+      },
+      "seats": {
+        "P1": {
+          "battlefield": [
+            "Odric, Master Tactician",
+            "Scenario Bear",
+            "Scenario Bear",
+            "Scenario Bear"
+          ]
+        },
+        "P2": {
+          "battlefield": ["Scenario Ogre"]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "Declare attackers",
+          "targets": ["P2", "P2", "P2", "P2"]
+        },
+        {
+          "player": "P1",
+          "choose": "Declare blockers",
+          "targets": ["__no_block__"]
+        }
+      ],
+      "expect": [
+        {
+          "life": {
+            "player": "P2",
+            "equals": 31
+          }
+        },
+        {
+          "zone": {
+            "player": "P2",
+            "zone": "battlefield",
+            "has": ["Scenario Ogre"]
+          }
+        }
+      ]
+    }
+  ]
+}

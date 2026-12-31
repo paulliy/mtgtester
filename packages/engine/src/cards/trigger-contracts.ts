@@ -21,6 +21,7 @@ const TARGETED_BY_VALUES: ReadonlySet<string> = new Set([
   'anySpellOrAbility',
   'yourSpellOrAbility',
   'yourSpell',
+  'yourAbility',
   'opponentSpell',
 ]);
 
@@ -50,6 +51,7 @@ export function triggerEventFamily(
     case 'dealsDamageToPlayer':
     case 'dealsDamage':
     case 'dealsCombatDamage':
+    case 'entersAttacking':
     case 'becomesTapped':
     case 'becomesUntapped':
     case 'becomesCrewed':
@@ -91,6 +93,8 @@ export function triggerEventFamily(
     case 'scries':
     case 'searchesLibrary':
     case 'votingFinished':
+    case 'investigates':
+    case 'losesGame':
     case 'putOntoStackWithOneTarget':
     case 'countersSpell':
     case 'proliferates':
@@ -155,6 +159,8 @@ export function triggerProvidesEventPlayer(when: TriggerHead['when']): boolean {
     case 'scries':
     case 'searchesLibrary':
     case 'votingFinished':
+    case 'investigates':
+    case 'losesGame':
     case 'putOntoStackWithOneTarget':
     case 'countersSpell':
     case 'proliferates':
@@ -195,6 +201,7 @@ export function triggerProvidesEventPlayer(when: TriggerHead['when']): boolean {
     case 'dealsCombatDamageToCreature':
     case 'dealsDamageToCreature':
     case 'finalChapterResolved':
+    case 'entersAttacking':
     case 'becomesTapped':
     case 'becomesUntapped':
     case 'becomesCrewed':
@@ -260,6 +267,7 @@ export function validateTriggerHead(value: unknown, path: string, issues: Author
           'perCounter',
           'targetedBy',
           'orYouTargeted',
+          'orAnyPlayerTargeted',
           'orYourSpellTargeted',
           'entersFrom',
           'entersWithoutManaSpentToCast',
@@ -293,6 +301,8 @@ export function validateTriggerHead(value: unknown, path: string, issues: Author
           'noncombat',
           'combat',
           'damagedBySourceThisTurn',
+          'damagedBy',
+          'countPlayers',
           'cardFrom',
           'oncePerTurn',
         ]
@@ -303,6 +313,7 @@ export function validateTriggerHead(value: unknown, path: string, issues: Author
             'targetFilter',
             'onlyTarget',
             'ordinal',
+            'firstOfKinds',
             'castFrom',
             'cardOnly',
             'orCopies',
@@ -322,15 +333,18 @@ export function validateTriggerHead(value: unknown, path: string, issues: Author
                   : []),
                 ...(head['when'] === 'activatesAbility' ? ['lifePaid', 'sourceFilter'] : []),
                 ...(head['when'] === 'sourceDealsDamage'
-                  ? ['eachHit', 'exactly', 'other', 'color']
+                  ? ['eachHit', 'exactly', 'other', 'color', 'spellTargetsOnlyIt']
                   : []),
-                ...(head['when'] === 'losesLife' || head['when'] === 'gainsLife'
+                ...(head['when'] === 'losesLife' ||
+                head['when'] === 'gainsLife' ||
+                head['when'] === 'investigates'
                   ? ['firstTimeEachTurn']
                   : []),
                 ...(head['when'] === 'drawsCard' ? ['ordinalThisTurn'] : []),
                 ...(head['when'] === 'playsLand' ? ['filter', 'playedFrom'] : []),
                 ...(head['when'] === 'expends' ? ['threshold'] : []),
                 ...(head['when'] === 'rollsDice' ? ['natural'] : []),
+                ...(head['when'] === 'losesGame' ? ['attackedBy'] : []),
                 ...(head['when'] === 'commitsCrime' ? ['oncePerTurn'] : []),
                 ...(head['when'] === 'endStep' ? ['aboutEnchantedPlayer'] : []),
               ]),
@@ -566,7 +580,7 @@ export function validateTriggerHead(value: unknown, path: string, issues: Author
         path: `${path}.forMana`,
         message: 'tapped for mana requires a becomesTapped event',
       });
-    for (const field of ['orYouTargeted', 'orYourSpellTargeted'])
+    for (const field of ['orYouTargeted', 'orAnyPlayerTargeted', 'orYourSpellTargeted'])
       if (head[field] !== undefined && head['when'] !== 'becomesTargeted')
         issues.push({
           path: `${path}.${field}`,
@@ -580,6 +594,7 @@ export function validateTriggerHead(value: unknown, path: string, issues: Author
       ['firstCrewThisTurn', true, 'becomesCrewed'],
       ['toEnchantedPlayer', true, 'dealsCombatDamageToPlayer'],
       ['damagedBySourceThisTurn', true, 'dies'],
+      ['countPlayers', true, 'dealsCombatDamageToPlayer'],
       ['cardFrom', 'library', 'putIntoGraveyardFromAnywhere'],
     ] as const)
       if (
@@ -621,6 +636,15 @@ export function validateTriggerHead(value: unknown, path: string, issues: Author
     for (const key of ['filter', 'targetFilter'])
       if (head[key] !== undefined)
         validateExpression('selector', head[key], `${path}.${key}`, issues);
+    if (head['firstOfKinds'] !== undefined) {
+      const kinds = head['firstOfKinds'];
+      if (!Array.isArray(kinds) || kinds.length === 0)
+        issues.push({ path: `${path}.firstOfKinds`, message: 'needs at least one kind of spell' });
+      else
+        kinds.forEach((kind, i) =>
+          validateExpression('selector', kind, `${path}.firstOfKinds.${i}`, issues),
+        );
+    }
     if (
       head['ordinal'] !== undefined &&
       (!Number.isSafeInteger(head['ordinal']) || (head['ordinal'] as number) < 1)
@@ -715,7 +739,8 @@ export function validateTriggerHead(value: unknown, path: string, issues: Author
       head['when'] === 'losesLife' ||
       head['when'] === 'playerDealtDamage' ||
       head['when'] === 'playsLand' ||
-      head['when'] === 'searchesLibrary'
+      head['when'] === 'searchesLibrary' ||
+      head['when'] === 'losesGame'
         ? ['you', 'each', 'opponent']
         : head['when'] === 'foretells' ||
             head['when'] === 'paysLife' ||

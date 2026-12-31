@@ -98,7 +98,7 @@ function delay(
 }
 
 /** An effect on one object that lasts as long as `bounds` says. */
-function lasting(
+export function lasting(
   ctx: GameContext,
   source: EffectSource,
   perm: EnginePermanent,

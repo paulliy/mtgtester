@@ -1,0 +1,68 @@
+{
+  "schemaVersion": 1,
+  "card": "Tishana's Tidebinder",
+  "supportCards": [
+    {
+      "name": "Scenario Pinger",
+      "typeLine": "Creature — Construct",
+      "manaCost": "{2}",
+      "power": "1",
+      "toughness": "3",
+      "oracleText": "Flying\n{T}: This creature deals 1 damage to any target."
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "tishanas-tidebinder-silences-a-pinger",
+      "title": "Tishana's Tidebinder: an activated ability",
+      "clauses": [2],
+      "instructions": [
+        "P2 activates Scenario Pinger targeting P1. Cast Tishana's Tidebinder and counter it."
+      ],
+      "expectedOutcome": "P1 loses no life, and Scenario Pinger loses flying.",
+      "seats": {
+        "P1": {
+          "hand": ["Tishana's Tidebinder"],
+          "battlefield": ["Island", "Island", "Island"]
+        },
+        "P2": {
+          "battlefield": ["Scenario Pinger"]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "Pass priority"
+        },
+        {
+          "player": "P2",
+          "choose": "/Scenario Pinger/",
+          "targets": ["P1"]
+        },
+        {
+          "player": "P1",
+          "choose": "/^Cast Tishana's Tidebinder/"
+        },
+        {
+          "player": "P1",
+          "choose": "/^Target Scenario Pinger/"
+        }
+      ],
+      "expect": [
+        {
+          "life": {
+            "player": "P1",
+            "equals": 40
+          }
+        },
+        {
+          "keywords": {
+            "card": "Scenario Pinger",
+            "player": "P2",
+            "lacks": ["flying"]
+          }
+        }
+      ]
+    }
+  ]
+}

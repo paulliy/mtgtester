@@ -1,0 +1,62 @@
+{
+  "schemaVersion": 1,
+  "card": "Edgar's Awakening",
+  "supportCards": [
+    {
+      "name": "Scenario Ogre",
+      "typeLine": "Creature — Ogre",
+      "manaCost": "{3}",
+      "power": "4",
+      "toughness": "4"
+    },
+    {
+      "name": "Scenario Lesson",
+      "typeLine": "Sorcery",
+      "manaCost": "{1}",
+      "oracleText": "Discard a card, then draw a card."
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "edgars-awakening-awakens-from-the-discard",
+      "title": "Edgar's Awakening: discarded and paid for",
+      "clauses": [2],
+      "instructions": ["Discard Edgar's Awakening and pay {B}. Target Scenario Ogre."],
+      "expectedOutcome": "Scenario Ogre returns to P1's hand.",
+      "seats": {
+        "P1": {
+          "hand": ["Scenario Lesson", "Edgar's Awakening"],
+          "graveyard": ["Scenario Ogre"],
+          "battlefield": ["Mountain", "Swamp"],
+          "libraryTop": ["Island"]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/^Cast Scenario Lesson/"
+        },
+        {
+          "player": "P1",
+          "choose": "/^Pay/"
+        }
+      ],
+      "expect": [
+        {
+          "zone": {
+            "player": "P1",
+            "zone": "hand",
+            "has": ["Scenario Ogre", "Island"]
+          }
+        },
+        {
+          "zone": {
+            "player": "P1",
+            "zone": "graveyard",
+            "has": ["Edgar's Awakening"]
+          }
+        }
+      ]
+    }
+  ]
+}

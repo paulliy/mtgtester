@@ -1,0 +1,59 @@
+{
+  "schemaVersion": 1,
+  "card": "Unnatural Moonrise",
+  "supportCards": [
+    {
+      "name": "Scenario Bear",
+      "typeLine": "Creature — Bear",
+      "manaCost": "{1}",
+      "power": "2",
+      "toughness": "2"
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "unnatural-moonrise-a-bear-under-the-moon",
+      "title": "Unnatural Moonrise: a card for the hit",
+      "clauses": [1],
+      "instructions": ["Target Scenario Bear and attack P2."],
+      "expectedOutcome": "Scenario Bear hits for 3 and P1 draws Island.",
+      "continue": {
+        "throughCombat": true
+      },
+      "seats": {
+        "P1": {
+          "battlefield": ["Mountain", "Forest", "Scenario Bear"],
+          "libraryTop": ["Island"],
+          "hand": ["Unnatural Moonrise"]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/^Cast Unnatural Moonrise/",
+          "targets": ["Scenario Bear"]
+        },
+        {
+          "player": "P1",
+          "choose": "Declare attackers",
+          "targets": ["P2"]
+        }
+      ],
+      "expect": [
+        {
+          "life": {
+            "player": "P2",
+            "equals": 37
+          }
+        },
+        {
+          "zone": {
+            "player": "P1",
+            "zone": "hand",
+            "has": ["Island"]
+          }
+        }
+      ]
+    }
+  ]
+}

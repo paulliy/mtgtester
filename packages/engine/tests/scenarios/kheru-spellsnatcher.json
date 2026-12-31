@@ -1,0 +1,81 @@
+{
+  "schemaVersion": 1,
+  "card": "Kheru Spellsnatcher",
+  "supportCards": [
+    {
+      "name": "Scenario Salve",
+      "typeLine": "Sorcery",
+      "manaCost": "{1}",
+      "oracleText": "You gain 3 life."
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "kheru-spellsnatcher-steals-its-own-spell",
+      "title": "Kheru Spellsnatcher: a countered spell, cast later",
+      "clauses": [1, 2],
+      "instructions": [
+        "Cast Kheru Spellsnatcher face down. Cast Scenario Salve, turn the creature face up and counter it, then cast Scenario Salve for free."
+      ],
+      "expectedOutcome": "P1 gains 3 life once, and Scenario Salve is in the graveyard.",
+      "seats": {
+        "P1": {
+          "hand": ["Kheru Spellsnatcher", "Scenario Salve"],
+          "battlefield": [
+            "Island",
+            "Island",
+            "Island",
+            "Island",
+            "Island",
+            "Island",
+            "Island",
+            "Island",
+            "Island",
+            "Mountain"
+          ]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/^Cast Kheru Spellsnatcher face down/"
+        },
+        {
+          "player": "P1",
+          "choose": "/^Cast Scenario Salve/"
+        },
+        {
+          "player": "P1",
+          "choose": "/^Turn Kheru Spellsnatcher face up/"
+        },
+        {
+          "player": "P1",
+          "choose": "/^Cast Scenario Salve/"
+        }
+      ],
+      "expect": [
+        {
+          "life": {
+            "player": "P1",
+            "equals": 43
+          }
+        },
+        {
+          "zone": {
+            "player": "P1",
+            "zone": "graveyard",
+            "has": ["Scenario Salve"]
+          }
+        },
+        {
+          "stats": {
+            "card": "Kheru Spellsnatcher",
+            "power": 3,
+            "toughness": 3,
+            "player": "P1"
+          }
+        }
+      ]
+    }
+  ]
+}

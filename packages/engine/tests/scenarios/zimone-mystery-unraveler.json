@@ -1,0 +1,74 @@
+{
+  "schemaVersion": 1,
+  "card": "Zimone, Mystery Unraveler",
+  "supportCards": [
+    {
+      "name": "Scenario Ogre",
+      "typeLine": "Creature — Ogre",
+      "manaCost": "{3}",
+      "power": "4",
+      "toughness": "4"
+    },
+    {
+      "name": "Scenario Path",
+      "typeLine": "Sorcery",
+      "manaCost": "{1}",
+      "oracleText": "Return target land card from your graveyard to the battlefield."
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "zimone-mystery-unraveler-unravels-an-ogre",
+      "title": "Zimone, Mystery Unraveler: the second landfall",
+      "clauses": [1],
+      "instructions": [
+        "Play Island and manifest Scenario Ogre. Then return Swamp to the battlefield and turn Scenario Ogre face up."
+      ],
+      "expectedOutcome": "Scenario Ogre is face up.",
+      "seats": {
+        "P1": {
+          "hand": ["Island", "Scenario Path"],
+          "graveyard": ["Swamp"],
+          "battlefield": ["Zimone, Mystery Unraveler", "Mountain"],
+          "libraryTop": ["Scenario Ogre", "Plains"]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/^Play Island/"
+        },
+        {
+          "player": "P1",
+          "choose": "/Scenario Ogre/"
+        },
+        {
+          "player": "P1",
+          "choose": "/^Cast Scenario Path/",
+          "targets": ["Swamp"]
+        },
+        {
+          "player": "P1",
+          "choose": "/Scenario Ogre/"
+        }
+      ],
+      "expect": [
+        {
+          "zone": {
+            "player": "P1",
+            "zone": "battlefield",
+            "has": ["Scenario Ogre"]
+          }
+        },
+        {
+          "stats": {
+            "card": "Scenario Ogre",
+            "power": 4,
+            "toughness": 4,
+            "player": "P1"
+          }
+        }
+      ]
+    }
+  ]
+}

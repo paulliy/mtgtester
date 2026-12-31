@@ -1,0 +1,73 @@
+{
+  "schemaVersion": 1,
+  "card": "Scarlet Witch, Chaotic Avenger",
+  "supportCards": [
+    {
+      "name": "Scenario Paragon",
+      "typeLine": "Creature — Human Hero",
+      "manaCost": "{1}",
+      "power": "2",
+      "toughness": "2"
+    },
+    {
+      "name": "Scenario Ogre",
+      "typeLine": "Creature — Ogre",
+      "manaCost": "{3}",
+      "power": "4",
+      "toughness": "4"
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "scarlet-witch-chaotic-avenger-conjures-a-hero",
+      "title": "Scarlet Witch, Chaotic Avenger: a Hero and another creature",
+      "clauses": [2],
+      "instructions": [
+        "Attack P2 and exile Scenario Paragon and Scenario Ogre. Cast Scenario Paragon."
+      ],
+      "expectedOutcome": "Scenario Paragon enters, and Scenario Ogre stays exiled.",
+      "continue": {
+        "throughCombat": true
+      },
+      "seats": {
+        "P1": {
+          "libraryTop": ["Scenario Paragon", "Scenario Ogre"],
+          "battlefield": ["Scarlet Witch, Chaotic Avenger"]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "Declare attackers",
+          "targets": ["P2"]
+        },
+        {
+          "player": "P1",
+          "choose": "/^Cast Scenario Paragon/"
+        }
+      ],
+      "expect": [
+        {
+          "zone": {
+            "player": "P1",
+            "zone": "battlefield",
+            "has": ["Scenario Paragon"]
+          }
+        },
+        {
+          "zone": {
+            "player": "P1",
+            "zone": "exile",
+            "has": ["Scenario Ogre"]
+          }
+        },
+        {
+          "life": {
+            "player": "P2",
+            "equals": 37
+          }
+        }
+      ]
+    }
+  ]
+}

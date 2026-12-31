@@ -740,6 +740,7 @@
                 "kind": "const",
                 "n": 1
               },
+              "investigates": true,
               "op": "createToken",
               "spec": {
                 "activatedAbilities": [
@@ -7505,6 +7506,7 @@
               "count": {
                 "kind": "countOpponents"
               },
+              "investigates": true,
               "op": "createToken",
               "spec": {
                 "activatedAbilities": [
@@ -31380,6 +31382,7 @@
               "kind": "const",
               "n": 3
             },
+            "investigates": true,
             "op": "createToken",
             "spec": {
               "activatedAbilities": [
@@ -59060,6 +59063,7 @@
               "kind": "const",
               "n": 3
             },
+            "investigates": true,
             "op": "createToken",
             "spec": {
               "activatedAbilities": [
@@ -64930,6 +64934,7 @@
               "count": {
                 "kind": "countOpponents"
               },
+              "investigates": true,
               "op": "createToken",
               "spec": {
                 "activatedAbilities": [
@@ -88278,6 +88283,7 @@
                 "kind": "const",
                 "n": 1
               },
+              "investigates": true,
               "op": "createToken",
               "spec": {
                 "activatedAbilities": [

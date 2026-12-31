@@ -211,7 +211,7 @@ export function parseGroupTargets(s: string, opts: EventFormOptions): Effect[] |
         }),
       },
       { op: 'returnExiledThisWayAtNextEndStep', tapped: true },
-      { op: 'createToken', spec: CLUE, count: { kind: 'xValue' } },
+      { op: 'createToken', spec: CLUE, count: { kind: 'xValue' }, investigates: true },
     ];
   return null;
 }

@@ -125,7 +125,7 @@ const LAND = ofType('Land');
 const living = (ctx: GameContext): EnginePlayerState[] =>
   playersInApnapOrder(ctx).filter((one) => !one.hasLost);
 
-const livingOpponents = (ctx: GameContext, player: PlayerId): EnginePlayerState[] =>
+export const livingOpponents = (ctx: GameContext, player: PlayerId): EnginePlayerState[] =>
   opponentsOf(ctx, player).filter((one) => !one.hasLost);
 
 const isLand = (ctx: GameContext, permanent: EnginePermanent): boolean =>

@@ -7153,6 +7153,7 @@ const BATCH_CHUNK_005: readonly CompiledCard[] = [
           effects: [
             {
               op: 'createToken',
+              investigates: true,
               spec: {
                 name: 'Clue',
                 typeLine: 'Artifact — Clue',
@@ -15796,6 +15797,7 @@ const BATCH_CHUNK_009: readonly CompiledCard[] = [
           effects: [
             {
               op: 'createToken',
+              investigates: true,
               spec: {
                 name: 'Clue',
                 typeLine: 'Artifact — Clue',
@@ -20265,6 +20267,7 @@ const BATCH_CHUNK_012: readonly CompiledCard[] = [
           },
           {
             op: 'createToken',
+            investigates: true,
             spec: {
               name: 'Clue',
               typeLine: 'Artifact — Clue',

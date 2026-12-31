@@ -1,0 +1,68 @@
+{
+  "schemaVersion": 1,
+  "card": "Altaïr Ibn-La'Ahad",
+  "supportCards": [
+    {
+      "name": "Scenario Blade",
+      "typeLine": "Creature — Human Assassin",
+      "manaCost": "{1}",
+      "power": "2",
+      "toughness": "2"
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "altair-ibn-laahad-remembers-an-assassin",
+      "title": "Altaïr Ibn-La'Ahad: a copy that attacks",
+      "clauses": [2],
+      "instructions": ["Attack P2 and exile Scenario Blade."],
+      "expectedOutcome": "A copy of Scenario Blade attacks too, and is exiled at end of combat.",
+      "continue": {
+        "throughCombat": true
+      },
+      "seats": {
+        "P1": {
+          "graveyard": ["Scenario Blade"],
+          "battlefield": ["Altaïr Ibn-La'Ahad"]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "Declare attackers",
+          "targets": ["P2"]
+        },
+        {
+          "player": "P1",
+          "choose": "/^Target.*Scenario Blade/"
+        },
+        {
+          "player": "P1",
+          "choose": "/P2/"
+        }
+      ],
+      "expect": [
+        {
+          "life": {
+            "player": "P2",
+            "equals": 35
+          }
+        },
+        {
+          "zone": {
+            "player": "P1",
+            "zone": "exile",
+            "has": ["Scenario Blade"]
+          }
+        },
+        {
+          "zone": {
+            "player": "P1",
+            "zone": "battlefield",
+            "has": []
+          }
+        }
+      ]
+    }
+  ]
+}

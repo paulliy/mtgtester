@@ -1,0 +1,59 @@
+{
+  "schemaVersion": 1,
+  "card": "Agrus Kos, Spirit of Justice",
+  "supportCards": [
+    {
+      "name": "Scenario Ogre",
+      "typeLine": "Creature — Ogre",
+      "manaCost": "{3}",
+      "power": "4",
+      "toughness": "4"
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "agrus-kos-spirit-of-justice-suspects-then-exiles",
+      "title": "Agrus Kos, Spirit of Justice: two attacks at the same creature",
+      "clauses": [2],
+      "instructions": ["Attack P2 with Agrus Kos and suspect Scenario Ogre. It can't block."],
+      "expectedOutcome": "Scenario Ogre is suspected: it has menace, and P2 loses 4 life.",
+      "continue": {
+        "throughCombat": true
+      },
+      "seats": {
+        "P1": {
+          "battlefield": ["Agrus Kos, Spirit of Justice"]
+        },
+        "P2": {
+          "battlefield": ["Scenario Ogre"]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "Declare attackers",
+          "targets": ["P2"]
+        },
+        {
+          "player": "P1",
+          "choose": "/^Target.*Scenario Ogre/"
+        }
+      ],
+      "expect": [
+        {
+          "keywords": {
+            "card": "Scenario Ogre",
+            "player": "P2",
+            "has": ["menace"]
+          }
+        },
+        {
+          "life": {
+            "player": "P2",
+            "equals": 36
+          }
+        }
+      ]
+    }
+  ]
+}

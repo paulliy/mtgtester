@@ -1,0 +1,69 @@
+{
+  "schemaVersion": 1,
+  "card": "Loki, God of Mischief",
+  "supportCards": [
+    {
+      "name": "Scenario Pinger",
+      "typeLine": "Creature — Wizard",
+      "manaCost": "{1}",
+      "power": "1",
+      "toughness": "1",
+      "oracleText": "{1}, {T}: This creature deals 1 damage to any target."
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "loki-god-of-mischief-mischief-draws",
+      "title": "Loki, God of Mischief: an ability with a target",
+      "clauses": [1],
+      "instructions": ["Target P2 with both of Scenario Pinger."],
+      "expectedOutcome": "P1 draws one card, for the first ability only.",
+      "seats": {
+        "P1": {
+          "battlefield": [
+            "Loki, God of Mischief",
+            "Scenario Pinger",
+            "Scenario Pinger",
+            "Mountain",
+            "Mountain"
+          ],
+          "libraryTop": ["Island", "Swamp"]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/Scenario Pinger/",
+          "targets": ["P2"]
+        },
+        {
+          "player": "P1",
+          "choose": "/Scenario Pinger/",
+          "targets": ["P2"]
+        }
+      ],
+      "expect": [
+        {
+          "zone": {
+            "player": "P1",
+            "zone": "hand",
+            "has": ["Island"]
+          }
+        },
+        {
+          "zone": {
+            "player": "P1",
+            "zone": "hand",
+            "lacks": ["Swamp"]
+          }
+        },
+        {
+          "life": {
+            "player": "P2",
+            "equals": 38
+          }
+        }
+      ]
+    }
+  ]
+}

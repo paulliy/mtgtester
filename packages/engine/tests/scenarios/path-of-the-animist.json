@@ -1,0 +1,74 @@
+{
+  "schemaVersion": 1,
+  "card": "Path of the Animist",
+  "supportCards": [],
+  "scenarios": [
+    {
+      "id": "path-of-the-animist-a-vote-without-planes",
+      "title": "Path of the Animist: no planar deck",
+      "clauses": [1, 2],
+      "instructions": [
+        "Find Island and Swamp. Every player votes, but there are no planes in this game."
+      ],
+      "expectedOutcome": "Both lands enter tapped, and nothing else happens.",
+      "seats": {
+        "P1": {
+          "libraryTop": ["Island", "Swamp"],
+          "hand": ["Path of the Animist"],
+          "battlefield": ["Mountain", "Mountain", "Mountain", "Forest"]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/^Cast Path of the Animist/"
+        },
+        {
+          "player": "P1",
+          "choose": "/Island/"
+        },
+        {
+          "player": "P1",
+          "choose": "/Swamp/"
+        },
+        {
+          "player": "P1",
+          "choose": "Vote for planeswalk"
+        },
+        {
+          "player": "P2",
+          "choose": "Vote for planeswalk"
+        },
+        {
+          "player": "P3",
+          "choose": "Vote for planeswalk"
+        },
+        {
+          "player": "P4",
+          "choose": "Vote for chaos"
+        }
+      ],
+      "expect": [
+        {
+          "zone": {
+            "player": "P1",
+            "zone": "battlefield",
+            "has": ["Island", "Swamp"]
+          }
+        },
+        {
+          "tapped": {
+            "card": "Island",
+            "player": "P1",
+            "equals": true
+          }
+        },
+        {
+          "event": {
+            "type": "planarEvent"
+          }
+        }
+      ]
+    }
+  ]
+}

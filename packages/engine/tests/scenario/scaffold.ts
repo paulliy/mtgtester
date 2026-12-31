@@ -185,6 +185,8 @@ interface Draft {
   seats: Record<Seat, SeatSpec>;
   support: Map<string, SupportCardSpec>;
   /** Preferred choice per target slot: a seat or a support card name. */
+  /** Target slots a control change has drafted, with the untap and the keywords after it. */
+  stolen?: Set<unknown>;
   slotChoice: Map<number, string>;
   lifeDelta: Record<Seat, number>;
   energyDelta: number;
@@ -1147,6 +1149,7 @@ function addEffect(
     case 'pumpUntilEot':
     case 'grantKeywordUntilEot': {
       const ref = e['target'];
+      if (draft.stolen?.has(ref) === true) return null;
       if (
         effect.op === 'pumpUntilEot' &&
         (constant(e['power'] as Value) === null || constant(e['toughness'] as Value) === null)
@@ -1270,8 +1273,17 @@ function addEffect(
       if (target === null) return 'gainControlTarget on a non-target';
       if ((target.spec as { controller?: string }).controller === 'you')
         return "control of P1's own permanent";
-      // An untap or a keyword after it would be arranged on a permanent of P1's own.
-      if (ability.effects.length > 1) return 'a control change with another instruction';
+      // "Untap it. It gains haste until end of turn": both are drafted here, on the permanent P1 took.
+      const rest = ability.effects.slice(1) as unknown as Record<string, unknown>[];
+      if (
+        ability.effects[0] !== effect ||
+        rest.some(
+          (after) =>
+            !['untapTarget', 'grantKeywordUntilEot'].includes(after['op'] as string) ||
+            after['target'] !== e['target'],
+        )
+      )
+        return 'a control change with another instruction';
       const name = permanentFor(
         (target.spec.kind as string) === 'permanent' ? 'creature' : target.spec.kind,
         true,
@@ -1283,6 +1295,20 @@ function addEffect(
         { zone: { player: ownerOf(name), zone: 'battlefield', lacks: [name] } },
       );
       draft.outcome.push(`P1 gains control of the target ${name}`);
+      if (rest.length > 0) (draft.stolen ??= new Set()).add(e['target']);
+      if (rest.some((after) => after['op'] === 'untapTarget')) {
+        const field = draft.seats[ownerOf(name)]?.battlefield ?? [];
+        const at = field.indexOf(name);
+        if (at < 0) return 'a control change of a permanent placed in another way';
+        field[at] = { card: name, tapped: true };
+        draft.expect.push({ tapped: { card: name, player: 'P1', equals: false } });
+        draft.outcome.push(`${name} untaps`);
+      }
+      const has = rest.flatMap((after) => (after['keyword'] as string | undefined) ?? []);
+      if (has.length > 0) {
+        draft.expect.push({ keywords: { card: name, has, player: 'P1' } });
+        draft.outcome.push(`${name} gains ${has.map(keywordText).join(', ')}`);
+      }
       return null;
     }
     case 'graveyardToLibraryEachChosen': {
@@ -1308,7 +1334,8 @@ function addEffect(
       // "Up to one target" (True Ancestry) takes it too.
       const target = targetSlot(e['target'] ?? e['targetSlot']);
       if (target?.spec.kind !== 'cardInGraveyard') return `the ${effect.op} effect`;
-      if (Object.keys(e).some((key) => !['op', 'target', 'targetSlot'].includes(key)))
+      const riders = ['tapped', 'withCounter', 'entersWith'];
+      if (Object.keys(e).some((key) => !['op', 'target', 'targetSlot', ...riders].includes(key)))
         return `a ${effect.op} effect with a rider`;
       if (target.spec.atMostControlledBy !== undefined)
         return 'a target count that reads the board';
@@ -1323,7 +1350,23 @@ function addEffect(
         { zone: { player: 'P1', zone, has: [spec.name] } },
         { zone: { player: 'P1', zone: 'graveyard', lacks: [spec.name] } },
       );
+      if (e['tapped'] === true)
+        draft.expect.push({ tapped: { card: spec.name, player: 'P1', equals: true } });
+      const counters = [
+        ...((e['entersWith'] ?? []) as { counter: string; count: number }[]),
+        ...(e['withCounter'] === undefined
+          ? []
+          : [{ counter: e['withCounter'] as string, count: 1 }]),
+      ];
+      for (const { counter, count } of counters)
+        draft.expect.push({ counters: { card: spec.name, player: 'P1', counter, equals: count } });
       draft.outcome.push(`${spec.name} returns from P1's graveyard to the ${zone}`);
+      return null;
+    }
+    case 'takeExtraTurn': {
+      if (e['player'] !== undefined) return 'an extra turn for a chosen player';
+      draft.expect.push({ event: { type: 'extraTurn', payload: '"player":"P1"', count: 1 } });
+      draft.outcome.push('P1 takes an extra turn after this one');
       return null;
     }
     case 'returnCardFromGraveyardToHand': {
@@ -1400,7 +1443,10 @@ function addEffect(
       const sets = changes.find((change) => change.op.power !== undefined)?.op;
       const power = sets?.power === undefined ? null : constant(sets.power);
       const toughness = sets?.toughness === undefined ? null : constant(sets.toughness);
-      if (power === null || toughness === null || toughness <= 0)
+      const keywords = changes.flatMap(({ op }) => op.addKeyword ?? []);
+      // "It gains flying and vigilance": the keywords alone are a result to check.
+      const keywordsOnly = sets === undefined && keywords.length > 0;
+      if (!keywordsOnly && (power === null || toughness === null || toughness <= 0))
         return 'a change without a constant power and toughness';
       let name = sourceName;
       let owner: Seat = 'P1';
@@ -1415,11 +1461,15 @@ function addEffect(
         name = placed;
         owner = ownerOf(placed);
       }
-      draft.expect.push({ stats: { card: name, power, toughness, player: owner } });
-      const keywords = changes.flatMap(({ op }) => op.addKeyword ?? []);
+      if (power !== null && toughness !== null)
+        draft.expect.push({ stats: { card: name, power, toughness, player: owner } });
       if (keywords.length > 0)
         draft.expect.push({ keywords: { card: name, has: keywords, player: owner } });
-      draft.outcome.push(`${name} becomes ${power}/${toughness}`);
+      draft.outcome.push(
+        keywordsOnly
+          ? `${name} gains ${keywords.join(', ')}`
+          : `${name} becomes ${power}/${toughness}`,
+      );
       return null;
     }
     case 'doubleCountersTarget': {
@@ -3860,15 +3910,18 @@ export function scaffoldCard(card: OracleCard, resolve: CardResolver): ScaffoldR
     });
     return empty();
   }
-  if (card.layout !== 'normal' || card.backFace !== undefined) {
+  // The creature or enchantment of a card with an Adventure drafts as any other does; its
+  // Adventure is a part of its own.
+  const adventure = card.layout === 'adventure';
+  if (adventure || card.layout !== 'normal' || card.backFace !== undefined) {
     units.push({
-      part: 'card',
+      part: adventure ? 'adventure' : 'card',
       clause: null,
       status: 'unsupported',
       reason: `the ${card.layout} layout`,
       scenarioIds: [],
     });
-    return empty();
+    if (!adventure) return empty();
   }
   const lines = oracleLines(card);
   const keywordLines = new Set<number>();

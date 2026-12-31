@@ -103,6 +103,26 @@ export function memberLiteral(member: ts.TypeNode): ts.TypeLiteralNode | undefin
   return ts.isTypeLiteralNode(member) ? member : undefined;
 }
 
+/**
+ * The string literals a type stands for: a literal, or a union of them, directly or through an
+ * alias in the same file (`{ op: PlainOp }`). Undefined for any other type.
+ */
+function stringLiterals(file: ts.SourceFile, type: ts.TypeNode | undefined): string[] | undefined {
+  if (type === undefined) return undefined;
+  if (ts.isLiteralTypeNode(type))
+    return ts.isStringLiteral(type.literal) ? [type.literal.text] : undefined;
+  if (ts.isUnionTypeNode(type)) {
+    const parts = type.types.map((part) => stringLiterals(file, part));
+    return parts.some((part) => part === undefined) ? undefined : parts.flatMap((part) => part!);
+  }
+  if (!ts.isTypeReferenceNode(type)) return undefined;
+  const alias = file.statements.find(
+    (statement): statement is ts.TypeAliasDeclaration =>
+      ts.isTypeAliasDeclaration(statement) && statement.name.text === type.typeName.getText(file),
+  );
+  return stringLiterals(file, alias?.type);
+}
+
 /** The `op` discriminant of every member of the `Effect` union in `cards/ability.ts`. */
 export function effectOps(path: string, source: string): string[] {
   const file = ts.createSourceFile(path, source, ts.ScriptTarget.Latest, true);
@@ -122,11 +142,10 @@ export function effectOps(path: string, source: string): string[] {
         (entry): entry is ts.PropertySignature =>
           ts.isPropertySignature(entry) && entry.name.getText(file) === 'op',
       );
-      const literal =
-        op?.type !== undefined && ts.isLiteralTypeNode(op.type) ? op.type.literal : undefined;
-      if (literal === undefined || !ts.isStringLiteral(literal))
+      const literals = stringLiterals(file, op?.type);
+      if (literals === undefined)
         throw new Error(`${path}: an \`Effect\` member has no string-literal \`op\``);
-      ops.push(literal.text);
+      ops.push(...literals);
     }
   }
   if (!found) throw new Error(`${path}: no \`Effect\` type alias`);

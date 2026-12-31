@@ -99,6 +99,7 @@ export interface ValueScope {
   /** The colors themselves, for "if {G}{W} was spent to cast this spell" (Mythos of Nethroi). */
   manaColorsSpent?: readonly string[];
   blackManaSpent?: number;
+  redManaSpent?: number;
   desertManaSpent?: number;
   /** Life paid to activate the ability that fired an `activatesAbility` trigger (Verrak). */
   lifePaid?: number;
@@ -156,6 +157,15 @@ export interface ValueScope {
    */
   eventGroupIds?: readonly string[];
   eventGroupFacts?: Record<string, ObjectFacts>;
+  /** `countersPut`: the kinds and numbers of counters put (Captain Marvel). */
+  countersPut?: Record<string, number>;
+  /** `leavesGraveyard`: the cards that left, as they were there (Spirit of Resilience). */
+  cardsThatLeft?: {
+    oracleId: string;
+    name: string;
+    oracleText: string;
+    manaCost: string | null;
+  }[];
   /** `blocks`: the creature this blocker blocked, by object (Wall of Tears). */
   blockedObjectId?: string;
   /** `attackDeclared` with `perDefender`: the attacked player this firing is about (Breena). */
@@ -233,11 +243,14 @@ export type TriggerScope = Pick<
   | 'colorsOfManaSpent'
   | 'manaColorsSpent'
   | 'blackManaSpent'
+  | 'redManaSpent'
   | 'desertManaSpent'
   | 'eventPlayerId'
   | 'attackGroupIds'
   | 'eventGroupIds'
   | 'eventGroupFacts'
+  | 'countersPut'
+  | 'cardsThatLeft'
   | 'blockedObjectId'
   | 'attackedPlayerId'
   | 'attackDefender'
@@ -493,6 +506,7 @@ export type Value =
   /** "The number of colors of mana spent to cast this spell" (Painful Truths, Pentad Prism). */
   | { kind: 'colorsOfManaSpent' }
   | { kind: 'blackManaSpent' }
+  | { kind: 'redManaSpent' }
   | { kind: 'desertManaSpent' }
   | { kind: 'energyPaid' }
   /** "Equal to the result": the die a `rollDie` earlier in this resolution rolled (CR 706). */
@@ -551,6 +565,8 @@ export type Value =
   | { kind: 'countersOnObject'; objectId: string; counter: string }
   /** Total number of counters of every kind on the source permanent. */
   | { kind: 'allCountersOnSelf' }
+  /** "The amount of damage dealt to it this turn" (Tangled Colony), the source as it last was. */
+  | { kind: 'damageTakenBySource' }
   | { kind: 'countersOnTarget'; target: EffectRef; counter: string }
   /** "Where X is that artifact's mana value" (Hoard-Smelter Dragon) — the target's mana value. */
   | { kind: 'manaValueOfTarget'; target: EffectRef }
@@ -772,6 +788,7 @@ export function isDynamicValue(value: Value): boolean {
     case 'snowManaSpent':
     case 'colorsOfManaSpent':
     case 'blackManaSpent':
+    case 'redManaSpent':
     case 'desertManaSpent':
     case 'energyPaid':
     case 'dieRolled':
@@ -790,6 +807,7 @@ export function isDynamicValue(value: Value): boolean {
     case 'countersOnObject':
     case 'countersOnSelf':
     case 'allCountersOnSelf':
+    case 'damageTakenBySource':
     case 'countersOnTarget':
     case 'manaValueOfTarget':
     case 'commanderCastCount':
@@ -883,6 +901,7 @@ export function layerEvaluable(value: Value): boolean {
     case 'turnTally':
     case 'countersOnSelf':
     case 'allCountersOnSelf':
+    case 'damageTakenBySource':
     case 'greatestManaValueAmong':
     case 'countPermanents':
     case 'colorsAmongPermanents':
@@ -1012,6 +1031,7 @@ export function needsScope(value: Value): boolean {
     case 'snowManaSpent':
     case 'colorsOfManaSpent':
     case 'blackManaSpent':
+    case 'redManaSpent':
     case 'desertManaSpent':
     case 'energyPaid':
     case 'dieRolled':
@@ -1030,6 +1050,7 @@ export function needsScope(value: Value): boolean {
     case 'countersOnObject':
     case 'countersOnSelf':
     case 'allCountersOnSelf':
+    case 'damageTakenBySource':
     case 'countersOnTarget':
     case 'manaValueOfTarget':
     case 'commanderCastCount':
@@ -1245,6 +1266,7 @@ export function evaluateValue(ctx: GameContext, value: Value, scope?: LayerValue
     case 'cardsDrawnThisTurn':
       return ctx.state.players.find((p) => p.id === scope?.controllerId)?.cardsDrawnThisTurn ?? 0;
     case 'allCountersOnSelf':
+    case 'damageTakenBySource':
       if (scope?.sourceCounters === undefined)
         throw new Error('engine bug: source counters need a layer evaluation scope');
       return Object.values(scope.sourceCounters).reduce((total, count) => total + count, 0);
@@ -1375,6 +1397,7 @@ export function evaluateValue(ctx: GameContext, value: Value, scope?: LayerValue
     case 'snowManaSpent':
     case 'colorsOfManaSpent':
     case 'blackManaSpent':
+    case 'redManaSpent':
     case 'desertManaSpent':
     case 'energyPaid':
     case 'dieRolled':

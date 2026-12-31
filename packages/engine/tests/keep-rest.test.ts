@@ -151,8 +151,8 @@ describe('keep-and-sacrifice-the-rest, top-card puts, power damage to each, play
       'Realmwalker',
     ])
       expect(interpretCard(pinned(name)).modeled, name).toBe(true);
-    // "You choose the permanents for each player instead" stays out.
-    expect(interpretCard(pinned('Mythos of Snapdax')).modeled).toBe(false);
+    // Batch 88 reads "you choose the permanents for each player instead".
+    expect(interpretCard(pinned('Mythos of Snapdax')).modeled).toBe(true);
     // Batch 84 reads the casting restriction too.
     expect(interpretCard(pinned('Single Combat')).modeled).toBe(true);
     expect(interpretCard(pinned('Cataclysm')).spellAbility?.effects).toEqual([

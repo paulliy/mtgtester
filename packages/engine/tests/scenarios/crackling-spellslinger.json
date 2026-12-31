@@ -1,0 +1,45 @@
+{
+  "schemaVersion": 1,
+  "card": "Crackling Spellslinger",
+  "supportCards": [
+    {
+      "name": "Scenario Salve",
+      "typeLine": "Sorcery",
+      "manaCost": "{1}",
+      "oracleText": "You gain 3 life."
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "crackling-spellslinger-gives-a-spell-storm",
+      "title": "Crackling Spellslinger: the second spell this turn",
+      "clauses": [2],
+      "instructions": ["Cast Crackling Spellslinger, then Scenario Salve."],
+      "expectedOutcome": "One spell came before it, so P1 gains 3 life twice.",
+      "seats": {
+        "P1": {
+          "hand": ["Crackling Spellslinger", "Scenario Salve"],
+          "battlefield": ["Mountain", "Mountain", "Mountain", "Mountain", "Mountain", "Mountain"]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/^Cast Crackling Spellslinger/"
+        },
+        {
+          "player": "P1",
+          "choose": "/^Cast Scenario Salve/"
+        }
+      ],
+      "expect": [
+        {
+          "life": {
+            "player": "P1",
+            "equals": 46
+          }
+        }
+      ]
+    }
+  ]
+}

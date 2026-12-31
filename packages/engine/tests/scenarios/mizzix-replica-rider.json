@@ -1,0 +1,45 @@
+{
+  "schemaVersion": 1,
+  "card": "Mizzix, Replica Rider",
+  "supportCards": [
+    {
+      "name": "Scenario Echo",
+      "typeLine": "Sorcery",
+      "manaCost": "{1}",
+      "oracleText": "You gain 3 life.\nFlashback {1}"
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "mizzix-replica-rider-replays-a-flashback",
+      "title": "Mizzix, Replica Rider: a spell from the graveyard",
+      "clauses": [2],
+      "instructions": ["Cast Scenario Echo with flashback and pay {1}{U/R}."],
+      "expectedOutcome": "P1 gains 3 life twice.",
+      "seats": {
+        "P1": {
+          "graveyard": ["Scenario Echo"],
+          "battlefield": ["Mizzix, Replica Rider", "Mountain", "Mountain", "Mountain"]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/^Cast Scenario Echo/"
+        },
+        {
+          "player": "P1",
+          "choose": "/^Pay/"
+        }
+      ],
+      "expect": [
+        {
+          "life": {
+            "player": "P1",
+            "equals": 46
+          }
+        }
+      ]
+    }
+  ]
+}

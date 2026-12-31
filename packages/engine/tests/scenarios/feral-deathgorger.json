@@ -1,0 +1,78 @@
+{
+  "schemaVersion": 1,
+  "card": "Feral Deathgorger // Dusk Sight",
+  "supportCards": [
+    {
+      "name": "Scenario Ogre",
+      "typeLine": "Creature — Ogre",
+      "manaCost": "{3}",
+      "power": "4",
+      "toughness": "4"
+    },
+    {
+      "name": "Scenario Bear",
+      "typeLine": "Creature — Bear",
+      "manaCost": "{1}",
+      "power": "2",
+      "toughness": "2"
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "feral-deathgorger-empties-one-graveyard",
+      "title": "Feral Deathgorger // Dusk Sight: one graveyard only",
+      "clauses": [2],
+      "instructions": ["Target Scenario Ogre and Scenario Bear in P2's graveyard."],
+      "expectedOutcome": "Both cards are exiled, and P3's Island stays.",
+      "seats": {
+        "P1": {
+          "hand": ["Feral Deathgorger // Dusk Sight"],
+          "battlefield": ["Mountain", "Mountain", "Mountain", "Mountain", "Mountain", "Swamp"]
+        },
+        "P2": {
+          "graveyard": ["Scenario Ogre", "Scenario Bear"]
+        },
+        "P3": {
+          "graveyard": ["Island"]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/^Cast Feral Deathgorger/"
+        },
+        {
+          "player": "P1",
+          "choose": "/^Target.*Scenario Ogre/"
+        },
+        {
+          "player": "P1",
+          "choose": "/^Target.*Scenario Bear/"
+        }
+      ],
+      "expect": [
+        {
+          "zone": {
+            "player": "P2",
+            "zone": "exile",
+            "has": ["Scenario Ogre"]
+          }
+        },
+        {
+          "zone": {
+            "player": "P2",
+            "zone": "exile",
+            "has": ["Scenario Bear"]
+          }
+        },
+        {
+          "zone": {
+            "player": "P3",
+            "zone": "graveyard",
+            "has": ["Island"]
+          }
+        }
+      ]
+    }
+  ]
+}

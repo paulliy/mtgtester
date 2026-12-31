@@ -1,0 +1,53 @@
+{
+  "schemaVersion": 1,
+  "card": "Ethereal Valkyrie",
+  "supportCards": [
+    {
+      "name": "Scenario Ogre",
+      "typeLine": "Creature — Ogre",
+      "manaCost": "{3}",
+      "power": "4",
+      "toughness": "4"
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "ethereal-valkyrie-foretells-an-ogre",
+      "title": "Ethereal Valkyrie: cast on your next turn",
+      "clauses": [2],
+      "instructions": [
+        "Exile Scenario Ogre face down. On your next turn, cast it for its foretell cost, {1}."
+      ],
+      "expectedOutcome": "Scenario Ogre is on the battlefield.",
+      "continue": {
+        "throughPrecombatMains": 4
+      },
+      "seats": {
+        "P1": {
+          "battlefield": ["Mountain", "Mountain", "Mountain", "Mountain", "Plains", "Island"],
+          "libraryTop": ["Scenario Ogre"],
+          "hand": ["Ethereal Valkyrie"]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/^Cast Ethereal Valkyrie/"
+        },
+        {
+          "player": "P1",
+          "choose": "/^Cast Scenario Ogre/"
+        }
+      ],
+      "expect": [
+        {
+          "zone": {
+            "player": "P1",
+            "zone": "battlefield",
+            "has": ["Scenario Ogre"]
+          }
+        }
+      ]
+    }
+  ]
+}

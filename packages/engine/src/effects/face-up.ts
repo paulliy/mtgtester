@@ -13,9 +13,12 @@ export function* turnPermanentFaceUp(
   perm: EnginePermanent,
   playerId: PlayerId,
   faceDownCostPaid: boolean,
+  /** The X paid to turn it face up (CR 107.3). */
+  x?: number,
 ): GameGen<void> {
   // CR 708.8: it keeps its status, counters and damage, and does not enter the battlefield.
   perm.faceDown = false;
+  if (x !== undefined) perm.turnedUpForX = x;
   delete perm.manifested;
   delete perm.faceDownWard;
   ctx.state.effects = ctx.state.effects.filter(

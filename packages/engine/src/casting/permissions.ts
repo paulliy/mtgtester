@@ -242,7 +242,7 @@ function withGrantedGraveyardCasts(
   const flashback = withTemporaryCasts(
     ctx,
     card,
-    withCastThisTurn(ctx, card, withGrantedFlashback(ctx, card, def)),
+    withAdventureCast(card, withCastThisTurn(ctx, card, withGrantedFlashback(ctx, card, def))),
   );
   if (def.manaCost === null || !grantedGraveyardCast(ctx, card, 'retrace')) return flashback;
   return {
@@ -322,6 +322,17 @@ function withCastThisTurn(
         description: 'Cast from your graveyard this turn',
       },
     ],
+  };
+}
+
+/** "You may cast it from your graveyard as an Adventure" (Mosswood Dreadknight): that face only. */
+function withAdventureCast(card: EngineCardObject, def: CardDefinition): CardDefinition {
+  if (card.castableAsAdventure === undefined) return def;
+  return {
+    ...def,
+    alternativeCasts: (def.alternativeCasts ?? []).flatMap((alt) =>
+      alt.kind === 'adventure' ? [alt, { ...alt, from: 'graveyard' as const }] : [alt],
+    ),
   };
 }
 
@@ -450,6 +461,21 @@ export function alternativeManaCost(
   if (discount === undefined) return manaCost;
   const amount = evaluateValueIn(ctx, discount, { controllerId: playerId, sourceCardId: cardId });
   return subtractGeneric(manaCost, Math.max(0, amount));
+}
+
+/**
+ * What is left of that discount once the printed generic mana is gone. A cost is raised before it
+ * is reduced (CR 601.2f), so the rest still comes off a tax or an additional cost.
+ */
+export function spareAlternativeDiscount(
+  ctx: GameContext,
+  playerId: PlayerId,
+  cardId: string,
+  { manaCost, discount }: AlternativeCast,
+): number {
+  if (discount === undefined) return 0;
+  const amount = evaluateValueIn(ctx, discount, { controllerId: playerId, sourceCardId: cardId });
+  return Math.max(0, amount - manaCost.generic);
 }
 
 /**

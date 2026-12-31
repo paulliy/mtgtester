@@ -1,0 +1,46 @@
+{
+  "schemaVersion": 1,
+  "card": "Lightstall Inquisitor",
+  "supportCards": [
+    {
+      "name": "Scenario Bear",
+      "typeLine": "Creature — Bear",
+      "manaCost": "{1}",
+      "power": "2",
+      "toughness": "2"
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "lightstall-inquisitor-a-taxed-exile",
+      "title": "Lightstall Inquisitor: one card from each hand",
+      "clauses": [2],
+      "instructions": ["P2 exiles Scenario Bear from their hand."],
+      "expectedOutcome": "Scenario Bear is exiled.",
+      "seats": {
+        "P1": {
+          "hand": ["Lightstall Inquisitor"],
+          "battlefield": ["Plains"]
+        },
+        "P2": {
+          "hand": ["Scenario Bear"]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/^Cast Lightstall Inquisitor/"
+        }
+      ],
+      "expect": [
+        {
+          "zone": {
+            "player": "P2",
+            "zone": "exile",
+            "has": ["Scenario Bear"]
+          }
+        }
+      ]
+    }
+  ]
+}

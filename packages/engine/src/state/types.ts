@@ -96,7 +96,9 @@ export type EffectExpiry =
   /** "This turn": ends in the cleanup step of the turn it was made (Siren's Call). */
   | { kind: 'thisTurn'; turn: number }
   /** "That combat": ends as the named combat phase ends (Illusionist's Gambit). */
-  | { kind: 'combat'; combatId: string };
+  | { kind: 'combat'; combatId: string }
+  /** "For as long as this creature remains on the battlefield" (Opportunistic Dragon). */
+  | { kind: 'whileInPlay'; objectId: ObjectId };
 
 /** What an attack requirement entry forbids: attacking a player or the planeswalkers they control. */
 export type AttackRestrictionRule =
@@ -174,6 +176,8 @@ export interface CombatChoiceEntry {
   casterId: PlayerId;
   sourceCardId: CardId;
   turn: number;
+  /** Only the blocks, and only in this combat (Odric, Master Tactician). */
+  blocksInCombat?: string;
 }
 
 /**
@@ -392,12 +396,18 @@ export interface EnginePermanent extends PermanentState, EngineObject, CastRecor
   blockedByOrdered: ObjectId[];
   /** The turn this object was last dealt damage ("was dealt damage this turn"); a new object has none. */
   dealtDamageTurn?: number;
+  /** How much it was dealt during that turn, as damage or as counters (Tangled Colony). */
+  damageTaken?: number;
   /** The turn it last blocked, or was blocked by, a legendary creature (You Cannot Pass!). */
   metLegendInCombatTurn?: number;
   /** True once a deathtouch source has damaged this creature this turn (CR 704.5h). */
   damagedByDeathtouch: boolean;
   /** The objects that dealt this permanent damage this turn ("dealt damage by this creature this turn"). */
   damagedByThisTurn?: ObjectId[];
+  /** The same permanents as they were when they dealt it (Shelob). Kept only if a card asks. */
+  damagedByFactsThisTurn?: SelectorCandidate[];
+  /** Suspected (CR 701.60). */
+  suspected?: true;
   /** One-shot "next time this would be destroyed this turn" regeneration shields (CR 701.19a). */
   regenerationShields: number;
   /**
@@ -437,6 +447,10 @@ export interface EnginePermanent extends PermanentState, EngineObject, CastRecor
   mustBlockAttackersThisTurn?: ObjectId[];
   /** The turn it "can block any number of creatures" (Valor Made Real). */
   blocksAnyNumberTurn?: number;
+  /** "Must be blocked this turn if able" (Irresistible Prey), and by how many such effects. */
+  mustBeBlocked?: { turn: number; times: number };
+  /** "Blocks that Wolf this combat if able" (Tolsimir, Midnight's Light). */
+  mustBlockAttackers?: { attackerId: ObjectId; combatId: string }[];
   /**
    * "That creature doesn't untap during its controller's next untap step" (Abominable Treefolk):
    * the next untap step of whoever controls it then skips untapping it, and clears this.
@@ -526,6 +540,8 @@ export interface EnginePermanent extends PermanentState, EngineObject, CastRecor
     Record<'kicker' | 'squad' | 'offspring' | 'replicate' | 'buyback', number>
   >;
   /** X announced for the spell that became this permanent (Ravenous). */
+  /** The X paid to turn this permanent face up (Bane of the Living). */
+  turnedUpForX?: number;
   announcedX?: number;
   /** The creatures tapped to convoke the spell that became this permanent (Zephyr Singer). */
   convokedByIds?: ObjectId[];
@@ -587,6 +603,12 @@ export interface EnginePermanent extends PermanentState, EngineObject, CastRecor
   faceDownWard?: true;
 }
 
+/** A player a creature was declared as attacking (CR 506.2: not that player's planeswalkers). */
+export interface CombatAttack {
+  attackerId: ObjectId;
+  playerId: PlayerId;
+}
+
 /** Non-battlefield engine object living in graveyard/exile with 903.9a bookkeeping. */
 /** One spell a player cast this turn (see `EnginePlayerState.spellsCastThisTurnRecords`). */
 export interface CastSpellRecord {
@@ -629,6 +651,7 @@ export interface EngineCardObject extends EngineObject, CastRecord {
   /** How many colors of mana were spent to cast it (sunburst, CR 702.44a). */
   colorsOfManaSpentToCast?: number;
   blackManaSpentToCast?: number;
+  redManaSpentToCast?: number;
   desertManaSpentToCast?: number;
   /** Creatures tapped for convoke to cast this card, retained until it enters. */
   creaturesConvokedToCast?: number;
@@ -637,8 +660,17 @@ export interface EngineCardObject extends EngineObject, CastRecord {
    * permission counts only in a turn its player attacked with a match.
    */
   playableIfAttackedWith?: Selector;
+  /** "You may play them if you control a Wizard" (Flameshape), read as it is played. */
+  playableIfYouControl?: Selector;
+  /**
+   * "You may cast it from your graveyard as an Adventure until the end of your next turn" (Mosswood
+   * Dreadknight). Cleared at a cleanup in a later turn of `playerId` than `grantedTurn`.
+   */
+  castableAsAdventure?: { playerId: PlayerId; grantedTurn: number };
   /** "For as long as you control ~" (Lightning, Security Sergeant): this permanent. */
   playableWhileControlling?: ObjectId;
+  /** "For as long as ~ remains on the battlefield" (Intet), under anyone's control. */
+  playableWhileInPlay?: ObjectId;
   /** The permanents tapped to convoke it (Lethal Scheme). */
   convokedByIds?: ObjectId[];
   /** The subtypes of those that have left since, as they last were (CR 608.2h). */
@@ -683,6 +715,22 @@ export interface EngineCardObject extends EngineObject, CastRecord {
   playableThroughNextTurn?: { playerId: PlayerId; grantedTurn: number; onlyThen?: true };
   /** With `playableUntilEotBy`: it is cast without paying its mana cost (Mind's Desire). */
   playableFree?: true;
+  /**
+   * With `playableFree`: "pay life equal to its mana value rather than pay its mana cost" (Inside
+   * Information, CR 118.9).
+   */
+  playableForLife?: true;
+  /**
+   * "For each nonland card type, you may cast a spell of that type from among the exiled cards"
+   * (Aminatou's Augury): the group whose permissions this card shares (`castsByType`).
+   */
+  playableOneOfType?: string;
+  /** Only a spell of one of these types counts for that group, and only the first (Chiss-Goria). */
+  playableOnceAs?: string;
+  /** "It has affinity for artifacts" once cast that way (Chiss-Goria). */
+  castWithAffinity?: string;
+  /** "Each land played this way enters tapped" (Lightstall Inquisitor). */
+  playedTapped?: true;
   /** "When you cast a spell this way" (The Ruinous Powers), for the player who may play it. */
   whenCastThisWay?: {
     ability: Ability;
@@ -846,6 +894,8 @@ export interface EngineStackObject extends StackObject {
    */
   divisionAmounts?: Record<ObjectId, number>;
   grantHasteOnResolution?: boolean | 'permanent';
+  /** A copy that gains haste and is sacrificed at the end step: whose (Nalfeshnee, Mizzix). */
+  fleeting?: 'endStep' | 'yourEndStep';
   /**
    * When that haste began, if before the permanent enters: mana's "it gains haste" (Hall of the
    * Bandit Lord) starts as the mana is spent (CR 613.7), so a later ability loss still beats it.
@@ -1044,6 +1094,8 @@ export interface EnginePlayerState extends PlayerState {
   spellsCastThisTurnRecords?: CastSpellRecord[];
   /** How many spells of each name this player has cast this game (Approach of the Second Sun). */
   spellsCastThisGame?: Record<string, number>;
+  /** How many cards of each name this player has cycled this game (Yidaro). */
+  cycledThisGame?: Record<string, number>;
   /** Names of spells this player has resolved this game, for Paradigm (CR 702.192). */
   resolvedSpellNames?: string[];
   /** Muldrotha-style graveyard play uses, keyed by the permanent type spent. */
@@ -1259,6 +1311,8 @@ export interface DamageShield {
   id: string;
   /** Its player gains life equal to the damage it prevents (Chant of Vitu-Ghazi). */
   gainsLife?: true;
+  /** The permanent it covers gets that many of these counters instead (Gatta and Luzzu). */
+  intoCounters?: string;
   /** "When damage is prevented this way" (New Way Forward), only from creatures if so noted. */
   thenTrigger?: { ability: Ability; onlyFromCreatures: boolean };
   /** The spell or ability that created it, as last known information. */
@@ -1381,6 +1435,10 @@ export interface EngineState extends GameState {
   additionalUpkeeps?: number;
   /** The players each player attacked on their latest turn, and on the one before (O-Kagachi). */
   attackedOnOwnTurns?: Record<PlayerId, { latest: PlayerId[]; before: PlayerId[] }>;
+  /** The creatures declared as attackers in a combat, still there or not (Tolsimir). */
+  declaredAttackers?: { combatId: string | undefined; attackerIds: ObjectId[] };
+  /** Which creature attacked whom in each player's latest combat, and the one before (Territorial Hellkite). */
+  combatAttacks?: Record<PlayerId, { latest: CombatAttack[]; before: CombatAttack[] }>;
   /** End steps begun this turn: "the first end step of the turn" (Y'shtola Rhul). */
   endStepsThisTurn?: number;
   /** End steps still to come right after this one (CR 500.8). */
@@ -1427,6 +1485,8 @@ export interface EngineState extends GameState {
     all: boolean;
     /** "That other creatures would deal" (Haze Frog): all of it but what this object deals. */
     exceptSources?: ObjectId[];
+    /** "To you this combat" (Suppressor Skyguard): the combat it covers, by player. */
+    duringCombat?: Record<PlayerId, string>;
     players: Record<PlayerId, boolean>;
     tokenSpecs?: Record<PlayerId, import('../cards/ability').TokenSpec>;
   };
@@ -1463,6 +1523,13 @@ export interface EngineState extends GameState {
   }[];
   /** Life owed to players whose shield prevented damage, gained right after that event. */
   preventedLifeGain?: { playerId: PlayerId; amount: number }[];
+  /** Counters owed to permanents whose shield prevented damage, put on them right after it too. */
+  preventedCounters?: {
+    objectId: ObjectId;
+    counter: string;
+    amount: number;
+    source: import('../effects/resolve').EffectSource;
+  }[];
   /** Who chooses how each player votes this turn: the last such effect (Illusion of Choice). */
   voteChooser?: PlayerId;
   /** "Until your next turn, you can't be attacked except by …" (Island Sanctuary). */
@@ -1564,6 +1631,13 @@ export interface EngineState extends GameState {
   attackRequirements?: AttackRequirementEntry[];
   /** Creatures that can't block because of a resolved spell or ability, until it expires. */
   blockRestrictions?: BlockRestrictionEntry[];
+  /**
+   * Day or night (CR 731): neither until an effect makes it one. As each turn's untap step begins,
+   * what the last turn's player cast decides whether it changes (CR 731.2).
+   */
+  dayNight?: { now: 'day' | 'night'; turnPlayerId: PlayerId };
+  /** The types of the spells cast from each group of `playableOneOfType` cards. */
+  castsByType?: Record<string, string[][]>;
   /** Whoever chooses this turn's attackers and blockers in place of the usual players (Master Warcraft). */
   combatChoices?: CombatChoiceEntry[];
   /** Seat-direction limits on whom players may attack, until they expire (Teyo). */
@@ -1844,6 +1918,12 @@ export interface TurnHistory {
   died?: SelectorCandidate[];
   /** Each creature declared as an attacker, as it was then; `controllerId` attacked with it. */
   attacked?: SelectorCandidate[];
+  /** Each creature declared attacking a player, not a planeswalker (Ramses). */
+  attackedPlayers?: { playerId: PlayerId; attacker: SelectorCandidate }[];
+  /** Each permanent that dealt a player combat damage, as it did (Admiral Beckett Brass). */
+  combatDamagers?: { playerId: PlayerId; objectId: ObjectId; dealer: SelectorCandidate }[];
+  /** How many times each player investigated. */
+  investigated?: Record<PlayerId, number>;
   /** Players under whose control a permanent left the battlefield (revolt). */
   permanentLeftBattlefield?: Record<PlayerId, true>;
   /** Players who descended: a permanent card was put into their graveyard from anywhere (CR 700.11). */
