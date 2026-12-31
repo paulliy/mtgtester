@@ -1,0 +1,72 @@
+{
+  "schemaVersion": 1,
+  "card": "Armed and Armored",
+  "supportCards": [
+    {
+      "name": "Scenario Dwarf",
+      "typeLine": "Creature — Dwarf",
+      "manaCost": "{1}",
+      "oracleText": "",
+      "power": "2",
+      "toughness": "2"
+    },
+    {
+      "name": "Scenario Wagon",
+      "typeLine": "Artifact — Vehicle",
+      "manaCost": "{2}",
+      "oracleText": "Crew 2",
+      "power": "4",
+      "toughness": "4"
+    },
+    {
+      "name": "Scenario Blade",
+      "typeLine": "Artifact — Equipment",
+      "manaCost": "{1}",
+      "oracleText": "Equipped creature gets +1/+1.\nEquip {3}"
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "armed-and-armored-outfits-a-dwarf",
+      "title": "Armed and Armored: suit up",
+      "clauses": [1],
+      "instructions": [
+        "Cast Armed and Armored.",
+        "Choose Scenario Dwarf and attach Scenario Blade to it."
+      ],
+      "expectedOutcome": "Scenario Dwarf is 3/3, and Scenario Wagon is a 4/4 artifact creature.",
+      "seats": {
+        "P1": {
+          "hand": ["Armed and Armored"],
+          "battlefield": ["Scenario Dwarf", "Scenario Wagon", "Scenario Blade", "Plains", "Plains"]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/^Cast Armed and Armored/"
+        },
+        {
+          "player": "P1",
+          "choose": "/Scenario Blade/"
+        }
+      ],
+      "expect": [
+        {
+          "stats": {
+            "card": "Scenario Dwarf",
+            "power": 3,
+            "toughness": 3
+          }
+        },
+        {
+          "stats": {
+            "card": "Scenario Wagon",
+            "power": 4,
+            "toughness": 4
+          }
+        }
+      ]
+    }
+  ]
+}

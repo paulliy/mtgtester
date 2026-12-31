@@ -24,6 +24,7 @@ import {
   getDefByOracleId,
   castingSpellsBlockedFor,
   raisedToMinimum,
+  exiledCastTax,
   spellCostIncreaseFor,
   targetingFromDefinition,
 } from '../state/queries';
@@ -230,6 +231,7 @@ function legalFreeCastSelections(
             const total = addGeneric(
               manaPortionOf(costs),
               commanderTax +
+                exiledCastTax(card, controllerId) +
                 spellCostIncreaseFor(preview, controllerId, card.zone, {
                   def: definition,
                   cardId: card.cardId,

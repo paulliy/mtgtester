@@ -1,0 +1,93 @@
+{
+  "schemaVersion": 1,
+  "card": "Scattering Stroke",
+  "supportCards": [
+    {
+      "name": "Scenario Colossus",
+      "typeLine": "Creature — Giant",
+      "manaCost": "{6}",
+      "oracleText": "",
+      "power": "6",
+      "toughness": "6"
+    },
+    {
+      "name": "Scenario Venom",
+      "typeLine": "Sorcery",
+      "manaCost": "{1}",
+      "oracleText": "Each player gets three poison counters."
+    },
+    {
+      "name": "Scenario Toy",
+      "typeLine": "Artifact",
+      "manaCost": "{1}",
+      "oracleText": ""
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "scattering-stroke-pays-for-a-toy",
+      "title": "Scattering Stroke: spare change",
+      "clauses": [1],
+      "instructions": [
+        "Cast Scenario Venom and counter it yourself with Scattering Stroke.",
+        "Clash with P2. Your Scenario Colossus wins.",
+        "In your second main phase, add {C} and cast Scenario Toy with it."
+      ],
+      "expectedOutcome": "Scenario Toy is on the battlefield, though all your lands were tapped.",
+      "continue": {
+        "throughCombat": true,
+        "toPostcombatMain": true
+      },
+      "seats": {
+        "P1": {
+          "hand": ["Scattering Stroke", "Scenario Venom", "Scenario Toy"],
+          "battlefield": ["Island", "Island", "Island", "Island", "Swamp"],
+          "libraryTop": ["Scenario Colossus"]
+        },
+        "P2": {
+          "libraryTop": ["Island"]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/^Cast Scenario Venom/"
+        },
+        {
+          "player": "P1",
+          "choose": "/^Cast Scattering Stroke/",
+          "targets": ["Scenario Venom"]
+        },
+        {
+          "player": "P1",
+          "choose": "/P2/"
+        },
+        {
+          "player": "P1",
+          "choose": "/^Keep Scenario Colossus/"
+        },
+        {
+          "player": "P2",
+          "choose": "/^Keep/"
+        },
+        {
+          "player": "P1",
+          "choose": "/^(Yes|Use|Accept|Add|Do)/"
+        },
+        {
+          "player": "P1",
+          "choose": "/^Cast Scenario Toy/"
+        }
+      ],
+      "expect": [
+        {
+          "zone": {
+            "player": "P1",
+            "zone": "battlefield",
+            "has": ["Scenario Toy"]
+          }
+        }
+      ]
+    }
+  ]
+}

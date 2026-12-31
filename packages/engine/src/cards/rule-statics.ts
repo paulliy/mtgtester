@@ -988,6 +988,8 @@ export type RuleStatic =
    */
   /** "Your life total can't change" (Platinum Emperion): no gain, loss or payment (CR 119.7-119.8). */
   | { kind: 'lifeTotalCantChange' }
+  /** "Players can't lose life" (Everybody Lives!): they can still gain it. */
+  | { kind: 'cantLoseLife' }
   /**
    * "If you control a creature, damage that would reduce your life total to less than 1 reduces it
    * to 1 instead" (Worship): the damage is still dealt; only the life lost to it stops at 1.

@@ -1,0 +1,81 @@
+{
+  "schemaVersion": 1,
+  "card": "Read the Runes",
+  "supportCards": [
+    {
+      "name": "Scenario Toy",
+      "typeLine": "Artifact",
+      "manaCost": "{1}",
+      "oracleText": ""
+    },
+    {
+      "name": "Scenario Bear",
+      "typeLine": "Creature — Bear",
+      "manaCost": "{1}",
+      "oracleText": "",
+      "power": "2",
+      "toughness": "2"
+    },
+    {
+      "name": "Scenario Brute",
+      "typeLine": "Creature — Ogre",
+      "manaCost": "{2}",
+      "oracleText": "",
+      "power": "4",
+      "toughness": "4"
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "read-the-runes-pays-both-ways",
+      "title": "Read the Runes: the price of knowledge",
+      "clauses": [1],
+      "instructions": [
+        "Cast Read the Runes with X as 2 and draw Scenario Bear and Scenario Brute.",
+        "Sacrifice Scenario Toy for one, and discard Scenario Bear for the other."
+      ],
+      "expectedOutcome": "You kept Scenario Brute.",
+      "seats": {
+        "P1": {
+          "hand": ["Read the Runes"],
+          "battlefield": ["Scenario Toy", "Island", "Island", "Island"],
+          "libraryTop": ["Scenario Bear", "Scenario Brute"]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/^Cast Read the Runes.*X ?= ?2/"
+        },
+        {
+          "player": "P1",
+          "choose": "/^Sacrifice Scenario Toy/"
+        },
+        {
+          "player": "P1",
+          "choose": "/^Don/"
+        },
+        {
+          "player": "P1",
+          "choose": "/^Discard Scenario Bear/"
+        }
+      ],
+      "expect": [
+        {
+          "zone": {
+            "player": "P1",
+            "zone": "hand",
+            "has": ["Scenario Brute"]
+          }
+        },
+        {
+          "zone": {
+            "player": "P1",
+            "zone": "graveyard",
+            "has": ["Scenario Toy", "Scenario Bear"]
+          }
+        }
+      ]
+    }
+  ]
+}

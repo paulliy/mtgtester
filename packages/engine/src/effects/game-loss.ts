@@ -7,12 +7,13 @@ import type { PlayerId } from '@mtg/shared';
 import { STARTING_LIFE } from '../cards/condition';
 import type { GameGen } from '../decisions';
 import { emit } from '../log/log';
+import { plainOption } from '../present';
 import { moveObject } from '../state/objects';
 import { gatherRuleStatics } from '../state/queries';
 import type { EnginePermanent, EnginePlayerState, GameContext } from '../state/types';
 import { chooseCard } from './choose';
 import { matchesSelector } from './continuous';
-import { gainLife, loseLife } from './resolve';
+import { drawCards, gainLife, loseLife } from './resolve';
 
 /**
  * "If you would lose the game, instead exile this and your life total becomes N" (CR 614.1a).
@@ -26,6 +27,15 @@ export function* replaceGameLoss(ctx: GameContext, player: EnginePlayerState): G
     const permanent = ctx.state.battlefield.find((perm) => perm.cardId === sourceCardId);
     if (permanent !== undefined)
       found.push({ permanent, life: rule.life === 'startingLife' ? STARTING_LIFE : rule.life });
+  }
+  const spells = ctx.state.gameLossReplacements ?? [];
+  const spell = spells.find((entry) => entry.playerId === player.id);
+  if (spell !== undefined && (found.length === 0 || (yield* prefersSpell(player, spell.source)))) {
+    spells.splice(spells.indexOf(spell), 1);
+    emit(ctx, 'gameLossReplaced', { player: player.id, source: spell.source }, player.id);
+    yield* drawCards(ctx, player, spell.draw);
+    yield* setLife(ctx, player, spell.life);
+    return true;
   }
   if (found.length === 0) return false;
   const chosen =
@@ -42,10 +52,32 @@ export function* replaceGameLoss(ctx: GameContext, player: EnginePlayerState): G
   if (used === undefined) return false;
   emit(ctx, 'gameLossReplaced', { player: player.id, source: used.permanent.name }, player.id);
   yield* moveObject(ctx, used.permanent, { zone: 'exile' });
-  // CR 119.5: a life total "becomes" a number by gaining or losing the difference.
-  if (player.life < used.life) yield* gainLife(ctx, player, used.life - player.life);
-  else loseLife(ctx, player, player.life - used.life);
+  yield* setLife(ctx, player, used.life);
   return true;
+}
+
+/** CR 119.5: a life total "becomes" a number by gaining or losing the difference. */
+function* setLife(ctx: GameContext, player: EnginePlayerState, life: number): GameGen<void> {
+  if (player.life < life) yield* gainLife(ctx, player, life - player.life);
+  else loseLife(ctx, player, player.life - life);
+}
+
+/** Two replacements apply to the same loss: the player losing picks one (CR 616.1). */
+function* prefersSpell(player: EnginePlayerState, source: string): GameGen<boolean> {
+  const answer = yield {
+    decisionType: 'general',
+    player: player.id,
+    prompt: 'You would lose the game: which effect applies instead?',
+    options: [
+      plainOption({ type: 'accept', description: `Use ${source}`, verb: source }),
+      plainOption({
+        type: 'decline',
+        description: 'Exile a permanent instead',
+        verb: 'Exile a permanent',
+      }),
+    ],
+  };
+  return answer.index === 0;
 }
 
 /** Does damage stop at 1 life for this player ("if you control a creature", Worship)? */

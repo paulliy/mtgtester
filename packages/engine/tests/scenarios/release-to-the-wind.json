@@ -1,0 +1,59 @@
+{
+  "schemaVersion": 1,
+  "card": "Release to the Wind",
+  "supportCards": [
+    {
+      "name": "Scenario Brute",
+      "typeLine": "Creature — Ogre",
+      "manaCost": "{2}",
+      "oracleText": "",
+      "power": "4",
+      "toughness": "4"
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "release-to-the-wind-casts-it-again",
+      "title": "Release to the Wind: one more time",
+      "clauses": [1],
+      "instructions": [
+        "Cast Release to the Wind on your own Scenario Brute.",
+        "Cast Scenario Brute from exile for free."
+      ],
+      "expectedOutcome": "Scenario Brute is back on the battlefield, and you paid nothing for it.",
+      "seats": {
+        "P1": {
+          "hand": ["Release to the Wind"],
+          "battlefield": ["Scenario Brute", "Island", "Island", "Island"]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/^Cast Release to the Wind/",
+          "targets": ["Scenario Brute"]
+        },
+        {
+          "player": "P1",
+          "choose": "/^Cast Scenario Brute/"
+        }
+      ],
+      "expect": [
+        {
+          "zone": {
+            "player": "P1",
+            "zone": "battlefield",
+            "has": ["Scenario Brute"]
+          }
+        },
+        {
+          "event": {
+            "type": "castSpell",
+            "payload": "Scenario Brute",
+            "count": 1
+          }
+        }
+      ]
+    }
+  ]
+}

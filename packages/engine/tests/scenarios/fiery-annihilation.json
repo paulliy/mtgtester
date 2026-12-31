@@ -1,0 +1,70 @@
+{
+  "schemaVersion": 1,
+  "card": "Fiery Annihilation",
+  "supportCards": [
+    {
+      "name": "Scenario Brute",
+      "typeLine": "Creature — Ogre",
+      "manaCost": "{2}",
+      "oracleText": "",
+      "power": "4",
+      "toughness": "4"
+    },
+    {
+      "name": "Scenario Blade",
+      "typeLine": "Artifact — Equipment",
+      "manaCost": "{1}",
+      "oracleText": "Equipped creature gets +1/+1.\nEquip {3}"
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "fiery-annihilation-takes-the-blade",
+      "title": "Fiery Annihilation: and the sword too",
+      "clauses": [1],
+      "instructions": [
+        "Cast Fiery Annihilation on Scenario Brute, which carries Scenario Blade.",
+        "Choose Scenario Blade as well."
+      ],
+      "expectedOutcome": "Both are in exile.",
+      "seats": {
+        "P1": {
+          "hand": ["Fiery Annihilation"],
+          "battlefield": ["Mountain", "Mountain", "Mountain"]
+        },
+        "P2": {
+          "battlefield": [
+            "Scenario Brute",
+            {
+              "card": "Scenario Blade",
+              "attachedTo": {
+                "player": "P2",
+                "card": "Scenario Brute"
+              }
+            }
+          ]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/^Cast Fiery Annihilation/",
+          "targets": ["Scenario Brute"]
+        },
+        {
+          "player": "P1",
+          "choose": "/^Target Scenario Blade/"
+        }
+      ],
+      "expect": [
+        {
+          "zone": {
+            "player": "P2",
+            "zone": "exile",
+            "has": ["Scenario Brute", "Scenario Blade"]
+          }
+        }
+      ]
+    }
+  ]
+}

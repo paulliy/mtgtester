@@ -1,0 +1,62 @@
+{
+  "schemaVersion": 1,
+  "card": "Become Anonymous",
+  "supportCards": [
+    {
+      "name": "Scenario Colossus",
+      "typeLine": "Creature — Giant",
+      "manaCost": "{6}",
+      "oracleText": "",
+      "power": "6",
+      "toughness": "6"
+    },
+    {
+      "name": "Scenario Bear",
+      "typeLine": "Creature — Bear",
+      "manaCost": "{1}",
+      "oracleText": "",
+      "power": "2",
+      "toughness": "2"
+    },
+    {
+      "name": "Scenario Brute",
+      "typeLine": "Creature — Ogre",
+      "manaCost": "{2}",
+      "oracleText": "",
+      "power": "4",
+      "toughness": "4"
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "become-anonymous-three-strangers",
+      "title": "Become Anonymous: which is which?",
+      "clauses": [1],
+      "instructions": ["Cast Become Anonymous on Scenario Colossus."],
+      "expectedOutcome": "You control three tapped face-down 2/2 creatures.",
+      "seats": {
+        "P1": {
+          "hand": ["Become Anonymous"],
+          "battlefield": ["Scenario Colossus", "Island", "Island", "Island", "Island"],
+          "libraryTop": ["Scenario Bear", "Scenario Brute"]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/^Cast Become Anonymous/",
+          "targets": ["Scenario Colossus"]
+        }
+      ],
+      "expect": [
+        {
+          "event": {
+            "type": "zoneChange",
+            "payload": "Face-down permanent",
+            "count": 6
+          }
+        }
+      ]
+    }
+  ]
+}

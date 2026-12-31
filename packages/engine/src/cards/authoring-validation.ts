@@ -202,6 +202,18 @@ function validateTargets(
         path: `${at}.differentFromSlots`,
         message: 'another target requires earlier ordinary slots',
       });
+    if (
+      spec.relatedTo !== undefined &&
+      (!integer(spec.relatedTo.slot) ||
+        spec.relatedTo.slot >= slot ||
+        targets[spec.relatedTo.slot] === undefined ||
+        targets[spec.relatedTo.slot]!.count !== undefined ||
+        !['sameController', 'attached'].includes(spec.relatedTo.how))
+    )
+      issues.push({
+        path: `${at}.relatedTo`,
+        message: 'a related target requires an earlier ordinary slot',
+      });
     if (spec.differentPlayerTargetSlots !== undefined) {
       const others = spec.differentPlayerTargetSlots;
       if (
@@ -1705,8 +1717,12 @@ function visit(value: unknown, path: string, issues: AuthoringIssue[], scope?: S
         eventObject: 'permanent',
         providedEventObject: 'permanent',
       });
-    } else if (key === 'then' && record['op'] === 'forEachChosen') {
-      // Each chosen permanent in turn is the trigger object.
+    } else if (
+      key === 'then' &&
+      (record['op'] === 'forEachChosen' ||
+        (record['op'] === 'chooseThen' && owningScope?.eventObject === undefined))
+    ) {
+      // Each chosen permanent in turn, or the one chosen, is the trigger object.
       visit(entry, `${path}.${key}`, issues, {
         ...(owningScope ?? { targets: [] }),
         eventObject: 'permanent',
@@ -1936,6 +1952,13 @@ function nestedScope(
   if (mana.length > 0) return { ...(owningScope ?? { targets: [] }), providedScopeFields: mana };
   // "That player" in a villainous choice is whoever faces it.
   if (key === 'options' && record['op'] === 'villainousChoice' && owningScope !== undefined)
+    return { ...owningScope, eventPlayer: true };
+  // "Then faces a villainous choice": what follows is about the permanent's owner.
+  if (
+    key === 'ownerThen' &&
+    record['op'] === 'shuffleTargetIntoLibrary' &&
+    owningScope !== undefined
+  )
     return { ...owningScope, eventPlayer: true };
   // "For each flip you lose, ~ deals 3 damage to that player" (Mutalith Vortex Beast).
   if (

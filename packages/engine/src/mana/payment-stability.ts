@@ -181,6 +181,7 @@ const PAYMENT_FIXED_CONDITION_KINDS: ReadonlySet<string> = new Set([
   'duringYourMainPhase',
   'beforeAttackersDeclared',
   'castDuringYourMainPhase',
+  'controlledAsYouCast',
   'castFromGraveyard',
   'wasKicked',
   'sourceWasCast',

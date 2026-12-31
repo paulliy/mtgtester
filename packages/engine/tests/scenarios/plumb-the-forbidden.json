@@ -1,0 +1,69 @@
+{
+  "schemaVersion": 1,
+  "card": "Plumb the Forbidden",
+  "supportCards": [
+    {
+      "name": "Scenario Bear",
+      "typeLine": "Creature — Bear",
+      "manaCost": "{1}",
+      "oracleText": "",
+      "power": "2",
+      "toughness": "2"
+    },
+    {
+      "name": "Scenario Brute",
+      "typeLine": "Creature — Ogre",
+      "manaCost": "{2}",
+      "oracleText": "",
+      "power": "4",
+      "toughness": "4"
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "plumb-the-forbidden-copies-twice",
+      "title": "Plumb the Forbidden: three for three",
+      "clauses": [1, 2],
+      "instructions": ["Cast Plumb the Forbidden, sacrificing Scenario Bear and Scenario Brute."],
+      "expectedOutcome": "Two copies resolve before it, so you draw three cards and lose 3 life.",
+      "seats": {
+        "P1": {
+          "hand": ["Plumb the Forbidden"],
+          "battlefield": ["Scenario Bear", "Scenario Brute", "Swamp", "Swamp"]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/^Cast Plumb the Forbidden.*replicate 2/"
+        },
+        {
+          "player": "P1",
+          "choose": "/^Sacrifice Scenario Bear/"
+        }
+      ],
+      "expect": [
+        {
+          "life": {
+            "player": "P1",
+            "equals": 37
+          }
+        },
+        {
+          "event": {
+            "type": "draw",
+            "payload": "P1",
+            "count": 3
+          }
+        },
+        {
+          "zone": {
+            "player": "P1",
+            "zone": "graveyard",
+            "has": ["Scenario Bear", "Scenario Brute"]
+          }
+        }
+      ]
+    }
+  ]
+}

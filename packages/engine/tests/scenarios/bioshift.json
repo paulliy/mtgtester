@@ -1,0 +1,76 @@
+{
+  "schemaVersion": 1,
+  "card": "Bioshift",
+  "supportCards": [
+    {
+      "name": "Scenario Bear",
+      "typeLine": "Creature — Bear",
+      "manaCost": "{1}",
+      "oracleText": "",
+      "power": "2",
+      "toughness": "2"
+    },
+    {
+      "name": "Scenario Brute",
+      "typeLine": "Creature — Ogre",
+      "manaCost": "{2}",
+      "oracleText": "",
+      "power": "4",
+      "toughness": "4"
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "bioshift-moves-two",
+      "title": "Bioshift: hand-me-down strength",
+      "clauses": [1],
+      "instructions": [
+        "Cast Bioshift from Scenario Bear, which has three +1/+1 counters, onto Scenario Brute.",
+        "Move two counters."
+      ],
+      "expectedOutcome": "Scenario Bear is 3/3, and Scenario Brute is 6/6.",
+      "seats": {
+        "P1": {
+          "hand": ["Bioshift"],
+          "battlefield": [
+            {
+              "card": "Scenario Bear",
+              "counters": {
+                "+1/+1": 3
+              }
+            },
+            "Scenario Brute",
+            "Island"
+          ]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/^Cast Bioshift/",
+          "targets": ["Scenario Bear", "Scenario Brute"]
+        },
+        {
+          "player": "P1",
+          "choose": "/^Move 2/"
+        }
+      ],
+      "expect": [
+        {
+          "stats": {
+            "card": "Scenario Bear",
+            "power": 3,
+            "toughness": 3
+          }
+        },
+        {
+          "stats": {
+            "card": "Scenario Brute",
+            "power": 6,
+            "toughness": 6
+          }
+        }
+      ]
+    }
+  ]
+}

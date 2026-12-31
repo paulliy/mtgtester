@@ -1,0 +1,92 @@
+{
+  "schemaVersion": 1,
+  "card": "Synthetic Destiny",
+  "supportCards": [
+    {
+      "name": "Scenario Bear",
+      "typeLine": "Creature — Bear",
+      "manaCost": "{1}",
+      "oracleText": "",
+      "power": "2",
+      "toughness": "2"
+    },
+    {
+      "name": "Scenario Cub",
+      "typeLine": "Creature — Bear",
+      "manaCost": "{1}",
+      "oracleText": "",
+      "power": "2",
+      "toughness": "2"
+    },
+    {
+      "name": "Scenario Brute",
+      "typeLine": "Creature — Ogre",
+      "manaCost": "{2}",
+      "oracleText": "",
+      "power": "4",
+      "toughness": "4"
+    },
+    {
+      "name": "Scenario Colossus",
+      "typeLine": "Creature — Giant",
+      "manaCost": "{6}",
+      "oracleText": "",
+      "power": "6",
+      "toughness": "6"
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "synthetic-destiny-trades-up",
+      "title": "Synthetic Destiny: an upgrade",
+      "clauses": [1],
+      "instructions": [
+        "Cast Synthetic Destiny with Scenario Bear and Scenario Cub on your side.",
+        "Go to the end step."
+      ],
+      "expectedOutcome": "Scenario Brute and Scenario Colossus come from your library.",
+      "continue": {
+        "toEndStep": true
+      },
+      "seats": {
+        "P1": {
+          "hand": ["Synthetic Destiny"],
+          "battlefield": [
+            "Scenario Bear",
+            "Scenario Cub",
+            "Island",
+            "Island",
+            "Island",
+            "Island",
+            "Island",
+            "Island"
+          ],
+          "libraryTop": ["Island", "Scenario Brute", "Scenario Colossus"]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/^Cast Synthetic Destiny/"
+        }
+      ],
+      "expect": [
+        {
+          "zone": {
+            "player": "P1",
+            "zone": "battlefield",
+            "has": ["Scenario Brute", "Scenario Colossus"],
+            "lacks": ["Scenario Bear"]
+          }
+        },
+        {
+          "zone": {
+            "player": "P1",
+            "zone": "exile",
+            "has": ["Scenario Bear", "Scenario Cub"]
+          }
+        }
+      ]
+    }
+  ]
+}

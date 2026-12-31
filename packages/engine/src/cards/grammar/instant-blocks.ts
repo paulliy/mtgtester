@@ -21,6 +21,8 @@ import { counterSpellTarget } from '../target-builders';
 import { constant } from '../value';
 import { emptyCost } from '../../mana/cost';
 
+import { ACT_BLOCKS } from './instant-acts';
+import { TRADE_BLOCKS } from './instant-trades';
 import { FEAT_BLOCKS } from './instant-feats';
 import { parseAmount } from './words';
 
@@ -420,7 +422,7 @@ export function parseInstantBlock(
       },
     ];
   }
-  for (const [pattern, read] of [...BLOCKS, ...FEAT_BLOCKS]) {
+  for (const [pattern, read] of [...BLOCKS, ...FEAT_BLOCKS, ...ACT_BLOCKS, ...TRADE_BLOCKS]) {
     const match = body.match(pattern);
     if (match === null) continue;
     const slots: TargetSpec[] = [];

@@ -1,0 +1,73 @@
+{
+  "schemaVersion": 1,
+  "card": "Semester's End",
+  "supportCards": [
+    {
+      "name": "Scenario Bear",
+      "typeLine": "Creature — Bear",
+      "manaCost": "{1}",
+      "oracleText": "",
+      "power": "2",
+      "toughness": "2"
+    },
+    {
+      "name": "Scenario Brute",
+      "typeLine": "Creature — Ogre",
+      "manaCost": "{2}",
+      "oracleText": "",
+      "power": "4",
+      "toughness": "4"
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "semesters-end-brings-them-back",
+      "title": "Semester’s End: back after the break",
+      "clauses": [1],
+      "instructions": [
+        "Cast Semester’s End on Scenario Bear and Scenario Brute.",
+        "Go to the end step."
+      ],
+      "expectedOutcome": "Both return, each with a +1/+1 counter.",
+      "continue": {
+        "toEndStep": true
+      },
+      "seats": {
+        "P1": {
+          "hand": ["Semester's End"],
+          "battlefield": ["Scenario Bear", "Scenario Brute", "Plains", "Plains", "Plains", "Plains"]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/^Cast Semester's End/"
+        },
+        {
+          "player": "P1",
+          "choose": "/^Target Scenario Bear/"
+        },
+        {
+          "player": "P1",
+          "choose": "/^Target Scenario Brute/"
+        }
+      ],
+      "expect": [
+        {
+          "stats": {
+            "card": "Scenario Bear",
+            "power": 3,
+            "toughness": 3
+          }
+        },
+        {
+          "stats": {
+            "card": "Scenario Brute",
+            "power": 5,
+            "toughness": 5
+          }
+        }
+      ]
+    }
+  ]
+}

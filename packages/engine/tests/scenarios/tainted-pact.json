@@ -1,0 +1,75 @@
+{
+  "schemaVersion": 1,
+  "card": "Tainted Pact",
+  "supportCards": [
+    {
+      "name": "Scenario Bear",
+      "typeLine": "Creature — Bear",
+      "manaCost": "{1}",
+      "oracleText": "",
+      "power": "2",
+      "toughness": "2"
+    },
+    {
+      "name": "Scenario Brute",
+      "typeLine": "Creature — Ogre",
+      "manaCost": "{2}",
+      "oracleText": "",
+      "power": "4",
+      "toughness": "4"
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "tainted-pact-digs-for-a-brute",
+      "title": "Tainted Pact: not that one",
+      "clauses": [1],
+      "instructions": [
+        "Cast Tainted Pact. You exile an Island, then Scenario Bear, then Scenario Brute.",
+        "Take Scenario Brute."
+      ],
+      "expectedOutcome": "Scenario Brute is in your hand, and the other two are in exile.",
+      "seats": {
+        "P1": {
+          "hand": ["Tainted Pact"],
+          "battlefield": ["Swamp", "Swamp"],
+          "libraryTop": ["Island", "Scenario Bear", "Scenario Brute"]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/^Cast Tainted Pact/"
+        },
+        {
+          "player": "P1",
+          "choose": "/^Exile another/"
+        },
+        {
+          "player": "P1",
+          "choose": "/^Exile another/"
+        },
+        {
+          "player": "P1",
+          "choose": "/^Take Scenario Brute/"
+        }
+      ],
+      "expect": [
+        {
+          "zone": {
+            "player": "P1",
+            "zone": "hand",
+            "has": ["Scenario Brute"]
+          }
+        },
+        {
+          "zone": {
+            "player": "P1",
+            "zone": "exile",
+            "has": ["Island", "Scenario Bear"]
+          }
+        }
+      ]
+    }
+  ]
+}

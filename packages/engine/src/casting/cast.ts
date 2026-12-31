@@ -69,6 +69,7 @@ import {
   manaSourcesFor,
   spellHasConvoke,
   getDefByOracleId,
+  exiledCastTax,
   spellCostIncreaseFor,
   hasInstantTiming,
   alternativeCostPermissions,
@@ -1212,7 +1213,7 @@ function* proposeCast(
   // Every alternative cost still announces modes, pays additional costs, and includes the
   // commander tax (CR 118.9d, 601.2b/f). Only the printed mana-cost component is replaced.
   if (resolutionPermission !== undefined || plotCast) cost = emptyCost();
-  if (airbendCast) cost = AIRBEND_COST;
+  if (airbendCast) cost = obj.airbentFree === true ? emptyCost() : AIRBEND_COST;
   // "Toughness X or less" (Finale of Eternity) is measured against the X announced here.
   abilityDef = bindSpellX(abilityDef, payload.x ?? 0);
   if (
@@ -1227,6 +1228,7 @@ function* proposeCast(
     addGeneric(
       cost,
       tax +
+        exiledCastTax(obj, player.id) +
         spellCostIncreaseFor(ctx, player.id, obj.zone, {
           def: printedSpellDef,
           cardId: obj.cardId,
