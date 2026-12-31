@@ -280,6 +280,9 @@ export function* runPrioritySequence(ctx: GameContext): GameGen<void> {
         count: repeat && previous !== null ? previous.count + 1 : 1,
         resources: resourcesOf(ctx, player),
       };
+      // Each action's costs are events of their own: two lands sacrificed to two activations were
+      // not put into the graveyard at once.
+      ctx.state.instructionNum = (ctx.state.instructionNum ?? 0) + 1;
       yield* applyPriorityAction(ctx, player, payload, outcome);
       passesInARow = 0;
       // CR 117.3c: the actor retains priority; holder unchanged.

@@ -242,9 +242,6 @@ export function* applyPriorityAction(
 ): GameGen<void> {
   // H1: the card is found before the action moves it, and announced once the action took effect.
   const provisional = provisionalUseOf(ctx, payload);
-  // Each action's costs are events of their own: two lands sacrificed to two activations were not
-  // put into the graveyard at once.
-  ctx.state.instructionNum = (ctx.state.instructionNum ?? 0) + 1;
   yield* applyPriorityActionBody(ctx, player, payload, outcome);
   if (provisional !== null) announceProvisionalUse(ctx, player, provisional);
 }
