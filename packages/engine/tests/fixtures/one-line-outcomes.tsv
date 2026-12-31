@@ -246,7 +246,7 @@ rank	outcome	definition
 911	modeled	bf05b475cfdb2c4c
 913	modeled	9d3d76695f2dd806
 914	modeled	1277d079a4f8fa01
-916	blocked	e233ae698ec3ec40
+916	modeled	9b419118a103e57e
 917	modeled	2da4f4b4728d821e
 918	modeled	db0f92dfc01c956c
 919	modeled	827e4f0b02067da1
@@ -1495,7 +1495,7 @@ rank	outcome	definition
 3823	modeled	c70b7d56911d7e38
 3827	modeled	a15aebe02f9b6902
 3830	modeled	d2753e7b503253b7
-3832	blocked	09dc8b13c4b102ea
+3832	modeled	88ecbf91dd339570
 3836	modeled	4b4064fdd3201df8
 3837	blocked	5dfc444e0d5e9472
 3838	["instant/sorcery with no interpretable effect"]	fafbd391e312f263
@@ -1986,7 +1986,7 @@ rank	outcome	definition
 4880	blocked	093eb106bb8170b4
 4888	modeled	ad9f0ac4c8b6f3c3
 4889	["instant/sorcery with no interpretable effect"]	d855b276f58d4274
-4890	blocked	63759412a7ad676b
+4890	modeled	0c2b6232e609231c
 4891	modeled	241591ced3fc5ece
 4892	blocked	036630cf59104146
 4893	modeled	c849bf12a4df2766
@@ -3036,7 +3036,7 @@ rank	outcome	definition
 7025	modeled	9e56f2462a3753d7
 7027	modeled	dbe68ebced454211
 7028	blocked	b5e046ac3adcfc26
-7033	blocked	0b8c4bc70dcae4c0
+7033	modeled	484949f13e385c2e
 7035	["unrecognized rules text: \"return the exiled card\" (no single linked exile)"]	fe51136f3c9c81b7
 7040	modeled	bd7e55fe178d7e90
 7042	blocked	2568630c25518f68
@@ -4379,7 +4379,7 @@ rank	outcome	definition
 9792	blocked	308db1ee1dec605f
 9796	modeled	1730be8c7c7d0708
 9797	blocked	a25cc2224b71620c
-9798	blocked	a30e3ef113718fb3
+9798	modeled	3dd71227d09f89cf
 9799	modeled	7e0b5d5acf4cd697
 9800	modeled	eaa929a91421e0c7
 9802	modeled	d4416caaeff79083
@@ -5055,7 +5055,7 @@ rank	outcome	definition
 11118	modeled	6a77b182aed0f1d1
 11119	blocked	4c85d250de029d0d
 11122	["instant/sorcery with no interpretable effect"]	8138bb9d586d060c
-11125	blocked	13c1787e7f2e4d2f
+11125	modeled	d30f4f97c4f026c0
 11127	modeled	8628d74516823f1b
 11128	modeled	95cc5b97a6bbaaf3
 11129	modeled	5873a60f411d6832

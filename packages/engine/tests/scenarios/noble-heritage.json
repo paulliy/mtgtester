@@ -1,0 +1,84 @@
+{
+  "schemaVersion": 1,
+  "card": "Noble Heritage",
+  "supportCards": [
+    {
+      "name": "Scenario Hero",
+      "typeLine": "Legendary Creature — Human",
+      "manaCost": "{2}",
+      "oracleText": "",
+      "power": "3",
+      "toughness": "3"
+    },
+    {
+      "name": "Scenario Cub",
+      "typeLine": "Creature — Bear",
+      "manaCost": "{1}",
+      "oracleText": "",
+      "power": "2",
+      "toughness": "2"
+    },
+    {
+      "name": "Scenario Bear",
+      "typeLine": "Creature — Bear",
+      "manaCost": "{1}",
+      "oracleText": "",
+      "power": "2",
+      "toughness": "2"
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "noble-heritage-strikes-a-deal",
+      "title": "Noble Heritage: counters for peace",
+      "clauses": [1],
+      "instructions": [
+        "Cast Scenario Hero, your commander.",
+        "Put two +1/+1 counters on it.",
+        "P2 puts two on Scenario Cub."
+      ],
+      "expectedOutcome": "Scenario Hero is a 5/5, Scenario Cub is a 4/4, and you have protection from P2.",
+      "commanders": {
+        "P1": ["Scenario Hero"]
+      },
+      "seats": {
+        "P1": {
+          "battlefield": ["Noble Heritage", "Plains", "Plains"]
+        },
+        "P2": {
+          "battlefield": ["Scenario Cub"]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/^Cast Scenario Hero/"
+        },
+        {
+          "player": "P1",
+          "choose": "/Scenario Hero/"
+        },
+        {
+          "player": "P2",
+          "choose": "/Scenario Cub/"
+        }
+      ],
+      "expect": [
+        {
+          "stats": {
+            "card": "Scenario Hero",
+            "power": 5,
+            "toughness": 5
+          }
+        },
+        {
+          "stats": {
+            "card": "Scenario Cub",
+            "power": 4,
+            "toughness": 4
+          }
+        }
+      ]
+    }
+  ]
+}

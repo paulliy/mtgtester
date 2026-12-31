@@ -1,0 +1,48 @@
+{
+  "schemaVersion": 1,
+  "card": "Cyber Conversion",
+  "supportCards": [
+    {
+      "name": "Scenario Dragon",
+      "typeLine": "Creature — Dragon",
+      "manaCost": "{4}{G}",
+      "oracleText": "Flying",
+      "power": "4",
+      "toughness": "4"
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "cyber-conversion-upgrades-a-dragon",
+      "title": "Cyber Conversion: a Dragon becomes a Cyberman",
+      "clauses": [1],
+      "instructions": ["Cast Cyber Conversion on Scenario Dragon."],
+      "expectedOutcome": "P2 has a face-down 2/2 where the Dragon was.",
+      "seats": {
+        "P1": {
+          "hand": ["Cyber Conversion"],
+          "battlefield": ["Island", "Island"]
+        },
+        "P2": {
+          "battlefield": ["Scenario Dragon"]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/^Cast Cyber/",
+          "targets": ["Scenario Dragon"]
+        }
+      ],
+      "expect": [
+        {
+          "stats": {
+            "card": "Face-down permanent",
+            "power": 2,
+            "toughness": 2
+          }
+        }
+      ]
+    }
+  ]
+}

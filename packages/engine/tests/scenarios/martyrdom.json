@@ -1,0 +1,76 @@
+{
+  "schemaVersion": 1,
+  "card": "Martyrdom",
+  "supportCards": [
+    {
+      "name": "Scenario Rampart",
+      "typeLine": "Creature — Wall",
+      "manaCost": "{1}",
+      "oracleText": "",
+      "power": "0",
+      "toughness": "6"
+    },
+    {
+      "name": "Scenario Bolt",
+      "typeLine": "Sorcery",
+      "manaCost": "{R}",
+      "oracleText": "Scenario Bolt deals 3 damage to any target."
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "martyrdom-takes-the-damage",
+      "title": "Martyrdom: a creature takes it for you",
+      "clauses": [1],
+      "instructions": [
+        "When P2 casts Scenario Bolt, cast Martyrdom on Scenario Rampart.",
+        "Activate Scenario Rampart twice, for yourself."
+      ],
+      "expectedOutcome": "You lose 1 life, and the other 2 damage is dealt to Scenario Rampart.",
+      "turn": {
+        "player": "P2",
+        "number": 5
+      },
+      "seats": {
+        "P1": {
+          "hand": ["Martyrdom"],
+          "battlefield": ["Scenario Rampart", "Plains", "Plains", "Plains"]
+        },
+        "P2": {
+          "hand": ["Scenario Bolt"],
+          "battlefield": ["Mountain"]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/^Cast Martyrdom/",
+          "targets": ["Scenario Rampart"]
+        },
+        {
+          "player": "P1",
+          "choose": "/next 1 damage/",
+          "targets": ["P1"]
+        },
+        {
+          "player": "P1",
+          "choose": "/next 1 damage/",
+          "targets": ["P1"]
+        },
+        {
+          "player": "P2",
+          "choose": "/^Cast Scenario Bolt/",
+          "targets": ["P1"]
+        }
+      ],
+      "expect": [
+        {
+          "life": {
+            "player": "P1",
+            "equals": 39
+          }
+        }
+      ]
+    }
+  ]
+}

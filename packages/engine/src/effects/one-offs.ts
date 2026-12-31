@@ -192,13 +192,18 @@ export function* resolveOneOff(
       const recipientId = tools.ref(effect.target);
       const self = tools.self();
       if (recipientId === null || self === undefined) return;
-      (ctx.state.peeledDamage ??= []).push({
-        id: `peel-${ctx.state.nextObjectNum++}`,
-        source: source.name,
-        recipientId,
-        toId: self.id,
-        amount: effect.amount,
-      });
+      // Activated twice, it takes the next two: one entry, so nobody orders identical effects.
+      const same = ctx.state.peeledDamage?.find(
+        (peel) => peel.recipientId === recipientId && peel.toId === self.id,
+      );
+      if (same !== undefined) same.amount += effect.amount;
+      else
+        (ctx.state.peeledDamage ??= []).push({
+          id: `peel-${ctx.state.nextObjectNum++}`,
+          recipientId,
+          toId: self.id,
+          amount: effect.amount,
+        });
       emit(ctx, 'nextDamageWillBeRedirected', {
         source: source.name,
         amount: effect.amount,
@@ -215,7 +220,8 @@ export function* resolveOneOff(
       for (const id of effect.targetSlot === undefined
         ? [tools.ref(effect.target ?? 0)]
         : tools.chosen(effect.targetSlot)) {
-        const perm = id === undefined || id === null ? undefined : findPermanent(ctx, id as ObjectId);
+        const perm =
+          id === undefined || id === null ? undefined : findPermanent(ctx, id as ObjectId);
         if (perm !== undefined) turnPermanentFaceDown(ctx, source, perm, effect.changes);
       }
   }

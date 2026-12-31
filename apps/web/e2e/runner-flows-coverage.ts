@@ -22974,5 +22974,68 @@ export function coverageFlows(h: Helpers): Record<string, Flow> {
         permanent(page, 'P1', 'Invasion of Tolvada').locator('.counters').filter({ hasText: '2' }),
       );
     },
+    'demonic-consultation-finds-its-card': async (page) => {
+      await castOnly(page, 'Demonic Consultation');
+      await passStackUntil(
+        page,
+        page.getByRole('button', { name: /^Name Scenario Titan/ }).first(),
+      );
+      await page
+        .getByRole('button', { name: /^Name Scenario Titan/ })
+        .first()
+        .click();
+      if (await visibleSoon(confirmButton(page))) await confirmButton(page).click();
+      await passStackUntil(page, hand(page, 'Scenario Titan'));
+      await passStackUntil(page, inZone(page, 'P1', 'Exile', 'Scenario Bear'));
+    },
+    'cyber-conversion-upgrades-a-dragon': async (page) => {
+      await castTargeting(page, 'Cyber Conversion', ['P2', 'Scenario Dragon']);
+      await expect(permanent(page, 'P2', 'Face-down permanent')).toHaveCount(1);
+      await passStackUntil(page, logLine(page, /Scenario Dragon is turned face down/));
+    },
+    'priority-boarding-plays-the-top-card': async (page) => {
+      await activateOnly(page, "Bucknard's Everfull Purse");
+      await passStackUntil(page, page.getByRole('button', { name: /^Yes/ }).first());
+      await page.getByRole('button', { name: /^Yes/ }).first().click();
+      await passStackUntil(page, page.getByRole('button', { name: /^Yes/ }).first());
+      await page.getByRole('button', { name: /^Yes/ }).first().click();
+      const exiled = page
+        .getByRole('button', { name: /Forest/ })
+        .and(actionable(page))
+        .first();
+      await passStackUntil(page, exiled);
+      await exiled.click();
+      if (await visibleSoon(confirmButton(page))) await confirmButton(page).click();
+      await passStackUntil(page, permanent(page, 'P1', 'Forest').first());
+    },
+    'martyrdom-takes-the-damage': async (page) => {
+      await passUntil(page, hand(page, 'Martyrdom').and(actionable(page)).first());
+      await castTargeting(page, 'Martyrdom', ['P1', 'Scenario Rampart']);
+      await activateAtPlayer(page, 'Scenario Rampart', 'P1');
+      await activateAtPlayer(page, 'Scenario Rampart', 'P1');
+      await passUntil(page, logLine(page, /Scenario Rampart/));
+      await passUntil(page, life(page, 'P1').filter({ hasText: '39' }));
+    },
+    'ob-nixilis-of-the-black-oath-emblem': async (page) => {
+      await activateNamed(page, 'Ob Nixilis of the Black Oath', /emblem/);
+      await passUntil(page, page.getByRole('button', { name: /gain X life/ }).first());
+      await page
+        .getByRole('button', { name: /gain X life/ })
+        .first()
+        .click();
+      if (await visibleSoon(confirmButton(page))) await confirmButton(page).click();
+      await passUntil(page, life(page, 'P1').filter({ hasText: '46' }));
+      await passStackUntil(page, hand(page, 'Scenario Bear'));
+    },
+    'noble-heritage-strikes-a-deal': async (page) => {
+      const commander = page.locator('.command-zone .commander-card.actionable').first();
+      await passUntil(page, commander);
+      await commander.click();
+      if (await visibleSoon(confirmButton(page))) await confirmButton(page).click();
+      await passStackUntil(page, cardChoice(page, 'Scenario Hero', 'Choose'));
+      await cardChoice(page, 'Scenario Hero', 'Choose').click();
+      await passStackUntil(page, powerToughness(page, 'P1', 'Scenario Hero', '5/5'));
+      await passStackUntil(page, powerToughness(page, 'P2', 'Scenario Cub', '4/4'));
+    },
   };
 }

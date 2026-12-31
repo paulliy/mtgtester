@@ -1,0 +1,201 @@
+{
+  "schemaVersion": 1,
+  "source": "packages/server/fixtures/edhrec-pinned-oracle.json",
+  "pinnedAt": "2026-12-31",
+  "cards": [
+    {
+      "sha256": "969337c4df473fe431a606097bc90df58e50c91baf49e8cbda90de0fea2e6602",
+      "card": {
+        "oracleId": "33761c1a-9848-45bf-b934-123cebab566b",
+        "scryfallId": "e4ce5aa7-70cb-4ab2-9a25-4363aa2b370f",
+        "name": "Cyber Conversion",
+        "manaCost": "{U}{U}",
+        "cmc": 2,
+        "colors": [
+          "U"
+        ],
+        "colorIdentity": [
+          "U"
+        ],
+        "typeLine": "Instant",
+        "supertypes": [],
+        "types": [
+          "Instant"
+        ],
+        "subtypes": [],
+        "oracleText": "Turn target creature face down. It's a 2/2 Cyberman artifact creature.",
+        "power": null,
+        "toughness": null,
+        "loyalty": null,
+        "defense": null,
+        "keywords": [],
+        "layout": "normal",
+        "commanderLegality": "legal",
+        "isBasicLand": false
+      }
+    },
+    {
+      "sha256": "13d5d11ce5f4b816be3961951b2e42d3dfe11fbbb6de7d3cd2f51db4a88b7d96",
+      "card": {
+        "oracleId": "9a1412db-45ad-46ea-8f12-a85d203113d8",
+        "scryfallId": "1d779f19-3068-4976-b96b-8f93d156900b",
+        "name": "Demonic Consultation",
+        "manaCost": "{B}",
+        "cmc": 1,
+        "colors": [
+          "B"
+        ],
+        "colorIdentity": [
+          "B"
+        ],
+        "typeLine": "Instant",
+        "supertypes": [],
+        "types": [
+          "Instant"
+        ],
+        "subtypes": [],
+        "oracleText": "Choose a card name. Exile the top six cards of your library, then reveal cards from the top of your library until you reveal a card with the chosen name. Put that card into your hand and exile all other cards revealed this way.",
+        "power": null,
+        "toughness": null,
+        "loyalty": null,
+        "defense": null,
+        "keywords": [],
+        "layout": "normal",
+        "commanderLegality": "legal",
+        "isBasicLand": false
+      }
+    },
+    {
+      "sha256": "25bbc43c2f8879122299c8662e867ef4ba287b6723209038bbbe0b4c9a86467f",
+      "card": {
+        "oracleId": "f6a6da20-52c8-4921-9884-29d3a3051b0d",
+        "scryfallId": "6ab5775a-7138-4526-83fe-350127695224",
+        "name": "Martyrdom",
+        "manaCost": "{1}{W}{W}",
+        "cmc": 3,
+        "colors": [
+          "W"
+        ],
+        "colorIdentity": [
+          "W"
+        ],
+        "typeLine": "Instant",
+        "supertypes": [],
+        "types": [
+          "Instant"
+        ],
+        "subtypes": [],
+        "oracleText": "Until end of turn, target creature you control gains \"{0}: The next 1 damage that would be dealt to target creature, planeswalker, or player this turn is dealt to this creature instead.\" Only you may activate this ability.",
+        "power": null,
+        "toughness": null,
+        "loyalty": null,
+        "defense": null,
+        "keywords": [],
+        "layout": "normal",
+        "commanderLegality": "legal",
+        "isBasicLand": false
+      }
+    },
+    {
+      "sha256": "1172de9991651b1977acd54f543718fc4e0ab9c60d02198de2ce51b0515dea9a",
+      "card": {
+        "oracleId": "2e342aa3-2590-4b59-852a-9adb31bafe5c",
+        "scryfallId": "3e49fd5a-6893-4a06-b835-4bf611c9ada1",
+        "name": "Noble Heritage",
+        "manaCost": "{1}{W}",
+        "cmc": 2,
+        "colors": [
+          "W"
+        ],
+        "colorIdentity": [
+          "W"
+        ],
+        "typeLine": "Legendary Enchantment — Background",
+        "supertypes": [
+          "Legendary"
+        ],
+        "types": [
+          "Enchantment"
+        ],
+        "subtypes": [
+          "Background"
+        ],
+        "oracleText": "Commander creatures you own have \"When this creature enters and at the beginning of your upkeep, each player may put two +1/+1 counters on a creature they control. For each opponent who does, you gain protection from that player until your next turn.\" (You can't be targeted, dealt damage, or enchanted by anything controlled by that player.)",
+        "power": null,
+        "toughness": null,
+        "loyalty": null,
+        "defense": null,
+        "keywords": [],
+        "layout": "normal",
+        "commanderLegality": "legal",
+        "isBasicLand": false
+      }
+    },
+    {
+      "sha256": "51e2141e897a63f3587d7c0aec1f14d2e6c0e980d8f0582926acff34fbace65b",
+      "card": {
+        "oracleId": "cfc9a2f9-92fa-4608-b98d-f9763c89fc40",
+        "scryfallId": "fb4e4509-ffd8-4fd0-a678-19c9975d571b",
+        "name": "Ob Nixilis of the Black Oath",
+        "manaCost": "{3}{B}{B}",
+        "cmc": 5,
+        "colors": [
+          "B"
+        ],
+        "colorIdentity": [
+          "B"
+        ],
+        "typeLine": "Legendary Planeswalker — Nixilis",
+        "supertypes": [
+          "Legendary"
+        ],
+        "types": [
+          "Planeswalker"
+        ],
+        "subtypes": [
+          "Nixilis"
+        ],
+        "oracleText": "+2: Each opponent loses 1 life. You gain life equal to the life lost this way.\n−2: Create a 5/5 black Demon creature token with flying. You lose 2 life.\n−8: You get an emblem with \"{1}{B}, Sacrifice a creature: You gain X life and draw X cards, where X is the sacrificed creature's power.\"\nOb Nixilis of the Black Oath can be your commander.",
+        "power": null,
+        "toughness": null,
+        "loyalty": "3",
+        "defense": null,
+        "keywords": [],
+        "layout": "normal",
+        "commanderLegality": "legal",
+        "isBasicLand": false
+      }
+    },
+    {
+      "sha256": "d1b78c2971a51e027b706620c8954249aa4f5f2a4adfce3e29cd5c1e6f46d31a",
+      "card": {
+        "oracleId": "68a9565e-0000-49c9-8036-bc242d6d465e",
+        "scryfallId": "26243a5b-c489-4691-b1aa-347f7e0d2080",
+        "name": "Priority Boarding",
+        "manaCost": "{2}{R}",
+        "cmc": 3,
+        "colors": [
+          "R"
+        ],
+        "colorIdentity": [
+          "R"
+        ],
+        "typeLine": "Enchantment",
+        "supertypes": [],
+        "types": [
+          "Enchantment"
+        ],
+        "subtypes": [],
+        "oracleText": "Whenever you roll a die, you may reveal the top card of your library. Do this only once each turn. Whenever you reveal a card with mana value less than the result this way, you may exile it. If you do, you may play it this turn.",
+        "power": null,
+        "toughness": null,
+        "loyalty": null,
+        "defense": null,
+        "keywords": [],
+        "layout": "normal",
+        "commanderLegality": "legal",
+        "isBasicLand": false
+      }
+    }
+  ]
+}

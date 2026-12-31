@@ -69830,6 +69830,139 @@
         }
       ],
       "gameplayAiScenarioIds": []
+    },
+    "9a1412db-45ad-46ea-8f12-a85d203113d8": {
+      "name": "Demonic Consultation",
+      "oracleSha256": "13d5d11ce5f4b816be3961951b2e42d3dfe11fbbb6de7d3cd2f51db4a88b7d96",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "Choose a card name. Exile the top six cards of your library, then reveal cards from the top of your library until you reveal a card with the chosen name. Put that card into your hand and exile all other cards revealed this way.",
+          "implementation": [
+            "engine: name a card from your deck, exile six, then reveal until it turns up"
+          ],
+          "engineTestIds": [
+            "cards/demonic-consultation.test.ts::demonic-consultation-finds-its-card",
+            "one-offs.test.ts::demonic-consultation — Demonic Consultation: a name that is not there exiles the library"
+          ],
+          "viewerScenarioIds": ["demonic-consultation-finds-its-card"]
+        }
+      ],
+      "gameplayAiScenarioIds": []
+    },
+    "33761c1a-9848-45bf-b934-123cebab566b": {
+      "name": "Cyber Conversion",
+      "oracleSha256": "969337c4df473fe431a606097bc90df58e50c91baf49e8cbda90de0fea2e6602",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "Turn target creature face down. It's a 2/2 Cyberman artifact creature.",
+          "implementation": [
+            "engine: a permanent turned face down is a 2/2 Cyberman artifact creature with no text"
+          ],
+          "engineTestIds": [
+            "cards/cyber-conversion.test.ts::cyber-conversion-upgrades-a-dragon",
+            "one-offs.test.ts::cyber-conversion — Cyber Conversion: a double-faced creature stays as it is"
+          ],
+          "viewerScenarioIds": ["cyber-conversion-upgrades-a-dragon"]
+        }
+      ],
+      "gameplayAiScenarioIds": []
+    },
+    "68a9565e-0000-49c9-8036-bc242d6d465e": {
+      "name": "Priority Boarding",
+      "oracleSha256": "d1b78c2971a51e027b706620c8954249aa4f5f2a4adfce3e29cd5c1e6f46d31a",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "Whenever you roll a die, you may reveal the top card of your library. Do this only once each turn. Whenever you reveal a card with mana value less than the result this way, you may exile it. If you do, you may play it this turn.",
+          "implementation": [
+            "engine: a trigger for each die, once each turn, that may exile a card smaller than the roll"
+          ],
+          "engineTestIds": [
+            "cards/priority-boarding.test.ts::priority-boarding-plays-the-top-card",
+            "one-offs.test.ts::priority-boarding — Priority Boarding: a trigger for each die, and one reveal a turn"
+          ],
+          "viewerScenarioIds": ["priority-boarding-plays-the-top-card"]
+        }
+      ],
+      "gameplayAiScenarioIds": []
+    },
+    "f6a6da20-52c8-4921-9884-29d3a3051b0d": {
+      "name": "Martyrdom",
+      "oracleSha256": "25bbc43c2f8879122299c8662e867ef4ba287b6723209038bbbe0b4c9a86467f",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "Until end of turn, target creature you control gains \"{0}: The next 1 damage that would be dealt to target creature, planeswalker, or player this turn is dealt to this creature instead.\" Only you may activate this ability.",
+          "implementation": [
+            "engine: a granted ability only its caster may activate; the next 1 damage goes to the creature"
+          ],
+          "engineTestIds": [
+            "cards/martyrdom.test.ts::martyrdom-takes-the-damage",
+            "one-offs.test.ts::martyrdom — Martyrdom: only its caster may use the ability"
+          ],
+          "viewerScenarioIds": ["martyrdom-takes-the-damage"]
+        }
+      ],
+      "gameplayAiScenarioIds": []
+    },
+    "cfc9a2f9-92fa-4608-b98d-f9763c89fc40": {
+      "name": "Ob Nixilis of the Black Oath",
+      "oracleSha256": "51e2141e897a63f3587d7c0aec1f14d2e6c0e980d8f0582926acff34fbace65b",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "+2: Each opponent loses 1 life. You gain life equal to the life lost this way.",
+          "implementation": ["interpreter: each opponent loses 1 life and you gain that much"],
+          "engineTestIds": [
+            "one-offs.test.ts::ob-nixilis-of-the-black-oath — Ob Nixilis: life from each opponent, and a Demon"
+          ],
+          "viewerScenarioIds": []
+        },
+        {
+          "oracleText": "−2: Create a 5/5 black Demon creature token with flying. You lose 2 life.",
+          "implementation": ["interpreter: a Demon token for 2 life"],
+          "engineTestIds": [
+            "one-offs.test.ts::ob-nixilis-of-the-black-oath — Ob Nixilis: life from each opponent, and a Demon"
+          ],
+          "viewerScenarioIds": []
+        },
+        {
+          "oracleText": "−8: You get an emblem with \"{1}{B}, Sacrifice a creature: You gain X life and draw X cards, where X is the sacrificed creature's power.\"",
+          "implementation": ["engine: an emblem with an activated ability"],
+          "engineTestIds": [
+            "cards/ob-nixilis-of-the-black-oath.test.ts::ob-nixilis-of-the-black-oath-emblem"
+          ],
+          "viewerScenarioIds": ["ob-nixilis-of-the-black-oath-emblem"]
+        },
+        {
+          "oracleText": "Ob Nixilis of the Black Oath can be your commander.",
+          "implementation": ["commander construction: this planeswalker can be your commander"],
+          "engineTestIds": ["one-offs.test.ts::reading the cards"],
+          "viewerScenarioIds": []
+        }
+      ],
+      "gameplayAiScenarioIds": []
+    },
+    "2e342aa3-2590-4b59-852a-9adb31bafe5c": {
+      "name": "Noble Heritage",
+      "oracleSha256": "1172de9991651b1977acd54f543718fc4e0ab9c60d02198de2ce51b0515dea9a",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "Commander creatures you own have \"When this creature enters and at the beginning of your upkeep, each player may put two +1/+1 counters on a creature they control. For each opponent who does, you gain protection from that player until your next turn.\" (You can't be targeted, dealt damage, or enchanted by anything controlled by that player.)",
+          "implementation": [
+            "engine: commander creatures gain a trigger; each player may put counters, and opponents who do are held off by protection"
+          ],
+          "engineTestIds": [
+            "cards/noble-heritage.test.ts::noble-heritage-strikes-a-deal",
+            "one-offs.test.ts::noble-heritage — Noble Heritage: protection from who took them, and nobody else"
+          ],
+          "viewerScenarioIds": ["noble-heritage-strikes-a-deal"]
+        }
+      ],
+      "gameplayAiScenarioIds": []
     }
   }
 }

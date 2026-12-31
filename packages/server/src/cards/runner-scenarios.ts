@@ -5211,6 +5211,19 @@ export const RUNNER_SCENARIO_FILES: ReadonlyArray<{ name: string; file: CardScen
     ),
   },
   {
+    name: 'cyber-conversion.json',
+    file: scenarioFile(
+      'cyber-conversion.json',
+      readFileSync(
+        new URL(
+          '../../../../packages/engine/tests/scenarios/cyber-conversion.json',
+          import.meta.url,
+        ),
+        'utf8',
+      ),
+    ),
+  },
+  {
     name: 'cyberman-patrol.json',
     file: scenarioFile(
       'cyberman-patrol.json',
@@ -5718,6 +5731,19 @@ export const RUNNER_SCENARIO_FILES: ReadonlyArray<{ name: string; file: CardScen
       readFileSync(
         new URL(
           '../../../../packages/engine/tests/scenarios/demolition-field.json',
+          import.meta.url,
+        ),
+        'utf8',
+      ),
+    ),
+  },
+  {
+    name: 'demonic-consultation.json',
+    file: scenarioFile(
+      'demonic-consultation.json',
+      readFileSync(
+        new URL(
+          '../../../../packages/engine/tests/scenarios/demonic-consultation.json',
           import.meta.url,
         ),
         'utf8',
@@ -14583,6 +14609,16 @@ export const RUNNER_SCENARIO_FILES: ReadonlyArray<{ name: string; file: CardScen
     ),
   },
   {
+    name: 'martyrdom.json',
+    file: scenarioFile(
+      'martyrdom.json',
+      readFileSync(
+        new URL('../../../../packages/engine/tests/scenarios/martyrdom.json', import.meta.url),
+        'utf8',
+      ),
+    ),
+  },
+  {
     name: 'martyrs-bond.json',
     file: scenarioFile(
       'martyrs-bond.json',
@@ -16516,6 +16552,16 @@ export const RUNNER_SCENARIO_FILES: ReadonlyArray<{ name: string; file: CardScen
     ),
   },
   {
+    name: 'noble-heritage.json',
+    file: scenarioFile(
+      'noble-heritage.json',
+      readFileSync(
+        new URL('../../../../packages/engine/tests/scenarios/noble-heritage.json', import.meta.url),
+        'utf8',
+      ),
+    ),
+  },
+  {
     name: 'noble-hierarch.json',
     file: scenarioFile(
       'noble-hierarch.json',
@@ -16716,6 +16762,19 @@ export const RUNNER_SCENARIO_FILES: ReadonlyArray<{ name: string; file: CardScen
       readFileSync(
         new URL(
           '../../../../packages/engine/tests/scenarios/oathkeeper-takenos-daisho.json',
+          import.meta.url,
+        ),
+        'utf8',
+      ),
+    ),
+  },
+  {
+    name: 'ob-nixilis-of-the-black-oath.json',
+    file: scenarioFile(
+      'ob-nixilis-of-the-black-oath.json',
+      readFileSync(
+        new URL(
+          '../../../../packages/engine/tests/scenarios/ob-nixilis-of-the-black-oath.json',
           import.meta.url,
         ),
         'utf8',
@@ -18381,6 +18440,19 @@ export const RUNNER_SCENARIO_FILES: ReadonlyArray<{ name: string; file: CardScen
       readFileSync(
         new URL(
           '../../../../packages/engine/tests/scenarios/primeval-protector.json',
+          import.meta.url,
+        ),
+        'utf8',
+      ),
+    ),
+  },
+  {
+    name: 'priority-boarding.json',
+    file: scenarioFile(
+      'priority-boarding.json',
+      readFileSync(
+        new URL(
+          '../../../../packages/engine/tests/scenarios/priority-boarding.json',
           import.meta.url,
         ),
         'utf8',

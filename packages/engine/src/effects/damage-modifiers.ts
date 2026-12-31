@@ -351,7 +351,7 @@ export function collectDamageModifiers(ctx: GameContext, event: DamageEvent): Da
     modifiers.push({
       kind: 'peel',
       id: peel.id,
-      label: `${peel.source}: deal ${peel.amount} of the damage to ${to.name} instead`,
+      label: `${to.name}: the next ${peel.amount} damage is dealt to it instead`,
       to,
       upTo: peel.amount,
       onApplied: (taken) => {

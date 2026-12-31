@@ -1,0 +1,96 @@
+{
+  "schemaVersion": 1,
+  "card": "Ob Nixilis of the Black Oath",
+  "supportCards": [
+    {
+      "name": "Scenario Titan",
+      "typeLine": "Creature — Giant",
+      "manaCost": "{6}",
+      "oracleText": "",
+      "power": "6",
+      "toughness": "6"
+    },
+    {
+      "name": "Scenario Bear",
+      "typeLine": "Creature — Bear",
+      "manaCost": "{1}",
+      "oracleText": "",
+      "power": "2",
+      "toughness": "2"
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "ob-nixilis-of-the-black-oath-emblem",
+      "title": "Ob Nixilis of the Black Oath: an emblem that eats creatures",
+      "clauses": [3],
+      "instructions": [
+        "Activate Ob Nixilis’s last ability to get the emblem.",
+        "Use the emblem: sacrifice Scenario Titan."
+      ],
+      "expectedOutcome": "You gain 6 life and draw six cards.",
+      "seats": {
+        "P1": {
+          "battlefield": [
+            {
+              "card": "Ob Nixilis of the Black Oath",
+              "counters": {
+                "loyalty": 8
+              }
+            },
+            "Scenario Titan",
+            "Swamp",
+            "Swamp"
+          ],
+          "libraryTop": [
+            "Scenario Bear",
+            "Scenario Bear",
+            "Scenario Bear",
+            "Scenario Bear",
+            "Scenario Bear",
+            "Scenario Bear"
+          ]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/emblem/"
+        },
+        {
+          "player": "P1",
+          "choose": "/You gain X life/"
+        }
+      ],
+      "expect": [
+        {
+          "life": {
+            "player": "P1",
+            "equals": 46
+          }
+        },
+        {
+          "zone": {
+            "player": "P1",
+            "zone": "hand",
+            "has": [
+              "Scenario Bear",
+              "Scenario Bear",
+              "Scenario Bear",
+              "Scenario Bear",
+              "Scenario Bear",
+              "Scenario Bear"
+            ]
+          }
+        },
+        {
+          "zone": {
+            "player": "P1",
+            "zone": "graveyard",
+            "has": ["Scenario Titan"]
+          }
+        }
+      ]
+    }
+  ]
+}

@@ -1458,7 +1458,6 @@ export interface EngineState extends GameState {
   /** "The next 1 damage that would be dealt to … is dealt to this creature instead" (Martyrdom). */
   peeledDamage?: {
     id: string;
-    source: string;
     /** A player or a permanent. */
     recipientId: string;
     toId: ObjectId;

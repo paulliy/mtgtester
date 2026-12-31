@@ -1,0 +1,73 @@
+{
+  "schemaVersion": 1,
+  "card": "Demonic Consultation",
+  "supportCards": [
+    {
+      "name": "Scenario Titan",
+      "typeLine": "Creature — Giant",
+      "manaCost": "{6}",
+      "oracleText": "",
+      "power": "6",
+      "toughness": "6"
+    },
+    {
+      "name": "Scenario Bear",
+      "typeLine": "Creature — Bear",
+      "manaCost": "{1}",
+      "oracleText": "",
+      "power": "2",
+      "toughness": "2"
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "demonic-consultation-finds-its-card",
+      "title": "Demonic Consultation: pay with your library",
+      "clauses": [1],
+      "instructions": ["Cast Demonic Consultation.", "Name Scenario Titan."],
+      "expectedOutcome": "Scenario Titan is in your hand, and the seven cards above it are exiled.",
+      "seats": {
+        "P1": {
+          "hand": ["Demonic Consultation"],
+          "battlefield": ["Swamp"],
+          "libraryTop": [
+            "Forest",
+            "Forest",
+            "Forest",
+            "Forest",
+            "Forest",
+            "Forest",
+            "Scenario Bear",
+            "Scenario Titan"
+          ]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/^Cast Demonic/"
+        },
+        {
+          "player": "P1",
+          "choose": "/^Name Scenario Titan/"
+        }
+      ],
+      "expect": [
+        {
+          "zone": {
+            "player": "P1",
+            "zone": "hand",
+            "has": ["Scenario Titan"]
+          }
+        },
+        {
+          "zone": {
+            "player": "P1",
+            "zone": "exile",
+            "has": ["Forest", "Forest", "Forest", "Forest", "Forest", "Forest", "Scenario Bear"]
+          }
+        }
+      ]
+    }
+  ]
+}
