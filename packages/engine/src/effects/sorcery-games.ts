@@ -677,24 +677,26 @@ function* bidLife(
   effect: Extract<Effect, { op: 'bidLife' }>,
   tools: ActTools,
 ): GameGen<void> {
-  // A bid may pass the bidder's life, but no higher than anyone could make good.
-  const most = Math.max(...ctx.state.players.map((one) => one.life));
+  // Bidding isn't paying, so a bid may pass every life total: there is always a higher one on
+  // offer, up to a ceiling far past anyone's life that only keeps the auction finite.
+  const wealth = Math.max(0, ...ctx.state.players.map((one) => one.life));
+  const ceiling = wealth + 100;
   let high = { by: player.id, bid: 0 };
   if (effect.opening === 'any')
     high.bid =
       (yield* chooseNumber(
         player.id,
         `${source.name}: open the bidding with how much life?`,
-        most,
+        wealth + 10,
       )) ?? 0;
   const order = playersInTurnOrderFrom(ctx, player.id);
   for (let at = 1; order[at % order.length] !== high.by; at++) {
     const bidder = order[at % order.length] as PlayerId;
-    if (high.bid >= most) continue;
+    if (high.bid >= ceiling) continue;
     const bid = yield* chooseNumber(
       bidder,
       `${source.name}: ${high.by} bids ${high.bid} life. Top it?`,
-      most,
+      Math.min(ceiling, Math.max(wealth, high.bid) + 10),
       high.bid + 1,
       "Don't bid",
     );

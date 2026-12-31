@@ -42,7 +42,7 @@ import type {
 import { playersInTurnOrderFrom } from '../targets/per-player';
 import { chooseCard } from './choose';
 import { computeCharacteristics, matchesSelector } from './continuous';
-import { bottomCards, revealCard } from './library-reveal';
+import { revealCard } from './library-reveal';
 import { searchedLibrary } from './library-search';
 import {
   creatureTypesOf,
@@ -648,10 +648,38 @@ function* shuffleAwayThenReveal(ctx: GameContext, source: EffectSource): GameGen
           .map((card) => ({ card, controllerId: player.id })),
       ),
     );
-  yield* bottomCards(
-    ctx,
-    revealed.flatMap(({ player, cards }) => cards.filter((card) => player.library.includes(card))),
-  );
+  const bottom: { player: EnginePlayerState; cards: EngineCardObject[] }[] = [];
+  for (const { player, cards } of revealed) {
+    const left = cards.filter((card) => player.library.includes(card));
+    bottom.push({ player, cards: yield* orderForBottom(ctx, source, player, left) });
+  }
+  for (const { player, cards } of bottom)
+    // zone-mutation: reorders the library in place: the revealed cards go to its bottom, and nothing changes zone
+    player.library = [...player.library.filter((card) => !cards.includes(card)), ...cards];
+}
+
+/** Their owner's order for cards going to the bottom, the topmost of them first. */
+function* orderForBottom(
+  ctx: GameContext,
+  source: EffectSource,
+  player: EnginePlayerState,
+  cards: readonly EngineCardObject[],
+): GameGen<EngineCardObject[]> {
+  const left = [...cards];
+  const ordered: EngineCardObject[] = [];
+  while (left.length > 1) {
+    const next = yield* chooseCard(ctx, {
+      player: player.id,
+      prompt: `${source.name}: order the cards on the bottom of your library, topmost first`,
+      cards: left,
+      type: 'orderCards',
+      verb: 'Place next',
+    });
+    if (next === null) throw new Error('engine bug: mandatory library ordering declined');
+    ordered.push(next);
+    left.splice(left.indexOf(next), 1);
+  }
+  return [...ordered, ...left];
 }
 
 function* shuffleAwayThenDraw(ctx: GameContext, source: EffectSource): GameGen<void> {
@@ -796,7 +824,7 @@ function* createEquippedCrew(
   const crew = yield* createTokenGroups(ctx, [
     { id: player.id, tokens: [{ spec: effect.spec, count }] },
   ]);
-  const used: EnginePermanent[] = [];
+  // One Equipment may go from each token to the next, so none is left out for having been used.
   for (const [n, member] of crew.entries()) {
     const equipment = yield* chooseCard(ctx, {
       player: player.id,
@@ -804,7 +832,6 @@ function* createEquippedCrew(
       cards: ctx.state.battlefield.filter(
         (perm) =>
           perm.controllerId === player.id &&
-          !used.includes(perm) &&
           computeCharacteristics(ctx, perm).subtypes.includes('Equipment') &&
           canAttach(perm, member),
       ),
@@ -812,7 +839,7 @@ function* createEquippedCrew(
       verb: 'Attach',
       decline: { type: 'decline', description: 'Attach nothing', verb: 'Decline' },
     });
-    if (equipment !== null && attach(equipment, member)) used.push(equipment);
+    if (equipment !== null) attach(equipment, member);
   }
 }
 
