@@ -29,6 +29,7 @@ import {
   departuresCannotAddCapacity,
   gateCannotOpenDuringPayment,
   gateReadsOpponentsPoison,
+  withoutIdleKeywordGrants,
   readsPower,
   leavingPermanentsKeepProduction,
   paymentLeavesLifeAlone,
@@ -653,7 +654,7 @@ export function searchPayment(
   /** Pips a payment may leave to life, so no mana need be found for them. */
   const lifePips = pipsPayableWithLife(cost, payerBudget);
   const characteristicsFixed = characteristicsFixedDuringPayment(
-    definitionsInPlay(ctx),
+    withoutIdleKeywordGrants(definitionsInPlay(ctx), ownAbilities),
     current &&
       lifeReserved === 0 &&
       payerBudget.blackForLife !== true &&

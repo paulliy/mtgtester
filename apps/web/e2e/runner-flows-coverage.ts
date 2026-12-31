@@ -8631,6 +8631,29 @@ export function coverageFlows(h: Helpers): Record<string, Flow> {
       expect(await tappedCopies(page, 'P1', 'Seton, Krosan Protector')).toBe(1);
       expect(await tappedCopies(page, 'P1', 'Nomadic Elf')).toBe(0);
     },
+    'chandra-novice-pyromancer-mana-uses-the-stack': async (page) => {
+      const chandra = permanent(page, 'P1', 'Chandra, Novice Pyromancer');
+      await passUntil(page, chandra.and(actionable(page)));
+      // One Mountain and a loyalty ability: nothing pays {2}{R} yet.
+      await expect(hand(page, 'Scenario Ogre')).not.toHaveClass(/actionable/);
+      await activateNamed(page, 'Chandra, Novice Pyromancer', /Add/);
+      await passStackUntil(page, chandra.filter({ hasText: 'loyalty×4' }));
+      await passStackUntil(page, hand(page, 'Scenario Ogre').and(actionable(page)));
+      await castOnly(page, 'Scenario Ogre');
+      await passStackUntil(page, permanent(page, 'P1', 'Scenario Ogre'));
+    },
+    'loyalty-mana-any-combination': async (page) => {
+      await activateNamed(page, 'Scenario Dragoncaller', /Add/);
+      const green = page.getByRole('button', { name: /^Distribute 2 mana \(allowed: \{G\}/ });
+      await passStackUntil(page, green);
+      const more = (color: string) => page.getByRole('button', { name: `One more to ${color}` });
+      await more('Blue').click();
+      await more('Green').click();
+      await page.getByRole('button', { name: 'Confirm split' }).click();
+      await passStackUntil(page, hand(page, 'Scenario Dragon').and(actionable(page)));
+      await castOnly(page, 'Scenario Dragon');
+      await passStackUntil(page, permanent(page, 'P1', 'Scenario Dragon'));
+    },
     'heritage-druid-five-elves-pay-once': async (page) => {
       await expect(hand(page, 'Scenario Titan')).toHaveCount(1);
       await expect(hand(page, 'Scenario Titan')).not.toHaveClass(/actionable/);

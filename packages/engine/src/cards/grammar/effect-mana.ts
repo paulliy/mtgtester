@@ -97,7 +97,8 @@ export function parseEffectManaAbility(
   const split = lower.replace(/^parley — /, '').match(/^([^:"]+): ([^"]+?)\.?$/);
   if (split === null) return null;
   const costs = parseActivationCosts(split[1] as string, card);
-  if (costs === null) return null;
+  // A loyalty ability is never a mana ability (CR 605.1a).
+  if (costs === null || costs.some((cost) => cost.kind === 'loyalty')) return null;
   if (
     hasPermanentOnlyCost(
       costs.filter(

@@ -837,6 +837,48 @@ function grantsOnlyCombatKeyword(op: Record<string, unknown>): boolean {
   );
 }
 
+/** Whether a definition's statics read which keywords something has, by definition. */
+const keywordReaders = new WeakMap<CardDefinition, boolean>();
+const KEYWORD_READER = /"kind":"[^"]*keyword/i;
+
+function readsKeywords(definition: CardDefinition): boolean {
+  let answer = keywordReaders.get(definition);
+  if (answer === undefined) {
+    const { staticEffects, ruleStatics, graveyardStatics, backFace } = definition;
+    answer = KEYWORD_READER.test(
+      JSON.stringify([staticEffects, ruleStatics, graveyardStatics, backFace]),
+    );
+    keywordReaders.set(definition, answer);
+  }
+  return answer;
+}
+
+/**
+ * The definitions without statics that only grant a keyword no payment can notice. "Other tapped
+ * creatures you control have indestructible" (Adept Watershaper) switches with every creature
+ * tapped for mana, but indestructible and the combat keywords pay for nothing. They matter only
+ * where a static in play or one of the payer's mana abilities asks who has a keyword; then every
+ * static stays. Without this, seven sources beside a Watershaper searched every order of an
+ * unpayable {10} and halted the game (mana deck 8087).
+ */
+export function withoutIdleKeywordGrants(
+  definitions: readonly CardDefinition[],
+  manaAbilities: readonly ManaAbilitySpec[],
+): readonly CardDefinition[] {
+  if (definitions.some(readsKeywords) || KEYWORD_READER.test(JSON.stringify(manaAbilities)))
+    return definitions;
+  return definitions.map((definition) =>
+    keepStatics(definition, ({ op }) => {
+      const grant = op as Record<string, unknown>;
+      return !(
+        grantsOnlyCombatKeyword(grant) ||
+        (grant['addKeyword'] === 'indestructible' &&
+          Object.keys(grant).every((key) => key === 'layer' || key === 'addKeyword'))
+      );
+    }),
+  );
+}
+
 interface LeavingAnswer {
   /** Nothing but a power or toughness effect can give anything back. */
   general: boolean;

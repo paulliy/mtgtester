@@ -704,6 +704,7 @@ export const SOURCE_FILES = [
   'packages/engine/tests/scenarios/champion-of-the-flame.json',
   'packages/engine/tests/scenarios/champions-helm.json',
   'packages/engine/tests/scenarios/chance-for-glory.json',
+  'packages/engine/tests/scenarios/chandra-novice-pyromancer.json',
   'packages/engine/tests/scenarios/chandras-ignition.json',
   'packages/engine/tests/scenarios/chandras-spitfire.json',
   'packages/engine/tests/scenarios/change-of-fortune.json',

@@ -3705,6 +3705,19 @@ export const RUNNER_SCENARIO_FILES: ReadonlyArray<{ name: string; file: CardScen
     ),
   },
   {
+    name: 'chandra-novice-pyromancer.json',
+    file: scenarioFile(
+      'chandra-novice-pyromancer.json',
+      readFileSync(
+        new URL(
+          '../../../../packages/engine/tests/scenarios/chandra-novice-pyromancer.json',
+          import.meta.url,
+        ),
+        'utf8',
+      ),
+    ),
+  },
+  {
     name: 'chandras-ignition.json',
     file: scenarioFile(
       'chandras-ignition.json',

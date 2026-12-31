@@ -1637,6 +1637,48 @@ function parseManualManaAbility(
   ];
 }
 
+/**
+ * "+1: Add two mana in any combination of colors. Spend this mana only to cast Dragon spells."
+ * (Sarkhan, Fireblood): a loyalty ability that adds mana uses the stack (CR 605.1a), so what the
+ * mana parser reads of its production becomes an ordinary effect. Production that counts something
+ * or carries a rider stays unread.
+ */
+function parseLoyaltyMana(
+  line: string,
+  split: { costText: string; effectText: string },
+  card: OracleCard,
+): ActivatedAbility | null {
+  const costs = parseActivationCosts(split.costText, card);
+  if (costs === null || !costs.some((cost) => cost.kind === 'loyalty')) return null;
+  const specs = parseManaAbilityLines(`{t}: ${split.effectText}`, card);
+  if (specs === null || specs.length !== 1) return null;
+  const { units, linked, restriction, ...rest } = specs[0]!;
+  const first = units[0];
+  if (Object.keys(rest).length > 0 || first === undefined) return null;
+  if (units.some((unit) => unit.join() !== first.join())) return null;
+  return {
+    costs,
+    timing: 'sorcery',
+    oncePerTurn: true,
+    ability: {
+      kind: 'activated',
+      targets: [],
+      effects: [
+        {
+          op: 'addMana',
+          amount: constant(units.length),
+          ...(first.length === 1
+            ? { colors: [], fixedSymbols: units.map((unit) => unit[0]!) }
+            : { colors: first.length === 5 ? 'any' : [...first] }),
+          ...(linked === true && first.length > 1 ? { oneColor: true as const } : {}),
+          ...(restriction === undefined ? {} : { restriction }),
+        },
+      ],
+      description: line,
+    },
+  };
+}
+
 function parseManaAbilityLines(lower: string, card: OracleCard): ManaAbilitySpec[] | null {
   // "{T}, Forage: …" (Thornvault Forager): a mana ability for each way to forage (CR 701.61a).
   const foraging = lower.match(/^(.*?)\bforage: (.+)$/);
@@ -1655,6 +1697,9 @@ function parseManaAbilityLines(lower: string, card: OracleCard): ManaAbilitySpec
   if (perCounter !== null) return perCounter;
   const costs = parseActivationCosts(split.costText, card);
   if (costs === null) return null;
+  // A loyalty ability is never a mana ability (CR 605.1a): it uses the stack, and can't be activated
+  // while a spell is being paid for. Chandra, Novice Pyromancer's "−1: Add {R}{R}" was (deck 8088).
+  if (costs.some((c) => c.kind === 'loyalty')) return null;
   // A mana ability activated from a graveyard has no zone here (CR 605.1a): leave it unread.
   if (costs.some((c) => c.kind === 'exileSelfFromGraveyard')) return null;
   // The mana planner doesn't track these costs. The simple ones are paid when the ability is
@@ -8030,6 +8075,11 @@ function interpretOracleCard(card: OracleCard): CardDefinition {
         parseActivationCosts(split.costText, card) !== null &&
         UNSUPPORTED_MANA_RE.test(split.effectText)
       ) {
+        const loyaltyMana = parseLoyaltyMana(line, split, card);
+        if (loyaltyMana !== null) {
+          activatedAbilities.push(loyaltyMana);
+          continue;
+        }
         reasons.push(`unsupported mana production: "${line}"`);
         continue;
       }

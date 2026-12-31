@@ -671,13 +671,26 @@ export function scenarioTargets(
   });
 }
 
-/** The step's division of combat damage by recipient id. Throws unless each name is one recipient. */
+/**
+ * The step's division of combat damage by recipient id, or of mana by color letter. Throws unless
+ * each name is one recipient or color.
+ */
 export function scenarioSplit(
   state: GameState,
   request: DecisionRequest,
   step: ScenarioStep,
-): Pick<DecisionResponse, 'combatDamageSplit'> {
+): Pick<DecisionResponse, 'combatDamageSplit' | 'manaSplit'> {
   if (step.split === undefined) return {};
+  if (request.manaSplit !== undefined) {
+    const { colors } = request.manaSplit;
+    const unknown = Object.keys(step.split).filter((color) => !colors.includes(color));
+    if (unknown.length > 0)
+      throw new Error(
+        `the split of "${step.choose}" names ${unknown.join(', ')}, not one of: ${colors.join(', ')}`,
+      );
+    const split = step.split;
+    return { manaSplit: Object.fromEntries(colors.map((color) => [color, split[color] ?? 0])) };
+  }
   const recipients = request.combatDamageSplit?.targets ?? [];
   const names = namesById(state);
   const combatDamageSplit = Object.fromEntries(

@@ -1914,6 +1914,30 @@ describe('sacrifice mana sources', () => {
       expect(search(ctx, parseManaCost('{7}{U}').cost!, true)).not.toEqual({ plan: null });
     });
 
+    it('stateful-planner-tapped-keyword — Adept Watershaper keeps the bound (deck 8087)', () => {
+      const build = (extra?: (c: GameContext) => void) =>
+        board((c) => {
+          spawn(
+            c,
+            'P1',
+            oracle({
+              name: 'Adept Watershaper',
+              typeLine: 'Creature — Merfolk Cleric',
+              manaCost: '{2}{W}',
+              oracleText: 'Other tapped creatures you control have indestructible.',
+            }),
+          );
+          spawn(c, 'P1', orchard());
+          for (let i = 0; i < 9; i++)
+            spawn(c, 'P1', artifact('Darksteel Ingot', '{T}: Add one mana of any color.'));
+          extra?.(c);
+        });
+      const before = engineWork();
+      expect(search(build(), parseManaCost('{11}').cost!, true)).toEqual({ plan: null });
+      expect(engineWorkSince(before).manaPlannerStates).toBeLessThan(20);
+      expect(search(build(), parseManaCost('{10}').cost!, true)).not.toEqual({ plan: null });
+    });
+
     it.each([
       [
         'Linvala, Keeper of Silence',
