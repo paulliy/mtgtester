@@ -1,0 +1,224 @@
+{
+  "schemaVersion": 1,
+  "card": "Invasion of Mercadia // Kyren Flamewright",
+  "supportCards": [
+    {
+      "name": "Scenario Raiders",
+      "typeLine": "Creature — Orc",
+      "manaCost": "{1}",
+      "oracleText": "",
+      "power": "4",
+      "toughness": "4"
+    },
+    {
+      "name": "Scenario Bear",
+      "typeLine": "Creature — Bear",
+      "manaCost": "{1}",
+      "oracleText": "",
+      "power": "2",
+      "toughness": "2"
+    },
+    {
+      "name": "Scenario Gem",
+      "typeLine": "Artifact",
+      "manaCost": "{3}",
+      "oracleText": ""
+    },
+    {
+      "name": "Scenario Rampart",
+      "typeLine": "Creature — Wall",
+      "manaCost": "{1}",
+      "oracleText": "Defender",
+      "power": "0",
+      "toughness": "6"
+    },
+    {
+      "name": "Scenario Fervor",
+      "typeLine": "Enchantment",
+      "manaCost": "{1}",
+      "oracleText": "Creatures you control have haste."
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "invasion-of-mercadia-is-defeated",
+      "title": "Invasion of Mercadia: attack your own battle",
+      "clauses": [1],
+      "instructions": [
+        "Cast Invasion of Mercadia, and choose P2 to protect it.",
+        "Discard Scenario Gem to draw two cards.",
+        "Attack the battle with Scenario Raiders and P2 with Scenario Bear.",
+        "P2 doesn’t block.",
+        "Cast Kyren Flamewright without paying its mana cost."
+      ],
+      "expectedOutcome": "Kyren Flamewright is on the battlefield, and P2 is at 38.",
+      "continue": {
+        "throughCombat": true,
+        "toPostcombatMain": true
+      },
+      "seats": {
+        "P1": {
+          "hand": ["Invasion of Mercadia // Kyren Flamewright", "Scenario Gem"],
+          "battlefield": ["Scenario Raiders", "Scenario Bear", "Mountain", "Mountain"]
+        },
+        "P2": {
+          "battlefield": ["Scenario Rampart"]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/^Cast Invasion of Mercadia/"
+        },
+        {
+          "player": "P1",
+          "choose": "/^P2 protects/"
+        },
+        {
+          "player": "P1",
+          "choose": "/^Discard Scenario Gem/"
+        },
+        {
+          "player": "P1",
+          "choose": "Declare attackers",
+          "targets": ["Invasion of Mercadia", "P2"]
+        },
+        {
+          "player": "P2",
+          "choose": "Declare blockers",
+          "targets": ["__no_block__"]
+        },
+        {
+          "player": "P1",
+          "choose": "/^Cast Kyren Flamewright/"
+        }
+      ],
+      "expect": [
+        {
+          "life": {
+            "player": "P2",
+            "equals": 38
+          }
+        },
+        {
+          "zone": {
+            "player": "P1",
+            "zone": "battlefield",
+            "has": ["Kyren Flamewright"]
+          }
+        }
+      ]
+    },
+    {
+      "id": "invasion-of-mercadia-is-protected",
+      "title": "Invasion of Mercadia: its protector stands guard",
+      "clauses": [1],
+      "instructions": [
+        "Choose P2 to protect Invasion of Mercadia.",
+        "Attack the battle with Scenario Raiders.",
+        "P2 blocks with Scenario Rampart."
+      ],
+      "expectedOutcome": "The battle keeps its four defense counters.",
+      "continue": {
+        "throughCombat": true,
+        "toPostcombatMain": true
+      },
+      "seats": {
+        "P1": {
+          "battlefield": ["Invasion of Mercadia // Kyren Flamewright", "Scenario Raiders"]
+        },
+        "P2": {
+          "battlefield": ["Scenario Rampart"]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/^P2 protects/"
+        },
+        {
+          "player": "P1",
+          "choose": "Declare attackers",
+          "targets": ["Invasion of Mercadia"]
+        },
+        {
+          "player": "P2",
+          "choose": "Declare blockers",
+          "targets": ["Scenario Raiders"]
+        }
+      ],
+      "expect": [
+        {
+          "counters": {
+            "card": "Invasion of Mercadia",
+            "counter": "defense",
+            "equals": 4
+          }
+        }
+      ]
+    },
+    {
+      "id": "kyren-flamewright-calls-elementals",
+      "title": "Kyren Flamewright: a quick crowd",
+      "clauses": [2],
+      "instructions": [
+        "Choose P2 to protect Invasion of Mercadia.",
+        "Attack the battle with Scenario Raiders, and cast Kyren Flamewright.",
+        "After combat, activate Kyren Flamewright and discard Scenario Gem. Scenario Fervor gives it haste."
+      ],
+      "expectedOutcome": "You have two Elemental tokens, and Kyren Flamewright is a 4/3 this turn.",
+      "continue": {
+        "throughCombat": true,
+        "toPostcombatMain": true
+      },
+      "seats": {
+        "P1": {
+          "hand": ["Scenario Gem"],
+          "battlefield": [
+            "Invasion of Mercadia // Kyren Flamewright",
+            "Scenario Fervor",
+            "Scenario Raiders",
+            "Mountain",
+            "Mountain",
+            "Mountain"
+          ]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/^P2 protects/"
+        },
+        {
+          "player": "P1",
+          "choose": "Declare attackers",
+          "targets": ["Invasion of Mercadia"]
+        },
+        {
+          "player": "P1",
+          "choose": "/^Cast Kyren Flamewright/"
+        },
+        {
+          "player": "P1",
+          "choose": "/Create two 1.1 blue and red/"
+        }
+      ],
+      "expect": [
+        {
+          "zone": {
+            "player": "P1",
+            "zone": "battlefield",
+            "has": ["Elemental", "Elemental"]
+          }
+        },
+        {
+          "stats": {
+            "card": "Kyren Flamewright",
+            "power": 4,
+            "toughness": 3
+          }
+        }
+      ]
+    }
+  ]
+}

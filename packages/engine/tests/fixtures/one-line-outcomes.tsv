@@ -408,7 +408,7 @@ rank	outcome	definition
 1355	modeled	094001c6b710af5d
 1358	modeled	6b914dd47427b359
 1359	modeled	d962a22082885379
-1364	modeled	0ec59f193d39b2bb
+1364	modeled	427efe8e62e8744b
 1366	modeled	d4ca2bf109026e91
 1370	blocked	8c86ae9d88bdcbcc
 1372	modeled	808989f5c63739e2
@@ -911,7 +911,7 @@ rank	outcome	definition
 2565	modeled	9e478388674b9eac
 2566	blocked	bf382cd9d3c857ea
 2568	modeled	4ce05965e6bdc2cd
-2569	blocked	350cbe864caa9d85
+2569	modeled	2aa8f7e16b9ad3d7
 2570	modeled	7552b7552f43f05a
 2575	modeled	259796bba18a75b8
 2576	modeled	570a7318f4be72bb
@@ -4439,7 +4439,7 @@ rank	outcome	definition
 9894	["unrecognized rules text: \"cards exiled with it\" (nothing it does exiles them)"]	a4752c632d6364be
 9896	blocked	a731d315065189f4
 9897	modeled	48d5e6575dee81ee
-9898	blocked	2a5af878d5b1bc38
+9898	modeled	96d821dd91c6831f
 9899	blocked	cc49215ec27b0c89
 9900	modeled	dd0f718ae81f1d1f
 9901	modeled	f57b808df56086bd
@@ -5822,7 +5822,7 @@ rank	outcome	definition
 12646	modeled	2a8ecb6b84daf8e1
 12648	modeled	faf40fa2c465b097
 12649	modeled	cceb3fff16c50f42
-12650	blocked	537eb5658e6a1feb
+12650	modeled	37a2ca5951774d82
 12651	modeled	32036a0a2615fb18
 12653	modeled	89e00fd44042e4a0
 12654	modeled	c43a797f1128f4a9

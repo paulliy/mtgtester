@@ -135,7 +135,7 @@ function blockedNames(p: SpectatorPermanent): string {
 
 /**
  * The ink bar across the top in combat, kept short so it fits a tile: "→ P3" for whom it attacks,
- * "Blocks Lab Ox" for what it blocks. The combat lane says the rest.
+ * "Blocks Lab Ox" for what it blocks. The combat lane says the rest. A battle always shows its protector.
  */
 const combatTag = computed(() => {
   const p = props.permanent;
@@ -147,6 +147,9 @@ const combatTag = computed(() => {
     return `→ ${label}${p.blockedBy.length > 0 ? ' · blocked' : ''}`;
   }
   if (p.blocking !== null) return `Blocks ${blockedNames(p)}`;
+  // A battle says who defends it: anyone else can attack it (CR 310.8b).
+  if (p.protector !== undefined)
+    return `${props.nameById?.get(p.protector) ?? p.protector} protects`;
   return null;
 });
 
@@ -162,6 +165,8 @@ const statusLines = computed(() => {
     out.push(`Attacking ${props.nameById?.get(target) ?? target}`);
   }
   if (p.blocking !== null) out.push(`Blocking ${blockedNames(p)}`);
+  if (p.protector !== undefined)
+    out.push(`Protected by ${props.nameById?.get(p.protector) ?? p.protector}`);
   if (p.ringBearer !== undefined)
     out.push(`Ring-bearer (the Ring has tempted its controller ${p.ringBearer}×)`);
   return out;

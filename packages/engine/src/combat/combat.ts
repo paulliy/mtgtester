@@ -38,7 +38,7 @@ import { mostRequirements, type BlockRequirementProblem } from './block-requirem
 import type { DecisionOutcome, EngineActionOption, GameGen } from '../decisions';
 import {
   combatDamageTraits,
-  dealCombatDamageToPlaneswalker,
+  dealCombatDamageToAttacked,
   dealDamageToCreature,
   dealDamageToPlayer,
   gainLife,
@@ -70,7 +70,8 @@ import {
   stopBlocking,
 } from '../state/objects';
 import {
-  attackedPlaneswalker,
+  attackedPermanent,
+  battlesProtectedBy,
   controlledPermanents,
   effectivePT,
   findPermanent,
@@ -363,25 +364,41 @@ function restrictedUnless(
  * controller, Norn's Annex also taxes attacks on that player's planeswalkers.
  */
 interface AttackTarget {
+  /** The defending player: the attacked player, a planeswalker's controller, a battle's protector. */
   player: EnginePlayerState;
+  /** The planeswalker or battle attacked, or null for the player. */
   planeswalker: EnginePermanent | null;
+  battle?: true;
 }
 
-/** The chosen attack, resolved to its defending player and planeswalker. */
+/** "Attacks you or planeswalkers you control" never covers a battle you protect (CR 506.2). */
+type AttackSite = 'player' | 'planeswalker' | 'battle';
+
+const siteOf = (target: AttackTarget): AttackSite =>
+  target.planeswalker === null ? 'player' : target.battle === true ? 'battle' : 'planeswalker';
+
+/** The chosen attack, resolved to its defending player and planeswalker or battle. */
 interface AttackChoice {
   defenderId: PlayerId;
   planeswalkerId: ObjectId | null;
+  battle?: true;
 }
+
+const choiceOf = (target: AttackTarget): AttackChoice => ({
+  defenderId: target.player.id,
+  planeswalkerId: target.planeswalker?.id ?? null,
+  ...(target.battle === true ? { battle: true } : {}),
+});
 
 function attackTaxApplies(
   entry: { controllerId: PlayerId; static: { kind: string; includePlaneswalkers?: boolean } },
   defendingPlayerId: PlayerId,
-  atPlaneswalker: boolean,
+  site: AttackSite,
 ): boolean {
   return (
     entry.controllerId === defendingPlayerId &&
     entry.static.kind === 'attackTax' &&
-    (!atPlaneswalker || entry.static.includePlaneswalkers === true)
+    (site === 'player' || (site === 'planeswalker' && entry.static.includePlaneswalkers === true))
   );
 }
 
@@ -395,11 +412,12 @@ function attackRestrictionApplies(
   entry: RuleStaticEntry,
   creature: EnginePermanent,
   defendingPlayerId: PlayerId,
-  atPlaneswalker: boolean,
+  site: AttackSite,
 ): boolean {
   if (entry.static.kind !== 'attackRestriction' || entry.controllerId !== defendingPlayerId)
     return false;
-  if (atPlaneswalker && !entry.static.includePlaneswalkers) return false;
+  if (site === 'battle' || (site === 'planeswalker' && !entry.static.includePlaneswalkers))
+    return false;
   // "Enchanted creature can't attack you or planeswalkers you control" (the Vows): the creature
   // this Aura is attached to, read off the source permanent.
   return matchesSelector(ctx, creature, entry.static.filter, ruleStaticView(ctx, entry));
@@ -412,21 +430,21 @@ function attackRestrictionApplies(
 function attackTax(
   ctx: GameContext,
   defendingPlayerId: PlayerId,
-  atPlaneswalker: boolean,
+  site: AttackSite,
   creature: EnginePermanent,
 ): number {
   return gatherRuleStatics(ctx).reduce((total, entry) => {
     if (entry.static.kind === 'attackRestriction') {
       if (
         entry.static.cost === undefined ||
-        !attackRestrictionApplies(ctx, entry, creature, defendingPlayerId, atPlaneswalker)
+        !attackRestrictionApplies(ctx, entry, creature, defendingPlayerId, site)
       )
         return total;
       return (
         total + Object.values(creature.counters).reduce((sum, count) => sum + Math.max(0, count), 0)
       );
     }
-    if (!attackTaxApplies(entry, defendingPlayerId, atPlaneswalker)) return total;
+    if (!attackTaxApplies(entry, defendingPlayerId, site)) return total;
     if (entry.static.kind !== 'attackTax') return total;
     const counted =
       entry.static.count === undefined
@@ -459,7 +477,7 @@ function hasAttackRoom(
   target: AttackTarget,
   assignment: ReadonlyMap<ObjectId, AttackChoice | null>,
 ): boolean {
-  if (target.planeswalker !== null) return true;
+  if (siteOf(target)) return true;
   const limit = attackerLimitFor(ctx, target.player.id);
   if (limit === Infinity) return true;
   const attacking = [...assignment.values()].filter(
@@ -473,19 +491,19 @@ function hasAttackRoom(
 function attackCost(
   ctx: GameContext,
   defendingPlayerId: PlayerId,
-  atPlaneswalker: boolean,
+  site: AttackSite,
   creatures: readonly EnginePermanent[],
 ): ParsedManaCost {
   const cost = {
     ...emptyCost(),
     generic: creatures.reduce(
-      (total, creature) => total + attackTax(ctx, defendingPlayerId, atPlaneswalker, creature),
+      (total, creature) => total + attackTax(ctx, defendingPlayerId, site, creature),
       0,
     ),
   };
   const phyrexian = gatherRuleStatics(ctx).flatMap((entry) => {
     if (
-      !attackTaxApplies(entry, defendingPlayerId, atPlaneswalker) ||
+      !attackTaxApplies(entry, defendingPlayerId, site) ||
       entry.static.kind !== 'attackTax' ||
       entry.static.phyrexianColor === undefined
     ) {
@@ -501,7 +519,8 @@ function attackCost(
  * Life each creature attacking this defender, or a planeswalker they control, pays (Sivitri,
  * Dragon Master's +1). A resolved effect rather than a static, so it outlasts its source.
  */
-function attackLifeTax(ctx: GameContext, defendingPlayerId: PlayerId): number {
+function attackLifeTax(ctx: GameContext, defendingPlayerId: PlayerId, site: AttackSite): number {
+  if (site === 'battle') return 0;
   return (ctx.state.attackLifeTaxes ?? []).reduce(
     (total, entry) => (entry.controllerId === defendingPlayerId ? total + entry.amount : total),
     0,
@@ -512,12 +531,12 @@ function attackLifeTax(ctx: GameContext, defendingPlayerId: PlayerId): number {
 function attackIsFree(
   ctx: GameContext,
   defendingPlayerId: PlayerId,
-  atPlaneswalker: boolean,
+  site: AttackSite,
   creature: EnginePermanent,
 ): boolean {
   return (
-    totalPips(attackCost(ctx, defendingPlayerId, atPlaneswalker, [creature])) === 0 &&
-    attackLifeTax(ctx, defendingPlayerId) === 0
+    totalPips(attackCost(ctx, defendingPlayerId, site, [creature])) === 0 &&
+    attackLifeTax(ctx, defendingPlayerId, site) === 0
   );
 }
 
@@ -581,18 +600,21 @@ function canPayAttackTax(
   ctx: GameContext,
   creature: EnginePermanent,
   defendingPlayerId: PlayerId,
-  atPlaneswalker: boolean,
+  site: AttackSite,
 ): boolean {
   return canPayAttackCosts(
     ctx,
     creature.controllerId,
-    attackCost(ctx, defendingPlayerId, atPlaneswalker, [creature]),
-    attackLifeTax(ctx, defendingPlayerId),
+    attackCost(ctx, defendingPlayerId, site, [creature]),
+    attackLifeTax(ctx, defendingPlayerId, site),
     [creature],
   );
 }
 
-/** Every player this creature's controller could attack, and every planeswalker they control (CR 508.1b). */
+/**
+ * Every player this creature's controller could attack, every planeswalker they control, and every
+ * battle they protect, the attacking player's own Sieges included (CR 508.1b, 310.8b).
+ */
 function allAttackTargets(
   ctx: GameContext,
   opponents: readonly EnginePlayerState[],
@@ -603,6 +625,11 @@ function allAttackTargets(
       ...controlledPermanents(ctx, player.id)
         .filter((p) => computeCharacteristics(ctx, p).types.includes('Planeswalker'))
         .map((planeswalker) => ({ player, planeswalker })),
+      ...battlesProtectedBy(ctx, player.id).map((planeswalker) => ({
+        player,
+        planeswalker,
+        battle: true as const,
+      })),
     ]),
   );
 }
@@ -623,10 +650,12 @@ function attackRestrictionAllows(
 ): boolean {
   if (
     isSummoningSick(ctx, creature) &&
-    attackableAsThoughHaste(ctx, creature.controllerId)?.has(target.player.id) !== true
+    (target.battle === true ||
+      attackableAsThoughHaste(ctx, creature.controllerId)?.has(target.player.id) !== true)
   )
     return false;
   if (
+    target.battle !== true &&
     (creature.cantAttackPlayerWhileCounter ?? []).some(
       (restriction) =>
         restriction.playerId === target.player.id &&
@@ -642,7 +671,7 @@ function attackRestrictionAllows(
       (entry.restrictions ?? []).some((rule) =>
         rule.kind === 'cantAttackExcept'
           ? !rule.objectIds.includes(creature.id)
-          : rule.playerId === target.player.id,
+          : target.battle !== true && rule.playerId === target.player.id,
       ),
     )
   )
@@ -687,7 +716,7 @@ function attackRestrictionAllows(
     return (
       entry.static.kind === 'attackRestriction' &&
       entry.static.cost === undefined &&
-      attackRestrictionApplies(ctx, entry, creature, target.player.id, target.planeswalker !== null)
+      attackRestrictionApplies(ctx, entry, creature, target.player.id, siteOf(target))
     );
   });
 }
@@ -695,7 +724,7 @@ function attackRestrictionAllows(
 /**
  * "Each player may attack only the nearest opponent in the chosen direction and planeswalkers
  * controlled by that opponent" (Pramikon, Teyo): is this target that opponent or one of their
- * planeswalkers, for `creature`'s controller?
+ * planeswalkers, for `creature`'s controller? A battle is neither.
  */
 function isNearestOpponent(
   ctx: GameContext,
@@ -703,7 +732,10 @@ function isNearestOpponent(
   target: AttackTarget,
   direction: 'left' | 'right',
 ): boolean {
-  return nearestOpponentInDirection(ctx, creature.controllerId, direction)?.id === target.player.id;
+  return (
+    target.battle !== true &&
+    nearestOpponentInDirection(ctx, creature.controllerId, direction)?.id === target.player.id
+  );
 }
 
 /**
@@ -735,13 +767,9 @@ function attackTargetsFor(
   const allowed = allAttackTargets(ctx, opponents).filter((t) =>
     attackRestrictionAllows(ctx, creature, t),
   );
-  const payable = allowed.filter((t) =>
-    canPayAttackTax(ctx, creature, t.player.id, t.planeswalker !== null),
-  );
+  const payable = allowed.filter((t) => canPayAttackTax(ctx, creature, t.player.id, siteOf(t)));
   if (unscoped) return payable;
-  const free = allowed.filter((t) =>
-    attackIsFree(ctx, t.player.id, t.planeswalker !== null, creature),
-  );
+  const free = allowed.filter((t) => attackIsFree(ctx, t.player.id, siteOf(t), creature));
   return applyRequirementScope(ctx, creature, payable, free);
 }
 
@@ -764,7 +792,7 @@ function freeAttackTargetsFor(
   const free = allAttackTargets(ctx, opponents).filter(
     (t) =>
       attackRestrictionAllows(ctx, creature, t) &&
-      attackIsFree(ctx, t.player.id, t.planeswalker !== null, creature),
+      attackIsFree(ctx, t.player.id, siteOf(t), creature),
   );
   return applyRequirementScope(ctx, creature, free, free);
 }
@@ -785,7 +813,7 @@ function requiredAttackTargets(
   const free = allAttackTargets(ctx, opponents).filter(
     (t) =>
       attackRestrictionAllows(ctx, creature, t) &&
-      attackIsFree(ctx, t.player.id, t.planeswalker !== null, creature),
+      attackIsFree(ctx, t.player.id, siteOf(t), creature),
   );
   const maximum = Math.max(0, ...free.map((t) => requirementsObeyed(requirements, t)));
   return maximum === 0 ? [] : free.filter((t) => requirementsObeyed(requirements, t) >= maximum);
@@ -798,11 +826,11 @@ function totalAttackCost(
 ): { mana: ParsedManaCost; life: number } {
   const mana = emptyCost();
   let life = 0;
-  for (const { defenderId, atPlaneswalker, creatures } of groups) {
-    const cost = attackCost(ctx, defenderId, atPlaneswalker, creatures);
+  for (const { defenderId, site, creatures } of groups) {
+    const cost = attackCost(ctx, defenderId, site, creatures);
     mana.generic += cost.generic;
     mana.phyrexian = [...(mana.phyrexian ?? []), ...(cost.phyrexian ?? [])];
-    life += attackLifeTax(ctx, defenderId) * creatures.length;
+    life += attackLifeTax(ctx, defenderId, site) * creatures.length;
   }
   return { mana, life };
 }
@@ -1104,15 +1132,12 @@ function mostRequiredAttack(
     const proposed = assignment.get(creature.id) ?? null;
     const at = new Map<string, number>();
     for (const target of allAttackTargets(ctx, opponents)) {
-      const choice: AttackChoice = {
-        defenderId: target.player.id,
-        planeswalkerId: target.planeswalker?.id ?? null,
-      };
+      const choice = choiceOf(target);
       const key = attackTargetKey(choice);
       const isProposed = proposed !== null && attackTargetKey(proposed) === key;
       const free =
         attackRestrictionAllows(ctx, creature, target) &&
-        attackIsFree(ctx, target.player.id, target.planeswalker !== null, creature);
+        attackIsFree(ctx, target.player.id, siteOf(target), creature);
       // A creature with nothing to obey only ever attacks what its controller chose.
       if (!isProposed && !(required && free)) continue;
       choices.set(key, choice);
@@ -1244,8 +1269,8 @@ function buildAttackSubjectsIn(
         .map((t) => ({
           playerId: t.player.id,
           life: t.player.life,
-          attackTax: attackTax(ctx, t.player.id, false, creature),
-          ...lifeTaxField(ctx, t.player.id),
+          attackTax: attackTax(ctx, t.player.id, 'player', creature),
+          ...lifeTaxField(ctx, t.player.id, siteOf(t)),
         })),
       planeswalkers: legal.flatMap((t) =>
         t.planeswalker === null
@@ -1253,11 +1278,15 @@ function buildAttackSubjectsIn(
           : [
               {
                 objectId: t.planeswalker.id,
-                controllerId: t.player.id,
+                controllerId: t.planeswalker.controllerId,
                 name: t.planeswalker.name,
-                loyalty: counterCount(t.planeswalker.counters, 'loyalty'),
-                attackTax: attackTax(ctx, t.player.id, true, creature),
-                ...lifeTaxField(ctx, t.player.id),
+                loyalty: counterCount(
+                  t.planeswalker.counters,
+                  t.battle === true ? 'defense' : 'loyalty',
+                ),
+                ...(t.battle === true ? { battle: true as const } : {}),
+                attackTax: attackTax(ctx, t.player.id, siteOf(t), creature),
+                ...lifeTaxField(ctx, t.player.id, siteOf(t)),
               },
             ],
       ),
@@ -1267,8 +1296,12 @@ function buildAttackSubjectsIn(
   });
 }
 
-function lifeTaxField(ctx: GameContext, defendingPlayerId: PlayerId): { attackLifeTax?: number } {
-  const life = attackLifeTax(ctx, defendingPlayerId);
+function lifeTaxField(
+  ctx: GameContext,
+  defendingPlayerId: PlayerId,
+  site: AttackSite,
+): { attackLifeTax?: number } {
+  const life = attackLifeTax(ctx, defendingPlayerId, site);
   return life > 0 ? { attackLifeTax: life } : {};
 }
 
@@ -1307,7 +1340,8 @@ function buildAttackOption(subjects: readonly AttackDeclarationSubject[]): Engin
 }
 
 /** Read a proposed declaration back out of the outcome's per-slot target choices. A chosen
- * planeswalker id resolves to its controller as the defending player (CR 508.1b). */
+ * planeswalker id resolves to its controller as the defending player (CR 508.1b), and a battle to
+ * its protector (CR 310.8d). */
 function readAttackAssignment(
   ctx: GameContext,
   outcome: DecisionOutcome,
@@ -1324,6 +1358,19 @@ function readAttackAssignment(
     const planeswalker = ctx.state.players.some((p) => p.id === chosen)
       ? undefined
       : findPermanent(ctx, chosen as ObjectId);
+    const protectorId = planeswalker?.protectorId;
+    if (
+      planeswalker !== undefined &&
+      protectorId !== undefined &&
+      computeCharacteristics(ctx, planeswalker).types.includes('Battle')
+    ) {
+      assignment.set(creature.id, {
+        defenderId: protectorId,
+        planeswalkerId: planeswalker.id,
+        battle: true,
+      });
+      continue;
+    }
     assignment.set(
       creature.id,
       planeswalker !== undefined
@@ -1334,10 +1381,10 @@ function readAttackAssignment(
   return assignment;
 }
 
-/** Attackers sharing a defending player and whether it is a planeswalker of theirs: one tax group. */
+/** Attackers sharing a defending player and what of theirs they attack: one tax group. */
 interface AttackGroup {
   defenderId: PlayerId;
-  atPlaneswalker: boolean;
+  site: AttackSite;
   creatures: EnginePermanent[];
 }
 
@@ -1349,11 +1396,16 @@ function groupByDefender(
   for (const creature of eligible) {
     const choice = assignment.get(creature.id);
     if (choice === null || choice === undefined) continue;
-    const atPlaneswalker = choice.planeswalkerId !== null;
-    const key = `${choice.defenderId}|${atPlaneswalker ? 'planeswalker' : 'player'}`;
+    const site =
+      choice.planeswalkerId === null
+        ? 'player'
+        : choice.battle === true
+          ? 'battle'
+          : 'planeswalker';
+    const key = `${choice.defenderId}|${site}`;
     const group = groups.get(key);
     if (group === undefined) {
-      groups.set(key, { defenderId: choice.defenderId, atPlaneswalker, creatures: [creature] });
+      groups.set(key, { defenderId: choice.defenderId, site, creatures: [creature] });
     } else group.creatures.push(creature);
   }
   return [...groups.values()];
@@ -1422,7 +1474,7 @@ function validateAttackDeclarationIn(
   // holds over any requirement to attack (CR 508.1c-d). Attacks on planeswalkers don't count.
   for (const group of groups) {
     const limit = attackerLimitFor(ctx, group.defenderId);
-    if (!group.atPlaneswalker && group.creatures.length > limit)
+    if (group.site === 'player' && group.creatures.length > limit)
       return group.creatures.map((creature) => ({
         subjectId: creature.id,
         kind: 'attackerLimit' as const,
@@ -1457,14 +1509,14 @@ function validateAttackDeclarationIn(
   const attacking = groups.flatMap((group) => group.creatures);
   if (canPayAttackCosts(ctx, attackingPlayerId, totalCost, totalLife, attacking)) return [];
   const violations: CombatViolation[] = [];
-  for (const { defenderId, atPlaneswalker, creatures } of groups) {
+  for (const { defenderId, site, creatures } of groups) {
     for (const creature of creatures) {
-      if (attackIsFree(ctx, defenderId, atPlaneswalker, creature)) continue;
+      if (attackIsFree(ctx, defenderId, site, creature)) continue;
       violations.push({
         subjectId: creature.id,
         kind: 'attackTax',
         message: `Not enough mana or life to pay the combined attack tax for every creature attacking ${
-          atPlaneswalker ? `${defenderId}'s planeswalkers` : defenderId
+          site === 'player' ? defenderId : `${defenderId}'s planeswalkers`
         } at once`,
       });
     }
@@ -1591,11 +1643,7 @@ function repairAttackDeclarationIn(
         : undefined;
       const target =
         partner === undefined ? undefined : freeAttackTargetsFor(ctx, partner, opponents)[0];
-      if (partner !== undefined && target !== undefined)
-        repaired.set(partner.id, {
-          defenderId: target.player.id,
-          planeswalkerId: target.planeswalker?.id ?? null,
-        });
+      if (partner !== undefined && target !== undefined) repaired.set(partner.id, choiceOf(target));
       else repaired.set(lone.id, null);
       violations = validateAttackDeclaration(ctx, attackingPlayerId, eligible, repaired, costs);
       continue;
@@ -1623,15 +1671,7 @@ function repairAttackDeclarationIn(
             hasAttackRoom(ctx, target, repaired),
           )
         : undefined;
-      repaired.set(
-        over.creature.id,
-        elsewhere === undefined
-          ? null
-          : {
-              defenderId: elsewhere.player.id,
-              planeswalkerId: elsewhere.planeswalker?.id ?? null,
-            },
-      );
+      repaired.set(over.creature.id, elsewhere === undefined ? null : choiceOf(elsewhere));
       violations = validateAttackDeclaration(ctx, attackingPlayerId, eligible, repaired, costs);
       continue;
     }
@@ -1659,12 +1699,7 @@ function repairAttackDeclarationIn(
       : mustAttack
         ? requiredAttackTargets(ctx, pick, opponents).find((t) => hasAttackRoom(ctx, t, repaired))
         : undefined;
-    repaired.set(
-      pick.id,
-      free === undefined
-        ? null
-        : { defenderId: free.player.id, planeswalkerId: free.planeswalker?.id ?? null },
-    );
+    repaired.set(pick.id, free === undefined ? null : choiceOf(free));
     violations = validateAttackDeclaration(ctx, attackingPlayerId, eligible, repaired, costs);
   }
   return repaired;
@@ -2050,7 +2085,7 @@ function blockCandidatesFor(
       }),
     );
     // A block that costs anything is never required (CR 509.1c).
-    if (ctx.state.turnHistory?.blockTax !== undefined)
+    if ((ctx.state.turnHistory?.blockTax ?? 0) > 0)
       return { candidates: able.map((entry) => ({ ...entry, mustBlock: false })) };
     const mustBlock = (blocker: EnginePermanent): boolean => blocker.mustBlockThisTurn === true;
     /** Attackers this creature must block this turn if able (Grappling Hook), one requirement each. */
@@ -2771,7 +2806,7 @@ type CombatRecipient =
 function combatRecipientOf(ctx: GameContext, attacker: EnginePermanent): CombatRecipient | null {
   if (attacker.attacking === null) return null;
   if (attacker.attackingPlaneswalker === null) return { kind: 'player', id: attacker.attacking };
-  const permanent = attackedPlaneswalker(ctx, attacker);
+  const permanent = attackedPermanent(ctx, attacker);
   return permanent === null ? null : { kind: 'planeswalker', permanent };
 }
 
@@ -3084,7 +3119,7 @@ interface DamageAssignment {
   source: EnginePermanent;
   targetCreature: EnginePermanent | null;
   targetPlayer: PlayerId | null;
-  /** The planeswalker an attacker deals combat damage to (CR 120.3c). */
+  /** The planeswalker or battle an attacker deals combat damage to (CR 120.3c/h). */
   targetPlaneswalker: EnginePermanent | null;
   amount: number;
 }
@@ -3241,12 +3276,14 @@ function* dealCombatDamage(
   // "… to a player or planeswalker" (Grateful Apparition) is a separate event over both kinds
   // of recipient, so a trampler that hits a planeswalker and its controller fires it once.
   const damageToPlayersOrPlaneswalkers = new Map<EnginePermanent, number>();
-  const noteDamageToPlayerOrPlaneswalker = (source: EnginePermanent, dealt: number) => {
-    if (dealt > 0)
-      damageToPlayersOrPlaneswalkers.set(
-        source,
-        (damageToPlayersOrPlaneswalkers.get(source) ?? 0) + dealt,
-      );
+  // "… to a player or battle" (Beamtown Beatstick) likewise.
+  const damageToPlayersOrBattles = new Map<EnginePermanent, number>();
+  const noteDamage = (
+    event: Map<EnginePermanent, number>,
+    source: EnginePermanent,
+    dealt: number,
+  ) => {
+    if (dealt > 0) event.set(source, (event.get(source) ?? 0) + dealt);
   };
   // Likewise "is dealt damage" is one event per damaged creature, carrying the step's total.
   const damageToCreatures = new Map<EnginePermanent, number>();
@@ -3290,8 +3327,8 @@ function* dealCombatDamage(
       noteLifelink(a.source, traits.lifelink, dealt);
     } else if (a.targetPlaneswalker !== null) {
       // Damage to a planeswalker is not damage to a player: no commander damage, no "deals combat
-      // damage to a player" trigger, no monarch steal — it only removes loyalty (CR 120.3c).
-      const dealt = yield* dealCombatDamageToPlaneswalker(
+      // damage to a player" trigger, no monarch steal — it only removes loyalty (CR 120.3c), or a battle's defense (CR 120.3h).
+      const dealt = yield* dealCombatDamageToAttacked(
         ctx,
         permanentSource(a.source),
         a.targetPlaneswalker,
@@ -3299,7 +3336,9 @@ function* dealCombatDamage(
         { sourceHasLifelink: false, sourceTraits: traits },
       );
       noteLifelink(a.source, traits.lifelink, dealt);
-      noteDamageToPlayerOrPlaneswalker(a.source, dealt);
+      if (computeCharacteristics(ctx, a.targetPlaneswalker).types.includes('Battle'))
+        noteDamage(damageToPlayersOrBattles, a.source, dealt);
+      else noteDamage(damageToPlayersOrPlaneswalkers, a.source, dealt);
     } else if (a.targetPlayer !== null) {
       const dealt = yield* dealDamageToPlayer(
         ctx,
@@ -3321,7 +3360,8 @@ function* dealCombatDamage(
       // monarch steal (CR 725.2 — "whenever a creature deals combat damage to the monarch").
       if (dealt <= 0) continue;
       damageToPlayers.set(a.source, (damageToPlayers.get(a.source) ?? 0) + dealt);
-      noteDamageToPlayerOrPlaneswalker(a.source, dealt);
+      noteDamage(damageToPlayersOrPlaneswalkers, a.source, dealt);
+      noteDamage(damageToPlayersOrBattles, a.source, dealt);
       if (
         ctx.state.monarchPlayerId === a.targetPlayer &&
         a.source.controllerId !== a.targetPlayer
@@ -3359,15 +3399,22 @@ function* dealCombatDamage(
         playerId: permanent.attacking ?? undefined,
       })),
     );
-    queueTriggersForEvent(
-      ctx,
-      'dealsCombatDamageToPlayerOrPlaneswalker',
-      [...damageToPlayersOrPlaneswalkers].map(([permanent, amount]) => ({
+    const eitherKind = (event: ReadonlyMap<EnginePermanent, number>) =>
+      [...event].map(([permanent, amount]) => ({
         permanent,
         amount,
         playerId: permanent.attacking ?? undefined,
         ...toPlayer(permanent),
-      })),
+      }));
+    queueTriggersForEvent(
+      ctx,
+      'dealsCombatDamageToPlayerOrPlaneswalker',
+      eitherKind(damageToPlayersOrPlaneswalkers),
+    );
+    queueTriggersForEvent(
+      ctx,
+      'dealsCombatDamageToPlayerOrBattle',
+      eitherKind(damageToPlayersOrBattles),
     );
     const dealt = [...dealtTotals].map(([permanent, amount]) => ({
       permanent,

@@ -6,20 +6,20 @@ Each of the 5917 cards in the [EDHREC ready list](edhrec-ready-list.md) that is 
 
 | Failing slot | Cards | Share of slots |
 | ------------ | ----: | -------------: |
-| line | 4114 | 20.07% |
+| line | 4117 | 20.09% |
 | subject | 875 | 4.26% |
-| effect | 507 | 2.43% |
+| effect | 508 | 2.43% |
 | cost | 184 | 0.62% |
 | target | 90 | 0.36% |
-| trigger event | 58 | 0.26% |
+| trigger event | 55 | 0.25% |
 | condition | 52 | 0.18% |
 | amount | 27 | 0.09% |
-| card filter | 6 | 0.01% |
+| card filter | 5 | 0.01% |
 | spell filter | 4 | 0.02% |
 
 `line` means no slot recorded a failure inside the line: the line matched no sentence shape at all.
 
-## line (4114)
+## line (4117)
 
 - 11 × `modular n` (Arcbound Ravager, Arcbound Crusher, Scrapyard Recombiner)
 - 10 × `when this land enters, it deals n damage to target opponent` (Abraded Bluffs, Bristling Backwoods, Jagged Barrens)
@@ -55,7 +55,7 @@ Each of the 5917 cards in the [EDHREC ready list](edhrec-ready-list.md) that is 
 - 5 × `you may` (Altered Ego, Progenitor Mimic, Copycrook)
 - 5 × `cards in their hand` (Sword of War and Peace, Dreamborn Muse, Iron Maiden)
 
-## effect (507)
+## effect (508)
 
 - 9 × `look at the top n cards of your library` (Experimental Augury, Flow State, Kamahl's Druidic Vow)
 - 7 × `attacking` (Ilharg, the Raze-Boar, Persistent Marshstalker, Minion of the Mighty)
@@ -109,7 +109,7 @@ Each of the 5917 cards in the [EDHREC ready list](edhrec-ready-list.md) that is 
 - 1 × `artifact, target creature, target enchantment,` (Decimate)
 - 1 × `noncreature permanents` (Terastodon)
 
-## trigger event (58)
+## trigger event (55)
 
 - 4 × `whenever enchanted land is tapped for mana, its controller adds an additional n mana of any color` (Fertile Ground, Trace of Abundance, Buried in the Garden)
 - 2 × `whenever enchanted land is tapped for mana, its controller adds an additional n mana in any combination of colors` (Dawn's Reflection, Market Festival)
@@ -120,12 +120,12 @@ Each of the 5917 cards in the [EDHREC ready list](edhrec-ready-list.md) that is 
 - 1 × `whenever a land with the same name as the exiled card is tapped for mana, its controller adds n mana of any type that land produced` (Extraplanar Lens)
 - 1 × `{m}{m}, {m}, pay n life, sacrifice a creature: draw cards equal to the sacrificed creature's power. activate only as a sorcery` (Susur Secundi, Void Altar)
 - 1 × `whenever this creature becomes tapped during your turn, untap it and put a +n/+n counter on it. this ability triggers only once each turn` (Dionus, Elvish Archdruid)
-- 1 × `whenever equipped creature deals combat damage to a player or battle, create a treasure token` (Beamtown Beatstick)
 - 1 × `when you sacrifice it, you may search your library for a basic land card, put it onto the battlefield tapped, then shuffle` (Heaped Harvest)
 - 1 × `creature tokens you control get +n/+n` (Inspiring Leader)
 - 1 × `whenever n or more creatures you control deal combat damage to n or more players this turn, you become the monarch` (Forth Eorlingas!)
 - 1 × `whenever n or more zombies you control deal combat damage to n or more of your opponents, you may draw cards equal to the number of opponents dealt damage this way. if you do, discard that many cards` (Hordewing Skaab)
 - 1 × `whenever n or more nontoken merfolk you control become tapped, create a p/t blue merfolk creature token with hexproof` (Deeproot Pilgrimage)
+- 1 × `you have no maximum hand size` (Nerd Rage)
 
 ## condition (52)
 
@@ -163,11 +163,10 @@ Each of the 5917 cards in the [EDHREC ready list](edhrec-ready-list.md) that is 
 - 1 × `any number of` (Flux)
 - 1 × `the mana value of target artifact or creature you control` (Fateful Handoff)
 
-## card filter (6)
+## card filter (5)
 
 - 2 × `creature card with mana value n` (Kinscaer Sentry, Paladin Elizabeth Taggerdy)
 - 1 × `island, pirate,` (Mary Read and Anne Bonny)
-- 1 × `nonbattle permanent` (Invasion of Tolvada)
 - 1 × `artifact, enchantment, and planeswalker` (Triumphant Reckoning)
 - 1 × `green` (Revive)
 

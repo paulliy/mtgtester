@@ -6,7 +6,12 @@ import { CLUE, FOOD, TREASURE } from '../cards/tokens';
 import { counterCount, expireCounterBoundAttackRestrictions, setCounterCount } from './counters';
 import { offBattlefieldSubtypes, offBattlefieldTypes } from './off-battlefield-types';
 import { playerProtectedFromSourceOf } from './phasing';
-import { roomDefinition, selectedPermanentDefinition } from '../cards/spell-faces';
+import {
+  enteringBackFace,
+  roomDefinition,
+  selectedPermanentDefinition,
+} from '../cards/spell-faces';
+import { chooseProtector } from './battles';
 import type { RoomDoor } from '../cards/spell-faces';
 import { assertTriggerEventFamily } from '../cards/trigger-contracts';
 import {
@@ -351,20 +356,6 @@ export function canEnterTransformed(ctx: GameContext, obj: EngineObject): boolea
   return back !== undefined && !back.types.some((type) => type === 'Instant' || type === 'Sorcery');
 }
 
-/**
- * What a card entering transformed is as it enters: its back face, and none of the front's own
- * as-enters replacements or choices (CR 614.12).
- */
-function enteringBackFace(def: CardDefinition): CardDefinition {
-  if (def.backFace === undefined) return def;
-  const kept = Object.fromEntries(
-    Object.entries(def).filter(
-      ([key]) => !/^(?:enters|devour)/.test(key) || key === 'entersTapped' || key === 'backFace',
-    ),
-  ) as unknown as CardDefinition;
-  return { ...kept, ...def.backFace };
-}
-
 /** Give a permanent the name, cost and size of the face it now shows. */
 function showFace(perm: EnginePermanent, def: CardDefinition): void {
   if (def.backFace === undefined) return;
@@ -605,10 +596,13 @@ function applyControllerTransition(
   perm.attackedPlaneswalkerRemoved = false;
   stopBlocking(perm);
   perm.statuses = perm.statuses.filter((status) => status !== 'attacking' && status !== 'blocking');
-  // A planeswalker that changes controller is removed from combat (CR 506.4): creatures attacking
+  // A planeswalker or battle that changes controller is removed from combat (CR 506.4): creatures attacking
   // it stay attacking but attack nothing. Marked here, not lazily, so regaining it can't undo that.
   for (const attacker of ctx.state.battlefield) {
-    if (attacker.attackingPlaneswalker === perm.id && attacker.attacking !== controllerId) {
+    if (
+      attacker.attackingPlaneswalker === perm.id &&
+      (attacker.attacking !== controllerId || perm.protectorId !== undefined)
+    ) {
       attacker.attackedPlaneswalkerRemoved = true;
     }
   }
@@ -3994,6 +3988,11 @@ function* chooseAsItEnters(
   def: CardDefinition | undefined,
 ): GameGen<void> {
   const chars = computeCharacteristics(ctx, perm);
+  if (chars.types.includes('Battle')) {
+    // Without a defense counter to lose, it can't be defeated: it's only put into the graveyard.
+    if ((perm.counters['defense'] ?? 0) <= 0) perm.siegeSpent = true;
+    yield* chooseProtector(ctx, perm);
+  }
   if (chars.types.includes('Creature') && chars.keywords.includes('riot')) {
     const outcome = yield {
       decisionType: 'general',
@@ -5115,6 +5114,7 @@ function doubledEventOf(
         causes: permanents(group.filter((subject) => subject.toZone === 'graveyard')),
       };
     case 'dealsCombatDamageToPlayerOrPlaneswalker':
+    case 'dealsCombatDamageToPlayerOrBattle':
     case 'dealsCombatDamage':
     case 'dealsDamage':
     case 'dealsDamageToPlayer':

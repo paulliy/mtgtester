@@ -148,6 +148,7 @@ function permanentViews(ctx: GameContext, viewerId: string): PermanentView[] {
     if (perm.attacking !== null) view.attacking = perm.attacking;
     if (perm.attackingPlaneswalker !== null)
       view.attackingPlaneswalker = perm.attackingPlaneswalker;
+    if (perm.protectorId !== undefined) view.protector = perm.protectorId;
     return view;
   });
 }

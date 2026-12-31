@@ -55,6 +55,7 @@ const targetFields = {
   controlsMoreThanEventPlayer: 'unsupported',
   sharesCardTypeWithTriggerObject: 'unsupported',
   crewedSource: 'unsupported',
+  noBattles: 'unsupported',
   inAttackGroup: 'unsupported',
   permanentIds: 'unsupported',
   notTriggerObject: 'unsupported',

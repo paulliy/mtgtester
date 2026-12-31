@@ -678,7 +678,9 @@ export function chooseAttacks(action: LegalAction, ctx: PolicyContext): TargetCh
   const permanents = new Map(view.battlefield.map((p) => [p.id, p]));
   const seatOf = (option: string): PlayerId | undefined => {
     if (view.opponents.some((o) => o.seat === option)) return option;
-    return permanents.get(option)?.controller;
+    const attacked = permanents.get(option);
+    // A battle is defended by its protector, even one you control yourself (CR 310.8c).
+    return attacked?.protector ?? attacked?.controller;
   };
   const ownCreatures = view.battlefield.filter(
     (p) => p.controller === view.seat && isCreaturePermanent(p),

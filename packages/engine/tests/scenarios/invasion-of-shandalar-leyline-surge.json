@@ -1,0 +1,153 @@
+{
+  "schemaVersion": 1,
+  "card": "Invasion of Shandalar // Leyline Surge",
+  "supportCards": [
+    {
+      "name": "Scenario Titan",
+      "typeLine": "Creature — Giant",
+      "manaCost": "{6}",
+      "oracleText": "",
+      "power": "6",
+      "toughness": "6"
+    },
+    {
+      "name": "Scenario Bear",
+      "typeLine": "Creature — Bear",
+      "manaCost": "{1}",
+      "oracleText": "",
+      "power": "2",
+      "toughness": "2"
+    },
+    {
+      "name": "Scenario Cub",
+      "typeLine": "Creature — Bear",
+      "manaCost": "{1}",
+      "oracleText": "",
+      "power": "2",
+      "toughness": "2"
+    },
+    {
+      "name": "Scenario Gem",
+      "typeLine": "Artifact",
+      "manaCost": "{3}",
+      "oracleText": ""
+    },
+    {
+      "name": "Scenario Undoing",
+      "typeLine": "Sorcery",
+      "manaCost": "{1}",
+      "oracleText": "Remove all counters from target permanent."
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "invasion-of-shandalar-gathers",
+      "title": "Invasion of Shandalar: three cards come back",
+      "clauses": [1],
+      "instructions": [
+        "Cast Invasion of Shandalar.",
+        "Choose P2 to protect it.",
+        "Return the three permanent cards in your graveyard."
+      ],
+      "expectedOutcome": "All three are in your hand, and the battle has four defense counters.",
+      "seats": {
+        "P1": {
+          "hand": ["Invasion of Shandalar // Leyline Surge"],
+          "graveyard": ["Scenario Bear", "Scenario Cub", "Scenario Gem"],
+          "battlefield": ["Forest", "Forest", "Forest", "Forest", "Forest"]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/^Cast Invasion of Shandalar/"
+        },
+        {
+          "player": "P1",
+          "choose": "/^P2 protects/"
+        },
+        {
+          "player": "P1",
+          "choose": "/^Target Scenario Bear/"
+        },
+        {
+          "player": "P1",
+          "choose": "/^Target Scenario Cub/"
+        },
+        {
+          "player": "P1",
+          "choose": "/^Target Scenario Gem/"
+        }
+      ],
+      "expect": [
+        {
+          "zone": {
+            "player": "P1",
+            "zone": "hand",
+            "has": ["Scenario Bear", "Scenario Cub", "Scenario Gem"]
+          }
+        },
+        {
+          "counters": {
+            "card": "Invasion of Shandalar",
+            "counter": "defense",
+            "equals": 4
+          }
+        }
+      ]
+    },
+    {
+      "id": "leyline-surge-delivers",
+      "title": "Leyline Surge: a card a turn",
+      "clauses": [2],
+      "instructions": [
+        "Choose P2 to protect Invasion of Shandalar.",
+        "Cast Scenario Undoing on the battle to remove its defense counters.",
+        "Cast Leyline Surge without paying its mana cost.",
+        "In your next upkeep, put Scenario Titan onto the battlefield."
+      ],
+      "expectedOutcome": "Scenario Titan is on the battlefield.",
+      "continue": {
+        "throughUpkeeps": 4
+      },
+      "seats": {
+        "P1": {
+          "hand": ["Scenario Titan", "Scenario Undoing"],
+          "battlefield": ["Invasion of Shandalar // Leyline Surge", "Forest"]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/^P2 protects/"
+        },
+        {
+          "player": "P1",
+          "choose": "/^Cast Scenario Undoing/",
+          "targets": ["Invasion of Shandalar"]
+        },
+        {
+          "player": "P1",
+          "choose": "/^Cast Leyline Surge/"
+        },
+        {
+          "player": "P1",
+          "choose": "/^Yes/"
+        },
+        {
+          "player": "P1",
+          "choose": "/Scenario Titan/"
+        }
+      ],
+      "expect": [
+        {
+          "zone": {
+            "player": "P1",
+            "zone": "battlefield",
+            "has": ["Leyline Surge", "Scenario Titan"]
+          }
+        }
+      ]
+    }
+  ]
+}

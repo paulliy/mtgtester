@@ -44,7 +44,7 @@ import {
   withGrantedReplicate,
 } from './permissions';
 import { evaluateCondition } from '../cards/condition';
-import { selectedSpellDefinition } from '../cards/spell-faces';
+import { selectedSpellDefinition, transformedSpellDefinition } from '../cards/spell-faces';
 import type { CardDefinition } from '../cards/definition';
 import { bindSpellX } from '../cards/selector';
 import { requireModeled } from '../state/queries';
@@ -100,7 +100,9 @@ function legalFreeCastSelections(
   const def = withGrantedReplicate(
     ctx,
     card,
-    getDefByOracleId(ctx, card.oracleId, card.name),
+    card.castTransformed === true
+      ? transformedSpellDefinition(getDefByOracleId(ctx, card.oracleId, card.name))
+      : getDefByOracleId(ctx, card.oracleId, card.name),
     controllerId,
   );
   requireModeled(def, 'configuring a free cast');

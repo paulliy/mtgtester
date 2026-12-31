@@ -1018,9 +1018,12 @@ function parseCardFilterPhraseUntraced(phrase: string, card: OracleCard): Select
   // here rather than teaching trigger subjects about card-zone-only wording.
   if (noun === 'legendary') return ofSupertype('Legendary');
   // "Up to two target nonland permanent cards" (Pull Through the Weft).
-  if (noun === 'nonland permanent') {
+  const nonkind = noun.match(/^non(land|battle) permanent$/);
+  if (nonkind !== null) {
     const rest = parseCardFilterPhrase('permanent card', card);
-    return rest === null ? null : allOf(not(ofType('Land')), rest);
+    return rest === null
+      ? null
+      : allOf(not(ofType(nonkind[1] === 'land' ? 'Land' : 'Battle')), rest);
   }
   // "Target historic card from your graveyard" (Samwise Gamgee), "a historic permanent card".
   const historic = noun.match(/^historic(?: (.+))?$/);

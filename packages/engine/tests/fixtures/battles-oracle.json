@@ -1,0 +1,190 @@
+{
+  "schemaVersion": 1,
+  "source": "packages/server/fixtures/edhrec-pinned-oracle.json",
+  "pinnedAt": "2026-12-31",
+  "cards": [
+    {
+      "sha256": "7942b356e1466d2ef8d380928fd227daaab6d98d8c826108d9019626d23dcc16",
+      "card": {
+        "oracleId": "035e33ab-adfe-4831-bdbc-52f4ddc7ffe8",
+        "scryfallId": "2443cb94-b27e-4a96-93cb-ac7880149bcc",
+        "name": "Beamtown Beatstick",
+        "manaCost": "{R}",
+        "cmc": 1,
+        "colors": [
+          "R"
+        ],
+        "colorIdentity": [
+          "R"
+        ],
+        "typeLine": "Artifact — Equipment",
+        "supertypes": [],
+        "types": [
+          "Artifact"
+        ],
+        "subtypes": [
+          "Equipment"
+        ],
+        "oracleText": "Equipped creature gets +1/+0 and has menace. (It can't be blocked except by two or more creatures.)\nWhenever equipped creature deals combat damage to a player or battle, create a Treasure token.\nEquip {2} ({2}: Attach to target creature you control. Equip only as a sorcery.)",
+        "power": null,
+        "toughness": null,
+        "loyalty": null,
+        "defense": null,
+        "keywords": [
+          "Treasure",
+          "Equip"
+        ],
+        "layout": "normal",
+        "commanderLegality": "legal",
+        "isBasicLand": false
+      }
+    },
+    {
+      "sha256": "338f8adf08747ae3330ae52d56288854c524d74a7ecabcd9df3c559f4983ffd2",
+      "card": {
+        "oracleId": "dd5a9ea5-0f27-4492-97d1-1a9970094c19",
+        "scryfallId": "407d6723-bf58-403e-b2ac-ba52c51d356f",
+        "name": "Invasion of Mercadia // Kyren Flamewright",
+        "manaCost": "{1}{R}",
+        "cmc": 2,
+        "colors": [
+          "R"
+        ],
+        "colorIdentity": [
+          "R"
+        ],
+        "typeLine": "Battle — Siege",
+        "supertypes": [],
+        "types": [
+          "Battle"
+        ],
+        "subtypes": [
+          "Siege"
+        ],
+        "oracleText": "(As a Siege enters, choose an opponent to protect it. You and others can attack it. When it's defeated, exile it, then cast it transformed.)\nWhen this Siege enters, you may discard a card. If you do, draw two cards.",
+        "power": null,
+        "toughness": null,
+        "loyalty": null,
+        "defense": "4",
+        "keywords": [
+          "Transform"
+        ],
+        "layout": "transform",
+        "commanderLegality": "legal",
+        "isBasicLand": false,
+        "backFace": {
+          "name": "Kyren Flamewright",
+          "typeLine": "Creature — Goblin Spellshaper",
+          "oracleText": "{2}{R}, {T}, Discard a card: Create two 1/1 blue and red Elemental creature tokens. Creatures you control get +1/+0 and gain haste until end of turn.",
+          "manaCost": null,
+          "colors": [
+            "R"
+          ],
+          "power": "3",
+          "toughness": "3",
+          "loyalty": null,
+          "defense": null
+        }
+      }
+    },
+    {
+      "sha256": "98f23b6bedb9eac27c294204aaca696f76f43136c8071a156882ea6c95cf81d3",
+      "card": {
+        "oracleId": "b5fe62f0-d914-4789-afd3-3831dcdbed7b",
+        "scryfallId": "5f80764e-8fa2-44e2-84c6-3b55f1c40ee7",
+        "name": "Invasion of Shandalar // Leyline Surge",
+        "manaCost": "{3}{G}{G}",
+        "cmc": 5,
+        "colors": [
+          "G"
+        ],
+        "colorIdentity": [
+          "G"
+        ],
+        "typeLine": "Battle — Siege",
+        "supertypes": [],
+        "types": [
+          "Battle"
+        ],
+        "subtypes": [
+          "Siege"
+        ],
+        "oracleText": "(As a Siege enters, choose an opponent to protect it. You and others can attack it. When it's defeated, exile it, then cast it transformed.)\nWhen this Siege enters, return up to three target permanent cards from your graveyard to your hand.",
+        "power": null,
+        "toughness": null,
+        "loyalty": null,
+        "defense": "4",
+        "keywords": [
+          "Transform"
+        ],
+        "layout": "transform",
+        "commanderLegality": "legal",
+        "isBasicLand": false,
+        "backFace": {
+          "name": "Leyline Surge",
+          "typeLine": "Enchantment",
+          "oracleText": "At the beginning of your upkeep, you may put a permanent card from your hand onto the battlefield.",
+          "manaCost": null,
+          "colors": [
+            "G"
+          ],
+          "power": null,
+          "toughness": null,
+          "loyalty": null,
+          "defense": null
+        }
+      }
+    },
+    {
+      "sha256": "7f6e0e269792f706769c41dbd3613f6897d4817feb0641c050030186e768f01d",
+      "card": {
+        "oracleId": "7f8dad7f-a573-469f-9095-4ba3886b4f0b",
+        "scryfallId": "00255899-aaaf-46c6-8037-bd0e3c06250c",
+        "name": "Invasion of Tolvada // The Broken Sky",
+        "manaCost": "{3}{W}{B}",
+        "cmc": 5,
+        "colors": [
+          "B",
+          "W"
+        ],
+        "colorIdentity": [
+          "B",
+          "W"
+        ],
+        "typeLine": "Battle — Siege",
+        "supertypes": [],
+        "types": [
+          "Battle"
+        ],
+        "subtypes": [
+          "Siege"
+        ],
+        "oracleText": "(As a Siege enters, choose an opponent to protect it. You and others can attack it. When it's defeated, exile it, then cast it transformed.)\nWhen this Siege enters, return target nonbattle permanent card from your graveyard to the battlefield.",
+        "power": null,
+        "toughness": null,
+        "loyalty": null,
+        "defense": "5",
+        "keywords": [
+          "Transform"
+        ],
+        "layout": "transform",
+        "commanderLegality": "legal",
+        "isBasicLand": false,
+        "backFace": {
+          "name": "The Broken Sky",
+          "typeLine": "Enchantment",
+          "oracleText": "Creature tokens you control get +1/+0 and have lifelink.\nAt the beginning of your end step, create a 1/1 white and black Spirit creature token with flying.",
+          "manaCost": null,
+          "colors": [
+            "B",
+            "W"
+          ],
+          "power": null,
+          "toughness": null,
+          "loyalty": null,
+          "defense": null
+        }
+      }
+    }
+  ]
+}

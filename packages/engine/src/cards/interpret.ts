@@ -6496,6 +6496,13 @@ function interpretOracleCard(card: OracleCard): CardDefinition {
   if (card.types.includes('Battle') && defense === null) {
     reasons.push('battle with no readable starting defense');
   }
+  // A defeated Siege is cast as its back face, which only a permanent face is ready for.
+  if (
+    card.types.includes('Battle') &&
+    transformBack?.backFace.types.some((type) => type === 'Instant' || type === 'Sorcery')
+  ) {
+    reasons.push('battle with an instant or sorcery on its back');
+  }
 
   const keywords: KeywordAbility[] = [];
   const manaAbilities: ManaAbilitySpec[] = [];

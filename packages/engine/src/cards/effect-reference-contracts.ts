@@ -273,6 +273,7 @@ export const EFFECT_REFERENCE_CONTRACTS = {
   exileOneOfTopToPlay: {},
   castOneFree: {},
   castChosenFree: { targetSlot: many(graveyard) },
+  castDefeatedSiege: {},
   chooseGraveyardCast: {},
   grantCastFromGraveyardThisTurn: { target: graveyard },
   chosenPlayersLoseLifeAndSacrifice: { targetSlot: many(player) },

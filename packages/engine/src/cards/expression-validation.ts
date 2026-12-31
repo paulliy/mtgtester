@@ -804,6 +804,7 @@ const effectExpressions = {
   exileOneOfTopToPlay: { count: numberValue },
   castOneFree: { filter: optional(selector), castBelow: optional(numericExpression) },
   castChosenFree: {},
+  castDefeatedSiege: {},
   chooseGraveyardCast: { filter: selector },
   grantCastFromGraveyardThisTurn: {},
   chosenPlayersLoseLifeAndSacrifice: { life: numberValue, filter: selector },

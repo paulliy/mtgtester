@@ -44,7 +44,12 @@ function looseBodies(r: Reading): Result {
     ) &&
     r.heads.every(({ when }) => when === 'putsCounters')
   ) {
-    r.targets.push({ kind: 'anyTarget', controller: 'opponent' });
+    // "Any target" would let it hit a battle, which the card doesn't name.
+    r.targets.push({
+      kind: 'anyTarget',
+      controller: 'opponent',
+      noBattles: true,
+    });
     return [{ op: 'dealDamage', target: r.targets.length - 1, amount: { kind: 'damageDealt' } }];
   }
   const mech = body.match(

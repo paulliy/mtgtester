@@ -250,3 +250,37 @@ export function bestowedDefinition(definition: CardDefinition): CardDefinition {
     spellAbility: { kind: 'spell', targets: [BESTOW_ENCHANT], effects: [] },
   };
 }
+
+/**
+ * What a card entering transformed is as it enters: its back face, and none of the front's own
+ * as-enters replacements or choices (CR 614.12).
+ */
+export function enteringBackFace(def: CardDefinition): CardDefinition {
+  if (def.backFace === undefined) return def;
+  const kept = Object.fromEntries(
+    Object.entries(def).filter(
+      ([key]) => !/^(?:enters|devour)/.test(key) || key === 'entersTapped' || key === 'backFace',
+    ),
+  ) as unknown as CardDefinition;
+  return { ...kept, ...def.backFace };
+}
+
+const transformedSpells = new WeakMap<CardDefinition, CardDefinition>();
+
+/**
+ * A defeated Siege cast transformed (CR 310.11b): the spell has its back face's characteristics,
+ * and the mana value of its front face (CR 202.3b). It resolves with that face up (CR 712.13).
+ */
+export function transformedSpellDefinition(def: CardDefinition): CardDefinition {
+  const known = transformedSpells.get(def);
+  if (known !== undefined) return known;
+  const { alternativeCasts: _front, ...rest } = enteringBackFace(def);
+  const spell: CardDefinition = {
+    ...rest,
+    manaCost: def.manaCost,
+    spellAbility: null,
+    transformedSpell: true,
+  };
+  transformedSpells.set(def, spell);
+  return spell;
+}

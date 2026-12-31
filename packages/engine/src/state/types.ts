@@ -330,6 +330,10 @@ export interface EnginePermanent extends PermanentState, EngineObject, CastRecor
   controlChanges?: ControlChange[];
   /** Whether a transforming double-faced permanent currently uses its back face. */
   transformed: boolean;
+  /** A battle's protector (CR 310.8): the one player who can't attack it, and who defends it. */
+  protectorId?: PlayerId;
+  /** A Siege whose "when the last defense counter is removed" has triggered, or never can. */
+  siegeSpent?: true;
   /** How many times this object has transformed since it entered (CR 701.27f). */
   transformations?: number;
   /**
@@ -353,7 +357,7 @@ export interface EnginePermanent extends PermanentState, EngineObject, CastRecor
    * the planeswalker it attacks (CR 508.1b). Non-null exactly when this is an attacking creature.
    */
   attacking: PlayerId | null;
-  /** The planeswalker this attacker attacks (CR 508.1b); null when it attacks the player. */
+  /** The planeswalker or battle this attacker attacks (CR 508.1b); null when it attacks the player. */
   attackingPlaneswalker: ObjectId | null;
   /**
    * Sticky: the attacked planeswalker has been removed from combat (CR 506.4) — it left the
@@ -614,6 +618,8 @@ export interface CastRecord {
 export interface EngineCardObject extends EngineObject, CastRecord {
   /** X announced when this card was cast, retained while it resolves into a permanent. */
   announcedX?: number;
+  /** Exiled by its own defeat (CR 310.11b): it can be cast only transformed, as its back face. */
+  castTransformed?: true;
   /**
    * The turn this hand card was drawn ("cards in your hand drawn this turn", Sylvan Library). Set
    * on the hand object by a draw, so it is gone once the card leaves the hand (CR 400.7).

@@ -36,6 +36,7 @@ function watchedAnywhere(trigger: TriggerSpec): boolean {
     case 'blocks':
     case 'dealsCombatDamageToPlayer':
     case 'dealsCombatDamageToPlayerOrPlaneswalker':
+    case 'dealsCombatDamageToPlayerOrBattle':
       return (
         trigger.subject.kind === 'permanent' &&
         Object.entries(trigger).every(

@@ -2,7 +2,7 @@ import { targetingSourceFields } from '../targets/context';
 import type { TargetingSource } from '../targets/context';
 import { supportsAdditionalXAnnouncement } from '../cards/cost-contracts';
 import { bindSpellX } from '../cards/selector';
-import { selectedSpellDefinition } from '../cards/spell-faces';
+import { selectedSpellDefinition, transformedSpellDefinition } from '../cards/spell-faces';
 import { controllersOf } from '../targets/legality';
 import { castingPreviewContext } from './preview';
 import { castingCheckpoint } from './checkpoint';
@@ -672,7 +672,8 @@ function* proposeCast(
   ) {
     throw new Error('command-zone casting permission is not legal');
   }
-  const printedDef = getDefByOracleId(ctx, obj.oracleId, obj.name);
+  const frontDef = getDefByOracleId(ctx, obj.oracleId, obj.name);
+  const printedDef = obj.castTransformed === true ? transformedSpellDefinition(frontDef) : frontDef;
   const def = withGrantedCasts(ctx, obj, printedDef, player.id);
   requireModeled(def, 'casting a spell');
   if (

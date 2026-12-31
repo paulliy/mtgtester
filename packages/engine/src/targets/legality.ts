@@ -533,6 +533,9 @@ export function targetIsLegal(
   if (
     permanent === undefined ||
     !permanentMatchesKind(ctx, permanent, kind) ||
+    (spec.noBattles === true &&
+      !permanentMatchesKind(ctx, permanent, 'creature') &&
+      !permanentMatchesKind(ctx, permanent, 'planeswalker')) ||
     !matchesController(permanent.controllerId)
   )
     return false;

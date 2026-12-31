@@ -117,28 +117,49 @@ export function findPermanent(ctx: GameContext, id: ObjectId): EnginePermanent |
   return ctx.state.battlefield.find((p) => p.id === id);
 }
 
+/** The battles `playerId` protects (CR 310.8), whoever controls them. */
+export function battlesProtectedBy(ctx: GameContext, playerId: PlayerId): EnginePermanent[] {
+  return ctx.state.battlefield.filter(
+    (perm) =>
+      perm.protectorId === playerId && computeCharacteristics(ctx, perm).types.includes('Battle'),
+  );
+}
+
 /**
- * The planeswalker this attacker is attacking, or null when it attacks the player or attacks
- * nothing. CR 506.4: an attacked planeswalker is removed from combat when it leaves the
- * battlefield, changes controller (away from the defending player), or stops being a planeswalker;
- * that is recorded on the attacker (sticky), so a planeswalker that comes back is not attacked
+ * The planeswalker or battle this attacker is attacking, or null when it attacks the player or
+ * attacks nothing. CR 506.4: an attacked permanent is removed from combat when it leaves the
+ * battlefield, changes controller (away from the defending player), or stops being a planeswalker
+ * or battle; that is recorded on the attacker (sticky), so one that comes back is not attacked
  * again. The creature stays an attacking creature either way (CR 506.4c).
  */
-export function attackedPlaneswalker(
-  ctx: GameContext,
-  perm: EnginePermanent,
-): EnginePermanent | null {
+export function attackedPermanent(ctx: GameContext, perm: EnginePermanent): EnginePermanent | null {
   if (perm.attackingPlaneswalker === null || perm.attackedPlaneswalkerRemoved) return null;
   const walker = findPermanent(ctx, perm.attackingPlaneswalker);
+  const types = walker === undefined ? [] : computeCharacteristics(ctx, walker).types;
   if (
     walker === undefined ||
-    walker.controllerId !== perm.attacking ||
-    !computeCharacteristics(ctx, walker).types.includes('Planeswalker')
+    !(
+      (types.includes('Planeswalker') && walker.controllerId === perm.attacking) ||
+      (types.includes('Battle') && walker.protectorId === perm.attacking)
+    )
   ) {
     perm.attackedPlaneswalkerRemoved = true;
     return null;
   }
   return walker;
+}
+
+/** The planeswalker this attacker is attacking (`attackedPermanent`), and never a battle. */
+export function attackedPlaneswalker(
+  ctx: GameContext,
+  perm: EnginePermanent,
+): EnginePermanent | null {
+  const attacked = attackedPermanent(ctx, perm);
+  return attacked !== null &&
+    computeCharacteristics(ctx, attacked).types.includes('Planeswalker') &&
+    attacked.controllerId === perm.attacking
+    ? attacked
+    : null;
 }
 
 /** Is this creature attacking `playerId` itself, not a planeswalker that player controls? */
@@ -814,7 +835,11 @@ export function resolveDynamicUnits(
 export function producibleTypes(ctx: GameContext, perm: EnginePermanent): Set<string> {
   return new Set(
     computeCharacteristics(ctx, perm).manaAbilities.flatMap((ability) =>
-      resolveDynamicUnits(ctx, resolveConditionalUnits(ctx, ability, perm), perm).units.flat(),
+      resolveDynamicAmount(
+        ctx,
+        resolveDynamicUnits(ctx, resolveConditionalUnits(ctx, ability, perm), perm),
+        perm,
+      ).units.flat(),
     ),
   );
 }

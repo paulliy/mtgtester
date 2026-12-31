@@ -30,6 +30,7 @@ export function stackKey(p: SpectatorPermanent): string {
     counters,
     [...p.keywords].sort().join(','),
     p.ringBearer ?? 0,
+    p.protector ?? 'none',
   ].join('|');
 }
 

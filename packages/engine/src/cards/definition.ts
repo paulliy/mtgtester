@@ -127,6 +127,8 @@ export interface CardDefinition {
    */
   roomDoors?: [CardDefinition, CardDefinition];
   backFace?: BackFace;
+  /** A spell cast transformed (`transformedSpellDefinition`): it enters with its back face up. */
+  transformedSpell?: true;
   keywords: KeywordAbility[];
   /** Printed ward cost (CR 702.21), or absent. Parameterized, so not in `keywords`. */
   ward?: WardCost;

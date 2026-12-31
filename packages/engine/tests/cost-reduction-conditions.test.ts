@@ -104,12 +104,13 @@ const basic = (): OracleCard =>
 
 describe('conditional self cost reductions', () => {
   it('cost-reduction-conditions-parse — the pinned cards model, with the conditions they print', () => {
-    // "… deals combat damage to a player or battle" stays unsupported until battles can be
-    // attacked, rather than being read as the player-only event.
-    const battleTriggers = ['Beamtown Beatstick', "Thorin, Company's Leader"];
     for (const entry of fixture.cards)
-      expect(interpretCard(entry.card).modeled, entry.card.name).toBe(
-        !battleTriggers.includes(entry.card.name),
+      expect(interpretCard(entry.card).modeled, entry.card.name).toBe(true);
+    // "… deals combat damage to a player or battle" is its own event, not the player-only one.
+    const battleTriggers = ['Beamtown Beatstick', "Thorin, Company's Leader"];
+    for (const entry of fixture.cards.filter(({ card }) => battleTriggers.includes(card.name)))
+      expect(JSON.stringify(interpretCard(entry.card).triggers), entry.card.name).toContain(
+        '"dealsCombatDamageToPlayerOrBattle"',
       );
     const reduction = (name: string) =>
       interpretCard(pinned(name)).ruleStatics.find((rule) => rule.kind === 'costReduction');

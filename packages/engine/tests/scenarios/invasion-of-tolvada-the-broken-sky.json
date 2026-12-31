@@ -1,0 +1,117 @@
+{
+  "schemaVersion": 1,
+  "card": "Invasion of Tolvada // The Broken Sky",
+  "supportCards": [
+    {
+      "name": "Scenario Titan",
+      "typeLine": "Creature — Giant",
+      "manaCost": "{6}",
+      "oracleText": "",
+      "power": "6",
+      "toughness": "6"
+    },
+    {
+      "name": "Scenario Raiders",
+      "typeLine": "Creature — Orc",
+      "manaCost": "{1}",
+      "oracleText": "",
+      "power": "4",
+      "toughness": "4"
+    },
+    {
+      "name": "Scenario Bear",
+      "typeLine": "Creature — Bear",
+      "manaCost": "{1}",
+      "oracleText": "",
+      "power": "2",
+      "toughness": "2"
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "invasion-of-tolvada-raises-the-dead",
+      "title": "Invasion of Tolvada: back from the grave",
+      "clauses": [1],
+      "instructions": ["Cast Invasion of Tolvada.", "Choose P3 to protect it."],
+      "expectedOutcome": "Scenario Titan is on the battlefield. Invasion of Mercadia is a battle, so it can’t be the target.",
+      "seats": {
+        "P1": {
+          "hand": ["Invasion of Tolvada // The Broken Sky"],
+          "graveyard": ["Scenario Titan", "Invasion of Mercadia // Kyren Flamewright"],
+          "battlefield": ["Plains", "Plains", "Plains", "Swamp", "Swamp"]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/^Cast Invasion of Tolvada/"
+        },
+        {
+          "player": "P1",
+          "choose": "/^P3 protects/"
+        }
+      ],
+      "expect": [
+        {
+          "zone": {
+            "player": "P1",
+            "zone": "battlefield",
+            "has": ["Scenario Titan", "Invasion of Tolvada"]
+          }
+        },
+        {
+          "zone": {
+            "player": "P1",
+            "zone": "graveyard",
+            "has": ["Invasion of Mercadia // Kyren Flamewright"]
+          }
+        }
+      ]
+    },
+    {
+      "id": "the-broken-sky-fills-with-spirits",
+      "title": "The Broken Sky: spirits every turn",
+      "clauses": [2, 3],
+      "instructions": [
+        "Choose P2 to protect Invasion of Tolvada.",
+        "Attack the battle with Scenario Titan.",
+        "Cast The Broken Sky, and go to your end step."
+      ],
+      "expectedOutcome": "You have a Spirit token, a 2/1 with lifelink.",
+      "continue": {
+        "throughCombat": true,
+        "toPostcombatMain": true,
+        "toEndStep": true
+      },
+      "seats": {
+        "P1": {
+          "battlefield": ["Invasion of Tolvada // The Broken Sky", "Scenario Titan"]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/^P2 protects/"
+        },
+        {
+          "player": "P1",
+          "choose": "Declare attackers",
+          "targets": ["Invasion of Tolvada"]
+        },
+        {
+          "player": "P1",
+          "choose": "/^Cast The Broken Sky/"
+        }
+      ],
+      "expect": [
+        {
+          "stats": {
+            "card": "Spirit",
+            "power": 2,
+            "toughness": 1
+          }
+        }
+      ]
+    }
+  ]
+}

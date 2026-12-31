@@ -68,8 +68,10 @@ export interface PermanentView {
    * can kill it (ADR 0043).
    */
   attacking?: PlayerId;
-  /** The planeswalker this creature attacks, when it attacks one. */
+  /** The planeswalker or battle this creature attacks, when it attacks one. */
   attackingPlaneswalker?: ObjectId;
+  /** A battle's protector (CR 310.8): the one player who can't attack it and who defends it. */
+  protector?: PlayerId;
   /**
    * Set on its controller's Ring-bearer (CR 701.54): how many times the Ring has tempted that
    * player, which says which of The Ring's four abilities apply.

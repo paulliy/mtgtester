@@ -148,6 +148,20 @@ const support = [
   { name: 'Lab Mill', typeLine: 'Land', oracleText: '{T}: Add {C}.' },
   { name: 'Lab Haven', typeLine: 'Land', oracleText: '{T}: Add {R} or {G}.' },
   {
+    name: 'Lab Cradle',
+    typeLine: 'Land',
+    oracleText: '{T}: Add {G} for each creature you control.',
+  },
+  {
+    ...spell('Lab Lure', 'Creature — Bear', '{1}', 'All creatures able to block Lab Lure do so.'),
+    power: '2',
+    toughness: '2',
+  },
+  {
+    ...spell('Lab Siege', 'Battle — Siege', '{2}'),
+    defense: '4',
+  },
+  {
     ...spell('Lab Walker', 'Legendary Planeswalker — Lab', '{1}', '+1: You gain 2 life.'),
     loyalty: '3',
   },
@@ -240,6 +254,16 @@ describe('counters, copies and rewards', () => {
       script: [p1('/^Cast Lab Glow/'), p1('/./'), aim('P2'), aim('Lab Shade')],
       expect: [life('P2', 39), dead('P2', 'Lab Shade')],
     });
+    // The card names no battle, so P2's isn't a target. P2 still is.
+    const besideSiege = (target: string) => ({
+      seats: {
+        ...board([card, 'Lab Bear', 'Mountain'], ['Lab Growth']),
+        P2: { battlefield: ['Lab Siege'] },
+      },
+      script: [p2('/^P3 protects/'), p1('/^Cast Lab Growth/', ['Lab Bear']), aim(target)],
+    });
+    play(card, { ...besideSiege('P2'), expect: [life('P2', 38)] });
+    refused(card, besideSiege('Lab Siege'));
     // Loyalty counters are counters: three as it enters and one for its ability.
     play(card, {
       seats: board([card, 'Mountain'], ['Lab Walker']),
@@ -488,6 +512,19 @@ describe('mana that does more', () => {
       ...river(['Lab Study', 'Forest'], p2('/^Play Forest/')),
       expect: [tapped(false)],
     });
+    // With no creature Lab Cradle makes no mana at all, so it can't share a type with the Forest.
+    const cradle = (...creatures: string[]): Play => ({
+      ...theirTurn,
+      manualMana: ['P2'],
+      seats: {
+        ...board([card]),
+        P2: { battlefield: ['Lab Cradle', 'Forest', ...creatures], hand: ['Lab Study'] },
+      },
+      script: [p2('/^Forest: add/')],
+      expect: [{ tapped: { card: 'Lab Cradle', equals: creatures.length > 0, player: 'P2' } }],
+    });
+    play(card, cradle());
+    play(card, cradle('Lab Bear'));
     // Lab Ruin is sacrificed for its mana. What it could make is still known.
     play(card, {
       ...theirTurn,
@@ -548,6 +585,21 @@ describe('instants that count, and a price on blocking', () => {
     // With no mana there's no block to declare.
     play(card, { ...spec(0, ['__no_block__', '__no_block__'], two), expect: [life('P2', 32)] });
     play(card, { ...spec(0, ['Lab Brute#1', 'Lab Brute#2']), expect: [life('P2', 40)] });
+    // A creature that has to block may stay home when blocking costs mana, but not when X is 0.
+    const lured = (x: string, ...blocks: Play['script']): Play => ({
+      continue: throughCombat,
+      end: 'gameOver',
+      seats: {
+        ...board([card, 'Lab Lure', ...lands('Mountain', 2)]),
+        P2: { battlefield: ['Lab Ward', 'Plains'] },
+      },
+      script: [p1(x), attack(), ...blocks],
+    });
+    // With X at 0 the only legal block is made without asking.
+    play(card, { ...lured('/This turn.*X=0/'), expect: [life('P2', 40)] });
+    const stay = p2('Declare blockers', ['__no_block__']);
+    refused(card, lured('/This turn.*X=0/', stay));
+    play(card, { ...lured('/This turn.*X=1/', stay), expect: [life('P2', 38)] });
   });
 
   it('spy-network — Spy Network: a hand, a top card, face-down creatures and your own top four', () => {

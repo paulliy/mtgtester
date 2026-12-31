@@ -942,6 +942,8 @@ export interface TargetSpec {
   sharesCardTypeWithTriggerObject?: true;
   /** "Target creature that crewed it this turn" (Subterranean Schooner): bound the same way. */
   crewedSource?: true;
+  /** "Target opponent, creature, or planeswalker" (All Will Be One): any target but a battle. */
+  noBattles?: true;
   /** "Target creature that's attacking that player" (Echoing Assault): one of this attack. */
   inAttackGroup?: true;
   /** "Another target … card" beside the creature that died (Puca's Covenant): bound the same way. */
@@ -2086,6 +2088,8 @@ export type Effect =
     }
   /** "You may cast up to one target … card from that player's graveyard" (Diluvian Primordial). */
   | { op: 'castChosenFree'; targetSlot: number; exileInstead?: true }
+  /** A Siege's own trigger (CR 310.11b): exile it, then you may cast it transformed for free. */
+  | { op: 'castDefeatedSiege' }
   /** Mission Briefing: choose a card in your graveyard; you may cast it this turn, then exile it. */
   | { op: 'chooseGraveyardCast'; filter: Selector }
   /**
@@ -6563,6 +6567,8 @@ export type ObjectTriggerWhen =
    * player (CR 120.3c), so this is its own event rather than a widening of the player event.
    */
   | 'dealsCombatDamageToPlayerOrPlaneswalker'
+  /** The same over players and battles (Beamtown Beatstick, CR 120.3h). */
+  | 'dealsCombatDamageToPlayerOrBattle'
   /**
    * Combat or noncombat damage the subject dealt to a player who is an opponent of the
    * ABILITY's controller (Curiosity: "an opponent" is the Aura controller's opponent). One event

@@ -191,12 +191,13 @@ describe('smoke target choice', () => {
 describe('what the judge is shown', () => {
   it('carries the reminder text that says what a token on the line under test does', async () => {
     // Chunk 006: two judges in a row passed a Voldaren Estate patch whose Blood token had no
-    // ability, because the line under test was only "Create a Blood token". (Voldaren Estate
-    // Exsanguinator Cavalry, Ceremonial Knife and Brass's Bounty now model without a patch;
-    // Furnace Reins's Treasure line still goes to a judge.)
+    // ability, because the line under test was only "Create a Blood token".
+    // The lines are given here, since the interpreter reads the whole card itself.
     const { reminderTextFor, judgeSuffix } =
       await import('../../../../scripts/card-compiler/prompts');
-    const target = targetOf('Furnace Reins');
+    const { name, rank, card } = pinnedPool().find((row) => row.card.name === 'Furnace Reins')!;
+    const lines = [card.oracleText!.replace(/ \([^()]*\)/, '')];
+    const target = { name, rank, oracleId: card.oracleId, card, reasons: [], lines };
     expect(reminderTextFor(target)).toEqual([
       'It\'s an artifact with "{T}, Sacrifice this token: Add one mana of any color."',
     ]);

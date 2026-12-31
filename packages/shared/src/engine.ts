@@ -184,7 +184,8 @@ export interface AttackDeclarationSubject {
     attackLifeTax?: number;
   }>;
   /**
-   * Legal planeswalkers for this creature alone (CR 508.1b): planeswalkers its opponents control,
+   * Legal planeswalkers and battles for this creature alone (CR 508.1b): planeswalkers its
+   * opponents control and battles they protect (`battle`, its defense given as `loyalty`),
    * each offered as a slot option by its `objectId` alongside the `defenders` player ids.
    * `attackTax` is the tax for attacking this planeswalker specifically.
    */
@@ -193,6 +194,7 @@ export interface AttackDeclarationSubject {
     controllerId: PlayerId;
     name: string;
     loyalty: number;
+    battle?: true;
     attackTax: number;
     attackLifeTax?: number;
   }>;

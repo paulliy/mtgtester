@@ -22863,5 +22863,116 @@ export function coverageFlows(h: Helpers): Record<string, Flow> {
       await passStackUntil(page, permanent(page, 'P1', 'Scenario Bear'));
     },
     // END87
+    'invasion-of-shandalar-gathers': async (page) => {
+      await castOnly(page, 'Invasion of Shandalar');
+      await passStackUntil(page, panelPlayer(page, 'P2'));
+      await panelPlayer(page, 'P2').click();
+      await expect(permanent(page, 'P1', 'Invasion of Shandalar')).toContainText('P2 protects');
+      await passStackUntil(
+        page,
+        page.getByRole('button', { name: /^Target Scenario Bear/ }).first(),
+      );
+      await page
+        .getByRole('button', { name: /^Target Scenario Bear/ })
+        .first()
+        .click();
+      await passStackUntil(
+        page,
+        page.getByRole('button', { name: /^Target Scenario Cub/ }).first(),
+      );
+      await page
+        .getByRole('button', { name: /^Target Scenario Cub/ })
+        .first()
+        .click();
+      await passStackUntil(
+        page,
+        page.getByRole('button', { name: /^Target Scenario Gem/ }).first(),
+      );
+      await page
+        .getByRole('button', { name: /^Target Scenario Gem/ })
+        .first()
+        .click();
+      await passStackUntil(page, hand(page, 'Scenario Bear'));
+      await passStackUntil(page, hand(page, 'Scenario Cub'));
+      await passStackUntil(page, hand(page, 'Scenario Gem'));
+    },
+    'leyline-surge-delivers': async (page) => {
+      await passStackUntil(page, panelPlayer(page, 'P2'));
+      await panelPlayer(page, 'P2').click();
+      await castTargeting(page, 'Scenario Undoing', ['P1', 'Invasion of Shandalar']);
+      await passUntil(page, cardChoice(page, 'Invasion of Shandalar', 'Cast for free'));
+      await cardChoice(page, 'Invasion of Shandalar', 'Cast for free').click();
+      await passStackUntil(page, permanent(page, 'P1', 'Leyline Surge').first());
+      await passUntil(page, page.getByRole('button', { name: /^Yes/ }).first());
+      await page.getByRole('button', { name: /^Yes/ }).first().click();
+      await passStackUntil(page, page.getByRole('button', { name: /Scenario Titan/ }).first());
+      await page
+        .getByRole('button', { name: /Scenario Titan/ })
+        .first()
+        .click();
+      if (await visibleSoon(confirmButton(page))) await confirmButton(page).click();
+      await passStackUntil(page, permanent(page, 'P1', 'Scenario Titan').first());
+    },
+    'invasion-of-tolvada-raises-the-dead': async (page) => {
+      await castOnly(page, 'Invasion of Tolvada');
+      await passStackUntil(page, panelPlayer(page, 'P3'));
+      await panelPlayer(page, 'P3').click();
+      await passStackUntil(page, permanent(page, 'P1', 'Scenario Titan').first());
+      await expect(permanent(page, 'P1', 'Invasion of Tolvada')).toContainText('P3 protects');
+    },
+    'the-broken-sky-fills-with-spirits': async (page) => {
+      await passStackUntil(page, panelPlayer(page, 'P2'));
+      await panelPlayer(page, 'P2').click();
+      await attack(page, [['Scenario Titan', 'Invasion of Tolvada']]);
+      await passUntil(page, cardChoice(page, 'Invasion of Tolvada', 'Cast for free'));
+      await cardChoice(page, 'Invasion of Tolvada', 'Cast for free').click();
+      await passStackUntil(page, permanent(page, 'P1', 'The Broken Sky').first());
+      await passUntil(page, powerToughness(page, 'P1', 'Spirit', '2/1'));
+    },
+    'invasion-of-mercadia-is-defeated': async (page) => {
+      await castOnly(page, 'Invasion of Mercadia');
+      await passStackUntil(page, panelPlayer(page, 'P2'));
+      await panelPlayer(page, 'P2').click();
+      await passStackUntil(page, cardChoice(page, 'Scenario Gem', 'Discard'));
+      await cardChoice(page, 'Scenario Gem', 'Discard').click();
+      await attack(page, [
+        ['Scenario Raiders', 'Invasion of Mercadia'],
+        ['Scenario Bear', 'P2'],
+      ]);
+      await passUntil(page, cardChoice(page, 'Invasion of Mercadia', 'Cast for free'));
+      await cardChoice(page, 'Invasion of Mercadia', 'Cast for free').click();
+      await passStackUntil(page, permanent(page, 'P1', 'Kyren Flamewright').first());
+      await passUntil(page, life(page, 'P2').filter({ hasText: '38' }));
+    },
+    'invasion-of-mercadia-is-protected': async (page) => {
+      await passStackUntil(page, panelPlayer(page, 'P2'));
+      await panelPlayer(page, 'P2').click();
+      await attack(page, [['Scenario Raiders', 'Invasion of Mercadia']]);
+      await passUntil(page, logLine(page, /deals 4 to Scenario Rampart/));
+      await passStackUntil(
+        page,
+        permanent(page, 'P1', 'Invasion of Mercadia').locator('.counters').filter({ hasText: '4' }),
+      );
+    },
+    'kyren-flamewright-calls-elementals': async (page) => {
+      await passStackUntil(page, panelPlayer(page, 'P2'));
+      await panelPlayer(page, 'P2').click();
+      await attack(page, [['Scenario Raiders', 'Invasion of Mercadia']]);
+      await passUntil(page, cardChoice(page, 'Invasion of Mercadia', 'Cast for free'));
+      await cardChoice(page, 'Invasion of Mercadia', 'Cast for free').click();
+      await activateNamed(page, 'Kyren Flamewright', /Create two/);
+      await passUntil(page, powerToughness(page, 'P1', 'Kyren Flamewright', '4/3'));
+    },
+    'beamtown-beatstick-pays-off': async (page) => {
+      await passStackUntil(page, panelPlayer(page, 'P2'));
+      await panelPlayer(page, 'P2').click();
+      await equipTo(page, 'Beamtown Beatstick', 'Scenario Bear');
+      await attack(page, [['Scenario Bear', 'Invasion of Tolvada']]);
+      await passUntil(page, permanent(page, 'P1', 'Treasure').first());
+      await passStackUntil(
+        page,
+        permanent(page, 'P1', 'Invasion of Tolvada').locator('.counters').filter({ hasText: '2' }),
+      );
+    },
   };
 }

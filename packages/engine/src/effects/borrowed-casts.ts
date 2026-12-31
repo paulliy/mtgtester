@@ -614,6 +614,35 @@ export function* castChosenFree(
   }
 }
 
+/** CR 310.11b: exile the Siege, then you may cast it transformed without paying its mana cost. */
+export function* castDefeatedSiege(
+  ctx: GameContext,
+  source: EffectSource,
+  player: EnginePlayerState,
+): GameGen<void> {
+  const siege = ctx.state.battlefield.find((perm) => perm.id === source.id);
+  if (siege === undefined) return;
+  emit(ctx, 'exile', { target: siege.name, source: source.name });
+  const card = (yield* moveObject(ctx, siege, { zone: 'exile' })) as EngineCardObject | null;
+  const back =
+    card === null || card.isToken ? undefined : ctx.defs.get(card.oracleId)?.backFace?.name;
+  // A token, or another card that was a copy of a Siege, has no other face to cast.
+  if (card === null || card.zone !== 'exile' || back === undefined) return;
+  card.castTransformed = true;
+  const chosen = yield* chooseCard(ctx, {
+    player: player.id,
+    prompt: `${source.name} was defeated: you may cast ${back} without paying its mana cost.`,
+    cards: freeCardIsCastable(ctx, card, player.id) ? [card] : [],
+    type: 'castFree',
+    verb: 'Cast for free',
+    describe: () => `Cast ${back} without paying its mana cost`,
+    decline: { type: 'decline', description: `Leave ${source.name} in exile`, verb: 'Done' },
+  });
+  if (chosen !== null) yield* resolveFreeCard(ctx, card, player.id);
+  // Still in exile, it is an ordinary exiled card again.
+  if (ctx.state.exile.includes(card)) delete card.castTransformed;
+}
+
 /** Mission Briefing: a card in your graveyard you may cast this turn, exiled if it would return. */
 export function* chooseGraveyardCast(
   ctx: GameContext,

@@ -1,0 +1,74 @@
+{
+  "schemaVersion": 1,
+  "card": "Beamtown Beatstick",
+  "supportCards": [
+    {
+      "name": "Scenario Bear",
+      "typeLine": "Creature — Bear",
+      "manaCost": "{1}",
+      "oracleText": "",
+      "power": "2",
+      "toughness": "2"
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "beamtown-beatstick-pays-off",
+      "title": "Beamtown Beatstick: loot from a battle",
+      "clauses": [1, 2, 3],
+      "instructions": [
+        "Choose P2 to protect Invasion of Tolvada.",
+        "Equip Scenario Bear with Beamtown Beatstick.",
+        "Attack the battle with Scenario Bear."
+      ],
+      "expectedOutcome": "The battle has two defense counters left, and you have a Treasure.",
+      "continue": {
+        "throughCombat": true,
+        "toPostcombatMain": true
+      },
+      "seats": {
+        "P1": {
+          "battlefield": [
+            "Invasion of Tolvada // The Broken Sky",
+            "Scenario Bear",
+            "Beamtown Beatstick",
+            "Mountain",
+            "Mountain"
+          ]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/^P2 protects/"
+        },
+        {
+          "player": "P1",
+          "choose": "/Equip/",
+          "targets": ["Scenario Bear"]
+        },
+        {
+          "player": "P1",
+          "choose": "Declare attackers",
+          "targets": ["Invasion of Tolvada"]
+        }
+      ],
+      "expect": [
+        {
+          "zone": {
+            "player": "P1",
+            "zone": "battlefield",
+            "has": ["Treasure"]
+          }
+        },
+        {
+          "counters": {
+            "card": "Invasion of Tolvada",
+            "counter": "defense",
+            "equals": 2
+          }
+        }
+      ]
+    }
+  ]
+}

@@ -69695,6 +69695,141 @@
         }
       ],
       "gameplayAiScenarioIds": []
+    },
+    "b5fe62f0-d914-4789-afd3-3831dcdbed7b": {
+      "name": "Invasion of Shandalar // Leyline Surge",
+      "oracleSha256": "98f23b6bedb9eac27c294204aaca696f76f43136c8071a156882ea6c95cf81d3",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "(As a Siege enters, choose an opponent to protect it. You and others can attack it. When it's defeated, exile it, then cast it transformed.)",
+          "implementation": [
+            "engine: a Siege’s entry trigger: up to three permanent cards from your graveyard"
+          ],
+          "engineTestIds": [
+            "cards/invasion-of-shandalar-leyline-surge.test.ts::invasion-of-shandalar-gathers",
+            "battles.test.ts::invasion-of-shandalar — Invasion of Shandalar: up to three permanent cards back, then Leyline Surge"
+          ],
+          "viewerScenarioIds": ["invasion-of-shandalar-gathers"]
+        },
+        {
+          "oracleText": "When this Siege enters, return up to three target permanent cards from your graveyard to your hand.",
+          "implementation": [
+            "interpreter: an upkeep trigger that puts a permanent card onto the battlefield"
+          ],
+          "engineTestIds": [
+            "cards/invasion-of-shandalar-leyline-surge.test.ts::leyline-surge-delivers"
+          ],
+          "viewerScenarioIds": ["leyline-surge-delivers"]
+        }
+      ],
+      "gameplayAiScenarioIds": []
+    },
+    "7f8dad7f-a573-469f-9095-4ba3886b4f0b": {
+      "name": "Invasion of Tolvada // The Broken Sky",
+      "oracleSha256": "7f6e0e269792f706769c41dbd3613f6897d4817feb0641c050030186e768f01d",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "(As a Siege enters, choose an opponent to protect it. You and others can attack it. When it's defeated, exile it, then cast it transformed.)",
+          "implementation": ["engine: a Siege’s entry trigger: any permanent card but a battle"],
+          "engineTestIds": [
+            "cards/invasion-of-tolvada-the-broken-sky.test.ts::invasion-of-tolvada-raises-the-dead",
+            "battles.test.ts::invasion-of-tolvada — Invasion of Tolvada: any permanent card but a battle, then The Broken Sky"
+          ],
+          "viewerScenarioIds": ["invasion-of-tolvada-raises-the-dead"]
+        },
+        {
+          "oracleText": "When this Siege enters, return target nonbattle permanent card from your graveyard to the battlefield.",
+          "implementation": ["interpreter: creature tokens get +1/+0 and lifelink"],
+          "engineTestIds": [
+            "cards/invasion-of-tolvada-the-broken-sky.test.ts::the-broken-sky-fills-with-spirits",
+            "battles.test.ts::invasion-of-tolvada — Invasion of Tolvada: any permanent card but a battle, then The Broken Sky"
+          ],
+          "viewerScenarioIds": ["the-broken-sky-fills-with-spirits"]
+        },
+        {
+          "oracleText": "Creature tokens you control get +1/+0 and have lifelink.",
+          "implementation": ["interpreter: an end step trigger that makes a Spirit"],
+          "engineTestIds": [
+            "cards/invasion-of-tolvada-the-broken-sky.test.ts::the-broken-sky-fills-with-spirits",
+            "battles.test.ts::invasion-of-tolvada — Invasion of Tolvada: any permanent card but a battle, then The Broken Sky"
+          ],
+          "viewerScenarioIds": ["the-broken-sky-fills-with-spirits"]
+        },
+        {
+          "oracleText": "At the beginning of your end step, create a 1/1 white and black Spirit creature token with flying.",
+          "implementation": [null],
+          "engineTestIds": [],
+          "viewerScenarioIds": []
+        }
+      ],
+      "gameplayAiScenarioIds": []
+    },
+    "dd5a9ea5-0f27-4492-97d1-1a9970094c19": {
+      "name": "Invasion of Mercadia // Kyren Flamewright",
+      "oracleSha256": "338f8adf08747ae3330ae52d56288854c524d74a7ecabcd9df3c559f4983ffd2",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "(As a Siege enters, choose an opponent to protect it. You and others can attack it. When it's defeated, exile it, then cast it transformed.)",
+          "implementation": ["engine: a Siege’s entry trigger: discard a card to draw two"],
+          "engineTestIds": [
+            "cards/invasion-of-mercadia-kyren-flamewright.test.ts::invasion-of-mercadia-is-defeated",
+            "cards/invasion-of-mercadia-kyren-flamewright.test.ts::invasion-of-mercadia-is-protected",
+            "battles.test.ts::invasion-of-mercadia — Invasion of Mercadia: defeated by its own controller, it comes back as a creature"
+          ],
+          "viewerScenarioIds": [
+            "invasion-of-mercadia-is-defeated",
+            "invasion-of-mercadia-is-protected"
+          ]
+        },
+        {
+          "oracleText": "When this Siege enters, you may discard a card. If you do, draw two cards.",
+          "implementation": [
+            "interpreter: an activated ability that makes two Elementals, pumps and gives haste"
+          ],
+          "engineTestIds": [
+            "cards/invasion-of-mercadia-kyren-flamewright.test.ts::kyren-flamewright-calls-elementals"
+          ],
+          "viewerScenarioIds": ["kyren-flamewright-calls-elementals"]
+        }
+      ],
+      "gameplayAiScenarioIds": []
+    },
+    "035e33ab-adfe-4831-bdbc-52f4ddc7ffe8": {
+      "name": "Beamtown Beatstick",
+      "oracleSha256": "7942b356e1466d2ef8d380928fd227daaab6d98d8c826108d9019626d23dcc16",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "Equipped creature gets +1/+0 and has menace. (It can't be blocked except by two or more creatures.)",
+          "implementation": ["interpreter: +1/+0 and menace"],
+          "engineTestIds": [
+            "cards/beamtown-beatstick.test.ts::beamtown-beatstick-pays-off",
+            "battles.test.ts::beamtown-beatstick — Beamtown Beatstick: one creature can’t block it alone"
+          ],
+          "viewerScenarioIds": ["beamtown-beatstick-pays-off"]
+        },
+        {
+          "oracleText": "Whenever equipped creature deals combat damage to a player or battle, create a Treasure token.",
+          "implementation": [
+            "engine: one trigger for combat damage to a player or a battle, and none for a planeswalker"
+          ],
+          "engineTestIds": [
+            "cards/beamtown-beatstick.test.ts::beamtown-beatstick-pays-off",
+            "battles.test.ts::beamtown-beatstick — Beamtown Beatstick: a Treasure for hitting a player or a battle"
+          ],
+          "viewerScenarioIds": ["beamtown-beatstick-pays-off"]
+        },
+        {
+          "oracleText": "Equip {2} ({2}: Attach to target creature you control. Equip only as a sorcery.)",
+          "implementation": ["interpreter: equip"],
+          "engineTestIds": ["cards/beamtown-beatstick.test.ts::beamtown-beatstick-pays-off"],
+          "viewerScenarioIds": ["beamtown-beatstick-pays-off"]
+        }
+      ],
+      "gameplayAiScenarioIds": []
     }
   }
 }

@@ -78,7 +78,7 @@ export interface SpectatorPermanent extends SpectatorCard {
   attachedTo: ObjectId | null;
   /** Set while in combat: the player this creature is attacking (the planeswalker's controller when it attacks a planeswalker). */
   attacking: PlayerId | null;
-  /** Set while in combat: the planeswalker this creature is attacking, when it attacks one. */
+  /** Set while in combat: the planeswalker or battle this creature is attacking, when it attacks one. */
   attackingPlaneswalker?: ObjectId | null;
   /** Set while in combat: the attacker this creature is blocking. */
   blocking: ObjectId | null;
@@ -93,6 +93,8 @@ export interface SpectatorPermanent extends SpectatorCard {
    * player, which says which of The Ring's four abilities apply.
    */
   ringBearer?: number;
+  /** A battle's protector (CR 310.8): the one player who can't attack it and who defends it. */
+  protector?: PlayerId;
   /** Board row, from computed types. Optional only because older snapshots lack it. */
   boardGroup?: BoardGroup;
   /**

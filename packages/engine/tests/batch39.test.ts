@@ -251,6 +251,7 @@ describe('batch 39', () => {
             P2: { battlefield: ['Scenario Battle'] },
           },
           script: [
+            { player: 'P2', choose: '/^P3 protects/' },
             { player: 'P1', choose: '/^Cast Bottle-Cap Blast/', targets: ['Scenario Battle'] },
           ],
           expect: [{ event: { type: 'tokenCreated', count: 2 } }],

@@ -30,6 +30,13 @@ import type { GameGen } from '../decisions';
 import { optionAt } from '../decisions';
 import { battlefieldCharacteristics, matchesSelector } from '../effects/continuous';
 import { hasLethalDamage } from '../effects/lethal-damage';
+import {
+  battleDies,
+  chooseProtector,
+  needsProtector,
+  queueSiegeDefeated,
+  siegeJustDefeated,
+} from '../state/battles';
 import { replaceGameLoss } from '../effects/game-loss';
 import { lastReadScope, withReadScope } from '../effects/layer-cache';
 import { bindTargetsX } from '../effects/targets-x';
@@ -478,6 +485,14 @@ function* sbaPass(ctx: GameContext, resume?: object): GameGen<boolean> {
         emit(ctx, 'sbaSagaSacrificed', { name: perm!.name });
         yield* moveObject(ctx, perm!, { zone: 'graveyard', reason: 'sacrifice' });
         return true;
+      case 'siegeDefeated':
+        queueSiegeDefeated(ctx, perm!);
+        return true;
+      case 'battleProtector':
+        yield* chooseProtector(ctx, perm!);
+        // No opponent is left to protect it.
+        if (perm!.protectorId === undefined) yield* movePermanentsToGraveyard(ctx, [perm!]);
+        return true;
       case 'countersAnnihilate': {
         const plus = perm!.counters['+1/+1'] ?? 0;
         const minus = perm!.counters['-1/-1'] ?? 0;
@@ -596,7 +611,7 @@ function scanLethal(ctx: GameContext, start: number): LethalScan {
     }
     if (chars.types.includes('Planeswalker') && (perm.counters['loyalty'] ?? 0) <= 0)
       dying.push({ kind: 'planeswalker', perm });
-    else if (chars.types.includes('Battle') && (perm.counters['defense'] ?? 0) <= 0)
+    else if (chars.types.includes('Battle') && battleDies(ctx, perm, chars))
       dying.push({ kind: 'battle', perm });
   }
   return { dying };
@@ -611,7 +626,9 @@ type BattlefieldSba =
         | 'equipmentUnattached'
         | 'nonAttachmentUnattached'
         | 'sagaSacrificed'
-        | 'countersAnnihilate';
+        | 'countersAnnihilate'
+        | 'siegeDefeated'
+        | 'battleProtector';
       perm: EnginePermanent;
     }
   | { kind: 'legendRule'; player: PlayerId; name: string; group: EnginePermanent[] };
@@ -729,6 +746,11 @@ function findBattlefieldSba(ctx: GameContext): BattlefieldSba | undefined {
         !s.stack.some((entry) => entry.sourceId === perm.id && isChapter(entry.ability))
       )
         return { kind: 'sagaSacrificed', perm };
+    }
+
+    if (chars.types.includes('Battle')) {
+      if (siegeJustDefeated(perm, chars)) return { kind: 'siegeDefeated', perm };
+      if (needsProtector(ctx, perm)) return { kind: 'battleProtector', perm };
     }
 
     // +1/+1 and -1/-1 counters annihilate in pairs (CR 704.5r).

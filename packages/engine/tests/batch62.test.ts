@@ -207,6 +207,7 @@ describe('batch 62', () => {
           P2: { battlefield: [{ card: 'Scenario Battle', counters: { defense: 3 } }] },
         },
         script: [
+          { player: 'P2', choose: '/^P3 protects/' },
           P1('/^Cast Spikefield Hazard/', ['Scenario Battle']),
           PASS,
           cast('Scenario Crush', 'Scenario Battle'),

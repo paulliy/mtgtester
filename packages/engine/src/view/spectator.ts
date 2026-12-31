@@ -130,6 +130,7 @@ function permanentView(ctx: GameContext, perm: EnginePermanent): SpectatorPerman
     scryfallId: scryfallIdOf(ctx, perm.oracleId),
     owner: perm.ownerId,
     ...(ctx.defs.get(perm.oracleId)?.trust === 'provisional' && { provisional: true as const }),
+    ...(perm.protectorId !== undefined && { protector: perm.protectorId }),
     ...(isRingBearer(perm) && { ringBearer: ringTemptationsOf(ctx, perm.controllerId) }),
   };
 }
@@ -393,6 +394,7 @@ const FACE_DOWN_PERMANENT_FIELDS = {
   provisional: 'redact',
   // Which creature is a Ring-bearer is public, face down or not (CR 701.54).
   ringBearer: 'keep',
+  protector: 'keep',
 } satisfies Record<keyof SpectatorPermanent, Disclosure>;
 
 /** Another player's view of a card exiled face down: whose it is, and nothing about it. */

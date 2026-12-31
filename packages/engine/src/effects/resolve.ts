@@ -2,6 +2,7 @@ import { embalmAbility } from '../cards/grammar/zone-grants';
 import {
   castCardCopies,
   castChosenFree,
+  castDefeatedSiege,
   castOneFrom,
   castTopCard,
   chooseGraveyardCast,
@@ -411,6 +412,7 @@ import {
   tokenCreationMultiplierFor,
   crewPower,
   effectivePT,
+  battlesProtectedBy,
   findPermanent,
   getDefByOracleId,
   landPlayLimitFor,
@@ -1472,15 +1474,16 @@ function* dealDamageToLoyaltyOrDefense(
   return amount;
 }
 
-/** Combat damage from `source` to the planeswalker it is attacking (CR 120.3c, 510.2). */
-export function* dealCombatDamageToPlaneswalker(
+/** Combat damage from `source` to the planeswalker or battle it is attacking (CR 120.3c/h, 510.2). */
+export function* dealCombatDamageToAttacked(
   ctx: GameContext,
   source: EffectSource,
   perm: EnginePermanent,
   amount: number,
   opts: { sourceHasLifelink: boolean; sourceTraits: ProtectionSource },
 ): GameGen<number> {
-  return yield* dealDamageToLoyaltyOrDefense(ctx, source, perm, 'loyalty', amount, {
+  const kind = computeCharacteristics(ctx, perm).types.includes('Battle') ? 'defense' : 'loyalty';
+  return yield* dealDamageToLoyaltyOrDefense(ctx, source, perm, kind, amount, {
     combat: true,
     ...opts,
   });
@@ -1488,8 +1491,8 @@ export function* dealCombatDamageToPlaneswalker(
 
 /**
  * Where a creature put onto the battlefield attacking attacks (CR 508.4): its controller chooses
- * one of `defenderIds`, or (when the text allows) a planeswalker one of them controls. Asks only
- * when there is more than one choice.
+ * one of `defenderIds`, or (when the text allows) a planeswalker one of them controls or a battle
+ * one of them protects. Asks only when there is more than one choice.
  */
 export function* chooseEnteringAttackTarget(
   ctx: GameContext,
@@ -1498,6 +1501,8 @@ export function* chooseEnteringAttackTarget(
   defenderIds: readonly PlayerId[],
   allowPlaneswalkers: boolean,
   attacker = 'the token',
+  /** The battles those players protect that it may attack too: an effect naming no target (CR 508.4). */
+  battles?: (battle: EnginePermanent) => boolean,
 ): GameGen<{ defenderId: PlayerId; planeswalkerId: ObjectId | null }> {
   const choices: { defenderId: PlayerId; planeswalker: EnginePermanent | null }[] =
     defenderIds.flatMap((defenderId) => [
@@ -1511,6 +1516,11 @@ export function* chooseEnteringAttackTarget(
             )
             .map((planeswalker) => ({ defenderId, planeswalker }))
         : []),
+      ...(battles === undefined
+        ? []
+        : battlesProtectedBy(ctx, defenderId)
+            .filter(battles)
+            .map((planeswalker) => ({ defenderId, planeswalker }))),
     ]);
   let chosen = choices[0] as (typeof choices)[number];
   if (choices.length > 1) {
@@ -2405,11 +2415,11 @@ export function attackWhatTheReturnedCreatureAttacked(
     attacked.planeswalkerId === null
       ? undefined
       : ctx.state.battlefield.find((candidate) => candidate.id === attacked.planeswalkerId);
+  const walkerTypes = walker === undefined ? [] : computeCharacteristics(ctx, walker).types;
   const walkerStands =
     attacked.planeswalkerId === null ||
-    (walker !== undefined &&
-      walker.controllerId === attacked.defenderId &&
-      computeCharacteristics(ctx, walker).types.includes('Planeswalker'));
+    (walkerTypes.includes('Planeswalker') && walker?.controllerId === attacked.defenderId) ||
+    (walkerTypes.includes('Battle') && walker?.protectorId === attacked.defenderId);
   if (
     combat === null ||
     combat === undefined ||
@@ -5609,7 +5619,10 @@ function* executeAbilityEffects(
         if (attacked.planeswalkerId !== undefined) {
           // Attacking a planeswalker is not attacking its controller (CR 506.2): one that has
           // left the battlefield is dealt nothing (CR 400.7).
-          if (findPermanent(ctx, attacked.planeswalkerId) === undefined) break;
+          const walker = findPermanent(ctx, attacked.planeswalkerId);
+          if (walker === undefined) break;
+          // A battle it attacks is neither a player nor a planeswalker.
+          if (!computeCharacteristics(ctx, walker).types.includes('Planeswalker')) break;
           yield* dealDamageToObject(ctx, damageSource, attacked.planeswalkerId, amount);
           break;
         }
@@ -9037,6 +9050,9 @@ function* executeAbilityEffects(
           chosenReferents(effect.targetSlot),
           effect.exileInstead,
         );
+        break;
+      case 'castDefeatedSiege':
+        yield* castDefeatedSiege(ctx, source, controller);
         break;
       case 'chooseGraveyardCast':
         yield* chooseGraveyardCast(ctx, source, controller, effect.filter);
@@ -13553,7 +13569,15 @@ function* executeAbilityEffects(
             const choice =
               effect.defender === 'attackedPlayer'
                 ? { defenderId: defenders[0]!, planeswalkerId: null }
-                : yield* chooseEnteringAttackTarget(ctx, owner, source.name, defenders, true);
+                : yield* chooseEnteringAttackTarget(
+                    ctx,
+                    owner,
+                    source.name,
+                    defenders,
+                    true,
+                    'the token',
+                    () => true,
+                  );
             token.attacking = choice.defenderId;
             token.attackingPlaneswalker = choice.planeswalkerId;
             token.statuses.push('attacking');

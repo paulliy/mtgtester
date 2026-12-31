@@ -180,6 +180,7 @@ export const TRIGGER_SCOPE_FIELDS: Record<TriggerWhen, readonly ScopeField[]> = 
   attacksUnblocked: [],
   dealsCombatDamageToPlayer: ['damageDealt'],
   dealsCombatDamageToPlayerOrPlaneswalker: ['damageDealt'],
+  dealsCombatDamageToPlayerOrBattle: ['damageDealt'],
   becomesTargeted: [],
   dealsDamageToOpponent: ['damageDealt'],
   dealsDamageToPlayer: ['damageDealt'],

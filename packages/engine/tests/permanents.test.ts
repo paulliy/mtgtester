@@ -24,10 +24,10 @@ const walker = (loyalty = '3'): ReturnType<typeof oracle> =>
     loyalty,
   });
 
-const battle = (defense = '2'): ReturnType<typeof oracle> =>
+const battle = (defense = '2', typeLine = 'Battle — Siege'): ReturnType<typeof oracle> =>
   oracle({
     name: 'Test Siege',
-    typeLine: 'Battle — Siege',
+    typeLine,
     manaCost: '{2}',
     power: null,
     toughness: null,
@@ -83,9 +83,9 @@ describe('planeswalker & battle permanents', () => {
     expect(p1?.graveyard.some((c) => c.cardId === alive.cardId)).toBe(true);
   });
 
-  it('a battle enters with its defense and leaves via SBA when defense hits 0', () => {
+  it('a battle enters with its defense, and one with no ability waiting dies at 0', () => {
     const ctx = ctx4();
-    const b = spawn(ctx, 'P1', battle('2'));
+    const b = spawn(ctx, 'P1', battle('2', 'Battle'));
     expect(b.counters['defense']).toBe(2);
     pump(priorityCheckpoint(ctx));
     expect(ctx.state.battlefield.find((p) => p.cardId === b.cardId)).toBeDefined();
@@ -95,5 +95,14 @@ describe('planeswalker & battle permanents', () => {
     expect(ctx.state.battlefield.find((p) => p.cardId === b.cardId)).toBeUndefined();
     const p1 = ctx.state.players.find((p) => p.id === 'P1');
     expect(p1?.graveyard.some((c) => c.cardId === b.cardId)).toBe(true);
+  });
+
+  it('a Siege at 0 defense stays until its own trigger resolves (CR 704.5v)', () => {
+    const ctx = ctx4();
+    const b = spawn(ctx, 'P1', battle('2'));
+    b.counters['defense'] = 0;
+    pump(priorityCheckpoint(ctx));
+    expect(ctx.state.battlefield.find((p) => p.cardId === b.cardId)).toBeDefined();
+    expect(ctx.state.stack.map((entry) => entry.sourceId)).toEqual([b.id]);
   });
 });

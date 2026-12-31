@@ -2092,6 +2092,19 @@ export const RUNNER_SCENARIO_FILES: ReadonlyArray<{ name: string; file: CardScen
     ),
   },
   {
+    name: 'beamtown-beatstick.json',
+    file: scenarioFile(
+      'beamtown-beatstick.json',
+      readFileSync(
+        new URL(
+          '../../../../packages/engine/tests/scenarios/beamtown-beatstick.json',
+          import.meta.url,
+        ),
+        'utf8',
+      ),
+    ),
+  },
+  {
     name: 'bearded-axe.json',
     file: scenarioFile(
       'bearded-axe.json',
@@ -12300,6 +12313,45 @@ export const RUNNER_SCENARIO_FILES: ReadonlyArray<{ name: string; file: CardScen
       readFileSync(
         new URL(
           '../../../../packages/engine/tests/scenarios/intrepid-paleontologist.json',
+          import.meta.url,
+        ),
+        'utf8',
+      ),
+    ),
+  },
+  {
+    name: 'invasion-of-mercadia-kyren-flamewright.json',
+    file: scenarioFile(
+      'invasion-of-mercadia-kyren-flamewright.json',
+      readFileSync(
+        new URL(
+          '../../../../packages/engine/tests/scenarios/invasion-of-mercadia-kyren-flamewright.json',
+          import.meta.url,
+        ),
+        'utf8',
+      ),
+    ),
+  },
+  {
+    name: 'invasion-of-shandalar-leyline-surge.json',
+    file: scenarioFile(
+      'invasion-of-shandalar-leyline-surge.json',
+      readFileSync(
+        new URL(
+          '../../../../packages/engine/tests/scenarios/invasion-of-shandalar-leyline-surge.json',
+          import.meta.url,
+        ),
+        'utf8',
+      ),
+    ),
+  },
+  {
+    name: 'invasion-of-tolvada-the-broken-sky.json',
+    file: scenarioFile(
+      'invasion-of-tolvada-the-broken-sky.json',
+      readFileSync(
+        new URL(
+          '../../../../packages/engine/tests/scenarios/invasion-of-tolvada-the-broken-sky.json',
           import.meta.url,
         ),
         'utf8',

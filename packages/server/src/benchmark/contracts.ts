@@ -324,13 +324,20 @@ function validateViewPrivacy(view: Record<string, unknown>, observerSeat: unknow
           'blockedBy',
           'attacking',
           'attackingPlaneswalker',
+          'protector',
         ],
       );
       for (const key of ['id', 'controller', 'name'] as const) stringField(permanent, key, label);
       if (typeof permanent['tapped'] !== 'boolean')
         throw new Error(`${label}.tapped must be boolean`);
       stringArrayField(permanent, 'status', label);
-      for (const key of ['typeLine', 'oracleText', 'attacking', 'attackingPlaneswalker'] as const) {
+      for (const key of [
+        'typeLine',
+        'oracleText',
+        'attacking',
+        'attackingPlaneswalker',
+        'protector',
+      ] as const) {
         if (permanent[key] !== undefined && typeof permanent[key] !== 'string')
           throw new Error(`${label}.${key} must be a string`);
       }

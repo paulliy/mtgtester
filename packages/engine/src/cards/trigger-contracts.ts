@@ -46,6 +46,7 @@ export function triggerEventFamily(
     case 'finalChapterResolved':
     case 'dealsCombatDamageToPlayer':
     case 'dealsCombatDamageToPlayerOrPlaneswalker':
+    case 'dealsCombatDamageToPlayerOrBattle':
     case 'dealsDamageToOpponent':
     case 'dealsDamageToPlayer':
     case 'dealsDamage':
@@ -143,6 +144,7 @@ export function triggerProvidesEventPlayer(when: TriggerHead['when']): boolean {
     case 'attacksUnblocked':
     case 'dealsCombatDamageToPlayer':
     case 'dealsCombatDamageToPlayerOrPlaneswalker':
+    case 'dealsCombatDamageToPlayerOrBattle':
     case 'becomesTargeted':
     case 'dealsDamageToOpponent':
     case 'dealsDamageToPlayer':

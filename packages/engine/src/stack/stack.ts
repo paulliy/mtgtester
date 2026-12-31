@@ -382,6 +382,7 @@ export function* finishSpellCard(ctx: GameContext, spell: EngineStackObject): Ga
       zone: 'battlefield',
       controllerId: spell.controllerId,
       ...(spell.alternativeCastKind === 'mdfc' ? { face: 'back' as const } : {}),
+      ...(def.transformedSpell === true ? { transformed: true as const } : {}),
       // A Room spell cast as one door enters with that door unlocked (CR 709.5d).
       ...(unlockedDoor === undefined ? {} : { unlockedDoor }),
       ...(def.subtypes.includes('Aura') || bestowed ? { attachedTo: spell.targets[0] } : {}),

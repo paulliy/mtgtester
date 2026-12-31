@@ -834,6 +834,7 @@ export function* resolveTriggerGambit(
             .map((one) => one.id),
           true,
           attacker.name,
+          (battle) => battle.controllerId !== attacker.controllerId,
         );
         attacker.attacking = choice.defenderId;
         attacker.attackingPlaneswalker = choice.planeswalkerId;
