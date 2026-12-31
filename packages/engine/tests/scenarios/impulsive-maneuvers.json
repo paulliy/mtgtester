@@ -1,0 +1,48 @@
+{
+  "schemaVersion": 1,
+  "card": "Impulsive Maneuvers",
+  "supportCards": [
+    {
+      "name": "Scenario Bear",
+      "typeLine": "Creature — Bear",
+      "manaCost": "{1}",
+      "oracleText": "",
+      "power": "2",
+      "toughness": "2"
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "impulsive-maneuvers-flips",
+      "title": "Impulsive Maneuvers: heads or tails",
+      "clauses": [1],
+      "instructions": ["Attack P2 with Scenario Bear. One coin is flipped."],
+      "expectedOutcome": "The flip is won, so Scenario Bear deals 4 damage. P2 is at 36.",
+      "continue": {
+        "throughCombat": true,
+        "toPostcombatMain": true
+      },
+      "seed": "maneuvers-1",
+      "seats": {
+        "P1": {
+          "battlefield": ["Impulsive Maneuvers", "Scenario Bear"]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "Declare attackers",
+          "targets": ["P2"]
+        }
+      ],
+      "expect": [
+        {
+          "life": {
+            "player": "P2",
+            "equals": 36
+          }
+        }
+      ]
+    }
+  ]
+}

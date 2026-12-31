@@ -1,0 +1,45 @@
+{
+  "schemaVersion": 1,
+  "card": "Repeated Reverberation",
+  "supportCards": [
+    {
+      "name": "Scenario Study Hall",
+      "typeLine": "Sorcery",
+      "manaCost": "{1}",
+      "oracleText": "You gain 3 life."
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "repeated-reverberation-echoes-twice",
+      "title": "Repeated Reverberation: three for one",
+      "clauses": [1],
+      "instructions": ["Cast Repeated Reverberation.", "Cast Scenario Study Hall."],
+      "expectedOutcome": "It is copied twice. You gain 9 life and are at 49.",
+      "seats": {
+        "P1": {
+          "hand": ["Repeated Reverberation", "Scenario Study Hall"],
+          "battlefield": ["Mountain", "Mountain", "Mountain", "Mountain", "Mountain"]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/^Cast Repeated Reverberation/"
+        },
+        {
+          "player": "P1",
+          "choose": "/^Cast Scenario Study Hall/"
+        }
+      ],
+      "expect": [
+        {
+          "life": {
+            "player": "P1",
+            "equals": 49
+          }
+        }
+      ]
+    }
+  ]
+}

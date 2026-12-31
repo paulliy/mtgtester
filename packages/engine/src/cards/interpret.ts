@@ -6306,8 +6306,22 @@ export function interpretCardWithDiagnostics(card: OracleCard): {
   return { definition: result, failures };
 }
 
+/**
+ * "Time Lord" is one creature type (CR 205.3m), but the card importer splits subtypes on spaces.
+ * Reading it as one here is what "if you control a Time Lord" and every kindred effect look for.
+ */
+function joinTimeLord(card: OracleCard): OracleCard {
+  const at = card.subtypes.indexOf('Time');
+  if (at < 0 || card.subtypes[at + 1] !== 'Lord') return card;
+  return {
+    ...card,
+    subtypes: [...card.subtypes.slice(0, at), 'Time Lord', ...card.subtypes.slice(at + 2)],
+  };
+}
+
 /** The interpreted card with every description worded for a player (`nameSelf`). */
-function interpretNamed(card: OracleCard): CardDefinition {
+function interpretNamed(printed: OracleCard): CardDefinition {
+  const card = joinTimeLord(printed);
   return nameSelf(interpretOracleCard(card), card.name.split(' // ')[0] as string);
 }
 

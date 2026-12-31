@@ -4390,6 +4390,7 @@ function* executeAbilityEffects(
         ctx.lifelinkBatch = lifelinkBatch;
         damageDealtBatch = new Map();
         ctx.damageDealtBatch = damageDealtBatch;
+        ctx.damageBatchInstruction = (ctx.state.instructionNum ?? 0) + 1;
       }
     } else yield* closeLifelinkBatch();
     enterOp(ctx, source.name, effect.op);

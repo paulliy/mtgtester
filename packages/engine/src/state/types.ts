@@ -1628,6 +1628,8 @@ export interface GameContext {
    * as one `dealsDamage` event per source when it closes (CR 603.2c).
    */
   damageDealtBatch?: Map<ObjectId, { permanent: EnginePermanent; amount: number }>;
+  /** The instruction that opened `damageDealtBatch`: it names the one time its damage is dealt. */
+  damageBatchInstruction?: number;
   /** Open while a combat damage step deals its damage, all of it at once (CR 510.2). */
   combatDamageEvent?: object;
   /**

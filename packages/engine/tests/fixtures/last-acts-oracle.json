@@ -1,0 +1,573 @@
+{
+  "schemaVersion": 1,
+  "source": "packages/server/fixtures/edhrec-pinned-oracle.json",
+  "pinnedAt": "2026-12-31",
+  "cards": [
+    {
+      "sha256": "5c0a13c9934b068ecb45071abf460c14f392c180ef5a1d7517325b955ca19ee0",
+      "card": {
+        "oracleId": "de8c0e2d-3207-4bc6-83ef-91e33b26a981",
+        "scryfallId": "b74876d8-f6a6-4b47-b960-b01a331bab01",
+        "name": "All-Out Assault",
+        "manaCost": "{2}{R}{W}{B}",
+        "cmc": 5,
+        "colors": [
+          "B",
+          "R",
+          "W"
+        ],
+        "colorIdentity": [
+          "B",
+          "R",
+          "W"
+        ],
+        "typeLine": "Enchantment",
+        "supertypes": [],
+        "types": [
+          "Enchantment"
+        ],
+        "subtypes": [],
+        "oracleText": "Creatures you control get +1/+1 and have deathtouch.\nWhen this enchantment enters, if it's your main phase, there is an additional combat phase after this phase followed by an additional main phase. When you next attack this turn, untap each creature you control.",
+        "power": null,
+        "toughness": null,
+        "loyalty": null,
+        "defense": null,
+        "keywords": [],
+        "layout": "normal",
+        "commanderLegality": "legal",
+        "isBasicLand": false
+      }
+    },
+    {
+      "sha256": "b6ce1c18a98448b86c43b2163ebd630b7b81286da6906a3bd08ae60608a1f8b6",
+      "card": {
+        "oracleId": "f74d8f53-a239-4641-90f1-bf786d57e253",
+        "scryfallId": "7dbab676-0bc4-47a8-9fd2-1f58c6bd71bd",
+        "name": "Brass Infiniscope",
+        "manaCost": "{4}",
+        "cmc": 4,
+        "colors": [],
+        "colorIdentity": [],
+        "typeLine": "Artifact",
+        "supertypes": [],
+        "types": [
+          "Artifact"
+        ],
+        "subtypes": [],
+        "oracleText": "{T}: Add {C}{C}. When you next cast a spell with {X} in its mana cost this turn, you draw a card and gain half X life, rounded down.",
+        "power": null,
+        "toughness": null,
+        "loyalty": null,
+        "defense": null,
+        "keywords": [],
+        "layout": "normal",
+        "commanderLegality": "legal",
+        "isBasicLand": false
+      }
+    },
+    {
+      "sha256": "87ec23fa7fdefa8bcc98de7881dec4d95781bf29cd94a9d7317910365b901d43",
+      "card": {
+        "oracleId": "fd4236e5-6a2c-45ec-afb3-cd4fc516fbf1",
+        "scryfallId": "52176604-d2c4-40a1-98fc-3a75d48d7eb5",
+        "name": "Concerted Effort",
+        "manaCost": "{2}{W}{W}",
+        "cmc": 4,
+        "colors": [
+          "W"
+        ],
+        "colorIdentity": [
+          "W"
+        ],
+        "typeLine": "Enchantment",
+        "supertypes": [],
+        "types": [
+          "Enchantment"
+        ],
+        "subtypes": [],
+        "oracleText": "At the beginning of each upkeep, creatures you control gain flying until end of turn if a creature you control has flying. The same is true for fear, first strike, double strike, landwalk, protection, trample, and vigilance.",
+        "power": null,
+        "toughness": null,
+        "loyalty": null,
+        "defense": null,
+        "keywords": [],
+        "layout": "normal",
+        "commanderLegality": "legal",
+        "isBasicLand": false
+      }
+    },
+    {
+      "sha256": "72450dbdd03e93599a3f87b47c66a7f72686fa5abed1dd51fc4dc589733316a5",
+      "card": {
+        "oracleId": "3c958b5f-680b-45fc-8c3d-27b23677436e",
+        "scryfallId": "dccdb6cc-dfad-4c7e-9550-3dd12f3e9c79",
+        "name": "Dream-Thief's Bandana",
+        "manaCost": "{2}",
+        "cmc": 2,
+        "colors": [],
+        "colorIdentity": [],
+        "typeLine": "Artifact — Equipment",
+        "supertypes": [],
+        "types": [
+          "Artifact"
+        ],
+        "subtypes": [
+          "Equipment"
+        ],
+        "oracleText": "Whenever equipped creature deals combat damage to a player, look at the top card of their library, then exile it face down. For as long as it remains exiled, you may play it, and mana of any type can be spent to cast that spell.\nEquip {1}",
+        "power": null,
+        "toughness": null,
+        "loyalty": null,
+        "defense": null,
+        "keywords": [
+          "Equip"
+        ],
+        "layout": "normal",
+        "commanderLegality": "legal",
+        "isBasicLand": false
+      }
+    },
+    {
+      "sha256": "3b026df46b4262546791452c69dc3f3c439f7ee18d9240cd4a70a78b9f1a2cb1",
+      "card": {
+        "oracleId": "bbc990e4-1601-498f-9031-0cd663139367",
+        "scryfallId": "230e997e-3736-4afd-8571-1cc1b1d6ed96",
+        "name": "Duelist's Flame",
+        "manaCost": "{X}{R}{R}",
+        "cmc": 2,
+        "colors": [
+          "R"
+        ],
+        "colorIdentity": [
+          "R"
+        ],
+        "typeLine": "Instant",
+        "supertypes": [],
+        "types": [
+          "Instant"
+        ],
+        "subtypes": [],
+        "oracleText": "Until end of turn, target blocked creature you control gets +X/+0 and gains trample and \"Whenever this creature deals combat damage to a player, look at that many cards from the top of your library. Exile up to one nonland card from among them and put the rest on the bottom of your library in a random order. You may cast the exiled card without paying its mana cost.\"",
+        "power": null,
+        "toughness": null,
+        "loyalty": null,
+        "defense": null,
+        "keywords": [],
+        "layout": "normal",
+        "commanderLegality": "legal",
+        "isBasicLand": false
+      }
+    },
+    {
+      "sha256": "617dd43e1dc1e602372cec0ecbd4b8a21995416ec4d5422a7923a13d8e3fe31b",
+      "card": {
+        "oracleId": "e48f9fc7-72cf-4c3a-b3b3-d237edc01310",
+        "scryfallId": "f050a675-c6a2-4d0d-bac6-1d8c51ecf824",
+        "name": "Extraplanar Lens",
+        "manaCost": "{3}",
+        "cmc": 3,
+        "colors": [],
+        "colorIdentity": [],
+        "typeLine": "Artifact",
+        "supertypes": [],
+        "types": [
+          "Artifact"
+        ],
+        "subtypes": [],
+        "oracleText": "Imprint — When this artifact enters, you may exile target land you control.\nWhenever a land with the same name as the exiled card is tapped for mana, its controller adds one mana of any type that land produced.",
+        "power": null,
+        "toughness": null,
+        "loyalty": null,
+        "defense": null,
+        "keywords": [
+          "Imprint"
+        ],
+        "layout": "normal",
+        "commanderLegality": "legal",
+        "isBasicLand": false
+      }
+    },
+    {
+      "sha256": "e669e3fdf8d7b109b4953a102e7b3866c24c8a515d0d2369e523e828296c6a2d",
+      "card": {
+        "oracleId": "76d07c99-8c6b-4c2c-a0f6-47541999015b",
+        "scryfallId": "9f7f7c5c-592b-4d22-968b-e5162b024b6e",
+        "name": "From the Rubble",
+        "manaCost": "{4}{W}{W}",
+        "cmc": 6,
+        "colors": [
+          "W"
+        ],
+        "colorIdentity": [
+          "W"
+        ],
+        "typeLine": "Enchantment",
+        "supertypes": [],
+        "types": [
+          "Enchantment"
+        ],
+        "subtypes": [],
+        "oracleText": "As this enchantment enters, choose a creature type.\nAt the beginning of your end step, return target creature card of the chosen type from your graveyard to the battlefield with a finality counter on it. (If a creature with a finality counter on it would die, exile it instead.)",
+        "power": null,
+        "toughness": null,
+        "loyalty": null,
+        "defense": null,
+        "keywords": [],
+        "layout": "normal",
+        "commanderLegality": "legal",
+        "isBasicLand": false
+      }
+    },
+    {
+      "sha256": "a55b1a0783b2f22f4216473ea886f3cf2432cc7f8f6f677e85e49051ecf0c31e",
+      "card": {
+        "oracleId": "5d307515-6ea1-4b1f-8e4b-49bfebfbdfcc",
+        "scryfallId": "b4b558cf-8754-4c4f-87f1-8e6d84b93658",
+        "name": "Hellish Rebuke",
+        "manaCost": "{2}{B}",
+        "cmc": 3,
+        "colors": [
+          "B"
+        ],
+        "colorIdentity": [
+          "B"
+        ],
+        "typeLine": "Instant",
+        "supertypes": [],
+        "types": [
+          "Instant"
+        ],
+        "subtypes": [],
+        "oracleText": "Until end of turn, permanents your opponents control gain \"When this permanent deals damage to the player who cast Hellish Rebuke, sacrifice this permanent. You lose 2 life.\"",
+        "power": null,
+        "toughness": null,
+        "loyalty": null,
+        "defense": null,
+        "keywords": [],
+        "layout": "normal",
+        "commanderLegality": "legal",
+        "isBasicLand": false
+      }
+    },
+    {
+      "sha256": "763f12e6428b867d18dd6a862f9d236ea50489d5ed8efba2f6f55248a7a9a02a",
+      "card": {
+        "oracleId": "39a9323d-dddc-42ac-929d-3f4fa7c87567",
+        "scryfallId": "d9b404c0-9ce1-4491-82fd-6dba7e6895cd",
+        "name": "Impulsive Maneuvers",
+        "manaCost": "{2}{R}{R}",
+        "cmc": 4,
+        "colors": [
+          "R"
+        ],
+        "colorIdentity": [
+          "R"
+        ],
+        "typeLine": "Enchantment",
+        "supertypes": [],
+        "types": [
+          "Enchantment"
+        ],
+        "subtypes": [],
+        "oracleText": "Whenever a creature attacks, flip a coin. If you win the flip, the next time that creature would deal combat damage this turn, it deals double that damage instead. If you lose the flip, the next time that creature would deal combat damage this turn, prevent that damage.",
+        "power": null,
+        "toughness": null,
+        "loyalty": null,
+        "defense": null,
+        "keywords": [
+          "Double"
+        ],
+        "layout": "normal",
+        "commanderLegality": "legal",
+        "isBasicLand": false
+      }
+    },
+    {
+      "sha256": "e54ad7df965abbf5b54a09e4593baa6263d99d4eaa82808b36802f8edaefd931",
+      "card": {
+        "oracleId": "82909ff4-f6f7-44f1-bbd0-6e54afa5ee6d",
+        "scryfallId": "2c72ec90-dacc-496f-a7f5-f18bfce5eb3e",
+        "name": "Mana Web",
+        "manaCost": "{3}",
+        "cmc": 3,
+        "colors": [],
+        "colorIdentity": [],
+        "typeLine": "Artifact",
+        "supertypes": [],
+        "types": [
+          "Artifact"
+        ],
+        "subtypes": [],
+        "oracleText": "Whenever a land an opponent controls is tapped for mana, tap all lands that player controls that could produce any type of mana that land could produce.",
+        "power": null,
+        "toughness": null,
+        "loyalty": null,
+        "defense": null,
+        "keywords": [],
+        "layout": "normal",
+        "commanderLegality": "legal",
+        "isBasicLand": false
+      }
+    },
+    {
+      "sha256": "03c1ffb60803fbbc8e5e097e5da3653b4de17558c435870ae9b4afd812f052e1",
+      "card": {
+        "oracleId": "3ec7ae18-b203-49bd-95f9-ad5482459a23",
+        "scryfallId": "a0937a60-887b-46d0-b573-099626d57bcf",
+        "name": "Mirror of Life Trapping",
+        "manaCost": "{4}",
+        "cmc": 4,
+        "colors": [],
+        "colorIdentity": [],
+        "typeLine": "Artifact",
+        "supertypes": [],
+        "types": [
+          "Artifact"
+        ],
+        "subtypes": [],
+        "oracleText": "Whenever a creature enters, if it was cast, exile it, then return all other permanent cards exiled with this artifact to the battlefield under their owners' control.",
+        "power": null,
+        "toughness": null,
+        "loyalty": null,
+        "defense": null,
+        "keywords": [],
+        "layout": "normal",
+        "commanderLegality": "legal",
+        "isBasicLand": false
+      }
+    },
+    {
+      "sha256": "0e6747bc940bd4f2d0527e4c57c726816168845cdf9d750ee0bfe2b4ed7f1e12",
+      "card": {
+        "oracleId": "1ea3ba2d-e88f-4879-92f2-681637094b45",
+        "scryfallId": "8a08f237-fc13-475f-860f-011dfa4a1a67",
+        "name": "Nazgûl Battle-Mace",
+        "manaCost": "{5}",
+        "cmc": 5,
+        "colors": [],
+        "colorIdentity": [],
+        "typeLine": "Artifact — Equipment",
+        "supertypes": [],
+        "types": [
+          "Artifact"
+        ],
+        "subtypes": [
+          "Equipment"
+        ],
+        "oracleText": "Equipped creature has menace, deathtouch, annihilator 1, and \"Whenever an opponent sacrifices a nontoken permanent, put that card onto the battlefield under your control unless that player pays 3 life.\" (Whenever a creature with annihilator 1 attacks, defending player sacrifices a permanent of their choice.)\nEquip {3}",
+        "power": null,
+        "toughness": null,
+        "loyalty": null,
+        "defense": null,
+        "keywords": [
+          "Equip"
+        ],
+        "layout": "normal",
+        "commanderLegality": "legal",
+        "isBasicLand": false
+      }
+    },
+    {
+      "sha256": "221cfd7f7f247b67e97234f4fb4e5bf122e9a3427e68b9a2c31b993abdc25ef7",
+      "card": {
+        "oracleId": "9a664735-6e38-407f-9d2f-a6d279cd6309",
+        "scryfallId": "1cb03593-9369-4c26-bfcc-8819648dc018",
+        "name": "Repeated Reverberation",
+        "manaCost": "{2}{R}{R}",
+        "cmc": 4,
+        "colors": [
+          "R"
+        ],
+        "colorIdentity": [
+          "R"
+        ],
+        "typeLine": "Instant",
+        "supertypes": [],
+        "types": [
+          "Instant"
+        ],
+        "subtypes": [],
+        "oracleText": "When you next cast an instant spell, cast a sorcery spell, or activate a loyalty ability this turn, copy that spell or ability twice. You may choose new targets for the copies.",
+        "power": null,
+        "toughness": null,
+        "loyalty": null,
+        "defense": null,
+        "keywords": [],
+        "layout": "normal",
+        "commanderLegality": "legal",
+        "isBasicLand": false
+      }
+    },
+    {
+      "sha256": "65031955991c1712c5eb990666cf65227e5600d66ba3d7fb5d0c727fc384acd0",
+      "card": {
+        "oracleId": "e19e1e83-75e5-4cfa-8d50-8ed0b027a202",
+        "scryfallId": "0c635ea1-6395-4b28-86e7-6e136c95ca8a",
+        "name": "Smuggler's Buggy",
+        "manaCost": "{4}",
+        "cmc": 4,
+        "colors": [],
+        "colorIdentity": [],
+        "typeLine": "Artifact — Vehicle",
+        "supertypes": [],
+        "types": [
+          "Artifact"
+        ],
+        "subtypes": [
+          "Vehicle"
+        ],
+        "oracleText": "Hideaway 4 (When this artifact enters, look at the top four cards of your library, exile one face down, then put the rest on the bottom in a random order.)\nWhenever this Vehicle deals combat damage to a player, you may cast the exiled card without paying its mana cost. If you do, return this Vehicle to its owner's hand.\nCrew 2",
+        "power": "5",
+        "toughness": "5",
+        "loyalty": null,
+        "defense": null,
+        "keywords": [
+          "Crew",
+          "Hideaway"
+        ],
+        "layout": "normal",
+        "commanderLegality": "legal",
+        "isBasicLand": false
+      }
+    },
+    {
+      "sha256": "211c75f32d1eb44eb0c7bf7ee7a850c0d6d320bcee3680d16f61afdbb84b01e4",
+      "card": {
+        "oracleId": "9779f32c-b1a2-42a3-8e78-14c28c3ad254",
+        "scryfallId": "d6a8d698-c454-42c4-ad4e-9a7625d5569f",
+        "name": "Sting, Bilbo's Sword",
+        "manaCost": "{2}",
+        "cmc": 2,
+        "colors": [],
+        "colorIdentity": [],
+        "typeLine": "Legendary Artifact — Equipment",
+        "supertypes": [
+          "Legendary"
+        ],
+        "types": [
+          "Artifact"
+        ],
+        "subtypes": [
+          "Equipment"
+        ],
+        "oracleText": "Flash\nWhen Sting enters, put a hone counter on Sting for each creature target opponent controls. Attach Sting to up to one target creature you control. (Each hone counter on an Equipment grants +1/+0 to equipped creature.)\nEquip {3}",
+        "power": null,
+        "toughness": null,
+        "loyalty": null,
+        "defense": null,
+        "keywords": [
+          "Equip",
+          "Flash"
+        ],
+        "layout": "normal",
+        "commanderLegality": "legal",
+        "isBasicLand": false
+      }
+    },
+    {
+      "sha256": "8f3dcee9c32b0c5d94f14eb4dba5a16b1686029de87e0f8594127007d36fe801",
+      "card": {
+        "oracleId": "9167a585-b742-427d-b840-e024f6878a5c",
+        "scryfallId": "b059b1d8-3bfb-40c9-9344-addda43509ab",
+        "name": "TARDIS",
+        "manaCost": "{2}",
+        "cmc": 2,
+        "colors": [],
+        "colorIdentity": [],
+        "typeLine": "Artifact — Vehicle",
+        "supertypes": [],
+        "types": [
+          "Artifact"
+        ],
+        "subtypes": [
+          "Vehicle"
+        ],
+        "oracleText": "Flying\nWhenever this Vehicle attacks, if you control a Time Lord, the next spell you cast this turn has cascade and you may planeswalk.\nCrew 2 (Tap any number of creatures you control with total power 2 or more: This Vehicle becomes an artifact creature until end of turn.)",
+        "power": "2",
+        "toughness": "4",
+        "loyalty": null,
+        "defense": null,
+        "keywords": [
+          "Flying",
+          "Crew"
+        ],
+        "layout": "normal",
+        "commanderLegality": "legal",
+        "isBasicLand": false
+      }
+    },
+    {
+      "sha256": "8e6ab98ef47ecec3e8763f3fe9cd44cc100bb7c4be89fc3a5e8943e5e0655d81",
+      "card": {
+        "oracleId": "9a0c9023-9431-4f98-b167-ab4c7215319c",
+        "scryfallId": "1454af8c-bce9-47d3-890f-283e2fea2cf2",
+        "name": "The Belligerent",
+        "manaCost": "{2}{U}{R}",
+        "cmc": 4,
+        "colors": [
+          "R",
+          "U"
+        ],
+        "colorIdentity": [
+          "R",
+          "U"
+        ],
+        "typeLine": "Legendary Artifact — Vehicle",
+        "supertypes": [
+          "Legendary"
+        ],
+        "types": [
+          "Artifact"
+        ],
+        "subtypes": [
+          "Vehicle"
+        ],
+        "oracleText": "Whenever The Belligerent attacks, create a Treasure token. Until end of turn, you may look at the top card of your library any time, and you may play lands and cast spells from the top of your library.\nCrew 3",
+        "power": "5",
+        "toughness": "5",
+        "loyalty": null,
+        "defense": null,
+        "keywords": [
+          "Treasure",
+          "Crew"
+        ],
+        "layout": "normal",
+        "commanderLegality": "legal",
+        "isBasicLand": false
+      }
+    },
+    {
+      "sha256": "583a4c6906f11d4dd47aec8185dd3707a14965dbd7ecc533a5978e999f11578a",
+      "card": {
+        "oracleId": "283054ed-5fbd-4202-bc02-294079aaff03",
+        "scryfallId": "b8656aab-e22d-4f97-a8e6-a69f1dbffd09",
+        "name": "The Ruinous Powers",
+        "manaCost": "{2}{B}{R}",
+        "cmc": 4,
+        "colors": [
+          "B",
+          "R"
+        ],
+        "colorIdentity": [
+          "B",
+          "R"
+        ],
+        "typeLine": "Enchantment",
+        "supertypes": [],
+        "types": [
+          "Enchantment"
+        ],
+        "subtypes": [],
+        "oracleText": "At the beginning of your upkeep, choose an opponent at random. Exile the top card of that player's library. Until end of turn, you may play that card and you may spend mana as though it were mana of any color to cast it. When you cast a spell this way, its owner loses life equal to its mana value.",
+        "power": null,
+        "toughness": null,
+        "loyalty": null,
+        "defense": null,
+        "keywords": [],
+        "layout": "normal",
+        "commanderLegality": "legal",
+        "isBasicLand": false
+      }
+    }
+  ]
+}

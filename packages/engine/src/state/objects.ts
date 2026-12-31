@@ -5682,8 +5682,10 @@ function queueObjectEventTriggers(
                 ? first.playerId
                 : // "That creature's controller" (Dingus Staff): the dying permanent's controller
                   // as it last existed on the battlefield (CR 603.10a).
-                  'subjectControllerIsEventPlayer' in spec &&
-                    spec.subjectControllerIsEventPlayer === true
+                  // "That player", for a sacrifice, is who sacrificed it: only its controller can.
+                  spec.when === 'sacrificed' ||
+                    ('subjectControllerIsEventPlayer' in spec &&
+                      spec.subjectControllerIsEventPlayer === true)
                   ? first.permanent.controllerId
                   : spec.aggregate === 'byEventPlayer'
                     ? byEventPlayerKey(first)

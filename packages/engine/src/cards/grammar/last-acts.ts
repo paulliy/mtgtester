@@ -5,7 +5,7 @@
  * reading covers the whole head, body or text, or none of it.
  */
 import type { Ability, Effect, KeywordAbility, TargetSpec, TriggerHead } from '../ability';
-import { allOf, anyOf, CHOSEN_TYPE, not, ofType, SELF, YOURS, type Selector } from '../selector';
+import { allOf, anyOf, CHOSEN_SUBTYPE, not, ofType, SELF, YOURS, type Selector } from '../selector';
 import { graveyardCardTarget } from '../target-builders';
 import { TREASURE } from '../tokens';
 import { constant, type Value } from '../value';
@@ -208,7 +208,7 @@ function enchantmentBodies(r: Reading): Result {
         op: 'graveyardToBattlefield',
         target: slot(
           r,
-          graveyardCardTarget('controller', { filter: allOf(CREATURE, CHOSEN_TYPE) }),
+          graveyardCardTarget('controller', { filter: allOf(CREATURE, CHOSEN_SUBTYPE) }),
         ),
         withCounter: 'finality',
       },

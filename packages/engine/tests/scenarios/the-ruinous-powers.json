@@ -1,0 +1,66 @@
+{
+  "schemaVersion": 1,
+  "card": "The Ruinous Powers",
+  "supportCards": [
+    {
+      "name": "Scenario Gem",
+      "typeLine": "Artifact",
+      "manaCost": "{3}",
+      "oracleText": ""
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "the-ruinous-powers-cost-the-owner",
+      "title": "The Ruinous Powers: you pay for it",
+      "clauses": [1],
+      "instructions": [
+        "Your upkeep exiles the top card of an opponent chosen at random.",
+        "Cast Scenario Gem from exile."
+      ],
+      "expectedOutcome": "Scenario Gem is on your battlefield, and its owner lost 3 life.",
+      "turn": {
+        "player": "P4",
+        "number": 4
+      },
+      "continue": {
+        "throughPrecombatMains": 1
+      },
+      "seats": {
+        "P1": {
+          "battlefield": ["The Ruinous Powers", "Island", "Island", "Island"]
+        },
+        "P2": {
+          "libraryTop": ["Scenario Gem"]
+        },
+        "P3": {
+          "libraryTop": ["Scenario Gem"]
+        },
+        "P4": {
+          "libraryTop": ["Scenario Gem"]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/^Cast Scenario Gem/"
+        }
+      ],
+      "expect": [
+        {
+          "zone": {
+            "player": "P1",
+            "zone": "battlefield",
+            "has": ["Scenario Gem"]
+          }
+        },
+        {
+          "event": {
+            "type": "lifeLoss",
+            "count": 1
+          }
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,79 @@
+{
+  "schemaVersion": 1,
+  "card": "Nazgûl Battle-Mace",
+  "supportCards": [
+    {
+      "name": "Scenario Bear",
+      "typeLine": "Creature — Bear",
+      "manaCost": "{1}",
+      "oracleText": "",
+      "power": "2",
+      "toughness": "2"
+    },
+    {
+      "name": "Scenario Gem",
+      "typeLine": "Artifact",
+      "manaCost": "{3}",
+      "oracleText": ""
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "nazgul-battle-mace-takes-the-gem",
+      "title": "Nazgûl Battle-Mace: hand it over",
+      "clauses": [1],
+      "instructions": [
+        "Attack P2 with Scenario Bear.",
+        "P2 sacrifices Scenario Gem and doesn’t pay."
+      ],
+      "expectedOutcome": "Scenario Gem is on your battlefield, and P2 is at 38.",
+      "continue": {
+        "throughCombat": true,
+        "toPostcombatMain": true
+      },
+      "seats": {
+        "P1": {
+          "battlefield": [
+            {
+              "card": "Nazgûl Battle-Mace",
+              "attachedTo": {
+                "player": "P1",
+                "card": "Scenario Bear"
+              }
+            },
+            "Scenario Bear"
+          ]
+        },
+        "P2": {
+          "battlefield": ["Scenario Gem"]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "Declare attackers",
+          "targets": ["P2"]
+        },
+        {
+          "player": "P2",
+          "choose": "/^Decline/"
+        }
+      ],
+      "expect": [
+        {
+          "zone": {
+            "player": "P1",
+            "zone": "battlefield",
+            "has": ["Scenario Gem"]
+          }
+        },
+        {
+          "life": {
+            "player": "P2",
+            "equals": 38
+          }
+        }
+      ]
+    }
+  ]
+}

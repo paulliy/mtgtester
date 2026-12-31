@@ -21146,5 +21146,194 @@ export function coverageFlows(h: Helpers): Record<string, Flow> {
         .click();
       await passStackUntil(page, powerToughness(page, 'P1', 'Angel', '4/4'));
     },
+    'extraplanar-lens-doubles-mountains': async (page) => {
+      await castOnly(page, 'Extraplanar Lens');
+      await passStackUntil(
+        page,
+        permanent(page, 'P1', 'Mountain').and(page.locator('.targetable, .actionable')).first(),
+      );
+      await permanent(page, 'P1', 'Mountain').first().click();
+      if (await visibleSoon(confirmButton(page))) await confirmButton(page).click();
+      await passStackUntil(page, page.getByRole('button', { name: /^Yes/ }).first());
+      await page.getByRole('button', { name: /^Yes/ }).first().click();
+      await passStackUntil(page, inZone(page, 'P1', 'Exile', 'Mountain'));
+      await playLand(page, 'Mountain');
+      await castOnly(page, 'Scenario Brute');
+      await passStackUntil(page, permanent(page, 'P1', 'Scenario Brute').first());
+    },
+    'all-out-assault-attacks-twice': async (page) => {
+      await castOnly(page, 'All-Out Assault');
+      await passStackUntil(page, permanent(page, 'P1', 'All-Out Assault'));
+      await attack(page, [['Scenario Bear', 'P2']]);
+      await passUntil(page, life(page, 'P2').filter({ hasText: '37' }));
+      await attack(page, [['Scenario Bear', 'P2']]);
+      await passUntil(page, life(page, 'P2').filter({ hasText: '34' }));
+    },
+    'nazgul-battle-mace-takes-the-gem': async (page) => {
+      await attack(page, [['Scenario Bear', 'P2']]);
+      await passUntil(page, permanent(page, 'P1', 'Scenario Gem').first());
+      await passUntil(page, life(page, 'P2').filter({ hasText: '38' }));
+    },
+    'dream-thiefs-bandana-steals-a-spell': async (page) => {
+      await attack(page, [['Scenario Bear', 'P2']]);
+      await passUntil(page, life(page, 'P2').filter({ hasText: '38' }));
+      const exiled = page
+        .getByRole('button', { name: /Scenario Flare/ })
+        .and(actionable(page))
+        .first();
+      await passStackUntil(page, exiled);
+      await exiled.click();
+      await page.locator('.opponent[data-seat="P2"] > header').first().click();
+      if (await visibleSoon(confirmButton(page))) await confirmButton(page).click();
+      await passStackUntil(page, life(page, 'P2').filter({ hasText: '37' }));
+    },
+    'hellish-rebuke-punishes-the-attacker': async (page) => {
+      await passUntil(page, hand(page, 'Hellish Rebuke').and(actionable(page)).first());
+      await castOnly(page, 'Hellish Rebuke');
+      await passUntil(page, inZone(page, 'P2', 'Graveyard', 'Scenario Bear'));
+      await passUntil(page, life(page, 'P2').filter({ hasText: '38' }));
+      await passUntil(page, life(page, 'P1').filter({ hasText: '38' }));
+    },
+    'the-belligerent-opens-the-hold': async (page) => {
+      await activateNamed(page, 'The Belligerent', /Crew/);
+      await attack(page, [['The Belligerent', 'P2']]);
+      await passUntil(page, permanent(page, 'P1', 'Treasure').first());
+      await libraryTop(page, 'Island').click();
+      if (await visibleSoon(confirmButton(page))) await confirmButton(page).click();
+      await passStackUntil(page, permanent(page, 'P1', 'Island').first());
+      await castTopOfLibrary(page, 'Scenario Trinket');
+      await passStackUntil(page, permanent(page, 'P1', 'Scenario Trinket').first());
+    },
+    'tardis-cascades': async (page) => {
+      await activateNamed(page, 'TARDIS', /Crew/);
+      await chooseOnBoard(page, 'Scenario Brute');
+      const stop = page.getByRole('button', { name: /Stop tapping/ });
+      if (await visibleSoon(stop)) await stop.click();
+      await attack(page, [['TARDIS', 'P2']]);
+      await passUntil(page, life(page, 'P2').filter({ hasText: '38' }));
+      await castOnly(page, 'Scenario Gem');
+      await passStackUntil(page, page.getByRole('button', { name: /^Cast Scenario Cub/ }).first());
+      await page
+        .getByRole('button', { name: /^Cast Scenario Cub/ })
+        .first()
+        .click();
+      await passStackUntil(page, permanent(page, 'P1', 'Scenario Cub').first());
+      await passStackUntil(page, permanent(page, 'P1', 'Scenario Gem').first());
+    },
+    'brass-infiniscope-spots-x': async (page) => {
+      await startCast(page, 'Scenario Fountain');
+      const row = page.locator('.source-actions .x-group');
+      if (await visibleSoon(row)) {
+        await row.getByRole('spinbutton').fill('5');
+        await row.getByRole('button').click();
+      }
+      if (await visibleSoon(confirmButton(page))) await confirmButton(page).click();
+      await passStackUntil(page, hand(page, 'Scenario Trinket'));
+      await passStackUntil(page, life(page, 'P1').filter({ hasText: '47' }));
+    },
+    'repeated-reverberation-echoes-twice': async (page) => {
+      await castOnly(page, 'Repeated Reverberation');
+      await passStackUntil(page, inZone(page, 'P1', 'Graveyard', 'Repeated Reverberation'));
+      await castOnly(page, 'Scenario Study Hall');
+      await passStackUntil(page, life(page, 'P1').filter({ hasText: '49' }));
+    },
+    'the-ruinous-powers-cost-the-owner': async (page) => {
+      const exiled = page
+        .getByRole('button', { name: /Scenario Gem/ })
+        .and(actionable(page))
+        .first();
+      await passUntil(page, exiled);
+      await exiled.click();
+      if (await visibleSoon(confirmButton(page))) await confirmButton(page).click();
+      await passStackUntil(page, permanent(page, 'P1', 'Scenario Gem').first());
+      await passStackUntil(page, logLine(page, /loses? 3 life/));
+    },
+    'from-the-rubble-finds-the-wolf': async (page) => {
+      await castOnly(page, 'From the Rubble');
+      const wolf = page
+        .locator('.decision-panel')
+        .getByRole('button', { name: 'Wolf', exact: true });
+      await passStackUntil(page, wolf);
+      await wolf.click();
+      await passUntil(page, permanent(page, 'P1', 'Scenario Wolf').first());
+      await passStackUntil(
+        page,
+        permanent(page, 'P1', 'Scenario Wolf').locator('.counters').filter({ hasText: 'finality' }),
+      );
+      await passStackUntil(page, inZone(page, 'P1', 'Graveyard', 'Scenario Bear'));
+    },
+    'sting-bilbos-sword-counts-them': async (page) => {
+      await castOnly(page, "Sting, Bilbo's Sword");
+      await passStackUntil(page, page.getByText(/^Targets for/).first());
+      await page.locator('.opponent[data-seat="P2"] > header').first().click();
+      if (await visibleSoon(confirmButton(page))) await confirmButton(page).click();
+      await passStackUntil(
+        page,
+        page.getByRole('button', { name: /^Target Scenario Bear/ }).first(),
+      );
+      await page
+        .getByRole('button', { name: /^Target Scenario Bear/ })
+        .first()
+        .click();
+      await passStackUntil(page, powerToughness(page, 'P1', 'Scenario Bear', '4/2'));
+    },
+    'smugglers-buggy-delivers': async (page) => {
+      await castOnly(page, "Smuggler's Buggy");
+      await passStackUntil(page, cardChoice(page, 'Scenario Study Hall', 'Exile face down'));
+      await cardChoice(page, 'Scenario Study Hall', 'Exile face down').click();
+      await activateNamed(page, "Smuggler's Buggy", /Crew/);
+      await attack(page, [["Smuggler's Buggy", 'P2']]);
+      await passUntil(page, life(page, 'P2').filter({ hasText: '35' }));
+      await passStackUntil(
+        page,
+        page.getByRole('button', { name: /^Play Scenario Study Hall/ }).first(),
+      );
+      await page
+        .getByRole('button', { name: /^Play Scenario Study Hall/ })
+        .first()
+        .click();
+      await passStackUntil(page, hand(page, "Smuggler's Buggy"));
+      await passStackUntil(page, life(page, 'P1').filter({ hasText: '43' }));
+    },
+    'impulsive-maneuvers-flips': async (page) => {
+      await attack(page, [['Scenario Bear', 'P2']]);
+      await passUntil(page, life(page, 'P2').filter({ hasText: '36' }));
+    },
+    'mirror-of-life-trapping-swaps': async (page) => {
+      await castOnly(page, 'Scenario Bear');
+      await passStackUntil(page, inZone(page, 'P1', 'Exile', 'Scenario Bear'));
+      await castOnly(page, 'Scenario Cub');
+      await passStackUntil(page, inZone(page, 'P1', 'Exile', 'Scenario Cub'));
+      await passStackUntil(page, permanent(page, 'P1', 'Scenario Bear').first());
+    },
+    'mana-web-catches-the-rest': async (page) => {
+      await passUntil(page, life(page, 'P1').filter({ hasText: '39' }));
+      await expect(tapBadge(page, 'P2', 'Scenario Haven').first()).toBeVisible();
+      await expect(tapBadge(page, 'P2', 'Forest')).toHaveCount(0);
+    },
+    'duelists-flame-breaks-through': async (page) => {
+      await attack(page, [['Scenario Bear', 'P2']]);
+      await passUntil(page, hand(page, "Duelist's Flame").and(actionable(page)).first());
+      await startCast(page, "Duelist's Flame");
+      const row = page.locator('.source-actions .x-group');
+      if (await visibleSoon(row)) {
+        await row.getByRole('spinbutton').fill('3');
+        await row.getByRole('button').click();
+      }
+      await permanent(page, 'P1', 'Scenario Bear').first().click();
+      if (await visibleSoon(confirmButton(page))) await confirmButton(page).click();
+      await passUntil(page, page.getByRole('button', { name: 'Confirm split' }));
+      await page.getByRole('button', { name: 'Confirm split' }).click();
+      await passStackUntil(page, cardChoice(page, 'Scenario Gem', 'Exile'));
+      await cardChoice(page, 'Scenario Gem', 'Exile').click();
+      await passStackUntil(page, cardChoice(page, 'Scenario Gem', 'Cast for free'));
+      await cardChoice(page, 'Scenario Gem', 'Cast for free').click();
+      await passStackUntil(page, permanent(page, 'P1', 'Scenario Gem').first());
+      await passStackUntil(page, life(page, 'P2').filter({ hasText: '37' }));
+    },
+    'concerted-effort-lifts-everyone': async (page) => {
+      await passUntil(page, keyword(page, 'P1', 'Scenario Bear', 'Flying').first());
+      await expect(keyword(page, 'P1', 'Scenario Bear', 'Trample')).toHaveCount(0);
+    },
   };
 }

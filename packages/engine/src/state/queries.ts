@@ -1870,7 +1870,8 @@ function manaSources(
         rider.namedLikeExiled === true &&
         !ctx.state.exile.some(
           (card) =>
-            riderSource?.exiledWithIds?.includes(card.id) === true && card.name === chars.name,
+            riderSource?.exiledWithIds?.includes(card.id) === true &&
+            card.name === (chars.name ?? perm.name),
         )
       )
         continue;
