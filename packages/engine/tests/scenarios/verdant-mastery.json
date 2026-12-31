@@ -1,0 +1,76 @@
+{
+  "schemaVersion": 1,
+  "card": "Verdant Mastery",
+  "supportCards": [],
+  "scenarios": [
+    {
+      "id": "verdant-mastery-full-price",
+      "title": "Verdant Mastery: the full price",
+      "clauses": [1, 2],
+      "instructions": [
+        "Pay full price and find Island, Swamp, Plains and Forest. Put Island and Swamp onto the battlefield."
+      ],
+      "expectedOutcome": "Island and Swamp enter tapped, and Plains and Forest go to P1's hand.",
+      "seats": {
+        "P1": {
+          "libraryTop": ["Island", "Swamp", "Plains", "Forest"],
+          "hand": ["Verdant Mastery"],
+          "battlefield": ["Mountain", "Mountain", "Mountain", "Mountain", "Mountain", "Forest"]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "Cast Verdant Mastery ({5}{G})"
+        },
+        {
+          "player": "P1",
+          "choose": "/Island/"
+        },
+        {
+          "player": "P1",
+          "choose": "/Swamp/"
+        },
+        {
+          "player": "P1",
+          "choose": "/Plains/"
+        },
+        {
+          "player": "P1",
+          "choose": "/Forest/"
+        },
+        {
+          "player": "P1",
+          "choose": "/Island/"
+        },
+        {
+          "player": "P1",
+          "choose": "/Swamp/"
+        }
+      ],
+      "expect": [
+        {
+          "tapped": {
+            "card": "Island",
+            "player": "P1",
+            "equals": true
+          }
+        },
+        {
+          "tapped": {
+            "card": "Swamp",
+            "player": "P1",
+            "equals": true
+          }
+        },
+        {
+          "zone": {
+            "player": "P1",
+            "zone": "hand",
+            "has": ["Plains", "Forest"]
+          }
+        }
+      ]
+    }
+  ]
+}

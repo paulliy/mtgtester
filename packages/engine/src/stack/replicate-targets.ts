@@ -3,7 +3,7 @@ import type { Ability } from '../cards/ability';
 import type { GameGen } from '../decisions';
 import type { GameContext } from '../state/types';
 import type { TargetContext, TargetingSource } from '../targets/context';
-import { isDivided } from '../targets/division';
+import { dividedEffects } from '../targets/division';
 import { targetingSourceFields } from '../targets/context';
 import { targetDomainCandidates, targetIsLegal, withinGroupLimits } from '../targets/legality';
 
@@ -243,8 +243,7 @@ export function* chooseNewTargets(
     set(position, chosen);
   }
   const divisionAmounts = { ...originalDivision };
-  for (const effect of ability.effects) {
-    if (!isDivided(effect)) continue;
+  for (const effect of dividedEffects(ability)) {
     const old = originalCounted[effect.targetSlot] ?? [];
     for (const id of old) delete divisionAmounts[id];
     for (const [index, id] of (countTargets[effect.targetSlot] ?? []).entries()) {

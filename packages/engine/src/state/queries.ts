@@ -906,6 +906,20 @@ export function costSource(perm: EnginePermanent): SelectorSource {
   };
 }
 
+/** Whether a permission to play this exiled card is `player`'s to use now. */
+export function mayPlayExiled(
+  ctx: GameContext,
+  card: EngineCardObject,
+  playerId: PlayerId,
+): boolean {
+  if (card.playableUntilEotBy !== playerId) return false;
+  const later = card.playableThroughNextTurn;
+  return (
+    later?.onlyThen !== true ||
+    (ctx.state.currentTurnPlayer === later.playerId && ctx.state.turnNumber > later.grantedTurn)
+  );
+}
+
 /** May `candidate` pay `cost` (a sacrifice) for an ability of `source`? */
 export function sacrificeCandidateAllowed(
   ctx: GameContext,
@@ -1100,6 +1114,7 @@ function sacrificeAllowed(
   permanent: EnginePermanent,
   cause: PlayerId | undefined,
 ): boolean {
+  if (permanent.cantBeSacrificedTurn === ctx.state.turnNumber) return false;
   const forced = cause !== undefined && cause !== permanent.controllerId;
   return !gatherRuleStatics(ctx).some(
     (entry) =>
@@ -2761,6 +2776,13 @@ export function castingSpellsBlockedFor(
   )
     return true;
   if (
+    definition !== undefined &&
+    ctx.state.spellTypeBans?.some((ban) =>
+      ban.types.some((type) => definition.types.includes(type)),
+    ) === true
+  )
+    return true;
+  if (
     definition?.name !== undefined &&
     ctx.state.namedSpellBans?.some(
       (ban) => ban.playerId === playerId && ban.name === definition.name,
@@ -2790,6 +2812,7 @@ export function castingSpellsBlockedFor(
       if (player === undefined) return true;
       if (entry.static.who === 'enchantedPlayer' && attachedToOf(ctx, entry) !== playerId)
         return false;
+      if (entry.static.who === 'you' && entry.controllerId !== playerId) return false;
       if (entry.static.category === 'nonartifact')
         return (
           definition !== undefined &&

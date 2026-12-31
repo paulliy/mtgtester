@@ -1,0 +1,90 @@
+{
+  "schemaVersion": 1,
+  "card": "Last Night Together",
+  "supportCards": [
+    {
+      "name": "Scenario Bear",
+      "typeLine": "Creature — Bear",
+      "manaCost": "{1}",
+      "power": "2",
+      "toughness": "2"
+    },
+    {
+      "name": "Scenario Ogre",
+      "typeLine": "Creature — Ogre",
+      "manaCost": "{3}",
+      "power": "4",
+      "toughness": "4"
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "last-night-together-only-those-two",
+      "title": "Last Night Together: an extra combat for two",
+      "clauses": [1],
+      "instructions": ["Choose Scenario Bear and Scenario Ogre, and attack P2 with both."],
+      "expectedOutcome": "P2 loses 10 life.",
+      "continue": {
+        "throughCombat": true
+      },
+      "seats": {
+        "P1": {
+          "battlefield": [
+            "Mountain",
+            "Mountain",
+            "Mountain",
+            "Mountain",
+            "Forest",
+            "Scenario Bear",
+            "Scenario Ogre"
+          ],
+          "hand": ["Last Night Together"]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/^Cast Last Night Together/"
+        },
+        {
+          "player": "P1",
+          "choose": "/^Target.*Scenario Bear/"
+        },
+        {
+          "player": "P1",
+          "choose": "Declare attackers",
+          "targets": ["P2", "P2"]
+        },
+        {
+          "player": "P1",
+          "choose": "Declare attackers",
+          "targets": ["__no_attack__", "__no_attack__"]
+        }
+      ],
+      "expect": [
+        {
+          "life": {
+            "player": "P2",
+            "equals": 30
+          }
+        },
+        {
+          "stats": {
+            "card": "Scenario Bear",
+            "power": 4,
+            "toughness": 4,
+            "player": "P1"
+          }
+        },
+        {
+          "stats": {
+            "card": "Scenario Ogre",
+            "power": 6,
+            "toughness": 6,
+            "player": "P1"
+          }
+        }
+      ]
+    }
+  ]
+}

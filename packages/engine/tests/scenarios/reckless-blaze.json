@@ -1,0 +1,68 @@
+{
+  "schemaVersion": 1,
+  "card": "Reckless Blaze",
+  "supportCards": [
+    {
+      "name": "Scenario Bear",
+      "typeLine": "Creature — Bear",
+      "manaCost": "{1}",
+      "power": "2",
+      "toughness": "2"
+    },
+    {
+      "name": "Scenario Salve",
+      "typeLine": "Sorcery",
+      "manaCost": "{1}",
+      "oracleText": "You gain 3 life."
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "reckless-blaze-red-mana",
+      "title": "Reckless Blaze: mana from a creature that dies",
+      "clauses": [1],
+      "instructions": [
+        "Deal 5 damage to each creature, including your Scenario Bear, then cast Scenario Salve."
+      ],
+      "expectedOutcome": "The red mana pays for Scenario Salve and P1 gains 3 life.",
+      "seats": {
+        "P1": {
+          "hand": ["Reckless Blaze", "Scenario Salve"],
+          "battlefield": [
+            "Mountain",
+            "Mountain",
+            "Mountain",
+            "Mountain",
+            "Mountain",
+            "Scenario Bear"
+          ]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/^Cast Reckless Blaze/"
+        },
+        {
+          "player": "P1",
+          "choose": "/^Cast Scenario Salve/"
+        }
+      ],
+      "expect": [
+        {
+          "zone": {
+            "player": "P1",
+            "zone": "graveyard",
+            "has": ["Scenario Bear"]
+          }
+        },
+        {
+          "life": {
+            "player": "P1",
+            "equals": 43
+          }
+        }
+      ]
+    }
+  ]
+}

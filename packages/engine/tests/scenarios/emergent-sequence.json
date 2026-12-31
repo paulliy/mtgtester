@@ -1,0 +1,52 @@
+{
+  "schemaVersion": 1,
+  "card": "Emergent Sequence",
+  "supportCards": [],
+  "scenarios": [
+    {
+      "id": "emergent-sequence-two-lands",
+      "title": "Emergent Sequence: two lands this turn",
+      "clauses": [1],
+      "instructions": ["Play Island, then cast Emergent Sequence and find Swamp."],
+      "expectedOutcome": "Swamp is a 2/2 Fractal for the two lands that entered.",
+      "seats": {
+        "P1": {
+          "hand": ["Emergent Sequence", "Island"],
+          "libraryTop": ["Swamp"],
+          "battlefield": ["Mountain", "Forest"]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "Play Island"
+        },
+        {
+          "player": "P1",
+          "choose": "/^Cast Emergent Sequence/"
+        },
+        {
+          "player": "P1",
+          "choose": "/Swamp/"
+        }
+      ],
+      "expect": [
+        {
+          "stats": {
+            "card": "Swamp",
+            "power": 2,
+            "toughness": 2,
+            "player": "P1"
+          }
+        },
+        {
+          "tapped": {
+            "card": "Swamp",
+            "player": "P1",
+            "equals": true
+          }
+        }
+      ]
+    }
+  ]
+}

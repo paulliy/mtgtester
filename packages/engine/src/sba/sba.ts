@@ -133,6 +133,7 @@ function outlastDepartedPlayer(s: GameContext['state'], departedId: PlayerId): v
   remap(s.noncreatureSpellBans);
   remap(s.attackedOnlyBy);
   remap(s.doubledDamageTo);
+  remap(s.spellTypeBans);
   remap(
     s.effects.filter(
       (entry): entry is typeof entry & { expires: EffectExpiry } => entry.expires !== undefined,

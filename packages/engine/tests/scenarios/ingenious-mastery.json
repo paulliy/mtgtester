@@ -1,0 +1,59 @@
+{
+  "schemaVersion": 1,
+  "card": "Ingenious Mastery",
+  "supportCards": [],
+  "scenarios": [
+    {
+      "id": "ingenious-mastery-the-cheap-way",
+      "title": "Ingenious Mastery: the cheaper cost",
+      "clauses": [1, 2],
+      "instructions": ["Pay {2}{U} and choose P2."],
+      "expectedOutcome": "P1 draws three cards and P2 creates two Treasures.",
+      "seats": {
+        "P1": {
+          "libraryTop": ["Island", "Swamp", "Plains"],
+          "hand": ["Ingenious Mastery"],
+          "battlefield": ["Mountain", "Mountain", "Island"]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/^Cast Ingenious Mastery.*alternate cost/"
+        },
+        {
+          "player": "P1",
+          "choose": "/P2/"
+        },
+        {
+          "player": "P2",
+          "choose": "/^Keep/"
+        },
+        {
+          "player": "P2",
+          "choose": "/^Keep/"
+        },
+        {
+          "player": "P2",
+          "choose": "Keep the current top order"
+        }
+      ],
+      "expect": [
+        {
+          "zone": {
+            "player": "P1",
+            "zone": "hand",
+            "has": ["Island", "Swamp", "Plains"]
+          }
+        },
+        {
+          "zone": {
+            "player": "P2",
+            "zone": "battlefield",
+            "has": ["Treasure", "Treasure"]
+          }
+        }
+      ]
+    }
+  ]
+}

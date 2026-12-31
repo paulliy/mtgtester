@@ -479,18 +479,27 @@ function finishLibrary(draft: Draft): void {
     });
 }
 
-/** Effects on every permanent chosen for a counted slot, and the same effect on a single target. */
-const SINGLE_TARGET_OP: Partial<Record<Effect['op'], Effect['op']>> = {
+/** What an effect on "any number of" or "up to N" targets does to the one target a draft picks. */
+const ONE_TARGET: Partial<Record<Effect['op'], string>> = {
   destroyEachChosen: 'destroy',
   exileEachChosen: 'exile',
   tapEachChosen: 'tapTarget',
   untapEachChosen: 'untapTarget',
   returnToHandEachChosen: 'returnToHand',
+  reanimateEachChosen: 'graveyardToBattlefield',
   putCountersEachChosen: 'putCounters',
   pumpEachChosenUntilEot: 'pumpUntilEot',
   grantKeywordEachChosenUntilEot: 'grantKeywordUntilEot',
 };
-const COPIED_FIELDS = new Set(['counter', 'count', 'power', 'toughness', 'keyword']);
+const COPIED_FIELDS = new Set(['op', 'counter', 'count', 'power', 'toughness', 'keyword']);
+
+function asOneTarget(effect: Effect): Effect {
+  const op = ONE_TARGET[effect.op];
+  // A rider ("those permanents are 4/4 creatures") is not drafted.
+  const { targetSlot, ...rest } = effect as Effect & { targetSlot: number };
+  if (op === undefined || Object.keys(rest).some((key) => !COPIED_FIELDS.has(key))) return effect;
+  return { ...rest, op, target: targetSlot } as Effect;
+}
 
 /**
  * Adds one effect to the draft: what to arrange and what to expect. Returns null when the
@@ -498,14 +507,23 @@ const COPIED_FIELDS = new Set(['counter', 'count', 'power', 'toughness', 'keywor
  */
 function addEffect(
   draft: Draft,
-  effect: Effect,
+  given: Effect,
   ability: Ability,
   sourceName: string,
 ): string | null {
+  const effect = asOneTarget(given);
   const targetSlot = (ref: unknown): { slot: number; spec: TargetSpec } | null =>
     typeof ref === 'number' && ability.targets[ref] !== undefined
       ? { slot: ref, spec: ability.targets[ref]! }
       : null;
+  // "Up to one target Zombie you control": the drafted creature has no such type to choose it by.
+  if (
+    effect !== given &&
+    ['putCounters', 'grantKeywordUntilEot', 'pumpUntilEot'].includes(effect.op) &&
+    (targetSlot((effect as { target?: unknown }).target)?.spec as { filter?: Selector } | undefined)
+      ?.filter !== undefined
+  )
+    return `the ${given.op} effect on a restricted target`;
   const amountOf = (value: Value | number | undefined): number | null => {
     // "For each creature destroyed this way": the arranged permanents an earlier `destroyEach`
     // destroyed, all P2's and nontoken; a count of none would show nothing, so it is refused.
@@ -543,15 +561,6 @@ function addEffect(
     return n === null || n < 0 ? null : n;
   };
   const e = effect as Effect & Record<string, unknown>;
-  // "Destroy up to one target …": one permanent is chosen, and gets what a single target would.
-  const single = SINGLE_TARGET_OP[effect.op];
-  if (single !== undefined) {
-    const { op: _op, targetSlot: slot, ...rest } = e;
-    if (Object.keys(rest).some((key) => !COPIED_FIELDS.has(key)))
-      return `the ${effect.op} effect with a rider`;
-    const one = { op: single, target: slot, ...rest } as unknown as Effect;
-    return addEffect(draft, one, ability, sourceName);
-  }
   switch (effect.op) {
     case 'draw':
     case 'mill': {
@@ -2505,8 +2514,15 @@ function knownBranch(condition: Condition): boolean | null {
       const { selector } = condition;
       if (selector.kind === 'combatRole') return false;
       if (selector.kind === 'type') return selector.value === 'Creature';
+      if (selector.kind === 'subtype') return false;
       return selector.kind === 'controller' ? selector.who !== 'you' : null;
     }
+    case 'not': {
+      const holds = knownBranch(condition.of);
+      return holds === null ? null : !holds;
+    }
+    case 'targetSpellControllerPoisoned':
+      return false;
     case 'allOf': {
       const parts = condition.of.map(knownBranch);
       return parts.includes(false) ? false : parts.includes(null) ? null : true;
@@ -2541,7 +2557,11 @@ function knownBranch(condition: Condition): boolean | null {
       return ['anyOf', 'subtype', 'type'].includes(condition.selector.kind) ? false : null;
     case 'countPermanents':
       if (condition.scope !== 'you' || condition.cmp !== '>=') return null;
-      return condition.n >= 3 || (condition.n >= 1 && condition.selector.kind === 'subtype')
+      return condition.n >= 3 ||
+        (condition.n >= 1 &&
+          (condition.selector.kind === 'subtype' ||
+            (condition.selector.kind === 'type' &&
+              ['Artifact', 'Enchantment'].includes(condition.selector.value))))
         ? false
         : null;
     case 'compareValues': {

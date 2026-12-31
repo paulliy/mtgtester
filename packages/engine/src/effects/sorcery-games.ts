@@ -11,7 +11,7 @@ import { freeCardIsCastable, resolveFreeCard } from '../casting/free';
 import type { GameGen } from '../decisions';
 import { emit } from '../log/log';
 import { canPay, parseManaCost, withX } from '../mana/cost';
-import { plainOption } from '../present';
+import { counted, plainOption } from '../present';
 import { moveObject, moveObjects, movePermanentsToGraveyard, playerById } from '../state/objects';
 import {
   allowanceFor,
@@ -112,7 +112,7 @@ const inExile = (ctx: GameContext, moved: readonly ({ id: string } | null)[]): E
 const picked = (player: PlayerId, card: EngineCardObject) => ({ card, controllerId: player });
 
 /** One card of a library, or none: a search for a stated kind of card may always fail. */
-function* findCard(
+export function* findCard(
   ctx: GameContext,
   source: EffectSource,
   player: EnginePlayerState,
@@ -324,7 +324,7 @@ function* wildOrFree(
   if (free === 0) return;
   const cards = yield* chooseAny(ctx, {
     player: player.id,
-    prompt: `${source.name}: put up to ${free} permanent cards from your hand onto the battlefield`,
+    prompt: `${source.name}: put up to ${counted(free, 'permanent card')} from your hand onto the battlefield`,
     cards: player.hand.filter((card) => cardMatches(ctx, source, card, PERMANENT_CARD)),
     type: 'pickCard',
     verb: 'Put onto the battlefield',
@@ -862,7 +862,7 @@ function* chooseDifferentNames(
 ): GameGen<EngineCardObject[]> {
   return yield* chooseAny(ctx, {
     player: player.id,
-    prompt: `${source.name}: find up to ${most} cards with different names`,
+    prompt: `${source.name}: find up to ${counted(most, 'card')} with different names`,
     cards,
     type: 'findCard',
     verb: 'Find',
@@ -1094,7 +1094,7 @@ export function* resolveSorceryGame(
       const count = tools.amount(effect.count);
       const lands = yield* chooseAny(ctx, {
         player: player.id,
-        prompt: `${source.name}: put up to ${count} land cards onto the battlefield tapped`,
+        prompt: `${source.name}: put up to ${counted(count, 'land card')} onto the battlefield tapped`,
         cards: [...player.hand, ...player.graveyard].filter((card) =>
           cardMatches(ctx, source, card, LAND),
         ),

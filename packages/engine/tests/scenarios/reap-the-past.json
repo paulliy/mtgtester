@@ -1,0 +1,58 @@
+{
+  "schemaVersion": 1,
+  "card": "Reap the Past",
+  "supportCards": [
+    {
+      "name": "Scenario Bear",
+      "typeLine": "Creature — Bear",
+      "manaCost": "{1}",
+      "power": "2",
+      "toughness": "2"
+    },
+    {
+      "name": "Scenario Ogre",
+      "typeLine": "Creature — Ogre",
+      "manaCost": "{3}",
+      "power": "4",
+      "toughness": "4"
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "reap-the-past-two-of-two",
+      "title": "Reap the Past: two cards back",
+      "clauses": [1],
+      "instructions": ["Cast Reap the Past with X = 2 and two cards in your graveyard."],
+      "expectedOutcome": "Both cards go to P1's hand and Reap the Past is exiled.",
+      "seats": {
+        "P1": {
+          "graveyard": ["Scenario Bear", "Scenario Ogre"],
+          "hand": ["Reap the Past"],
+          "battlefield": ["Mountain", "Mountain", "Mountain", "Forest"]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/^Cast Reap the Past.*X=2/"
+        }
+      ],
+      "expect": [
+        {
+          "zone": {
+            "player": "P1",
+            "zone": "hand",
+            "has": ["Scenario Bear", "Scenario Ogre"]
+          }
+        },
+        {
+          "zone": {
+            "player": "P1",
+            "zone": "exile",
+            "has": ["Reap the Past"]
+          }
+        }
+      ]
+    }
+  ]
+}

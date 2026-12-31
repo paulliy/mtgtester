@@ -51,6 +51,8 @@ import {
 import { resolveTriggerDeed } from './trigger-deeds';
 import { resolveTriggerGambit } from './trigger-gambits';
 import { resolveSorceryAct, type ActTools } from './sorcery-acts';
+import { resolveSorceryBoard } from './sorcery-boards';
+import { resolveSorceryCast } from './sorcery-casts';
 import { resolveSorceryGame } from './sorcery-games';
 import { colorsOf, resolveTriggerFeat } from './trigger-feats';
 import { PROTECTED_CARD_TYPES, type ProtectionQuality } from '../cards/continuous-types';
@@ -2461,6 +2463,7 @@ function* paySpellAdditionalCostsNow(
 ): GameGen<CostPaymentFacts> {
   let returnedAttacker: AttackedDefender | undefined;
   let sacrificed: SacrificedFacts | undefined;
+  let costObject: CostObject | undefined;
   let sacrificedCardId: string | undefined;
   function* pickCost<T extends EngineCardObject | EnginePermanent>(
     spec: ChooseCardSpec<T>,
@@ -2573,10 +2576,11 @@ function* paySpellAdditionalCostsNow(
         break;
       }
 
-      case 'discardCard':
+      case 'discardCard': {
         // A filtered discard (retrace's land card) must follow the joint payment's assignment.
         if (cost.selector !== undefined && preparedChoices === undefined)
           throw new Error('engine bug: a filtered discard cost was paid without assignments');
+        const held = [...player.hand];
         yield* discardCards(
           ctx,
           player,
@@ -2587,7 +2591,12 @@ function* paySpellAdditionalCostsNow(
             : (card, ordinal) => assigned(card.id, costIndex, ordinal),
           'cost',
         );
+        // "If the discarded card wasn't a land card" (Grab the Prize): the one it took.
+        const [gone, ...more] = held.filter((card) => !player.hand.includes(card));
+        if (gone !== undefined && more.length === 0)
+          costObject ??= cardCostObject(gone, cardZoneCandidate(ctx, gone, player.id));
         break;
+      }
       case 'exileOtherCardsFromGraveyard': {
         for (let i = 0; i < cost.count; i++) {
           const options = player.graveyard.filter(
@@ -2757,6 +2766,7 @@ function* paySpellAdditionalCostsNow(
   return {
     ...sacrificedFacts(sacrificed),
     ...(sacrificedCardId === undefined ? {} : { sacrificedCardId }),
+    ...(costObject === undefined ? {} : { costObject }),
     ...(returnedAttacker === undefined ? {} : { returnedAttacker }),
   };
 }
@@ -8287,7 +8297,10 @@ function* executeAbilityEffects(
           selectMatches(offBattlefieldCandidate(ctx, card, owner.id), effect.filter, from),
         );
         ctx.rng.shuffle(matching);
-        const chosen = matching.slice(0, effect.count);
+        const chosen = matching.slice(
+          0,
+          typeof effect.count === 'number' ? effect.count : amountOf(effect.count),
+        );
         if (chosen.length === 0) {
           noop(ctx, 'returnRandomFromGraveyard', 'nothingQualifies');
           break;
@@ -10280,6 +10293,54 @@ function* executeAbilityEffects(
           attach: (equipment, host) => attachPermanent(ctx, equipment, host),
           canAttach: (equipment, host) => canAttach(ctx, equipment, host),
         });
+        break;
+      case 'exileTopsForPlay':
+      case 'exileGraveyardsToCast':
+      case 'buryExiled':
+      case 'castOrBurnChoice':
+      case 'castFromUnchosenPile':
+      case 'playFromOnePile':
+      case 'exileTopPerTarget':
+      case 'plotOneOfTop':
+      case 'copyExiledOnDamage':
+      case 'castCopyOfExiled':
+        yield* resolveSorceryCast(ctx, source, controller, effect, sorceryTools());
+        break;
+      case 'returnThenAttach':
+      case 'payEnergyToReturn':
+      case 'damageYouByManaValues':
+      case 'returnWithSharedCounters':
+      case 'landAndKindFromTop':
+      case 'putCreatureWithBonus':
+      case 'searchThenIfCheaper':
+      case 'searchBasicToAnimate':
+      case 'splitFoundBasics':
+      case 'chosenOpponentDoes':
+      case 'destroyThenReveal':
+      case 'limitSpellsThisTurn':
+      case 'payEnergyToSpare':
+      case 'payEnergyToDestroy':
+      case 'tapThenStunForEnergy':
+      case 'sacrificeLandsForCards':
+      case 'combatAfterSecondMain':
+      case 'combatForChosen':
+      case 'borrowAllCreatures':
+      case 'burnPlayerAndCreatures':
+      case 'damageThenOnDeath':
+      case 'burnAndUnmake':
+      case 'winOrReturnSeventh':
+      case 'lendEquipment':
+      case 'detachEquipment':
+      case 'redistributeLife':
+      case 'banSpellTypes':
+      case 'exileAllButConvokedKinds':
+      case 'basePtPerSpellCard':
+      case 'animateWithCounters':
+      case 'destroyThenBorrowCopies':
+      case 'manifestDreadTimes':
+      case 'humbledOrCopied':
+      case 'timeOrMoney':
+        yield* resolveSorceryBoard(ctx, source, controller, effect, sorceryTools());
         break;
       case 'alternatePicks':
       case 'bidLife':
@@ -21212,6 +21273,7 @@ export function endUntilEotEffects(ctx: GameContext): void {
     }
     if (card.playableUntilEotBy !== undefined) delete card.playableUntilEotBy;
     delete card.castOnlyUntilEot;
+    delete card.playableFree;
     delete card.spendAsAnyColorUntilEot;
     delete card.spendAsAnyTypeWhileExiled;
   }

@@ -5,6 +5,7 @@ import type { TargetContext } from './context';
 import {
   haveDifferentControllers,
   haveEqualToughness,
+  shareAPermanentType,
   shareACreatureType,
   targetIsLegal,
   targetManaValue,
@@ -66,6 +67,11 @@ export function captureResolutionTargets(
       const legal = chosen.filter((id) => results.get(id) === true);
       if (legal.length > 1 && !shareACreatureType(ctx, legal))
         for (const id of chosen) results.set(id, false);
+    }
+    // Exchanging control of two that no longer share a type (Role Reversal) does nothing.
+    if (spec.sharePermanentType === true) {
+      const legal = chosen.filter((id) => results.get(id) === true);
+      if (!shareAPermanentType(ctx, legal)) for (const id of chosen) results.set(id, false);
     }
     // "Any number of target creatures with equal toughness" (V.A.T.S.): likewise.
     if (spec.equalToughness === true) {

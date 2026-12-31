@@ -65,6 +65,7 @@ import {
   libraryTopCastCosts,
   libraryTopCastGets,
   castingSpellsBlockedFor,
+  mayPlayExiled,
   convokeSourcesFor,
   manaSourcesFor,
   spellHasConvoke,
@@ -763,7 +764,7 @@ function* proposeCast(
     // A broad "you may play that card this turn" permission allows a spell face or bestow.
     const temporaryExileSpellFace =
       payload.fromExile === true &&
-      obj.playableUntilEotBy === player.id &&
+      mayPlayExiled(ctx, obj, player.id) &&
       (selectedAlternative.kind === 'adventure' ||
         selectedAlternative.kind === 'omen' ||
         selectedAlternative.kind === 'mdfc' ||
@@ -993,14 +994,14 @@ function* proposeCast(
   const exilerCounter =
     resolutionPermission === undefined &&
     payload.fromExile === true &&
-    obj.playableUntilEotBy !== player.id
+    !mayPlayExiled(ctx, obj, player.id)
       ? castWithExiler(ctx, obj, player.id)
       : undefined;
   if (
     resolutionPermission === undefined &&
     payload.fromExile === true &&
     !(obj.onAdventure === true && obj.ownerId === player.id) &&
-    obj.playableUntilEotBy !== player.id &&
+    !mayPlayExiled(ctx, obj, player.id) &&
     preparedCopyHolder(ctx, obj)?.controllerId !== player.id &&
     !plotCast &&
     !airbendCast &&
@@ -1240,7 +1241,9 @@ function* proposeCast(
   }
   // Every alternative cost still announces modes, pays additional costs, and includes the
   // commander tax (CR 118.9d, 601.2b/f). Only the printed mana-cost component is replaced.
-  if (resolutionPermission !== undefined || plotCast) cost = emptyCost();
+  const exiledFree =
+    payload.fromExile === true && obj.playableFree === true && mayPlayExiled(ctx, obj, player.id);
+  if (resolutionPermission !== undefined || plotCast || exiledFree) cost = emptyCost();
   if (airbendCast) cost = obj.airbentFree === true ? emptyCost() : AIRBEND_COST;
   // "Toughness X or less" (Finale of Eternity) is measured against the X announced here.
   abilityDef = bindSpellX(abilityDef, payload.x ?? 0);
@@ -1333,7 +1336,7 @@ function* proposeCast(
   }
   if (
     payload.fromExile === true &&
-    obj.playableUntilEotBy === player.id &&
+    mayPlayExiled(ctx, obj, player.id) &&
     obj.spendAsAnyColorUntilEot === true
   )
     cost = { ...cost, spendAsAnyColor: true };
@@ -1341,7 +1344,7 @@ function* proposeCast(
   // applied last, after every addition and reduction, as `computePriorityOptions` priced it.
   const asSpent = (total: ParsedManaCost): ParsedManaCost =>
     payload.fromExile === true &&
-    obj.playableUntilEotBy === player.id &&
+    mayPlayExiled(ctx, obj, player.id) &&
     obj.spendAsAnyTypeWhileExiled === true
       ? anyTypeCost(total)
       : spellCostAsSpent(ctx, player.id, { def: printedSpellDef, cardId: obj.cardId }, total);

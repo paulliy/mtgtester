@@ -34,6 +34,8 @@ const targetFields = {
   totalPowerAtMost: 'unsupported',
   differentNames: 'unsupported',
   equalToughness: 'unsupported',
+  differentManaValues: 'unsupported',
+  sharePermanentType: 'unsupported',
   shareCreatureType: 'unsupported',
   differentControllers: 'unsupported',
   graveyardOwnerSlot: 'unsupported',
@@ -170,7 +172,7 @@ export function deriveOverloadAbility(ability: Ability | null): Ability | null {
   }
   if (ability.effects.length !== 1) return null;
   const effect = ability.effects[0]!;
-  if (!withinFields(target, targetFields)) return null;
+  if (!withinFields(target, targetFields) && effect.op !== 'animateWithCounters') return null;
   if (
     effect.op === 'exileCreatureAndControllerSearchBasicLand' &&
     withinFields(effect, exileSearchFields) &&
@@ -219,6 +221,25 @@ export function deriveOverloadAbility(ability: Ability | null): Ability | null {
       ],
     };
   }
+  // "Target noncreature artifact you control becomes a 0/0 artifact creature" (Rise and Shine).
+  if (
+    effect.op === 'animateWithCounters' &&
+    effect.target === 0 &&
+    target.kind === 'artifact' &&
+    target.controller === 'you' &&
+    target.filter !== undefined
+  )
+    return {
+      ...ability,
+      targets: [],
+      effects: [
+        {
+          op: 'animateWithCounters',
+          selector: allOf(ofType('Artifact'), target.filter, YOURS),
+          counterCount: effect.counterCount,
+        },
+      ],
+    };
   // "Until end of turn, target creature you control becomes a green Wurm with base power and
   // toughness 6/4" overloaded changes each of them (Scale Up).
   if (

@@ -92,6 +92,8 @@ export function expireDepartedPlayerEffects(ctx: GameContext): void {
     s.doubledDamageTo = s.doubledDamageTo.filter((entry) => !ends(entry.expires));
   if (s.noncreatureSpellBans !== undefined)
     s.noncreatureSpellBans = s.noncreatureSpellBans.filter((entry) => !ends(entry.expires));
+  if (s.spellTypeBans !== undefined)
+    s.spellTypeBans = s.spellTypeBans.filter((entry) => !ends(entry.expires));
   s.effects = s.effects.filter((entry) => entry.expires === undefined || !ends(entry.expires));
   for (const perm of [...s.battlefield, ...(s.phasedOut ?? []).map((record) => record.permanent)]) {
     if (perm.goadedBy === undefined) continue;
@@ -752,6 +754,13 @@ export function* cleanupStep(ctx: GameContext): GameGen<void> {
           entry.expires.playerId !== ap.id ||
           entry.expires.setTurn >= ctx.state.turnNumber,
       );
+    if (ctx.state.spellTypeBans !== undefined)
+      ctx.state.spellTypeBans = ctx.state.spellTypeBans.filter(
+        (entry) =>
+          entry.expires.kind !== 'endOfNextTurn' ||
+          entry.expires.playerId !== ap.id ||
+          entry.expires.setTurn >= ctx.state.turnNumber,
+      );
     ctx.state.damageShields = [];
     // "This turn": whoever chose the attackers and blockers stops choosing.
     delete ctx.state.combatChoices;
@@ -818,8 +827,9 @@ function* runOneCombat(ctx: GameContext, id: string, extra?: ExtraCombat): GameG
   ctx.state.currentCombatId = id;
   ctx.state.combatPhasesThisTurn = (ctx.state.combatPhasesThisTurn ?? 0) + 1;
   queueStepTriggers(ctx, 'beginningOfCombat');
-  if (extra?.untapAllAtBeginning === true) {
+  if (extra?.untapAllAtBeginning === true || extra?.untapAttackersAtBeginning === true) {
     // "At the beginning of that combat, untap all creatures you control" is a triggered ability.
+    const attackers = extra.untapAttackersAtBeginning === true;
     ctx.state.pendingTriggers.push({
       controllerId: extra.controllerId,
       sourceCardId: extra.sourceCardId,
@@ -829,8 +839,15 @@ function* runOneCombat(ctx: GameContext, id: string, extra?: ExtraCombat): GameG
         kind: 'triggered',
         trigger: { when: 'beginningOfCombat', player: 'you' },
         targets: [],
-        effects: [{ op: 'untapEach', selector: allOf(ofType('Creature'), YOURS) }],
-        description: 'At the beginning of that combat, untap all creatures you control',
+        effects: [
+          {
+            op: 'untapEach',
+            selector: allOf(ofType('Creature'), attackers ? { kind: 'attackedThisTurn' } : YOURS),
+          },
+        ],
+        description: attackers
+          ? 'At the beginning of that combat, untap all creatures that attacked this turn'
+          : 'At the beginning of that combat, untap all creatures you control',
       },
       scope: { eventPlayerId: extra.controllerId },
     });

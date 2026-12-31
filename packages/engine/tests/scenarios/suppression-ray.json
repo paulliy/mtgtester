@@ -1,0 +1,77 @@
+{
+  "schemaVersion": 1,
+  "card": "Suppression Ray // Orderly Plaza",
+  "supportCards": [
+    {
+      "name": "Scenario Bear",
+      "typeLine": "Creature — Bear",
+      "manaCost": "{1}",
+      "power": "2",
+      "toughness": "2"
+    },
+    {
+      "name": "Scenario Ogre",
+      "typeLine": "Creature — Ogre",
+      "manaCost": "{3}",
+      "power": "4",
+      "toughness": "4"
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "suppression-ray-stuns-one",
+      "title": "Suppression Ray // Orderly Plaza: a stun counter for 1 energy",
+      "clauses": [1],
+      "instructions": ["Tap P2's creatures and pay 1 energy to stun Scenario Ogre."],
+      "expectedOutcome": "Both are tapped and Scenario Ogre has a stun counter.",
+      "seats": {
+        "P1": {
+          "energy": 2,
+          "hand": ["Suppression Ray // Orderly Plaza"],
+          "battlefield": ["Mountain", "Mountain", "Mountain", "Plains", "Plains"]
+        },
+        "P2": {
+          "battlefield": ["Scenario Bear", "Scenario Ogre"]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/^Cast Suppression Ray/",
+          "targets": ["P2"]
+        },
+        {
+          "player": "P1",
+          "choose": "/^Pay 1 energy/"
+        },
+        {
+          "player": "P1",
+          "choose": "/Scenario Ogre/"
+        }
+      ],
+      "expect": [
+        {
+          "tapped": {
+            "card": "Scenario Bear",
+            "player": "P2",
+            "equals": true
+          }
+        },
+        {
+          "counters": {
+            "card": "Scenario Ogre",
+            "counter": "stun",
+            "equals": 1,
+            "player": "P2"
+          }
+        },
+        {
+          "energy": {
+            "player": "P1",
+            "equals": 1
+          }
+        }
+      ]
+    }
+  ]
+}

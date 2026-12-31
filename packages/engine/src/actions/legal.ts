@@ -104,6 +104,7 @@ import {
   allowanceFor,
   canPlayFromZone,
   canPayNonManaCosts,
+  mayPlayExiled,
   playFromZonePermission,
   zoneBudgetLabel,
   castFromLibraryTopCandidates,
@@ -1195,12 +1196,10 @@ function priorityOptions(ctx: GameContext, player: EnginePlayerState): EngineAct
           paymentCtx,
           player.id,
           { def: paymentDefinition, cardId: obj.cardId },
-          fromExile &&
-            obj.playableUntilEotBy === player.id &&
-            obj.spendAsAnyTypeWhileExiled === true
+          fromExile && mayPlayExiled(ctx, obj, player.id) && obj.spendAsAnyTypeWhileExiled === true
             ? anyTypeCost(mana)
             : fromExile &&
-                obj.playableUntilEotBy === player.id &&
+                mayPlayExiled(ctx, obj, player.id) &&
                 obj.spendAsAnyColorUntilEot === true
               ? { ...mana, spendAsAnyColor: true }
               : mana,
@@ -1463,13 +1462,17 @@ function priorityOptions(ctx: GameContext, player: EnginePlayerState): EngineAct
         : null;
     // Plot and airbend are themselves the way the card is cast (CR 118.9a): each replaces the
     // mana cost of whichever face is chosen, and no other alternative cost applies.
-    const exilePermissionCost = plotCast
-      ? emptyCost()
-      : airbendCast
-        ? obj.airbentFree === true
-          ? emptyCost()
-          : AIRBEND_COST
-        : null;
+    // "You may play that card without paying its mana cost" (Mind's Desire) is another.
+    const exiledFree =
+      fromExile && !airbendCast && obj.playableFree === true && mayPlayExiled(ctx, obj, player.id);
+    const exilePermissionCost =
+      plotCast || exiledFree
+        ? emptyCost()
+        : airbendCast
+          ? obj.airbentFree === true
+            ? emptyCost()
+            : AIRBEND_COST
+          : null;
     const ownGraveyardCast = fromGraveyard && castsItselfFromGraveyard(ctx, obj, def);
     const spellAdditionalCosts = [
       ...(def.spellAdditionalCosts ?? []),
@@ -2347,7 +2350,7 @@ function priorityOptions(ctx: GameContext, player: EnginePlayerState): EngineAct
     // play permission also permits choosing a spell face or paying bestow (CR 118.9); other
     // alternate costs are not offered from exile.
     if (
-      (!fromExile || obj.playableUntilEotBy === player.id || exilePermissionCost !== null) &&
+      (!fromExile || mayPlayExiled(ctx, obj, player.id) || exilePermissionCost !== null) &&
       !fromLibraryTop
     ) {
       for (const [index, alt] of (def.alternativeCasts ?? []).entries()) {
@@ -2550,7 +2553,7 @@ function priorityOptions(ctx: GameContext, player: EnginePlayerState): EngineAct
     // One pass per card even when both permissions apply, or every option is offered twice.
     if (
       (obj.ownerId === player.id && obj.onAdventure === true) ||
-      obj.playableUntilEotBy === player.id ||
+      mayPlayExiled(ctx, obj, player.id) ||
       mayCastWarped(ctx, obj, player.id) ||
       castWithExiler(ctx, obj, player.id) !== undefined ||
       // A prepared permanent's prepare-spell copy (CR 722.3c).

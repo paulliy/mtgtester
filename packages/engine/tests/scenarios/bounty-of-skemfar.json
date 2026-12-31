@@ -1,0 +1,73 @@
+{
+  "schemaVersion": 1,
+  "card": "Bounty of Skemfar",
+  "supportCards": [
+    {
+      "name": "Scenario Elf",
+      "typeLine": "Creature — Elf",
+      "manaCost": "{1}",
+      "power": "1",
+      "toughness": "1"
+    },
+    {
+      "name": "Scenario Ogre",
+      "typeLine": "Creature — Ogre",
+      "manaCost": "{3}",
+      "power": "4",
+      "toughness": "4"
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "bounty-of-skemfar-a-land-and-an-elf",
+      "title": "Bounty of Skemfar: a land and an Elf",
+      "clauses": [1],
+      "instructions": ["Reveal six cards. Take Island and Scenario Elf."],
+      "expectedOutcome": "Island enters tapped and Scenario Elf goes to P1's hand.",
+      "seats": {
+        "P1": {
+          "libraryTop": [
+            "Island",
+            "Scenario Elf",
+            "Scenario Ogre",
+            "Scenario Ogre",
+            "Scenario Ogre",
+            "Scenario Ogre"
+          ],
+          "hand": ["Bounty of Skemfar"],
+          "battlefield": ["Mountain", "Mountain", "Forest"]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/^Cast Bounty of Skemfar/"
+        },
+        {
+          "player": "P1",
+          "choose": "/Island/"
+        },
+        {
+          "player": "P1",
+          "choose": "/Scenario Elf/"
+        }
+      ],
+      "expect": [
+        {
+          "tapped": {
+            "card": "Island",
+            "player": "P1",
+            "equals": true
+          }
+        },
+        {
+          "zone": {
+            "player": "P1",
+            "zone": "hand",
+            "has": ["Scenario Elf"]
+          }
+        }
+      ]
+    }
+  ]
+}

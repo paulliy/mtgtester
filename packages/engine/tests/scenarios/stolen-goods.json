@@ -1,0 +1,58 @@
+{
+  "schemaVersion": 1,
+  "card": "Stolen Goods",
+  "supportCards": [
+    {
+      "name": "Scenario Ogre",
+      "typeLine": "Creature — Ogre",
+      "manaCost": "{3}",
+      "power": "4",
+      "toughness": "4"
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "stolen-goods-first-nonland-card",
+      "title": "Stolen Goods: the first nonland card",
+      "clauses": [1],
+      "instructions": ["Target P2, who exiles Island and then Scenario Ogre. Cast it for free."],
+      "expectedOutcome": "Scenario Ogre enters under P1's control.",
+      "seats": {
+        "P1": {
+          "hand": ["Stolen Goods"],
+          "battlefield": ["Mountain", "Mountain", "Mountain", "Island"]
+        },
+        "P2": {
+          "libraryTop": ["Island", "Scenario Ogre"]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/^Cast Stolen Goods/",
+          "targets": ["P2"]
+        },
+        {
+          "player": "P1",
+          "choose": "/^Cast Scenario Ogre/"
+        }
+      ],
+      "expect": [
+        {
+          "zone": {
+            "player": "P1",
+            "zone": "battlefield",
+            "has": ["Scenario Ogre"]
+          }
+        },
+        {
+          "zone": {
+            "player": "P2",
+            "zone": "exile",
+            "has": ["Island"]
+          }
+        }
+      ]
+    }
+  ]
+}

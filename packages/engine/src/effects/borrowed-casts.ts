@@ -448,6 +448,13 @@ export function grantExiledPlay(
   if (terms.until === 'yourNextEndStep') card.playableUntilEndStepOf = player;
   if (terms.until === 'endOfYourNextTurn')
     card.playableThroughNextTurn = { playerId: player, grantedTurn: ctx.state.turnNumber };
+  if (terms.until === 'yourNextTurn')
+    card.playableThroughNextTurn = {
+      playerId: player,
+      grantedTurn: ctx.state.turnNumber,
+      onlyThen: true,
+    };
+  if (terms.free === true) card.playableFree = true;
   if (terms.spend === 'anyColor') card.spendAsAnyColorUntilEot = true;
   if (terms.spend === 'anyType') card.spendAsAnyTypeWhileExiled = true;
   // Read only while the card is on the stack, which it reaches as this object's spell.
@@ -461,6 +468,7 @@ export function endPlayUntilEndStep(ctx: GameContext, player: PlayerId): void {
     delete card.playableUntilEndStepOf;
     delete card.playableUntilEotBy;
     delete card.castOnlyUntilEot;
+    delete card.playableFree;
     delete card.spendAsAnyColorUntilEot;
     delete card.spendAsAnyTypeWhileExiled;
   }
