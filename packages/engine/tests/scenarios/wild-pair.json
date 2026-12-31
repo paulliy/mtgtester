@@ -1,0 +1,68 @@
+{
+  "schemaVersion": 1,
+  "card": "Wild Pair",
+  "supportCards": [
+    {
+      "name": "Scenario Bear",
+      "typeLine": "Creature — Bear",
+      "manaCost": "{1}",
+      "power": "2",
+      "toughness": "2"
+    },
+    {
+      "name": "Scenario Pair",
+      "typeLine": "Creature — Cat",
+      "manaCost": "{2}",
+      "power": "1",
+      "toughness": "3"
+    },
+    {
+      "name": "Scenario Ogre",
+      "typeLine": "Creature — Ogre",
+      "manaCost": "{3}",
+      "power": "4",
+      "toughness": "4"
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "wild-pair-an-even-match",
+      "title": "Wild Pair: a creature of equal size",
+      "clauses": [1],
+      "instructions": [
+        "Cast Scenario Bear, total power and toughness 4, and find Scenario Pair, also 4."
+      ],
+      "expectedOutcome": "Scenario Pair enters the battlefield.",
+      "seats": {
+        "P1": {
+          "hand": ["Scenario Bear"],
+          "battlefield": ["Wild Pair", "Mountain"],
+          "libraryTop": ["Scenario Ogre", "Scenario Pair"]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/^Cast Scenario Bear/"
+        },
+        {
+          "player": "P1",
+          "choose": "Search"
+        },
+        {
+          "player": "P1",
+          "choose": "/Scenario Pair/"
+        }
+      ],
+      "expect": [
+        {
+          "zone": {
+            "player": "P1",
+            "zone": "battlefield",
+            "has": ["Scenario Bear", "Scenario Pair"]
+          }
+        }
+      ]
+    }
+  ]
+}

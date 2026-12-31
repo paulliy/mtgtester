@@ -1,11 +1,6 @@
-import type { PlayerId } from '@mtg/shared';
+import type { ObjectId, PlayerId } from '@mtg/shared';
 import { emit } from '../log/log';
-import {
-  applyAttachedControl,
-  createPreparedCopy,
-  expireSourceControlEffects,
-  retainAttackDefender,
-} from './objects';
+import { expireSourceControlEffects, phaseIn, retainAttackDefender } from './objects';
 import { gatherRuleStatics } from './queries';
 import type { GameContext } from './types';
 
@@ -94,6 +89,8 @@ export function phaseOutPermanents(
   ctx: GameContext,
   directIds: readonly string[],
   playerId: PlayerId,
+  /** The permanent they stay phased out for (Oubliette), rather than until that untap step. */
+  untilLeaves?: ObjectId,
 ): void {
   const ids = new Set(directIds);
   let changed = true;
@@ -129,7 +126,15 @@ export function phaseOutPermanents(
     permanent.statuses = permanent.statuses.filter(
       (status) => status !== 'attacking' && status !== 'blocking',
     );
-    (ctx.state.phasedOut ??= []).push({ permanent, phaseInPlayerId: playerId });
+    (ctx.state.phasedOut ??= []).push({
+      permanent,
+      phaseInPlayerId: playerId,
+      ...(untilLeaves === undefined
+        ? {}
+        : {
+            untilSourceLeaves: { sourceId: untilLeaves, tap: directIds.includes(permanent.id) },
+          }),
+    });
   }
   // Publish the whole phased-out set first: a tracked source and the creature it controls may
   // phase out together. Their relative battlefield order cannot preserve an expired duration.
@@ -145,25 +150,9 @@ export function phaseOutPermanents(
 
 /** Directly phased objects and their indirect attachments phase in together at the due untap. */
 export function phaseInAtUntap(ctx: GameContext, playerId: PlayerId): void {
-  const due = (ctx.state.phasedOut ?? []).filter((record) => record.phaseInPlayerId === playerId);
-  ctx.state.phasedOut = (ctx.state.phasedOut ?? []).filter(
-    (record) => record.phaseInPlayerId !== playerId,
+  phaseIn(
+    ctx,
+    playerId,
+    (record) => record.phaseInPlayerId === playerId && record.untilSourceLeaves === undefined,
   );
-  // zone-mutation: phasing in is not a zone change (CR 702.26d): the permanents return as the same objects
-  ctx.state.battlefield.push(...due.map((record) => record.permanent));
-  // Its prepare-spell copy ceased while it was phased out; phasing in prepared makes a fresh one
-  // (CR 722.3c).
-  for (const { permanent } of due)
-    if (permanent.prepared === true) createPreparedCopy(ctx, permanent);
-  // A phased-in Aura's control effect applies at once (CR 502.1 before 502.3): the untap that
-  // follows reads the host under its new controller (Control Magic phased out alone).
-  if (due.length > 0) applyAttachedControl(ctx);
-  if (due.length > 0)
-    emit(ctx, 'phaseIn', {
-      player: playerId,
-      objects: due.map((record) => ({
-        id: record.permanent.id,
-        name: record.permanent.faceDown ? 'Face-down permanent' : record.permanent.name,
-      })),
-    });
 }

@@ -1,0 +1,51 @@
+{
+  "schemaVersion": 1,
+  "card": "Mindblade Render",
+  "supportCards": [],
+  "scenarios": [
+    {
+      "id": "mindblade-render-a-card-for-the-damage",
+      "title": "Mindblade Render: a card when a Warrior connects",
+      "clauses": [1],
+      "instructions": ["Attack P2 with Mindblade Render."],
+      "expectedOutcome": "Mindblade Render is a Warrior, so P1 draws Plains and loses 1 life.",
+      "continue": {
+        "throughCombat": true
+      },
+      "seats": {
+        "P1": {
+          "battlefield": ["Mindblade Render"],
+          "libraryTop": ["Plains"]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "Declare attackers",
+          "targets": ["P2"]
+        }
+      ],
+      "expect": [
+        {
+          "life": {
+            "player": "P2",
+            "equals": 39
+          }
+        },
+        {
+          "life": {
+            "player": "P1",
+            "equals": 39
+          }
+        },
+        {
+          "zone": {
+            "player": "P1",
+            "zone": "hand",
+            "has": ["Plains"]
+          }
+        }
+      ]
+    }
+  ]
+}

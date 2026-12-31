@@ -1,0 +1,64 @@
+{
+  "schemaVersion": 1,
+  "card": "Radagast the Brown",
+  "supportCards": [
+    {
+      "name": "Scenario Ogre",
+      "typeLine": "Creature — Ogre",
+      "manaCost": "{3}",
+      "power": "4",
+      "toughness": "4"
+    },
+    {
+      "name": "Scenario Bear",
+      "typeLine": "Creature — Bear",
+      "manaCost": "{1}",
+      "power": "2",
+      "toughness": "2"
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "radagast-the-brown-a-new-kind-of-friend",
+      "title": "Radagast the Brown: a creature of a new type",
+      "clauses": [1],
+      "instructions": [
+        "Cast Scenario Ogre, mana value 3, and take Scenario Bear from the top three cards."
+      ],
+      "expectedOutcome": "Scenario Bear shares no type with your creatures, so it goes to P1's hand.",
+      "seats": {
+        "P1": {
+          "hand": ["Scenario Ogre"],
+          "battlefield": ["Radagast the Brown", "Mountain", "Mountain", "Mountain"],
+          "libraryTop": ["Island", "Scenario Bear", "Swamp"]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/^Cast Scenario Ogre/"
+        },
+        {
+          "player": "P1",
+          "choose": "/Scenario Bear/"
+        }
+      ],
+      "expect": [
+        {
+          "zone": {
+            "player": "P1",
+            "zone": "hand",
+            "has": ["Scenario Bear"]
+          }
+        },
+        {
+          "zone": {
+            "player": "P1",
+            "zone": "battlefield",
+            "has": ["Scenario Ogre"]
+          }
+        }
+      ]
+    }
+  ]
+}

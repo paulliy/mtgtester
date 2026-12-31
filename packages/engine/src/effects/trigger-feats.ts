@@ -378,7 +378,9 @@ export function* resolveTriggerFeat(
         prompt: `${source.name}: you may sacrifice a creature. The top cards are ${looked.map((card) => card.name).join(', ')}.`,
         cards: ctx.state.battlefield.filter(
           (permanent) =>
-            permanent.controllerId === player.id && isCreaturePermanent(ctx, permanent),
+            permanent.controllerId === player.id &&
+            isCreaturePermanent(ctx, permanent) &&
+            canBeSacrificed(ctx, permanent),
         ),
         type: 'sacrifice',
         verb: 'Sacrifice',

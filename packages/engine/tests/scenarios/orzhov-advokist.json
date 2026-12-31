@@ -1,0 +1,49 @@
+{
+  "schemaVersion": 1,
+  "card": "Orzhov Advokist",
+  "supportCards": [
+    {
+      "name": "Scenario Bear",
+      "typeLine": "Creature — Bear",
+      "manaCost": "{1}",
+      "power": "2",
+      "toughness": "2"
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "orzhov-advokist-counters-for-peace",
+      "title": "Orzhov Advokist: counters for you",
+      "clauses": [1],
+      "instructions": ["In your upkeep, put the counters on Scenario Bear."],
+      "expectedOutcome": "Scenario Bear has two +1/+1 counters.",
+      "turn": {
+        "player": "P4"
+      },
+      "continue": {
+        "throughPrecombatMains": 1
+      },
+      "seats": {
+        "P1": {
+          "battlefield": ["Orzhov Advokist", "Scenario Bear"]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/Scenario Bear/"
+        }
+      ],
+      "expect": [
+        {
+          "counters": {
+            "card": "Scenario Bear",
+            "counter": "+1/+1",
+            "equals": 2,
+            "player": "P1"
+          }
+        }
+      ]
+    }
+  ]
+}

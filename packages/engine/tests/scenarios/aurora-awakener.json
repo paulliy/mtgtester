@@ -1,0 +1,63 @@
+{
+  "schemaVersion": 1,
+  "card": "Aurora Awakener",
+  "supportCards": [
+    {
+      "name": "Scenario Bear",
+      "typeLine": "Creature — Bear",
+      "manaCost": "{1}",
+      "power": "2",
+      "toughness": "2"
+    },
+    {
+      "name": "Scenario Salve",
+      "typeLine": "Sorcery",
+      "manaCost": "{1}",
+      "oracleText": "You gain 3 life."
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "aurora-awakener-a-permanent-per-color",
+      "title": "Aurora Awakener: permanents for your colors",
+      "clauses": [2],
+      "instructions": [
+        "Cast Aurora Awakener with one color among your permanents and put Scenario Bear onto the battlefield."
+      ],
+      "expectedOutcome": "P1 reveals past Scenario Salve to Scenario Bear, the first permanent card.",
+      "seats": {
+        "P1": {
+          "hand": ["Aurora Awakener"],
+          "battlefield": ["Forest", "Forest", "Forest", "Forest", "Forest", "Forest", "Forest"],
+          "libraryTop": ["Scenario Salve", "Scenario Bear", "Island"]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/^Cast Aurora Awakener/"
+        },
+        {
+          "player": "P1",
+          "choose": "/Scenario Bear/"
+        }
+      ],
+      "expect": [
+        {
+          "zone": {
+            "player": "P1",
+            "zone": "battlefield",
+            "has": ["Aurora Awakener", "Scenario Bear"]
+          }
+        },
+        {
+          "zone": {
+            "player": "P1",
+            "zone": "library",
+            "has": ["Scenario Salve"]
+          }
+        }
+      ]
+    }
+  ]
+}

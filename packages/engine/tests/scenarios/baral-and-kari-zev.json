@@ -1,0 +1,67 @@
+{
+  "schemaVersion": 1,
+  "card": "Baral and Kari Zev",
+  "supportCards": [
+    {
+      "name": "Scenario Epic",
+      "typeLine": "Sorcery",
+      "manaCost": "{5}",
+      "oracleText": "You gain 5 life."
+    },
+    {
+      "name": "Scenario Salve",
+      "typeLine": "Sorcery",
+      "manaCost": "{1}",
+      "oracleText": "You gain 3 life."
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "baral-and-kari-zev-a-smaller-sorcery",
+      "title": "Baral and Kari Zev: a free smaller sorcery",
+      "clauses": [2],
+      "instructions": [
+        "Cast Scenario Epic, then cast Scenario Salve without paying its mana cost."
+      ],
+      "expectedOutcome": "P1 gains 3 and then 5 life, and creates no Ragavan.",
+      "seats": {
+        "P1": {
+          "hand": ["Scenario Epic", "Scenario Salve"],
+          "battlefield": [
+            "Baral and Kari Zev",
+            "Mountain",
+            "Mountain",
+            "Mountain",
+            "Mountain",
+            "Mountain"
+          ]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/^Cast Scenario Epic/"
+        },
+        {
+          "player": "P1",
+          "choose": "/Cast Scenario Salve/"
+        }
+      ],
+      "expect": [
+        {
+          "life": {
+            "player": "P1",
+            "equals": 48
+          }
+        },
+        {
+          "zone": {
+            "player": "P1",
+            "zone": "battlefield",
+            "has": []
+          }
+        }
+      ]
+    }
+  ]
+}

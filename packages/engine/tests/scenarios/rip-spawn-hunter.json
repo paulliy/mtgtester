@@ -1,0 +1,79 @@
+{
+  "schemaVersion": 1,
+  "card": "Rip, Spawn Hunter",
+  "supportCards": [
+    {
+      "name": "Scenario Bear",
+      "typeLine": "Creature — Bear",
+      "manaCost": "{1}",
+      "power": "2",
+      "toughness": "2"
+    },
+    {
+      "name": "Scenario Ogre",
+      "typeLine": "Creature — Ogre",
+      "manaCost": "{3}",
+      "power": "4",
+      "toughness": "4"
+    },
+    {
+      "name": "Scenario Twin",
+      "typeLine": "Creature — Bear",
+      "manaCost": "{1}",
+      "power": "2",
+      "toughness": "2"
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "rip-spawn-hunter-survivors-find-friends",
+      "title": "Rip, Spawn Hunter: creatures with different powers",
+      "clauses": [1],
+      "instructions": [
+        "Attack P2 with Rip, then take Scenario Bear and Scenario Ogre from the top four cards."
+      ],
+      "expectedOutcome": "Scenario Twin has the same power as Scenario Bear, so it goes to the bottom.",
+      "continue": {
+        "throughCombat": true,
+        "toPostcombatMain": true
+      },
+      "seats": {
+        "P1": {
+          "battlefield": ["Rip, Spawn Hunter"],
+          "libraryTop": ["Scenario Bear", "Scenario Twin", "Scenario Ogre", "Island"]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "Declare attackers",
+          "targets": ["P2"]
+        },
+        {
+          "player": "P1",
+          "choose": "/Scenario Bear/"
+        },
+        {
+          "player": "P1",
+          "choose": "/Scenario Ogre/"
+        }
+      ],
+      "expect": [
+        {
+          "zone": {
+            "player": "P1",
+            "zone": "hand",
+            "has": ["Scenario Bear", "Scenario Ogre"]
+          }
+        },
+        {
+          "zone": {
+            "player": "P1",
+            "zone": "library",
+            "has": ["Scenario Twin", "Island"]
+          }
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,79 @@
+{
+  "schemaVersion": 1,
+  "card": "Sigarda's Vanguard",
+  "supportCards": [
+    {
+      "name": "Scenario Bear",
+      "typeLine": "Creature — Bear",
+      "manaCost": "{1}",
+      "power": "2",
+      "toughness": "2"
+    },
+    {
+      "name": "Scenario Ogre",
+      "typeLine": "Creature — Ogre",
+      "manaCost": "{3}",
+      "power": "4",
+      "toughness": "4"
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "sigardas-vanguard-different-powers",
+      "title": "Sigarda's Vanguard: double strike for different powers",
+      "clauses": [3],
+      "instructions": [
+        "Cast Sigarda's Vanguard, choose Scenario Bear and Scenario Ogre, then attack P2 with both."
+      ],
+      "expectedOutcome": "Both have double strike, so P2 loses 12 life.",
+      "continue": {
+        "throughCombat": true
+      },
+      "seats": {
+        "P1": {
+          "hand": ["Sigarda's Vanguard"],
+          "battlefield": [
+            "Scenario Bear",
+            "Scenario Ogre",
+            "Plains",
+            "Plains",
+            "Plains",
+            "Plains",
+            "Plains"
+          ]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/^Cast Sigarda's Vanguard/"
+        },
+        {
+          "player": "P1",
+          "choose": "/Scenario Bear/"
+        },
+        {
+          "player": "P1",
+          "choose": "/Scenario Ogre/"
+        },
+        {
+          "player": "P1",
+          "choose": "Choose no more creatures"
+        },
+        {
+          "player": "P1",
+          "choose": "Declare attackers",
+          "targets": ["P2", "P2"]
+        }
+      ],
+      "expect": [
+        {
+          "life": {
+            "player": "P2",
+            "equals": 28
+          }
+        }
+      ]
+    }
+  ]
+}

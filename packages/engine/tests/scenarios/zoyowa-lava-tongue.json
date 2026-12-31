@@ -1,0 +1,87 @@
+{
+  "schemaVersion": 1,
+  "card": "Zoyowa Lava-Tongue",
+  "supportCards": [
+    {
+      "name": "Scenario Bear",
+      "typeLine": "Creature — Bear",
+      "manaCost": "{1}",
+      "power": "2",
+      "toughness": "2"
+    },
+    {
+      "name": "Scenario Doom",
+      "typeLine": "Instant",
+      "manaCost": "{1}",
+      "oracleText": "Destroy target creature."
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "zoyowa-lava-tongue-descend-and-burn",
+      "title": "Zoyowa Lava-Tongue: 3 damage to those who do not pay",
+      "clauses": [2],
+      "instructions": [
+        "Destroy your Scenario Bear so you descended. At your end step P2 sacrifices Island."
+      ],
+      "expectedOutcome": "P3 and P4 lose 3 life each.",
+      "continue": {
+        "throughCombat": true,
+        "toPostcombatMain": true,
+        "toEndStep": true
+      },
+      "seats": {
+        "P1": {
+          "hand": ["Scenario Doom"],
+          "battlefield": ["Zoyowa Lava-Tongue", "Scenario Bear", "Mountain"]
+        },
+        "P2": {
+          "battlefield": ["Island"]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/^Cast Scenario Doom/",
+          "targets": ["Scenario Bear"]
+        },
+        {
+          "player": "P1",
+          "choose": "Declare attackers",
+          "targets": ["__no_attack__"]
+        },
+        {
+          "player": "P2",
+          "choose": "/Sacrifice/"
+        }
+      ],
+      "expect": [
+        {
+          "life": {
+            "player": "P2",
+            "equals": 40
+          }
+        },
+        {
+          "life": {
+            "player": "P3",
+            "equals": 37
+          }
+        },
+        {
+          "life": {
+            "player": "P4",
+            "equals": 37
+          }
+        },
+        {
+          "zone": {
+            "player": "P2",
+            "zone": "graveyard",
+            "has": ["Island"]
+          }
+        }
+      ]
+    }
+  ]
+}

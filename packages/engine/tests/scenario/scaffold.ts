@@ -2454,18 +2454,51 @@ function knownBranch(condition: Condition): boolean | null {
     case 'alternativeCostPaid':
     case 'opponentCastThisTurn':
       return false;
-    case 'targetWas':
-      // The action happens in P1's main phase, where nothing attacks or blocks.
-      return condition.selector.kind === 'combatRole' ? false : null;
+    case 'targetWas': {
+      // The action happens in P1's main phase, where nothing attacks or blocks. A drafted card in a
+      // graveyard is a creature unless the target says otherwise, and P1 aims at P2's permanents.
+      const { selector } = condition;
+      if (selector.kind === 'combatRole') return false;
+      if (selector.kind === 'type') return selector.value === 'Creature';
+      return selector.kind === 'controller' ? selector.who !== 'you' : null;
+    }
+    case 'allOf': {
+      const parts = condition.of.map(knownBranch);
+      return parts.includes(false) ? false : parts.includes(null) ? null : true;
+    }
+    case 'anyOf': {
+      const parts = condition.of.map(knownBranch);
+      return parts.includes(true) ? true : parts.includes(null) ? null : false;
+    }
+    // Every seat starts with an empty hand, only P1 has lands, and nothing but the card happens.
+    case 'opponentControlsMore':
+    case 'opponentHasMoreCardsInHand':
+    case 'mayPayMana':
+    case 'targetSpellTargets':
+      return false;
+    case 'turnHistoryCount':
+      return condition.cmp === '>=' && condition.n >= 1 ? false : null;
+    case 'triggerObjectMatches':
+      return condition.selector.kind === 'subtype' ? false : null;
     case 'castDuringYourMainPhase':
     case 'yourTurn':
       return true;
     case 'countPermanents':
-      return condition.scope === 'you' && condition.cmp === '>=' && condition.n >= 3 ? false : null;
+      if (condition.scope !== 'you' || condition.cmp !== '>=') return null;
+      return condition.n >= 3 || (condition.n >= 1 && condition.selector.kind === 'subtype')
+        ? false
+        : null;
     case 'compareValues': {
       const n = constant(condition.right);
+      if (condition.left.kind === 'countCardsInZone' && condition.left.zone === 'library')
+        return n === 0 && condition.cmp === '<=' ? false : null;
       if (n === null || n < 1 || condition.cmp !== '>=') return null;
       if (condition.left.kind === 'sacrificedLegendary') return false;
+      if (condition.left.kind === 'treasureManaSpent') return false;
+      // The effect before it destroyed or discarded the one drafted card, a creature.
+      if (condition.left.kind === 'destroyedThisWay') return n === 1;
+      if (condition.left.kind === 'discardedThisWay' && condition.left.measure === 'ofType')
+        return condition.left.type === 'Creature' && n === 1;
       return condition.left.kind === 'lifeTotal' && condition.left.scope === 'you'
         ? STARTING_LIFE >= n
         : null;

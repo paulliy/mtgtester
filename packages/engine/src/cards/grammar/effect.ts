@@ -3259,6 +3259,9 @@ function parseEffectSentenceUntraced(
       return trialSlots === before || half.includes('target');
     });
     if (!splittable) continue;
+    // "Tap target creature and put a stun counter on it": "it" is the target, not a self-subject
+    // head's source, so only a reader of the whole sentence may take it.
+    if (/\btarget\b/.test(halves[0]) && /^put .+ counters? on it$/.test(halves[1])) continue;
     const first = parseEffectSentence(halves[0], alloc, card, opts);
     const second = parseEffectSentence(halves[1], alloc, card, opts);
     if (first !== null && second !== null) return [...first, ...second];
@@ -7136,6 +7139,19 @@ export function parseTriggerLine(line: string, card: OracleCard): Ability[] | nu
     )
       return null;
     condition = { kind: 'sourceMatches', selector: { kind: 'hasAnyCounter' } };
+    body = iff[2] as string;
+  } else if (
+    iff !== null &&
+    iff[1] === 'it had two or more +1/+1 counters on it' &&
+    heads.every((head) => head.when === 'dies' && head.subject.kind === 'self')
+  ) {
+    // Ochre Jelly: the counters it had as it last existed (CR 603.10a).
+    condition = {
+      kind: 'compareValues',
+      left: { kind: 'countersOnSelf', counter: '+1/+1' },
+      cmp: '>=',
+      right: constant(2),
+    };
     body = iff[2] as string;
   } else if (
     iff !== null &&

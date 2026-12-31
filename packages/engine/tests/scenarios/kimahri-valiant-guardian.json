@@ -1,0 +1,68 @@
+{
+  "schemaVersion": 1,
+  "card": "Kimahri, Valiant Guardian",
+  "supportCards": [
+    {
+      "name": "Scenario Ogre",
+      "typeLine": "Creature — Ogre",
+      "manaCost": "{3}",
+      "power": "4",
+      "toughness": "4"
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "kimahri-valiant-guardian-learns-a-form",
+      "title": "Kimahri, Valiant Guardian: a copy with vigilance",
+      "clauses": [2],
+      "instructions": ["Move to combat, target P2's Scenario Ogre and become a copy of it."],
+      "expectedOutcome": "Scenario Ogre is tapped. Kimahri is a 5/5 copy with vigilance.",
+      "continue": {
+        "throughCombat": true
+      },
+      "seats": {
+        "P1": {
+          "battlefield": ["Kimahri, Valiant Guardian"]
+        },
+        "P2": {
+          "battlefield": ["Scenario Ogre"]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/^Have/"
+        },
+        {
+          "player": "P1",
+          "choose": "Declare attackers",
+          "targets": ["__no_attack__"]
+        }
+      ],
+      "expect": [
+        {
+          "tapped": {
+            "card": "Scenario Ogre",
+            "player": "P2",
+            "equals": true
+          }
+        },
+        {
+          "stats": {
+            "card": "Kimahri, Valiant Guardian",
+            "power": 5,
+            "toughness": 5,
+            "player": "P1"
+          }
+        },
+        {
+          "keywords": {
+            "card": "Kimahri, Valiant Guardian",
+            "player": "P1",
+            "has": ["vigilance"]
+          }
+        }
+      ]
+    }
+  ]
+}

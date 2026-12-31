@@ -1,0 +1,85 @@
+{
+  "schemaVersion": 1,
+  "card": "Windshaper Planetar",
+  "supportCards": [
+    {
+      "name": "Scenario Ogre",
+      "typeLine": "Creature — Ogre",
+      "manaCost": "{3}",
+      "power": "4",
+      "toughness": "4"
+    },
+    {
+      "name": "Scenario Bear",
+      "typeLine": "Creature — Bear",
+      "manaCost": "{1}",
+      "power": "2",
+      "toughness": "2"
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "windshaper-planetar-redirects-them-all",
+      "title": "Windshaper Planetar: every attacker goes elsewhere",
+      "clauses": [3],
+      "instructions": [
+        "P2 attacks you with two creatures. Cast Windshaper Planetar, then send Scenario Ogre at P3 and Scenario Bear at P4."
+      ],
+      "expectedOutcome": "P3 loses 4 life and P4 loses 2.",
+      "turn": {
+        "player": "P2"
+      },
+      "continue": {
+        "throughCombat": true
+      },
+      "seats": {
+        "P1": {
+          "hand": ["Windshaper Planetar"],
+          "battlefield": ["Plains", "Plains", "Plains", "Plains", "Plains"]
+        },
+        "P2": {
+          "battlefield": ["Scenario Ogre", "Scenario Bear"]
+        }
+      },
+      "script": [
+        {
+          "player": "P2",
+          "choose": "Declare attackers",
+          "targets": ["P1", "P1"]
+        },
+        {
+          "player": "P1",
+          "choose": "/^Cast Windshaper Planetar/"
+        },
+        {
+          "player": "P1",
+          "choose": "/P3/"
+        },
+        {
+          "player": "P1",
+          "choose": "/P4/"
+        }
+      ],
+      "expect": [
+        {
+          "life": {
+            "player": "P1",
+            "equals": 40
+          }
+        },
+        {
+          "life": {
+            "player": "P3",
+            "equals": 36
+          }
+        },
+        {
+          "life": {
+            "player": "P4",
+            "equals": 38
+          }
+        }
+      ]
+    }
+  ]
+}
