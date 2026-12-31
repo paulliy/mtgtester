@@ -72,6 +72,7 @@ import {
 import { CREATURE_TYPES, SUBTYPES_BY_CARD_TYPE } from '../cards/creature-types';
 import { vanishingUpkeepTrigger } from '../cards/templates';
 import { debug, emit } from '../log/log';
+import { spellTargetOccurrences } from '../stack/target-occurrences';
 import { manaCostTextOf, parseManaCost } from '../mana/cost';
 import type { ParsedManaCost } from '../mana/cost';
 import {
@@ -6145,6 +6146,8 @@ function castFromMatches(
   spec: Extract<TriggerSpec, { when: 'castsSpell' }>,
   spell: EngineStackObject,
 ): boolean {
+  if (spec.cardOnly === true && (spell.card === null || spell.card.isCardCopy === true))
+    return false;
   if (spec.castFrom === undefined) return true;
   const origin = spell.card?.castFromZone;
   if (origin === undefined) return false;
@@ -6385,6 +6388,7 @@ function queueSpellWatcherTriggers(
  * per copy. A copy is never cast, so nothing else that watches casting sees it.
  */
 export function queueSpellCopyTriggers(ctx: GameContext, copy: EngineStackObject): void {
+  queueStackPutTriggers(ctx, copy);
   const def = spellDefinitionOf(ctx, copy);
   queueSpellWatcherTriggers(
     ctx,
@@ -6396,6 +6400,7 @@ export function queueSpellCopyTriggers(ctx: GameContext, copy: EngineStackObject
 }
 
 export function queueCastTriggers(ctx: GameContext, spell: EngineStackObject): void {
+  queueStackPutTriggers(ctx, spell);
   const def = spellDefinitionOf(ctx, spell);
 
   const caster = playerById(ctx, spell.controllerId);
@@ -6564,16 +6569,7 @@ export function queueCastTriggers(ctx: GameContext, spell: EngineStackObject): v
     );
 
   // "When you cast a spell this way" (The Ruinous Powers).
-  const thisWay = spell.card?.whenCastThisWay;
-  if (thisWay !== undefined && thisWay.controllerId === spell.controllerId)
-    ctx.state.pendingTriggers.push({
-      controllerId: thisWay.controllerId,
-      sourceCardId: thisWay.sourceCardId,
-      sourceOracleId: thisWay.sourceOracleId,
-      sourceName: thisWay.sourceName,
-      ability: thisWay.ability,
-      scope: { spellManaValue: manaValue, eventPlayerId: spell.card!.ownerId },
-    });
+  if (spell.card !== null) queueWhenCastThisWay(ctx, spell.card, spell.controllerId, manaValue);
 
   // Graveyard-functioning cast triggers (CR 112.6a, Aurora Phoenix): a card whose ability says
   // it works from the graveyard watches casts from there, under its owner's control.
@@ -6821,8 +6817,24 @@ function withEarlierSpells(ctx: GameContext, ability: Ability): Ability {
 }
 
 function bindCastSpell(ctx: GameContext, unbound: Ability, spell: EngineStackObject): Ability {
-  const triggering = bindTriggeringStackObject(unbound, spell.id);
   const { types } = spellDefinitionOf(ctx, spell);
+  const triggering = bindTriggeringStackObject(
+    unbound.effects.some(
+      ({ op }) => op === 'exileCastThenKindred' || op === 'exileCastThenCopyLinked',
+    )
+      ? {
+          ...unbound,
+          effects: unbound.effects.map((effect) =>
+            effect.op === 'exileCastThenKindred'
+              ? { ...effect, stackObjectId: spell.id, types: [...types] }
+              : effect.op === 'exileCastThenCopyLinked'
+                ? { ...effect, stackObjectId: spell.id }
+                : effect,
+          ),
+        }
+      : unbound,
+    spell.id,
+  );
   // "A spell … that shares a card type with it" (Baral and Kari Zev), whatever becomes of the spell.
   const ability = triggering.effects.some(({ op }) => op === 'castSharingTypeElse')
     ? {
@@ -7162,6 +7174,8 @@ export function* movePermanentsTogether(
       toZone: destinations.get(permanent.id)!,
     })),
   );
+  for (const perm of permanents)
+    if (perm.attachedTo !== null) noteUnattached(ctx, perm, perm.attachedTo);
   queueTriggersForEvent(
     ctx,
     'dies',
@@ -7871,6 +7885,68 @@ export function noteCrime(
   ((ctx.state.turnHistory ??= {}).committedCrime ??= {})[playerId] = true;
   emit(ctx, 'crime', { player: playerId }, playerId);
   queuePlayerTriggersForEvent(ctx, 'commitsCrime', playerId);
+}
+
+/** "When you cast a spell this way", "whenever you play a land … this way" (Apple of Eden). */
+export function queueWhenCastThisWay(
+  ctx: GameContext,
+  card: EngineCardObject,
+  playerId: PlayerId,
+  manaValue: number,
+): void {
+  const thisWay = card.whenCastThisWay;
+  if (thisWay === undefined || thisWay.controllerId !== playerId) return;
+  ctx.state.pendingTriggers.push({
+    controllerId: thisWay.controllerId,
+    sourceCardId: thisWay.sourceCardId,
+    sourceOracleId: thisWay.sourceOracleId,
+    sourceName: thisWay.sourceName,
+    ability: thisWay.ability,
+    scope: { spellManaValue: manaValue, eventPlayerId: card.ownerId },
+  });
+}
+
+/** Whether any card in this game watches the stack like Grip of Chaos, per definition count. */
+const stackPutWatched = new WeakMap<object, { size: number; watched: boolean }>();
+
+/**
+ * Queue "whenever a spell or ability is put onto the stack, if it has a single target" for `entry`
+ * (Grip of Chaos): one targeting occurrence, an object named twice counting twice (CR 115.9a).
+ */
+export function queueStackPutTriggers(ctx: GameContext, entry: EngineStackObject): void {
+  let known = stackPutWatched.get(ctx.defs);
+  if (known?.size !== ctx.defs.size) {
+    known = {
+      size: ctx.defs.size,
+      watched: [...ctx.defs.values()].some((def) =>
+        def.triggers.some((ability) => ability.trigger?.when === 'putOntoStackWithOneTarget'),
+      ),
+    };
+    stackPutWatched.set(ctx.defs, known);
+  }
+  if (!known.watched || spellTargetOccurrences(entry).length !== 1) return;
+  withReadScope(ctx, () => {
+    for (const perm of ctx.state.battlefield)
+      for (const ability of triggersOf(ctx, perm)) {
+        if (ability.trigger?.when !== 'putOntoStackWithOneTarget') continue;
+        const copies = 1 + additionalTypedTriggerCopies(ctx, perm);
+        for (let copy = 0; copy < copies; copy++)
+          ctx.state.pendingTriggers.push({
+            controllerId: perm.controllerId,
+            sourceCardId: perm.cardId,
+            sourceObjectId: perm.id,
+            sourceOracleId: perm.oracleId,
+            sourceName: perm.name,
+            ability: {
+              ...ability,
+              effects: ability.effects.map((effect) =>
+                effect.op === 'reselectAtRandom' ? { ...effect, stackObjectId: entry.id } : effect,
+              ),
+            },
+            scope: { eventPlayerId: entry.controllerId },
+          });
+      }
+  });
 }
 
 /** "Whenever you play a land" (CR 305.4): `played` is what entered, from the zone `from`. */

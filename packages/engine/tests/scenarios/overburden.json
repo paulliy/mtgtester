@@ -1,0 +1,55 @@
+{
+  "schemaVersion": 1,
+  "card": "Overburden",
+  "supportCards": [
+    {
+      "name": "Scenario Bear",
+      "typeLine": "Creature — Bear",
+      "manaCost": "{1}",
+      "oracleText": "",
+      "power": "2",
+      "toughness": "2"
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "overburden-costs-a-land",
+      "title": "Overburden: a land for a creature",
+      "clauses": [1],
+      "instructions": ["Cast Scenario Bear.", "Return Island to your hand."],
+      "expectedOutcome": "Scenario Bear is on your battlefield, and Island is in your hand.",
+      "seats": {
+        "P1": {
+          "hand": ["Scenario Bear"],
+          "battlefield": ["Overburden", "Island", "Mountain"]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/^Cast Scenario Bear/"
+        },
+        {
+          "player": "P1",
+          "choose": "/^Return Island/"
+        }
+      ],
+      "expect": [
+        {
+          "zone": {
+            "player": "P1",
+            "zone": "battlefield",
+            "has": ["Scenario Bear", "Mountain"]
+          }
+        },
+        {
+          "zone": {
+            "player": "P1",
+            "zone": "hand",
+            "has": ["Island"]
+          }
+        }
+      ]
+    }
+  ]
+}

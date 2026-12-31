@@ -57,6 +57,7 @@ import {
   equipmentAllowsPower,
   stopBlockingAttacker,
   noteUnattached,
+  queueStackPutTriggers,
 } from '../state/objects';
 import { counterCount } from '../state/counters';
 import { removeFinishedDungeons, takeInitiative } from '../state/dungeons';
@@ -1263,6 +1264,7 @@ function* pushTriggerOnStack(ctx: GameContext, trigger: PendingTrigger): GameGen
   };
   s.stack.push(stackEntry);
   breakYieldsForStop(ctx, stackEntry);
+  queueStackPutTriggers(ctx, stackEntry);
   // Ward and "becomes the target" watch every spell OR ABILITY (CR 702.21a), so a triggered
   // ability's targets count exactly like a cast spell's or an activated ability's.
   const allTargets = [

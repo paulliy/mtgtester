@@ -380,6 +380,8 @@ export type PaymentPurpose =
       /** The zone it's cast from. Left out where a caller doesn't know, which reads as the hand. */
       zone?: string;
       spellDefinition?: import('./definition').CardDefinition;
+      /** The spell on the stack this pays for, once it's really being paid. */
+      stackObjectId?: string;
     }
   /** Activating an ability of a permanent. */
   | {
@@ -772,6 +774,11 @@ export interface TargetSpec {
    */
   spellTargets?: 'creature' | 'youOrYourPermanent';
   /**
+   * "Target spell that targets only a single permanent or player" (Chef's Kiss, CR 115.9b): every
+   * target the spell announced is that one permanent or player.
+   */
+  spellTargetsOnePermanentOrPlayer?: true;
+  /**
    * "target creature you control" / "target creature an opponent controls". Omitted for an
    * unrestricted slot. Kept as a field rather than more `TargetKind` literals, which would
    * multiply combinatorially with every kind above.
@@ -837,6 +844,11 @@ export interface TargetSpec {
    * permanents share a controller.
    */
   differentControllers?: true;
+  /**
+   * "For each player, choose target … that player controls" (Guff Rewrites History): with
+   * `differentControllers`, one for every player who controls a legal target, not fewer.
+   */
+  everyController?: true;
   /**
    * "Target cards from THEIR graveyard" (Loaming Shaman) — for a `cardInGraveyard` slot, the
    * index of an EARLIER ordinary slot holding the player whose graveyard this searches, instead
@@ -2476,6 +2488,45 @@ export type Effect =
    * the damage is doubled on a win and prevented on a loss (Desperate Gambit).
    */
   | { op: 'gambleNextDamage' }
+  /**
+   * Possibility Storm: the event player exiles the spell, then cards from the top of their library
+   * until one shares a card type with it, which they may cast for free. Everything exiled with the
+   * source then goes to the bottom of their library. `types` and `stackObjectId` are filled in as
+   * the ability triggers.
+   */
+  | { op: 'exileCastThenKindred'; stackObjectId?: string; types?: string[] }
+  /**
+   * Eye of the Storm: the spell joins the cards exiled with the source, and the event player may
+   * cast a copy of each of those that matches `filter`.
+   */
+  | { op: 'exileCastThenCopyLinked'; stackObjectId?: string; filter: Selector }
+  /** "Target opponent exiles the top five cards … cast up to two spells …" (Doom Reigns Supreme). */
+  | { op: 'exileTopsThenCastFree'; target: EffectRef; count: number; casts: number }
+  /**
+   * Guff Rewrites History: the chosen permanents are shuffled into their owners' libraries, and each
+   * player who controlled one exiles cards until a nonland card, which they may cast for free.
+   */
+  | { op: 'shuffleAwayThenCast'; targetSlot: number }
+  /** Chef's Kiss: control, copy, then a random target for both that isn't you or yours. */
+  | { op: 'takeCopyAndScramble'; target: EffectRef }
+  /** Grip of Chaos: `stackObjectId` is filled in as the ability triggers. */
+  | { op: 'reselectAtRandom'; stackObjectId?: string }
+  /** Apple of Eden: that player's hand, face down, yours to play this turn, then given back. */
+  | { op: 'borrowHandThisTurn'; target: EffectRef }
+  /** "Put that card into its owner's hand" for these exiled cards. Engine-built only. */
+  | { op: 'returnExiledToHand'; objectIds: string[] }
+  /**
+   * Immortal Obligation: for as long as the permanent has the counter, it is goaded by you, can't
+   * attack you or a permanent you control, and can't block creatures you control.
+   */
+  | { op: 'boundToYouWhileCounter'; target: EffectRef; counter: string }
+  /** Gutter Grime: a token as large as the number of these counters on the source. */
+  | { op: 'createTokenSizedByCounters'; spec: TokenSpec; counter: string }
+  /**
+   * "It enters with an additional +1/+1 counter on it and gains hexproof until your next turn"
+   * (Jade Orb of Dragonkind): the spell this mana was spent on, filled in as it is paid.
+   */
+  | { op: 'blessPaidSpell'; counter: string; keyword: KeywordAbility; stackObjectId?: string }
   /** "The next time that creature would deal combat damage this turn", the same (Impulsive Maneuvers). */
   | { op: 'gambleTriggerObject'; won: boolean }
   /** "When you next attack this turn, …" (All-Out Assault): fires once and lapses at cleanup. */
@@ -6653,6 +6704,8 @@ export type TriggerHead =
        * (Nalfeshnee); `yourGraveyard` / `yourLibrary` are the caster's own zone (Melek).
        */
       castFrom?: 'graveyard' | 'notHand' | 'hand' | 'exile' | 'yourGraveyard' | 'yourLibrary';
+      /** "Casts an instant or sorcery card" (Eye of the Storm): not a copy of one (CR 707.12). */
+      cardOnly?: true;
       /** Magecraft's "cast or copy": also fires once for each copy put on the stack (CR 707.10). */
       orCopies?: true;
       /** "A spell other than the first spell they cast each turn" (Curse of Shaken Faith): 2. */
@@ -6761,6 +6814,12 @@ export type TriggerHead =
   | { when: 'searchesLibrary'; player: 'you' | 'each' | 'opponent' }
   /** "Whenever players finish voting" (Grudge Keeper): once for a whole vote. */
   | { when: 'votingFinished'; player: 'each' }
+  /**
+   * "Whenever a spell or ability is put onto the stack, if it has a single target" (Grip of Chaos):
+   * every player's, copies and triggered abilities included. The condition is part of the event and
+   * is looked at again on resolution.
+   */
+  | { when: 'putOntoStackWithOneTarget'; player: 'each' }
   /** "Whenever a spell or ability you control counters a spell" (Baral): once per spell countered. */
   | { when: 'countersSpell'; player: 'you' }
   /** "Whenever you proliferate" (CR 701.34): once per action, even with nothing chosen. */

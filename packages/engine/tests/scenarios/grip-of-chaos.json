@@ -1,0 +1,73 @@
+{
+  "schemaVersion": 1,
+  "card": "Grip of Chaos",
+  "supportCards": [
+    {
+      "name": "Scenario Raze",
+      "typeLine": "Sorcery",
+      "manaCost": "{B}",
+      "oracleText": "Destroy target creature."
+    },
+    {
+      "name": "Scenario Bear",
+      "typeLine": "Creature — Bear",
+      "manaCost": "{1}",
+      "oracleText": "",
+      "power": "2",
+      "toughness": "2"
+    },
+    {
+      "name": "Scenario Cub",
+      "typeLine": "Creature — Bear",
+      "manaCost": "{1}",
+      "oracleText": "",
+      "power": "2",
+      "toughness": "2"
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "grip-of-chaos-picks-another",
+      "title": "Grip of Chaos: not that one",
+      "clauses": [1],
+      "instructions": ["Cast Scenario Raze on P2’s Scenario Bear."],
+      "expectedOutcome": "The target is reselected at random, and P3’s Scenario Cub is destroyed.",
+      "seed": "grip-1",
+      "seats": {
+        "P1": {
+          "hand": ["Scenario Raze"],
+          "battlefield": ["Grip of Chaos", "Swamp"]
+        },
+        "P2": {
+          "battlefield": ["Scenario Bear"]
+        },
+        "P3": {
+          "battlefield": ["Scenario Cub"]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/^Cast Scenario Raze/",
+          "targets": ["Scenario Bear"]
+        }
+      ],
+      "expect": [
+        {
+          "zone": {
+            "player": "P2",
+            "zone": "battlefield",
+            "has": ["Scenario Bear"]
+          }
+        },
+        {
+          "zone": {
+            "player": "P3",
+            "zone": "graveyard",
+            "has": ["Scenario Cub"]
+          }
+        }
+      ]
+    }
+  ]
+}

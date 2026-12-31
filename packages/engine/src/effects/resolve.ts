@@ -189,6 +189,7 @@ import {
   chooseNewStackTargets,
 } from '../stack/retarget';
 import {
+  queueStackPutTriggers,
   createPreparedCopy,
   creatureTypeChoicesFor,
   newObjectId,
@@ -330,6 +331,7 @@ import { millForCreature, setHandsAside, takeHandsBack, turnRoomDoor } from './t
 import { phaseOutAnyOf, resolveInstantAct } from './instant-acts';
 import { resolveBargain } from './bargains';
 import { resolveClosingAct } from './closing-acts';
+import { bindPaidSpell, resolveFinalAct } from './final-acts';
 import { resolveLastAct } from './last-acts';
 import { noteCrew, resolveRelicAct } from './relic-acts';
 import { opponentWithMostLife, resolveNamedAct } from './named-acts';
@@ -5155,6 +5157,27 @@ function* executeAbilityEffects(
             noteExiled(permanents);
             noteExiledCards(cards);
           },
+        });
+        break;
+      case 'exileCastThenKindred':
+      case 'exileCastThenCopyLinked':
+      case 'exileTopsThenCastFree':
+      case 'shuffleAwayThenCast':
+      case 'takeCopyAndScramble':
+      case 'reselectAtRandom':
+      case 'borrowHandThisTurn':
+      case 'returnExiledToHand':
+      case 'boundToYouWhileCounter':
+      case 'createTokenSizedByCounters':
+      case 'blessPaidSpell':
+        yield* resolveFinalAct(ctx, source, controller, effect, {
+          ref,
+          chosen: (slot) => chosenReferents(slot),
+          eventPlayer: () => drawRecipient('eventPlayer'),
+          linkedSource: () => sourceObjectState(ctx, scope),
+          copy: (spell) => copySpellOnStack(ctx, spell, controller.id, source.name, false),
+          exiled: noteExiledCards,
+          run: (effects) => runWith(effects),
         });
         break;
       case 'gambleTriggerObject':
@@ -20863,6 +20886,7 @@ function* copyAbilityOnStack(
   if (original.ability.cantBeCopied === true) return;
   const copy = queueAbilityCopy(ctx, original, controllerId);
   yield* chooseNewStackTargets(ctx, copy, controllerId, sourceName, true);
+  queueStackPutTriggers(ctx, copy);
   emit(
     ctx,
     'abilityCopied',
@@ -21786,7 +21810,10 @@ export function* payManaCost(
       sourceCardId: `mana:${entry.symbol}`,
       sourceOracleId: '' as never,
       sourceName: trigger.when.description,
-      ability: trigger.ability,
+      ability:
+        purpose.kind === 'castSpell' && purpose.stackObjectId !== undefined
+          ? bindPaidSpell(trigger.ability, purpose.stackObjectId)
+          : trigger.ability,
     });
     debug(ctx, 'stack', `mana spend trigger queued: ${trigger.when.description}`);
   }

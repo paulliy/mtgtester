@@ -5,7 +5,7 @@ import type { GameContext } from '../state/types';
 import type { TargetContext } from './context';
 import { countBounds, isCountSlot } from './count-bounds';
 import { dividedOver } from './division';
-import { targetCandidates, withinGroupLimits } from './legality';
+import { controllersOf, targetCandidates, withinGroupLimits } from './legality';
 
 export type CountedTargetChoices = Readonly<Record<number, readonly ObjectId[]>>;
 
@@ -32,7 +32,8 @@ export function countTargetsCanComplete(
     const entry = slots[index];
     if (entry === undefined) return payable(choices);
     const { spec, slot } = entry;
-    const bounds = countBounds(spec, context.x ?? 0);
+    const candidates = targetCandidates(ctx, spec, { ...context, phase: 'announcement' });
+    const bounds = countBounds(spec, context.x ?? 0, () => controllersOf(ctx, candidates));
     const picked = [...(prefix[slot] ?? [])];
     const division = dividedOver(ability, slot);
     const maximum = Math.min(
@@ -45,7 +46,6 @@ export function countTargetsCanComplete(
           })
         : Infinity,
     );
-    const candidates = targetCandidates(ctx, spec, { ...context, phase: 'announcement' });
     if (
       picked.length > maximum ||
       new Set(picked).size !== picked.length ||

@@ -21949,5 +21949,118 @@ export function coverageFlows(h: Helpers): Record<string, Flow> {
       await passStackUntil(page, powerToughness(page, 'P1', 'Elemental', '4/4'));
     },
     // END85
+    'possibility-storm-swaps-the-spell': async (page) => {
+      await castOnly(page, 'Scenario Trinket');
+      await passStackUntil(
+        page,
+        page.getByRole('button', { name: /^Cast Scenario Gem without|Cast for free/ }).first(),
+      );
+      await page
+        .getByRole('button', { name: /^Cast Scenario Gem without|Cast for free/ })
+        .first()
+        .click();
+      await passStackUntil(page, permanent(page, 'P1', 'Scenario Gem').first());
+      await expect(permanent(page, 'P1', 'Scenario Trinket')).toHaveCount(0);
+    },
+    'eye-of-the-storm-gathers': async (page) => {
+      await castOnly(page, 'Scenario Study Hall');
+      await passStackUntil(page, cardChoice(page, 'Scenario Study Hall', 'Cast for free'));
+      await cardChoice(page, 'Scenario Study Hall', 'Cast for free').click();
+      await passStackUntil(page, life(page, 'P1').filter({ hasText: '43' }));
+      await passStackUntil(page, inZone(page, 'P1', 'Exile', 'Scenario Study Hall'));
+      await castOnly(page, 'Scenario Jolt');
+      await passStackUntil(page, cardChoice(page, 'Scenario Study Hall', 'Cast for free'));
+      await cardChoice(page, 'Scenario Study Hall', 'Cast for free').click();
+      await passStackUntil(page, cardChoice(page, 'Scenario Jolt', 'Cast for free'));
+      await cardChoice(page, 'Scenario Jolt', 'Cast for free').click();
+      await passStackUntil(page, life(page, 'P1').filter({ hasText: '49' }));
+    },
+    'guff-rewrites-history-redraws': async (page) => {
+      await castOnly(page, 'Guff Rewrites History');
+      await passStackUntil(
+        page,
+        page.getByRole('button', { name: /^Target Scenario Gem/ }).first(),
+      );
+      await page
+        .getByRole('button', { name: /^Target Scenario Gem/ })
+        .first()
+        .click();
+      await passStackUntil(page, cardChoice(page, 'Scenario Gem', 'Cast for free'));
+      await cardChoice(page, 'Scenario Gem', 'Cast for free').click();
+      await passStackUntil(page, permanent(page, 'P1', 'Scenario Gem').first());
+      await passStackUntil(page, inZone(page, 'P2', 'Exile', 'Scenario Bear'));
+    },
+    'grip-of-chaos-picks-another': async (page) => {
+      await castTargeting(page, 'Scenario Raze', ['P2', 'Scenario Bear']);
+      await passStackUntil(page, inZone(page, 'P3', 'Graveyard', 'Scenario Cub'));
+      await passStackUntil(page, permanent(page, 'P2', 'Scenario Bear').first());
+    },
+    'chefs-kiss-returns-it': async (page) => {
+      await passUntil(
+        page,
+        page.locator('.stack li').filter({ hasText: 'Scenario Spark' }).first(),
+      );
+      await startCast(page, "Chef's Kiss");
+      await page.locator('.stack li').filter({ hasText: 'Scenario Spark' }).first().click();
+      if (await visibleSoon(confirmButton(page))) await confirmButton(page).click();
+      await passStackUntil(page, inZone(page, 'P2', 'Graveyard', 'Scenario Spark'));
+      await passStackUntil(page, life(page, 'P1').filter({ hasText: '40' }));
+    },
+    'apple-of-eden-isu-relic-borrows': async (page) => {
+      await activateAtPlayer(page, 'Apple of Eden, Isu Relic', 'P2');
+      const exiled = page
+        .getByRole('button', { name: /Scenario Study Hall/ })
+        .and(actionable(page))
+        .first();
+      await passStackUntil(page, exiled);
+      await exiled.click();
+      if (await visibleSoon(confirmButton(page))) await confirmButton(page).click();
+      await passStackUntil(page, life(page, 'P1').filter({ hasText: '39' }));
+      // P2 drew a card, and Scenario Bear is back in P2's hand.
+      await passUntil(
+        page,
+        page.locator('.opponent[data-seat="P2"] > header').filter({ hasText: /hand 2/ }),
+      );
+    },
+    'immortal-obligation-binds': async (page) => {
+      await passUntil(page, hand(page, 'Immortal Obligation').and(actionable(page)).first());
+      await startCast(page, 'Immortal Obligation');
+      await inZone(page, 'P2', 'Graveyard', 'Scenario Bear').click();
+      if (await visibleSoon(confirmButton(page))) await confirmButton(page).click();
+      await passStackUntil(page, permanent(page, 'P2', 'Scenario Bear').first());
+      await passUntil(page, life(page, 'P3').filter({ hasText: '38' }));
+      await passStackUntil(page, life(page, 'P1').filter({ hasText: '40' }));
+    },
+    'doom-reigns-supreme-completes': async (page) => {
+      await castOnly(page, 'Scenario Rogue');
+      await passStackUntil(page, page.getByText(/^Targets for/).first());
+      await page.locator('.opponent[data-seat="P2"] > header').first().click();
+      if (await visibleSoon(confirmButton(page))) await confirmButton(page).click();
+      await passStackUntil(page, cardChoice(page, 'Scenario Study Hall', 'Cast for free'));
+      await cardChoice(page, 'Scenario Study Hall', 'Cast for free').click();
+      await passStackUntil(page, cardChoice(page, 'Scenario Gem', 'Cast for free'));
+      await cardChoice(page, 'Scenario Gem', 'Cast for free').click();
+      await passStackUntil(page, permanent(page, 'P1', 'Scenario Gem').first());
+      await passStackUntil(page, life(page, 'P1').filter({ hasText: '44' }));
+    },
+    'gutter-grime-oozes': async (page) => {
+      await castTargeting(page, 'Scenario Raze', ['P1', 'Scenario Bear']);
+      await passStackUntil(page, powerToughness(page, 'P1', 'Ooze', '2/2'));
+      await passStackUntil(
+        page,
+        permanent(page, 'P1', 'Gutter Grime').locator('.counters').filter({ hasText: '2' }),
+      );
+    },
+    'jade-orb-of-dragonkind-blesses': async (page) => {
+      await castOnly(page, 'Scenario Dragon');
+      await passStackUntil(page, powerToughness(page, 'P1', 'Scenario Dragon', '4/4'));
+      await expect(keyword(page, 'P1', 'Scenario Dragon', 'Hexproof')).toHaveCount(1);
+    },
+    'overburden-costs-a-land': async (page) => {
+      await castOnly(page, 'Scenario Bear');
+      await passStackUntil(page, cardChoice(page, 'Island', 'Return'));
+      await cardChoice(page, 'Island', 'Return').click();
+      await passStackUntil(page, hand(page, 'Island'));
+    },
   };
 }

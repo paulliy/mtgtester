@@ -121,6 +121,11 @@ function goaderIdsFor(ctx: GameContext, creature: EnginePermanent): Set<PlayerId
   return new Set([
     ...(creature.goadedBy ?? []).map((requirement) => requirement.goaderId),
     ...(chars.staticGoadedBy ?? []),
+    ...(creature.cantAttackPlayerWhileCounter ?? []).flatMap((entry) =>
+      entry.bound === true && counterCount(creature.counters, entry.counter) > 0
+        ? [entry.playerId]
+        : [],
+    ),
   ]);
 }
 
@@ -841,6 +846,15 @@ export function canBlock(
     computeCharacteristics(ctx, permanent).loseAbilities !== true;
   if (blocker.tapped && !tappedMayBlock(ctx, blocker)) return false;
   if (isHeldBack(ctx, blocker)) return false;
+  if (
+    (blocker.cantAttackPlayerWhileCounter ?? []).some(
+      (entry) =>
+        entry.bound === true &&
+        entry.playerId === attacker.controllerId &&
+        counterCount(blocker.counters, entry.counter) > 0,
+    )
+  )
+    return false;
   if (blocker.cantBlock === true && keepsAbilities(blocker)) return false;
   if (computeCharacteristics(ctx, blocker).keywords.includes('decayed')) return false;
   if (attacker.cantBeBlocked === true && keepsAbilities(attacker)) return false;

@@ -176,6 +176,46 @@ function replaceStackTarget(
 }
 
 /**
+ * "Reselect its target at random" (Grip of Chaos, Chef's Kiss): each target becomes one of its legal
+ * choices at random, the present one among them when `allowed` lets it stay. Without a legal choice
+ * a target is unchanged.
+ */
+export function reselectTargetsAtRandom(
+  ctx: GameContext,
+  entry: EngineStackObject,
+  chooserId: PlayerId,
+  allowed: (id: ObjectId) => boolean = () => true,
+): void {
+  const { ability } = entry;
+  if (ability === null) return;
+  for (const [index] of spellTargetOccurrences(entry).entries()) {
+    const positions = spellTargetOccurrences(entry);
+    const position = positions[index]!;
+    const spec = ability.targets[position.slot]!;
+    const context = targetContextOf(ctx, entry);
+    // One instance of the word "target" can't choose the same object twice (CR 115.3).
+    const beside = positions.flatMap((other) =>
+      other.slot === position.slot && other !== position ? [other.id as ObjectId] : [],
+    );
+    const choices = withinGroupLimits(
+      ctx,
+      spec,
+      beside,
+      targetDomainCandidates(ctx, spec.kind),
+    ).filter(
+      (id) =>
+        id !== entry.id &&
+        !beside.includes(id) &&
+        allowed(id) &&
+        targetIsLegal(ctx, spec, id, context),
+    );
+    const chosen = choices[ctx.rng.nextInt(Math.max(1, choices.length))];
+    if (chosen !== undefined && chosen !== position.id)
+      replaceStackTarget(ctx, entry, position, chosen, chooserId);
+  }
+}
+
+/**
  * "Change a target of target spell or ability to this creature" (Spellskite, CR 115.7b): exactly
  * one target becomes `newTarget`, chosen by `chooserId` when several could. A change that would
  * make `newTarget` or another of the object's targets illegal can't be made.
