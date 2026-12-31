@@ -1591,6 +1591,8 @@ export interface GameContext {
    * as one `dealsDamage` event per source when it closes (CR 603.2c).
    */
   damageDealtBatch?: Map<ObjectId, { permanent: EnginePermanent; amount: number }>;
+  /** Open while a combat damage step deals its damage, all of it at once (CR 510.2). */
+  combatDamageEvent?: object;
   /**
    * Running total of noncombat damage actually dealt, per source card (after prevention and
    * replacement). A resolving ability reads the change across its own instructions as "the damage

@@ -710,6 +710,10 @@ export type TargetKind =
   | 'cardInGraveyard'
   /** "Target creature on the battlefield or creature card in a graveyard" (Taskmaster), anyone's. */
   | 'creatureOrCreatureCard'
+  /** "Target spell, nonland permanent, or card in a graveyard" (Endless Detour), anyone's. */
+  | 'spellNonlandPermanentOrGraveyardCard'
+  /** "Target face-up exiled card" (Pull from Eternity), anyone's. */
+  | 'cardInExile'
   /**
    * "Counter target noncreature spell" (Stubborn Denial) — a spell on the stack whose card is
    * NOT a creature. This common adjective retains its existing kind. General stack-spell
@@ -722,6 +726,11 @@ export type TargetKind =
 /** One declared target slot of an ability. Effects reference it by its index. */
 export interface TargetSpec {
   kind: TargetKind;
+  /**
+   * "Exiled this way" (Espers to Magicite): the only exiled cards a `cardInExile` slot may take.
+   * Filled in as the reflexive ability triggers.
+   */
+  exiledIds?: ObjectId[];
   /** Select a uniformly random legal target as the trigger is put on the stack (Power Pack). */
   random?: true;
   /**
@@ -1081,6 +1090,11 @@ export interface TokenCopyFields {
   exceptNonLegendary?: boolean;
   /** "Except it's legendary" (Adagia, Windswept Bastion). */
   exceptLegendary?: true;
+  /**
+   * "It's an artifact and it loses all other card types" (Espers to Magicite): its only card types.
+   * Creature types go with the creature type (CR 205.1a); supertypes stay.
+   */
+  setTypes?: string[];
   addTypes?: string[];
   /** "it's a Spirit in addition to its other types". */
   addSubtypes?: string[];
@@ -2444,6 +2458,29 @@ export type Effect =
   | { op: 'returnHostWithAuras'; hostId: string; auraIds: string[] }
   /** "The owner of target creature puts it on their choice of the top or bottom of their library." */
   | { op: 'targetToOwnersLibraryEnd'; target: EffectRef }
+  /** "Put target face-up exiled card into its owner's graveyard" (Pull from Eternity). */
+  | { op: 'exiledCardToGraveyard'; target: EffectRef }
+  /**
+   * "~ deals 2 damage to that permanent or player" (Ghyrson Starn, Kelermorph): the one the damage
+   * of a `sourceDealsDamage` trigger was dealt to.
+   */
+  | { op: 'dealDamageToDamaged'; amount: Value }
+  /**
+   * "Exchange control of target noncreature spell and target creature. Then the spell's controller
+   * may choose new targets for it" (Sudden Substitution). Nothing is exchanged unless both are
+   * still legal under different controllers (CR 701.12b); the new targets are offered either way.
+   */
+  | { op: 'exchangeSpellAndPermanent'; target: EffectRef; secondTarget: EffectRef }
+  /**
+   * "Exile each opponent's graveyard. When you do, …" (Espers to Magicite, CR 603.12): `then` may
+   * target only the cards exiled this way.
+   */
+  | { op: 'exileOpponentsGraveyardsThen'; then: Ability }
+  /**
+   * "Roll the planar die" (Fractured Powerstone). Only a Planechase game has one (CR 901.3), and
+   * games here aren't, so nothing is rolled and nothing triggers (CR 706.7).
+   */
+  | { op: 'rollPlanarDie' }
   /** "Until your next turn, you can't be attacked except by [creatures]" (Island Sanctuary). */
   | { op: 'attackedOnlyByUntilYourTurn'; attackers: Selector }
   /** "Each commander creature you control deals damage equal to its power to that creature." */
@@ -6401,6 +6438,22 @@ export type TriggerHead =
       lifePaid?: true;
       /** "an ability of a creature or land": the permanent whose ability it is (Runic Armasaur). */
       sourceFilter?: Selector;
+    }
+  /**
+   * "Whenever a source you control deals damage" to one or more permanents or players (The Red
+   * Terror), spells included: once for each source in a damage event. With `eachHit`, once for each
+   * permanent or player it damages (Ghyrson Starn, Kelermorph).
+   */
+  | {
+      when: 'sourceDealsDamage';
+      player: 'you';
+      eachHit?: true;
+      /** "Exactly 1 damage". */
+      exactly?: number;
+      /** "Another source". */
+      other?: true;
+      /** "A red source". */
+      color?: Color;
     }
   /**
    * "Whenever damage that would be dealt to you is prevented" (Selfless Squire): queued once per

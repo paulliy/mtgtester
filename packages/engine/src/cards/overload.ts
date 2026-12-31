@@ -57,6 +57,7 @@ const targetFields = {
   stackSource: 'unsupported',
   spellTargets: 'unsupported',
   differentFromSlots: 'unsupported',
+  exiledIds: 'unsupported',
 } satisfies Record<keyof TargetSpec, FieldRole>;
 const returnFields = {
   op: 'lower',

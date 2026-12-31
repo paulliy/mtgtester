@@ -324,7 +324,9 @@ import {
 import { millForCreature, setHandsAside, takeHandsBack, turnRoomDoor } from './table-acts';
 import { phaseOutAnyOf, resolveInstantAct } from './instant-acts';
 import { resolveBargain } from './bargains';
+import { resolveClosingAct } from './closing-acts';
 import { opponentWithMostLife, resolveNamedAct } from './named-acts';
+import { queueSourceDamage } from './source-damage';
 import { resolveInstantTrade, stunDamaged, watchDamage } from './instant-trades';
 import {
   castFromGraveyardAsOnlySpell,
@@ -691,13 +693,14 @@ function sameNameGroup(
   also: SameNameAlso | undefined,
 ): EnginePermanent[] {
   if (also === undefined || perm.faceDown === true) return [perm];
+  const nameOf = (one: EnginePermanent) => computeCharacteristics(ctx, one).name ?? one.name;
   return [
     perm,
     ...ctx.state.battlefield.filter(
       (other) =>
         other !== perm &&
         other.faceDown !== true &&
-        other.name === perm.name &&
+        nameOf(other) === nameOf(perm) &&
         (also === 'permanents' || isCreaturePermanent(ctx, other)),
     ),
   ];
@@ -977,12 +980,19 @@ function sourceHasWither(ctx: GameContext, source: EffectSource): boolean {
 }
 
 /** Add to what this source has dealt this turn, for the player who controls it (Dragon Cultist). */
-function noteDamageBySource(ctx: GameContext, source: EffectSource, amount: number): void {
+function noteDamageBySource(
+  ctx: GameContext,
+  source: EffectSource,
+  amount: number,
+  hit: { permanentId: ObjectId; playerId?: undefined } | { playerId: PlayerId },
+): void {
   const byPlayer = ((ctx.state.turnHistory ??= {}).damageBySource ??= {});
   const own = (byPlayer[source.controllerId] ??= {});
   // A spell and a permanent of the same card are different objects, so different sources.
   const key = source.id ?? source.resolvingStackObject?.id ?? source.cardId;
   own[key] = (own[key] ?? 0) + amount;
+  const event = ctx.combatDamageEvent ?? ctx.damageDealtBatch;
+  queueSourceDamage(ctx, source, key, amount, hit, event);
 }
 
 /** Deal non-combat or combat damage from `source` to a creature. */
@@ -1046,7 +1056,7 @@ export function* dealDamageToCreature(
     if (!opts.combat) noteExcessDamageDealt(ctx, amount - neededToKill);
   }
   target.dealtDamageTurn = ctx.state.turnNumber;
-  noteDamageBySource(ctx, source, amount);
+  noteDamageBySource(ctx, source, amount, { permanentId: target.id });
   if (!opts.combat) ctx.damagedThisWay?.add(target.id);
   if (source.id !== undefined && target.damagedByThisTurn?.includes(source.id) !== true)
     (target.damagedByThisTurn ??= []).push(source.id);
@@ -1182,7 +1192,7 @@ export function* dealDamageToPlayer(
       source.controllerId,
     );
   }
-  noteDamageBySource(ctx, source, amount);
+  noteDamageBySource(ctx, source, amount, { playerId: target.id });
   ctx.state.damageDealtToPlayersThisTurn[target.id] =
     (ctx.state.damageDealtToPlayersThisTurn[target.id] ?? 0) + amount;
   // "…whose controller was dealt combat damage by this creature this turn" (Steel Hellkite) —
@@ -1416,7 +1426,7 @@ function* dealDamageToLoyaltyOrDefense(
   const have = counterCount(perm.counters, counterKind);
   if (counterKind === 'loyalty' && amount > have)
     ctx.state.excessDamageControllerIds.push(perm.controllerId);
-  noteDamageBySource(ctx, source, amount);
+  noteDamageBySource(ctx, source, amount, { permanentId: perm.id });
   // Beyond its loyalty or defense before the damage (CR 120.10).
   if (amount > have && !opts.combat) noteExcessDamageDealt(ctx, amount - have);
   if (!opts.combat) ctx.damagedThisWay?.add(perm.id);
@@ -3846,7 +3856,10 @@ function* executeAbilityEffects(
     return answer.index === 0;
   };
   /** The token a "copy of `original`, except …" effect of this ability makes (CR 707.2, 707.9). */
-  const copySpecOf = (original: EnginePermanent, options: TokenCopyFields) => {
+  const copySpecOf = (original: EnginePermanent, exceptions: TokenCopyFields) => {
+    // "It loses all other card types": its creature types go with the creature type (CR 205.1a).
+    const options: TokenCopyFields =
+      exceptions.setTypes === undefined ? exceptions : { ...exceptions, setCreatureSubtypes: [] };
     const plainCopy = tokenSpecCopying(ctx, original, options.exceptNonLegendary === true);
     const copied = options.exceptLegendary === true ? madeLegendaryCopy(plainCopy) : plainCopy;
     const definition = copied.copyDefinition;
@@ -3906,6 +3919,7 @@ function* executeAbilityEffects(
           }
         : {}),
       ...copiedSubtypes(baseSpec, options),
+      ...(options.setTypes === undefined ? {} : withCardTypes(baseSpec, options.setTypes)),
       ...(options.withCounters === undefined ? {} : { entryCounters: options.withCounters }),
     };
   };
@@ -5084,6 +5098,19 @@ function* executeAbilityEffects(
             const self = sourceObjectState(ctx, scope);
             return self !== undefined && 'attachedTo' in self ? self.attachedTo : null;
           },
+        });
+        break;
+      case 'exiledCardToGraveyard':
+      case 'dealDamageToDamaged':
+      case 'exchangeSpellAndPermanent':
+      case 'exileOpponentsGraveyardsThen':
+      case 'rollPlanarDie':
+        yield* resolveClosingAct(ctx, source, controller, effect, {
+          target: ref,
+          amount: amountOf,
+          chooseNewTargets: (spell) =>
+            chooseNewStackTargets(ctx, spell, spell.controllerId, source.name),
+          damaged: scope.triggerObjectId ?? scope.eventPlayerId,
         });
         break;
       case 'borrowCreatureToAttack':
@@ -22714,6 +22741,7 @@ function withCopyExceptions<T extends CardDefinition | BackFace>(
   return {
     ...face,
     ...copiedSubtypes(face, options),
+    ...(options.setTypes === undefined ? {} : withCardTypes(face, options.setTypes)),
     colors: [...new Set([...(options.setColors ?? face.colors), ...(options.addColors ?? [])])],
     keywords: withoutReplacedKeywords(face.keywords, options),
     triggers: [...face.triggers, ...(options.addTriggers ?? [])],
@@ -22729,6 +22757,23 @@ function withCopyExceptions<T extends CardDefinition | BackFace>(
       ),
       ...(options.addStaticEffects ?? []),
     ],
+  };
+}
+
+/** "It's an artifact and it loses all other card types" (Espers to Magicite). */
+function withCardTypes(
+  base: { typeLine: string; subtypes: readonly string[] },
+  types: readonly string[],
+): { types: string[]; subtypes: string[]; typeLine: string } {
+  const subtypes = base.subtypes.filter((subtype) => !CREATURE_TYPES.includes(subtype));
+  const supers = (base.typeLine.split(' — ')[0] ?? '')
+    .split(' ')
+    .filter((word) => ['Legendary', 'Basic', 'Snow', 'World', 'Token'].includes(word));
+  const left = [...supers, ...types].join(' ');
+  return {
+    types: [...types],
+    subtypes,
+    typeLine: subtypes.length === 0 ? left : `${left} — ${subtypes.join(' ')}`,
   };
 }
 

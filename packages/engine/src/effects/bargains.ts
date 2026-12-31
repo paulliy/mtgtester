@@ -28,6 +28,7 @@ import type {
 } from '../state/types';
 import { chooseCard } from './choose';
 import { computeCharacteristics } from './continuous';
+import { spellOrCardToLibraryEnd } from './closing-acts';
 import { pickAnyNumber } from './crowd';
 import { chooseDamageSource } from './damage-modifiers';
 import { flipCoin } from './library-splits';
@@ -373,7 +374,9 @@ export function* resolveBargain(
     }
     case 'targetToOwnersLibraryEnd': {
       const target = permanentAt(effect.target);
+      const id = tools.target(effect.target);
       if (target !== undefined) yield* returnToOwnerLibraryChoices(ctx, source.name, [target]);
+      else if (id !== null) yield* spellOrCardToLibraryEnd(ctx, source, id);
       return;
     }
     case 'attackedOnlyByUntilYourTurn':

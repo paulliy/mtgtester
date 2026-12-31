@@ -33,6 +33,12 @@ export function parseTableRule(lower: string): RuleStatic[] | null {
     'if you would roll one or more dice, instead roll that many dice plus one and ignore the lowest roll'
   )
     return [{ kind: 'rollsExtraDie' }];
+  // Ichor Elixir.
+  if (
+    lower ===
+    'if you would roll one or more planar dice, instead roll that many planar dice plus one and ignore one'
+  )
+    return [{ kind: 'rollsExtraPlanarDie' }];
   // Zilortha, Strength Incarnate.
   if (
     lower ===

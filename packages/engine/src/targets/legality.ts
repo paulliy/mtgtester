@@ -46,6 +46,7 @@ import type {
   EngineStackObject,
   GameContext,
 } from '../state/types';
+import { isExiledFaceDown } from '../view/face-down';
 import { assertNever } from '../utils/assert-never';
 import type { TargetContext } from './context';
 
@@ -73,6 +74,14 @@ export function targetDomainCandidates(ctx: GameContext, kind: TargetKind): Obje
         ...ctx.state.battlefield.map((p) => p.id),
         ...playersInApnapOrder(ctx).flatMap((player) => player.graveyard.map((card) => card.id)),
       ];
+    case 'spellNonlandPermanentOrGraveyardCard':
+      return [
+        ...ctx.state.stack.map((entry) => entry.id),
+        ...ctx.state.battlefield.map((p) => p.id),
+        ...playersInApnapOrder(ctx).flatMap((player) => player.graveyard.map((card) => card.id)),
+      ];
+    case 'cardInExile':
+      return ctx.state.exile.map((card) => card.id);
     case 'commanderInCommandZone':
       return playersInApnapOrder(ctx).flatMap((player) =>
         player.commandZone.map((card) => card.id),
@@ -299,6 +308,29 @@ export function targetIsLegal(
         candidate,
         context,
       );
+  }
+  if (kind === 'spellNonlandPermanentOrGraveyardCard') {
+    const isCard = ctx.state.players.some((player) =>
+      player.graveyard.some((card) => card.id === candidate),
+    );
+    return targetIsLegal(
+      ctx,
+      isCard
+        ? { kind: 'cardInGraveyard', graveyardOwnerScope: 'any' }
+        : { kind: 'spellOrNonlandPermanent' },
+      candidate,
+      context,
+    );
+  }
+  if (kind === 'cardInExile') {
+    if (spec.exiledIds?.includes(candidate) === false) return false;
+    const card = ctx.state.exile.find((entry) => entry.id === candidate);
+    return (
+      card !== undefined &&
+      !isExiledFaceDown(card) &&
+      (filter === undefined ||
+        selectMatches(offBattlefieldCandidate(ctx, card, card.ownerId), filter, source))
+    );
   }
   if (kind === 'cardInGraveyard') {
     // "Cards in graveyards can't be the targets of spells or abilities" (Ground Seal).
@@ -568,6 +600,7 @@ export function permanentMatchesKind(
       );
     case 'nonlandPermanent':
     case 'spellOrNonlandPermanent':
+    case 'spellNonlandPermanentOrGraveyardCard':
       return !types.includes('Land');
     case 'permanent':
     case 'spellOrPermanent':
@@ -583,6 +616,7 @@ export function permanentMatchesKind(
     case 'spell':
     case 'stackObject':
     case 'cardInGraveyard':
+    case 'cardInExile':
     case 'noncreatureSpell':
     case 'commanderInCommandZone':
       return false;

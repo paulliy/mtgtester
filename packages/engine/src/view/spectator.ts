@@ -28,7 +28,7 @@ import type {
   SpectatorState,
 } from '@mtg/shared';
 import { COMMANDER_DAMAGE_LETHAL } from '@mtg/shared';
-import { faceDownExileVisibleTo } from './face-down';
+import { faceDownExileVisibleTo, isExiledFaceDown } from './face-down';
 import { computeCharacteristics } from '../effects/continuous';
 import { manaSourcesFor, scryfallIdOf } from '../state/queries';
 import { copyImageFace, knownHandOf, playerById } from '../state/objects';
@@ -439,19 +439,6 @@ export const PLAYER_BOARD_DISCLOSURE = {
   faceDownCard: FACE_DOWN_CARD_FIELDS,
   hiddenCommander: HIDDEN_COMMANDER_FIELDS,
 } as const;
-
-/**
- * A card exiled face down. `moveObject` sets the flag; foretold and hideaway cards are also
- * recognized directly, so a path that marks one without the flag still fails closed.
- */
-function isExiledFaceDown(card: EngineCardObject | undefined): boolean {
-  return (
-    card !== undefined &&
-    (card.exiledFaceDown === true ||
-      card.foretold !== undefined ||
-      card.attachedToCardId !== undefined)
-  );
-}
 
 /** Is a commander somewhere only its owner may look: a hand, a library, or face down? */
 function commanderHidden(ctx: GameContext, commander: SpectatorCommander): boolean {

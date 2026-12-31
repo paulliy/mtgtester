@@ -170,4 +170,53 @@ export const BARGAIN_BLOCKS: readonly (readonly [RegExp, Block])[] = [
       },
     ],
   ],
+  // Endless Detour.
+  [
+    /^the owner of target spell, nonland permanent, or card in a graveyard puts it on their choice of the top or bottom of their library$/,
+    (_m, slot) => [
+      {
+        op: 'targetToOwnersLibraryEnd',
+        target: slot({ kind: 'spellNonlandPermanentOrGraveyardCard' }),
+      },
+    ],
+  ],
+  // Pull from Eternity.
+  [
+    /^put target face-up exiled card into its owner's graveyard$/,
+    (_m, slot) => [{ op: 'exiledCardToGraveyard', target: slot({ kind: 'cardInExile' }) }],
+  ],
+  // Sudden Substitution.
+  [
+    /^exchange control of target noncreature spell and target creature\. then the spell's controller may choose new targets for it$/,
+    (_m, slot) => [
+      {
+        op: 'exchangeSpellAndPermanent',
+        target: slot({ kind: 'noncreatureSpell' }),
+        secondTarget: slot({ kind: 'creature' }),
+      },
+    ],
+  ],
+  // Espers to Magicite.
+  [
+    /^exile each opponent's graveyard\. when you do, choose up to one target creature card exiled this way\. create a token that's a copy of that card, except it's an artifact and it loses all other card types$/,
+    () => [
+      {
+        op: 'exileOpponentsGraveyardsThen',
+        then: {
+          kind: 'triggered',
+          targets: [{ kind: 'cardInExile', filter: CREATURE, count: { min: 0, max: 1 } }],
+          effects: [
+            {
+              op: 'copyCardToken',
+              from: 'target',
+              targetSlot: 0,
+              copy: { setTypes: ['Artifact'] },
+            },
+          ],
+          description:
+            "Choose up to one target creature card exiled this way. Create a token that's a copy of that card, except it's an artifact and it loses all other card types.",
+        },
+      },
+    ],
+  ],
 ];

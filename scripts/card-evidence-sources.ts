@@ -32,6 +32,8 @@ export const SOURCE_FILES = [
   'packages/engine/src/effects/sorcery-games.ts',
   'packages/engine/src/effects/trigger-gambits.ts',
   'packages/engine/src/effects/named-acts.ts',
+  'packages/engine/src/effects/source-damage.ts',
+  'packages/engine/src/effects/closing-acts.ts',
   'packages/engine/src/effects/trigger-rites.ts',
   'packages/engine/src/effects/votes.ts',
   'packages/engine/src/effects/per-player.ts',

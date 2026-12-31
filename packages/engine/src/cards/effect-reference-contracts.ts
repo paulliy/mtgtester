@@ -3,7 +3,7 @@ import type { Selector } from './selector';
 import { assertNever } from '../utils/assert-never';
 
 export type TargetDomain =
-  'permanent' | 'player' | 'spell' | 'stackAbility' | 'graveyard' | 'command';
+  'permanent' | 'player' | 'spell' | 'stackAbility' | 'graveyard' | 'exile' | 'command';
 export interface ReferenceContract {
   domains: readonly TargetDomain[];
   selection: 'ordinary' | 'counted';
@@ -51,6 +51,7 @@ const graveyard: ReferenceContract = {
   domains: ['graveyard'],
   selection: 'ordinary',
 };
+const exiled: ReferenceContract = { domains: ['exile'], selection: 'ordinary' };
 const spell: ReferenceContract = { domains: ['spell'], selection: 'ordinary' };
 const stack: ReferenceContract = {
   domains: ['spell', 'stackAbility'],
@@ -172,7 +173,14 @@ export const EFFECT_REFERENCE_CONTRACTS = {
   packStrike: { target: permanent },
   flickerHostWithAuras: {},
   returnHostWithAuras: {},
-  targetToOwnersLibraryEnd: { target: permanent },
+  targetToOwnersLibraryEnd: {
+    target: { domains: ['permanent', 'spell', 'graveyard'], selection: 'ordinary' },
+  },
+  exiledCardToGraveyard: { target: exiled },
+  dealDamageToDamaged: {},
+  exchangeSpellAndPermanent: { target: spell, secondTarget: permanent },
+  exileOpponentsGraveyardsThen: {},
+  rollPlanarDie: {},
   attackedOnlyByUntilYourTurn: {},
   eachDealsPowerTo: { target: permanent },
   swapForRevealed: { target: optionalRef(permanent), targetSlot: optionalRef(many(permanent)) },
@@ -886,7 +894,10 @@ export const EFFECT_REFERENCE_CONTRACTS = {
   extraCombatPhase: {},
   extraBeginningPhase: {},
   extraUpkeepStep: {},
-  copyCardToken: { target: optionalRef(graveyard), targetSlot: optionalRef(many(graveyard)) },
+  copyCardToken: {
+    target: optionalRef(graveyard),
+    targetSlot: optionalRef(many({ domains: ['graveyard', 'exile'], selection: 'ordinary' })),
+  },
   eachPlayerChoosesThenDestroy: {},
   exileCreaturesForTokens: {},
   becomeMonarch: {},
@@ -1051,6 +1062,10 @@ export function targetDomains(kind: TargetKind): readonly TargetDomain[] {
       return ['graveyard'];
     case 'creatureOrCreatureCard':
       return ['permanent', 'graveyard'];
+    case 'spellNonlandPermanentOrGraveyardCard':
+      return ['spell', 'permanent', 'graveyard'];
+    case 'cardInExile':
+      return ['exile'];
     case 'commanderInCommandZone':
       return ['command'];
     case 'anyTarget':

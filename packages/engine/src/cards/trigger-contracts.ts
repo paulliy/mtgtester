@@ -89,6 +89,7 @@ export function triggerEventFamily(
     case 'proliferates':
     case 'surveils':
     case 'activatesAbility':
+    case 'sourceDealsDamage':
     case 'damagePreventedToPlayer':
     case 'playerDealtDamage':
     case 'commitsCrime':
@@ -147,6 +148,7 @@ export function triggerProvidesEventPlayer(when: TriggerHead['when']): boolean {
     case 'proliferates':
     case 'surveils':
     case 'activatesAbility':
+    case 'sourceDealsDamage':
     case 'damagePreventedToPlayer':
     case 'playerDealtDamage':
     case 'commitsCrime':
@@ -292,6 +294,9 @@ export function validateTriggerHead(value: unknown, path: string, issues: Author
                   ? ['sourceController', 'noncombat', 'minAmount']
                   : []),
                 ...(head['when'] === 'activatesAbility' ? ['lifePaid', 'sourceFilter'] : []),
+                ...(head['when'] === 'sourceDealsDamage'
+                  ? ['eachHit', 'exactly', 'other', 'color']
+                  : []),
                 ...(head['when'] === 'losesLife' || head['when'] === 'gainsLife'
                   ? ['firstTimeEachTurn']
                   : []),
@@ -677,6 +682,7 @@ export function validateTriggerHead(value: unknown, path: string, issues: Author
             head['when'] === 'surveils' ||
             head['when'] === 'expends' ||
             head['when'] === 'rollsDice' ||
+            head['when'] === 'sourceDealsDamage' ||
             head['when'] === 'fullyUnlocksRoom'
           ? ['you']
           : head['when'] === 'commitsCrime'

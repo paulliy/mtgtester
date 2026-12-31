@@ -475,7 +475,9 @@ function* sbaPass(ctx: GameContext, resume?: object): GameGen<boolean> {
           prompt: `You control ${group.length} legendary permanents named ${name}. Choose one to keep; the rest go to their owners' graveyards.`,
           options: group.map((p) => ({
             type: 'keepLegend',
-            description: `Keep ${name} (${p.id})`,
+            // One an effect renamed is told apart by the name on its card (Witness Protection).
+            description:
+              p.name === name ? `Keep ${name} (${p.id})` : `Keep ${name} (${p.name}, ${p.id})`,
             payload: p.id,
           })),
         };
@@ -730,9 +732,10 @@ function findBattlefieldSba(ctx: GameContext): BattlefieldSba | undefined {
         )
       )
         continue;
-      const group = byName.get(perm.name) ?? [];
+      const name = charsOf(perm).name ?? perm.name;
+      const group = byName.get(name) ?? [];
       group.push(perm);
-      byName.set(perm.name, group);
+      byName.set(name, group);
     }
     for (const [name, group] of byName)
       if (group.length >= 2) return { kind: 'legendRule', player: player.id, name, group };
