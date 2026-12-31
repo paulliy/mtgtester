@@ -447,6 +447,18 @@ export function targetIsLegal(
         };
         if (!targeted.some((id) => id !== null && qualifies(id))) return false;
       }
+      if (spec.spellTargetsOnePermanentOrPlayer === true) {
+        const [only, ...others] = new Set(
+          [...entry.targets, ...Object.values(entry.countTargets ?? {}).flat()].filter(Boolean),
+        );
+        if (
+          only === undefined ||
+          others.length > 0 ||
+          (findPermanent(ctx, only) === undefined &&
+            !ctx.state.players.some((player) => (player.id as string) === only))
+        )
+          return false;
+      }
       if (spec.stackTargetsYouOrCreatureYouControl === true) {
         const targets = [...entry.targets, ...Object.values(entry.countTargets ?? {}).flat()];
         if (
@@ -766,6 +778,11 @@ function creatureTypesOf(ctx: GameContext, id: ObjectId): string[] {
   return computeCharacteristics(ctx, permanent).subtypes.filter((type) =>
     CREATURE_TYPES.includes(type),
   );
+}
+
+/** How many different players control these permanents. */
+export function controllersOf(ctx: GameContext, ids: readonly ObjectId[]): number {
+  return new Set(ids.map((id) => controllerOfPermanent(ctx, id))).size;
 }
 
 function controllerOfPermanent(ctx: GameContext, id: ObjectId): PlayerId | undefined {

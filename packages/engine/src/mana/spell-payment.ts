@@ -1,5 +1,6 @@
 import { playerLifeLocked } from '../state/phasing';
-import type { ObjectId, OracleId } from '@mtg/shared';
+
+import type { Color, ObjectId, OracleId } from '@mtg/shared';
 import type { AbilityCost } from '../cards/ability';
 import type { GameGen } from '../decisions';
 import { chooseCard } from '../effects/choose';
@@ -19,10 +20,19 @@ import {
   opponentsWhoCanGainLife,
 } from '../state/queries';
 import type { EnginePlayerState, GameContext } from '../state/types';
-import { planPayment, planWithMostColors, planWithMostSnow } from './cost';
+import { planPayment, planWithColors, planWithMostColors, planWithMostSnow } from './cost';
 import type { ManaSource, ParsedManaCost, PaymentPlan } from './cost';
 import { needsStatefulManaPayment, planStatefulManaPayment } from './stateful-payment';
 import { countWork } from '../work-counters';
+
+/** The colors a spell asks about as it resolves: "if {G}{W} was spent to cast this spell". */
+export function paidColorsRead(
+  definition: import('../cards/definition').CardDefinition | undefined,
+): Color[] {
+  return (definition?.spellAbility?.effects ?? []).flatMap((effect) =>
+    effect.op === 'ifColorsSpent' ? (effect.colors as Color[]) : [],
+  );
+}
 
 export interface SpellPaymentRequest {
   /** Already locked total mana cost, including reductions and additional mana costs. */
@@ -359,6 +369,7 @@ export function planSpellPayment(
       const countsSnowMana =
         request.spellDefinition?.spellAbility !== undefined &&
         JSON.stringify(request.spellDefinition.spellAbility).includes('"snowManaSpent"');
+      const paidColors = paidColorsRead(request.spellDefinition);
       const countsColors =
         request.spellDefinition !== undefined &&
         JSON.stringify([
@@ -399,7 +410,13 @@ export function planSpellPayment(
               lifeNeeded,
               energyDue,
             )
-          : (countsSnowMana ? planWithMostSnow : countsColors ? planWithMostColors : planPayment)(
+          : (paidColors.length > 0
+              ? planWithColors(paidColors)
+              : countsSnowMana
+                ? planWithMostSnow
+                : countsColors
+                  ? planWithMostColors
+                  : planPayment)(
               request.mana,
               player.manaEntries,
               usableFrom(player, sources, left, tappers),

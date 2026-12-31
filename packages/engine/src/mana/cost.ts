@@ -813,6 +813,39 @@ export function planWithMostColors(...args: Parameters<typeof planPayment>): Pay
 }
 
 /**
+ * `planPayment` for a spell that asks whether mana of `wanted` colors was spent to cast it (Mythos of
+ * Nethroi): as many of them as the payer can make go to its hybrid pips and generic cost.
+ */
+export function planWithColors(wanted: readonly Color[]): typeof planPayment {
+  return (...args) => {
+    const [cost, pool, sources, allows, life] = args;
+    const missing = wanted.filter((color) => cost.colored[color] === 0);
+    const picks = Array.from({ length: 2 ** missing.length - 1 }, (_, bits) =>
+      missing.filter((_color, index) => ((bits + 1) >> index) % 2 === 1),
+    ).sort((a, b) => b.length - a.length);
+    // These pips are generic mana, which K'rrik's life can't pay.
+    const budget = typeof life === 'object' ? { ...life } : life;
+    if (typeof budget === 'object') delete budget.blackForLife;
+    for (const colors of picks) {
+      const colored = { ...cost.colored };
+      const hybrid = [...(cost.hybrid ?? [])];
+      let generic = cost.generic;
+      for (const color of colors) {
+        colored[color] += 1;
+        const pip = hybrid.findIndex((symbols) => symbols.includes(color));
+        if (pip === -1) generic--;
+        else hybrid.splice(pip, 1);
+      }
+      if (generic < 0) continue;
+      const asked = { ...cost, generic, colored, hybrid };
+      const plan = planPayment(asked, pool, sources, allows, budget);
+      if (plan !== null) return { ...plan, resolvedCost: plan.resolvedCost ?? asked };
+    }
+    return planPayment(...args);
+  };
+}
+
+/**
  * `planPayment` for a spell that counts the snow mana spent to cast it (Blessing of Frost): as much
  * of the generic cost as can be is paid with snow mana, exactly as {S} pips would be.
  */

@@ -1,0 +1,465 @@
+{
+  "schemaVersion": 1,
+  "source": "packages/server/fixtures/edhrec-pinned-oracle.json",
+  "pinnedAt": "2026-12-31",
+  "cards": [
+    {
+      "sha256": "ff07a3cf89b4780ca1ddb046f5d4214589cd90a32c16b4d681ddc4acbd764b9d",
+      "card": {
+        "oracleId": "7849426d-895d-4dfe-a94d-b8df634618a5",
+        "scryfallId": "17dd0b7f-bd26-4a46-a7a1-bc65138d54ed",
+        "name": "Apple of Eden, Isu Relic",
+        "manaCost": "{4}",
+        "cmc": 4,
+        "colors": [],
+        "colorIdentity": [],
+        "typeLine": "Legendary Artifact",
+        "supertypes": [
+          "Legendary"
+        ],
+        "types": [
+          "Artifact"
+        ],
+        "subtypes": [],
+        "oracleText": "{T}, Pay 4 life, Sacrifice Apple of Eden: Look at target opponent's hand and exile those cards face down. You may play those cards this turn, and mana of any type can be spent to cast them. Until end of turn, whenever you play a land or cast a spell this way, its owner draws a card. At the beginning of the next end step, return the exiled cards to their owner's hand. Activate only as a sorcery.",
+        "power": null,
+        "toughness": null,
+        "loyalty": null,
+        "defense": null,
+        "keywords": [],
+        "layout": "normal",
+        "commanderLegality": "legal",
+        "isBasicLand": false
+      }
+    },
+    {
+      "sha256": "312b57f81bdb213072f53483c079dd3ce81a676c401b5ef292ea2d8faa56dd2d",
+      "card": {
+        "oracleId": "fc8247f5-f7b2-4fc4-a9ea-90babad5fa42",
+        "scryfallId": "279450ca-29df-430d-b803-7ce18196260e",
+        "name": "Batwing Brume",
+        "manaCost": "{1}{W/B}",
+        "cmc": 2,
+        "colors": [
+          "B",
+          "W"
+        ],
+        "colorIdentity": [
+          "B",
+          "W"
+        ],
+        "typeLine": "Instant",
+        "supertypes": [],
+        "types": [
+          "Instant"
+        ],
+        "subtypes": [],
+        "oracleText": "Prevent all combat damage that would be dealt this turn if {W} was spent to cast this spell. Each player loses 1 life for each attacking creature they control if {B} was spent to cast this spell. (Do both if {W}{B} was spent.)",
+        "power": null,
+        "toughness": null,
+        "loyalty": null,
+        "defense": null,
+        "keywords": [],
+        "layout": "normal",
+        "commanderLegality": "legal",
+        "isBasicLand": false
+      }
+    },
+    {
+      "sha256": "7a129a01bf0ccddc4723c2750de6ff8aa3526c624467bd90aab26ddb89307ab6",
+      "card": {
+        "oracleId": "3d177c04-9aa3-44b8-bbe4-df5de23a4ce6",
+        "scryfallId": "c936ebbd-512a-49a6-ab23-16ac34b4a3a9",
+        "name": "Chef's Kiss",
+        "manaCost": "{1}{R}{R}",
+        "cmc": 3,
+        "colors": [
+          "R"
+        ],
+        "colorIdentity": [
+          "R"
+        ],
+        "typeLine": "Instant",
+        "supertypes": [],
+        "types": [
+          "Instant"
+        ],
+        "subtypes": [],
+        "oracleText": "Gain control of target spell that targets only a single permanent or player. Copy it, then reselect the targets at random for the spell and the copy. The new targets can't be you or a permanent you control.",
+        "power": null,
+        "toughness": null,
+        "loyalty": null,
+        "defense": null,
+        "keywords": [],
+        "layout": "normal",
+        "commanderLegality": "legal",
+        "isBasicLand": false
+      }
+    },
+    {
+      "sha256": "9bf3f71c401bf34d1cc65bd451b8603e5912505f54d9136376297350f5cc4f5f",
+      "card": {
+        "oracleId": "f398a742-22c1-4da9-9d49-fdce2eb93d01",
+        "scryfallId": "9b99894b-c774-45c2-9ee9-4d6a8e7522f5",
+        "name": "Doom Reigns Supreme",
+        "manaCost": "{1}{B}",
+        "cmc": 2,
+        "colors": [
+          "B"
+        ],
+        "colorIdentity": [
+          "B"
+        ],
+        "typeLine": "Enchantment — Plan",
+        "supertypes": [],
+        "types": [
+          "Enchantment"
+        ],
+        "subtypes": [
+          "Plan"
+        ],
+        "oracleText": "Whenever a Villain you control enters, each opponent loses 1 life and you gain 1 life. Put a plan counter on this enchantment.\nWhen the fifth plan counter is put on this enchantment, sacrifice it. When you do, target opponent exiles the top five cards of their library. You may cast up to two spells from among the exiled cards without paying their mana costs.",
+        "power": null,
+        "toughness": null,
+        "loyalty": null,
+        "defense": null,
+        "keywords": [],
+        "layout": "normal",
+        "commanderLegality": "legal",
+        "isBasicLand": false
+      }
+    },
+    {
+      "sha256": "64242ccc1ad12afc33e4bd3d96fe6f94896a647209f75e02a8e141163c175769",
+      "card": {
+        "oracleId": "01f8db27-1191-488e-b0d5-172821613c15",
+        "scryfallId": "49967eb9-5020-4f0a-8775-5114f6d96d75",
+        "name": "Eye of the Storm",
+        "manaCost": "{5}{U}{U}",
+        "cmc": 7,
+        "colors": [
+          "U"
+        ],
+        "colorIdentity": [
+          "U"
+        ],
+        "typeLine": "Enchantment",
+        "supertypes": [],
+        "types": [
+          "Enchantment"
+        ],
+        "subtypes": [],
+        "oracleText": "Whenever a player casts an instant or sorcery card, exile it. Then that player copies each instant or sorcery card exiled with this enchantment. For each copy, the player may cast the copy without paying its mana cost.",
+        "power": null,
+        "toughness": null,
+        "loyalty": null,
+        "defense": null,
+        "keywords": [],
+        "layout": "normal",
+        "commanderLegality": "legal",
+        "isBasicLand": false
+      }
+    },
+    {
+      "sha256": "9316f1f19eebfb229454d740de6e82a872ba9db7e2b08373417d7ee2c5677b1c",
+      "card": {
+        "oracleId": "ca2e0c8f-7ece-465f-9103-ba60712eacf7",
+        "scryfallId": "defbbd3a-0e7d-4af2-b25f-9003ddad0bf5",
+        "name": "Grip of Chaos",
+        "manaCost": "{4}{R}{R}",
+        "cmc": 6,
+        "colors": [
+          "R"
+        ],
+        "colorIdentity": [
+          "R"
+        ],
+        "typeLine": "Enchantment",
+        "supertypes": [],
+        "types": [
+          "Enchantment"
+        ],
+        "subtypes": [],
+        "oracleText": "Whenever a spell or ability is put onto the stack, if it has a single target, reselect its target at random. (Select from among all legal targets.)",
+        "power": null,
+        "toughness": null,
+        "loyalty": null,
+        "defense": null,
+        "keywords": [],
+        "layout": "normal",
+        "commanderLegality": "legal",
+        "isBasicLand": false
+      }
+    },
+    {
+      "sha256": "a8a8d3a1de10031665496b8c880a7de0ac4ea13f06440262adcf9d4b7118d0ac",
+      "card": {
+        "oracleId": "7ff7af5f-e4e3-40af-8882-756564bfa479",
+        "scryfallId": "e16c6ab7-cab9-4ee3-9f17-d6817f61efcc",
+        "name": "Guff Rewrites History",
+        "manaCost": "{2}{R}",
+        "cmc": 3,
+        "colors": [
+          "R"
+        ],
+        "colorIdentity": [
+          "R"
+        ],
+        "typeLine": "Instant",
+        "supertypes": [],
+        "types": [
+          "Instant"
+        ],
+        "subtypes": [],
+        "oracleText": "For each player, choose target nonenchantment, nonland permanent that player controls. Those permanents' owners shuffle them into their libraries. Each player who controlled one of those permanents exiles cards from the top of their library until they exile a nonland card, then puts the rest on the bottom of their library in a random order. Each player may cast the nonland card they exiled without paying its mana cost.",
+        "power": null,
+        "toughness": null,
+        "loyalty": null,
+        "defense": null,
+        "keywords": [],
+        "layout": "normal",
+        "commanderLegality": "legal",
+        "isBasicLand": false
+      }
+    },
+    {
+      "sha256": "e44c0bf9ac7c7d2531c54236436bf968f6645c6a9610940970bdae6ccf9419e1",
+      "card": {
+        "oracleId": "0b8adb9e-97a5-43d9-87d6-993f22edaf3b",
+        "scryfallId": "a9d007a2-163d-4e09-a70b-280a6fa3203b",
+        "name": "Gutter Grime",
+        "manaCost": "{4}{G}",
+        "cmc": 5,
+        "colors": [
+          "G"
+        ],
+        "colorIdentity": [
+          "G"
+        ],
+        "typeLine": "Enchantment",
+        "supertypes": [],
+        "types": [
+          "Enchantment"
+        ],
+        "subtypes": [],
+        "oracleText": "Whenever a nontoken creature you control dies, put a slime counter on this enchantment, then create a green Ooze creature token with \"This token's power and toughness are each equal to the number of slime counters on Gutter Grime.\"",
+        "power": null,
+        "toughness": null,
+        "loyalty": null,
+        "defense": null,
+        "keywords": [],
+        "layout": "normal",
+        "commanderLegality": "legal",
+        "isBasicLand": false
+      }
+    },
+    {
+      "sha256": "4589e756fde948995c0512e732427a98cf9e05f2031a56e2e8b0205562f84e27",
+      "card": {
+        "oracleId": "b34080fe-69d1-4cc9-9feb-c37762f26a23",
+        "scryfallId": "bdadc60f-942f-47e2-b8fc-51deb3d0b86d",
+        "name": "Immortal Obligation",
+        "manaCost": "{1}{W}",
+        "cmc": 2,
+        "colors": [
+          "W"
+        ],
+        "colorIdentity": [
+          "W"
+        ],
+        "typeLine": "Instant",
+        "supertypes": [],
+        "types": [
+          "Instant"
+        ],
+        "subtypes": [],
+        "oracleText": "Return target creature card from an opponent's graveyard to the battlefield under their control with a duty counter on it. For as long as that creature has a duty counter on it, it is goaded, can't attack you or a permanent you control, and can't block creatures you control.",
+        "power": null,
+        "toughness": null,
+        "loyalty": null,
+        "defense": null,
+        "keywords": [
+          "Goad"
+        ],
+        "layout": "normal",
+        "commanderLegality": "legal",
+        "isBasicLand": false
+      }
+    },
+    {
+      "sha256": "e4603d50154139ce4d7e8a0905d69446c49c91678ab9c2bf091582ed4d55f699",
+      "card": {
+        "oracleId": "5eef3d70-ef16-4722-8c3d-21a0311597bd",
+        "scryfallId": "1b32bae4-65e4-4bdb-8bc5-b98a5aac1568",
+        "name": "Jade Orb of Dragonkind",
+        "manaCost": "{2}{G}",
+        "cmc": 3,
+        "colors": [
+          "G"
+        ],
+        "colorIdentity": [
+          "G"
+        ],
+        "typeLine": "Artifact",
+        "supertypes": [],
+        "types": [
+          "Artifact"
+        ],
+        "subtypes": [],
+        "oracleText": "{T}: Add {G}. When you spend this mana to cast a Dragon creature spell, it enters with an additional +1/+1 counter on it and gains hexproof until your next turn. (It can't be the target of spells or abilities your opponents control.)",
+        "power": null,
+        "toughness": null,
+        "loyalty": null,
+        "defense": null,
+        "keywords": [],
+        "layout": "normal",
+        "commanderLegality": "legal",
+        "isBasicLand": false
+      }
+    },
+    {
+      "sha256": "a4628202b6c17f5434d784a2ecf6ed018e68f0ff4eebf2426038764d289bc078",
+      "card": {
+        "oracleId": "16da72a3-d980-4dd8-99f2-8191cce00978",
+        "scryfallId": "6abc24e1-e721-471a-9efd-547f320675b0",
+        "name": "Mythos of Nethroi",
+        "manaCost": "{2}{B}",
+        "cmc": 3,
+        "colors": [
+          "B"
+        ],
+        "colorIdentity": [
+          "B",
+          "G",
+          "W"
+        ],
+        "typeLine": "Instant",
+        "supertypes": [],
+        "types": [
+          "Instant"
+        ],
+        "subtypes": [],
+        "oracleText": "Destroy target nonland permanent if it's a creature or if {G}{W} was spent to cast this spell.",
+        "power": null,
+        "toughness": null,
+        "loyalty": null,
+        "defense": null,
+        "keywords": [],
+        "layout": "normal",
+        "commanderLegality": "legal",
+        "isBasicLand": false
+      }
+    },
+    {
+      "sha256": "cf5e1ef4516f346c02b414a1ce8a1db4e524811c2e24d87c8d81f681b053f0c2",
+      "card": {
+        "oracleId": "8104e454-77f5-4d38-894e-41ed0d74c17c",
+        "scryfallId": "7e6cf6b6-b4c1-4742-9be4-b3b15fbb0202",
+        "name": "Overburden",
+        "manaCost": "{1}{U}",
+        "cmc": 2,
+        "colors": [
+          "U"
+        ],
+        "colorIdentity": [
+          "U"
+        ],
+        "typeLine": "Enchantment",
+        "supertypes": [],
+        "types": [
+          "Enchantment"
+        ],
+        "subtypes": [],
+        "oracleText": "Whenever a player puts a nontoken creature onto the battlefield, that player returns a land they control to its owner's hand.",
+        "power": null,
+        "toughness": null,
+        "loyalty": null,
+        "defense": null,
+        "keywords": [],
+        "layout": "normal",
+        "commanderLegality": "legal",
+        "isBasicLand": false
+      }
+    },
+    {
+      "sha256": "4a8a05944561d7948106dd1fdef6a9d606304ddc496186b559e1bcecad82566b",
+      "card": {
+        "oracleId": "8586169f-cb8c-4424-ba64-a7c1cc00680e",
+        "scryfallId": "858aa831-b491-4f1e-bb56-33eeca14771d",
+        "name": "Possibility Storm",
+        "manaCost": "{3}{R}{R}",
+        "cmc": 5,
+        "colors": [
+          "R"
+        ],
+        "colorIdentity": [
+          "R"
+        ],
+        "typeLine": "Enchantment",
+        "supertypes": [],
+        "types": [
+          "Enchantment"
+        ],
+        "subtypes": [],
+        "oracleText": "Whenever a player casts a spell from their hand, that player exiles it, then exiles cards from the top of their library until they exile a card that shares a card type with it. That player may cast that card without paying its mana cost. Then they put all cards exiled with this enchantment on the bottom of their library in a random order.",
+        "power": null,
+        "toughness": null,
+        "loyalty": null,
+        "defense": null,
+        "keywords": [],
+        "layout": "normal",
+        "commanderLegality": "legal",
+        "isBasicLand": false
+      }
+    },
+    {
+      "sha256": "c70f4a1ddc9bf13eed9961c27aa21a836e00346af1bf899dc3ede3163671de5d",
+      "card": {
+        "oracleId": "9c0255ff-6579-4ce4-810d-01df9922ab33",
+        "scryfallId": "31e2ad37-73cf-4858-8a3a-fc1165cd21a7",
+        "name": "Sidequest: Play Blitzball // World Champion, Celestial Weapon",
+        "manaCost": "{2}{R}",
+        "cmc": 3,
+        "colors": [
+          "R"
+        ],
+        "colorIdentity": [
+          "R"
+        ],
+        "typeLine": "Enchantment",
+        "supertypes": [],
+        "types": [
+          "Enchantment"
+        ],
+        "subtypes": [],
+        "oracleText": "At the beginning of combat on your turn, target creature you control gets +2/+0 until end of turn.\nAt the end of combat on your turn, if a player was dealt 6 or more combat damage this turn, transform this enchantment, then attach it to a creature you control.",
+        "power": null,
+        "toughness": null,
+        "loyalty": null,
+        "defense": null,
+        "keywords": [
+          "Double Overdrive",
+          "Transform",
+          "Equip",
+          "Double"
+        ],
+        "layout": "transform",
+        "commanderLegality": "legal",
+        "isBasicLand": false,
+        "backFace": {
+          "name": "World Champion, Celestial Weapon",
+          "typeLine": "Legendary Artifact — Equipment",
+          "oracleText": "Double Overdrive — Equipped creature gets +2/+0 and has double strike.\nEquip {3} ({3}: Attach to target creature you control. Equip only as a sorcery.)",
+          "manaCost": null,
+          "colors": [
+            "R"
+          ],
+          "power": null,
+          "toughness": null,
+          "loyalty": null,
+          "defense": null
+        }
+      }
+    }
+  ]
+}

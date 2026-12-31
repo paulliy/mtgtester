@@ -38,6 +38,7 @@ const targetFields = {
   sharePermanentType: 'unsupported',
   shareCreatureType: 'unsupported',
   differentControllers: 'unsupported',
+  everyController: 'unsupported',
   graveyardOwnerSlot: 'unsupported',
   graveyardOwnerScope: 'unsupported',
   tapState: 'unsupported',
@@ -66,6 +67,7 @@ const targetFields = {
   orSpell: 'unsupported',
   stackSource: 'unsupported',
   spellTargets: 'unsupported',
+  spellTargetsOnePermanentOrPlayer: 'unsupported',
   differentFromSlots: 'unsupported',
   exiledIds: 'unsupported',
 } satisfies Record<keyof TargetSpec, FieldRole>;

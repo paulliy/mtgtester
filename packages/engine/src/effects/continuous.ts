@@ -1168,6 +1168,8 @@ function scopeOf(
   return {
     controllerId: source.controllerId,
     sourceCounters: work.get(source.cardId)?.perm.counters ?? {},
+    countersOnObject: (objectId, counter) =>
+      ctx.state.battlefield.find((perm) => perm.id === objectId)?.counters[counter] ?? 0,
     countPermanents: (selector, who) =>
       counted(selector, who, selectorReads(selector), () =>
         countMatching(ctx, work, selector, source, (perm) => {

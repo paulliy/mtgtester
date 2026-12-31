@@ -429,6 +429,11 @@ function validateTargets(
         !targetDomains(spec.kind).every((domain) => domain === 'permanent'))
     )
       issues.push({ path: at, message: 'different controllers requires counted permanents' });
+    if (
+      spec.everyController !== undefined &&
+      ((spec.everyController as unknown) !== true || spec.differentControllers !== true)
+    )
+      issues.push({ path: at, message: 'every controller requires different controllers' });
     if (spec.graveyardOwnerSlot !== undefined) {
       const dependency = targets[spec.graveyardOwnerSlot];
       if (

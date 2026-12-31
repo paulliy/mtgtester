@@ -541,6 +541,10 @@ export function evaluateValueIn(ctx: GameContext, value: Value, scope: ValueScop
       return scopeFact(scope, 'sacrificedLegendary');
     case 'sacrificedCardTypes':
       return scopeFact(scope, 'sacrificedCardTypes');
+    case 'countersOnObject': {
+      const holder = ctx.state.battlefield.find((perm) => perm.id === value.objectId);
+      return holder === undefined ? 0 : counterCount(holder.counters, value.counter);
+    }
     case 'countersOnSelf': {
       const facts = sourceObjectFacts(ctx, scope);
       return facts === undefined ? 0 : counterCount(facts.counters, value.counter);

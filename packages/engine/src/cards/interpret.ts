@@ -56,6 +56,7 @@ import {
   parseAffinity,
   parseHasAllActivatedAbilities,
 } from './grammar/ability-gifts';
+import { parseCounterThreshold, parsePaidSpellBlessing } from './grammar/final-acts';
 import { parseActivatedBlock } from './grammar/activated-blocks';
 import { parseInstantBlock } from './grammar/instant-blocks';
 import {
@@ -356,6 +357,10 @@ function substituteSelfName(text: string, name: string, legendary: boolean): str
   // Only a legendary card refers to itself by a short name (CR 201.5): "Wall of Mulch" writes
   // "Sacrifice a Wall", which is any Wall, not this one.
   if (!legendary) return out.replace(SELF_REFERENCE_RE, '~');
+  // "Sacrifice Apple of Eden" (Apple of Eden, Isu Relic): all of the name before its comma.
+  const comma = name.indexOf(',');
+  if (/ (?:of|the) /.test(name.slice(0, Math.max(0, comma))))
+    out = out.replace(wholeWord(escape(name.slice(0, comma))), '~');
   let shortAt = -1;
   for (const separator of [',', ' of ', ' the ']) {
     const at = name.indexOf(separator);
@@ -1328,8 +1333,8 @@ function parseManaProduction(effectText: string, card: OracleCard): ManaAbilityS
         wantedTargets.push(filter === undefined ? { kind } : { kind, filter });
         return wantedTargets.length - 1;
       };
-      const effects: Effect[] = [];
-      for (const sentence of splitSentences(m[3] as string)) {
+      const effects: Effect[] = [...(parsePaidSpellBlessing(m[3] as string) ?? [])];
+      for (const sentence of effects.length > 0 ? [] : splitSentences(m[3] as string)) {
         const parsed = parseEffectSentence(sentence, alloc, card);
         if (parsed === null) return null;
         appendSentenceEffects(effects, sentence, parsed);
@@ -6446,6 +6451,7 @@ function interpretOracleCard(card: OracleCard): CardDefinition {
   const staticEffects: StaticEffect[] = [];
   const othersEnterAs: NonNullable<CardDefinition['othersEnterAs']> = [];
   const additionalCountersOnEntry: { affects: Selector; counter: string; count: Value }[] = [];
+  const counterThresholdTriggers: NonNullable<CardDefinition['counterThresholdTriggers']> = [];
   const ruleStatics: RuleStatic[] = [];
   const entersWithCounters: Record<string, number | Value> = {};
   let entersWithCounterOfChoice: CardDefinition['entersWithCounterOfChoice'];
@@ -8300,6 +8306,13 @@ function interpretOracleCard(card: OracleCard): CardDefinition {
       }
     } // 4. A triggered ability.
     {
+      const threshold = parseCounterThreshold(line.toLowerCase());
+      if (threshold !== null) {
+        counterThresholdTriggers.push(threshold);
+        continue;
+      }
+    }
+    {
       let triggerText = line;
       let triggerEnd = lineIndex;
       const lowerLine = line.toLowerCase();
@@ -9617,6 +9630,7 @@ function interpretOracleCard(card: OracleCard): CardDefinition {
         ...(castRestriction === undefined ? {} : { castRestriction }),
         ...(entersUnlessDiscard === undefined ? {} : { entersUnlessDiscard }),
         ...(additionalCountersOnEntry.length > 0 ? { additionalCountersOnEntry } : {}),
+        ...(counterThresholdTriggers.length > 0 ? { counterThresholdTriggers } : {}),
         ...(othersEnterAs.length > 0 ? { othersEnterAs } : {}),
         ...(pathwayLand !== null
           ? { entersChoosingOption: pathwayLand.entersChoosingOption }

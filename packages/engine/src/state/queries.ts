@@ -91,6 +91,11 @@ export function getDefByOracleId(
   return def;
 }
 
+/** What a delayed triggered ability is called: the card whose effect made it (CR 603.7d-f). */
+export function delayedSourceName(ctx: GameContext, sourceOracleId: OracleId): string {
+  return ctx.defs.get(sourceOracleId)?.name ?? 'Delayed Trigger';
+}
+
 /**
  * A representative Scryfall printing id for image lookup; null for cards with none (tokens).
  * The one lookup every image-carrying projection (`view/spectator.ts`, `present.ts`) must share

@@ -1,0 +1,67 @@
+{
+  "schemaVersion": 1,
+  "card": "Gutter Grime",
+  "supportCards": [
+    {
+      "name": "Scenario Raze",
+      "typeLine": "Sorcery",
+      "manaCost": "{B}",
+      "oracleText": "Destroy target creature."
+    },
+    {
+      "name": "Scenario Bear",
+      "typeLine": "Creature — Bear",
+      "manaCost": "{1}",
+      "oracleText": "",
+      "power": "2",
+      "toughness": "2"
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "gutter-grime-oozes",
+      "title": "Gutter Grime: it grows",
+      "clauses": [1],
+      "instructions": ["Cast Scenario Raze on your Scenario Bear."],
+      "expectedOutcome": "Gutter Grime has its second slime counter, so the Ooze is a 2/2.",
+      "seats": {
+        "P1": {
+          "hand": ["Scenario Raze"],
+          "battlefield": [
+            {
+              "card": "Gutter Grime",
+              "counters": {
+                "slime": 1
+              }
+            },
+            "Scenario Bear",
+            "Swamp"
+          ]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/^Cast Scenario Raze/",
+          "targets": ["Scenario Bear"]
+        }
+      ],
+      "expect": [
+        {
+          "stats": {
+            "card": "Ooze",
+            "power": 2,
+            "toughness": 2
+          }
+        },
+        {
+          "counters": {
+            "card": "Gutter Grime",
+            "counter": "slime",
+            "equals": 2
+          }
+        }
+      ]
+    }
+  ]
+}

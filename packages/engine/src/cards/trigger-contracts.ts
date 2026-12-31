@@ -90,6 +90,7 @@ export function triggerEventFamily(
     case 'scries':
     case 'searchesLibrary':
     case 'votingFinished':
+    case 'putOntoStackWithOneTarget':
     case 'countersSpell':
     case 'proliferates':
     case 'surveils':
@@ -150,6 +151,7 @@ export function triggerProvidesEventPlayer(when: TriggerHead['when']): boolean {
     case 'scries':
     case 'searchesLibrary':
     case 'votingFinished':
+    case 'putOntoStackWithOneTarget':
     case 'countersSpell':
     case 'proliferates':
     case 'surveils':
@@ -291,6 +293,7 @@ export function validateTriggerHead(value: unknown, path: string, issues: Author
             'onlyTarget',
             'ordinal',
             'castFrom',
+            'cardOnly',
             'orCopies',
             'fromOrdinal',
             'sharesCreatureType',

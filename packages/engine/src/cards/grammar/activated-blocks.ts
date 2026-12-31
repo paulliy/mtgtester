@@ -32,6 +32,7 @@ import { constant, type Value } from '../value';
 
 import { parseDynamicCountValue } from './amount';
 import { parseCounterList } from './counter-lists';
+import { FINAL_ACTIVATED } from './final-acts';
 import { ANNOUNCED_X, parseSearchFilter, parseSpellFilter } from './subject';
 import { parseAmount } from './words';
 
@@ -1819,7 +1820,7 @@ export function parseActivatedBlock(
   targets: TargetSpec[],
 ): BlockReading | null {
   const body = text.toLowerCase().trim().replace(/\.$/, '');
-  for (const [pattern, read] of BLOCKS) {
+  for (const [pattern, read] of [...BLOCKS, ...FINAL_ACTIVATED]) {
     const match = body.match(pattern);
     if (match === null) continue;
     const slots: TargetSpec[] = [];

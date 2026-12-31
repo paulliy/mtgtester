@@ -51,6 +51,7 @@ function copiedPaymentFacts(
       treasureManaSpent: 0,
       snowManaSpent: 0,
       colorsOfManaSpent: 0,
+      ...(scope.manaColorsSpent === undefined ? {} : { manaColorsSpent: [] }),
     },
   };
 }

@@ -370,7 +370,12 @@ export interface EnginePermanent extends PermanentState, EngineObject, CastRecor
   /** A chosen assignment prohibition lasts through all combats of this turn. */
   assignsNoCombatDamageTurn?: number;
   /** A resolved effect's fixed attack prohibition, active while the named counter remains. */
-  cantAttackPlayerWhileCounter?: Array<{ playerId: PlayerId; counter: string }>;
+  cantAttackPlayerWhileCounter?: Array<{
+    playerId: PlayerId;
+    counter: string;
+    /** Also goaded by that player, and can't block their creatures (Immortal Obligation). */
+    bound?: true;
+  }>;
   /** The prepared designation (CR 722.3a). */
   prepared?: true;
   /** Attacker this creature is blocking, while in combat. */
@@ -851,6 +856,8 @@ export interface EngineStackObject extends StackObject {
   casualtyPaid?: number;
   /** What the permanent this spell becomes has gained (Serra Paragon, The Eighth Doctor). */
   permanentGains?: NonNullable<Extract<RuleStatic, { kind: 'playFromZone' }>['permanentGains']>;
+  /** What it gains as it enters, until that player's next turn (Jade Orb of Dragonkind). */
+  gainsUntilNextTurn?: { keyword: KeywordAbility; playerId: PlayerId }[];
   /** Counters its creature enters with (`castFromZone.creatureSpellGets`). */
   entersWithCounters?: Record<string, number>;
   /** The original hand-cast carried Rebound and should be exiled after resolving. */
@@ -1830,6 +1837,8 @@ export interface TurnHistory {
   damagedPlayers?: Record<ObjectId, PlayerId[]>;
   /** The damage each source has dealt, under the player who controlled it then (Dragon Cultist). */
   damageBySource?: Record<PlayerId, Record<string, number>>;
+  /** The combat damage each player was dealt this turn (Sidequest: Play Blitzball). */
+  combatDamageToPlayers?: Record<PlayerId, number>;
   /** Players dealt combat damage by a legendary creature (Blitzball). */
   combatDamagedByLegendaryCreature?: Record<PlayerId, true>;
   /** Players a permanent was put into the hand of from the battlefield (by owner). */

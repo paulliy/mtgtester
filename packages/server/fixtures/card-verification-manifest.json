@@ -67695,6 +67695,303 @@
         }
       ],
       "gameplayAiScenarioIds": []
+    },
+    "8586169f-cb8c-4424-ba64-a7c1cc00680e": {
+      "name": "Possibility Storm",
+      "oracleSha256": "4a8a05944561d7948106dd1fdef6a9d606304ddc496186b559e1bcecad82566b",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "Whenever a player casts a spell from their hand, that player exiles it, then exiles cards from the top of their library until they exile a card that shares a card type with it. That player may cast that card without paying its mana cost. Then they put all cards exiled with this enchantment on the bottom of their library in a random order.",
+          "implementation": [
+            "engine: the cast spell is exiled, cards are exiled until one shares a type, that one may be cast free, and the rest go to the bottom"
+          ],
+          "engineTestIds": [
+            "cards/possibility-storm.test.ts::possibility-storm-swaps-the-spell",
+            "final-acts.test.ts::possibility-storm — Possibility Storm: a card that shares a type, then all of it goes under"
+          ],
+          "viewerScenarioIds": ["possibility-storm-swaps-the-spell"]
+        }
+      ],
+      "gameplayAiScenarioIds": []
+    },
+    "01f8db27-1191-488e-b0d5-172821613c15": {
+      "name": "Eye of the Storm",
+      "oracleSha256": "64242ccc1ad12afc33e4bd3d96fe6f94896a647209f75e02a8e141163c175769",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "Whenever a player casts an instant or sorcery card, exile it. Then that player copies each instant or sorcery card exiled with this enchantment. For each copy, the player may cast the copy without paying its mana cost.",
+          "implementation": [
+            "engine: the cast card is exiled with the enchantment, and every card exiled with it is copied; the copies may be cast free"
+          ],
+          "engineTestIds": [
+            "cards/eye-of-the-storm.test.ts::eye-of-the-storm-gathers",
+            "final-acts.test.ts::eye-of-the-storm — Eye of the Storm: every exiled card is copied for whoever casts next"
+          ],
+          "viewerScenarioIds": ["eye-of-the-storm-gathers"]
+        }
+      ],
+      "gameplayAiScenarioIds": []
+    },
+    "7ff7af5f-e4e3-40af-8882-756564bfa479": {
+      "name": "Guff Rewrites History",
+      "oracleSha256": "a8a8d3a1de10031665496b8c880a7de0ac4ea13f06440262adcf9d4b7118d0ac",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "For each player, choose target nonenchantment, nonland permanent that player controls. Those permanents' owners shuffle them into their libraries. Each player who controlled one of those permanents exiles cards from the top of their library until they exile a nonland card, then puts the rest on the bottom of their library in a random order. Each player may cast the nonland card they exiled without paying its mana cost.",
+          "implementation": [
+            "engine: one target for each player, shuffled away together; each controller exiles until a nonland card and may cast it free"
+          ],
+          "engineTestIds": [
+            "cards/guff-rewrites-history.test.ts::guff-rewrites-history-redraws",
+            "final-acts.test.ts::guff-rewrites-history — Guff Rewrites History: one permanent each, shuffled away for a free spell"
+          ],
+          "viewerScenarioIds": ["guff-rewrites-history-redraws"]
+        }
+      ],
+      "gameplayAiScenarioIds": []
+    },
+    "ca2e0c8f-7ece-465f-9103-ba60712eacf7": {
+      "name": "Grip of Chaos",
+      "oracleSha256": "9316f1f19eebfb229454d740de6e82a872ba9db7e2b08373417d7ee2c5677b1c",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "Whenever a spell or ability is put onto the stack, if it has a single target, reselect its target at random. (Select from among all legal targets.)",
+          "implementation": [
+            "engine: a spell or ability put onto the stack with one target gets a random legal one"
+          ],
+          "engineTestIds": [
+            "cards/grip-of-chaos.test.ts::grip-of-chaos-picks-another",
+            "final-acts.test.ts::grip-of-chaos — Grip of Chaos: a single target is reselected, among the legal ones"
+          ],
+          "viewerScenarioIds": ["grip-of-chaos-picks-another"]
+        }
+      ],
+      "gameplayAiScenarioIds": []
+    },
+    "3d177c04-9aa3-44b8-bbe4-df5de23a4ce6": {
+      "name": "Chef's Kiss",
+      "oracleSha256": "7a129a01bf0ccddc4723c2750de6ff8aa3526c624467bd90aab26ddb89307ab6",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "Gain control of target spell that targets only a single permanent or player. Copy it, then reselect the targets at random for the spell and the copy. The new targets can't be you or a permanent you control.",
+          "implementation": [
+            "engine: control of the spell, a copy, and random targets that are neither you nor your permanents"
+          ],
+          "engineTestIds": [
+            "cards/chefs-kiss.test.ts::chefs-kiss-returns-it",
+            "final-acts.test.ts::chefs-kiss — Chef’s Kiss: the spell and its copy hit someone else"
+          ],
+          "viewerScenarioIds": ["chefs-kiss-returns-it"]
+        }
+      ],
+      "gameplayAiScenarioIds": []
+    },
+    "7849426d-895d-4dfe-a94d-b8df634618a5": {
+      "name": "Apple of Eden, Isu Relic",
+      "oracleSha256": "ff07a3cf89b4780ca1ddb046f5d4214589cd90a32c16b4d681ddc4acbd764b9d",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "{T}, Pay 4 life, Sacrifice Apple of Eden: Look at target opponent's hand and exile those cards face down. You may play those cards this turn, and mana of any type can be spent to cast them. Until end of turn, whenever you play a land or cast a spell this way, its owner draws a card. At the beginning of the next end step, return the exiled cards to their owner's hand. Activate only as a sorcery.",
+          "implementation": [
+            "engine: the hand is exiled face down and is yours to play this turn with any mana; each play draws its owner a card, and the rest returns at the end step"
+          ],
+          "engineTestIds": [
+            "cards/apple-of-eden-isu-relic.test.ts::apple-of-eden-isu-relic-borrows",
+            "final-acts.test.ts::apple-of-eden-isu-relic — Apple of Eden: their hand is yours this turn, and each play draws them a card"
+          ],
+          "viewerScenarioIds": ["apple-of-eden-isu-relic-borrows"]
+        }
+      ],
+      "gameplayAiScenarioIds": []
+    },
+    "b34080fe-69d1-4cc9-9feb-c37762f26a23": {
+      "name": "Immortal Obligation",
+      "oracleSha256": "4589e756fde948995c0512e732427a98cf9e05f2031a56e2e8b0205562f84e27",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "Return target creature card from an opponent's graveyard to the battlefield under their control with a duty counter on it. For as long as that creature has a duty counter on it, it is goaded, can't attack you or a permanent you control, and can't block creatures you control.",
+          "implementation": [
+            "engine: returned under its owner’s control with a duty counter; while it has one it is goaded, and can’t attack or block you"
+          ],
+          "engineTestIds": [
+            "cards/immortal-obligation.test.ts::immortal-obligation-binds",
+            "final-acts.test.ts::immortal-obligation — Immortal Obligation: goaded, and never at your throat"
+          ],
+          "viewerScenarioIds": ["immortal-obligation-binds"]
+        }
+      ],
+      "gameplayAiScenarioIds": []
+    },
+    "f398a742-22c1-4da9-9d49-fdce2eb93d01": {
+      "name": "Doom Reigns Supreme",
+      "oracleSha256": "9bf3f71c401bf34d1cc65bd451b8603e5912505f54d9136376297350f5cc4f5f",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "Whenever a Villain you control enters, each opponent loses 1 life and you gain 1 life. Put a plan counter on this enchantment.",
+          "implementation": ["interpreter: a drain and a plan counter for each Villain"],
+          "engineTestIds": [
+            "cards/doom-reigns-supreme.test.ts::doom-reigns-supreme-completes",
+            "final-acts.test.ts::doom-reigns-supreme — Doom Reigns Supreme: the fifth plan counter pays off"
+          ],
+          "viewerScenarioIds": ["doom-reigns-supreme-completes"]
+        },
+        {
+          "oracleText": "When the fifth plan counter is put on this enchantment, sacrifice it. When you do, target opponent exiles the top five cards of their library. You may cast up to two spells from among the exiled cards without paying their mana costs.",
+          "implementation": [
+            "engine: a trigger on the fifth plan counter, then up to two free casts from five exiled cards"
+          ],
+          "engineTestIds": [
+            "cards/doom-reigns-supreme.test.ts::doom-reigns-supreme-completes",
+            "final-acts.test.ts::doom-reigns-supreme — Doom Reigns Supreme: the fifth plan counter pays off"
+          ],
+          "viewerScenarioIds": ["doom-reigns-supreme-completes"]
+        }
+      ],
+      "gameplayAiScenarioIds": []
+    },
+    "0b8adb9e-97a5-43d9-87d6-993f22edaf3b": {
+      "name": "Gutter Grime",
+      "oracleSha256": "e44c0bf9ac7c7d2531c54236436bf968f6645c6a9610940970bdae6ccf9419e1",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "Whenever a nontoken creature you control dies, put a slime counter on this enchantment, then create a green Ooze creature token with \"This token's power and toughness are each equal to the number of slime counters on Gutter Grime.\"",
+          "implementation": [
+            "engine: a slime counter, then a token whose size reads the counters on this Gutter Grime"
+          ],
+          "engineTestIds": [
+            "cards/gutter-grime.test.ts::gutter-grime-oozes",
+            "final-acts.test.ts::gutter-grime — Gutter Grime: each Ooze is as big as the slime"
+          ],
+          "viewerScenarioIds": ["gutter-grime-oozes"]
+        }
+      ],
+      "gameplayAiScenarioIds": []
+    },
+    "5eef3d70-ef16-4722-8c3d-21a0311597bd": {
+      "name": "Jade Orb of Dragonkind",
+      "oracleSha256": "e4603d50154139ce4d7e8a0905d69446c49c91678ab9c2bf091582ed4d55f699",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "{T}: Add {G}. When you spend this mana to cast a Dragon creature spell, it enters with an additional +1/+1 counter on it and gains hexproof until your next turn. (It can't be the target of spells or abilities your opponents control.)",
+          "implementation": [
+            "engine: a trigger on the mana that marks the Dragon spell: one more +1/+1 counter, and hexproof until your next turn"
+          ],
+          "engineTestIds": [
+            "cards/jade-orb-of-dragonkind.test.ts::jade-orb-of-dragonkind-blesses",
+            "final-acts.test.ts::jade-orb-of-dragonkind — Jade Orb of Dragonkind: a Dragon paid with it"
+          ],
+          "viewerScenarioIds": ["jade-orb-of-dragonkind-blesses"]
+        }
+      ],
+      "gameplayAiScenarioIds": []
+    },
+    "8104e454-77f5-4d38-894e-41ed0d74c17c": {
+      "name": "Overburden",
+      "oracleSha256": "cf5e1ef4516f346c02b414a1ce8a1db4e524811c2e24d87c8d81f681b053f0c2",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "Whenever a player puts a nontoken creature onto the battlefield, that player returns a land they control to its owner's hand.",
+          "implementation": [
+            "interpreter: whoever gets a nontoken creature returns a land of theirs"
+          ],
+          "engineTestIds": [
+            "cards/overburden.test.ts::overburden-costs-a-land",
+            "final-acts.test.ts::overburden — Overburden: a land back for each nontoken creature"
+          ],
+          "viewerScenarioIds": ["overburden-costs-a-land"]
+        }
+      ],
+      "gameplayAiScenarioIds": []
+    },
+    "16da72a3-d980-4dd8-99f2-8191cce00978": {
+      "name": "Mythos of Nethroi",
+      "oracleSha256": "a4628202b6c17f5434d784a2ecf6ed018e68f0ff4eebf2426038764d289bc078",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "Destroy target nonland permanent if it's a creature or if {G}{W} was spent to cast this spell.",
+          "implementation": [
+            "engine: the colors of the mana spent are remembered with the spell, and the payment looks for the ones it asks about"
+          ],
+          "engineTestIds": [
+            "cards/mythos-of-nethroi.test.ts::mythos-of-nethroi-pays-the-colors",
+            "final-acts.test.ts::mythos-of-nethroi — Mythos of Nethroi: a creature always, anything else for {G}{W}"
+          ],
+          "viewerScenarioIds": ["mythos-of-nethroi-pays-the-colors"]
+        }
+      ],
+      "gameplayAiScenarioIds": []
+    },
+    "fc8247f5-f7b2-4fc4-a9ea-90babad5fa42": {
+      "name": "Batwing Brume",
+      "oracleSha256": "312b57f81bdb213072f53483c079dd3ce81a676c401b5ef292ea2d8faa56dd2d",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "Prevent all combat damage that would be dealt this turn if {W} was spent to cast this spell. Each player loses 1 life for each attacking creature they control if {B} was spent to cast this spell. (Do both if {W}{B} was spent.)",
+          "implementation": ["engine: each half checks its own color of mana spent"],
+          "engineTestIds": [
+            "cards/batwing-brume.test.ts::batwing-brume-does-both",
+            "final-acts.test.ts::batwing-brume — Batwing Brume: each color does its own half"
+          ],
+          "viewerScenarioIds": ["batwing-brume-does-both"]
+        }
+      ],
+      "gameplayAiScenarioIds": []
+    },
+    "9c0255ff-6579-4ce4-810d-01df9922ab33": {
+      "name": "Sidequest: Play Blitzball // World Champion, Celestial Weapon",
+      "oracleSha256": "c70f4a1ddc9bf13eed9961c27aa21a836e00346af1bf899dc3ede3163671de5d",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "At the beginning of combat on your turn, target creature you control gets +2/+0 until end of turn.",
+          "implementation": ["interpreter: +2/+0 at your combat"],
+          "engineTestIds": [
+            "cards/sidequest-play-blitzball-world-champion-celestial-weapon.test.ts::sidequest-play-blitzball-wins-the-cup",
+            "final-acts.test.ts::sidequest-play-blitzball — Sidequest: Play Blitzball: six combat damage to one player"
+          ],
+          "viewerScenarioIds": ["sidequest-play-blitzball-wins-the-cup"]
+        },
+        {
+          "oracleText": "At the end of combat on your turn, if a player was dealt 6 or more combat damage this turn, transform this enchantment, then attach it to a creature you control.",
+          "implementation": [
+            "engine: the combat damage each player was dealt is counted; it transforms and is attached to one of your creatures"
+          ],
+          "engineTestIds": [
+            "cards/sidequest-play-blitzball-world-champion-celestial-weapon.test.ts::sidequest-play-blitzball-wins-the-cup",
+            "final-acts.test.ts::sidequest-play-blitzball — Sidequest: Play Blitzball: six combat damage to one player"
+          ],
+          "viewerScenarioIds": ["sidequest-play-blitzball-wins-the-cup"]
+        },
+        {
+          "oracleText": "Double Overdrive — Equipped creature gets +2/+0 and has double strike.",
+          "implementation": ["interpreter: +2/+0 and double strike"],
+          "engineTestIds": [
+            "cards/sidequest-play-blitzball-world-champion-celestial-weapon.test.ts::sidequest-play-blitzball-wins-the-cup",
+            "final-acts.test.ts::sidequest-play-blitzball — Sidequest: Play Blitzball: six combat damage to one player"
+          ],
+          "viewerScenarioIds": ["sidequest-play-blitzball-wins-the-cup"]
+        },
+        {
+          "oracleText": "Equip {3} ({3}: Attach to target creature you control. Equip only as a sorcery.)",
+          "implementation": ["interpreter: equip"],
+          "engineTestIds": [],
+          "viewerScenarioIds": []
+        }
+      ],
+      "gameplayAiScenarioIds": []
     }
   }
 }

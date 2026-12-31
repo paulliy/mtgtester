@@ -205,7 +205,8 @@ export function crewOf(ctx: GameContext, vehicleId: ObjectId | undefined): Objec
 /** Remember that these creatures crewed the Vehicle this turn. */
 export function noteCrew(ctx: GameContext, vehicleId: ObjectId, crew: readonly ObjectId[]): void {
   const crewedBy = ((ctx.state.turnHistory ??= {}).crewedBy ??= {});
-  crewedBy[vehicleId] = [...(crewedBy[vehicleId] ?? []), ...crew];
+  // One that crewed it, untapped and crewed it again is still one creature.
+  crewedBy[vehicleId] = [...new Set([...(crewedBy[vehicleId] ?? []), ...crew])];
 }
 
 /** Whether "can't attack or block for as long as you control this Vehicle" holds a creature. */

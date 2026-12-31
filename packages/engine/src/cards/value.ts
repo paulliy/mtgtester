@@ -96,6 +96,8 @@ export interface ValueScope {
   snowManaSpent?: number;
   /** How many colors of mana were spent to cast this spell (converge, sunburst). */
   colorsOfManaSpent?: number;
+  /** The colors themselves, for "if {G}{W} was spent to cast this spell" (Mythos of Nethroi). */
+  manaColorsSpent?: readonly string[];
   /** Life paid to activate the ability that fired an `activatesAbility` trigger (Verrak). */
   lifePaid?: number;
   /** Energy paid by a preceding variable-payment effect in this same resolution. */
@@ -227,6 +229,7 @@ export type TriggerScope = Pick<
   | 'artifactManaSpent'
   | 'snowManaSpent'
   | 'colorsOfManaSpent'
+  | 'manaColorsSpent'
   | 'eventPlayerId'
   | 'attackGroupIds'
   | 'eventGroupIds'
@@ -526,6 +529,8 @@ export type Value =
   /** "card types among the sacrificed permanents" (Baba Lysaga). */
   | { kind: 'sacrificedCardTypes' }
   | { kind: 'countersOnSelf'; counter: string }
+  /** The counters on one permanent, named as a token is made (Gutter Grime's Oozes); 0 once it's gone. */
+  | { kind: 'countersOnObject'; objectId: string; counter: string }
   /** Total number of counters of every kind on the source permanent. */
   | { kind: 'allCountersOnSelf' }
   | { kind: 'countersOnTarget'; target: EffectRef; counter: string }
@@ -762,6 +767,7 @@ export function isDynamicValue(value: Value): boolean {
     case 'sacrificedManaValue':
     case 'sacrificedLegendary':
     case 'sacrificedCardTypes':
+    case 'countersOnObject':
     case 'countersOnSelf':
     case 'allCountersOnSelf':
     case 'countersOnTarget':
@@ -850,6 +856,7 @@ export function layerEvaluable(value: Value): boolean {
     case 'manaValueOfAffected':
     case 'cardsDrawnThisTurn':
     case 'cardsDiscardedThisTurn':
+    case 'countersOnObject':
     case 'countersOnSelf':
     case 'allCountersOnSelf':
     case 'greatestManaValueAmong':
@@ -994,6 +1001,7 @@ export function needsScope(value: Value): boolean {
     case 'sacrificedManaValue':
     case 'sacrificedLegendary':
     case 'sacrificedCardTypes':
+    case 'countersOnObject':
     case 'countersOnSelf':
     case 'allCountersOnSelf':
     case 'countersOnTarget':
@@ -1125,6 +1133,8 @@ export function devotionTo(
  */
 export type LayerValueScope = Pick<ValueScope, 'controllerId' | 'countPermanents'> & {
   sourceCounters?: Readonly<Record<string, number>>;
+  /** For `countersOnObject`: that permanent's counters of one kind, 0 when it's gone. */
+  countersOnObject?: (objectId: string, counter: string) => number;
   /** A mana ability's own source's power; the layer engine never offers it (CR 613.8). */
   sourcePower?: () => number;
   /** For `timesAttackedThisTurn`: the count of the one object the effect is being applied to. */
@@ -1208,6 +1218,10 @@ export function evaluateValue(ctx: GameContext, value: Value, scope?: LayerValue
       if (scope?.greatestManaValueAmong === undefined)
         throw new Error('engine bug: greatest mana value needs a layer evaluation scope');
       return scope.greatestManaValueAmong(value.selector, value.scope);
+    case 'countersOnObject':
+      if (scope?.countersOnObject === undefined)
+        throw new Error('engine bug: counters on an object need a layer evaluation scope');
+      return scope.countersOnObject(value.objectId, value.counter);
     case 'countersOnSelf':
       if (scope?.sourceCounters === undefined) {
         throw new Error('engine bug: source counters need a layer evaluation scope');

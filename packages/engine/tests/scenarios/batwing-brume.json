@@ -1,0 +1,77 @@
+{
+  "schemaVersion": 1,
+  "card": "Batwing Brume",
+  "supportCards": [
+    {
+      "name": "Scenario Bear",
+      "typeLine": "Creature — Bear",
+      "manaCost": "{1}",
+      "oracleText": "",
+      "power": "2",
+      "toughness": "2"
+    },
+    {
+      "name": "Scenario Cub",
+      "typeLine": "Creature — Bear",
+      "manaCost": "{1}",
+      "oracleText": "",
+      "power": "2",
+      "toughness": "2"
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "batwing-brume-does-both",
+      "title": "Batwing Brume: both halves",
+      "clauses": [1],
+      "instructions": [
+        "P2 attacks you with Scenario Bear and Scenario Cub.",
+        "Cast Batwing Brume with a Plains and a Swamp."
+      ],
+      "expectedOutcome": "No combat damage is dealt, and P2 loses 2 life. You are at 40 and P2 is at 38.",
+      "turn": {
+        "player": "P2",
+        "number": 5
+      },
+      "continue": {
+        "throughCombat": true,
+        "toPostcombatMain": true
+      },
+      "end": "gameOver",
+      "seats": {
+        "P1": {
+          "hand": ["Batwing Brume"],
+          "battlefield": ["Plains", "Swamp"]
+        },
+        "P2": {
+          "battlefield": ["Scenario Bear", "Scenario Cub"]
+        }
+      },
+      "script": [
+        {
+          "player": "P2",
+          "choose": "Declare attackers",
+          "targets": ["P1", "P1"]
+        },
+        {
+          "player": "P1",
+          "choose": "/^Cast Batwing Brume/"
+        }
+      ],
+      "expect": [
+        {
+          "life": {
+            "player": "P1",
+            "equals": 40
+          }
+        },
+        {
+          "life": {
+            "player": "P2",
+            "equals": 38
+          }
+        }
+      ]
+    }
+  ]
+}
