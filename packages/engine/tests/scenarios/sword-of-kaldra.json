@@ -1,0 +1,80 @@
+{
+  "schemaVersion": 1,
+  "card": "Sword of Kaldra",
+  "supportCards": [
+    {
+      "name": "Scenario Bear",
+      "typeLine": "Creature — Bear",
+      "manaCost": "{1}",
+      "oracleText": "",
+      "power": "2",
+      "toughness": "2"
+    },
+    {
+      "name": "Scenario Wall",
+      "typeLine": "Creature — Wall",
+      "manaCost": "{1}",
+      "oracleText": "",
+      "power": "1",
+      "toughness": "9"
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "sword-of-kaldra-exiles-a-blocker",
+      "title": "Sword of Kaldra: gone for good",
+      "clauses": [1, 2],
+      "instructions": ["Attack P2 with Scenario Bear. Scenario Wall blocks it."],
+      "expectedOutcome": "Scenario Wall survives 7 damage and is exiled.",
+      "continue": {
+        "throughCombat": true,
+        "toPostcombatMain": true
+      },
+      "seats": {
+        "P1": {
+          "battlefield": [
+            {
+              "card": "Sword of Kaldra",
+              "attachedTo": {
+                "player": "P1",
+                "card": "Scenario Bear"
+              }
+            },
+            "Scenario Bear"
+          ]
+        },
+        "P2": {
+          "battlefield": ["Scenario Wall"]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "Declare attackers",
+          "targets": ["P2"]
+        },
+        {
+          "player": "P2",
+          "choose": "Declare blockers",
+          "targets": ["Scenario Bear"]
+        }
+      ],
+      "expect": [
+        {
+          "zone": {
+            "player": "P2",
+            "zone": "exile",
+            "has": ["Scenario Wall"]
+          }
+        },
+        {
+          "stats": {
+            "card": "Scenario Bear",
+            "power": 7,
+            "toughness": 7
+          }
+        }
+      ]
+    }
+  ]
+}

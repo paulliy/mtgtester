@@ -6,12 +6,12 @@ Each of the 5917 cards in the [EDHREC ready list](edhrec-ready-list.md) that is 
 
 | Failing slot | Cards | Share of slots |
 | ------------ | ----: | -------------: |
-| line | 3947 | 19.72% |
-| subject | 943 | 4.42% |
-| effect | 569 | 2.56% |
+| line | 3973 | 19.78% |
+| subject | 928 | 4.38% |
+| effect | 568 | 2.55% |
 | cost | 185 | 0.62% |
-| target | 96 | 0.37% |
-| trigger event | 73 | 0.28% |
+| target | 94 | 0.36% |
+| trigger event | 65 | 0.25% |
 | condition | 62 | 0.20% |
 | amount | 31 | 0.09% |
 | card filter | 7 | 0.02% |
@@ -19,7 +19,7 @@ Each of the 5917 cards in the [EDHREC ready list](edhrec-ready-list.md) that is 
 
 `line` means no slot recorded a failure inside the line: the line matched no sentence shape at all.
 
-## line (3947)
+## line (3973)
 
 - 11 × `modular n` (Arcbound Ravager, Arcbound Crusher, Scrapyard Recombiner)
 - 10 × `when this land enters, it deals n damage to target opponent` (Abraded Bluffs, Bristling Backwoods, Jagged Barrens)
@@ -37,7 +37,7 @@ Each of the 5917 cards in the [EDHREC ready list](edhrec-ready-list.md) that is 
 - 5 × `suspend n—{m}` (Search for Tomorrow, Sol Talisman, Ancestral Vision)
 - 5 × `prowess` (Stormcatch Mentor, Queen Brahne, Monastery Swiftspear)
 
-## subject (943)
+## subject (928)
 
 - 26 × `target creature you control` (Bridgeworks Battle, Tyvar's Stand, Sylvan Safekeeper)
 - 25 × `~` (Yahenni, Undying Partisan, Paradise Druid, Poison Dart Frog)
@@ -46,16 +46,16 @@ Each of the 5917 cards in the [EDHREC ready list](edhrec-ready-list.md) that is 
 - 10 × `this creature enters or` (Stitcher's Supplier, Patron of the Arts, Vinereap Mentor)
 - 9 × `cards in your hand` (Sea Gate Restoration, Castle Locthwain, Alandra, Sky Dreamer)
 - 8 × `until end of turn, target creature` (Fake Your Own Death, Supernatural Stamina, Return to Action)
-- 7 × `whenever a creature` (Revenge of Ravens, Search the Premises, Isperia, Supreme Judge)
 - 6 × `this artifact enters or` (Ichor Wellspring, Prized Statue, Mycosynth Wellspring)
 - 6 × `as long as there` (Dragon's Rage Channeler, Quest for Renewal, The Swarmweaver)
 - 6 × `opponents you have` (Chittering Witch, Ethereal Investigator, Silverwing Squadron)
 - 6 × `another target creature you control` (Selfless Savior, Duke Ulder Ravengard, Starry-Eyed Skyrider)
+- 6 × `whenever a creature` (Revenge of Ravens, Search the Premises, Isperia, Supreme Judge)
 - 6 × `enchanted creature gets +n/+n,` (Vow of Duty, Vow of Lightning, Vow of Malice)
 - 5 × `that creature` (Tragic Slip, Reyav, Master Smith, Ogre Battledriver)
 - 5 × `creatures with different powers` (Augur of Autumn, Redemption Choir, Leinore, Autumn Sovereign)
 
-## effect (569)
+## effect (568)
 
 - 11 × `look at the top n cards of your library` (Experimental Augury, Flow State, Kamahl's Druidic Vow)
 - 7 × `attacking` (Ilharg, the Raze-Boar, Persistent Marshstalker, Minion of the Mighty)
@@ -91,7 +91,7 @@ Each of the 5917 cards in the [EDHREC ready list](edhrec-ready-list.md) that is 
 - 1 × `{m}{m}, exile this card from your graveyard: put a flying counter, a deathtouch counter, and a lifelink counter on target creature. activate only as a sorcery` (Qarsi Revenant)
 - 1 × `when this creature enters, create n tokens that are copies of target noncreature permanent, except they're p/t dragon creatures in addition to their other types, and they have flying` (Astral Dragon)
 
-## target (96)
+## target (94)
 
 - 13 × `creatures` (Protection Magic, Cauldron of Souls, Swashbuckler Extraordinaire)
 - 5 × `creatures you control` (Eerie Interlude, Guardian of Faith, Verdurous Gearhulk)
@@ -109,10 +109,9 @@ Each of the 5917 cards in the [EDHREC ready list](edhrec-ready-list.md) that is 
 - 1 × `artifact, target creature, target enchantment,` (Decimate)
 - 1 × `noncreature permanents` (Terastodon)
 
-## trigger event (73)
+## trigger event (65)
 
 - 4 × `whenever enchanted land is tapped for mana, its controller adds an additional n mana of any color` (Fertile Ground, Trace of Abundance, Buried in the Garden)
-- 2 × `whenever this equipment becomes unattached from a permanent, sacrifice that permanent` (Grafted Exoskeleton, Grafted Wargear)
 - 2 × `whenever enchanted land is tapped for mana, its controller adds an additional n mana in any combination of colors` (Dawn's Reflection, Market Festival)
 - 1 × `at the beginning of your next upkeep, pay {m}{m}{m}. if you don't, you lose the game` (Pact of Negation)
 - 1 × `{m}, {m}: add {m} for each creature you control` (Evendo, Waking Haven)
@@ -124,8 +123,9 @@ Each of the 5917 cards in the [EDHREC ready list](edhrec-ready-list.md) that is 
 - 1 × `when you sacrifice it, you may search your library for a basic land card, put it onto the battlefield tapped, then shuffle` (Heaped Harvest)
 - 1 × `creature tokens you control get +n/+n` (Inspiring Leader)
 - 1 × `whenever n or more creatures you control deal combat damage to n or more players this turn, you become the monarch` (Forth Eorlingas!)
-- 1 × `whenever a spell or ability an opponent controls destroys a noncreature permanent you control, you may destroy target permanent that opponent controls` (Karmic Justice)
 - 1 × `whenever n or more zombies you control deal combat damage to n or more of your opponents, you may draw cards equal to the number of opponents dealt damage this way. if you do, discard that many cards` (Hordewing Skaab)
+- 1 × `whenever n or more nontoken merfolk you control become tapped, create a p/t blue merfolk creature token with hexproof` (Deeproot Pilgrimage)
+- 1 × `you have no maximum hand size` (Nerd Rage)
 
 ## condition (62)
 

@@ -1,0 +1,63 @@
+{
+  "schemaVersion": 1,
+  "card": "Curse of Shaken Faith",
+  "supportCards": [
+    {
+      "name": "Scenario Trinket",
+      "typeLine": "Artifact",
+      "manaCost": "{1}",
+      "oracleText": ""
+    },
+    {
+      "name": "Scenario Pebble",
+      "typeLine": "Artifact",
+      "manaCost": "{1}",
+      "oracleText": ""
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "curse-of-shaken-faith-punishes-more",
+      "title": "Curse of Shaken Faith: one is enough",
+      "clauses": [2],
+      "instructions": ["In P2’s turn, P2 casts two artifacts."],
+      "expectedOutcome": "P2 takes 2 damage for the second one and is at 38.",
+      "turn": {
+        "player": "P2",
+        "number": 5
+      },
+      "seats": {
+        "P1": {
+          "battlefield": [
+            {
+              "card": "Curse of Shaken Faith",
+              "enchantedPlayer": "P2"
+            }
+          ]
+        },
+        "P2": {
+          "hand": ["Scenario Trinket", "Scenario Pebble"],
+          "battlefield": ["Plains", "Plains"]
+        }
+      },
+      "script": [
+        {
+          "player": "P2",
+          "choose": "/^Cast Scenario Trinket/"
+        },
+        {
+          "player": "P2",
+          "choose": "/^Cast Scenario Pebble/"
+        }
+      ],
+      "expect": [
+        {
+          "life": {
+            "player": "P2",
+            "equals": 38
+          }
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,75 @@
+{
+  "schemaVersion": 1,
+  "card": "Confusion in the Ranks",
+  "supportCards": [
+    {
+      "name": "Scenario Bear",
+      "typeLine": "Creature — Bear",
+      "manaCost": "{1}",
+      "oracleText": "",
+      "power": "2",
+      "toughness": "2"
+    },
+    {
+      "name": "Scenario Colossus",
+      "typeLine": "Creature — Giant",
+      "manaCost": "{4}",
+      "oracleText": "",
+      "power": "5",
+      "toughness": "5"
+    },
+    {
+      "name": "Scenario Brute",
+      "typeLine": "Creature — Ogre",
+      "manaCost": "{3}",
+      "oracleText": "",
+      "power": "4",
+      "toughness": "4"
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "confusion-in-the-ranks-trades-up",
+      "title": "Confusion in the Ranks: a fair trade",
+      "clauses": [1],
+      "instructions": ["Cast Scenario Bear.", "Choose P2’s Scenario Colossus."],
+      "expectedOutcome": "You control Scenario Colossus, and P2 controls Scenario Bear.",
+      "seats": {
+        "P1": {
+          "hand": ["Scenario Bear"],
+          "battlefield": ["Confusion in the Ranks", "Plains"]
+        },
+        "P2": {
+          "battlefield": ["Scenario Colossus", "Scenario Brute"]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/^Cast Scenario Bear/"
+        },
+        {
+          "player": "P1",
+          "choose": "/^Targets for/",
+          "targets": ["Scenario Colossus"]
+        }
+      ],
+      "expect": [
+        {
+          "zone": {
+            "player": "P1",
+            "zone": "battlefield",
+            "has": ["Scenario Colossus"]
+          }
+        },
+        {
+          "zone": {
+            "player": "P2",
+            "zone": "battlefield",
+            "has": ["Scenario Bear", "Scenario Brute"]
+          }
+        }
+      ]
+    }
+  ]
+}

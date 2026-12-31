@@ -1,0 +1,72 @@
+{
+  "schemaVersion": 1,
+  "card": "Echoing Assault",
+  "supportCards": [
+    {
+      "name": "Scenario Brute",
+      "typeLine": "Creature — Ogre",
+      "manaCost": "{3}",
+      "oracleText": "",
+      "power": "4",
+      "toughness": "4"
+    },
+    {
+      "name": "Scenario Wall",
+      "typeLine": "Creature — Wall",
+      "manaCost": "{1}",
+      "oracleText": "",
+      "power": "1",
+      "toughness": "6"
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "echoing-assault-doubles-up",
+      "title": "Echoing Assault: seeing double",
+      "clauses": [1, 2],
+      "instructions": [
+        "Attack P2 with Scenario Brute.",
+        "P2 has one creature, so it can’t block the token with menace."
+      ],
+      "expectedOutcome": "The token joins the attack. P2 takes 4 and 1 damage and is at 35.",
+      "continue": {
+        "throughCombat": true,
+        "toPostcombatMain": true
+      },
+      "seats": {
+        "P1": {
+          "battlefield": ["Echoing Assault", "Scenario Brute"]
+        },
+        "P2": {
+          "battlefield": ["Scenario Wall"]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "Declare attackers",
+          "targets": ["P2"]
+        },
+        {
+          "player": "P2",
+          "choose": "Declare blockers",
+          "targets": ["__no_block__"]
+        }
+      ],
+      "expect": [
+        {
+          "life": {
+            "player": "P2",
+            "equals": 35
+          }
+        },
+        {
+          "event": {
+            "type": "tokenCreated",
+            "count": 1
+          }
+        }
+      ]
+    }
+  ]
+}

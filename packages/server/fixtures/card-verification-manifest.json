@@ -65432,6 +65432,418 @@
         }
       ],
       "gameplayAiScenarioIds": []
+    },
+    "c48cf069-eb20-4a61-b58c-b031ec22a5f0": {
+      "name": "Grafted Wargear",
+      "oracleSha256": "6462c0239aef4e7fee043fb71a8cf045952c0567a6ea282c9f0778f098be22bd",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "Equipped creature gets +3/+2.",
+          "implementation": ["interpreter: +3/+2 for the equipped creature"],
+          "engineTestIds": [
+            "cards/grafted-wargear.test.ts::grafted-wargear-changes-hands",
+            "relic-acts.test.ts::grafted-wargear — Grafted Wargear: destroying the Equipment counts, and its first equip doesn’t"
+          ],
+          "viewerScenarioIds": ["grafted-wargear-changes-hands"]
+        },
+        {
+          "oracleText": "Whenever this Equipment becomes unattached from a permanent, sacrifice that permanent.",
+          "implementation": ["engine: a trigger as it comes off, which sacrifices what it was on"],
+          "engineTestIds": ["cards/grafted-wargear.test.ts::grafted-wargear-changes-hands"],
+          "viewerScenarioIds": ["grafted-wargear-changes-hands"]
+        },
+        {
+          "oracleText": "Equip {0} ({0}: Attach to target creature you control. Equip only as a sorcery.)",
+          "implementation": ["interpreter: equip"],
+          "engineTestIds": ["cards/grafted-wargear.test.ts::grafted-wargear-changes-hands"],
+          "viewerScenarioIds": ["grafted-wargear-changes-hands"]
+        }
+      ],
+      "gameplayAiScenarioIds": []
+    },
+    "35f63c60-b0a1-459d-bf51-a8549fb06930": {
+      "name": "Sword of Kaldra",
+      "oracleSha256": "06187229cf408ba1097d1db47509515dd47f0f75a09d0d442831736f7c5a34b1",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "Equipped creature gets +5/+5.",
+          "implementation": ["interpreter: +5/+5 for the equipped creature"],
+          "engineTestIds": ["cards/sword-of-kaldra.test.ts::sword-of-kaldra-exiles-a-blocker"],
+          "viewerScenarioIds": ["sword-of-kaldra-exiles-a-blocker"]
+        },
+        {
+          "oracleText": "Whenever equipped creature deals damage to a creature, exile that creature. (Exile it only if it's still on the battlefield.)",
+          "implementation": ["engine: the creature that was dealt damage is exiled"],
+          "engineTestIds": ["cards/sword-of-kaldra.test.ts::sword-of-kaldra-exiles-a-blocker"],
+          "viewerScenarioIds": ["sword-of-kaldra-exiles-a-blocker"]
+        },
+        {
+          "oracleText": "Equip {4} ({4}: Attach to target creature you control. Equip only as a sorcery.)",
+          "implementation": ["interpreter: equip"],
+          "engineTestIds": [
+            "relic-acts.test.ts::sword-of-kaldra — Sword of Kaldra: the creature that was dealt damage is exiled"
+          ],
+          "viewerScenarioIds": []
+        }
+      ],
+      "gameplayAiScenarioIds": []
+    },
+    "9ea58595-fcb9-455c-9558-b6a3fb2b83c5": {
+      "name": "Karmic Justice",
+      "oracleSha256": "a036409db2bffe37a15f0448bee9609e48f922ff69983965efd90d508490319a",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "Whenever a spell or ability an opponent controls destroys a noncreature permanent you control, you may destroy target permanent that opponent controls.",
+          "implementation": [
+            "engine: a trigger when an opponent’s spell or ability destroys your noncreature permanent, aimed at that opponent"
+          ],
+          "engineTestIds": [
+            "cards/karmic-justice.test.ts::karmic-justice-answers",
+            "relic-acts.test.ts::karmic-justice — Karmic Justice: an opponent’s spell destroys your artifact"
+          ],
+          "viewerScenarioIds": ["karmic-justice-answers"]
+        }
+      ],
+      "gameplayAiScenarioIds": []
+    },
+    "e477abb9-9b99-48a8-8c09-07b120b72540": {
+      "name": "Confusion in the Ranks",
+      "oracleSha256": "445547cf263341ac144c5564bff0b177354ffac7329a584bbaaa7f2bc3f6fd0b",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "Whenever an artifact, creature, or enchantment enters, its controller chooses target permanent another player controls that shares a card type with it. Exchange control of those permanents.",
+          "implementation": [
+            "engine: the entering permanent’s controller aims at another player’s permanent of the same type, and they trade"
+          ],
+          "engineTestIds": [
+            "cards/confusion-in-the-ranks.test.ts::confusion-in-the-ranks-trades-up",
+            "relic-acts.test.ts::confusion-in-the-ranks — Confusion in the Ranks: the creature’s controller picks, and both change hands"
+          ],
+          "viewerScenarioIds": ["confusion-in-the-ranks-trades-up"]
+        }
+      ],
+      "gameplayAiScenarioIds": []
+    },
+    "073551ca-2e84-4d49-8484-9890718cc483": {
+      "name": "Pandemonium",
+      "oracleSha256": "38a35dbf814e30cf4dd092fbb2b31c307950d913358743e106db0a7c6c7ab50c",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "Whenever a creature enters, that creature's controller may have it deal damage equal to its power to any target of their choice.",
+          "implementation": [
+            "engine: each entering creature’s controller aims and decides, and the creature deals the damage"
+          ],
+          "engineTestIds": [
+            "cards/pandemonium.test.ts::pandemonium-greets-a-creature",
+            "relic-acts.test.ts::pandemonium — Pandemonium: each creature’s controller decides and aims"
+          ],
+          "viewerScenarioIds": ["pandemonium-greets-a-creature"]
+        }
+      ],
+      "gameplayAiScenarioIds": []
+    },
+    "b636a16d-f5ca-443d-8e6f-a2c240700c36": {
+      "name": "Golden Argosy",
+      "oracleSha256": "dfbfda1fe2bd8d5a5840a902340e212169f9ebfe0a10fd6b7b8d5eb9863fb0a3",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "Whenever Golden Argosy attacks, exile each creature that crewed it this turn. Return them to the battlefield tapped under their owner's control at the beginning of the next end step.",
+          "implementation": [
+            "engine: the creatures that crewed it this turn are exiled, and return tapped at the next end step"
+          ],
+          "engineTestIds": [
+            "cards/golden-argosy.test.ts::golden-argosy-sets-sail",
+            "relic-acts.test.ts::golden-argosy — Golden Argosy: the crew is exiled, and comes back tapped at the next end step"
+          ],
+          "viewerScenarioIds": ["golden-argosy-sets-sail"]
+        },
+        {
+          "oracleText": "Crew 1 (Tap any number of creatures you control with total power 1 or more: This Vehicle becomes an artifact creature until end of turn.)",
+          "implementation": ["interpreter: crew 1"],
+          "engineTestIds": ["cards/golden-argosy.test.ts::golden-argosy-sets-sail"],
+          "viewerScenarioIds": ["golden-argosy-sets-sail"]
+        }
+      ],
+      "gameplayAiScenarioIds": []
+    },
+    "7f82bae3-feaa-4967-a843-32a4f72806d5": {
+      "name": "Subterranean Schooner",
+      "oracleSha256": "1031ec6d0502f5acc8de323fa9130f5aec746d9643793278aa05ddd23e2954a6",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "Whenever this Vehicle attacks, target creature that crewed it this turn explores. (Reveal the top card of your library. Put that card into your hand if it's a land. Otherwise, put a +1/+1 counter on that creature, then put the card back or put it into your graveyard.)",
+          "implementation": ["engine: only a creature that crewed it this turn can be the target"],
+          "engineTestIds": [
+            "cards/subterranean-schooner.test.ts::subterranean-schooner-explores",
+            "relic-acts.test.ts::subterranean-schooner — Subterranean Schooner: a creature that crewed it explores"
+          ],
+          "viewerScenarioIds": ["subterranean-schooner-explores"]
+        },
+        {
+          "oracleText": "Crew 1",
+          "implementation": ["interpreter: crew 1"],
+          "engineTestIds": ["cards/subterranean-schooner.test.ts::subterranean-schooner-explores"],
+          "viewerScenarioIds": ["subterranean-schooner-explores"]
+        }
+      ],
+      "gameplayAiScenarioIds": []
+    },
+    "ab7c0256-eea9-4e0d-932d-c25460eed836": {
+      "name": "Possession Engine",
+      "oracleSha256": "d4f5c2c45583700ba7587970d1e1b30209617e8ea32583f9a704c65b360e566d",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "When this Vehicle enters, gain control of target creature an opponent controls for as long as you control this Vehicle. That creature can't attack or block for as long as you control this Vehicle.",
+          "implementation": [
+            "engine: control of a creature, which can’t attack or block, for as long as you control the Vehicle"
+          ],
+          "engineTestIds": ["cards/possession-engine.test.ts::possession-engine-takes-a-pilot"],
+          "viewerScenarioIds": ["possession-engine-takes-a-pilot"]
+        },
+        {
+          "oracleText": "Crew 3",
+          "implementation": ["interpreter: crew 3"],
+          "engineTestIds": [
+            "relic-acts.test.ts::possession-engine — Possession Engine: the creature is yours and held back until the Vehicle goes"
+          ],
+          "viewerScenarioIds": []
+        }
+      ],
+      "gameplayAiScenarioIds": []
+    },
+    "ab4e9284-7904-413e-97b0-69793be79cc5": {
+      "name": "Fraying Sanity",
+      "oracleSha256": "11bd18f8595199a439479d1d3d276c21c8de78566d4ae6b6aa2998711385f8fe",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "Enchant player",
+          "implementation": ["interpreter: enchant player"],
+          "engineTestIds": [
+            "relic-acts.test.ts::fraying-sanity — Fraying Sanity: what the player milled this turn, again"
+          ],
+          "viewerScenarioIds": []
+        },
+        {
+          "oracleText": "At the beginning of each end step, enchanted player mills X cards, where X is the number of cards put into their graveyard from anywhere this turn.",
+          "implementation": [
+            "engine: a count of the cards put into that player’s graveyard this turn"
+          ],
+          "engineTestIds": [
+            "cards/fraying-sanity.test.ts::fraying-sanity-doubles-the-mill",
+            "relic-acts.test.ts::fraying-sanity — Fraying Sanity: what the player milled this turn, again"
+          ],
+          "viewerScenarioIds": ["fraying-sanity-doubles-the-mill"]
+        }
+      ],
+      "gameplayAiScenarioIds": []
+    },
+    "297494f0-1f79-4f77-b68b-6ed858e21f4e": {
+      "name": "Curse of Shaken Faith",
+      "oracleSha256": "1519ce3c24254ad426636f54c4146dca2be86c85fb5ce786bac1aa82547d828d",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "Enchant player",
+          "implementation": ["interpreter: enchant player"],
+          "engineTestIds": [
+            "relic-acts.test.ts::curse-of-shaken-faith — Curse of Shaken Faith: every spell after the first"
+          ],
+          "viewerScenarioIds": []
+        },
+        {
+          "oracleText": "Whenever enchanted player casts a spell other than the first spell they cast each turn or copies a spell, this Aura deals 2 damage to them.",
+          "implementation": [
+            "engine: every spell after that player’s first in a turn, and every copy"
+          ],
+          "engineTestIds": [
+            "cards/curse-of-shaken-faith.test.ts::curse-of-shaken-faith-punishes-more"
+          ],
+          "viewerScenarioIds": ["curse-of-shaken-faith-punishes-more"]
+        }
+      ],
+      "gameplayAiScenarioIds": []
+    },
+    "a96d24f1-7670-4cb2-9971-5dd1b4c67957": {
+      "name": "Web of Inertia",
+      "oracleSha256": "16b53e83d88a2b76078757dd4fb50ac1400f4c102fb21382ee8fdfac8843fae9",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "At the beginning of combat on each opponent's turn, that player may exile a card from their graveyard. If the player doesn't, creatures they control can't attack you this turn.",
+          "implementation": [
+            "engine: that player may exile a graveyard card, or can’t attack you this turn"
+          ],
+          "engineTestIds": [
+            "cards/web-of-inertia.test.ts::web-of-inertia-holds",
+            "relic-acts.test.ts::web-of-inertia — Web of Inertia: no card exiled, no attack on you"
+          ],
+          "viewerScenarioIds": ["web-of-inertia-holds"]
+        }
+      ],
+      "gameplayAiScenarioIds": []
+    },
+    "11e2f581-7c3c-4f2f-877f-e41540ab967e": {
+      "name": "Expedited Inheritance",
+      "oracleSha256": "0569d364a6d6213632603aebe2e4b6d84d41e4f9802eed59c2b2d1919bb7cc56",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "Whenever a creature is dealt damage, its controller may exile that many cards from the top of their library. They may play those cards until the end of their next turn.",
+          "implementation": [
+            "engine: the damaged creature’s controller may exile that many cards and play them until their next turn ends"
+          ],
+          "engineTestIds": [
+            "cards/expedited-inheritance.test.ts::expedited-inheritance-pays-out",
+            "relic-acts.test.ts::expedited-inheritance — Expedited Inheritance: the damaged creature’s controller gets the cards"
+          ],
+          "viewerScenarioIds": ["expedited-inheritance-pays-out"]
+        }
+      ],
+      "gameplayAiScenarioIds": []
+    },
+    "9b832f87-0bd5-47bd-ab9c-718bd9a6c441": {
+      "name": "Puca's Covenant",
+      "oracleSha256": "cf7b07b462883532946ef4835b67bec252f9a12baea1a0391ff00a5aa635fda6",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "Whenever a creature you control with a counter on it dies, you may return another target permanent card with mana value less than or equal to the number of counters on that creature from your graveyard to your hand. Do this only once each turn.",
+          "implementation": [
+            "engine: a card worth no more than the counters the dead creature had, once each turn"
+          ],
+          "engineTestIds": [
+            "cards/pucas-covenant.test.ts::pucas-covenant-trades-counters",
+            "relic-acts.test.ts::puca-s-covenant — Puca’s Covenant: a card worth no more than the counters it had"
+          ],
+          "viewerScenarioIds": ["pucas-covenant-trades-counters"]
+        }
+      ],
+      "gameplayAiScenarioIds": []
+    },
+    "d15dba3a-3b85-43fb-b5f3-c4d8d1e23b1d": {
+      "name": "Echoing Assault",
+      "oracleSha256": "0f0034341c9379ab4cdc75c30ea715fca4cf7c79a56c0f6a300e5ff84cba948b",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "Creature tokens you control have menace.",
+          "implementation": ["interpreter: menace for your creature tokens"],
+          "engineTestIds": [
+            "cards/echoing-assault.test.ts::echoing-assault-doubles-up",
+            "relic-acts.test.ts::echoing-assault — Echoing Assault: a 1/1 copy attacks the same player, with menace, and is sacrificed"
+          ],
+          "viewerScenarioIds": ["echoing-assault-doubles-up"]
+        },
+        {
+          "oracleText": "Whenever you attack a player, choose target nontoken creature that's attacking that player. Create a token that's a copy of that creature, except it's 1/1. The token enters tapped and attacking that player. Sacrifice it at the beginning of the next end step.",
+          "implementation": [
+            "engine: a 1/1 token copy of an attacker for each player attacked, sacrificed at the next end step"
+          ],
+          "engineTestIds": ["cards/echoing-assault.test.ts::echoing-assault-doubles-up"],
+          "viewerScenarioIds": ["echoing-assault-doubles-up"]
+        }
+      ],
+      "gameplayAiScenarioIds": []
+    },
+    "156b2228-f7b2-4816-b894-c4953a32c05f": {
+      "name": "Power Surge",
+      "oracleSha256": "67b5ce0eb3326819eb9fd5d969823037c7523c1abe1ce0d9db42dcc9278c7a0d",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "At the beginning of each player's upkeep, this enchantment deals X damage to that player, where X is the number of untapped lands they controlled at the beginning of this turn.",
+          "implementation": [
+            "engine: untapped lands counted as the turn begins, before anything untaps"
+          ],
+          "engineTestIds": [
+            "cards/power-surge.test.ts::power-surge-counts-idle-lands",
+            "relic-acts.test.ts::power-surge — Power Surge: lands left untapped before the untap step"
+          ],
+          "viewerScenarioIds": ["power-surge-counts-idle-lands"]
+        }
+      ],
+      "gameplayAiScenarioIds": []
+    },
+    "24c193cc-3f83-4414-8cac-8b9f48d5bb6d": {
+      "name": "Grappling Hook",
+      "oracleSha256": "4405f7d21af1ebda7a5cc4c28fdd34fc1a5e9a7f455a145ae65c31226b83b56b",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "Equipped creature has double strike.",
+          "implementation": ["interpreter: double strike for the equipped creature"],
+          "engineTestIds": ["cards/grappling-hook.test.ts::grappling-hook-pulls-a-blocker"],
+          "viewerScenarioIds": ["grappling-hook-pulls-a-blocker"]
+        },
+        {
+          "oracleText": "Whenever equipped creature attacks, you may have target creature block it this turn if able.",
+          "implementation": ["engine: the target must block that attacker this turn if able"],
+          "engineTestIds": ["cards/grappling-hook.test.ts::grappling-hook-pulls-a-blocker"],
+          "viewerScenarioIds": ["grappling-hook-pulls-a-blocker"]
+        },
+        {
+          "oracleText": "Equip {4}",
+          "implementation": ["interpreter: equip"],
+          "engineTestIds": [
+            "relic-acts.test.ts::grappling-hook — Grappling Hook: the target has to block it"
+          ],
+          "viewerScenarioIds": []
+        }
+      ],
+      "gameplayAiScenarioIds": []
+    },
+    "49b86b51-e1ef-4e27-84d2-66166481e0a5": {
+      "name": "Sentinel Tower",
+      "oracleSha256": "166051c212717821174a7ca9ec2663a1b0ec2c74ffe1a870fde680fa7caeba01",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "Whenever an instant or sorcery spell is cast during your turn, this artifact deals damage to any target equal to 1 plus the number of instant and sorcery spells cast before that spell this turn.",
+          "implementation": [
+            "engine: 1 plus the instants and sorceries cast before that spell this turn"
+          ],
+          "engineTestIds": [
+            "cards/sentinel-tower.test.ts::sentinel-tower-heats-up",
+            "relic-acts.test.ts::sentinel-tower — Sentinel Tower: one more damage for each spell before"
+          ],
+          "viewerScenarioIds": ["sentinel-tower-heats-up"]
+        }
+      ],
+      "gameplayAiScenarioIds": []
+    },
+    "ce1e6ae2-78c1-4bc6-bb73-bb025dd67a90": {
+      "name": "Historian's Boon",
+      "oracleSha256": "88b72638c3382de75de5f865494fc23d388aa049b2b57e546ae6c74a3ed52d9d",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "Whenever this enchantment or another nontoken enchantment you control enters, create a 1/1 white Soldier creature token.",
+          "implementation": ["interpreter: a Soldier for itself and other nontoken enchantments"],
+          "engineTestIds": [
+            "relic-acts.test.ts::historian-s-boon — Historian’s Boon: a Soldier for an enchantment and an Angel for a final chapter"
+          ],
+          "viewerScenarioIds": []
+        },
+        {
+          "oracleText": "Whenever the final chapter ability of a Saga you control triggers, create a 4/4 white Angel creature token with flying and vigilance.",
+          "implementation": ["engine: an event when a Saga’s final chapter ability triggers"],
+          "engineTestIds": [
+            "cards/historians-boon.test.ts::historians-boon-closes-the-book",
+            "relic-acts.test.ts::historian-s-boon — Historian’s Boon: a Soldier for an enchantment and an Angel for a final chapter"
+          ],
+          "viewerScenarioIds": ["historians-boon-closes-the-book"]
+        }
+      ],
+      "gameplayAiScenarioIds": []
     }
   }
 }
