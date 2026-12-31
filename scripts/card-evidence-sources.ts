@@ -1883,6 +1883,8 @@ export const SOURCE_FILES = [
   'packages/engine/tests/scenarios/safe-passage.json',
   'packages/engine/tests/scenarios/saffi-eriksdotter.json',
   'packages/engine/tests/scenarios/saheeli-sublime-artificer.json',
+  'packages/engine/tests/scenarios/blood-celebrant.json',
+  'packages/engine/tests/scenarios/shadowblood-ridge.json',
   'packages/engine/tests/scenarios/samurais-katana.json',
   'packages/engine/tests/scenarios/samut-tyrant-of-naktamun.json',
   'packages/engine/tests/scenarios/samut-vizier-of-naktamun.json',

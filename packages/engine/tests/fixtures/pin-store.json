@@ -309,6 +309,7 @@
     "Blitzball": "1a9403783a9135c0345fab911df426d03dda449ba937063120ebfc19f4e57ece",
     "Bloated Processor": "013f3dc83c0c22e138b29100a4a67b75cbde1dd06388a5a90dd17f89e99239ef",
     "Bloatfly Swarm": "fd72015022eae366df95cbddf0b3aca88754facf1b9d08755c5018300bc8182a",
+    "Blood Celebrant": "752e91dde4bbd6c4d56da1447e20d056a97d6bdb99367035caa473aac1bc085c",
     "Blood Curdle": "7738355df8c304975c65cd8246e0de8c615812f4cea9be2c76d9ab96051ae875",
     "Blood Seeker": "bb2f08e47165fc508f73d49f6e8afeb48a5014d7e66123765f8f431443e63bd9",
     "Bloodletter of Aclazotz": "0f1d16c68f687791c8558c53503a2ff720f9437877b7eb20ec4bd170dd53daa8",
@@ -2671,6 +2672,7 @@
     "Shadow Rift": "de4f17badb925d38ca51f865367b9e38de2c9c2d4b47303e9a211d905b293729",
     "Shadow Sliver": "b089605770167631ddddc441176158543ae7639128537a708fdfa931ee4189a5",
     "Shadow, Mysterious Assassin": "ba4e6d6d18b5ab28e782fab64734e2f81239df3ba3a6d36fdf3db97be088c5d4",
+    "Shadowblood Ridge": "8393133a3150a86cd63494fdc703ab70d2c17b054f1604cc40891ffa2eea3f69",
     "Shadowmage Infiltrator": "b445c981ffd178750599e6946504455d41381cd879cfadeef6e0c85eeb031f5a",
     "Shadowspear": "8c191023b8029044c8e9f8eedc9f7bbe9b3e11231c5c15f3560897de3abc5ad4",
     "Shadrix Silverquill": "b3b27d30058d4a228950317e549d90e7bef45703c68c5015257378827bebfd5a",
@@ -52998,6 +53000,37 @@
       "commanderLegality": "legal",
       "isBasicLand": false
     },
+    "752e91dde4bbd6c4d56da1447e20d056a97d6bdb99367035caa473aac1bc085c": {
+      "oracleId": "695ce90b-a5a2-4d8c-ac05-07f04010603e",
+      "scryfallId": "805de325-6f14-4a52-bb85-f9a9545d82a4",
+      "name": "Blood Celebrant",
+      "manaCost": "{B}",
+      "cmc": 1,
+      "colors": [
+        "B"
+      ],
+      "colorIdentity": [
+        "B"
+      ],
+      "typeLine": "Creature — Human Cleric",
+      "supertypes": [],
+      "types": [
+        "Creature"
+      ],
+      "subtypes": [
+        "Human",
+        "Cleric"
+      ],
+      "oracleText": "{B}, Pay 1 life: Add one mana of any color.",
+      "power": "1",
+      "toughness": "1",
+      "loyalty": null,
+      "defense": null,
+      "keywords": [],
+      "layout": "normal",
+      "commanderLegality": "legal",
+      "isBasicLand": false
+    },
     "7538fb83023a8f039c6c5e9ab24fc7d5fba9a0ec0f13defa7ff5f9136bdd3b1a": {
       "oracleId": "eab71e4e-27c3-4c41-b95f-259c1d14b97a",
       "scryfallId": "5525cfde-a92b-4fb5-8f15-a05efebecd3d",
@@ -59033,6 +59066,33 @@
       "oracleText": "All Sliver creatures get +1/+1.",
       "power": "1",
       "toughness": "1",
+      "loyalty": null,
+      "defense": null,
+      "keywords": [],
+      "layout": "normal",
+      "commanderLegality": "legal",
+      "isBasicLand": false
+    },
+    "8393133a3150a86cd63494fdc703ab70d2c17b054f1604cc40891ffa2eea3f69": {
+      "oracleId": "15687ee3-3cdb-4a8f-a726-46b73bceb792",
+      "scryfallId": "d7af1d6b-ff13-4886-a212-4a6e09153475",
+      "name": "Shadowblood Ridge",
+      "manaCost": null,
+      "cmc": 0,
+      "colors": [],
+      "colorIdentity": [
+        "B",
+        "R"
+      ],
+      "typeLine": "Land",
+      "supertypes": [],
+      "types": [
+        "Land"
+      ],
+      "subtypes": [],
+      "oracleText": "{1}, {T}: Add {B}{R}.",
+      "power": null,
+      "toughness": null,
       "loyalty": null,
       "defense": null,
       "keywords": [],

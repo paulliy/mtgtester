@@ -303,7 +303,7 @@ import { withoutReserved } from '../mana/activation';
 import type { ParsedManaCost, PaymentPlan } from '../mana/cost';
 import { miracleCostsOf } from '../state/zone-grants';
 import type { SpellPaymentChoice } from '../mana/spell-payment';
-import { addMana, drainPool, removeMana, selectEntriesToSpend } from '../mana/pool';
+import { addMana, drainPool, entriesOf, removeMana, selectEntriesToSpend } from '../mana/pool';
 import type {
   GainControlIRDuration,
   ManaEntry,
@@ -21278,7 +21278,10 @@ export function* payManaCost(
     // order against. See `solveWithCostly` for why restricted mana is held out of it.
     if (source.manaCost !== undefined) {
       const payable = player.manaEntries.filter((entry) => entry.restriction === undefined);
-      const spentOnSource = selectEntriesToSpend(payable, source.manaCost);
+      const spentOnSource =
+        source.spends === undefined
+          ? selectEntriesToSpend(payable, source.manaCost)
+          : entriesOf(payable, source.spends);
       if (spentOnSource === null) {
         throw new Error(`engine bug: ${perm.name}'s own mana cost became unpayable`);
       }

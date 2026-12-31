@@ -214,6 +214,48 @@ export function selectEntriesToSpend(
 }
 
 /**
+ * `selectEntriesToSpend` for a mana ability's own cost, with its generic part paid from the colors
+ * most to spare once `later` is paid too. The usual order would pay the {1} of a second
+ * "{1}, Pay 1 life: Add one mana of any color" with the {W} the first one made for {W}{U}.
+ */
+export function selectSparing(
+  entries: readonly ManaEntry[],
+  cost: Parameters<typeof selectEntriesToSpend>[1],
+  later: ReadonlyArray<{ colored: Record<Color, number>; colorless: number }>,
+): ManaEntry[] | null {
+  const taken = selectEntriesToSpend(entries, { ...cost, generic: 0 });
+  if (taken === null) return null;
+  const left = entries.filter((entry) => !taken.includes(entry));
+  if (left.length < cost.generic) return null;
+  const spare = (symbol: Color | 'C'): number =>
+    left.filter((entry) => entry.symbol === symbol).length -
+    later.reduce((sum, due) => sum + (symbol === 'C' ? due.colorless : due.colored[symbol]), 0);
+  for (let n = 0; n < cost.generic; n++) {
+    const symbol = (['C', ...ALL_COLORS] as const)
+      .filter((each) => left.some((entry) => entry.symbol === each))
+      .reduce((best, each) => (spare(each) > spare(best) ? each : best));
+    const at = left.findIndex((entry) => entry.symbol === symbol);
+    taken.push(...left.splice(at, 1));
+  }
+  return taken;
+}
+
+/** The entries with these symbols, or null when some symbol has none left. */
+export function entriesOf(
+  entries: readonly ManaEntry[],
+  symbols: ReadonlyArray<Color | 'C'>,
+): ManaEntry[] | null {
+  const left = [...entries];
+  const taken: ManaEntry[] = [];
+  for (const symbol of symbols) {
+    const at = left.findIndex((entry) => entry.symbol === symbol);
+    if (at === -1) return null;
+    taken.push(...left.splice(at, 1));
+  }
+  return taken;
+}
+
+/**
  * Pay the {S} pips with snow mana first (CR 107.4h), trying each kind of it for each pip until the
  * rest can still be paid. Convoke isn't mana, so it never pays {S}.
  */

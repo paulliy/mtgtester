@@ -2217,6 +2217,19 @@ export const RUNNER_SCENARIO_FILES: ReadonlyArray<{ name: string; file: CardScen
     ),
   },
   {
+    name: 'blood-celebrant.json',
+    file: scenarioFile(
+      'blood-celebrant.json',
+      readFileSync(
+        new URL(
+          '../../../../packages/engine/tests/scenarios/blood-celebrant.json',
+          import.meta.url,
+        ),
+        'utf8',
+      ),
+    ),
+  },
+  {
     name: 'blood-curdle.json',
     file: scenarioFile(
       'blood-curdle.json',
@@ -18730,6 +18743,19 @@ export const RUNNER_SCENARIO_FILES: ReadonlyArray<{ name: string; file: CardScen
       'shadow-sliver.json',
       readFileSync(
         new URL('../../../../packages/engine/tests/scenarios/shadow-sliver.json', import.meta.url),
+        'utf8',
+      ),
+    ),
+  },
+  {
+    name: 'shadowblood-ridge.json',
+    file: scenarioFile(
+      'shadowblood-ridge.json',
+      readFileSync(
+        new URL(
+          '../../../../packages/engine/tests/scenarios/shadowblood-ridge.json',
+          import.meta.url,
+        ),
         'utf8',
       ),
     ),

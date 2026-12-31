@@ -1,0 +1,29 @@
+{
+  "schemaVersion": 1,
+  "card": "Shadowblood Ridge",
+  "supportCards": [
+    {
+      "name": "Scenario Hymn",
+      "typeLine": "Sorcery",
+      "manaCost": "{R}{W}",
+      "oracleText": "You gain 5 life."
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "shadowblood-ridge-paid-through-blood-celebrant",
+      "title": "Shadowblood Ridge: its black mana becomes white",
+      "clauses": [1],
+      "instructions": ["Cast Scenario Hymn with a Swamp, Shadowblood Ridge and Blood Celebrant."],
+      "expectedOutcome": "The Swamp pays for the Ridge, and Blood Celebrant turns its black mana white for 1 life. You gain 5, so you have 44.",
+      "seats": {
+        "P1": {
+          "hand": ["Scenario Hymn"],
+          "battlefield": ["Shadowblood Ridge", "Blood Celebrant", "Swamp"]
+        }
+      },
+      "script": [{ "player": "P1", "choose": "/^Cast Scenario Hymn/" }],
+      "expect": [{ "life": { "player": "P1", "equals": 44 } }]
+    }
+  ]
+}

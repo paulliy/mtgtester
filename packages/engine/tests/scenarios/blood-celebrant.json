@@ -1,0 +1,29 @@
+{
+  "schemaVersion": 1,
+  "card": "Blood Celebrant",
+  "supportCards": [
+    {
+      "name": "Scenario Hymn",
+      "typeLine": "Sorcery",
+      "manaCost": "{G}{W}",
+      "oracleText": "You gain 5 life."
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "blood-celebrant-trades-black-mana",
+      "title": "Blood Celebrant: two Swamps pay for a green and white spell",
+      "clauses": [1],
+      "instructions": ["Cast Scenario Hymn with two Swamps and Blood Celebrant."],
+      "expectedOutcome": "Both Swamps are tapped. You paid 2 life for the colors and gained 5, so you have 43.",
+      "seats": {
+        "P1": {
+          "hand": ["Scenario Hymn"],
+          "battlefield": ["Blood Celebrant", "Swamp", "Swamp"]
+        }
+      },
+      "script": [{ "player": "P1", "choose": "/^Cast Scenario Hymn/" }],
+      "expect": [{ "life": { "player": "P1", "equals": 43 } }]
+    }
+  ]
+}

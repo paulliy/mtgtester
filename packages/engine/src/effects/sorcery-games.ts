@@ -347,12 +347,12 @@ function* pressLuckThenCast(
   const exiled: EngineCardObject[] = [];
   let sum = 0;
   while (player.library.length > 0) {
-    const answer = yield* ask(
+    const more = yield* pressOn(
       player.id,
       `${source.name}: exile the top card of your library? Total mana value ${sum} of ${total}.`,
-      ['Exile the top card', 'Stop'],
+      'Exile the top card',
     );
-    if (answer !== 0) break;
+    if (!more) break;
     for (const card of inExile(ctx, [
       yield* moveObject(ctx, player.library[0]!, { zone: 'exile' }),
     ])) {
@@ -409,6 +409,23 @@ function* votesDrawOrDamage(
     yield* dealDamageToObject(ctx, source, unlucky.id as never, amount);
 }
 
+/**
+ * An offer to go on that comes round again and again. Not `ask`: a bot always takes 'accept' over
+ * 'decline', so it would never stop. It has no preference between these two.
+ */
+function* pressOn(player: PlayerId, prompt: string, goOn: string): GameGen<boolean> {
+  const answer = yield {
+    decisionType: 'general' as const,
+    player,
+    prompt,
+    options: [
+      { type: 'pressOn', description: goOn },
+      { type: 'stopThere', description: 'Stop' },
+    ],
+  };
+  return answer.index === 0;
+}
+
 /** Game of Chaos: whoever gained from a flip says whether there is another, for twice as much. */
 function* doublingCoinDuel(
   ctx: GameContext,
@@ -427,12 +444,12 @@ function* doublingCoinDuel(
       loseLife(ctx, loser, stakes);
       yield* gainLife(ctx, winner, stakes);
     }
-    const again = yield* ask(
+    const again = yield* pressOn(
       winner.id,
       `${source.name}: ${player.id} has ${player.life} life, ${rival.id} has ${rival.life}. Flip again for ${stakes * 2}?`,
-      ['Flip again', 'Stop'],
+      'Flip again',
     );
-    if (again !== 0) return;
+    if (!again) return;
   }
 }
 
@@ -484,10 +501,7 @@ function* flipUntilStopped(
     if (!(yield* flipCoin(ctx, source, player))) return;
     won++;
   } while (
-    (yield* ask(player.id, `${source.name}: ${won} flips won. Flip again?`, [
-      'Flip again',
-      'Stop',
-    ])) === 0
+    yield* pressOn(player.id, `${source.name}: ${won} flips won. Flip again?`, 'Flip again')
   );
   for (const [n, reward] of [effect.one, effect.two, effect.three].entries())
     if (won > n) yield* tools.run(reward);
