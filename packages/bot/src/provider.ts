@@ -9,6 +9,7 @@ import type { CardKnowledge } from './card-knowledge';
 import type { CombatSearchOptions } from './combat-search';
 import type { DiplomacyPlay } from './diplomacy/play';
 import type { PolicyFix } from './fixes';
+import { ACCEPTS } from './policy';
 import {
   decideScored,
   evaluate,
@@ -70,12 +71,16 @@ export interface HeuristicProviderOptions {
   fixes?: readonly PolicyFix[];
 }
 
+/** One offer however often it comes round: the numbers in it may change ("flip again for 8?"). */
+const offerKey = (request: DecisionRequest): string => request.prompt.replace(/\d+/g, '#');
+
 export class HeuristicDecisionProvider implements DecisionProviderLike {
   private readonly rng: RandomSource;
   private readonly viewOf: () => PlayerView;
   private readonly opts: HeuristicProviderOptions;
   private turnSeen = -1;
   private readonly activationsThisTurn = new Map<string, number>();
+  private readonly acceptedThisTurn = new Map<string, number>();
   private mulligansTaken = 0;
 
   /**
@@ -129,6 +134,7 @@ export class HeuristicDecisionProvider implements DecisionProviderLike {
         const key = activationKey(action);
         return key === null || !sameTurn ? 0 : (this.activationsThisTurn.get(key) ?? 0);
       },
+      timesAccepted: sameTurn ? (this.acceptedThisTurn.get(offerKey(request)) ?? 0) : 0,
       mulligansTaken: this.mulligansTaken,
       ...(this.opts.combatSearch !== undefined ? { combatSearch: this.opts.combatSearch } : {}),
       ...(this.opts.diplomacy !== undefined ? { diplomacy: this.opts.diplomacy } : {}),
@@ -143,6 +149,7 @@ export class HeuristicDecisionProvider implements DecisionProviderLike {
     if (request.turn !== this.turnSeen) {
       this.turnSeen = request.turn;
       this.activationsThisTurn.clear();
+      this.acceptedThisTurn.clear();
     }
   }
 
@@ -154,6 +161,10 @@ export class HeuristicDecisionProvider implements DecisionProviderLike {
     this.syncTurn(request);
     const chosen = request.legalActions.find((a) => a.id === response.actionId);
     if (chosen?.type === 'mulligan') this.mulligansTaken++;
+    if (chosen !== undefined && ACCEPTS.has(chosen.type)) {
+      const offer = offerKey(request);
+      this.acceptedThisTurn.set(offer, (this.acceptedThisTurn.get(offer) ?? 0) + 1);
+    }
     const key = chosen === undefined ? null : activationKey(chosen);
     if (key !== null) {
       this.activationsThisTurn.set(key, (this.activationsThisTurn.get(key) ?? 0) + 1);

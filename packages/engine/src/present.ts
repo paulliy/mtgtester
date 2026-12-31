@@ -27,6 +27,11 @@ export function counted(count: number, noun: string): string {
   return `${count} ${noun}${count === 1 ? '' : 's'}`;
 }
 
+/** An ability's text with the X it would be activated for: "... on this creature with X=2". */
+export function describeX(text: string, x: number | undefined): string {
+  return x === undefined ? text : `${text.replace(/\.$/, '')} with X=${x}`;
+}
+
 /** " (2 of 3)" after a prompt that repeats, and nothing when one pick is all there is. */
 export function pickOf(index: number, count: number): string {
   return count === 1 ? '' : ` (${index + 1} of ${count})`;
@@ -52,6 +57,7 @@ export function midSentence(phrase: string): string {
  * Shock on the bottom". A verb that doesn't end in a place just goes first ("Discard Shock").
  */
 export function describePick(verb: string, name: string): string {
+  if (verb === 'Gain control') return `Gain control of ${name}`;
   const placed = /^(Put|Return|Keep) ((?:on|onto|in|into|to) .+)$/.exec(verb);
   if (placed === null) return `${verb} ${name}`;
   const place = placed[2]!.replace(

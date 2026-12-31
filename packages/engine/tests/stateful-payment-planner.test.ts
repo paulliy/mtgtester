@@ -620,9 +620,9 @@ describe('Treasure boards', () => {
     expect(solve(treasures(true), '{1}{G}{B}').static).toBe(false);
   });
 
-  it('stateful-planner-treasure-hand-back — a source that reads the payer’s own board keeps the search', () => {
-    // Reflecting Pool reads P1's own lands. A Treasure leaving cannot change that, but the static
-    // solve only trusts kinds that read nothing of the payer's board once a source sacrifices.
+  it('stateful-planner-treasure-own-board — a source that reads the payer’s own board pays first, and proves no "no"', () => {
+    // Reflecting Pool reads P1's own lands. Tapped before a Treasure leaves, it makes what it makes
+    // now, so a plan is exact; a "no" goes back to the search, which tries it after a departure too.
     const pool = () =>
       land('Test Pool', '{T}: Add one mana of any type that a land you control could produce.');
     const withTreasure = board((c) => {
@@ -630,13 +630,94 @@ describe('Treasure boards', () => {
       spawn(c, 'P1', pool());
       spawn(c, 'P1', treasure());
     });
-    const tapOnly = board((c) => {
-      spawn(c, 'P1', forest());
-      spawn(c, 'P1', pool());
+    expect(solve(withTreasure, '{G}{G}').static).toBe(true);
+    expect(solve(withTreasure, '{G}{G}').names!.sort()).toEqual(['Forest', 'Test Pool']);
+    expect(solve(withTreasure, '{G}{G}{W}{W}')).toMatchObject({
+      static: false,
+      outcome: { plan: null },
     });
-    expect(solve(withTreasure, '{G}{G}').static).toBe(false);
-    expect(solve(tapOnly, '{G}{G}').static).toBe(true);
-    expect(solve(tapOnly, '{G}{G}').names!.sort()).toEqual(['Forest', 'Test Pool']);
+  });
+
+  const amber = () =>
+    oracle({
+      name: 'Mox Amber',
+      typeLine: 'Legendary Artifact',
+      manaCost: '{0}',
+      cmc: 0,
+      oracleText:
+        '{T}: Add one mana of any color among legendary creatures and planeswalkers you control.',
+      power: null,
+      toughness: null,
+    });
+
+  it('stateful-planner-treasure-amber — {34} from forty Treasures beside a Mox Amber (league game repeat93-26)', () => {
+    const ctx = board((c) => {
+      spawn(c, 'P1', amber());
+      spawn(
+        c,
+        'P1',
+        oracle({
+          name: 'Test Legend',
+          typeLine: 'Legendary Creature — Elf',
+          manaCost: '{G}',
+          colors: ['G'],
+        }),
+      );
+      for (let i = 0; i < 40; i++) spawn(c, 'P1', treasure());
+    });
+    const before = engineWork();
+    const paid = solve(ctx, '{34}');
+    expect(paid.names).toHaveLength(34);
+    // The Mox costs nothing to use, so it goes before a thirty-fourth Treasure.
+    expect(paid.names).toContain('Mox Amber');
+    // The searches replay at most 32 activations: they spent 2,048 states and paid nothing.
+    expect(engineWorkSince(before).manaPlannerStates).toBe(0);
+    expect(solve(ctx, '{42}').outcome).toEqual({ plan: null });
+  });
+
+  it('stateful-planner-amber-order — the Mox is tapped before the legend it reads is sacrificed', () => {
+    const ctx = board((c) => {
+      const legend = spawn(
+        c,
+        'P1',
+        oracle({
+          name: 'Test Martyr',
+          typeLine: 'Legendary Creature — Elf',
+          manaCost: '{G}',
+          colors: ['G'],
+          oracleText: 'Sacrifice this creature: Add {R}.',
+        }),
+      );
+      legend.summoningSick = false;
+      spawn(c, 'P1', amber());
+    });
+    const spell = conjure(
+      ctx,
+      'P1',
+      oracle({
+        name: 'Test Pair',
+        typeLine: 'Creature — Elf',
+        manaCost: '{R}{G}',
+        power: '2',
+        toughness: '2',
+      }),
+      'hand',
+    );
+    expect(solve(ctx, '{R}{G}').names).toEqual(['Mox Amber', 'Test Martyr']);
+    const player = playerById(ctx, 'P1');
+    const cast = computePriorityOptions(ctx, player).find(
+      (action) => action.type === 'castSpell' && action.description.includes(spell.name),
+    );
+    pump(
+      applyPriorityAction(ctx, player, cast!.payload as PriorityActionPayload, {
+        index: 0,
+        targets: new Map(),
+      }),
+      () => undefined,
+      { strict: true },
+    );
+    expect(ctx.state.stack.some((entry) => entry.description.includes(spell.name))).toBe(true);
+    expect(ctx.state.battlefield.some((p) => p.name === 'Test Martyr')).toBe(false);
   });
 
   it('stateful-planner-treasure-cast — a real cast pays from the static plan and sacrifices only what it used', () => {

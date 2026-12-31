@@ -57,6 +57,8 @@ export interface PolicyContext {
   mulligansTaken?: number;
   /** Times this seat already activated the same ability on the same permanent this turn. */
   repeatCount?: (action: LegalAction) => number;
+  /** Times this seat already said yes to this same offer this turn. */
+  timesAccepted?: number;
   /** ADR 0043's policy fixes in force. Absent is none, the bot as it was before them. */
   fixes?: ReadonlySet<PolicyFix>;
 }
@@ -1625,6 +1627,26 @@ function chainIsSpent(ctx: PolicyContext): boolean {
   return ctx.view.hand.length === 0 || ctx.view.opponents.every((o) => o.handSize === 0);
 }
 
+/** Saying yes to an optional offer, the answers the repeat limit counts. */
+export const ACCEPTS: ReadonlySet<string> = new Set(['accept', 'acceptTrigger']);
+
+/**
+ * The life an answer bids in an auction (Illicit Auction, Pain's Reward, Mages' Contest), or null
+ * when it is no bid. Bidding is not paying, so the menu goes past the bidder's life, and Mages'
+ * Contest has no highest bid: two bots without a budget raised each other for ever.
+ */
+function lifeBidOf(action: LegalAction, ctx: PolicyContext): number | null {
+  const numbered = action.type === 'chooseNumber' || action.type === 'chooseNumberRange';
+  if (action.type !== 'bidLife' && !numbered) return null;
+  if (
+    numbered &&
+    !/life\. Top it\?$|open the bidding with how much life\?$/.test(ctx.request.prompt)
+  )
+    return null;
+  const bid = /\d+/.exec(action.description)?.[0];
+  return bid === undefined ? null : Number(bid);
+}
+
 /** Opt-out choices that score below opting in. */
 const DECLINES: ReadonlySet<string> = new Set([
   'findNothing',
@@ -1678,6 +1700,12 @@ export function choiceValue(action: LegalAction, ctx: PolicyContext): number | n
     // Higher is more worth bottoming: a land from a land-heavy hand, else the priciest spell.
     if (isLandType(card.typeLine)) return landHeavy ? 20 : -5;
     return manaValueOfCost(card.manaCost);
+  }
+  if (fixOn(ctx, 'repeatStop')) {
+    if (ACCEPTS.has(action.type) && (ctx.timesAccepted ?? 0) >= P.offerRepeatLimit) return -1;
+    const bid = lifeBidOf(action, ctx);
+    // Zero is what passing scores, so a bid past the budget loses to it and the lowest bid wins.
+    if (bid !== null) return bid > ctx.view.life * P.lifeBidShare ? -1 : 1 / (1 + bid);
   }
   if (action.type === 'acceptTrigger') return P.acceptOptional;
   // A creature that already blocks and can block another: the biggest attacker's damage first.
