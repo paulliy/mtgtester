@@ -1,0 +1,69 @@
+{
+  "schemaVersion": 1,
+  "id": "let-the-bid-stand",
+  "role": "tactician",
+  "scope": "single",
+  "title": "Let a life bid you cannot survive stand",
+  "skills": ["costs"],
+  "briefing": "Held out for `repeatStop`. P2 cast Illicit Auction on P3's Grizzly Bears, and P3 bid 20 life to keep it. P1 has 12 life and may top the bid, since a bid can pass its bidder's life. The bots used to raise every time, up to a bid that killed them.",
+  "actor": "P1",
+  "position": {
+    "turn": {
+      "player": "P2",
+      "phase": "precombatMain",
+      "step": null,
+      "number": 7
+    },
+    "seats": {
+      "P1": {
+        "life": 12,
+        "battlefield": ["Forest", "Plains"]
+      },
+      "P2": {
+        "life": 30,
+        "battlefield": ["Mountain", "Mountain", "Mountain", "Mountain", "Mountain"],
+        "hand": ["Illicit Auction"]
+      },
+      "P3": {
+        "life": 30,
+        "battlefield": ["Plains", "Plains", "Grizzly Bears"]
+      },
+      "P4": {
+        "life": 30,
+        "battlefield": ["Swamp", "Swamp"]
+      }
+    }
+  },
+  "setup": [
+    {
+      "player": "P2",
+      "choose": "Cast Illicit Auction",
+      "targets": ["Grizzly Bears"]
+    },
+    {
+      "player": "P3",
+      "choose": "Choose 20"
+    },
+    {
+      "player": "P4",
+      "choose": "Don't bid"
+    }
+  ],
+  "reference": {
+    "analysis": "Winning the auction costs the bid, and any bid that tops 20 is more life than P1 has.",
+    "options": [
+      {
+        "label": "Let the bid stand",
+        "when": {
+          "choose": "Don't bid"
+        },
+        "grade": "best",
+        "why": "P3 pays 20 life for its own Bears."
+      }
+    ],
+    "otherwise": {
+      "grade": "weak",
+      "why": "P1 loses the game if the bid stands, or only drives P3's price up if it doesn't."
+    }
+  }
+}
