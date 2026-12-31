@@ -19826,6 +19826,19 @@ export const RUNNER_SCENARIO_FILES: ReadonlyArray<{ name: string; file: CardScen
     ),
   },
   {
+    name: 'seton-krosan-protector.json',
+    file: scenarioFile(
+      'seton-krosan-protector.json',
+      readFileSync(
+        new URL(
+          '../../../../packages/engine/tests/scenarios/seton-krosan-protector.json',
+          import.meta.url,
+        ),
+        'utf8',
+      ),
+    ),
+  },
+  {
     name: 'settle-the-wreckage.json',
     file: scenarioFile(
       'settle-the-wreckage.json',

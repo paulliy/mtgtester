@@ -8619,6 +8619,17 @@ export function coverageFlows(h: Helpers): Record<string, Flow> {
       expect(await tappedCopies(page, 'P1', 'Heritage Druid')).toBe(1);
       expect(await tappedCopies(page, 'P1', 'Scenario Elf')).toBe(5);
     },
+    'seton-pays-beside-nomadic-elf': async (page) => {
+      await startCast(page, 'Scenario Bear');
+      const question = page.getByText(/choose permanent 1 of 1 to tap/i);
+      await confirmButton(page).click();
+      await expect(question.first()).toBeVisible({ timeout: 30_000 });
+      await permanent(page, 'P1', 'Scenario Druid').and(actionable(page)).first().click();
+      await passStackUntil(page, permanent(page, 'P1', 'Scenario Bear'));
+      expect(await tappedCopies(page, 'P1', 'Scenario Druid')).toBe(1);
+      expect(await tappedCopies(page, 'P1', 'Seton, Krosan Protector')).toBe(1);
+      expect(await tappedCopies(page, 'P1', 'Nomadic Elf')).toBe(0);
+    },
     'heritage-druid-five-elves-pay-once': async (page) => {
       await expect(hand(page, 'Scenario Titan')).toHaveCount(1);
       await expect(hand(page, 'Scenario Titan')).not.toHaveClass(/actionable/);

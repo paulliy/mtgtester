@@ -2055,6 +2055,7 @@ export const SOURCE_FILES = [
   'packages/engine/tests/scenarios/serra-avenger.json',
   'packages/engine/tests/scenarios/serra-paragon.json',
   'packages/engine/tests/scenarios/servant-of-the-stinger.json',
+  'packages/engine/tests/scenarios/seton-krosan-protector.json',
   'packages/engine/tests/scenarios/settle-the-wreckage.json',
   'packages/engine/tests/scenarios/sevinnes-reclamation.json',
   'packages/engine/tests/scenarios/shadow-kin.json',

@@ -1213,18 +1213,15 @@ export function* dealDamageToPlayer(
       byObject[source.id] = [...(byObject[source.id] ?? []), target.id];
   }
   if (opts.combat) {
+    // Read once for all the records below: each read walks the whole board, and 896 attacking
+    // Squirrels took half a minute to deal their damage (random deck 8012).
     const dealer = ctx.state.battlefield.find((permanent) => permanent.id === source.id);
     const facts = dealer === undefined ? undefined : computeCharacteristics(ctx, dealer);
     if (facts?.types.includes('Creature') && facts.supertypes.includes('Legendary'))
       ((ctx.state.turnHistory ??= {}).combatDamagedByLegendaryCreature ??= {})[target.id] = true;
-  }
-  // Freerunning (CR 702.173a) and prowl (CR 702.76a) read the source as it dealt the damage.
-  if (opts.combat) {
-    const dealer = ctx.state.battlefield.find((permanent) => permanent.id === source.id);
-    if (dealer !== undefined) {
-      const types = computeCharacteristics(ctx, dealer).subtypes.filter((subtype) =>
-        CREATURE_TYPES.includes(subtype),
-      );
+    // Freerunning (CR 702.173a) and prowl (CR 702.76a) read the source as it dealt the damage.
+    if (facts !== undefined) {
+      const types = facts.subtypes.filter((subtype) => CREATURE_TYPES.includes(subtype));
       const seen = ((ctx.state.turnHistory ??= {}).combatDamageCreatureTypes ??= {});
       seen[source.controllerId] = [
         ...new Set([...(seen[source.controllerId] ?? []), ...types]),
@@ -1232,9 +1229,7 @@ export function* dealDamageToPlayer(
     }
     if (
       opts.sourceIsCommander ||
-      (dealer !== undefined &&
-        computeCharacteristics(ctx, dealer).types.includes('Creature') &&
-        computeCharacteristics(ctx, dealer).subtypes.includes('Assassin'))
+      (facts?.types.includes('Creature') && facts.subtypes.includes('Assassin'))
     )
       ((ctx.state.turnHistory ??= {}).assassinOrCommanderDamagedPlayer ??= {})[
         source.controllerId

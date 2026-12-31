@@ -28,6 +28,7 @@ import {
   definitionsInPlay,
   departuresCannotAddCapacity,
   gateCannotOpenDuringPayment,
+  gateReadsOpponentsPoison,
   readsPower,
   leavingPermanentsKeepProduction,
   paymentLeavesLifeAlone,
@@ -452,14 +453,17 @@ const STAYING_COST_KINDS: ReadonlySet<AbilityCost['kind']> = new Set<AbilityCost
 ]);
 
 /**
- * "{2}: Add one mana of any color" (Energy Refractor): no {T}, so it repeats, and its whole price is
- * generic mana, which no life can pay. Returns that price, or null
- * for any other ability.
+ * "{2}: Add one mana of any color" (Energy Refractor) or "{1}{G}: Add one mana of any color"
+ * (Nomadic Elf): no {T}, so it repeats, and its whole price is mana that no life can pay. Returns
+ * how much mana that is, or null for any other ability. {B} is left out because K'rrik lets life
+ * pay it, and so are hybrid and Phyrexian symbols.
  */
 function converterPrice(costs: readonly AbilityCost[] | undefined): number | null {
   if (costs === undefined || costs.length !== 1 || costs[0]!.kind !== 'mana') return null;
   const { cost } = costs[0]!;
-  return totalPips(cost) === cost.generic ? cost.generic : null;
+  const { W, U, B, R, G } = cost.colored;
+  const plain = cost.generic + cost.colorless + (cost.snow ?? 0) + W + U + R + G;
+  return B === 0 && totalPips(cost) === plain ? plain : null;
 }
 
 /** The states one retry for a payment with fewer sacrifices may spend (`withFewerSacrifices`). */
@@ -1573,13 +1577,30 @@ export function searchPayment(
   const extendedCapacity = capacityHolds(
     true,
     (cost) => (tapOtherBound && tapsOthers(cost)) || keepsCapacity(cost),
-    (cost) => (tapOtherBound && tapsOthers(cost)) || keepsActivation(cost),
+    (cost) =>
+      (tapOtherBound && tapsOthers(cost)) ||
+      converterPrice([cost]) !== null ||
+      keepsActivation(cost),
     gatedBound,
+  );
+  /**
+   * An ability that turns mana into other mana with no {T} (Nomadic Elf, Energy Refractor). The
+   * extended solve looks for a payment that leaves it alone: one is legal whatever else is in play,
+   * and finding none proves nothing. Before, a Nomadic Elf in play halted its own {1}{G} from two
+   * Druids tapped for Seton, Krosan Protector (mana deck 8027).
+   */
+  const convertsInPlay = ownAbilities.some(
+    (ability) =>
+      ability.costs?.some((cost) => cost.kind === 'mana') === true &&
+      !ability.costs.some((cost) => cost.kind === 'tap'),
   );
   const staticSolve = (extended = false): PaymentPlan | null | typeof handBack => {
     if (!premise || !(extended ? extendedCapacity : fixedCapacity)) return handBack;
     const payer = ctx.state.players.find((p) => p.id === player.id)!;
-    const rootSources = sourcesFor(ctx, payer);
+    const listedSources = sourcesFor(ctx, payer);
+    const rootSources = extended
+      ? listedSources.filter((source) => converterPrice(source.costs) === null)
+      : listedSources;
     // A life rider (a painland's damage, a life-gain land) matters to a payment only through a
     // life total it must keep or spend: with no life reserved and no Phyrexian pip, the ordinary
     // payment ignores it too (`needsStatefulManaPayment`), and `payManaCost` still applies it.
@@ -1622,7 +1643,10 @@ export function searchPayment(
       extended &&
       sacrificing &&
       ownAbilities.some(
-        (ability) => ability.condition !== undefined && !gateOnOwnCounters(ability.condition),
+        (ability) =>
+          ability.condition !== undefined &&
+          !gateOnOwnCounters(ability.condition) &&
+          !gateReadsOpponentsPoison(ability.condition),
       )
     )
       return handBack;
@@ -1688,6 +1712,7 @@ export function searchPayment(
     }
     if (
       movesWithBoard ||
+      convertsInPlay ||
       !rootSources.every(
         (source) =>
           tapRepeatSource(bare(source)) ||

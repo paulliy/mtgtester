@@ -114,13 +114,26 @@ export function countFixedWhileNothingLeaves(condition: Condition): boolean {
  * `<=` count, a count over a tapped-status selector, or any other condition kind does not. "You
  * control three or more lands with the same name" (Sceptre of Eternal Glory) is such a count too: it
  * reads only which lands you control and their names.
+ *
+ * "An opponent has three or more poison counters" (Glistening Sphere) is no board count, and no mana
+ * ability touches another player's counters.
  */
 export function gateCannotOpenDuringPayment(condition: Condition): boolean {
   return (
+    gateReadsOpponentsPoison(condition) ||
     condition.kind === 'controlsLandsWithSameName' ||
     (condition.kind === 'countPermanents' &&
       condition.cmp === '>=' &&
       stableSelector(condition.selector))
+  );
+}
+
+/** A gate on an opponent's poison counters, which a payment neither opens nor closes. */
+export function gateReadsOpponentsPoison(condition: Condition): boolean {
+  return (
+    condition.kind === 'playerStat' &&
+    condition.who === 'anOpponent' &&
+    condition.stat === 'poisonCounters'
   );
 }
 
@@ -886,10 +899,21 @@ function conditionNeverMoves(condition: Condition): boolean {
  * "Your opponents can't activate abilities of artifacts" (Grand Abolisher) never holds back its own
  * controller's sources, and a payment only sacrifices permanents its payer controls. So the payer's
  * own ban restricts nobody the bound counts, and an opponent's ban stays through the payment.
+ * "Activated abilities of creatures your opponents control can't be activated" (Linvala, Keeper of
+ * Silence) says so in its filter instead (mana deck 8008).
  */
 function bansOnlyOpponents(rule: unknown): boolean {
-  const { kind, who } = rule as { kind?: unknown; who?: unknown };
-  return kind === 'cantActivateAbilities' && who === 'opponents';
+  const { kind, who, filter } = rule as { kind?: unknown; who?: unknown; filter?: Selector };
+  return (
+    kind === 'cantActivateAbilities' &&
+    (who === 'opponents' || (filter !== undefined && onlyOpponentsPermanents(filter)))
+  );
+}
+
+/** A selector that matches only permanents the source's opponents control. */
+function onlyOpponentsPermanents(selector: Selector): boolean {
+  if (selector.kind === 'allOf') return selector.of.some(onlyOpponentsPermanents);
+  return selector.kind === 'controller' && selector.who === 'opponents';
 }
 
 /**

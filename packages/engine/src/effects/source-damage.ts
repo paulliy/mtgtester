@@ -5,6 +5,7 @@
 import type { ObjectId, PlayerId } from '@mtg/shared';
 
 import { evaluateCondition } from '../cards/condition';
+import { withReadScope } from './layer-cache';
 import { effectSourceTraits, type EffectSource } from './resolve';
 import { additionalTypedTriggerCopies } from '../state/objects';
 import { triggersOf } from '../state/queries';
@@ -33,32 +34,40 @@ export function queueSourceDamage(
     first = !seen.has(sourceKey);
     seen.add(sourceKey);
   }
-  for (const perm of ctx.state.battlefield) {
-    if (perm.controllerId !== source.controllerId) continue;
-    for (const ability of triggersOf(ctx, perm)) {
-      const spec = ability.trigger;
-      if (spec?.when !== 'sourceDealsDamage') continue;
-      if (spec.eachHit !== true && !first) continue;
-      if (spec.exactly !== undefined && amount !== spec.exactly) continue;
-      if (spec.other === true && sourceKey === perm.id) continue;
-      if (spec.color !== undefined && !effectSourceTraits(ctx, source).colors.includes(spec.color))
-        continue;
-      const from = { cardId: perm.cardId, objectId: perm.id, controllerId: perm.controllerId };
-      if (spec.condition !== undefined && !evaluateCondition(ctx, spec.condition, from)) continue;
-      const copies = 1 + additionalTypedTriggerCopies(ctx, perm);
-      for (let copy = 0; copy < copies; copy++)
-        ctx.state.pendingTriggers.push({
-          controllerId: perm.controllerId,
-          sourceCardId: perm.cardId,
-          sourceObjectId: perm.id,
-          sourceOracleId: perm.oracleId,
-          sourceName: perm.name,
-          ability,
-          scope:
-            hit.playerId === undefined
-              ? { triggerObjectId: hit.permanentId, damageDealt: amount }
-              : { eventPlayerId: hit.playerId, damageDealt: amount },
-        });
+  // Queueing changes only the pending triggers, which no layer reads (`withReadScope`). Without the
+  // scope each permanent's triggers were looked up afresh for every hit: 17 seconds for one attack
+  // by 400 Squirrels.
+  withReadScope(ctx, () => {
+    for (const perm of ctx.state.battlefield) {
+      if (perm.controllerId !== source.controllerId) continue;
+      for (const ability of triggersOf(ctx, perm)) {
+        const spec = ability.trigger;
+        if (spec?.when !== 'sourceDealsDamage') continue;
+        if (spec.eachHit !== true && !first) continue;
+        if (spec.exactly !== undefined && amount !== spec.exactly) continue;
+        if (spec.other === true && sourceKey === perm.id) continue;
+        if (
+          spec.color !== undefined &&
+          !effectSourceTraits(ctx, source).colors.includes(spec.color)
+        )
+          continue;
+        const from = { cardId: perm.cardId, objectId: perm.id, controllerId: perm.controllerId };
+        if (spec.condition !== undefined && !evaluateCondition(ctx, spec.condition, from)) continue;
+        const copies = 1 + additionalTypedTriggerCopies(ctx, perm);
+        for (let copy = 0; copy < copies; copy++)
+          ctx.state.pendingTriggers.push({
+            controllerId: perm.controllerId,
+            sourceCardId: perm.cardId,
+            sourceObjectId: perm.id,
+            sourceOracleId: perm.oracleId,
+            sourceName: perm.name,
+            ability,
+            scope:
+              hit.playerId === undefined
+                ? { triggerObjectId: hit.permanentId, damageDealt: amount }
+                : { eventPlayerId: hit.playerId, damageDealt: amount },
+          });
+      }
     }
-  }
+  });
 }

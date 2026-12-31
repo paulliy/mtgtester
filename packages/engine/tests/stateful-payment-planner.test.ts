@@ -1868,6 +1868,92 @@ describe('sacrifice mana sources', () => {
     });
   });
 
+  describe('boards from mana-heavy random decks', () => {
+    /** Two Druids that make no mana themselves, for Seton to tap. */
+    const druid = (name: string) =>
+      oracle({ name, typeLine: 'Creature — Elf Druid', manaCost: '{G}', oracleText: '' });
+    const seton = () =>
+      oracle({
+        name: 'Seton, Krosan Protector',
+        typeLine: 'Legendary Creature — Centaur Druid',
+        manaCost: '{G}{G}{G}',
+        oracleText: 'Tap an untapped Druid you control: Add {G}.',
+      });
+    const nomadicElf = () =>
+      oracle({
+        name: 'Nomadic Elf',
+        typeLine: 'Creature — Elf Nomad',
+        manaCost: '{1}{G}',
+        oracleText: '{1}{G}: Add one mana of any color.',
+      });
+
+    it('stateful-planner-elf-beside-druids — Seton pays {1}{G} with a Nomadic Elf in play (deck 8027)', () => {
+      const ctx = board((c) => {
+        spawn(c, 'P1', seton()).tapped = true;
+        spawn(c, 'P1', druid('First Druid'));
+        spawn(c, 'P1', druid('Second Druid'));
+        spawn(c, 'P1', nomadicElf());
+      });
+      expect(names(ctx, search(ctx, parseManaCost('{1}{G}').cost!, true))).toEqual([
+        'Seton, Krosan Protector',
+        'Seton, Krosan Protector',
+      ]);
+      // {R} needs the Elf: two Druids feed it. Either that plan or an honest halt, never "no".
+      expect(search(ctx, parseManaCost('{R}').cost!, true)).not.toEqual({ plan: null });
+    });
+
+    it('stateful-planner-elf-price — a Nomadic Elf never makes mana, so {9} from eight lands is a quick no', () => {
+      const ctx = board((c) => {
+        for (let i = 0; i < 7; i++) spawn(c, 'P1', forest());
+        spawn(c, 'P1', orchard());
+        spawn(c, 'P1', nomadicElf());
+      });
+      const before = engineWork();
+      expect(search(ctx, parseManaCost('{9}').cost!, true)).toEqual({ plan: null });
+      expect(engineWorkSince(before).manaPlannerStates).toBeLessThan(20);
+      expect(search(ctx, parseManaCost('{7}{U}').cost!, true)).not.toEqual({ plan: null });
+    });
+
+    it.each([
+      [
+        'Linvala, Keeper of Silence',
+        () =>
+          oracle({
+            name: 'Linvala, Keeper of Silence',
+            typeLine: 'Legendary Creature — Angel',
+            manaCost: '{2}{W}{W}',
+            keywords: ['Flying'],
+            oracleText:
+              "Flying\nActivated abilities of creatures your opponents control can't be activated.",
+          }),
+        10,
+      ],
+      [
+        'Glistening Sphere',
+        () =>
+          artifact(
+            'Glistening Sphere',
+            'This artifact enters tapped.\nWhen this artifact enters, proliferate.\n{T}: Add one mana of any color.\nCorrupted — {T}: Add three mana of any one color. Activate only if an opponent has three or more poison counters.',
+          ),
+        11,
+      ],
+    ] as const)('stateful-planner-bound-beside — %s keeps the bound', (_name, card, most) => {
+      const build = () =>
+        board((c) => {
+          spawn(c, 'P1', card());
+          spawn(c, 'P1', orchard());
+          spawn(c, 'P1', altar());
+          for (let i = 0; i < 7; i++) spawn(c, 'P1', treasure());
+          if (most === 11) spawn(c, 'P1', fodder('Fodder'));
+        });
+      const before = engineWork();
+      const ctx = build();
+      expect(search(ctx, parseManaCost(`{${most + 1}}`).cost!, true)).toEqual({ plan: null });
+      expect(engineWorkSince(before).manaPlannerStates).toBeLessThan(40);
+      expect(search(build(), parseManaCost(`{${most}}`).cost!, true)).not.toEqual({ plan: null });
+    });
+  });
+
   it('stateful-planner-inert-counter-rider — a nest counter on Twitching Doll keeps the bound (league b23-35)', () => {
     const doll = () =>
       oracle({

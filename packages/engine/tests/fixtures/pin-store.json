@@ -2161,6 +2161,7 @@
     "No Mercy": "ecf4b14a1fe10b3a929c3966b53980acdaee35d3ec889342a7f0fe0b0335c8b3",
     "Noble Benefactor": "b63ce010d990083b5152bb1fcfa67a695312063d9abc6f5d86c88dce7c1596e9",
     "Noble Hierarch": "33e9585643fc0d9fc2f6bb6b2a9a44d897086e50c6b4ea1bccc88d4c70547112",
+    "Nomadic Elf": "155339acc5b025e4191b1897e88c3d5ca622f198d82b42f84898ebfae4682e4e",
     "Noosegraf Mob": "d0e8e507f205f21bbe51a883f3620d5ac5cf1671d6c646b6bc0cf330a09af5de",
     "Norika Yamazaki, the Poet": "c8974560d9e351d0a93a1fb037a01f1fcac0c2c33ca5836bbac3aa911b45986b",
     "Norin the Wary": "c54a4f47f123b633cfdac2820bd519913177e00ef46654742871be4472687012",
@@ -2755,6 +2756,7 @@
     "Serra Paragon": "72adc4ef59e7a4742090a2cc99a6614a2d3e081728bda213dd4ed1ced2ef81e3",
     "Serum Snare": "405286aba49f9c5ae5c5fca8e171a99fbe631224e3d4b908f73d3d65e070bd65",
     "Servant of the Stinger": "2a760107d58f693a92de696a472d62dae5e7ab7b64357570ec6bc82a30368d70",
+    "Seton, Krosan Protector": "5d1bd352a44efe245ccad3f51b8d1876b95638b6dd556c5a78498622143e1344",
     "Settle the Wreckage": "2c9fee6df6ba26c2bd63f7824720a16224be124d67ff2ba32d2c9959a7bcc408",
     "Sevinne's Reclamation": "ea978adc19e2a860bc8e903b7440f7dc78f8398647b5f4a6472946c7687f8f4f",
     "Shadow in the Warp": "7bc84cd469119a328c55197406d68cfbcee783de416c7c5b872aa51ed01aa9e2",
@@ -13544,6 +13546,37 @@
       "oracleText": "At the beginning of each opponent's upkeep, if that player has seven or more cards in hand, this artifact deals 4 damage to that player.",
       "power": null,
       "toughness": null,
+      "loyalty": null,
+      "defense": null,
+      "keywords": [],
+      "layout": "normal",
+      "commanderLegality": "legal",
+      "isBasicLand": false
+    },
+    "155339acc5b025e4191b1897e88c3d5ca622f198d82b42f84898ebfae4682e4e": {
+      "oracleId": "025bbfc8-bccd-4062-b758-7f9e1f8ad420",
+      "scryfallId": "fc4a26f7-36df-4018-8dab-a1294c36b0f0",
+      "name": "Nomadic Elf",
+      "manaCost": "{1}{G}",
+      "cmc": 2,
+      "colors": [
+        "G"
+      ],
+      "colorIdentity": [
+        "G"
+      ],
+      "typeLine": "Creature — Elf Nomad",
+      "supertypes": [],
+      "types": [
+        "Creature"
+      ],
+      "subtypes": [
+        "Elf",
+        "Nomad"
+      ],
+      "oracleText": "{1}{G}: Add one mana of any color.",
+      "power": "2",
+      "toughness": "2",
       "loyalty": null,
       "defense": null,
       "keywords": [],
@@ -44795,6 +44828,39 @@
         "Crew",
         "Cycling"
       ],
+      "layout": "normal",
+      "commanderLegality": "legal",
+      "isBasicLand": false
+    },
+    "5d1bd352a44efe245ccad3f51b8d1876b95638b6dd556c5a78498622143e1344": {
+      "oracleId": "48d9747f-f9eb-4f71-93c9-e5151a7ff3ea",
+      "scryfallId": "641a3bae-9146-4e70-862a-86a56f7c3816",
+      "name": "Seton, Krosan Protector",
+      "manaCost": "{G}{G}{G}",
+      "cmc": 3,
+      "colors": [
+        "G"
+      ],
+      "colorIdentity": [
+        "G"
+      ],
+      "typeLine": "Legendary Creature — Centaur Druid",
+      "supertypes": [
+        "Legendary"
+      ],
+      "types": [
+        "Creature"
+      ],
+      "subtypes": [
+        "Centaur",
+        "Druid"
+      ],
+      "oracleText": "Tap an untapped Druid you control: Add {G}.",
+      "power": "2",
+      "toughness": "2",
+      "loyalty": null,
+      "defense": null,
+      "keywords": [],
       "layout": "normal",
       "commanderLegality": "legal",
       "isBasicLand": false
