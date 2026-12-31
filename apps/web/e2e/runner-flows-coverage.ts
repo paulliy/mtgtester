@@ -19252,5 +19252,168 @@ export function coverageFlows(h: Helpers): Record<string, Flow> {
       await expect(hand(page, 'Scenario Bear')).toHaveCount(1);
     },
     // END82
+    'gideons-sacrifice-takes-the-sting': async (page) => {
+      await castOnly(page, "Gideon's Sacrifice");
+      await passStackUntil(page, cardChoice(page, 'Scenario Cub', 'Choose'));
+      await cardChoice(page, 'Scenario Cub', 'Choose').click();
+      await startCast(page, 'Scenario Sting');
+      await page.locator('.human-zone > header, .human-zone .seat-header').first().click();
+      if (await visibleSoon(confirmButton(page))) await confirmButton(page).click();
+      await passStackUntil(page, inZone(page, 'P1', 'Graveyard', 'Scenario Cub'));
+      await passStackUntil(page, life(page, 'P1').filter({ hasText: '40' }));
+    },
+    'heroic-sacrifice-passes-it-on': async (page) => {
+      await castTargeting(page, 'Heroic Sacrifice', ['P1', 'Scenario Cub']);
+      await passStackUntil(page, inZone(page, 'P1', 'Graveyard', 'Heroic Sacrifice'));
+      await startCast(page, 'Scenario Blaze');
+      await page.locator('.human-zone > header, .human-zone .seat-header').first().click();
+      if (await visibleSoon(confirmButton(page))) await confirmButton(page).click();
+      await chooseUpTo(page, ['Scenario Bear'], false);
+      await passStackUntil(page, powerToughness(page, 'P1', 'Scenario Bear', '3/3'));
+      await passStackUntil(page, life(page, 'P1').filter({ hasText: '40' }));
+    },
+    'chant-of-vitu-ghazi-turns-damage-to-life': async (page) => {
+      await castOnly(page, 'Chant of Vitu-Ghazi');
+      await passUntil(page, life(page, 'P1').filter({ hasText: '44' }));
+    },
+    'new-way-forward-sends-it-back': async (page) => {
+      await passUntil(
+        page,
+        page.locator('.stack li').filter({ hasText: 'Scenario Blaze' }).first(),
+      );
+      await castOnly(page, 'New Way Forward');
+      await passStackUntil(page, cardChoice(page, 'Scenario Blaze', 'Choose'));
+      await cardChoice(page, 'Scenario Blaze', 'Choose').click();
+      await passUntil(page, life(page, 'P2').filter({ hasText: '37' }));
+      await passStackUntil(page, life(page, 'P1').filter({ hasText: '40' }));
+    },
+    'judgment-of-alexander-strikes-back': async (page) => {
+      await castOnly(page, 'Judgment of Alexander');
+      const blockers = page.getByRole('button', { name: /Declare blockers/ });
+      await passUntil(page, blockers);
+      await blockers.click();
+      await page.getByRole('button', { name: 'Confirm blocks' }).click();
+      await passUntil(page, inZone(page, 'P2', 'Graveyard', 'Scenario Bear'));
+      await passStackUntil(page, life(page, 'P1').filter({ hasText: '40' }));
+    },
+    'desperate-gambit-doubles-the-hit': async (page) => {
+      await castOnly(page, 'Desperate Gambit');
+      await passStackUntil(page, cardChoice(page, 'Scenario Brute', 'Choose'));
+      await cardChoice(page, 'Scenario Brute', 'Choose').click();
+      await passStackUntil(page, inZone(page, 'P1', 'Graveyard', 'Desperate Gambit'));
+      await attack(page, [['Scenario Brute', 'P2']]);
+      await passUntil(page, life(page, 'P2').filter({ hasText: '32' }));
+    },
+    'sail-into-the-west-everyone-returns': async (page) => {
+      await castOnly(page, 'Sail into the West');
+      await decide(page, 'Vote for return');
+      await passStackUntil(page, cardChoice(page, 'Scenario Bear', 'Return'));
+      await cardChoice(page, 'Scenario Bear', 'Return').click();
+      await passStackUntil(page, cardChoice(page, 'Scenario Brute', 'Return'));
+      await cardChoice(page, 'Scenario Brute', 'Return').click();
+      await passStackUntil(page, hand(page, 'Scenario Bear'));
+      await passStackUntil(page, hand(page, 'Scenario Brute'));
+      await passStackUntil(page, inZone(page, 'P1', 'Exile', 'Sail into the West'));
+    },
+    'critical-hit-hits-twice': async (page) => {
+      await castTargeting(page, 'Critical Hit', ['P1', 'Scenario Brute']);
+      await passStackUntil(page, inZone(page, 'P1', 'Graveyard', 'Critical Hit'));
+      await attack(page, [['Scenario Brute', 'P2']]);
+      await passUntil(page, life(page, 'P2').filter({ hasText: '32' }));
+    },
+    'savage-summoning-ambush': async (page) => {
+      await castOnly(page, 'Savage Summoning');
+      await passStackUntil(page, inZone(page, 'P1', 'Graveyard', 'Savage Summoning'));
+      await castOnly(page, 'Scenario Brute');
+      await passStackUntil(page, powerToughness(page, 'P1', 'Scenario Brute', '5/5'));
+    },
+    'tempt-with-mayhem-one-taker': async (page) => {
+      await castOnly(page, 'Scenario Study Hall');
+      await passUntil(
+        page,
+        page.locator('.stack li').filter({ hasText: 'Scenario Study Hall' }).first(),
+      );
+      await startCast(page, 'Tempt with Mayhem');
+      await page.locator('.stack li').filter({ hasText: 'Scenario Study Hall' }).first().click();
+      await confirmButton(page).click();
+      await passStackUntil(page, life(page, 'P1').filter({ hasText: '49' }));
+      await passStackUntil(page, life(page, 'P2').filter({ hasText: '43' }));
+    },
+    'mages-contest-outbids': async (page) => {
+      await passUntil(
+        page,
+        page.locator('.stack li').filter({ hasText: 'Scenario Study Hall' }).first(),
+      );
+      await startCast(page, "Mages' Contest");
+      await page.locator('.stack li').filter({ hasText: 'Scenario Study Hall' }).first().click();
+      await confirmButton(page).click();
+      await passStackUntil(page, page.getByRole('button', { name: /^Bid 3$/ }).first());
+      await page
+        .getByRole('button', { name: /^Bid 3$/ })
+        .first()
+        .click();
+      await passStackUntil(page, life(page, 'P1').filter({ hasText: '37' }));
+      await passStackUntil(page, inZone(page, 'P2', 'Graveyard', 'Scenario Study Hall'));
+    },
+    'illusion-of-choice-stuffs-the-ballot': async (page) => {
+      await castOnly(page, 'Illusion of Choice');
+      await passStackUntil(page, inZone(page, 'P1', 'Graveyard', 'Illusion of Choice'));
+      await castOnly(page, 'Scenario Council');
+      await decide(page, 'Vote for knowledge');
+      await decide(page, 'Vote for knowledge');
+      await decide(page, 'Vote for knowledge');
+      await decide(page, 'Vote for knowledge');
+      await passStackUntil(page, inZone(page, 'P1', 'Graveyard', 'Scenario Council'));
+    },
+    'master-of-the-wild-hunt-sends-the-pack': async (page) => {
+      await activateAtPermanent(page, 'Master of the Wild Hunt', /Tap all/, [
+        'P2',
+        'Scenario Brute',
+      ]);
+      await passStackUntil(page, inZone(page, 'P2', 'Graveyard', 'Scenario Brute'));
+      await passStackUntil(page, inZone(page, 'P1', 'Graveyard', 'Scenario Wolf'));
+      await expect(tapBadge(page, 'P1', 'Scenario Pup').first()).toBeVisible();
+    },
+    'master-of-the-wild-hunt-raises-a-wolf': async (page) => {
+      await passUntil(page, permanent(page, 'P1', 'Wolf').first());
+    },
+    'flickerform-blinks-the-lot': async (page) => {
+      await activateOnly(page, 'Flickerform');
+      await passUntil(page, logLine(page, /Scenario Mantle is exiled by Flickerform/));
+      await passUntil(page, powerToughness(page, 'P1', 'Scenario Bear', '4/4').first());
+      await expect(tapBadge(page, 'P1', 'Scenario Bear')).toHaveCount(0);
+    },
+    'lagoon-breach-washes-away-an-attacker': async (page) => {
+      await passUntil(page, hand(page, 'Horned Loch-Whale // Lagoon Breach').and(actionable(page)));
+      await startCast(page, 'Horned Loch-Whale // Lagoon Breach');
+      await permanent(page, 'P2', 'Scenario Brute').first().click();
+      if (await visibleSoon(confirmButton(page))) await confirmButton(page).click();
+      await passStackUntil(page, inZone(page, 'P1', 'Exile', 'Horned Loch-Whale // Lagoon Breach'));
+      await expect(permanent(page, 'P2', 'Scenario Brute')).toHaveCount(0);
+      await passStackUntil(page, life(page, 'P1').filter({ hasText: '40' }));
+    },
+    'horned-loch-whale-surfaces': async (page) => {
+      await castOnly(page, 'Horned Loch-Whale // Lagoon Breach');
+      await passStackUntil(
+        page,
+        permanent(page, 'P1', 'Horned Loch-Whale // Lagoon Breach').first(),
+      );
+      await expect(
+        tapBadge(page, 'P1', 'Horned Loch-Whale // Lagoon Breach').first(),
+      ).toBeVisible();
+    },
+    'island-sanctuary-skips-a-card': async (page) => {
+      await passUntil(page, page.getByRole('button', { name: /^Apply Island Sanctuary/ }).first());
+      await page
+        .getByRole('button', { name: /^Apply Island Sanctuary/ })
+        .first()
+        .click();
+      await passStackUntil(page, logLine(page, /limits who can attack them/));
+    },
+    'mogg-assassin-wins-the-flip': async (page) => {
+      await activateAtPermanent(page, 'Mogg Assassin', /You choose/, ['P2', 'Scenario Brute']);
+      await passStackUntil(page, inZone(page, 'P2', 'Graveyard', 'Scenario Brute'));
+      await passStackUntil(page, permanent(page, 'P1', 'Scenario Bear'));
+    },
   };
 }
