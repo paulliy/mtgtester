@@ -320,9 +320,12 @@ export function counterIsInert(
   );
 }
 
-/** A gate or count that reads power or toughness, so a static that moves only those can move it. */
+/**
+ * A gate or count that reads power, toughness or a keyword, so a static that moves only those
+ * (`changesOnlyPower`, `grantsOnlyCombatKeyword`) can move it.
+ */
 export function readsPower(value: Condition | Selector | undefined): boolean {
-  return value !== undefined && /power|toughness/i.test(JSON.stringify(value));
+  return value !== undefined && /power|toughness|hasKeyword/i.test(JSON.stringify(value));
 }
 
 /** Definitions are replaced whole, never edited (`ctx.defs.set`), so one answer per object. */
@@ -793,6 +796,32 @@ function changesOnlyPower(op: Record<string, unknown>): boolean {
   return Object.keys(op).every((key) => PT_ONLY_KEYS.has(key));
 }
 
+/** Keywords that only matter in combat. Haste (a source that may tap) and lifelink are not here. */
+const COMBAT_KEYWORDS: ReadonlySet<string> = new Set([
+  'trample',
+  'flying',
+  'reach',
+  'menace',
+  'vigilance',
+  'deathtouch',
+  'first strike',
+  'double strike',
+]);
+
+/**
+ * A static that only grants a combat keyword ("Delirium — this creature has trample as long as there
+ * are four or more card types among cards in your graveyard", Kessig Dire Swine). Whether it starts
+ * or ends, it reaches a payment only through a gate or count that reads keywords (`readsPower`).
+ * Without this one Swine beside a Treasure dropped the bound, and an unpayable {7}{G}{G} halted the
+ * game (random deck 7393).
+ */
+function grantsOnlyCombatKeyword(op: Record<string, unknown>): boolean {
+  return (
+    Object.keys(op).every((key) => key === 'layer' || key === 'addKeyword') &&
+    COMBAT_KEYWORDS.has(String(op['addKeyword']))
+  );
+}
+
 interface LeavingAnswer {
   /** Nothing but a power or toughness effect can give anything back. */
   general: boolean;
@@ -890,7 +919,11 @@ function leavingKeepsProduction(
       ops.every((op) => !endingCanRaise(op)) &&
       // A pump that starts ("+1/+0 as long as there are four or more card types among cards in your
       // graveyard") moves only power and toughness, so it counts below.
-      onlyEnds(staticEffects.filter((effect) => !changesOnlyPower(opOf(effect)))) &&
+      onlyEnds(
+        staticEffects.filter(
+          (effect) => !changesOnlyPower(opOf(effect)) && !grantsOnlyCombatKeyword(opOf(effect)),
+        ),
+      ) &&
       ruleStatics.every((rule) => ruleIrrelevantToProduction(rule) || bansOnlyOpponents(rule)),
     power: ops.every((op) => !endingCanRaisePower(op)) && onlyEnds(staticEffects),
   };
@@ -973,7 +1006,8 @@ function membershipStatics(
     if (OPS_OUTSIDE_PAYMENT.some((key) => key in op)) return false;
     // Power and toughness reach a payment only through a gate's selector ("activate only if you
     // control a creature with power 4 or greater"); with no gate, a P/T static cannot add capacity.
-    return gated || !changesOnlyPower(op);
+    // The same goes for a combat keyword.
+    return gated || !(changesOnlyPower(op) || grantsOnlyCombatKeyword(op));
   });
   // A rule no source's production reads (an attack tax, a cost increase) cannot add capacity
   // whatever it counts: Nils, Discipline Enforcer's tax counts counters, and kept every Treasure
