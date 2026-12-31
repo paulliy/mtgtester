@@ -1,0 +1,60 @@
+{
+  "schemaVersion": 1,
+  "card": "Adagia, Windswept Bastion",
+  "supportCards": [
+    {
+      "name": "Scenario Relic",
+      "typeLine": "Artifact",
+      "manaCost": "{2}",
+      "oracleText": ""
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "adagia-copies-a-relic",
+      "title": "Adagia: one more relic",
+      "clauses": [4],
+      "instructions": ["Activate Adagia, targeting Scenario Relic."],
+      "expectedOutcome": "You have Scenario Relic and a legendary token copy of it.",
+      "seats": {
+        "P1": {
+          "battlefield": [
+            {
+              "card": "Adagia, Windswept Bastion",
+              "counters": {
+                "charge": 12
+              }
+            },
+            "Scenario Relic",
+            "Plains",
+            "Plains",
+            "Plains",
+            "Plains"
+          ]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/token/",
+          "targets": ["Scenario Relic"]
+        }
+      ],
+      "expect": [
+        {
+          "zone": {
+            "player": "P1",
+            "zone": "battlefield",
+            "has": ["Scenario Relic", "Scenario Relic"]
+          }
+        },
+        {
+          "tapped": {
+            "card": "Adagia, Windswept Bastion",
+            "equals": true
+          }
+        }
+      ]
+    }
+  ]
+}

@@ -11,6 +11,7 @@ import {
   sacrificeCandidateAllowed,
   selfMayTap,
   lifeBudget,
+  activationPurpose,
 } from '../state/queries';
 import type { EnginePermanent, EnginePlayerState, GameContext } from '../state/types';
 import { planPayment, type ManaSource, type ParsedManaCost } from './cost';
@@ -114,8 +115,9 @@ function planActivation(
     (p) => p.controllerId === player.id && !p.tapped,
   );
   const allows = allowanceFor(ctx, player.id, {
-    kind: 'activateAbility',
-    sourceOracleId: source.oracleId,
+    ...activationPurpose(source.oracleId, costs),
+    // The X of these costs may already be announced.
+    ...(x > 0 ? { xInCost: true as const } : {}),
   });
   const scope = costSource(source);
   // "{1}, Sacrifice this creature" (Nettle Guard): it leaves for this cost, so no other part of it
@@ -272,10 +274,7 @@ export function handReturnChoices(
   const cost = costs.find((entry) => entry.kind === 'returnPermanentToHand');
   if (cost === undefined) return null;
   const source = { cardId: card.cardId, controllerId: player.id };
-  const allows = allowanceFor(ctx, player.id, {
-    kind: 'activateAbility',
-    sourceOracleId: card.oracleId,
-  });
+  const allows = allowanceFor(ctx, player.id, activationPurpose(card.oracleId, costs));
   return ctx.state.battlefield.filter(
     (perm) =>
       perm.controllerId === player.id &&

@@ -1,0 +1,67 @@
+{
+  "schemaVersion": 1,
+  "card": "Rampaging Yao Guai",
+  "supportCards": [
+    {
+      "name": "Scenario Glass",
+      "typeLine": "Artifact",
+      "manaCost": "{2}",
+      "oracleText": "{T}: Add {C}."
+    },
+    {
+      "name": "Scenario Trinket",
+      "typeLine": "Artifact",
+      "manaCost": "{1}",
+      "oracleText": "{T}: Add {C}."
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "rampaging-yao-guai-total-mana-value",
+      "title": "Rampaging Yao Guai: total mana value X or less",
+      "clauses": [3],
+      "instructions": ["Cast Rampaging Yao Guai with X = 3 and target both of P2's artifacts."],
+      "expectedOutcome": "Scenario Glass (2) and Scenario Trinket (1) are destroyed.",
+      "seats": {
+        "P1": {
+          "hand": ["Rampaging Yao Guai"],
+          "battlefield": ["Forest", "Forest", "Forest", "Forest", "Forest", "Forest"]
+        },
+        "P2": {
+          "battlefield": ["Scenario Glass", "Scenario Trinket"]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/Cast Rampaging Yao Guai.*X ?= ?3\\b/"
+        },
+        {
+          "player": "P1",
+          "choose": "Target Scenario Glass"
+        },
+        {
+          "player": "P1",
+          "choose": "Target Scenario Trinket"
+        }
+      ],
+      "expect": [
+        {
+          "zone": {
+            "player": "P2",
+            "zone": "graveyard",
+            "has": ["Scenario Glass", "Scenario Trinket"]
+          }
+        },
+        {
+          "stats": {
+            "card": "Rampaging Yao Guai",
+            "power": 5,
+            "toughness": 5,
+            "player": "P1"
+          }
+        }
+      ]
+    }
+  ]
+}

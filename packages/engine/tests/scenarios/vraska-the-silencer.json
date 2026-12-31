@@ -1,0 +1,64 @@
+{
+  "schemaVersion": 1,
+  "card": "Vraska, the Silencer",
+  "supportCards": [
+    {
+      "name": "Scenario Ogre",
+      "typeLine": "Creature — Ogre",
+      "manaCost": "{3}",
+      "power": "4",
+      "toughness": "4"
+    },
+    {
+      "name": "Scenario Doom",
+      "typeLine": "Instant",
+      "manaCost": "{1}",
+      "oracleText": "Destroy target creature."
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "vraska-the-silencer-gold-statue",
+      "title": "Vraska, the Silencer: the creature becomes a Treasure",
+      "clauses": [2],
+      "instructions": ["Destroy P2's Scenario Ogre and pay {1}."],
+      "expectedOutcome": "Scenario Ogre returns tapped under P1's control as a Treasure artifact.",
+      "seats": {
+        "P1": {
+          "hand": ["Scenario Doom"],
+          "battlefield": ["Vraska, the Silencer", "Swamp", "Swamp"]
+        },
+        "P2": {
+          "battlefield": ["Scenario Ogre"]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/^Cast Scenario Doom/",
+          "targets": ["Scenario Ogre"]
+        },
+        {
+          "player": "P1",
+          "choose": "/^Pay/"
+        }
+      ],
+      "expect": [
+        {
+          "zone": {
+            "player": "P1",
+            "zone": "battlefield",
+            "has": ["Scenario Ogre"]
+          }
+        },
+        {
+          "tapped": {
+            "card": "Scenario Ogre",
+            "player": "P1",
+            "equals": true
+          }
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,66 @@
+{
+  "schemaVersion": 1,
+  "card": "Golden Guardian // Gold-Forge Garrison",
+  "supportCards": [
+    {
+      "name": "Scenario Titan",
+      "typeLine": "Creature — Giant",
+      "manaCost": "{5}",
+      "oracleText": "",
+      "power": "5",
+      "toughness": "5"
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "golden-guardian-becomes-a-land",
+      "title": "Golden Guardian: a guardian with a workshop behind it",
+      "clauses": [2, 5],
+      "instructions": [
+        "Activate Golden Guardian and have it fight Scenario Titan. It dies and comes back as Gold-Forge Garrison.",
+        "Activate Gold-Forge Garrison to create a Golem."
+      ],
+      "expectedOutcome": "Gold-Forge Garrison is on the battlefield, tapped, beside a Golem token.",
+      "seats": {
+        "P1": {
+          "battlefield": [
+            "Golden Guardian // Gold-Forge Garrison",
+            "Scenario Titan",
+            "Wastes",
+            "Wastes",
+            "Wastes",
+            "Wastes",
+            "Wastes",
+            "Wastes"
+          ]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/^Golden Guardian.*fights/",
+          "targets": ["Scenario Titan"]
+        },
+        {
+          "player": "P1",
+          "choose": "/^Gold-Forge Garrison.*Golem/"
+        }
+      ],
+      "expect": [
+        {
+          "zone": {
+            "player": "P1",
+            "zone": "battlefield",
+            "has": ["Gold-Forge Garrison", "Scenario Titan", "Golem"]
+          }
+        },
+        {
+          "tapped": {
+            "card": "Gold-Forge Garrison",
+            "equals": true
+          }
+        }
+      ]
+    }
+  ]
+}

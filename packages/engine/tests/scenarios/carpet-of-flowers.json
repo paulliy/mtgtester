@@ -1,0 +1,65 @@
+{
+  "schemaVersion": 1,
+  "card": "Carpet of Flowers",
+  "supportCards": [
+    {
+      "name": "Scenario Salve",
+      "typeLine": "Sorcery",
+      "manaCost": "{1}",
+      "oracleText": "You gain 3 life."
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "carpet-of-flowers-mana-for-islands",
+      "title": "Carpet of Flowers: a mana for each Island",
+      "clauses": [1],
+      "instructions": [
+        "In your first main phase, target P2, who controls two Islands, and add green mana. Then cast Scenario Salve."
+      ],
+      "expectedOutcome": "The mana from Carpet of Flowers pays for Scenario Salve.",
+      "turn": {
+        "player": "P4"
+      },
+      "continue": {
+        "throughPrecombatMains": 1
+      },
+      "seats": {
+        "P1": {
+          "hand": ["Scenario Salve"],
+          "battlefield": ["Carpet of Flowers"]
+        },
+        "P2": {
+          "battlefield": ["Island", "Island"]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/^Targets for/",
+          "targets": ["P2"]
+        },
+        {
+          "player": "P1",
+          "choose": "/^(Yes|Use|Pay|Copy|Exile|Put|Add|Do|Return|Sacrifice|Look)/"
+        },
+        {
+          "player": "P1",
+          "choose": "/[Gg]reen|\\{G\\}/"
+        },
+        {
+          "player": "P1",
+          "choose": "/^Cast Scenario Salve/"
+        }
+      ],
+      "expect": [
+        {
+          "life": {
+            "player": "P1",
+            "equals": 43
+          }
+        }
+      ]
+    }
+  ]
+}

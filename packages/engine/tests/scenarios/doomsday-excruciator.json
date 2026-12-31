@@ -1,0 +1,46 @@
+{
+  "schemaVersion": 1,
+  "card": "Doomsday Excruciator",
+  "supportCards": [],
+  "scenarios": [
+    {
+      "id": "doomsday-excruciator-six-cards-left",
+      "title": "Doomsday Excruciator: libraries cut to six cards",
+      "clauses": [2],
+      "instructions": ["Cast Doomsday Excruciator."],
+      "expectedOutcome": "The top cards of each library are exiled face down.",
+      "seats": {
+        "P1": {
+          "hand": ["Doomsday Excruciator"],
+          "battlefield": ["Swamp", "Swamp", "Swamp", "Swamp", "Swamp", "Swamp"],
+          "libraryTop": ["Plains"]
+        },
+        "P2": {
+          "libraryTop": ["Island"]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/^Cast Doomsday Excruciator/"
+        }
+      ],
+      "expect": [
+        {
+          "zone": {
+            "player": "P1",
+            "zone": "exile",
+            "has": ["Plains"]
+          }
+        },
+        {
+          "zone": {
+            "player": "P2",
+            "zone": "exile",
+            "has": ["Island"]
+          }
+        }
+      ]
+    }
+  ]
+}

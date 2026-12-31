@@ -1,0 +1,58 @@
+{
+  "schemaVersion": 1,
+  "card": "Voracious Bibliophile",
+  "supportCards": [
+    {
+      "name": "Scenario Charm",
+      "typeLine": "Sorcery",
+      "manaCost": "{1}",
+      "oracleText": "Up to two target creatures each get +1/+1 until end of turn."
+    },
+    {
+      "name": "Scenario Bear",
+      "typeLine": "Creature — Bear",
+      "manaCost": "{1}",
+      "power": "2",
+      "toughness": "2"
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "voracious-bibliophile-draws-per-target",
+      "title": "Voracious Bibliophile: a card for each target",
+      "clauses": [2],
+      "instructions": ["Cast Scenario Charm with two targets."],
+      "expectedOutcome": "P1 draws two cards.",
+      "seats": {
+        "P1": {
+          "hand": ["Scenario Charm"],
+          "battlefield": ["Voracious Bibliophile", "Scenario Bear", "Island"],
+          "libraryTop": ["Plains", "Swamp"]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/^Cast Scenario Charm/"
+        },
+        {
+          "player": "P1",
+          "choose": "Target Scenario Bear"
+        },
+        {
+          "player": "P1",
+          "choose": "Target Voracious Bibliophile"
+        }
+      ],
+      "expect": [
+        {
+          "zone": {
+            "player": "P1",
+            "zone": "hand",
+            "has": ["Plains", "Swamp"]
+          }
+        }
+      ]
+    }
+  ]
+}

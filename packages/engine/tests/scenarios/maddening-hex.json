@@ -1,0 +1,64 @@
+{
+  "schemaVersion": 1,
+  "card": "Maddening Hex",
+  "supportCards": [
+    {
+      "name": "Scenario Mend",
+      "typeLine": "Instant",
+      "manaCost": "{1}",
+      "oracleText": "You gain 1 life."
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "maddening-hex-moves-on",
+      "title": "Maddening Hex: a die of damage, then a new host",
+      "clauses": [2],
+      "instructions": ["Cast Maddening Hex on P2. Then P2 casts Scenario Mend."],
+      "expectedOutcome": "P2 gains 1 life and takes damage from the die. Maddening Hex then enchants another opponent.",
+      "continue": {
+        "throughCombat": true
+      },
+      "seats": {
+        "P1": {
+          "hand": ["Maddening Hex"],
+          "battlefield": ["Mountain", "Mountain", "Mountain"]
+        },
+        "P2": {
+          "hand": ["Scenario Mend"],
+          "battlefield": ["Island"]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/^Cast Maddening Hex/",
+          "targets": ["P2"]
+        },
+        {
+          "player": "P2",
+          "choose": "Pass priority"
+        },
+        {
+          "player": "P2",
+          "choose": "/^Cast Scenario Mend/"
+        }
+      ],
+      "expect": [
+        {
+          "life": {
+            "player": "P2",
+            "equals": 37
+          }
+        },
+        {
+          "zone": {
+            "player": "P1",
+            "zone": "battlefield",
+            "has": ["Maddening Hex"]
+          }
+        }
+      ]
+    }
+  ]
+}

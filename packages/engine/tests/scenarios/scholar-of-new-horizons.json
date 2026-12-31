@@ -1,0 +1,62 @@
+{
+  "schemaVersion": 1,
+  "card": "Scholar of New Horizons",
+  "supportCards": [],
+  "scenarios": [
+    {
+      "id": "scholar-of-new-horizons-catches-up",
+      "title": "Scholar of New Horizons: catching up on lands",
+      "clauses": [2],
+      "instructions": [
+        "Activate Scholar of New Horizons by removing its counter.",
+        "Find Plains and put it onto the battlefield."
+      ],
+      "expectedOutcome": "Plains is on the battlefield tapped.",
+      "seats": {
+        "P1": {
+          "battlefield": [
+            {
+              "card": "Scholar of New Horizons",
+              "counters": {
+                "+1/+1": 1
+              }
+            }
+          ],
+          "libraryTop": ["Plains"]
+        },
+        "P2": {
+          "battlefield": ["Forest", "Forest"]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/^Scholar of New Horizons: /"
+        },
+        {
+          "player": "P1",
+          "choose": "/Plains/"
+        },
+        {
+          "player": "P1",
+          "choose": "/onto the battlefield/"
+        }
+      ],
+      "expect": [
+        {
+          "tapped": {
+            "card": "Plains",
+            "equals": true
+          }
+        },
+        {
+          "stats": {
+            "card": "Scholar of New Horizons",
+            "power": 1,
+            "toughness": 1
+          }
+        }
+      ]
+    }
+  ]
+}

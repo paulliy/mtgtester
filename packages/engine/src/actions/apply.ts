@@ -77,6 +77,8 @@ import {
   abilityOfPermanent,
   targetingFromDefinition,
   unblockedAttackersOf,
+  activationPurpose,
+  costsContainX,
 } from '../state/queries';
 import type {
   EngineCardObject,
@@ -139,6 +141,8 @@ function* payActivationCosts(
   perm: EnginePermanent,
   costs: readonly AbilityCost[],
   announcedX = 0,
+  /** The costs before X was announced: they say whether the cost contains {X}. */
+  printedCosts: readonly AbilityCost[] = costs,
 ): GameGen<CostPaymentFacts> {
   const mana = manaPortionOf(costs);
   const aid = paymentAidOf(costs);
@@ -182,8 +186,7 @@ function* payActivationCosts(
         player,
         mana,
         {
-          kind: 'activateAbility',
-          sourceOracleId: perm.oracleId,
+          ...activationPurpose(perm.oracleId, printedCosts),
           ...(aid === undefined ? {} : { aid }),
         },
         [...(spendsSource || spareSource ? [perm.cardId] : []), ...(reserved?.tappedCardIds ?? [])],
@@ -430,7 +433,7 @@ function* applyPriorityActionBody(
                 ctx,
                 player,
                 manaCost,
-                { kind: 'activateAbility', sourceOracleId: card.oracleId },
+                activationPurpose(card.oracleId, activated.costs),
                 [],
                 new Set(returning === null ? [] : [returning.id]),
               );
@@ -568,10 +571,7 @@ function* applyPriorityActionBody(
           ctx,
           (function* (): GameGen<void> {
             const otherCosts = graveyardOtherCosts(activated.costs);
-            const purpose = {
-              kind: 'activateAbility' as const,
-              sourceOracleId: card.oracleId,
-            };
+            const purpose = activationPurpose(card.oracleId, activated.costs);
             if (otherCosts.length > 0) {
               // Chosen together, mana first, then the sacrifice or discard (CR 601.2g-h).
               const payment = yield* chooseSpellPayment(ctx, player, {
@@ -581,6 +581,7 @@ function* applyPriorityActionBody(
                 sourceOracleId: card.oracleId,
                 sourceIsCommander: card.isCommander,
                 activation: true,
+                ...(costsContainX(activated.costs) ? { xInCost: true as const } : {}),
               });
               yield* payManaCost(
                 ctx,
@@ -820,7 +821,7 @@ function* applyPriorityActionBody(
       });
       const [paymentScope, lifePaid] = yield* withLifePaidTally(
         ctx,
-        payActivationCosts(ctx, player, perm, costsToPay, payload.x ?? 0),
+        payActivationCosts(ctx, player, perm, costsToPay, payload.x ?? 0, activated.costs),
       );
       if (perm.lastKnownFacts !== undefined) stackEntry.sourceFacts = perm.lastKnownFacts;
       if (Object.keys(paymentScope).length > 0) {

@@ -1,0 +1,68 @@
+{
+  "schemaVersion": 1,
+  "card": "Ripples of Undeath",
+  "supportCards": [
+    {
+      "name": "Scenario Ogre",
+      "typeLine": "Creature — Ogre",
+      "manaCost": "{3}",
+      "power": "4",
+      "toughness": "4"
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "ripples-of-undeath-pays-for-a-card",
+      "title": "Ripples of Undeath: {1} and 3 life for a card",
+      "clauses": [1],
+      "instructions": [
+        "At your first main phase, mill three cards, pay {1} and 3 life, and take Scenario Ogre."
+      ],
+      "expectedOutcome": "Scenario Ogre is in P1's hand, and P1 loses 3 life.",
+      "turn": {
+        "player": "P4"
+      },
+      "continue": {
+        "throughPrecombatMains": 1
+      },
+      "seats": {
+        "P1": {
+          "battlefield": ["Ripples of Undeath", "Swamp"],
+          "libraryTop": ["Forest", "Plains", "Scenario Ogre", "Island"]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/^Pay/"
+        },
+        {
+          "player": "P1",
+          "choose": "/Scenario Ogre/"
+        }
+      ],
+      "expect": [
+        {
+          "zone": {
+            "player": "P1",
+            "zone": "hand",
+            "has": ["Scenario Ogre"]
+          }
+        },
+        {
+          "life": {
+            "player": "P1",
+            "equals": 37
+          }
+        },
+        {
+          "zone": {
+            "player": "P1",
+            "zone": "graveyard",
+            "has": ["Plains", "Island"]
+          }
+        }
+      ]
+    }
+  ]
+}

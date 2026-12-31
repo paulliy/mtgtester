@@ -1,0 +1,79 @@
+{
+  "schemaVersion": 1,
+  "card": "Conformer Shuriken",
+  "supportCards": [
+    {
+      "name": "Scenario Bear",
+      "typeLine": "Creature — Bear",
+      "manaCost": "{1}",
+      "power": "2",
+      "toughness": "2"
+    },
+    {
+      "name": "Scenario Ogre",
+      "typeLine": "Creature — Ogre",
+      "manaCost": "{3}",
+      "power": "4",
+      "toughness": "4"
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "conformer-shuriken-matches-the-greater-power",
+      "title": "Conformer Shuriken: as strong as the tapped creature",
+      "clauses": [1],
+      "instructions": ["Attack P2 with the equipped Scenario Bear and tap Scenario Ogre."],
+      "expectedOutcome": "Scenario Ogre has 2 more power, so Scenario Bear gets two +1/+1 counters.",
+      "continue": {
+        "throughCombat": true
+      },
+      "seats": {
+        "P1": {
+          "battlefield": [
+            "Scenario Bear",
+            {
+              "card": "Conformer Shuriken",
+              "attachedTo": {
+                "player": "P1",
+                "card": "Scenario Bear"
+              }
+            }
+          ]
+        },
+        "P2": {
+          "battlefield": ["Scenario Ogre"]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "Declare attackers",
+          "targets": ["P2"]
+        }
+      ],
+      "expect": [
+        {
+          "counters": {
+            "card": "Scenario Bear",
+            "counter": "+1/+1",
+            "equals": 2,
+            "player": "P1"
+          }
+        },
+        {
+          "tapped": {
+            "card": "Scenario Ogre",
+            "player": "P2",
+            "equals": true
+          }
+        },
+        {
+          "life": {
+            "player": "P2",
+            "equals": 36
+          }
+        }
+      ]
+    }
+  ]
+}

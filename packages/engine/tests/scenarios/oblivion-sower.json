@@ -1,0 +1,66 @@
+{
+  "schemaVersion": 1,
+  "card": "Oblivion Sower",
+  "supportCards": [
+    {
+      "name": "Scenario Ogre",
+      "typeLine": "Creature — Ogre",
+      "manaCost": "{3}",
+      "power": "4",
+      "toughness": "4"
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "oblivion-sower-their-lands-yours",
+      "title": "Oblivion Sower: lands from their exile",
+      "clauses": [1],
+      "instructions": ["Cast Oblivion Sower, target P2, and take both exiled lands."],
+      "expectedOutcome": "Island and Swamp enter under P1's control. Scenario Ogre stays in exile.",
+      "seats": {
+        "P1": {
+          "hand": ["Oblivion Sower"],
+          "battlefield": ["Forest", "Forest", "Forest", "Forest", "Forest", "Forest"]
+        },
+        "P2": {
+          "libraryTop": ["Island", "Scenario Ogre", "Swamp", "Scenario Ogre"]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/^Cast Oblivion Sower/"
+        },
+        {
+          "player": "P1",
+          "choose": "/^Targets for/",
+          "targets": ["P2"]
+        },
+        {
+          "player": "P1",
+          "choose": "/Island/"
+        },
+        {
+          "player": "P1",
+          "choose": "/Swamp/"
+        }
+      ],
+      "expect": [
+        {
+          "zone": {
+            "player": "P1",
+            "zone": "battlefield",
+            "has": ["Island", "Swamp", "Oblivion Sower"]
+          }
+        },
+        {
+          "zone": {
+            "player": "P2",
+            "zone": "exile",
+            "has": ["Scenario Ogre", "Scenario Ogre"]
+          }
+        }
+      ]
+    }
+  ]
+}

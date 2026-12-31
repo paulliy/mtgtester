@@ -1,0 +1,65 @@
+{
+  "schemaVersion": 1,
+  "card": "Andúril, Flame of the West",
+  "supportCards": [
+    {
+      "name": "Scenario Chief",
+      "typeLine": "Legendary Creature — Human",
+      "manaCost": "{4}",
+      "power": "3",
+      "toughness": "3"
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "anduril-flame-of-the-west-legendary-carrier",
+      "title": "Andúril, Flame of the West: two attacking Spirits",
+      "clauses": [2],
+      "instructions": ["Equip Scenario Chief, a legendary creature, and attack P2."],
+      "expectedOutcome": "Both Spirits enter tapped and attacking: P2 loses 6 for Scenario Chief and 2 for the Spirits.",
+      "continue": {
+        "throughCombat": true
+      },
+      "seats": {
+        "P1": {
+          "battlefield": ["Andúril, Flame of the West", "Scenario Chief", "Mountain", "Mountain"]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/Equip/",
+          "targets": ["Scenario Chief"]
+        },
+        {
+          "player": "P1",
+          "choose": "Declare attackers",
+          "targets": ["P2"]
+        },
+        {
+          "player": "P1",
+          "choose": "Attack P2"
+        },
+        {
+          "player": "P1",
+          "choose": "Attack P2"
+        }
+      ],
+      "expect": [
+        {
+          "life": {
+            "player": "P2",
+            "equals": 32
+          }
+        },
+        {
+          "zone": {
+            "player": "P1",
+            "zone": "battlefield",
+            "has": ["Spirit", "Spirit"]
+          }
+        }
+      ]
+    }
+  ]
+}

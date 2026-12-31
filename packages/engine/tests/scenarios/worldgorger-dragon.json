@@ -1,0 +1,66 @@
+{
+  "schemaVersion": 1,
+  "card": "Worldgorger Dragon",
+  "supportCards": [
+    {
+      "name": "Scenario Bear",
+      "typeLine": "Creature — Bear",
+      "manaCost": "{1}",
+      "power": "2",
+      "toughness": "2"
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "worldgorger-dragon-swallows-and-returns",
+      "title": "Worldgorger Dragon: everything leaves, then returns",
+      "clauses": [2, 3],
+      "instructions": ["Cast Worldgorger Dragon, then destroy it on P2's turn."],
+      "expectedOutcome": "All of P1's other permanents are exiled, and they return when the Dragon dies.",
+      "seats": {
+        "P1": {
+          "hand": ["Worldgorger Dragon"],
+          "battlefield": [
+            "Scenario Bear",
+            "Mountain",
+            "Mountain",
+            "Mountain",
+            "Mountain",
+            "Mountain",
+            "Mountain"
+          ]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/^Cast Worldgorger Dragon/"
+        }
+      ],
+      "expect": [
+        {
+          "zone": {
+            "player": "P1",
+            "zone": "exile",
+            "has": [
+              "Scenario Bear",
+              "Mountain",
+              "Mountain",
+              "Mountain",
+              "Mountain",
+              "Mountain",
+              "Mountain"
+            ]
+          }
+        },
+        {
+          "zone": {
+            "player": "P1",
+            "zone": "battlefield",
+            "has": ["Worldgorger Dragon"]
+          }
+        }
+      ]
+    }
+  ]
+}

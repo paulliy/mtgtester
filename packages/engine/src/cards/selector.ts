@@ -166,6 +166,8 @@ export interface SelectorSource {
   attackedWatcher?: boolean;
   /** Mana spent to cast the spell a cast trigger is about, for `compareValues` (Increment). */
   manaSpent?: number;
+  /** How many targets the cast spell has, for a cast trigger's condition. */
+  spellTargetCount?: number;
   /** The source's `chosenOption` (Caged Sun's color, …), for the `chosenColor` selector. */
   chosenOption?: string;
   /** The source's power, or its last-known power once it has left, for `powerAtMostSource`. */
@@ -458,7 +460,9 @@ export function readsAnnouncedX(value: object): boolean {
   let reads = announcedXReaders.get(value);
   if (reads === undefined) {
     reads =
-      JSON.stringify(value).match(/"(manaValue(IsX|AtMostX)|(power|toughness)AtMostX)"/) !== null;
+      JSON.stringify(value).match(
+        /"(manaValue(IsX|AtMostX)|totalManaValueAtMostX|(power|toughness)AtMostX)"/,
+      ) !== null;
     announcedXReaders.set(value, reads);
   }
   return reads;
@@ -475,11 +479,17 @@ export function bindAnnouncedX<T extends object>(value: T, x: number): T {
     if (Array.isArray(node)) return node.map(bind);
     if (node === null || typeof node !== 'object') return node;
     const record = node as Record<string, unknown>;
+    // An ability made on resolution reads its own X, not the announced one (Wishing Well).
+    if (node !== value && record['targetsX'] !== undefined) return node;
     const n = x + ((record['plus'] as number | undefined) ?? 0);
     if (record['kind'] === 'powerAtMostX') return powerAtMost(x);
     if (record['kind'] === 'manaValueAtMostX') return manaValueAtMost(n);
     if (record['kind'] === 'manaValueIsX') return allOf(manaValueAtMost(n), manaValueAtLeast(n));
     if (record['kind'] === 'toughnessAtMostX') return { kind: 'toughnessAtMost', n: x };
+    if (record['totalManaValueAtMostX'] === true) {
+      const { totalManaValueAtMostX: _, ...spec } = record;
+      return bind({ ...spec, totalManaValueAtMost: x });
+    }
     return Object.fromEntries(Object.entries(record).map(([key, each]) => [key, bind(each)]));
   };
   return bind(value) as T;

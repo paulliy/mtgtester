@@ -35,6 +35,8 @@ export interface SpellPaymentRequest {
   spellDefinition?: import('../cards/definition').CardDefinition;
   /** The costs are an activated ability's (a graveyard card's), not a spell's. */
   activation?: true;
+  /** With `activation`: that ability's cost contains {X} (Nexos). */
+  xInCost?: true;
   x?: number;
   targetLifeTax?: number;
   energyAlternativeCost?: number;
@@ -275,7 +277,11 @@ export function planSpellPayment(
     ctx,
     player.id,
     request.activation === true
-      ? { kind: 'activateAbility', sourceOracleId: request.sourceOracleId as OracleId }
+      ? {
+          kind: 'activateAbility',
+          sourceOracleId: request.sourceOracleId as OracleId,
+          ...(request.xInCost === true ? { xInCost: true as const } : {}),
+        }
       : {
           kind: 'castSpell',
           oracleId: request.sourceOracleId,

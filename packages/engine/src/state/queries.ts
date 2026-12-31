@@ -3,6 +3,7 @@ import { readScopeToken, withReadScope } from '../effects/layer-cache';
 import { playerLifeLocked } from './phasing';
 import {
   offBattlefieldSubtypes,
+  offBattlefieldSupertypes,
   offBattlefieldTypes,
   printedSubtypes,
 } from './off-battlefield-types';
@@ -495,7 +496,7 @@ export function cardZoneCandidate(
     controllerId: ownerId,
     // "Creature cards you own that aren't on the battlefield" (Biotransference).
     types: offBattlefieldTypes(ctx, def.types, card.ownerId),
-    supertypes: def.supertypes,
+    supertypes: offBattlefieldSupertypes(ctx, def, card.ownerId, card.zone),
     subtypes: offBattlefieldSubtypes(ctx, def, card.ownerId),
     colors: def.colors,
     power: def.power ?? 0,
@@ -524,6 +525,23 @@ export function cardZoneCandidate(
             : ('fromElsewhere' as const),
         }
       : {}),
+  };
+}
+
+/** Whether a cost contains {X} ("costs that contain {X}", Nexos). */
+export function costsContainX(costs: readonly AbilityCost[]): boolean {
+  return costs.some((cost) => cost.kind === 'mana' && (cost.cost.x ?? 0) > 0);
+}
+
+/** What paying for this activated ability's cost counts as (CR 106.6). */
+export function activationPurpose(
+  sourceOracleId: string,
+  costs: readonly AbilityCost[],
+): Extract<PaymentPurpose, { kind: 'activateAbility' }> {
+  return {
+    kind: 'activateAbility',
+    sourceOracleId,
+    ...(costsContainX(costs) ? { xInCost: true as const } : {}),
   };
 }
 
@@ -560,6 +578,13 @@ export function manaRestrictionAllows(
       : ctx.defs.get(oracleId);
   if (def === undefined) return false;
   if (restriction.withoutXInCost === true && (def.manaCost?.x ?? 0) > 0) return false;
+  if (
+    restriction.withXInCost === true &&
+    (purpose.kind === 'castSpell'
+      ? (def.manaCost?.x ?? 0) === 0 && !costsContainX(def.spellAdditionalCosts ?? [])
+      : purpose.xInCost !== true)
+  )
+    return false;
 
   // Matched on PRINTED characteristics: a spell is on the stack and an ability's source is
   // named by oracle id, so in neither case is there a layered permanent to read.
@@ -2666,7 +2691,7 @@ export function drawsLeftThisTurn(ctx: GameContext, playerId: PlayerId): number 
 export function castingSpellsBlockedFor(
   ctx: GameContext,
   playerId: PlayerId,
-  definition?: Pick<CardDefinition, 'types'> & Partial<Pick<CardDefinition, 'supertypes'>>,
+  definition?: Pick<CardDefinition, 'types'> & Partial<Pick<CardDefinition, 'supertypes' | 'name'>>,
   /** The card being cast, for a rule about where it is cast from (Drannith Magistrate). */
   card?: Pick<EngineCardObject, 'id' | 'zone'>,
 ): boolean {
@@ -2677,6 +2702,13 @@ export function castingSpellsBlockedFor(
     !definition.types.includes('Creature') &&
     (ctx.state.noncreatureSpellsProhibitedPlayers?.[playerId] === ctx.state.turnNumber ||
       ctx.state.noncreatureSpellBans?.some((ban) => ban.playerId === playerId) === true)
+  )
+    return true;
+  if (
+    definition?.name !== undefined &&
+    ctx.state.namedSpellBans?.some(
+      (ban) => ban.playerId === playerId && ban.name === definition.name,
+    ) === true
   )
     return true;
   // A legendary sorcery can be cast only while its caster controls a legendary creature or

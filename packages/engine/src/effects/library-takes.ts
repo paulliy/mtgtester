@@ -81,6 +81,8 @@ export function* millThenTake(
   player: EnginePlayerState,
   effect: Extract<Effect, { op: 'millThenReturnMilledCard' }>,
   count: number,
+  /** Asked once there is a card to take: whether its price was paid. */
+  pay: () => GameGen<boolean>,
 ): GameGen<Effect[]> {
   const eligible = matching(
     ctx,
@@ -89,6 +91,7 @@ export function* millThenTake(
     yield* millFound(ctx, player, count),
     effect.filter,
   );
+  if (effect.mayPay !== undefined && (eligible.length === 0 || !(yield* pay()))) return [];
   const toBattlefield = effect.to === 'battlefield';
   const where = toBattlefield ? 'onto the battlefield' : 'into your hand';
   const ask = (cards: readonly EngineCardObject[], mayDecline: boolean) =>

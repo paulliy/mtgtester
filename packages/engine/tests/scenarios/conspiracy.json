@@ -1,0 +1,71 @@
+{
+  "schemaVersion": 1,
+  "card": "Conspiracy",
+  "supportCards": [
+    {
+      "name": "Scenario Bear",
+      "typeLine": "Creature — Bear",
+      "manaCost": "{1}",
+      "oracleText": "",
+      "power": "2",
+      "toughness": "2"
+    },
+    {
+      "name": "Scenario Banner",
+      "typeLine": "Enchantment",
+      "manaCost": "{1}",
+      "oracleText": "Elves you control get +1/+1."
+    },
+    {
+      "name": "Scenario Elf",
+      "typeLine": "Creature — Elf",
+      "manaCost": "{1}",
+      "oracleText": "",
+      "power": "1",
+      "toughness": "1"
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "conspiracy-makes-elves",
+      "title": "Conspiracy: everyone’s an Elf",
+      "clauses": [1, 2],
+      "instructions": ["Cast Conspiracy and choose Elf."],
+      "expectedOutcome": "Scenario Bear is 3/3, because Scenario Banner gives Elves you control +1/+1.",
+      "seats": {
+        "P1": {
+          "hand": ["Conspiracy"],
+          "battlefield": [
+            "Scenario Bear",
+            "Scenario Banner",
+            "Scenario Elf",
+            "Swamp",
+            "Swamp",
+            "Swamp",
+            "Swamp",
+            "Swamp"
+          ]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/^Cast Conspiracy/"
+        },
+        {
+          "player": "P1",
+          "choose": "/^Elf$|Choose Elf|: Elf/"
+        }
+      ],
+      "expect": [
+        {
+          "stats": {
+            "card": "Scenario Bear",
+            "power": 3,
+            "toughness": 3
+          }
+        }
+      ]
+    }
+  ]
+}

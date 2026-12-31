@@ -1,0 +1,40 @@
+{
+  "schemaVersion": 1,
+  "card": "Lotuslight Dancers",
+  "supportCards": [],
+  "scenarios": [
+    {
+      "id": "lotuslight-dancers-three-colors",
+      "title": "Lotuslight Dancers: a card of each color",
+      "clauses": [2],
+      "instructions": ["Cast Lotuslight Dancers and find what you can."],
+      "expectedOutcome": "The black card found is put into P1's graveyard.",
+      "seats": {
+        "P1": {
+          "hand": ["Lotuslight Dancers"],
+          "battlefield": ["Swamp", "Forest", "Island", "Plains", "Plains"],
+          "libraryTop": ["Doomsday Excruciator"]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/^Cast Lotuslight Dancers/"
+        },
+        {
+          "player": "P1",
+          "choose": "/Doomsday/"
+        }
+      ],
+      "expect": [
+        {
+          "zone": {
+            "player": "P1",
+            "zone": "graveyard",
+            "has": ["Doomsday Excruciator"]
+          }
+        }
+      ]
+    }
+  ]
+}
