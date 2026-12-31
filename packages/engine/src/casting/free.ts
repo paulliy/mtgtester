@@ -16,7 +16,13 @@ import {
 } from '../actions/legal';
 import type { AbilityCost } from '../cards/ability';
 import type { GameGen } from '../decisions';
-import { addGeneric, manaCostTextOf, subtractColored, subtractGeneric } from '../mana/cost';
+import {
+  addGeneric,
+  anyTypeCost,
+  manaCostTextOf,
+  subtractColored,
+  subtractGeneric,
+} from '../mana/cost';
 import type { ParsedManaCost } from '../mana/cost';
 import { withX } from '../mana/cost';
 import { planSpellPayment } from '../mana/spell-payment';
@@ -57,12 +63,17 @@ interface FreeCastSelection {
 }
 
 /** Mana paid for the spell: a given cost, or the mana cost of the face that's cast (CR 712.11b). */
-type ManaPaid = ParsedManaCost | 'itsManaCost';
+/** `itsManaCostAnyType`: mana of any type can be spent on it (Quistis Trepe). */
+type ManaPaid = ParsedManaCost | 'itsManaCost' | 'itsManaCostAnyType';
 
 const manaPaidFor = (
   paid: ManaPaid | undefined,
   definition: CardDefinition,
-): ParsedManaCost | null | undefined => (paid === 'itsManaCost' ? definition.manaCost : paid);
+): ParsedManaCost | null | undefined => {
+  if (paid === 'itsManaCost') return definition.manaCost;
+  if (paid !== 'itsManaCostAnyType') return paid;
+  return definition.manaCost === null ? null : anyTypeCost(definition.manaCost);
+};
 
 /** The resolving instruction supplies the permission; timing is not ordinary priority timing. */
 function legalFreeCastSelections(
@@ -423,7 +434,7 @@ export function* resolveFreeCard(
     prompt:
       manaInstead === undefined
         ? `Configure free-cast ${card.name}.`
-        : manaInstead === 'itsManaCost'
+        : manaInstead === 'itsManaCost' || manaInstead === 'itsManaCostAnyType'
           ? `Configure ${card.name}, cast for its mana cost.`
           : `Configure ${card.name}, cast for ${manaCostTextOf(manaInstead)}.`,
     options: selections.map((selection) => ({

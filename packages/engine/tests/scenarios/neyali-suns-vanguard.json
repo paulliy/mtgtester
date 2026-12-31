@@ -1,0 +1,64 @@
+{
+  "schemaVersion": 1,
+  "card": "Neyali, Suns' Vanguard",
+  "supportCards": [
+    {
+      "name": "Scenario Raid",
+      "typeLine": "Sorcery",
+      "manaCost": "{1}",
+      "oracleText": "Create a 1/1 red Goblin creature token with haste."
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "neyali-suns-vanguard-token-attack-plays-a-card",
+      "title": "Neyali, Suns' Vanguard: a token attack",
+      "clauses": [2],
+      "instructions": [
+        "Create a Goblin with haste and attack P2 with it, then play the exiled Island."
+      ],
+      "expectedOutcome": "The double-striking Goblin deals 2 damage and Island enters.",
+      "continue": {
+        "throughCombat": true,
+        "toPostcombatMain": true
+      },
+      "seats": {
+        "P1": {
+          "hand": ["Scenario Raid"],
+          "battlefield": ["Neyali, Suns' Vanguard", "Mountain"],
+          "libraryTop": ["Island"]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/^Cast Scenario Raid/"
+        },
+        {
+          "player": "P1",
+          "choose": "Declare attackers",
+          "targets": ["__no_attack__", "P2"]
+        },
+        {
+          "player": "P1",
+          "choose": "/^Play Island/"
+        }
+      ],
+      "expect": [
+        {
+          "zone": {
+            "player": "P1",
+            "zone": "battlefield",
+            "has": ["Island"]
+          }
+        },
+        {
+          "life": {
+            "player": "P2",
+            "equals": 38
+          }
+        }
+      ]
+    }
+  ]
+}

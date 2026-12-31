@@ -1,0 +1,56 @@
+{
+  "schemaVersion": 1,
+  "card": "Yusri, Fortune's Flame",
+  "supportCards": [],
+  "scenarios": [
+    {
+      "id": "yusri-fortunes-flame-two-coins",
+      "title": "Yusri, Fortune's Flame: two coins",
+      "clauses": [2],
+      "instructions": ["Attack P2 and flip two coins."],
+      "expectedOutcome": "One win draws Island, and one loss deals 2 damage to P1.",
+      "continue": {
+        "throughCombat": true
+      },
+      "seats": {
+        "P1": {
+          "libraryTop": ["Island", "Swamp"],
+          "battlefield": ["Yusri, Fortune's Flame"]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "Declare attackers",
+          "targets": ["P2"]
+        },
+        {
+          "player": "P1",
+          "choose": "Flip 2 coins"
+        }
+      ],
+      "expect": [
+        {
+          "life": {
+            "player": "P2",
+            "equals": 38
+          }
+        },
+        {
+          "life": {
+            "player": "P1",
+            "equals": 38
+          }
+        },
+        {
+          "zone": {
+            "player": "P1",
+            "zone": "hand",
+            "has": ["Island"],
+            "lacks": ["Swamp"]
+          }
+        }
+      ]
+    }
+  ]
+}

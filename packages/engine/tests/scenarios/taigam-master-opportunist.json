@@ -1,0 +1,65 @@
+{
+  "schemaVersion": 1,
+  "card": "Taigam, Master Opportunist",
+  "supportCards": [
+    {
+      "name": "Scenario Study Hall",
+      "typeLine": "Sorcery",
+      "manaCost": "{1}",
+      "oracleText": "You gain 3 life."
+    },
+    {
+      "name": "Scenario Sprout",
+      "typeLine": "Sorcery",
+      "manaCost": "{G}",
+      "oracleText": "You gain 3 life."
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "taigam-saves-the-second-spell",
+      "title": "Taigam, Master Opportunist: later",
+      "clauses": [1],
+      "instructions": ["Cast Scenario Study Hall, then Scenario Sprout."],
+      "expectedOutcome": "You gain 3 life from the first spell and 3 from the copy. Scenario Sprout itself is in exile with four time counters.",
+      "seats": {
+        "P1": {
+          "hand": ["Scenario Study Hall", "Scenario Sprout"],
+          "battlefield": ["Taigam, Master Opportunist", "Forest", "Forest"]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/^Cast Scenario Study Hall/"
+        },
+        {
+          "player": "P1",
+          "choose": "/^Cast Scenario Sprout/"
+        }
+      ],
+      "expect": [
+        {
+          "life": {
+            "player": "P1",
+            "equals": 46
+          }
+        },
+        {
+          "zone": {
+            "player": "P1",
+            "zone": "exile",
+            "has": ["Scenario Sprout"]
+          }
+        },
+        {
+          "event": {
+            "type": "suspended",
+            "payload": "P1",
+            "count": 1
+          }
+        }
+      ]
+    }
+  ]
+}

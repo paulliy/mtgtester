@@ -1,0 +1,74 @@
+{
+  "schemaVersion": 1,
+  "card": "Rent Is Due",
+  "supportCards": [
+    {
+      "name": "Scenario Bear",
+      "typeLine": "Creature — Bear",
+      "manaCost": "{1}",
+      "power": "2",
+      "toughness": "2"
+    },
+    {
+      "name": "Scenario Elf",
+      "typeLine": "Creature — Elf",
+      "manaCost": "{1}",
+      "power": "1",
+      "toughness": "1"
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "rent-is-due-pays-the-rent",
+      "title": "Rent Is Due: two creatures pay",
+      "clauses": [1],
+      "instructions": ["Tap Scenario Bear and Scenario Elf at your end step."],
+      "expectedOutcome": "P1 draws Island and keeps Rent Is Due.",
+      "continue": {
+        "throughCombat": true,
+        "toPostcombatMain": true,
+        "toEndStep": true
+      },
+      "seats": {
+        "P1": {
+          "battlefield": ["Rent Is Due", "Scenario Bear", "Scenario Elf"],
+          "libraryTop": ["Island"]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "Declare attackers",
+          "targets": ["__no_attack__", "__no_attack__"]
+        },
+        {
+          "player": "P1",
+          "choose": "/Scenario Bear/"
+        }
+      ],
+      "expect": [
+        {
+          "zone": {
+            "player": "P1",
+            "zone": "hand",
+            "has": ["Island"]
+          }
+        },
+        {
+          "tapped": {
+            "card": "Scenario Bear",
+            "player": "P1",
+            "equals": true
+          }
+        },
+        {
+          "zone": {
+            "player": "P1",
+            "zone": "battlefield",
+            "has": ["Rent Is Due"]
+          }
+        }
+      ]
+    }
+  ]
+}

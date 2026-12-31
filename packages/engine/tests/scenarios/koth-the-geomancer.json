@@ -1,0 +1,64 @@
+{
+  "schemaVersion": 1,
+  "card": "Koth, the Geomancer",
+  "supportCards": [
+    {
+      "name": "Scenario Salve",
+      "typeLine": "Sorcery",
+      "manaCost": "{1}",
+      "oracleText": "You gain 3 life."
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "koth-the-geomancer-a-mountain-pays",
+      "title": "Koth, the Geomancer: a Mountain adds red mana",
+      "clauses": [2],
+      "instructions": ["Play Mountain, then cast Scenario Salve with the added mana."],
+      "expectedOutcome": "Each opponent loses 1 life, and Mountain stays untapped.",
+      "seats": {
+        "P1": {
+          "hand": ["Mountain", "Scenario Salve"],
+          "battlefield": ["Koth, the Geomancer"]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/^Play Mountain/"
+        },
+        {
+          "player": "P1",
+          "choose": "/^Cast Scenario Salve/"
+        }
+      ],
+      "expect": [
+        {
+          "life": {
+            "player": "P1",
+            "equals": 43
+          }
+        },
+        {
+          "life": {
+            "player": "P2",
+            "equals": 39
+          }
+        },
+        {
+          "life": {
+            "player": "P4",
+            "equals": 39
+          }
+        },
+        {
+          "tapped": {
+            "card": "Mountain",
+            "player": "P1",
+            "equals": false
+          }
+        }
+      ]
+    }
+  ]
+}

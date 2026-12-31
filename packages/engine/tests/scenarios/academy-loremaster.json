@@ -1,0 +1,59 @@
+{
+  "schemaVersion": 1,
+  "card": "Academy Loremaster",
+  "supportCards": [
+    {
+      "name": "Scenario Salve",
+      "typeLine": "Sorcery",
+      "manaCost": "{1}",
+      "oracleText": "You gain 3 life."
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "academy-loremaster-a-card-for-a-tax",
+      "title": "Academy Loremaster: an extra card for a tax",
+      "clauses": [1],
+      "instructions": ["Draw the additional card, then cast Scenario Salve for {2} more."],
+      "expectedOutcome": "P1 has two new cards and gains 3 life.",
+      "turn": {
+        "player": "P4"
+      },
+      "continue": {
+        "throughPrecombatMains": 1
+      },
+      "seats": {
+        "P1": {
+          "hand": ["Scenario Salve"],
+          "battlefield": ["Academy Loremaster", "Mountain", "Mountain", "Mountain"],
+          "libraryTop": ["Island", "Swamp"]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "Draw a card"
+        },
+        {
+          "player": "P1",
+          "choose": "/^Cast Scenario Salve/"
+        }
+      ],
+      "expect": [
+        {
+          "zone": {
+            "player": "P1",
+            "zone": "hand",
+            "has": ["Island", "Swamp"]
+          }
+        },
+        {
+          "life": {
+            "player": "P1",
+            "equals": 43
+          }
+        }
+      ]
+    }
+  ]
+}

@@ -663,6 +663,7 @@ const RULES_IRRELEVANT_TO_PRODUCTION: ReadonlySet<string> = new Set([
   'opponentsSearchTop',
   'additionalVote',
   'rollsExtraDie',
+  'rollsExtraPlanarDie',
   'lethalDamageByPower',
   'tapCreaturesDiscount',
   'spendAnyTypeToCast',
@@ -803,6 +804,7 @@ interface LeavingAnswer {
 const BOARD_CONDITION_KINDS: ReadonlySet<string> = new Set([
   'countPermanents',
   'compareValues',
+  'isPrime',
   'enteredThisTurn',
   'controlsYourCommander',
   'hasCounters',
@@ -833,6 +835,7 @@ function conditionOnlyEnds(condition: Condition | undefined): boolean {
       return condition.cmp === '>=';
     // A graveyard fills as permanents leave, and one held from an opponent can go back to them.
     case 'compareValues':
+    case 'isPrime':
     case 'anOpponentControls':
     case 'playerStat':
     case 'cardsInYourGraveyard':

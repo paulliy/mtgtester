@@ -63,6 +63,7 @@ import {
   type EffectSource,
 } from './resolve';
 import { sharingCreatureType } from './trigger-forms';
+import { finishVoting } from './votes';
 
 /** Effects this module carries out. */
 export type GambitEffect = Extract<
@@ -357,6 +358,11 @@ function* secretVoteForPlayers(ctx: GameContext, source: EffectSource): GameGen<
     votes.set(choice.id, (votes.get(choice.id) ?? 0) + 1);
   }
   for (const { by, choice } of cast) emit(ctx, 'vote', { player: by, choice }, by);
+  finishVoting(
+    ctx,
+    source.controllerId,
+    cast.map(({ by, choice }) => ({ voter: by, choice })),
+  );
   for (const voter of voters) yield* drawCards(ctx, voter, votes.get(voter.id) ?? 0);
   const entering: { card: EngineCardObject; controllerId: PlayerId }[] = [];
   for (const voter of voters) {

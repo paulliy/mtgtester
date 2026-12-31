@@ -1,0 +1,86 @@
+{
+  "schemaVersion": 1,
+  "card": "Triple Triad",
+  "supportCards": [
+    {
+      "name": "Scenario Ogre",
+      "typeLine": "Creature — Ogre",
+      "manaCost": "{3}",
+      "power": "4",
+      "toughness": "4"
+    },
+    {
+      "name": "Scenario Salve",
+      "typeLine": "Sorcery",
+      "manaCost": "{1}",
+      "oracleText": "You gain 3 life."
+    },
+    {
+      "name": "Scenario Epic",
+      "typeLine": "Sorcery",
+      "manaCost": "{5}",
+      "oracleText": "You gain 5 life."
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "triple-triad-beats-one-card",
+      "title": "Triple Triad: one lesser card",
+      "clauses": [1],
+      "instructions": [
+        "Exile Scenario Ogre, mana value 3. P2 exiles Scenario Salve and P3 Scenario Epic. Cast the first two for free."
+      ],
+      "expectedOutcome": "P1 gains 3 life. Scenario Epic, mana value 5, can't be cast.",
+      "turn": {
+        "player": "P4"
+      },
+      "continue": {
+        "throughPrecombatMains": 1
+      },
+      "seats": {
+        "P1": {
+          "libraryTop": ["Scenario Ogre"],
+          "battlefield": ["Triple Triad"]
+        },
+        "P2": {
+          "libraryTop": ["Scenario Salve"]
+        },
+        "P3": {
+          "libraryTop": ["Scenario Epic"]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/^Cast Scenario Ogre/"
+        },
+        {
+          "player": "P1",
+          "choose": "/^Cast Scenario Salve/"
+        }
+      ],
+      "expect": [
+        {
+          "zone": {
+            "player": "P1",
+            "zone": "battlefield",
+            "has": ["Scenario Ogre"]
+          }
+        },
+        {
+          "life": {
+            "player": "P1",
+            "equals": 43
+          }
+        },
+        {
+          "zone": {
+            "player": "P3",
+            "zone": "exile",
+            "has": ["Scenario Epic"]
+          }
+        }
+      ]
+    }
+  ]
+}

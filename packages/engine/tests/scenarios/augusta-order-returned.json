@@ -1,0 +1,65 @@
+{
+  "schemaVersion": 1,
+  "card": "Augusta, Order Returned",
+  "supportCards": [
+    {
+      "name": "Scenario Ogre",
+      "typeLine": "Creature — Ogre",
+      "manaCost": "{3}",
+      "power": "4",
+      "toughness": "4"
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "augusta-order-returned-counts-nonlands",
+      "title": "Augusta, Order Returned: one nonland card exiled",
+      "clauses": [2],
+      "instructions": ["Attack P2. You exile Scenario Ogre and P2 exiles Island."],
+      "expectedOutcome": "Augusta gets one +1/+1 counter.",
+      "continue": {
+        "throughCombat": true
+      },
+      "seats": {
+        "P1": {
+          "graveyard": ["Scenario Ogre"],
+          "battlefield": ["Augusta, Order Returned"]
+        },
+        "P2": {
+          "graveyard": ["Island"]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "Declare attackers",
+          "targets": ["P2"]
+        }
+      ],
+      "expect": [
+        {
+          "stats": {
+            "card": "Augusta, Order Returned",
+            "power": 2,
+            "toughness": 4,
+            "player": "P1"
+          }
+        },
+        {
+          "zone": {
+            "player": "P1",
+            "zone": "exile",
+            "has": ["Scenario Ogre"]
+          }
+        },
+        {
+          "zone": {
+            "player": "P2",
+            "zone": "exile",
+            "has": ["Island"]
+          }
+        }
+      ]
+    }
+  ]
+}

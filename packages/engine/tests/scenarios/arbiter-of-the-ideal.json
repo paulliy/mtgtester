@@ -1,0 +1,62 @@
+{
+  "schemaVersion": 1,
+  "card": "Arbiter of the Ideal",
+  "supportCards": [
+    {
+      "name": "Scenario Untap",
+      "typeLine": "Instant",
+      "manaCost": "{1}",
+      "oracleText": "Untap target permanent."
+    },
+    {
+      "name": "Scenario Ogre",
+      "typeLine": "Creature — Ogre",
+      "manaCost": "{3}",
+      "power": "4",
+      "toughness": "4"
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "arbiter-of-the-ideal-manifests-an-ideal",
+      "title": "Arbiter of the Ideal: the top card enters",
+      "clauses": [2],
+      "instructions": ["Untap Arbiter of the Ideal and put Scenario Ogre onto the battlefield."],
+      "expectedOutcome": "Scenario Ogre has a manifestation counter.",
+      "seats": {
+        "P1": {
+          "hand": ["Scenario Untap"],
+          "battlefield": [
+            {
+              "card": "Arbiter of the Ideal",
+              "tapped": true
+            },
+            "Mountain"
+          ],
+          "libraryTop": ["Scenario Ogre"]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/^Cast Scenario Untap/",
+          "targets": ["Arbiter of the Ideal"]
+        },
+        {
+          "player": "P1",
+          "choose": "/^Put Scenario Ogre/"
+        }
+      ],
+      "expect": [
+        {
+          "counters": {
+            "card": "Scenario Ogre",
+            "counter": "manifestation",
+            "equals": 1,
+            "player": "P1"
+          }
+        }
+      ]
+    }
+  ]
+}

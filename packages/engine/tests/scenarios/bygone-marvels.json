@@ -1,0 +1,87 @@
+{
+  "schemaVersion": 1,
+  "card": "Bygone Marvels",
+  "supportCards": [
+    {
+      "name": "Scenario Bear",
+      "typeLine": "Creature — Bear",
+      "manaCost": "{1}",
+      "oracleText": "",
+      "power": "2",
+      "toughness": "2"
+    },
+    {
+      "name": "Scenario Brute",
+      "typeLine": "Creature — Ogre",
+      "manaCost": "{2}",
+      "oracleText": "",
+      "power": "4",
+      "toughness": "4"
+    },
+    {
+      "name": "Scenario Toy",
+      "typeLine": "Artifact",
+      "manaCost": "{1}",
+      "oracleText": ""
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "bygone-marvels-returns-three",
+      "title": "Bygone Marvels: three for one",
+      "clauses": [1, 2],
+      "instructions": [
+        "Cast Bygone Marvels on Scenario Bear, with eight permanent cards in your graveyard.",
+        "Aim the copies at Scenario Brute and Scenario Toy."
+      ],
+      "expectedOutcome": "All three cards are in your hand, and Bygone Marvels is in exile.",
+      "seats": {
+        "P1": {
+          "hand": ["Bygone Marvels"],
+          "battlefield": ["Forest", "Forest"],
+          "graveyard": [
+            "Scenario Bear",
+            "Scenario Brute",
+            "Scenario Toy",
+            "Plains",
+            "Plains",
+            "Plains",
+            "Plains",
+            "Plains"
+          ]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/^Cast Bygone Marvels/",
+          "targets": ["Scenario Bear"]
+        },
+        {
+          "player": "P1",
+          "choose": "/Scenario Brute/"
+        },
+        {
+          "player": "P1",
+          "choose": "/Scenario Toy/"
+        }
+      ],
+      "expect": [
+        {
+          "zone": {
+            "player": "P1",
+            "zone": "hand",
+            "has": ["Scenario Bear", "Scenario Brute", "Scenario Toy"]
+          }
+        },
+        {
+          "zone": {
+            "player": "P1",
+            "zone": "exile",
+            "has": ["Bygone Marvels"]
+          }
+        }
+      ]
+    }
+  ]
+}

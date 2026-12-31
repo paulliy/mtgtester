@@ -154,7 +154,9 @@ function* exileTopsForPlay(
       exiled.push(...cards.filter(nonland));
     }
   }
-  for (const card of exiled)
+  for (const card of exiled.filter(
+    (one) => effect.filter === undefined || cardMatches(ctx, source, one, effect.filter),
+  ))
     grantExiledPlay(ctx, player.id, card, {
       until: effect.playUntil,
       ...(effect.free === true ? { free: true } : {}),

@@ -1,0 +1,42 @@
+{
+  "schemaVersion": 1,
+  "card": "Ghyrson Starn, Kelermorph",
+  "supportCards": [
+    {
+      "name": "Scenario Flare",
+      "typeLine": "Sorcery",
+      "manaCost": "{R}",
+      "oracleText": "Scenario Flare deals 1 damage to any target."
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "ghyrson-starn-follows-up",
+      "title": "Ghyrson Starn, Kelermorph: three autostubs",
+      "clauses": [2],
+      "instructions": ["Cast Scenario Flare on P2."],
+      "expectedOutcome": "Scenario Flare deals exactly 1 damage, so Ghyrson Starn deals 2 more. P2 is at 37.",
+      "seats": {
+        "P1": {
+          "hand": ["Scenario Flare"],
+          "battlefield": ["Ghyrson Starn, Kelermorph", "Mountain"]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/^Cast Scenario Flare/",
+          "targets": ["P2"]
+        }
+      ],
+      "expect": [
+        {
+          "life": {
+            "player": "P2",
+            "equals": 37
+          }
+        }
+      ]
+    }
+  ]
+}

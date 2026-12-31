@@ -1,0 +1,78 @@
+{
+  "schemaVersion": 1,
+  "card": "The Master, Gallifrey's End",
+  "supportCards": [
+    {
+      "name": "Scenario Automaton",
+      "typeLine": "Artifact Creature — Golem",
+      "manaCost": "{2}",
+      "oracleText": "",
+      "power": "3",
+      "toughness": "3"
+    },
+    {
+      "name": "Scenario Raze",
+      "typeLine": "Sorcery",
+      "manaCost": "{B}",
+      "oracleText": "Destroy target creature."
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "the-master-makes-them-pay",
+      "title": "The Master, Gallifrey’s End: make them pay",
+      "clauses": [1],
+      "instructions": [
+        "Cast Scenario Raze on your Scenario Automaton and exile it.",
+        "P3 has the most life, and lets you have a token copy."
+      ],
+      "expectedOutcome": "You control a 3/3 Scenario Automaton token, and the card is in exile.",
+      "seats": {
+        "P1": {
+          "hand": ["Scenario Raze"],
+          "battlefield": ["The Master, Gallifrey's End", "Scenario Automaton", "Swamp"]
+        },
+        "P3": {
+          "life": 41
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/^Cast Scenario Raze/",
+          "targets": ["Scenario Automaton"]
+        },
+        {
+          "player": "P1",
+          "choose": "/^(Apply|Yes|Use|Exile)/"
+        },
+        {
+          "player": "P3",
+          "choose": "/token/"
+        }
+      ],
+      "expect": [
+        {
+          "stats": {
+            "card": "Scenario Automaton",
+            "power": 3,
+            "toughness": 3
+          }
+        },
+        {
+          "zone": {
+            "player": "P1",
+            "zone": "exile",
+            "has": ["Scenario Automaton"]
+          }
+        },
+        {
+          "life": {
+            "player": "P3",
+            "equals": 41
+          }
+        }
+      ]
+    }
+  ]
+}

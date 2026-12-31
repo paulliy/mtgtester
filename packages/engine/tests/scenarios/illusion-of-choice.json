@@ -1,0 +1,71 @@
+{
+  "schemaVersion": 1,
+  "card": "Illusion of Choice",
+  "supportCards": [
+    {
+      "name": "Scenario Council",
+      "typeLine": "Sorcery",
+      "manaCost": "{1}",
+      "oracleText": "Will of the council — Starting with you, each player votes for time or knowledge. If time gets more votes, take an extra turn after this one. If knowledge gets more votes or the vote is tied, draw three cards."
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "illusion-of-choice-stuffs-the-ballot",
+      "title": "Illusion of Choice: a fair election",
+      "clauses": [1, 2],
+      "instructions": [
+        "Cast Illusion of Choice, then Scenario Council.",
+        "Vote knowledge for all four players."
+      ],
+      "expectedOutcome": "You draw a card for Illusion of Choice, then three more.",
+      "seats": {
+        "P1": {
+          "hand": ["Illusion of Choice", "Scenario Council"],
+          "battlefield": ["Island", "Island", "Island"]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/^Cast Illusion of Choice/"
+        },
+        {
+          "player": "P1",
+          "choose": "/^Cast Scenario Council/"
+        },
+        {
+          "player": "P1",
+          "choose": "/knowledge/i"
+        },
+        {
+          "player": "P1",
+          "choose": "/knowledge/i"
+        },
+        {
+          "player": "P1",
+          "choose": "/knowledge/i"
+        },
+        {
+          "player": "P1",
+          "choose": "/knowledge/i"
+        }
+      ],
+      "expect": [
+        {
+          "event": {
+            "type": "vote",
+            "count": 4
+          }
+        },
+        {
+          "event": {
+            "type": "draw",
+            "payload": "P1",
+            "count": 4
+          }
+        }
+      ]
+    }
+  ]
+}

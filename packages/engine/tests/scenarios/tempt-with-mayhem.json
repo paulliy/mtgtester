@@ -1,0 +1,67 @@
+{
+  "schemaVersion": 1,
+  "card": "Tempt with Mayhem",
+  "supportCards": [
+    {
+      "name": "Scenario Study Hall",
+      "typeLine": "Sorcery",
+      "manaCost": "{1}",
+      "oracleText": "You gain 3 life."
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "tempt-with-mayhem-one-taker",
+      "title": "Tempt with Mayhem: one taker",
+      "clauses": [1],
+      "instructions": [
+        "Cast Scenario Study Hall, then Tempt with Mayhem on it.",
+        "P2 takes a copy. P3 and P4 don’t."
+      ],
+      "expectedOutcome": "You gain 3 life three times, for 49. P2 is at 43.",
+      "seats": {
+        "P1": {
+          "hand": ["Tempt with Mayhem", "Scenario Study Hall"],
+          "battlefield": ["Mountain", "Mountain", "Mountain", "Mountain"]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/^Cast Scenario Study Hall/"
+        },
+        {
+          "player": "P1",
+          "choose": "/^Cast Tempt with Mayhem/",
+          "targets": ["Scenario Study Hall"]
+        },
+        {
+          "player": "P2",
+          "choose": "/^Copy it/"
+        },
+        {
+          "player": "P3",
+          "choose": "/^Don't copy/"
+        },
+        {
+          "player": "P4",
+          "choose": "/^Don't copy/"
+        }
+      ],
+      "expect": [
+        {
+          "life": {
+            "player": "P1",
+            "equals": 49
+          }
+        },
+        {
+          "life": {
+            "player": "P2",
+            "equals": 43
+          }
+        }
+      ]
+    }
+  ]
+}

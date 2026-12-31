@@ -67,7 +67,7 @@ import {
   livingPlayer,
   manaValueOf,
 } from './trigger-gambits';
-import { castVotes } from './votes';
+import { castVotes, finishVoting } from './votes';
 
 /** Effects this module carries out. */
 export type SorceryBoardEffect = Extract<
@@ -837,6 +837,7 @@ function* timeOrMoney(
       votes.push({ voter, choice });
       emit(ctx, 'vote', { source: source.name, voter, name: choice }, voter);
     }
+  finishVoting(ctx, player.id, votes);
   for (const { choice } of votes)
     if (choice === 'time') yield* tools.run([{ op: 'takeExtraTurn' }]);
   const taken: EnginePermanent[] = [];

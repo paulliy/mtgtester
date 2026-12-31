@@ -1,0 +1,63 @@
+{
+  "schemaVersion": 1,
+  "card": "Amzu, Swarm's Hunger",
+  "supportCards": [
+    {
+      "name": "Scenario Ogre",
+      "typeLine": "Creature — Ogre",
+      "manaCost": "{3}",
+      "power": "4",
+      "toughness": "4"
+    },
+    {
+      "name": "Scenario Regrowth",
+      "typeLine": "Sorcery",
+      "manaCost": "{1}",
+      "oracleText": "Return target creature card from your graveyard to your hand."
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "amzu-swarms-hunger-as-big-as-the-card",
+      "title": "Amzu, Swarm's Hunger: a card with mana value 3",
+      "clauses": [3],
+      "instructions": ["Return Scenario Ogre from your graveyard to your hand."],
+      "expectedOutcome": "P1 creates an Insect with three +1/+1 counters.",
+      "seats": {
+        "P1": {
+          "hand": ["Scenario Regrowth"],
+          "battlefield": ["Amzu, Swarm's Hunger", "Mountain"],
+          "graveyard": ["Scenario Ogre"]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/^Cast Scenario Regrowth/",
+          "targets": ["Scenario Ogre"]
+        },
+        {
+          "player": "P1",
+          "choose": "/^(Yes|Use|Create|Do)/"
+        }
+      ],
+      "expect": [
+        {
+          "stats": {
+            "card": "Insect",
+            "power": 4,
+            "toughness": 4,
+            "player": "P1"
+          }
+        },
+        {
+          "zone": {
+            "player": "P1",
+            "zone": "hand",
+            "has": ["Scenario Ogre"]
+          }
+        }
+      ]
+    }
+  ]
+}

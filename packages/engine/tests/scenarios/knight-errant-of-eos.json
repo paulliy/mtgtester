@@ -1,0 +1,76 @@
+{
+  "schemaVersion": 1,
+  "card": "Knight-Errant of Eos",
+  "supportCards": [
+    {
+      "name": "Scenario Bear",
+      "typeLine": "Creature — Bear",
+      "manaCost": "{1}",
+      "power": "2",
+      "toughness": "2"
+    },
+    {
+      "name": "Scenario Ogre",
+      "typeLine": "Creature — Ogre",
+      "manaCost": "{3}",
+      "power": "4",
+      "toughness": "4"
+    },
+    {
+      "name": "Scenario Twin",
+      "typeLine": "Creature — Bear",
+      "manaCost": "{1}",
+      "power": "2",
+      "toughness": "2"
+    },
+    {
+      "name": "Scenario Elf",
+      "typeLine": "Creature — Elf",
+      "manaCost": "{1}",
+      "power": "1",
+      "toughness": "1"
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "knight-errant-of-eos-two-convokers",
+      "title": "Knight-Errant of Eos: two creatures convoke it",
+      "clauses": [2],
+      "instructions": ["Tap Scenario Bear and Scenario Elf for convoke, then take Scenario Twin."],
+      "expectedOutcome": "X is 2, so Scenario Twin can be taken and Scenario Ogre can't.",
+      "seats": {
+        "P1": {
+          "battlefield": ["Mountain", "Mountain", "Plains", "Scenario Bear", "Scenario Elf"],
+          "libraryTop": ["Scenario Ogre", "Scenario Twin", "Island", "Island", "Island", "Island"],
+          "hand": ["Knight-Errant of Eos"]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/^Cast Knight-Errant of Eos/"
+        },
+        {
+          "player": "P1",
+          "choose": "/Scenario Twin/"
+        }
+      ],
+      "expect": [
+        {
+          "zone": {
+            "player": "P1",
+            "zone": "hand",
+            "has": ["Scenario Twin"]
+          }
+        },
+        {
+          "zone": {
+            "player": "P1",
+            "zone": "library",
+            "has": ["Scenario Ogre"]
+          }
+        }
+      ]
+    }
+  ]
+}

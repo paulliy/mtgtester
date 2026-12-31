@@ -1,0 +1,82 @@
+{
+  "schemaVersion": 1,
+  "card": "Midnight Crusader Shuttle",
+  "supportCards": [
+    {
+      "name": "Scenario Bear",
+      "typeLine": "Creature — Bear",
+      "manaCost": "{1}",
+      "oracleText": "",
+      "power": "2",
+      "toughness": "2"
+    },
+    {
+      "name": "Scenario Brute",
+      "typeLine": "Creature — Ogre",
+      "manaCost": "{2}",
+      "oracleText": "",
+      "power": "4",
+      "toughness": "4"
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "midnight-crusader-shuttle-picks-up-a-passenger",
+      "title": "Midnight Crusader Shuttle: last train out",
+      "clauses": [1, 2],
+      "instructions": [
+        "Crew the Shuttle with Scenario Bear and attack P2.",
+        "P2 lets you take a creature. Take Scenario Brute."
+      ],
+      "expectedOutcome": "Scenario Brute joins the attack tapped. P2 takes 3 and 4, and is at 33.",
+      "continue": {
+        "throughCombat": true,
+        "toPostcombatMain": true
+      },
+      "seats": {
+        "P1": {
+          "battlefield": ["Midnight Crusader Shuttle", "Scenario Bear"]
+        },
+        "P2": {
+          "battlefield": ["Scenario Brute"]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/Crew/"
+        },
+        {
+          "player": "P1",
+          "choose": "Declare attackers",
+          "targets": ["P2"]
+        },
+        {
+          "player": "P2",
+          "choose": "/gains control/"
+        }
+      ],
+      "expect": [
+        {
+          "life": {
+            "player": "P2",
+            "equals": 33
+          }
+        },
+        {
+          "tapped": {
+            "card": "Scenario Brute",
+            "equals": true
+          }
+        },
+        {
+          "zone": {
+            "player": "P1",
+            "zone": "battlefield",
+            "has": ["Scenario Brute"]
+          }
+        }
+      ]
+    }
+  ]
+}

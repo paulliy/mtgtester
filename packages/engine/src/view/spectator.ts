@@ -28,7 +28,7 @@ import type {
   SpectatorState,
 } from '@mtg/shared';
 import { COMMANDER_DAMAGE_LETHAL } from '@mtg/shared';
-import { faceDownExileVisibleTo } from './face-down';
+import { faceDownExileVisibleTo, isExiledFaceDown } from './face-down';
 import { computeCharacteristics } from '../effects/continuous';
 import { manaSourcesFor, scryfallIdOf } from '../state/queries';
 import { copyImageFace, knownHandOf, playerById } from '../state/objects';
@@ -440,19 +440,6 @@ export const PLAYER_BOARD_DISCLOSURE = {
   hiddenCommander: HIDDEN_COMMANDER_FIELDS,
 } as const;
 
-/**
- * A card exiled face down. `moveObject` sets the flag; foretold and hideaway cards are also
- * recognized directly, so a path that marks one without the flag still fails closed.
- */
-function isExiledFaceDown(card: EngineCardObject | undefined): boolean {
-  return (
-    card !== undefined &&
-    (card.exiledFaceDown === true ||
-      card.foretold !== undefined ||
-      card.attachedToCardId !== undefined)
-  );
-}
-
 /** Is a commander somewhere only its owner may look: a hand, a library, or face down? */
 function commanderHidden(ctx: GameContext, commander: SpectatorCommander): boolean {
   if (commander.zone === 'hand' || commander.zone === 'library') return true;
@@ -837,6 +824,17 @@ export function formatSpectatorLine(event: GameEvent): SpectatorLogLine | null {
         ...base,
         text: `${num(p, 'amount') ?? 0} damage from ${sourceName(p, 'source') ?? 'a source'} to ${str(p, 'from') ?? 'a player'} is dealt to ${str(p, 'target') ?? 'a creature'} instead`,
       };
+    case 'damageWillBeRedirected':
+      return {
+        ...base,
+        text: `damage this turn is dealt to ${str(p, 'target') ?? 'a creature'} instead`,
+      };
+    case 'lifeBid':
+      return { ...base, text: `bids ${num(p, 'amount') ?? 0} life` };
+    case 'choosesVotes':
+      return { ...base, text: 'chooses how each player votes this turn' };
+    case 'attackersLimited':
+      return { ...base, text: 'limits who can attack them until their next turn' };
     case 'revealHandNoEligible':
       return {
         ...base,

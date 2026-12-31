@@ -1,0 +1,72 @@
+{
+  "schemaVersion": 1,
+  "card": "Dawnbreak Reclaimer",
+  "supportCards": [
+    {
+      "name": "Scenario Bear",
+      "typeLine": "Creature — Bear",
+      "manaCost": "{1}",
+      "power": "2",
+      "toughness": "2"
+    },
+    {
+      "name": "Scenario Ogre",
+      "typeLine": "Creature — Ogre",
+      "manaCost": "{3}",
+      "power": "4",
+      "toughness": "4"
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "dawnbreak-reclaimer-one-each",
+      "title": "Dawnbreak Reclaimer: a creature for each of you",
+      "clauses": [2],
+      "instructions": [
+        "Choose Scenario Ogre in P2's graveyard. P2 chooses Scenario Bear in yours. Return both."
+      ],
+      "expectedOutcome": "Each card returns under its owner's control.",
+      "continue": {
+        "throughCombat": true,
+        "toPostcombatMain": true,
+        "toEndStep": true
+      },
+      "seats": {
+        "P1": {
+          "graveyard": ["Scenario Bear"],
+          "battlefield": ["Dawnbreak Reclaimer"]
+        },
+        "P2": {
+          "graveyard": ["Scenario Ogre"]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "Declare attackers",
+          "targets": ["__no_attack__"]
+        },
+        {
+          "player": "P1",
+          "choose": "/^Return/"
+        }
+      ],
+      "expect": [
+        {
+          "zone": {
+            "player": "P1",
+            "zone": "battlefield",
+            "has": ["Scenario Bear"]
+          }
+        },
+        {
+          "zone": {
+            "player": "P2",
+            "zone": "battlefield",
+            "has": ["Scenario Ogre"]
+          }
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,58 @@
+{
+  "schemaVersion": 1,
+  "card": "Witch-king, Sky Scourge",
+  "supportCards": [],
+  "scenarios": [
+    {
+      "id": "witch-king-sky-scourge-five-cards-deep",
+      "title": "Witch-king, Sky Scourge: five power of Wraiths",
+      "clauses": [2],
+      "instructions": ["Attack P2 with Witch-king, then play Island."],
+      "expectedOutcome": "Five cards are exiled, and Island is played.",
+      "continue": {
+        "throughCombat": true,
+        "toPostcombatMain": true
+      },
+      "seats": {
+        "P1": {
+          "libraryTop": ["Island", "Swamp", "Swamp", "Swamp", "Swamp", "Plains"],
+          "battlefield": ["Witch-king, Sky Scourge"]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "Declare attackers",
+          "targets": ["P2"]
+        },
+        {
+          "player": "P1",
+          "choose": "/^Play Island/"
+        }
+      ],
+      "expect": [
+        {
+          "zone": {
+            "player": "P1",
+            "zone": "battlefield",
+            "has": ["Island"]
+          }
+        },
+        {
+          "zone": {
+            "player": "P1",
+            "zone": "exile",
+            "has": ["Swamp", "Swamp", "Swamp", "Swamp"],
+            "lacks": ["Plains"]
+          }
+        },
+        {
+          "life": {
+            "player": "P2",
+            "equals": 35
+          }
+        }
+      ]
+    }
+  ]
+}

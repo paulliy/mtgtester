@@ -125,8 +125,14 @@ describe('batch 14: cycle triggers, cycle-or-discard, crimes, cast-this-spell tr
       'Hydroid Krasis',
     ])
       expect(interpretCard(pinned(name)).modeled, name).toBe(true);
-    // "For the first time each turn" is not "only once each turn".
-    expect(interpretCard(pinned('Valiant Rescuer')).modeled).toBe(false);
+    // "For the first time each turn" is not "only once each turn": it reads as its own event.
+    expect(interpretCard(pinned('Valiant Rescuer')).triggers[0]?.trigger).toEqual({
+      when: 'discardsCard',
+      player: 'you',
+      filter: { kind: 'other' },
+      cycled: true,
+      firstCycleThisTurn: true,
+    });
     expect(interpretCard(pinned('Titanoth Rex')).triggers[0]?.trigger).toEqual({
       when: 'discardsCard',
       player: 'you',

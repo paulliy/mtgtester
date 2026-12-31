@@ -1,0 +1,69 @@
+{
+  "schemaVersion": 1,
+  "card": "Amy Rose",
+  "supportCards": [
+    {
+      "name": "Scenario Bear",
+      "typeLine": "Creature — Bear",
+      "manaCost": "{1}",
+      "power": "2",
+      "toughness": "2"
+    },
+    {
+      "name": "Scenario Blade",
+      "typeLine": "Artifact — Equipment",
+      "manaCost": "{1}",
+      "oracleText": "Equipped creature gets +2/+0.\nEquip {1}"
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "amy-rose-a-hammer-and-a-friend",
+      "title": "Amy Rose: both abilities at once",
+      "clauses": [2],
+      "instructions": [
+        "Attack P2 with Amy Rose and Scenario Bear. Target Scenario Blade and Scenario Bear."
+      ],
+      "expectedOutcome": "Amy Rose is 5/3 and Scenario Bear 7/2, so P2 loses 12 life.",
+      "continue": {
+        "throughCombat": true
+      },
+      "seats": {
+        "P1": {
+          "battlefield": ["Amy Rose", "Scenario Bear", "Scenario Blade"]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "Declare attackers",
+          "targets": ["P2", "P2"]
+        },
+        {
+          "player": "P1",
+          "choose": "/^Target.*Scenario Blade/"
+        },
+        {
+          "player": "P1",
+          "choose": "/^Target.*Scenario Bear/"
+        }
+      ],
+      "expect": [
+        {
+          "life": {
+            "player": "P2",
+            "equals": 28
+          }
+        },
+        {
+          "stats": {
+            "card": "Amy Rose",
+            "power": 5,
+            "toughness": 3,
+            "player": "P1"
+          }
+        }
+      ]
+    }
+  ]
+}

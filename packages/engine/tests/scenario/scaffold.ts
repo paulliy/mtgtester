@@ -211,6 +211,8 @@ interface Draft {
   damageDealt?: number;
   /** The card's own types, so a mass effect the draft arranges never takes the card itself. */
   sourceTypes: readonly string[];
+  /** Whether the card does something of its own as it enters, which a copy of it does too. */
+  sourceEnters?: boolean;
   /** What a `destroyEach` destroyed: P2's arranged nontoken permanents, by whether a creature. */
   destroyed?: { count: number; creature: boolean };
   /** Tokens created tapped and attacking P2: only an attack trigger's combat has them deal damage. */
@@ -485,20 +487,19 @@ const ONE_TARGET: Partial<Record<Effect['op'], string>> = {
   exileEachChosen: 'exile',
   tapEachChosen: 'tapTarget',
   untapEachChosen: 'untapTarget',
+  returnToHandEachChosen: 'returnToHand',
   reanimateEachChosen: 'graveyardToBattlefield',
   putCountersEachChosen: 'putCounters',
+  pumpEachChosenUntilEot: 'pumpUntilEot',
   grantKeywordEachChosenUntilEot: 'grantKeywordUntilEot',
 };
+const COPIED_FIELDS = new Set(['op', 'counter', 'count', 'power', 'toughness', 'keyword']);
 
 function asOneTarget(effect: Effect): Effect {
   const op = ONE_TARGET[effect.op];
   // A rider ("those permanents are 4/4 creatures") is not drafted.
   const { targetSlot, ...rest } = effect as Effect & { targetSlot: number };
-  if (
-    op === undefined ||
-    Object.keys(rest).some((key) => !['op', 'counter', 'count', 'keyword'].includes(key))
-  )
-    return effect;
+  if (op === undefined || Object.keys(rest).some((key) => !COPIED_FIELDS.has(key))) return effect;
   return { ...rest, op, target: targetSlot } as Effect;
 }
 
@@ -520,8 +521,9 @@ function addEffect(
   // "Up to one target Zombie you control": the drafted creature has no such type to choose it by.
   if (
     effect !== given &&
-    (effect.op === 'putCounters' || effect.op === 'grantKeywordUntilEot') &&
-    (targetSlot(effect.target)?.spec as { filter?: Selector } | undefined)?.filter !== undefined
+    ['putCounters', 'grantKeywordUntilEot', 'pumpUntilEot'].includes(effect.op) &&
+    (targetSlot((effect as { target?: unknown }).target)?.spec as { filter?: Selector } | undefined)
+      ?.filter !== undefined
   )
     return `the ${given.op} effect on a restricted target`;
   const amountOf = (value: Value | number | undefined): number | null => {
@@ -802,6 +804,22 @@ function addEffect(
       );
       return null;
     }
+    case 'createTokenCopyOfSourceCard': {
+      // Embalm and eternalize (CR 702.128, 702.129): the card is exiled as a cost, and a token
+      // that's a copy of it enters, white or black, a Zombie, and for eternalize a 4/4.
+      if (draft.sourceEnters === true) return 'a token copy that also acts on arrival';
+      const power = e['basePower'] ?? Number(draft.sourcePower);
+      const toughness = e['baseToughness'] ?? Number(draft.sourceToughness);
+      if (typeof power !== 'number' || typeof toughness !== 'number')
+        return 'a token copy with no printed size';
+      draft.expect.push(
+        { event: { type: 'tokenCreated', payload: escapeRegex(`"${sourceName}`), count: 1 } },
+        { zone: { player: 'P1', zone: 'battlefield', has: [sourceName] } },
+        { stats: { card: sourceName, player: 'P1', power, toughness } },
+      );
+      draft.outcome.push(`P1 has a ${power}/${toughness} token copy of ${sourceName}`);
+      return null;
+    }
     case 'shuffleGraveyardIntoLibrary': {
       // One card waits in the graveyard of P1, or of the targeted P2, and leaves it.
       const player = e['player'];
@@ -950,6 +968,8 @@ function addEffect(
       if (others.length > 0) return `a look with ${others.join(', ')}`;
       if (pick.maxManaValue !== undefined || (pick.pick === undefined && pick.count !== undefined))
         return 'a look with a bounded or fixed pick';
+      if (pick.sharesTypeWithEventObject === true)
+        return "a look for a card sharing a type with the event's object";
       const { zone } = pick.destination;
       if (zone !== 'hand' && zone !== 'battlefield') return `a look that puts a card into ${zone}`;
       const find = findCard(pick.filter);
@@ -1928,6 +1948,8 @@ interface Part {
   ability: Ability;
   /** How the ability starts, and where the card is arranged. */
   start: 'cast' | 'activate' | 'die' | 'watch' | 'phase';
+  /** A 'die' start whose dying creature is the support creature, not the card. */
+  victim?: boolean;
   /** For `phase`: how the turn structure reaches the trigger, and whether the card attacks. */
   phase?: PhaseStart;
   /** For `watch`: the support card P1 plays or casts to fire the trigger. */
@@ -1947,6 +1969,11 @@ interface PhaseStart {
    * of "enchanted/equipped creature".
    */
   bearer?: boolean;
+  /**
+   * The trigger watches "a creature you control" and the card is not one itself: the support
+   * creature attacks beside it, with nothing attached.
+   */
+  ally?: boolean;
   /** Words the trigger's line has, to pick it among the card's trigger lines. */
   line: RegExp;
   says: string;
@@ -1986,6 +2013,16 @@ const BEARER: SupportCardSpec = {
   toughness: '2',
 };
 
+/** The support creature as a card, for a selector to be read against. */
+const BEARER_CARD = {
+  name: BEARER.name,
+  types: ['Creature'],
+  subtypes: ['Bear'],
+  supertypes: [],
+  keywords: [],
+  power: BEARER.power,
+} as unknown as OracleCard;
+
 const PRIMER_RECRUIT: SupportCardSpec = {
   name: 'Scaffold Recruit',
   typeLine: 'Creature — Human Soldier',
@@ -1997,6 +2034,12 @@ const PRIMER_TRINKET: SupportCardSpec = {
   name: 'Scaffold Trinket',
   typeLine: 'Artifact',
   manaCost: '{0}',
+};
+const PRIMER_DRILL: SupportCardSpec = {
+  name: 'Scaffold Drill',
+  typeLine: 'Sorcery',
+  manaCost: '{G}',
+  oracleText: 'Put a +1/+1 counter on target creature.',
 };
 const PRIMER_EXHUME: SupportCardSpec = {
   name: 'Scaffold Exhume',
@@ -2064,6 +2107,38 @@ function primerFor(condition: Condition | undefined): Primer | null {
       expect: { life: { player: 'P2', equals: STARTING_LIFE - condition.right.n } },
     };
   }
+  // "if you gained 3 or more life this turn" (The Gaffer): P1 gains exactly that much first.
+  if (
+    condition.kind === 'compareValues' &&
+    condition.cmp === '>=' &&
+    condition.left.kind === 'lifeGainedThisTurn' &&
+    condition.right.kind === 'const' &&
+    condition.right.n >= 1
+  ) {
+    const gained = condition.right.n;
+    const balm = { ...GAIN_WATCHER.spec, oracleText: `You gain ${gained} life.` };
+    return {
+      cast: balm,
+      support: [balm],
+      lands: ['Plains'],
+      battlefield: [],
+      graveyard: [],
+      says: `P1 casts ${balm.name} and gains ${gained} life`,
+      expect: { life: { player: 'P1', equals: STARTING_LIFE + gained } },
+    };
+  }
+  // "if you put a counter on a creature this turn" (Lasting Tarfire).
+  if (condition.kind === 'putCounterOnCreatureThisTurn')
+    return {
+      cast: PRIMER_DRILL,
+      support: [PRIMER_DRILL, PRIMER_RECRUIT],
+      lands: ['Forest'],
+      battlefield: [PRIMER_RECRUIT.name],
+      graveyard: [],
+      target: PRIMER_RECRUIT.name,
+      says: `P1 casts ${PRIMER_DRILL.name}, putting a +1/+1 counter on ${PRIMER_RECRUIT.name}`,
+      expect: { counters: { card: PRIMER_RECRUIT.name, counter: '+1/+1', equals: 1 } },
+    };
   const kill: Primer = {
     cast: SNUFF,
     support: [SNUFF, PRIMER_RECRUIT],
@@ -2122,6 +2197,17 @@ function selectorMatchesOwnCreature(selector: Selector | undefined, card: Oracle
         return card.subtypes.includes(part.value);
       case 'supertype':
         return card.supertypes.includes(part.value);
+      case 'powerAtMost':
+        return Number.isInteger(Number(card.power)) && Number(card.power) <= part.n;
+      case 'other':
+        return card === BEARER_CARD;
+      case 'not':
+        // A printed card is no token, and its types are all known.
+        return (
+          part.of.kind === 'isToken' ||
+          (part.of.kind === 'subtype' && !card.subtypes.includes(part.of.value)) ||
+          (part.of.kind === 'type' && !card.types.includes(part.of.value))
+        );
       case 'anyOf':
         return part.of.some(leaf);
       case 'allOf':
@@ -2185,13 +2271,38 @@ function placeTeamAlly(
   return true;
 }
 
+/** Whether the support creature attacks for the card. */
+const supportAttacks = (phase: PhaseStart): boolean => phase.bearer === true || phase.ally === true;
+
+/** The attacker's combat damage, or null when an attachment changes it by an unknown amount. */
+function attackPower(
+  phase: PhaseStart,
+  card: OracleCard,
+  definition: CardDefinition,
+): number | null {
+  if (!supportAttacks(phase)) return Number(card.power);
+  if (phase.ally === true || definition.staticEffects.length === 0) return Number(BEARER.power);
+  const bonus = attachedBonus(definition);
+  // Double strike would deal the damage twice.
+  return bonus === undefined || bonus.keywords.includes('double strike')
+    ? null
+    : Number(BEARER.power) + bonus.power;
+}
+
+const attackerOf = (phase: PhaseStart, card: OracleCard): string =>
+  supportAttacks(phase) ? BEARER.name : card.name;
+
 /** Turn-structure triggers the generator drafts, by `trigger.when` and its player or subject. */
 function phaseStart(trigger: Record<string, unknown>, card?: OracleCard): PhaseStart | null {
   const keys = Object.keys(trigger).sort().join(',');
   const subject = trigger['subject'] as { kind?: string } | undefined;
   switch (trigger['when']) {
-    case 'upkeep':
-      if (keys !== 'player,when' || (trigger['player'] !== 'you' && trigger['player'] !== 'each'))
+    case 'upkeep': {
+      // "if you control no Snakes" (Ophiomancer) already holds.
+      const condition = trigger['condition'] as Condition | undefined;
+      const holds = condition?.kind === 'countPermanents' && condition.cmp === '<=';
+      const plain = holds ? keys.replace(/^condition,/, '') : keys;
+      if (plain !== 'player,when' || (trigger['player'] !== 'you' && trigger['player'] !== 'each'))
         return null;
       // From P4's turn the next upkeep is P1's, which "your" and "each" upkeep both see.
       return {
@@ -2200,7 +2311,9 @@ function phaseStart(trigger: Record<string, unknown>, card?: OracleCard): PhaseS
         attack: false,
         line: /\bupkeep\b/i,
         says: "P1's next upkeep begins",
+        ...(holds && { holds }),
       };
+    }
     case 'endStep': {
       // An intervening-if the draft can make true first ("if a creature died under your control
       // this turn") is primed by a cast in P1's main phase.
@@ -2235,16 +2348,26 @@ function phaseStart(trigger: Record<string, unknown>, card?: OracleCard): PhaseS
         line: /\bbeginning of combat\b/i,
         says: "combat on P1's turn begins",
       };
-    case 'attacks':
-      // The draft attacks with the card only, so "attacks alone" is the same event.
-      if ((keys !== 'subject,when' && keys !== 'alone,subject,when') || subject?.kind !== 'self')
+    case 'attacks': {
+      // One creature attacks P2, so "attacks alone", "one or more creatures" and "a player" (the
+      // defending player) are all the same event.
+      const plain = keys.replace(/^(aggregate,|alone,)?(defendingPlayerIsEventPlayer,)?/, '');
+      const selector = (subject as { selector?: Selector } | undefined)?.selector;
+      const watched = subject?.kind === 'permanent' ? selector : undefined;
+      const bearer = watched?.kind === 'attachedToSource';
+      const own = card !== undefined && selectorMatchesOwnCreature(watched, card);
+      const ally = !own && selectorMatchesOwnCreature(watched, BEARER_CARD);
+      if (plain !== 'subject,when' || (subject?.kind !== 'self' && !bearer && !own && !ally))
         return null;
       return {
         continue: { throughCombat: true },
         attack: true,
+        ...(bearer && { bearer }),
+        ...(ally && { ally }),
         line: /\battacks?\b/i,
-        says: 'it attacks P2, unblocked',
+        says: bearer || ally ? `${BEARER.name} attacks P2, unblocked` : 'it attacks P2, unblocked',
       };
+    }
     case 'dealsCombatDamageToPlayer':
     case 'dealsCombatDamage':
     case 'dealsDamage':
@@ -2264,23 +2387,32 @@ function phaseStart(trigger: Record<string, unknown>, card?: OracleCard): PhaseS
         // Double strike deals damage, and triggers, twice: the drafted counts assume once.
         !card.keywords.some((keyword) => keyword.toLowerCase() === 'double strike') &&
         selectorMatchesOwnCreature(selector as Selector | undefined, card);
+      const ally =
+        subject?.kind === 'permanent' &&
+        trigger['when'] === 'dealsCombatDamageToPlayer' &&
+        !sourceMatches &&
+        selectorMatchesOwnCreature(selector as Selector | undefined, BEARER_CARD);
       const plainKeys =
         keys === 'subject,when' ||
         // P2 is an opponent, so "to an opponent" is the same event.
         (keys === 'subject,toOpponent,when' && subject?.kind === 'self') ||
-        (sourceMatches && keys === 'aggregate,subject,when');
-      if (!plainKeys || (subject?.kind !== 'self' && !bearer && !sourceMatches)) return null;
+        ((sourceMatches || ally) &&
+          (keys === 'aggregate,subject,when' || keys === 'aggregate,subject,toOpponent,when'));
+      if (!plainKeys || (subject?.kind !== 'self' && !bearer && !sourceMatches && !ally))
+        return null;
       return {
         continue: { throughCombat: true },
         attack: true,
         ...(bearer && { bearer: true }),
+        ...(ally && { ally }),
         line:
           trigger['when'] === 'dealsCombatDamageToPlayer' || trigger['when'] === 'dealsCombatDamage'
             ? /\bcombat damage\b/i
             : /\bdeals damage\b/i,
-        says: bearer
-          ? `${BEARER.name} attacks P2, unblocked, and deals combat damage`
-          : 'it attacks P2, unblocked, and deals combat damage',
+        says:
+          bearer || ally
+            ? `${BEARER.name} attacks P2, unblocked, and deals combat damage`
+            : 'it attacks P2, unblocked, and deals combat damage',
       };
     }
     default:
@@ -2296,7 +2428,27 @@ interface Watcher {
   play: boolean;
   /** It targets P4 and moves P4's life by this much (0: it has no target). */
   p4Life: number;
+  /** P1 gains this much life from it, for a "whenever you gain life" trigger. */
+  p1Life?: number;
 }
+
+/** "You gain 1 life.", for a "whenever you gain life" trigger. */
+const GAIN_WATCHER: Watcher = {
+  spec: {
+    name: 'Scaffold Balm',
+    typeLine: 'Sorcery',
+    manaCost: '{W}',
+    oracleText: 'You gain 1 life.',
+  },
+  lands: ['Plains'],
+  play: false,
+  p4Life: 0,
+  p1Life: 1,
+};
+
+/** "During your turn", which the cast in P1's own main phase meets. */
+const duringYourTurn = (condition: unknown): boolean =>
+  (condition as { kind?: string } | undefined)?.kind === 'yourTurn';
 
 /**
  * Tried in order for a trigger that watches other objects; the first whose draft passes wins.
@@ -2596,9 +2748,13 @@ function envelopeGap(ability: Ability, primed = false): string | null {
   if (ability.optional === true && ability.kind !== 'triggered') return 'an optional ability';
   if (a['condition'] !== undefined || a['interveningIf'] !== undefined) return 'a condition';
   const trigger = ability.trigger as Record<string, unknown> | undefined;
+  const gains = trigger?.['when'] === 'gainsLife';
   if (
-    (trigger?.['condition'] !== undefined && !primed) ||
-    trigger?.['eventCondition'] !== undefined
+    (trigger?.['condition'] !== undefined &&
+      !primed &&
+      !(gains && duringYourTurn(trigger['condition']))) ||
+    (trigger?.['eventCondition'] !== undefined &&
+      !(gains && duringYourTurn(trigger['eventCondition'])))
   )
     return 'a trigger condition';
   if (
@@ -2635,6 +2791,7 @@ function draftPart(
   draft.sourcePower = card.power;
   draft.sourceToughness = card.toughness;
   draft.sourceTypes = definition.types;
+  draft.sourceEnters = definition.triggers.some((entry) => entry.trigger?.when === 'enters');
   draft.attachedBonus = attachedBonus(definition);
   // A search must not find a basic the draft pays with, or the expectations could not tell them apart.
   const payCost =
@@ -2650,7 +2807,7 @@ function draftPart(
   if (part.start === 'die') draft.avoid.add('Swamp');
   for (const land of part.watch?.lands ?? []) draft.avoid.add(land);
   if (part.phase?.attack === true) {
-    const power = part.phase.bearer === true ? Number(BEARER.power) : Number(card.power);
+    const power = attackPower(part.phase, card, definition) ?? 0;
     if (Number.isInteger(power) && power > 0) draft.damageDealt = power;
   }
   const head = part.ability.trigger as Record<string, unknown> | undefined;
@@ -2717,6 +2874,7 @@ function draftPart(
     draft.support.set(watcher.spec.name, watcher.spec);
     for (const land of watcher.lands) draft.avoid.add(land);
     draft.lifeDelta.P4 += watcher.p4Life;
+    draft.lifeDelta.P1 += watcher.p1Life ?? 0;
     intent = watcher.play
       ? { match: (description) => description.startsWith(`Play ${watcher.spec.name}`) }
       : {
@@ -2752,8 +2910,8 @@ function draftPart(
             BEARER.name,
             ...(p1.battlefield ?? []),
           ]
-        : [card.name, ...(p1.battlefield ?? [])];
-    if (phase.bearer === true) draft.support.set(BEARER.name, BEARER);
+        : [card.name, ...(phase.ally === true ? [BEARER.name] : []), ...(p1.battlefield ?? [])];
+    if (supportAttacks(phase)) draft.support.set(BEARER.name, BEARER);
     intent = { match: () => false, byTurn: true };
     const primer = phase.primer;
     if (primer !== undefined) {
@@ -2776,10 +2934,13 @@ function draftPart(
       );
     }
     if (phase.attack) {
-      const attacker = phase.bearer === true ? BEARER.name : card.name;
-      const power = phase.bearer === true ? Number(BEARER.power) : Number(card.power);
+      const attacker = supportAttacks(phase) ? BEARER.name : card.name;
+      const power = attackPower(phase, card, definition);
+      if (power === null) return { gap: 'an attachment whose bonus the attack cannot count' };
+      if (phase.ally === true && definition.types.includes('Planeswalker'))
+        return { gap: 'a support attacker beside a planeswalker' };
       if (
-        phase.bearer !== true &&
+        !supportAttacks(phase) &&
         (!definition.types.includes('Creature') || !Number.isInteger(power) || power <= 0)
       )
         return { gap: 'an attack trigger on a card with no printed power' };
@@ -2796,27 +2957,40 @@ function draftPart(
     draft.outcome.unshift(phase.says);
     instructions.push(
       phase.attack
-        ? `Go to combat; ${phase.bearer === true ? `${BEARER.name}, with ${card.name} attached,` : card.name} attacks P2 and nothing blocks. Let every trigger resolve.`
+        ? `Go to combat; ${phase.bearer === true ? `${BEARER.name}, with ${card.name} attached,` : attackerOf(phase, card)} attacks P2 and nothing blocks. Let every trigger resolve.`
         : `Pass until ${phase.says}, and let the trigger resolve.`,
     );
   } else if (part.start === 'die') {
-    if (!definition.types.includes('Creature')) return { gap: 'a dies trigger on a noncreature' };
-    p1.battlefield = [card.name, 'Swamp', ...(p1.battlefield ?? [])];
+    if (part.victim !== true && !definition.types.includes('Creature'))
+      return { gap: 'a dies trigger on a noncreature' };
+    const victim = part.victim === true ? BEARER.name : card.name;
+    if (part.victim === true) draft.support.set(BEARER.name, BEARER);
+    p1.battlefield = [
+      card.name,
+      ...(part.victim === true ? [BEARER.name] : []),
+      'Swamp',
+      ...(p1.battlefield ?? []),
+    ];
     p1.hand = [SNUFF.name, ...(p1.hand ?? [])];
     draft.support.set(SNUFF.name, SNUFF);
     intent = {
       match: (description, type) =>
         type === 'castSpell' && description.startsWith(`Cast ${SNUFF.name} (`),
-      targets: [card.name],
+      targets: [victim],
     };
-    instructions.push(`Cast ${SNUFF.name} on ${card.name}, and let the dies trigger resolve.`);
-    draft.expect.unshift({ zone: { player: 'P1', zone: 'graveyard', has: [card.name] } });
-    draft.outcome.unshift(`${card.name} dies`);
+    instructions.push(`Cast ${SNUFF.name} on ${victim}, and let the dies trigger resolve.`);
+    draft.expect.unshift({ zone: { player: 'P1', zone: 'graveyard', has: [victim] } });
+    draft.outcome.unshift(`${victim} dies`);
   } else {
     const activated = part.activated!;
     const costs = activated.costs.filter((cost) => cost.kind !== 'mana');
     const zone = activated.zone ?? 'battlefield';
-    const allowed = zone === 'hand' ? new Set(['discardSelf']) : ALLOWED_COSTS;
+    const allowed =
+      zone === 'hand'
+        ? new Set(['discardSelf'])
+        : zone === 'graveyard'
+          ? new Set([...ALLOWED_COSTS, 'exileSelfFromGraveyard'])
+          : ALLOWED_COSTS;
     // A loyalty cost (CR 606.4): the planeswalker sits there with enough counters to pay it.
     const loyalty = costs.find((cost) => cost.kind === 'loyalty');
     // "Sacrifice another creature": one permanent of that kind waits to pay for it.
@@ -2883,6 +3057,10 @@ function draftPart(
     if (costs.some((cost) => cost.kind === 'discardSelf')) {
       draft.expect.unshift({ zone: { player: 'P1', zone: 'graveyard', has: [card.name] } });
       draft.outcome.unshift(`${card.name} is discarded`);
+    }
+    if (costs.some((cost) => cost.kind === 'exileSelfFromGraveyard')) {
+      draft.expect.unshift({ zone: { player: 'P1', zone: 'exile', has: [card.name] } });
+      draft.outcome.unshift(`${card.name} is exiled from the graveyard`);
     }
     if (costs.some((cost) => cost.kind === 'sacrificeSelf')) {
       draft.expect.unshift({ zone: { player: 'P1', zone: 'graveyard', has: [card.name] } });
@@ -3709,13 +3887,21 @@ export function scaffoldCard(card: OracleCard, resolve: CardResolver): ScaffoldR
         (trigger.subject?.kind === 'permanent' &&
           Object.keys(trigger).length === 2 &&
           selectorMatchesOwnCreature(trigger.subject.selector, card)));
-    if (ownDeath) {
+    // "Whenever another creature you control dies", or any such trigger on a noncreature card.
+    const victim =
+      !ownDeath &&
+      trigger?.when === 'dies' &&
+      trigger.subject?.kind === 'permanent' &&
+      Object.keys(trigger).length === 2 &&
+      selectorMatchesOwnCreature(trigger.subject.selector, BEARER_CARD);
+    if (ownDeath || victim) {
       const dies = triggerLines.filter((line) => /\bdies\b/i.test(lines[line - 1]!));
       parts.push({
         part,
         clause: bestLine(ability.description, dies, lines),
         ability,
         start: 'die',
+        ...(victim && { victim }),
       });
       return;
     }
@@ -3726,6 +3912,7 @@ export function scaffoldCard(card: OracleCard, resolve: CardResolver): ScaffoldR
       (trigger?.when === 'castsSpell' && (caster === 'you' || caster === 'each')) ||
       (trigger?.when === 'playsLand' && (lander === 'you' || lander === 'each')) ||
       (trigger?.when === 'expends' && lander === 'you') ||
+      (trigger?.when === 'gainsLife' && lander === 'you') ||
       (trigger?.when === 'playerDealtDamage' && lander === 'opponent');
     if (watches) {
       const candidates = triggerLines.filter((line) =>
@@ -3735,9 +3922,11 @@ export function scaffoldCard(card: OracleCard, resolve: CardResolver): ScaffoldR
             ? /\bplays?\b/i.test(lines[line - 1]!)
             : trigger.when === 'expends'
               ? /\bexpend\b/i.test(lines[line - 1]!)
-              : trigger.when === 'playerDealtDamage'
-                ? /\bdamage\b/i.test(lines[line - 1]!)
-                : /\bcasts?\b/i.test(lines[line - 1]!),
+              : trigger.when === 'gainsLife'
+                ? /\bgains?\b.*\blife\b/i.test(lines[line - 1]!)
+                : trigger.when === 'playerDealtDamage'
+                  ? /\bdamage\b/i.test(lines[line - 1]!)
+                  : /\bcasts?\b/i.test(lines[line - 1]!),
       );
       parts.push({
         part,
@@ -3783,13 +3972,25 @@ export function scaffoldCard(card: OracleCard, resolve: CardResolver): ScaffoldR
       start: 'cast',
     });
   });
+  // "Embalm {3}{W}" and "Eternalize {2}{W}{W}" have no colon either (CR 702.128a, 702.129a).
+  const embalmLines = lines.flatMap((line, index) =>
+    /^(?:embalm|eternalize)\b/i.test(line) ? [index + 1] : [],
+  );
   // "Equip {2}" is an ability with no colon (CR 702.6a).
   const equipLines = lines.flatMap((line, index) => (/^equip\b/i.test(line) ? [index + 1] : []));
   definition.activatedAbilities.forEach((activated, index) => {
     const equips = /^equip\b/i.test(activated.ability.description ?? '');
     parts.push({
       part: `activatedAbilities[${index}]`,
-      clause: bestLine(activated.ability.description, equips ? equipLines : activatedLines, lines),
+      clause: bestLine(
+        activated.ability.description,
+        equips
+          ? equipLines
+          : /^(?:embalm|eternalize)\b/i.test(activated.ability.description ?? '')
+            ? embalmLines
+            : activatedLines,
+        lines,
+      ),
       ability: activated.ability,
       start: 'activate',
       activated,
@@ -3821,7 +4022,8 @@ export function scaffoldCard(card: OracleCard, resolve: CardResolver): ScaffoldR
     if (part.start === 'watch') {
       // The first support card whose draft passes; an effect gap stops the search at once.
       result = { gap: 'no support card fires this trigger' };
-      for (const watch of WATCHERS) {
+      const gains = (part.ability.trigger as { when?: string } | undefined)?.when === 'gainsLife';
+      for (const watch of gains ? [GAIN_WATCHER] : WATCHERS) {
         const tried = attempt({ ...part, watch });
         if (
           tried.scenario !== undefined ||

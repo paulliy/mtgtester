@@ -36,6 +36,8 @@ import type { CountSlotAllocator } from './subject';
 import { readTokenAbility } from './token-abilities';
 import { DEED_BODIES } from './trigger-deeds';
 import { GAMBIT_BODIES } from './trigger-gambits';
+import { MOVE_BODIES } from './trigger-moves';
+import { NAMED_BODIES, parseNamedAbilityCondition } from './named-abilities';
 import { FEAT_BODIES } from './trigger-feats';
 import { RITE_BODIES } from './trigger-rites';
 import { parseAmount } from './words';
@@ -190,6 +192,10 @@ export function parseTriggerFormCondition(
   heads: readonly TriggerHead[],
   card: OracleCard,
 ): Condition | null {
+  const own = heads.every((head) => head.when === 'endStep')
+    ? parseNamedAbilityCondition(text)
+    : null;
+  if (own !== null) return own;
   const hand = text.match(/^you have fewer than ([a-z]+) cards in hand$/);
   if (hand !== null) {
     const n = parseAmount(hand[1] as string);
@@ -325,6 +331,8 @@ export function parseTriggerFormBody(
     ...FEAT_BODIES,
     ...DEED_BODIES,
     ...GAMBIT_BODIES,
+    ...MOVE_BODIES,
+    ...NAMED_BODIES,
   ]) {
     const targets: TargetSpec[] = [];
     const alloc: SlotAllocator = (kind, filter, controller, scope, extra) => {

@@ -132,6 +132,7 @@ export function writesOf(op: ContinuousOp): number {
         'addActivatedAbility' in op ||
         'addManaAbility' in op ||
         'addActivatedAbilitiesOf' in op ||
+        'addKeywordsOfGraveyards' in op ||
         'setCantBeBlocked' in op ||
         'setMustAttackEachCombat' in op ||
         'addGoad' in op

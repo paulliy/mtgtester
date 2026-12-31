@@ -1,0 +1,75 @@
+{
+  "schemaVersion": 1,
+  "card": "Goblin Assassin",
+  "supportCards": [
+    {
+      "name": "Scenario Bear",
+      "typeLine": "Creature — Bear",
+      "manaCost": "{1}",
+      "power": "2",
+      "toughness": "2"
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "goblin-assassin-four-coins",
+      "title": "Goblin Assassin: each player flips",
+      "clauses": [1],
+      "instructions": [
+        "Cast Goblin Assassin. Each player flips a coin, with Scenario Bear under P2, P3 and P4."
+      ],
+      "expectedOutcome": "P2 and P4 lose their flips, so each sacrifices Scenario Bear.",
+      "seats": {
+        "P1": {
+          "hand": ["Goblin Assassin"],
+          "battlefield": ["Mountain", "Mountain", "Mountain", "Mountain", "Mountain"]
+        },
+        "P2": {
+          "battlefield": ["Scenario Bear"]
+        },
+        "P3": {
+          "battlefield": ["Scenario Bear"]
+        },
+        "P4": {
+          "battlefield": ["Scenario Bear"]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/^Cast Goblin Assassin/"
+        }
+      ],
+      "expect": [
+        {
+          "zone": {
+            "player": "P2",
+            "zone": "graveyard",
+            "has": ["Scenario Bear"]
+          }
+        },
+        {
+          "zone": {
+            "player": "P4",
+            "zone": "graveyard",
+            "has": ["Scenario Bear"]
+          }
+        },
+        {
+          "zone": {
+            "player": "P3",
+            "zone": "battlefield",
+            "has": ["Scenario Bear"]
+          }
+        },
+        {
+          "zone": {
+            "player": "P1",
+            "zone": "battlefield",
+            "has": ["Goblin Assassin"]
+          }
+        }
+      ]
+    }
+  ]
+}

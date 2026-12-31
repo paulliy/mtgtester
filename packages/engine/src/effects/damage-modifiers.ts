@@ -26,7 +26,13 @@ import {
 } from '../state/queries';
 import type { PreventionFollowUp } from '../cards/rule-statics';
 import type { ProtectionSource } from '../state/queries';
-import type { EnginePermanent, EnginePlayerState, GameContext } from '../state/types';
+import type {
+  CardId,
+  DamageShield,
+  EnginePermanent,
+  EnginePlayerState,
+  GameContext,
+} from '../state/types';
 import { candidateOf, computeCharacteristics, matchesSelector } from './continuous';
 import type { EffectSource } from './resolve';
 import { selectMatches, type SelectorCandidate, type SelectorSource } from '../cards/selector';
@@ -68,6 +74,8 @@ export type DamageModifier =
       id: string;
       label: string;
       apply(amount: number): number;
+      /** Runs when it is applied: a one-shot replacement is used up. */
+      onApplied?: () => void;
     }
   | {
       /** "Is dealt to enchanted creature instead" (Pariah): a new recipient (CR 614.9). */
@@ -258,6 +266,8 @@ export function collectDamageModifiers(ctx: GameContext, event: DamageEvent): Da
       outcomeBearing:
         damageShield.reflect !== undefined ||
         damageShield.oneShot === true ||
+        damageShield.gainsLife === true ||
+        damageShield.thenTrigger !== undefined ||
         remaining !== undefined,
       onPrevented: (prevented) => {
         if (damageShield.oneShot === true) spend();
@@ -265,6 +275,13 @@ export function collectDamageModifiers(ctx: GameContext, event: DamageEvent): Da
           if (prevented >= remaining) spend();
           else damageShield.remaining = remaining - prevented;
         }
+        if (damageShield.gainsLife === true)
+          (ctx.state.preventedLifeGain ??= []).push({
+            playerId: damageShield.effectSource.controllerId,
+            amount: prevented,
+          });
+        if (damageShield.thenTrigger !== undefined)
+          queuePreventionTrigger(ctx, damageShield, event.source, prevented);
         if (damageShield.reflect === undefined) return;
         const toId = reflectionTarget(ctx, event.source, damageShield.reflect);
         if (toId === null) return;
@@ -284,6 +301,69 @@ export function collectDamageModifiers(ctx: GameContext, event: DamageEvent): Da
         });
       },
     });
+  }
+
+  // "All damage that would be dealt this turn to you and permanents you control is dealt to the
+  // chosen permanent instead" (Gideon's Sacrifice). It does nothing once that permanent has left or
+  // can't be dealt damage (CR 614.9).
+  for (const redirect of ctx.state.damageRedirections ?? []) {
+    const to = ctx.state.battlefield.find((perm) => perm.id === redirect.toId);
+    if (to === undefined || !canBeDealtDamage(ctx, to)) continue;
+    const covered =
+      recipient.kind === 'player'
+        ? recipient.player.id === redirect.playerId
+        : recipient.permanent.id !== to.id &&
+          matchesSelector(ctx, recipient.permanent, redirect.covers, {
+            cardId: redirect.sourceCardId,
+            controllerId: redirect.playerId,
+          });
+    if (!covered) continue;
+    modifiers.push({
+      kind: 'redirection',
+      id: redirect.id,
+      label: `${redirect.source}: deal the damage to ${to.name} instead`,
+      to,
+    });
+  }
+
+  // "If a source would deal damage to that player or a permanent that player controls, it deals
+  // double that damage instead" (Lightning, Army of One). Each such effect applies once.
+  for (const doubling of ctx.state.doubledDamageTo ?? [])
+    if (doubling.playerId === targetControllerId)
+      modifiers.push({
+        kind: 'replacement',
+        id: doubling.id,
+        label: `${doubling.source}: double the damage`,
+        apply: (amount) => amount * 2,
+      });
+
+  // "The next time that source would deal damage this turn" (Desperate Gambit).
+  const now = damageMoment(ctx, event);
+  for (const gamble of ctx.state.gambledDamage ?? []) {
+    if (gamble.usedBy !== undefined && gamble.usedBy !== now) continue;
+    if (!sourceIsObject(ctx, event.source, gamble.sourceObjectId)) continue;
+    const use = (): void => {
+      gamble.usedBy = now;
+    };
+    modifiers.push(
+      gamble.won
+        ? {
+            kind: 'replacement',
+            id: gamble.id,
+            label: `${gamble.source}: it deals double that damage`,
+            apply: (amount) => amount * 2,
+            onApplied: use,
+          }
+        : {
+            kind: 'prevention',
+            id: gamble.id,
+            label: `${gamble.source}: prevent that damage`,
+            reason: 'damageShield',
+            outcomeBearing: true,
+            onPrevented: use,
+            unpreventableEffect: use,
+          },
+    );
   }
 
   // Shield counters (CR 122.1c): one prevention effect, "if damage would be dealt to this
@@ -625,6 +705,49 @@ function sourceIsSelf(ctx: GameContext, source: EffectSource, cardId: string): b
   return self !== undefined && sourceIsObject(ctx, source, self.id);
 }
 
+/** Can this permanent be dealt damage at all (CR 120.1)? */
+function canBeDealtDamage(ctx: GameContext, perm: EnginePermanent): boolean {
+  const { types } = computeCharacteristics(ctx, perm);
+  return types.some((type) => type === 'Creature' || type === 'Planeswalker' || type === 'Battle');
+}
+
+/** Names the moment this damage is dealt: one combat damage step, or one instruction. */
+function damageMoment(ctx: GameContext, event: DamageEvent): string {
+  const { turnNumber, step, instructionNum, combatPhasesThisTurn } = ctx.state;
+  return event.combat
+    ? `${turnNumber}:${combatPhasesThisTurn ?? 0}:${step}`
+    : `${turnNumber}:instruction-${instructionNum ?? 0}`;
+}
+
+/** "When(ever) damage is prevented this way" (New Way Forward, Judgment of Alexander). */
+function queuePreventionTrigger(
+  ctx: GameContext,
+  shield: DamageShield,
+  source: EffectSource,
+  prevented: number,
+): void {
+  const { thenTrigger, effectSource } = shield;
+  if (thenTrigger === undefined) return;
+  const creature = ctx.state.battlefield.find((perm) => sourceIsObject(ctx, source, perm.id));
+  const fromCreature =
+    sourceIsPermanent(ctx, source) && damageSourceCandidate(ctx, source).types.includes('Creature');
+  if (thenTrigger.onlyFromCreatures && !fromCreature) return;
+  ctx.state.pendingTriggers.push({
+    controllerId: effectSource.controllerId,
+    sourceCardId: effectSource.cardId as CardId,
+    ...(effectSource.id === undefined ? {} : { sourceObjectId: effectSource.id }),
+    sourceOracleId: effectSource.oracleId as OracleId,
+    sourceName: effectSource.name,
+    ability: thenTrigger.ability,
+    ...(creature === undefined ? {} : { triggerObjectCardId: creature.cardId }),
+    scope: {
+      damageDealt: prevented,
+      eventPlayerId: damageSourceCandidate(ctx, source).controllerId as PlayerId,
+      ...(creature === undefined ? {} : { eventObjectId: creature.id }),
+    },
+  });
+}
+
 function recipientKey(event: DamageEvent): string {
   return event.recipient.kind === 'player'
     ? event.recipient.player.id
@@ -672,11 +795,14 @@ export function* chooseDamageSource(
   effectSource: EffectSource,
   /** "A black or red source of your choice" (Penance). */
   colors?: readonly Color[],
+  /** "Choose a source you control" (Desperate Gambit). */
+  youControl = false,
 ): GameGen<ObjectId | null> {
   const allowed = (found: readonly Color[]): boolean =>
     colors === undefined || found.some((color) => colors.includes(color));
   const candidates: { id: ObjectId; option: ReturnType<typeof cardOption> }[] = [];
   for (const perm of ctx.state.battlefield) {
+    if (youControl && perm.controllerId !== playerId) continue;
     if (colors !== undefined && !allowed(computeCharacteristics(ctx, perm).colors)) continue;
     candidates.push({
       id: perm.id,
@@ -693,6 +819,7 @@ export function* chooseDamageSource(
     if (
       entry.kind === 'spell' &&
       entry.card !== null &&
+      (!youControl || entry.controllerId === playerId) &&
       allowed(entry.sourceColors ?? ctx.defs.get(entry.sourceOracleId)?.colors ?? [])
     )
       candidates.push({
@@ -805,6 +932,7 @@ export function* runDamageModifiers(
     }
     if (next.kind === 'replacement') {
       amount = next.apply(amount);
+      next.onApplied?.();
       continue;
     }
     if (next.kind === 'redirection') {

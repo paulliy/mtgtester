@@ -1,0 +1,60 @@
+{
+  "schemaVersion": 1,
+  "card": "Desperate Gambit",
+  "supportCards": [
+    {
+      "name": "Scenario Brute",
+      "typeLine": "Creature — Ogre",
+      "manaCost": "{2}",
+      "oracleText": "",
+      "power": "4",
+      "toughness": "4"
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "desperate-gambit-doubles-the-hit",
+      "title": "Desperate Gambit: call it",
+      "clauses": [1],
+      "instructions": [
+        "Cast Desperate Gambit and choose Scenario Brute. You win the flip.",
+        "Attack P2 with Scenario Brute."
+      ],
+      "expectedOutcome": "P2 takes 8 damage and is at 32 life.",
+      "seed": "desperate-gambit-doubles-the-hit-3",
+      "continue": {
+        "throughCombat": true,
+        "toPostcombatMain": true
+      },
+      "seats": {
+        "P1": {
+          "hand": ["Desperate Gambit"],
+          "battlefield": ["Scenario Brute", "Mountain"]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/^Cast Desperate Gambit/"
+        },
+        {
+          "player": "P1",
+          "choose": "/Scenario Brute/"
+        },
+        {
+          "player": "P1",
+          "choose": "Declare attackers",
+          "targets": ["P2"]
+        }
+      ],
+      "expect": [
+        {
+          "life": {
+            "player": "P2",
+            "equals": 32
+          }
+        }
+      ]
+    }
+  ]
+}

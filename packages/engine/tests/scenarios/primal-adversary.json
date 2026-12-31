@@ -1,0 +1,52 @@
+{
+  "schemaVersion": 1,
+  "card": "Primal Adversary",
+  "supportCards": [],
+  "scenarios": [
+    {
+      "id": "primal-adversary-a-land-joins",
+      "title": "Primal Adversary: the cost paid once",
+      "clauses": [2],
+      "instructions": ["Cast Primal Adversary, pay {1}{G} once and target Island."],
+      "expectedOutcome": "It is 5/4 and Island is a 3/3 Wolf land.",
+      "seats": {
+        "P1": {
+          "battlefield": ["Mountain", "Mountain", "Forest", "Forest", "Forest", "Island"],
+          "hand": ["Primal Adversary"]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/^Cast Primal Adversary/"
+        },
+        {
+          "player": "P1",
+          "choose": "/^Pay/"
+        },
+        {
+          "player": "P1",
+          "choose": "/^Target.*Island/"
+        }
+      ],
+      "expect": [
+        {
+          "stats": {
+            "card": "Primal Adversary",
+            "power": 5,
+            "toughness": 4,
+            "player": "P1"
+          }
+        },
+        {
+          "stats": {
+            "card": "Island",
+            "power": 3,
+            "toughness": 3,
+            "player": "P1"
+          }
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,51 @@
+{
+  "schemaVersion": 1,
+  "card": "Obeka, Splitter of Seconds",
+  "supportCards": [
+    {
+      "name": "Scenario Well",
+      "typeLine": "Artifact",
+      "manaCost": "{1}",
+      "oracleText": "At the beginning of your upkeep, you gain 1 life."
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "obeka-splitter-of-seconds-two-more-upkeeps",
+      "title": "Obeka, Splitter of Seconds: two extra upkeep steps",
+      "clauses": [2],
+      "instructions": ["Hit P2 for 2 with Obeka. Scenario Well gains 1 life in each upkeep."],
+      "expectedOutcome": "P1 gets two upkeep steps and gains 2 life.",
+      "continue": {
+        "throughCombat": true,
+        "toPostcombatMain": true
+      },
+      "seats": {
+        "P1": {
+          "battlefield": ["Obeka, Splitter of Seconds", "Scenario Well"]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "Declare attackers",
+          "targets": ["P2"]
+        }
+      ],
+      "expect": [
+        {
+          "life": {
+            "player": "P1",
+            "equals": 42
+          }
+        },
+        {
+          "life": {
+            "player": "P2",
+            "equals": 38
+          }
+        }
+      ]
+    }
+  ]
+}

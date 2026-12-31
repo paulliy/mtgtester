@@ -1,0 +1,73 @@
+{
+  "schemaVersion": 1,
+  "card": "Auron, Venerated Guardian",
+  "supportCards": [
+    {
+      "name": "Scenario Bear",
+      "typeLine": "Creature — Bear",
+      "manaCost": "{1}",
+      "oracleText": "",
+      "power": "2",
+      "toughness": "2"
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "auron-shoots-first",
+      "title": "Auron, Venerated Guardian: shooting star",
+      "clauses": [1, 2],
+      "instructions": [
+        "Attack P2 with Auron.",
+        "Exile Scenario Bear, which has less power than Auron does now."
+      ],
+      "expectedOutcome": "Auron is a 3/6 and untapped. Scenario Bear is in exile, and P2 is at 37.",
+      "continue": {
+        "throughCombat": true,
+        "toPostcombatMain": true
+      },
+      "seats": {
+        "P1": {
+          "battlefield": ["Auron, Venerated Guardian"]
+        },
+        "P2": {
+          "battlefield": ["Scenario Bear"]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "Declare attackers",
+          "targets": ["P2"]
+        }
+      ],
+      "expect": [
+        {
+          "stats": {
+            "card": "Auron, Venerated Guardian",
+            "power": 3,
+            "toughness": 6
+          }
+        },
+        {
+          "tapped": {
+            "card": "Auron, Venerated Guardian",
+            "equals": false
+          }
+        },
+        {
+          "zone": {
+            "player": "P2",
+            "zone": "exile",
+            "has": ["Scenario Bear"]
+          }
+        },
+        {
+          "life": {
+            "player": "P2",
+            "equals": 37
+          }
+        }
+      ]
+    }
+  ]
+}

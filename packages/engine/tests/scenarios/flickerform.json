@@ -1,0 +1,91 @@
+{
+  "schemaVersion": 1,
+  "card": "Flickerform",
+  "supportCards": [
+    {
+      "name": "Scenario Bear",
+      "typeLine": "Creature — Bear",
+      "manaCost": "{1}",
+      "oracleText": "",
+      "power": "2",
+      "toughness": "2"
+    },
+    {
+      "name": "Scenario Mantle",
+      "typeLine": "Enchantment — Aura",
+      "manaCost": "{1}",
+      "oracleText": "Enchant creature\nEnchanted creature gets +2/+2."
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "flickerform-blinks-the-lot",
+      "title": "Flickerform: all together now",
+      "clauses": [1, 2],
+      "instructions": [
+        "Activate Flickerform on your tapped Scenario Bear, which also wears Scenario Mantle.",
+        "Go to the end step."
+      ],
+      "expectedOutcome": "Scenario Bear is back untapped, with Flickerform and Scenario Mantle attached.",
+      "continue": {
+        "toEndStep": true
+      },
+      "seats": {
+        "P1": {
+          "battlefield": [
+            {
+              "card": "Scenario Bear",
+              "tapped": true
+            },
+            {
+              "card": "Flickerform",
+              "attachedTo": {
+                "player": "P1",
+                "card": "Scenario Bear"
+              }
+            },
+            {
+              "card": "Scenario Mantle",
+              "attachedTo": {
+                "player": "P1",
+                "card": "Scenario Bear"
+              }
+            },
+            "Plains",
+            "Plains",
+            "Plains",
+            "Plains"
+          ]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/Flickerform/"
+        }
+      ],
+      "expect": [
+        {
+          "tapped": {
+            "card": "Scenario Bear",
+            "equals": false
+          }
+        },
+        {
+          "stats": {
+            "card": "Scenario Bear",
+            "power": 4,
+            "toughness": 4
+          }
+        },
+        {
+          "zone": {
+            "player": "P1",
+            "zone": "battlefield",
+            "has": ["Flickerform", "Scenario Mantle"]
+          }
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,68 @@
+{
+  "schemaVersion": 1,
+  "card": "The Red Terror",
+  "supportCards": [
+    {
+      "name": "Scenario Storm",
+      "typeLine": "Sorcery",
+      "manaCost": "{R}",
+      "oracleText": "Scenario Storm deals 1 damage to each creature."
+    },
+    {
+      "name": "Scenario Golem",
+      "typeLine": "Artifact Creature — Golem",
+      "manaCost": "{4}",
+      "oracleText": "",
+      "power": "4",
+      "toughness": "4"
+    },
+    {
+      "name": "Scenario Titan",
+      "typeLine": "Creature — Giant",
+      "manaCost": "{5}",
+      "oracleText": "",
+      "power": "5",
+      "toughness": "5"
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "the-red-terror-evolves",
+      "title": "The Red Terror: advanced species",
+      "clauses": [1],
+      "instructions": ["Cast Scenario Storm. It hits every creature."],
+      "expectedOutcome": "The Red Terror gets one +1/+1 counter, not one for each creature. It is a 5/4 with 1 damage on it.",
+      "seats": {
+        "P1": {
+          "hand": ["Scenario Storm"],
+          "battlefield": ["The Red Terror", "Mountain"]
+        },
+        "P2": {
+          "battlefield": ["Scenario Golem", "Scenario Titan"]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/^Cast Scenario Storm/"
+        }
+      ],
+      "expect": [
+        {
+          "counters": {
+            "card": "The Red Terror",
+            "counter": "+1/+1",
+            "equals": 1
+          }
+        },
+        {
+          "stats": {
+            "card": "The Red Terror",
+            "power": 5,
+            "toughness": 4
+          }
+        }
+      ]
+    }
+  ]
+}

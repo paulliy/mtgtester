@@ -50,7 +50,8 @@ const pinnedCards = (
 ).cards;
 
 /** Pinned cards that must stay unmodeled: a near miss the plan names. */
-const NEGATIVES = ['Lightning, Army of One'];
+/** Read since batch 49, so its near miss is a changed line (see the pinned test below). */
+const FORMER_NEGATIVE = 'Lightning, Army of One';
 
 /** Already-modeled pinned cards a regression test plays alongside. */
 const SUPPORT = ['Pristine Talisman', 'Mutagenic Growth'];
@@ -174,17 +175,22 @@ function castBolt(
 
 describe('cards these statics unblock', () => {
   it('casting-statics-pinned — the fixture matches its pins, and only the near miss refuses', () => {
-    expect(pinnedCards.length).toBe(43 + NEGATIVES.length + SUPPORT.length);
+    expect(pinnedCards.length).toBe(44 + SUPPORT.length);
     for (const { sha256, card } of pinnedCards) {
       expect(createHash('sha256').update(canonical(card)).digest('hex'), card.name).toBe(sha256);
-      const negative = NEGATIVES.includes(card.name);
       for (const candidate of [card, { ...card, oracleId: fixtureOracleId(card.name) }]) {
         const def = interpretCard(candidate);
-        if (negative) expect(def.unmodeledReasons.length, card.name).toBeGreaterThan(0);
-        else expect(def.unmodeledReasons, `${card.name} ${candidate.oracleId}`).toEqual([]);
+        expect(def.unmodeledReasons, `${card.name} ${candidate.oracleId}`).toEqual([]);
       }
       expect(getOverride(card.oracleId), card.name).toBeUndefined();
     }
+    const lightning = pinnedCards.find(({ card }) => card.name === FORMER_NEGATIVE)!.card;
+    const nearMiss = {
+      ...lightning,
+      oracleText: lightning.oracleText.replace('double that damage', 'half that damage'),
+    };
+    expect(nearMiss.oracleText).not.toBe(lightning.oracleText);
+    expect(interpretCard(nearMiss).unmodeledReasons.length).toBeGreaterThan(0);
   });
 });
 
