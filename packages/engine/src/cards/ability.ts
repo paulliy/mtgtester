@@ -850,7 +850,7 @@ export interface TargetSpec {
   differentControllers?: true;
   /**
    * "For each opponent, … target permanent that player controls" (Blatant Thievery): under
-   * `differentControllers`, no stopping while an opponent without one still has a legal target.
+   * `differentControllers`, every opponent needs a target, or the choice can't be made at all.
    */
   oneFromEach?: true;
   /**

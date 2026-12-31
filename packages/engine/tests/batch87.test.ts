@@ -475,19 +475,20 @@ const CASES: Case[] = [
     [cast("Anzrag's Rampage"), P1('Put none of them')],
     [zone('P1', 'exile', [OGRE], [BEAR]), zone('P1', 'battlefield', ['Scenario Relic'], [OGRE])],
   ],
-  [
-    'nothing from an opponent with nothing to take',
-    'Blatant Thievery',
-    {
-      P1: { hand: ['Blatant Thievery'], battlefield: lands('Island', 7) },
-      P3: { battlefield: [BEAR, OGRE] },
-    },
-    [cast('Blatant Thievery'), P1(`/${OGRE}/`)],
-    [zone('P1', 'battlefield', [OGRE]), zone('P3', 'battlefield', [BEAR])],
-  ],
 ];
 
 const REFUSED: Case[] = [
+  [
+    'Blatant Thievery while an opponent has nothing to target',
+    'Blatant Thievery',
+    {
+      P1: { hand: ['Blatant Thievery'], battlefield: lands('Island', 7) },
+      P2: { battlefield: [BEAR] },
+      P3: { battlefield: [OGRE] },
+    },
+    [cast('Blatant Thievery')],
+    [],
+  ],
   [
     'an opponent skipped by Blatant Thievery',
     'Blatant Thievery',
@@ -495,6 +496,7 @@ const REFUSED: Case[] = [
       P1: { hand: ['Blatant Thievery'], battlefield: lands('Island', 7) },
       P2: { battlefield: [BEAR] },
       P3: { battlefield: [OGRE] },
+      P4: { battlefield: ['Scenario Relic'] },
     },
     [cast('Blatant Thievery'), P1(`/${OGRE}/`), P1('Choose no more targets')],
     [],

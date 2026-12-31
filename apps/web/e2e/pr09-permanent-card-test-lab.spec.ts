@@ -208,11 +208,12 @@ test.describe('PR09 permanent Card Test Lab scenarios', () => {
           if (id.endsWith('positive')) {
             await castFree(page, 'PR09 Viewer Aura');
             await expect(
-              page.getByRole('button', { name: 'Cast PR09 Viewer Aura', exact: true }).first(),
+              page.getByRole('button', {
+                name: 'Cast PR09 Viewer Aura targeting PR09 Viewer Host',
+              }),
             ).toBeVisible();
             await page
-              .getByRole('button', { name: 'Cast PR09 Viewer Aura', exact: true })
-              .first()
+              .getByRole('button', { name: 'Cast PR09 Viewer Aura targeting PR09 Viewer Host' })
               .click();
             await passStackUntil(page, permanent(page, 'P1', 'PR09 Viewer Aura'));
             await expect(page.locator('.log')).toContainText(/PR09 Viewer Aura/);
