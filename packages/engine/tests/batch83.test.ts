@@ -384,6 +384,22 @@ const CASES: [
     [zone('P1', 'battlefield', ['Dwarf Berserker', 'Dwarf Berserker'])],
   ],
   [
+    'one Equipment may go from Dwarf to Dwarf',
+    'Reckless Crew',
+    lands(['Mountain', 4]),
+    { P1: { battlefield: ['Scenario Blade', 'Scenario Buggy'] } },
+    [P1('/^Cast/'), P1('/Scenario Blade/'), P1('/Scenario Blade/')],
+    [zone('P1', 'battlefield', ['Dwarf Berserker', 'Dwarf Berserker'])],
+  ],
+  [
+    'each player orders what is left for the bottom',
+    'Warp World',
+    lands(['Mountain', 8]),
+    { P1: { libraryTop: Array.from({ length: 24 }, () => 'Scenario Mend') } },
+    [P1('/^Cast/'), P1('Place next')],
+    [zone('P1', 'graveyard', ['Warp World'])],
+  ],
+  [
     'you may take the life instead',
     'Choice of Damnations',
     lands(['Swamp', 6]),
@@ -414,6 +430,22 @@ const CASES: [
     { P1: { libraryTop: lands(['Island', 4]) } },
     [P1('/^Cast/'), P1('/^Choose 0$/'), ...['P2', 'P3', 'P4'].map((p) => by(p, "Don't bid"))],
     [life('P1', 40), zone('P1', 'hand', lands(['Island', 4]))],
+  ],
+  [
+    'a bid may pass every life total, and still be topped',
+    'Illicit Auction',
+    lands(['Mountain', 5]),
+    { P1: { battlefield: ['Scenario Bear'] } },
+    [
+      cast('Illicit Auction', 'Scenario Bear'),
+      by('P2', '/^Choose 45$/'),
+      by('P3', '/^Choose 46$/'),
+      by('P4', "Don't bid"),
+      P1("Don't bid"),
+      by('P2', "Don't bid"),
+    ],
+    // P3 loses 46 life and the game, so the Bear goes back to its owner.
+    [life('P2', 40), zone('P1', 'battlefield', ['Scenario Bear'])],
   ],
   [
     'an opponent who outbids you gets your creature',
