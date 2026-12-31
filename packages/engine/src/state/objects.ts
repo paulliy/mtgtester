@@ -295,6 +295,8 @@ export interface MoveDestination {
   entersTapped?: boolean;
   /** Manifest: enter with face-down characteristics before replacements and triggers. */
   faceDown?: boolean;
+  /** This is a land being played (CR 305.1). */
+  played?: true;
   /** With `faceDown`: it was manifested, so a creature card can be turned face up for its mana
    * cost (CR 701.40b). A face-down spell that resolves is not manifested. */
   manifested?: true;
@@ -678,6 +680,36 @@ export function refreshControlEffects(
   else perm.controlChanges = surviving;
   const nextController = surviving.at(-1)?.controllerId ?? perm.defaultControllerId ?? perm.ownerId;
   applyControllerTransition(ctx, perm, nextController);
+}
+
+/** The phased-out permanents that are `due` phase in: the same objects, where they were. */
+export function phaseIn(
+  ctx: GameContext,
+  playerId: PlayerId,
+  isDue: (record: NonNullable<GameContext['state']['phasedOut']>[number]) => boolean,
+): void {
+  const due = (ctx.state.phasedOut ?? []).filter(isDue);
+  if (due.length === 0) return;
+  ctx.state.phasedOut = (ctx.state.phasedOut ?? []).filter((record) => !due.includes(record));
+  // "Tap that creature as it phases in this way" (Oubliette): it was never untapped.
+  for (const { permanent, untilSourceLeaves } of due)
+    if (untilSourceLeaves?.tap === true) permanent.tapped = true;
+  // zone-mutation: phasing in is not a zone change (CR 702.26d): the permanents return as the same objects
+  ctx.state.battlefield.push(...due.map((record) => record.permanent));
+  // Its prepare-spell copy ceased while it was phased out; phasing in prepared makes a fresh one
+  // (CR 722.3c).
+  for (const { permanent } of due)
+    if (permanent.prepared === true) createPreparedCopy(ctx, permanent);
+  // A phased-in Aura's control effect applies at once (CR 502.1 before 502.3): the untap that
+  // follows reads the host under its new controller (Control Magic phased out alone).
+  applyAttachedControl(ctx);
+  emit(ctx, 'phaseIn', {
+    player: playerId,
+    objects: due.map((record) => ({
+      id: record.permanent.id,
+      name: record.permanent.faceDown ? 'Face-down permanent' : record.permanent.name,
+    })),
+  });
 }
 
 /**
@@ -2224,6 +2256,7 @@ export function* moveObject(
     if (target.bestowed === true && perm.attachedTo !== null) perm.bestowed = true;
     if (target.manifested === true && perm.faceDown === true) perm.manifested = true;
     if (target.faceDownWard === true && perm.faceDown === true) perm.faceDownWard = true;
+    if (target.played === true) perm.enteredByPlaying = true;
     ctx.state.battlefield.push(perm);
     next = perm;
     if (target.addTypes !== undefined && target.addTypes.length > 0) {
@@ -2249,6 +2282,8 @@ export function* moveObject(
         kind: 'changeCharacteristics',
         changes: target.becomes,
         duration: 'permanent',
+        // What a face-down permanent is said to be stops applying as it's turned face up (CR 708.2).
+        ...(target.faceDown === true ? { whileFaceDown: true as const } : {}),
         timestamp: ctx.state.nextTimestamp++,
       });
 
@@ -4551,6 +4586,8 @@ export interface TriggerEventSubject {
   damaged?: EnginePermanent;
   /** `dealtDamage`: the damage was noncombat damage. */
   noncombat?: true;
+  /** `dealtDamage`: how much of it was more than lethal (CR 120.10). */
+  excess?: number;
   /** A "deals damage" event: this object dealt combat damage to a player in it. */
   combatDamageToPlayer?: true;
   /**
@@ -5141,6 +5178,15 @@ function queueCardZoneTriggers(
             )
               return false;
           }
+          // The cards of one instruction are put there at once, though they move one by one.
+          const landsAt = ctx.state.turnHistory?.landCardToGraveyardAt?.[card.ownerId];
+          if (
+            'firstLandsThisTurn' in spec &&
+            spec.firstLandsThisTurn === true &&
+            landsAt !== undefined &&
+            landsAt !== (ctx.state.instructionNum ?? 0)
+          )
+            return false;
           const candidate = cardZoneCandidate(ctx, card, card.ownerId);
           return spec.subject.kind === 'self'
             ? source.cardId === card.cardId
@@ -5445,6 +5491,7 @@ function queueObjectEventTriggers(
         if ('forMana' in spec && spec.forMana === true && s.forMana !== true) return false;
         if ('noncombat' in spec && spec.noncombat === true && s.noncombat !== true) return false;
         if ('combat' in spec && spec.combat === true && s.noncombat === true) return false;
+        if ('excess' in spec && spec.excess === true && (s.excess ?? 0) <= 0) return false;
         if ('opposingKeyword' in spec && spec.opposingKeyword !== undefined) {
           const other = ctx.state.battlefield.find((perm) => perm.id === s.blockedObjectId);
           if (
@@ -5636,7 +5683,11 @@ function queueObjectEventTriggers(
             if (source.triggeredOnceThisTurn?.includes(abilityIndex) === true) break;
             source.triggeredOnceThisTurn = [...(source.triggeredOnceThisTurn ?? []), abilityIndex];
           }
-          const amounts = group.filter((s) => s.amount !== undefined);
+          const amounts = group
+            .filter((s) => s.amount !== undefined)
+            .map((s) =>
+              'excess' in spec && spec.excess === true ? { ...s, amount: s.excess ?? 0 } : s,
+            );
           const scope: TriggerScope = {
             ...(spec.aggregate !== undefined ? { triggerCount: group.length } : {}),
             ...(spec.aggregate !== undefined && readsEventGroup(ability)
@@ -5935,6 +5986,12 @@ function matchesEntryRestrictions(
 ): boolean {
   if ('entersUntapped' in spec && spec.entersUntapped === true && permanent.tapped) return false;
   if ('entersTapped' in spec && spec.entersTapped === true && !permanent.tapped) return false;
+  if (
+    'entersWithoutBeingPlayed' in spec &&
+    spec.entersWithoutBeingPlayed === true &&
+    permanent.enteredByPlaying === true
+  )
+    return false;
   // From the controller's own hand, a card they own (CR 400.3). A token comes from nowhere.
   if (
     'entersNotFromYourHand' in spec &&
@@ -6603,7 +6660,26 @@ function bindTriggeringStackObject(ability: Ability, stackObjectId: string | und
 
 /** Bind a cast trigger's `copyCastSpell` effects to the spell that was cast. */
 function bindCastSpell(ctx: GameContext, unbound: Ability, spell: EngineStackObject): Ability {
-  const ability = bindTriggeringStackObject(unbound, spell.id);
+  const triggering = bindTriggeringStackObject(unbound, spell.id);
+  const { types } = spellDefinitionOf(ctx, spell);
+  // "A spell … that shares a card type with it" (Baral and Kari Zev), whatever becomes of the spell.
+  const ability = triggering.effects.some(({ op }) => op === 'castSharingTypeElse')
+    ? {
+        ...triggering,
+        effects: triggering.effects.map((effect) =>
+          effect.op === 'castSharingTypeElse' ? { ...effect, types: [...types] } : effect,
+        ),
+      }
+    : triggering.effects.some(({ op }) => op === 'tuckSpellThenRevealFree')
+      ? {
+          ...triggering,
+          effects: triggering.effects.map((effect) =>
+            effect.op === 'tuckSpellThenRevealFree'
+              ? { ...effect, stackObjectId: spell.id }
+              : effect,
+          ),
+        }
+      : triggering;
   // "They may pay {2}. If they don't, you may copy that spell" (Wandering Archaic) and "you may
   // pay {3}. If you do, copy that spell" (Mirari) nest the copy.
   const copies = (effect: Effect): boolean =>
@@ -7072,6 +7148,9 @@ function recordGraveyardHistory(ctx: GameContext, card: EngineObject, from: Zone
     ((ctx.state.turnHistory ??= {}).descended ??= {})[card.ownerId] = true;
   if (types.includes('Creature'))
     ((ctx.state.turnHistory ??= {}).creatureCardToGraveyard ??= {})[card.ownerId] = true;
+  if (types.includes('Land'))
+    ((ctx.state.turnHistory ??= {}).landCardToGraveyardAt ??= {})[card.ownerId] ??=
+      ctx.state.instructionNum ?? 0;
 }
 
 /**
@@ -7317,6 +7396,15 @@ function queueAttackDeclarationTriggersIn(
  * triggers included), just like any other return from exile.
  */
 export function* returnExiledUntilLeaves(ctx: GameContext, sourceCardId: CardId): GameGen<void> {
+  // "Phases out until this leaves the battlefield" (Oubliette) ends with it; phasing out isn't leaving.
+  phaseIn(ctx, ctx.state.currentTurnPlayer, ({ untilSourceLeaves }) => {
+    const id = untilSourceLeaves?.sourceId;
+    return (
+      id !== undefined &&
+      !ctx.state.battlefield.some((perm) => perm.id === id) &&
+      ctx.state.phasedOut?.some((record) => record.permanent.id === id) !== true
+    );
+  });
   const entries = ctx.state.exiledUntilLeaves[sourceCardId];
   if (entries === undefined) return;
   delete ctx.state.exiledUntilLeaves[sourceCardId];

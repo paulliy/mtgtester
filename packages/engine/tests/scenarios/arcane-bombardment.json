@@ -1,0 +1,59 @@
+{
+  "schemaVersion": 1,
+  "card": "Arcane Bombardment",
+  "supportCards": [
+    {
+      "name": "Scenario Salve",
+      "typeLine": "Sorcery",
+      "manaCost": "{1}",
+      "oracleText": "You gain 3 life."
+    },
+    {
+      "name": "Scenario Boon",
+      "typeLine": "Sorcery",
+      "manaCost": "{1}",
+      "oracleText": "You gain 2 life."
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "arcane-bombardment-copies-an-old-spell",
+      "title": "Arcane Bombardment: a free copy of an old spell",
+      "clauses": [1],
+      "instructions": ["Cast Scenario Salve, then cast the copy of Scenario Boon."],
+      "expectedOutcome": "Scenario Boon is exiled and its copy gains 2 life, then Scenario Salve gains 3.",
+      "seats": {
+        "P1": {
+          "hand": ["Scenario Salve"],
+          "battlefield": ["Arcane Bombardment", "Mountain"],
+          "graveyard": ["Scenario Boon"]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/^Cast Scenario Salve/"
+        },
+        {
+          "player": "P1",
+          "choose": "/Cast .*Scenario Boon/"
+        }
+      ],
+      "expect": [
+        {
+          "life": {
+            "player": "P1",
+            "equals": 45
+          }
+        },
+        {
+          "zone": {
+            "player": "P1",
+            "zone": "exile",
+            "has": ["Scenario Boon"]
+          }
+        }
+      ]
+    }
+  ]
+}

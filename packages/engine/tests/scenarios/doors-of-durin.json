@@ -1,0 +1,78 @@
+{
+  "schemaVersion": 1,
+  "card": "Doors of Durin",
+  "supportCards": [
+    {
+      "name": "Scenario Dwarf",
+      "typeLine": "Creature — Dwarf",
+      "manaCost": "{1}",
+      "power": "2",
+      "toughness": "2"
+    },
+    {
+      "name": "Scenario Ogre",
+      "typeLine": "Creature — Ogre",
+      "manaCost": "{3}",
+      "power": "4",
+      "toughness": "4"
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "doors-of-durin-joins-the-attack",
+      "title": "Doors of Durin: a creature joins the attack",
+      "clauses": [1],
+      "instructions": [
+        "Attack P2 with Scenario Dwarf, keep Scenario Ogre on top, put Plains on the bottom and reveal Scenario Ogre."
+      ],
+      "expectedOutcome": "Scenario Ogre enters attacking with trample, so P2 loses 6 life.",
+      "continue": {
+        "throughCombat": true
+      },
+      "seats": {
+        "P1": {
+          "battlefield": ["Doors of Durin", "Scenario Dwarf"],
+          "libraryTop": ["Scenario Ogre", "Plains"]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "Declare attackers",
+          "targets": ["P2"]
+        },
+        {
+          "player": "P1",
+          "choose": "Keep Scenario Ogre on top"
+        },
+        {
+          "player": "P1",
+          "choose": "Put Plains on the bottom"
+        },
+        {
+          "player": "P1",
+          "choose": "Reveal it"
+        },
+        {
+          "player": "P1",
+          "choose": "/P2/"
+        }
+      ],
+      "expect": [
+        {
+          "life": {
+            "player": "P2",
+            "equals": 34
+          }
+        },
+        {
+          "keywords": {
+            "card": "Scenario Ogre",
+            "player": "P1",
+            "has": ["trample"]
+          }
+        }
+      ]
+    }
+  ]
+}

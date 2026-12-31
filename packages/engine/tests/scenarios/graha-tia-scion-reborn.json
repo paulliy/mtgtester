@@ -1,0 +1,60 @@
+{
+  "schemaVersion": 1,
+  "card": "G'raha Tia, Scion Reborn",
+  "supportCards": [
+    {
+      "name": "Scenario Epic",
+      "typeLine": "Sorcery",
+      "manaCost": "{5}",
+      "oracleText": "You gain 5 life."
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "graha-tia-scion-reborn-life-for-a-hero",
+      "title": "G'raha Tia, Scion Reborn: a Hero as big as the spell",
+      "clauses": [2],
+      "instructions": ["Cast Scenario Epic and pay 5 life."],
+      "expectedOutcome": "P1 creates a Hero with five +1/+1 counters.",
+      "seats": {
+        "P1": {
+          "hand": ["Scenario Epic"],
+          "battlefield": [
+            "G'raha Tia, Scion Reborn",
+            "Mountain",
+            "Mountain",
+            "Mountain",
+            "Mountain",
+            "Mountain"
+          ]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/^Cast Scenario Epic/"
+        },
+        {
+          "player": "P1",
+          "choose": "/^(Yes|Use|Pay|Do)/"
+        }
+      ],
+      "expect": [
+        {
+          "life": {
+            "player": "P1",
+            "equals": 40
+          }
+        },
+        {
+          "counters": {
+            "card": "Hero",
+            "counter": "+1/+1",
+            "equals": 5,
+            "player": "P1"
+          }
+        }
+      ]
+    }
+  ]
+}

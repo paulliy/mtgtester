@@ -1,0 +1,65 @@
+{
+  "schemaVersion": 1,
+  "card": "Lazav, Dimir Mastermind",
+  "supportCards": [
+    {
+      "name": "Scenario Ogre",
+      "typeLine": "Creature — Ogre",
+      "manaCost": "{3}",
+      "power": "4",
+      "toughness": "4"
+    },
+    {
+      "name": "Scenario Doom",
+      "typeLine": "Instant",
+      "manaCost": "{1}",
+      "oracleText": "Destroy target creature."
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "lazav-dimir-mastermind-wears-the-dead",
+      "title": "Lazav, Dimir Mastermind: a copy of a dead creature",
+      "clauses": [2],
+      "instructions": ["Destroy P2's Scenario Ogre and have Lazav become a copy of it."],
+      "expectedOutcome": "Lazav is a 4/4 with hexproof, still named Lazav, Dimir Mastermind.",
+      "seats": {
+        "P1": {
+          "hand": ["Scenario Doom"],
+          "battlefield": ["Lazav, Dimir Mastermind", "Mountain"]
+        },
+        "P2": {
+          "battlefield": ["Scenario Ogre"]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/^Cast Scenario Doom/",
+          "targets": ["Scenario Ogre"]
+        },
+        {
+          "player": "P1",
+          "choose": "/^(Yes|Use|Have|Do)/"
+        }
+      ],
+      "expect": [
+        {
+          "stats": {
+            "card": "Lazav, Dimir Mastermind",
+            "power": 4,
+            "toughness": 4,
+            "player": "P1"
+          }
+        },
+        {
+          "keywords": {
+            "card": "Lazav, Dimir Mastermind",
+            "player": "P1",
+            "has": ["hexproof"]
+          }
+        }
+      ]
+    }
+  ]
+}

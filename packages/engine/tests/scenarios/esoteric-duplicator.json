@@ -1,0 +1,59 @@
+{
+  "schemaVersion": 1,
+  "card": "Esoteric Duplicator",
+  "supportCards": [
+    {
+      "name": "Scenario Bear",
+      "typeLine": "Creature — Bear",
+      "manaCost": "{1}",
+      "power": "2",
+      "toughness": "2"
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "esoteric-duplicator-a-copy-later",
+      "title": "Esoteric Duplicator: the sacrificed Clue comes back",
+      "clauses": [1, 2],
+      "instructions": ["Sacrifice Esoteric Duplicator to draw a card, then pay {2}."],
+      "expectedOutcome": "At the next end step P1 creates a copy of Esoteric Duplicator.",
+      "continue": {
+        "throughCombat": true,
+        "toPostcombatMain": true,
+        "toEndStep": true
+      },
+      "seats": {
+        "P1": {
+          "battlefield": ["Esoteric Duplicator", "Mountain", "Mountain", "Mountain", "Mountain"],
+          "libraryTop": ["Scenario Bear"]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/Sacrifice|Draw a card/"
+        },
+        {
+          "player": "P1",
+          "choose": "/^Pay/"
+        }
+      ],
+      "expect": [
+        {
+          "zone": {
+            "player": "P1",
+            "zone": "battlefield",
+            "has": ["Esoteric Duplicator"]
+          }
+        },
+        {
+          "zone": {
+            "player": "P1",
+            "zone": "hand",
+            "has": ["Scenario Bear"]
+          }
+        }
+      ]
+    }
+  ]
+}

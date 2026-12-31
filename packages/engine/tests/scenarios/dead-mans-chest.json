@@ -1,0 +1,82 @@
+{
+  "schemaVersion": 1,
+  "card": "Dead Man's Chest",
+  "supportCards": [
+    {
+      "name": "Scenario Bear",
+      "typeLine": "Creature — Bear",
+      "manaCost": "{1}",
+      "power": "2",
+      "toughness": "2"
+    },
+    {
+      "name": "Scenario Salve",
+      "typeLine": "Sorcery",
+      "manaCost": "{1}",
+      "oracleText": "You gain 3 life."
+    },
+    {
+      "name": "Scenario Doom",
+      "typeLine": "Instant",
+      "manaCost": "{1}",
+      "oracleText": "Destroy target creature."
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "dead-mans-chest-whats-in-the-chest",
+      "title": "Dead Man's Chest: spells from the dead creature's owner",
+      "clauses": [2],
+      "instructions": [
+        "Destroy the enchanted Scenario Bear, power 2, then cast Scenario Salve from P2's exiled cards."
+      ],
+      "expectedOutcome": "P1 pays any mana for Scenario Salve and gains 3 life.",
+      "seats": {
+        "P1": {
+          "hand": ["Scenario Doom"],
+          "battlefield": [
+            "Mountain",
+            "Mountain",
+            {
+              "card": "Dead Man's Chest",
+              "attachedTo": {
+                "player": "P2",
+                "card": "Scenario Bear"
+              }
+            }
+          ]
+        },
+        "P2": {
+          "battlefield": ["Scenario Bear"],
+          "libraryTop": ["Island", "Scenario Salve"]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/^Cast Scenario Doom/",
+          "targets": ["Scenario Bear"]
+        },
+        {
+          "player": "P1",
+          "choose": "/^Cast Scenario Salve/"
+        }
+      ],
+      "expect": [
+        {
+          "life": {
+            "player": "P1",
+            "equals": 43
+          }
+        },
+        {
+          "zone": {
+            "player": "P2",
+            "zone": "exile",
+            "has": ["Island"]
+          }
+        }
+      ]
+    }
+  ]
+}

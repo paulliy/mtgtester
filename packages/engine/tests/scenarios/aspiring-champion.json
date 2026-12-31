@@ -1,0 +1,72 @@
+{
+  "schemaVersion": 1,
+  "card": "Aspiring Champion",
+  "supportCards": [
+    {
+      "name": "Scenario Demon",
+      "typeLine": "Creature — Demon",
+      "manaCost": "{4}",
+      "power": "5",
+      "toughness": "4"
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "aspiring-champion-ruinous-ascension",
+      "title": "Aspiring Champion: a Demon takes its place",
+      "clauses": [2],
+      "instructions": ["Hit P2. Aspiring Champion is sacrificed and Scenario Demon enters."],
+      "expectedOutcome": "Scenario Demon deals 5 damage to each opponent, on top of 3 combat damage to P2.",
+      "continue": {
+        "throughCombat": true
+      },
+      "seats": {
+        "P1": {
+          "battlefield": ["Aspiring Champion"],
+          "libraryTop": ["Island", "Scenario Demon"]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "Declare attackers",
+          "targets": ["P2"]
+        }
+      ],
+      "expect": [
+        {
+          "zone": {
+            "player": "P1",
+            "zone": "battlefield",
+            "has": ["Scenario Demon"]
+          }
+        },
+        {
+          "zone": {
+            "player": "P1",
+            "zone": "graveyard",
+            "has": ["Aspiring Champion"]
+          }
+        },
+        {
+          "life": {
+            "player": "P2",
+            "equals": 32
+          }
+        },
+        {
+          "life": {
+            "player": "P3",
+            "equals": 35
+          }
+        },
+        {
+          "life": {
+            "player": "P4",
+            "equals": 35
+          }
+        }
+      ]
+    }
+  ]
+}

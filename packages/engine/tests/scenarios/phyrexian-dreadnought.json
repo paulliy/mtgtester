@@ -1,0 +1,79 @@
+{
+  "schemaVersion": 1,
+  "card": "Phyrexian Dreadnought",
+  "supportCards": [
+    {
+      "name": "Scenario Mammoth",
+      "typeLine": "Creature — Elephant",
+      "manaCost": "{2}",
+      "power": "5",
+      "toughness": "5"
+    },
+    {
+      "name": "Scenario Bear",
+      "typeLine": "Creature — Bear",
+      "manaCost": "{1}",
+      "power": "2",
+      "toughness": "2"
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "phyrexian-dreadnought-enough-power",
+      "title": "Phyrexian Dreadnought: creatures worth 12 power",
+      "clauses": [2],
+      "instructions": [
+        "Cast Phyrexian Dreadnought and sacrifice two Scenario Mammoths and a Scenario Bear."
+      ],
+      "expectedOutcome": "The three creatures have total power 12, so Phyrexian Dreadnought stays.",
+      "seats": {
+        "P1": {
+          "hand": ["Phyrexian Dreadnought"],
+          "battlefield": ["Scenario Mammoth", "Scenario Mammoth", "Scenario Bear", "Mountain"]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/^Cast Phyrexian Dreadnought/"
+        },
+        {
+          "player": "P1",
+          "choose": "Sacrifice creatures"
+        },
+        {
+          "player": "P1",
+          "choose": "/Scenario Mammoth/"
+        },
+        {
+          "player": "P1",
+          "choose": "/Scenario Mammoth/"
+        },
+        {
+          "player": "P1",
+          "choose": "/Scenario Bear/"
+        },
+        {
+          "player": "P1",
+          "choose": "Sacrifice no more"
+        }
+      ],
+      "expect": [
+        {
+          "zone": {
+            "player": "P1",
+            "zone": "battlefield",
+            "has": ["Phyrexian Dreadnought"]
+          }
+        },
+        {
+          "zone": {
+            "player": "P1",
+            "zone": "graveyard",
+            "has": ["Scenario Mammoth", "Scenario Mammoth", "Scenario Bear"]
+          }
+        }
+      ]
+    }
+  ]
+}

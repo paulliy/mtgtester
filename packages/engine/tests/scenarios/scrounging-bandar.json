@@ -1,0 +1,65 @@
+{
+  "schemaVersion": 1,
+  "card": "Scrounging Bandar",
+  "supportCards": [
+    {
+      "name": "Scenario Bear",
+      "typeLine": "Creature — Bear",
+      "manaCost": "{1}",
+      "power": "2",
+      "toughness": "2"
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "scrounging-bandar-gives-its-counters",
+      "title": "Scrounging Bandar: counters for a friend",
+      "clauses": [2],
+      "instructions": ["In your upkeep, move one of its two +1/+1 counters onto Scenario Bear."],
+      "expectedOutcome": "Scrounging Bandar is 1/1 and Scenario Bear is 3/3.",
+      "turn": {
+        "player": "P4"
+      },
+      "continue": {
+        "throughPrecombatMains": 1
+      },
+      "seats": {
+        "P1": {
+          "battlefield": [
+            {
+              "card": "Scrounging Bandar",
+              "counters": {
+                "+1/+1": 2
+              }
+            },
+            "Scenario Bear"
+          ]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "Move 1"
+        }
+      ],
+      "expect": [
+        {
+          "stats": {
+            "card": "Scrounging Bandar",
+            "power": 1,
+            "toughness": 1,
+            "player": "P1"
+          }
+        },
+        {
+          "stats": {
+            "card": "Scenario Bear",
+            "power": 3,
+            "toughness": 3,
+            "player": "P1"
+          }
+        }
+      ]
+    }
+  ]
+}
