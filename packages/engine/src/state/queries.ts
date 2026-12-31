@@ -805,6 +805,15 @@ export function resolveDynamicUnits(
   };
 }
 
+/** Every type of mana this permanent's own mana abilities could produce, whatever they cost. */
+export function producibleTypes(ctx: GameContext, perm: EnginePermanent): Set<string> {
+  return new Set(
+    computeCharacteristics(ctx, perm).manaAbilities.flatMap((ability) =>
+      resolveDynamicUnits(ctx, ability, perm).units.flat(),
+    ),
+  );
+}
+
 /**
  * "Add {G} for each creature you control" (Gaea's Cradle, Itlimoc) - expand a state-derived
  * AMOUNT into concrete units.
@@ -1865,6 +1874,15 @@ function manaSources(
           controllerId: entry.controllerId,
           ...(attachedToCardId !== undefined ? { attachedToCardId } : {}),
         })
+      )
+        continue;
+      if (
+        rider.namedLikeExiled === true &&
+        !ctx.state.exile.some(
+          (card) =>
+            riderSource?.exiledWithIds?.includes(card.id) === true &&
+            card.name === (chars.name ?? perm.name),
+        )
       )
         continue;
       // "Tapped for mana" is activating a mana ability with {T} in its cost (CR 106.12).

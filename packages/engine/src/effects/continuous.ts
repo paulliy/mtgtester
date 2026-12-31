@@ -1808,6 +1808,11 @@ function applyCounters(work: WorkMap): void {
       entry.chars.power += Number(change[1]) * count;
       entry.chars.toughness += Number(change[2]) * count;
     }
+    // "Each hone counter on an Equipment grants +1/+0 to equipped creature" (Sting, Bilbo's Sword).
+    const honed = entry.perm.counters['hone'] ?? 0;
+    if (honed > 0 && entry.perm.attachedTo !== null && entry.chars.subtypes.includes('Equipment'))
+      for (const host of work.values())
+        if (host.perm.id === entry.perm.attachedTo) host.chars.power += honed;
   }
 }
 const STAT_COUNTER_RE = /^([+-]\d+)\/([+-]\d+)$/;

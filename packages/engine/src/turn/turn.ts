@@ -24,6 +24,7 @@ import {
   discardCard,
   endCopiesUntilNextTurn,
   expireRegenerationShields,
+  gameReads,
   graveyardWatchers,
   playerById,
   queueBecameUntapped,
@@ -126,6 +127,19 @@ export function takeSkip(ctx: GameContext, playerId: PlayerId, part: SkippedPart
   return true;
 }
 
+/**
+ * How many untapped lands each player controls as the turn begins, before anything untaps or phases
+ * in (Power Surge). Kept only in a game with a card that asks.
+ */
+function countUntappedLands(ctx: GameContext): void {
+  if (!gameReads(ctx, 'untappedLandsAtTurnStart')) return;
+  const counts: Record<string, number> = {};
+  for (const permanent of ctx.state.battlefield)
+    if (!permanent.tapped && computeCharacteristics(ctx, permanent).types.includes('Land'))
+      counts[permanent.controllerId] = (counts[permanent.controllerId] ?? 0) + 1;
+  ctx.state.untappedLandsAtTurnStart = counts;
+}
+
 /** What was counted over the last turn, and what lasted until this one, as the turn begins. */
 function forgetLastTurn(ctx: GameContext, ap: EnginePlayerState): void {
   for (const player of ctx.state.players) {
@@ -182,6 +196,7 @@ function forgetLastTurn(ctx: GameContext, ap: EnginePlayerState): void {
     if (perm.targetedThisTurn !== undefined) delete perm.targetedThisTurn;
     if (perm.timesTappedThisTurn !== undefined) delete perm.timesTappedThisTurn;
     perm.mustBlockThisTurn = false;
+    delete perm.mustBlockAttackersThisTurn;
     // CR 701.15a: a goad requirement lasts until the next turn of the player who caused it.
     // Requirements created during that player's current turn remain active until that turn ends.
     if (perm.goadedBy !== undefined) {
@@ -294,6 +309,7 @@ function forgetLastTurn(ctx: GameContext, ap: EnginePlayerState): void {
 function* untapStep(ctx: GameContext, skipped: boolean, additional: boolean): GameGen<void> {
   const ap = playerById(ctx, ctx.state.currentTurnPlayer);
   setPhase(ctx, 'beginning', 'untap');
+  if (!additional) countUntappedLands(ctx);
   // Phasing in happens during the untap step (CR 502.1), so a skipped step has none.
   if (!skipped) phaseInAtUntap(ctx, ap.id);
   if (!additional) forgetLastTurn(ctx, ap);
@@ -442,6 +458,11 @@ function* untapStep(ctx: GameContext, skipped: boolean, additional: boolean): Ga
   queueBecameUntapped(ctx, untappedTogether);
 }
 
+/** The player a Curse is attached to; the active player for one attached to none. */
+const enchantedPlayerOf = (ctx: GameContext, perm: EnginePermanent): PlayerId =>
+  ctx.state.players.find((player) => player.id === perm.attachedTo)?.id ??
+  ctx.state.currentTurnPlayer;
+
 /**
  * Queue "at the beginning of your/each `<step>`" triggers (CR 503 upkeep, CR 513 end step).
  *
@@ -503,7 +524,12 @@ export function queueStepTriggers(
             sourceOracleId: perm.oracleId,
             sourceName: perm.name,
             ability,
-            scope: { eventPlayerId: apId },
+            scope: {
+              eventPlayerId:
+                'aboutEnchantedPlayer' in spec && spec.aboutEnchantedPlayer === true
+                  ? enchantedPlayerOf(ctx, perm)
+                  : apId,
+            },
           });
           debug(ctx, 'stack', `${when} trigger queued: ${perm.name}`);
         }
@@ -771,6 +797,10 @@ export function* cleanupStep(ctx: GameContext): GameGen<void> {
     if (ctx.state.attackRequirements !== undefined)
       ctx.state.attackRequirements = ctx.state.attackRequirements.filter(
         (entry) => entry.expires.kind !== 'combat' && entry.expires.kind !== 'thisTurn',
+      );
+    if (ctx.state.attackedOnlyBy !== undefined)
+      ctx.state.attackedOnlyBy = ctx.state.attackedOnlyBy.filter(
+        (entry) => entry.expires.kind !== 'thisTurn',
       );
     // "Can't block this turn" (Untimely Malfunction) ends here too.
     if (ctx.state.blockRestrictions !== undefined)

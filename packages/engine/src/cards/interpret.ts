@@ -1486,6 +1486,36 @@ function parseManaProduction(effectText: string, card: OracleCard): ManaAbilityS
         onActivate: [{ op: 'eachOpponentGainsLife', amount: constant(Number(m[2])) }],
       };
   }
+  // Brass Infiniscope: the delayed trigger is set up as the mana is made, without using the stack.
+  {
+    const m = effectText.match(
+      /^(add [^.]+)\. when you next cast a spell with \{x\} in its mana cost this turn, you draw a card and gain half x life, rounded down\.?$/,
+    );
+    const base = m === null ? null : parseManaProduction(m[1] as string, card);
+    if (base !== null)
+      return {
+        ...base,
+        onActivate: [
+          {
+            op: 'nextCastThisTurn',
+            filter: { kind: 'hasXInCost' },
+            ability: {
+              kind: 'triggered',
+              optional: false,
+              targets: [],
+              effects: [
+                { op: 'draw', count: constant(1) },
+                {
+                  op: 'gainLife',
+                  amount: { kind: 'half', of: { kind: 'xValue' }, round: 'down' },
+                },
+              ],
+              description: 'You draw a card and gain half X life, rounded down.',
+            },
+          },
+        ],
+      };
+  }
   // The same with a life gain: still a mana ability (CR 605.1a), so the life is gained as the
   // mana is produced, without using the stack (CR 605.3a).
   {
@@ -2838,6 +2868,23 @@ function parseStaticLineShapes(lower: string, card: OracleCard): StaticEffect[] 
         },
       ];
     }
+  }
+  // "Equipped creature has menace, deathtouch, annihilator 1, and "Whenever …"" (Nazgûl
+  // Battle-Mace): each part read as if it stood alone.
+  {
+    const m = lower.match(/^equipped creature has ([a-z ,]+), annihilator (\d+), and ("[^"]+")$/);
+    const [plain, quoted] =
+      m === null
+        ? [null, null]
+        : [
+            parseStaticLine(
+              `equipped creature gets +0/+0 and has ${(m[1] as string).replace(/, /, ' and ')} and annihilator ${m[2] as string}`,
+              card,
+            ),
+            parseStaticLine(`equipped creature has ${m[3] as string}`, card),
+          ];
+    if (plain !== null && quoted !== null)
+      return [...plain.filter(({ op }) => op.layer !== 7), ...quoted];
   }
   // "Enchanted creature gets +4/+4, has flying and first strike, and is an Angel in addition to
   // its other types" (Angelic Destiny): the creature type is a layer-4 addition (CR 205.1b), the
@@ -5422,6 +5469,20 @@ function parseRuleStaticLine(lower: string, card: OracleCard): RuleStatic[] | nu
       ];
     }
   }
+  // Extraplanar Lens; `linkExileAndReturn` ties it to what its other ability exiled.
+  if (
+    /^whenever a land with the same name as the exiled card is tapped for mana, its controller adds one mana of any type that land produced$/.test(
+      lower,
+    )
+  )
+    return [
+      {
+        kind: 'manaActivationRider',
+        source: ofType('Land'),
+        namedLikeExiled: true,
+        add: { kind: 'oneOfProducedTypes' },
+      },
+    ];
   {
     const m = lower.match(ENCHANTED_LAND_COUNTED_MANA_RE);
     if (m !== null) {
@@ -6245,8 +6306,22 @@ export function interpretCardWithDiagnostics(card: OracleCard): {
   return { definition: result, failures };
 }
 
+/**
+ * "Time Lord" is one creature type (CR 205.3m), but the card importer splits subtypes on spaces.
+ * Reading it as one here is what "if you control a Time Lord" and every kindred effect look for.
+ */
+function joinTimeLord(card: OracleCard): OracleCard {
+  const at = card.subtypes.indexOf('Time');
+  if (at < 0 || card.subtypes[at + 1] !== 'Lord') return card;
+  return {
+    ...card,
+    subtypes: [...card.subtypes.slice(0, at), 'Time Lord', ...card.subtypes.slice(at + 2)],
+  };
+}
+
 /** The interpreted card with every description worded for a player (`nameSelf`). */
-function interpretNamed(card: OracleCard): CardDefinition {
+function interpretNamed(printed: OracleCard): CardDefinition {
+  const card = joinTimeLord(printed);
   return nameSelf(interpretOracleCard(card), card.name.split(' // ')[0] as string);
 }
 
@@ -9489,7 +9564,7 @@ function interpretOracleCard(card: OracleCard): CardDefinition {
         n: stationTier,
       },
     });
-  if (!linkExileAndReturn(triggers))
+  if (!linkExileAndReturn(triggers, ruleStatics))
     reasons.push('unrecognized rules text: "return the exiled card" (no single linked exile)');
   if (
     !linkExiledAbilities(staticEffects, activatedAbilities) ||

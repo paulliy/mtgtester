@@ -38,6 +38,8 @@ import { parseAnswerHead, parseEachAttackerHead } from './answer-forms';
 import { parseTriggerFormHead } from './trigger-forms';
 import { parseTriggerDeedHead } from './trigger-deeds';
 import { parseTriggerGambitHead } from './trigger-gambits';
+import { parseLastHead } from './last-acts';
+import { parseEnchantedPlayerMill, parseRelicHead } from './relic-triggers';
 import { parseTriggerMoveHead } from './trigger-moves';
 import { parseTriggerFeatHead } from './trigger-feats';
 import { parseTriggerRiteHead } from './trigger-rites';
@@ -1146,7 +1148,7 @@ export function parseTriggerHead(
   ...args: Parameters<typeof parseTriggerHeadUntraced>
 ): ReturnType<typeof parseTriggerHeadUntraced> {
   const [line, card] = args;
-  const attackers = parseEachAttackerHead(line);
+  const attackers = parseEachAttackerHead(line) ?? parseEnchantedPlayerMill(line);
   if (attackers !== null)
     return { implicitCondition: undefined, eventCondition: undefined, ...attackers };
   // Whole phrases, some of which an event with an unread condition would match first.
@@ -1162,7 +1164,9 @@ export function parseTriggerHead(
     parseTriggerRiteHead(line, (text) => parseTriggerHead(text, card)) ??
     parseTriggerFeatHead(line) ??
     parseTriggerDeedHead(line) ??
-    parseTriggerGambitHead(line);
+    parseTriggerGambitHead(line) ??
+    parseRelicHead(line) ??
+    parseLastHead(line);
   if (event !== null) return { implicitCondition: undefined, eventCondition: undefined, ...event };
   noteSlotFailure('trigger event', line);
   return null;

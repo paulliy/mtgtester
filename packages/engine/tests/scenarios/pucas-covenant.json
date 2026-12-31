@@ -1,0 +1,91 @@
+{
+  "schemaVersion": 1,
+  "card": "Puca's Covenant",
+  "supportCards": [
+    {
+      "name": "Scenario Bear",
+      "typeLine": "Creature — Bear",
+      "manaCost": "{1}",
+      "oracleText": "",
+      "power": "2",
+      "toughness": "2"
+    },
+    {
+      "name": "Scenario Elder",
+      "typeLine": "Creature — Bear",
+      "manaCost": "{3}",
+      "oracleText": "",
+      "power": "3",
+      "toughness": "3"
+    },
+    {
+      "name": "Scenario Colossus",
+      "typeLine": "Creature — Giant",
+      "manaCost": "{4}",
+      "oracleText": "",
+      "power": "5",
+      "toughness": "5"
+    },
+    {
+      "name": "Scenario Gash",
+      "typeLine": "Sorcery",
+      "manaCost": "{B}",
+      "oracleText": "Destroy target creature."
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "pucas-covenant-trades-counters",
+      "title": "Puca’s Covenant: three for three",
+      "clauses": [1],
+      "instructions": [
+        "Scenario Bear has three +1/+1 counters. Cast Scenario Gash on it.",
+        "Return Scenario Elder."
+      ],
+      "expectedOutcome": "Scenario Elder is in your hand. Scenario Colossus costs too much and stays in the graveyard.",
+      "seats": {
+        "P1": {
+          "hand": ["Scenario Gash"],
+          "graveyard": ["Scenario Elder", "Scenario Colossus"],
+          "battlefield": [
+            "Puca's Covenant",
+            {
+              "card": "Scenario Bear",
+              "counters": {
+                "+1/+1": 3
+              }
+            },
+            "Swamp"
+          ]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/^Cast Scenario Gash/",
+          "targets": ["Scenario Bear"]
+        },
+        {
+          "player": "P1",
+          "choose": "/^(Yes|Return)/"
+        }
+      ],
+      "expect": [
+        {
+          "zone": {
+            "player": "P1",
+            "zone": "hand",
+            "has": ["Scenario Elder"]
+          }
+        },
+        {
+          "zone": {
+            "player": "P1",
+            "zone": "graveyard",
+            "has": ["Scenario Bear", "Scenario Colossus"]
+          }
+        }
+      ]
+    }
+  ]
+}

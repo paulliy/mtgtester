@@ -1,0 +1,64 @@
+{
+  "schemaVersion": 1,
+  "card": "Sentinel Tower",
+  "supportCards": [
+    {
+      "name": "Scenario Sprout",
+      "typeLine": "Sorcery",
+      "manaCost": "{G}",
+      "oracleText": "You gain 3 life."
+    },
+    {
+      "name": "Scenario Vine",
+      "typeLine": "Sorcery",
+      "manaCost": "{G}{G}",
+      "oracleText": "You gain 3 life."
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "sentinel-tower-heats-up",
+      "title": "Sentinel Tower: each shot is stronger",
+      "clauses": [1],
+      "instructions": [
+        "Cast Scenario Sprout. Aim Sentinel Tower at P2.",
+        "Cast Scenario Vine. Aim at P2 again."
+      ],
+      "expectedOutcome": "Sentinel Tower dealt 1 and then 2 damage. P2 is at 37.",
+      "seats": {
+        "P1": {
+          "hand": ["Scenario Sprout", "Scenario Vine"],
+          "battlefield": ["Sentinel Tower", "Forest", "Forest", "Forest"]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/^Cast Scenario Sprout/"
+        },
+        {
+          "player": "P1",
+          "choose": "/^Targets for/",
+          "targets": ["P2"]
+        },
+        {
+          "player": "P1",
+          "choose": "/^Cast Scenario Vine/"
+        },
+        {
+          "player": "P1",
+          "choose": "/^Targets for/",
+          "targets": ["P2"]
+        }
+      ],
+      "expect": [
+        {
+          "life": {
+            "player": "P2",
+            "equals": 37
+          }
+        }
+      ]
+    }
+  ]
+}

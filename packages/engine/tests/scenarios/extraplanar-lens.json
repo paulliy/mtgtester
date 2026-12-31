@@ -1,0 +1,80 @@
+{
+  "schemaVersion": 1,
+  "card": "Extraplanar Lens",
+  "supportCards": [
+    {
+      "name": "Scenario Brute",
+      "typeLine": "Creature — Ogre",
+      "manaCost": "{3}",
+      "oracleText": "",
+      "power": "4",
+      "toughness": "4"
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "extraplanar-lens-doubles-mountains",
+      "title": "Extraplanar Lens: every Mountain counts twice",
+      "clauses": [1, 2],
+      "instructions": [
+        "Cast Extraplanar Lens and exile your Mountain.",
+        "Play another Mountain, then cast Scenario Brute."
+      ],
+      "expectedOutcome": "One Mountain and one Island make {R}{R}{U}, so Scenario Brute is on your battlefield.",
+      "seats": {
+        "P1": {
+          "hand": ["Extraplanar Lens", "Mountain", "Scenario Brute"],
+          "battlefield": [
+            {
+              "card": "Mountain",
+              "tapped": true
+            },
+            "Island",
+            "Island",
+            "Island",
+            "Island"
+          ]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/^Cast Extraplanar Lens/"
+        },
+        {
+          "player": "P1",
+          "choose": "/^Targets for/",
+          "targets": ["Mountain"]
+        },
+        {
+          "player": "P1",
+          "choose": "/^(Yes)/"
+        },
+        {
+          "player": "P1",
+          "choose": "/^Play Mountain/"
+        },
+        {
+          "player": "P1",
+          "choose": "/^Cast Scenario Brute/"
+        }
+      ],
+      "expect": [
+        {
+          "zone": {
+            "player": "P1",
+            "zone": "battlefield",
+            "has": ["Scenario Brute"]
+          }
+        },
+        {
+          "zone": {
+            "player": "P1",
+            "zone": "exile",
+            "has": ["Mountain"]
+          }
+        }
+      ]
+    }
+  ]
+}

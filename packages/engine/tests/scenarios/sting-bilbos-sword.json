@@ -1,0 +1,81 @@
+{
+  "schemaVersion": 1,
+  "card": "Sting, Bilbo's Sword",
+  "supportCards": [
+    {
+      "name": "Scenario Bear",
+      "typeLine": "Creature — Bear",
+      "manaCost": "{1}",
+      "oracleText": "",
+      "power": "2",
+      "toughness": "2"
+    },
+    {
+      "name": "Scenario Cub",
+      "typeLine": "Creature — Bear",
+      "manaCost": "{1}",
+      "oracleText": "",
+      "power": "2",
+      "toughness": "2"
+    },
+    {
+      "name": "Scenario Wall",
+      "typeLine": "Creature — Wall",
+      "manaCost": "{1}",
+      "oracleText": "",
+      "power": "1",
+      "toughness": "6"
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "sting-bilbos-sword-counts-them",
+      "title": "Sting, Bilbo’s Sword: it glows blue",
+      "clauses": [2],
+      "instructions": [
+        "Cast Sting. Aim at P2, who has two creatures, and attach it to Scenario Bear."
+      ],
+      "expectedOutcome": "Sting has two hone counters, and Scenario Bear is a 4/2.",
+      "seats": {
+        "P1": {
+          "hand": ["Sting, Bilbo's Sword"],
+          "battlefield": ["Scenario Bear", "Plains", "Plains"]
+        },
+        "P2": {
+          "battlefield": ["Scenario Cub", "Scenario Wall"]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/^Cast Sting/"
+        },
+        {
+          "player": "P1",
+          "choose": "/^Targets for/",
+          "targets": ["P2"]
+        },
+        {
+          "player": "P1",
+          "choose": "/^Target Scenario Bear/"
+        }
+      ],
+      "expect": [
+        {
+          "counters": {
+            "card": "Sting, Bilbo's Sword",
+            "counter": "hone",
+            "equals": 2
+          }
+        },
+        {
+          "stats": {
+            "card": "Scenario Bear",
+            "power": 4,
+            "toughness": 2
+          }
+        }
+      ]
+    }
+  ]
+}

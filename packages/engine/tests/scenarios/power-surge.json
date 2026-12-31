@@ -1,0 +1,44 @@
+{
+  "schemaVersion": 1,
+  "card": "Power Surge",
+  "scenarios": [
+    {
+      "id": "power-surge-counts-idle-lands",
+      "title": "Power Surge: unused power",
+      "clauses": [1],
+      "instructions": [
+        "You ended your last turn with two untapped lands and one tapped land. Your next turn begins."
+      ],
+      "expectedOutcome": "Power Surge deals 2 damage to you, and you are at 38.",
+      "turn": {
+        "player": "P4",
+        "number": 4
+      },
+      "continue": {
+        "throughPrecombatMains": 1
+      },
+      "seats": {
+        "P1": {
+          "battlefield": [
+            "Power Surge",
+            "Mountain",
+            "Mountain",
+            {
+              "card": "Island",
+              "tapped": true
+            }
+          ]
+        }
+      },
+      "script": [],
+      "expect": [
+        {
+          "life": {
+            "player": "P1",
+            "equals": 38
+          }
+        }
+      ]
+    }
+  ]
+}

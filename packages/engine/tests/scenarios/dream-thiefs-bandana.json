@@ -1,0 +1,81 @@
+{
+  "schemaVersion": 1,
+  "card": "Dream-Thief's Bandana",
+  "supportCards": [
+    {
+      "name": "Scenario Bear",
+      "typeLine": "Creature — Bear",
+      "manaCost": "{1}",
+      "oracleText": "",
+      "power": "2",
+      "toughness": "2"
+    },
+    {
+      "name": "Scenario Flare",
+      "typeLine": "Sorcery",
+      "manaCost": "{R}",
+      "oracleText": "Scenario Flare deals 1 damage to any target."
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "dream-thiefs-bandana-steals-a-spell",
+      "title": "Dream-Thief’s Bandana: mine now",
+      "clauses": [1],
+      "instructions": [
+        "Attack P2 with Scenario Bear.",
+        "Cast P2’s Scenario Flare with your Island, aimed at P2."
+      ],
+      "expectedOutcome": "P2 took 2 and then 1 damage and is at 37.",
+      "continue": {
+        "throughCombat": true,
+        "toPostcombatMain": true
+      },
+      "seats": {
+        "P1": {
+          "battlefield": [
+            {
+              "card": "Dream-Thief's Bandana",
+              "attachedTo": {
+                "player": "P1",
+                "card": "Scenario Bear"
+              }
+            },
+            "Scenario Bear",
+            "Island"
+          ]
+        },
+        "P2": {
+          "libraryTop": ["Scenario Flare"]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "Declare attackers",
+          "targets": ["P2"]
+        },
+        {
+          "player": "P1",
+          "choose": "/^Cast Scenario Flare/",
+          "targets": ["P2"]
+        }
+      ],
+      "expect": [
+        {
+          "life": {
+            "player": "P2",
+            "equals": 37
+          }
+        },
+        {
+          "zone": {
+            "player": "P2",
+            "zone": "graveyard",
+            "has": ["Scenario Flare"]
+          }
+        }
+      ]
+    }
+  ]
+}

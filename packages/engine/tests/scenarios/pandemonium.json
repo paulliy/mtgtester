@@ -1,0 +1,60 @@
+{
+  "schemaVersion": 1,
+  "card": "Pandemonium",
+  "supportCards": [
+    {
+      "name": "Scenario Brute",
+      "typeLine": "Creature — Ogre",
+      "manaCost": "{3}",
+      "oracleText": "",
+      "power": "4",
+      "toughness": "4"
+    },
+    {
+      "name": "Scenario Bear",
+      "typeLine": "Creature — Bear",
+      "manaCost": "{1}",
+      "oracleText": "",
+      "power": "2",
+      "toughness": "2"
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "pandemonium-greets-a-creature",
+      "title": "Pandemonium: a loud entrance",
+      "clauses": [1],
+      "instructions": ["Cast Scenario Brute.", "Aim at P2, and have it deal the damage."],
+      "expectedOutcome": "P2 is at 36.",
+      "seats": {
+        "P1": {
+          "hand": ["Scenario Brute"],
+          "battlefield": ["Pandemonium", "Plains", "Plains", "Plains"]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/^Cast Scenario Brute/"
+        },
+        {
+          "player": "P1",
+          "choose": "/^Targets for/",
+          "targets": ["P2"]
+        },
+        {
+          "player": "P1",
+          "choose": "/^(Have)/"
+        }
+      ],
+      "expect": [
+        {
+          "life": {
+            "player": "P2",
+            "equals": 36
+          }
+        }
+      ]
+    }
+  ]
+}

@@ -17,6 +17,7 @@
  * a decision. First/double strike create the extra combat damage step when present (CR 510.5).
  */
 
+import { isHeldBack } from '../effects/relic-acts';
 import {
   isRingBearer,
   queueRingAttackTriggers,
@@ -628,6 +629,7 @@ function attackRestrictionAllows(
     )
   )
     return false;
+  if (isHeldBack(ctx, creature)) return false;
   // "Can't attack you or planeswalkers you control" from a resolved spell (Illusionist's Gambit).
   // "Only creatures in the chosen pile can attack" (Fight or Flight) bars everything outside it.
   if (
@@ -838,6 +840,7 @@ export function canBlock(
   const keepsAbilities = (permanent: EnginePermanent): boolean =>
     computeCharacteristics(ctx, permanent).loseAbilities !== true;
   if (blocker.tapped && !tappedMayBlock(ctx, blocker)) return false;
+  if (isHeldBack(ctx, blocker)) return false;
   if (blocker.cantBlock === true && keepsAbilities(blocker)) return false;
   if (computeCharacteristics(ctx, blocker).keywords.includes('decayed')) return false;
   if (attacker.cantBeBlocked === true && keepsAbilities(attacker)) return false;
@@ -2025,7 +2028,13 @@ function blockCandidatesFor(
       }),
     );
     const mustBlock = (blocker: EnginePermanent): boolean => blocker.mustBlockThisTurn === true;
-    if (lures.size === 0)
+    /** Attackers this creature must block this turn if able (Grappling Hook), one requirement each. */
+    const owed = (blocker: EnginePermanent, attackerId: ObjectId): number =>
+      (blocker.mustBlockAttackersThisTurn ?? []).filter((id) => id === attackerId).length;
+    if (
+      lures.size === 0 &&
+      !able.some(({ blocker, blockable }) => blockable.some(({ id }) => owed(blocker, id) > 0))
+    )
       return {
         candidates: able.map((entry) => ({ ...entry, mustBlock: mustBlock(entry.blocker) })),
       };
@@ -2038,7 +2047,7 @@ function blockCandidatesFor(
       weights: new Map(
         blockable.map((attacker) => [
           attacker.id,
-          (lures.get(attacker.id) ?? 0) + (mustBlock(blocker) ? 1 : 0),
+          (lures.get(attacker.id) ?? 0) + owed(blocker, attacker.id) + (mustBlock(blocker) ? 1 : 0),
         ]),
       ),
     }));

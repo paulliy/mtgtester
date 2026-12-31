@@ -32,14 +32,14 @@ describe('the calibration set', () => {
     expect(committed).toEqual(JSON.parse(JSON.stringify(buildCalibrationSet())));
   }, 60_000);
 
-  it('holds the patch the trial 01 audit found wrong that is still a target, and correct ones', () => {
-    const wrong = committed.filter((item) => item.expected === 'different');
-    // Its other wrong patch was for Charmbreaker Devils, which the interpreter now reads.
-    expect(wrong.map((item) => item.id)).toContain('thran-turbine');
+  it('holds enough wrong patches and correct ones', () => {
     // A case leaves the set once the interpreter reads its card, so the set shrinks as coverage
-    // grows. A trial takes six wrong cases and four right ones: keep twice the wrong ones.
-    expect(wrong.length).toBeGreaterThanOrEqual(12);
-    expect(committed.filter((item) => item.expected === 'same').length).toBeGreaterThanOrEqual(12);
+    // grows: every patch accepted in review whose card is still unread is already in it, and both
+    // patches that the trial 01 audit found wrong have left. A trial takes six wrong and four right.
+    const count = (expected: CalibrationCase['expected']) =>
+      committed.filter((item) => item.expected === expected).length;
+    expect(count('different')).toBeGreaterThanOrEqual(8);
+    expect(count('same')).toBeGreaterThanOrEqual(8);
     expect(new Set(committed.map((item) => item.id)).size).toBe(committed.length);
   });
 

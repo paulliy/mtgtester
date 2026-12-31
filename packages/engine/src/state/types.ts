@@ -422,6 +422,8 @@ export interface EnginePermanent extends PermanentState, EngineObject, CastRecor
   mustAttackThisTurn?: boolean;
   /** A temporary requirement for this creature to block if able. */
   mustBlockThisTurn?: boolean;
+  /** Attackers it must block this turn if able, by object id (Grappling Hook). */
+  mustBlockAttackersThisTurn?: ObjectId[];
   /** The turn it "can block any number of creatures" (Valor Made Real). */
   blocksAnyNumberTurn?: number;
   /**
@@ -666,6 +668,14 @@ export interface EngineCardObject extends EngineObject, CastRecord {
   playableThroughNextTurn?: { playerId: PlayerId; grantedTurn: number; onlyThen?: true };
   /** With `playableUntilEotBy`: it is cast without paying its mana cost (Mind's Desire). */
   playableFree?: true;
+  /** "When you cast a spell this way" (The Ruinous Powers), for the player who may play it. */
+  whenCastThisWay?: {
+    ability: Ability;
+    controllerId: PlayerId;
+    sourceCardId: CardId;
+    sourceOracleId: OracleId;
+    sourceName: string;
+  };
   /** "Until your next end step" (Haste Magic): the grant ends as that player's end step begins. */
   playableUntilEndStepOf?: PlayerId;
   /** A temporary cast permission never permits playing a land face. */
@@ -1196,6 +1206,8 @@ export interface DelayedTrigger {
   stepPlayerId?: PlayerId;
   /** A `castsSpell` delayed trigger: only its controller's spells matching this filter. */
   castFilter?: Selector;
+  /** A `castsSpell` delayed trigger that a loyalty ability its controller activates fires too. */
+  orLoyaltyAbility?: Ability;
   /** Removed as soon as it fires ("when you NEXT cast"), whatever its expiry. */
   once?: true;
   /** Fires only during the extra turn with this id (`GameState.currentExtraTurnId`). */
@@ -1399,6 +1411,8 @@ export interface EngineState extends GameState {
     source: string;
     sourceObjectId: ObjectId;
     won: boolean;
+    /** "Would deal combat damage" (Impulsive Maneuvers). */
+    combatOnly?: true;
     usedBy?: string;
   }[];
   /** Life owed to players whose shield prevented damage, gained right after that event. */
@@ -1454,6 +1468,15 @@ export interface EngineState extends GameState {
    */
   nextSpellPaymentAids?: Record<PlayerId, ('convoke' | 'improvise')[]>;
   playerHexproofTurn?: Record<PlayerId, number>;
+  /**
+   * The turn in which creatures each player controls can't be the targets of their opponents'
+   * spells and abilities (Veilstone Amulet).
+   */
+  creaturesUntargetableTurn?: Record<PlayerId, number>;
+  /** "Can't attack or block for as long as you control ~" (Possession Engine). */
+  heldBack?: { objectId: ObjectId; sourceObjectId: ObjectId; playerId: PlayerId }[];
+  /** How many untapped lands each player controlled as this turn began (Power Surge). */
+  untappedLandsAtTurnStart?: Record<PlayerId, number>;
   /** "The next time you would lose the game this turn, instead …" (Stunning Reversal), oldest first. */
   gameLossReplacements?: { playerId: PlayerId; source: string; draw: number; life: number }[];
   /** "Hexproof from blue and from black until end of turn" (Veil of Summer), for these objects. */
@@ -1618,6 +1641,8 @@ export interface GameContext {
    * as one `dealsDamage` event per source when it closes (CR 603.2c).
    */
   damageDealtBatch?: Map<ObjectId, { permanent: EnginePermanent; amount: number }>;
+  /** The instruction that opened `damageDealtBatch`: it names the one time its damage is dealt. */
+  damageBatchInstruction?: number;
   /** Open while a combat damage step deals its damage, all of it at once (CR 510.2). */
   combatDamageEvent?: object;
   /**
@@ -1785,6 +1810,10 @@ export interface TurnHistory {
   enchantmentToGraveyard?: Record<PlayerId, true>;
   /** Players whose graveyard a creature card was put into from anywhere (Cloakwood Hermit). */
   creatureCardToGraveyard?: Record<PlayerId, true>;
+  /** How many cards were put into each player's graveyard from anywhere (Fraying Sanity). */
+  cardsToGraveyard?: Record<PlayerId, number>;
+  /** The creatures tapped to crew each Vehicle, by object ids (CR 702.122c). */
+  crewedBy?: Record<ObjectId, ObjectId[]>;
   /** The instruction that first put a land card into this player's graveyard this turn. */
   landCardToGraveyardAt?: Record<PlayerId, number>;
   /**

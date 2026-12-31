@@ -1,0 +1,63 @@
+{
+  "schemaVersion": 1,
+  "card": "Mirror of Life Trapping",
+  "supportCards": [
+    {
+      "name": "Scenario Bear",
+      "typeLine": "Creature — Bear",
+      "manaCost": "{1}",
+      "oracleText": "",
+      "power": "2",
+      "toughness": "2"
+    },
+    {
+      "name": "Scenario Cub",
+      "typeLine": "Creature — Bear",
+      "manaCost": "{1}",
+      "oracleText": "",
+      "power": "2",
+      "toughness": "2"
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "mirror-of-life-trapping-swaps",
+      "title": "Mirror of Life Trapping: one in, one out",
+      "clauses": [1],
+      "instructions": ["Cast Scenario Bear. It is exiled.", "Cast Scenario Cub."],
+      "expectedOutcome": "Scenario Cub is in exile, and Scenario Bear is on your battlefield.",
+      "seats": {
+        "P1": {
+          "hand": ["Scenario Bear", "Scenario Cub"],
+          "battlefield": ["Mirror of Life Trapping", "Mountain", "Mountain"]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/^Cast Scenario Bear/"
+        },
+        {
+          "player": "P1",
+          "choose": "/^Cast Scenario Cub/"
+        }
+      ],
+      "expect": [
+        {
+          "zone": {
+            "player": "P1",
+            "zone": "battlefield",
+            "has": ["Scenario Bear"]
+          }
+        },
+        {
+          "zone": {
+            "player": "P1",
+            "zone": "exile",
+            "has": ["Scenario Cub"]
+          }
+        }
+      ]
+    }
+  ]
+}

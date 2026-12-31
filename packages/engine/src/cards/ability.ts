@@ -459,6 +459,8 @@ export type ManaRider =
   | { op: 'damageController'; amount: number }
   | Extract<Effect, { op: 'gainLife' }>
   | Extract<Effect, { op: 'eachOpponentGainsLife' }>
+  /** Brass Infiniscope. */
+  | Extract<Effect, { op: 'nextCastThisTurn' }>
   | (Omit<Extract<Effect, { op: 'putCounters' }>, 'target'> & { target: 'source' });
 
 /** A mana ability: "{T}: Add …". Never uses the stack (CR 605). */
@@ -878,7 +880,7 @@ export interface TargetSpec {
    * creature with the same controller" (Bioshift), "target Equipment attached to that creature"
    * (Fiery Annihilation).
    */
-  relatedTo?: { slot: number; how: 'sameController' | 'attached' };
+  relatedTo?: { slot: number; how: 'sameController' | 'attached' | 'manaValueAtMost' };
   /** "Target spell you control that wasn't cast" (Errant, Street Artist): a copy (CR 707.10). */
   spellWasntCast?: true;
   /**
@@ -888,6 +890,22 @@ export interface TargetSpec {
   opponentChooses?: true;
   /** "Target player other than its controller" (Lucy MacLean): not the event player. */
   notEventPlayer?: true;
+  /** "Its controller chooses target permanent …" (Confusion in the Ranks): the event player does. */
+  chosenByEventPlayer?: true;
+  /** "Target player who controls more lands than they do" (Oath of Lieges): than the event player. */
+  controlsMoreThanEventPlayer?: Selector;
+  /** "Another player controls that shares a card type with it": bound as the trigger goes on. */
+  sharesCardTypeWithTriggerObject?: true;
+  /** "Target creature that crewed it this turn" (Subterranean Schooner): bound the same way. */
+  crewedSource?: true;
+  /** "Target creature that's attacking that player" (Echoing Assault): one of this attack. */
+  inAttackGroup?: true;
+  /** "Another target … card" beside the creature that died (Puca's Covenant): bound the same way. */
+  notTriggerObject?: true;
+  /** Never these objects: what `notTriggerObject` becomes. Engine-built only. */
+  exceptIds?: ObjectId[];
+  /** Only these permanents: what `crewedSource` and `inAttackGroup` become. Engine-built only. */
+  permanentIds?: ObjectId[];
   /** "That opponent chooses target creature" (Mogg Assassin): the controller of this slot's target. */
   chosenByControllerOf?: number;
 }
@@ -1116,6 +1134,8 @@ export interface TokenCopyFields {
   addKeywords?: KeywordAbility[];
   /** "Create a tapped and attacking token that's a copy of …": never declared (CR 508.4). */
   attacking?: true;
+  /** "… and attacking that player" (Echoing Assault): the player the trigger was about. */
+  attackedPlayer?: true;
   sacrificeAt?: 'endStep';
   /** "Except it enters with an additional +1/+1 counter on it" (Littjara Mirrorlake). */
   withCounters?: Record<string, number>;
@@ -2312,20 +2332,36 @@ export type Effect =
    * "When you next cast a [filter] spell this turn, [ability]" (Galvanic Iteration): a delayed
    * cast trigger that fires once, for its controller's next matching cast, and lapses at cleanup.
    */
-  | { op: 'nextCastThisTurn'; filter: Selector; ability: Ability }
+  | {
+      op: 'nextCastThisTurn';
+      filter: Selector;
+      ability: Ability;
+      /** "… or activate a loyalty ability" (Repeated Reverberation): whichever comes first. */
+      orLoyaltyAbility?: true;
+    }
   /**
    * "Copy that ability" in an activation trigger (Verrak, Rowan Kenrith's emblem), with "you may
    * choose new targets for the copy" (CR 707.10c). Bound to the activated ability when the
    * trigger is put on the stack: it becomes a `copyStackAbility` of that ability's last known
    * information. `mayPayLifeAgain`: "you may pay that much life again. If you do, copy it."
    */
-  | { op: 'copyActivatedAbility'; mayPayLifeAgain?: true }
+  | {
+      op: 'copyActivatedAbility';
+      mayPayLifeAgain?: true;
+      /** "Copy that ability twice" (Repeated Reverberation); once by default. */
+      copies?: number;
+    }
   /**
    * A bound `copyActivatedAbility`: copy `stackAbility`, even if it has left the stack (CR
    * 707.10), with new targets chosen by the copy's controller. `lifeCost` is paid first, and
    * nothing is copied unless the controller chooses to and can pay it.
    */
-  | { op: 'copyStackAbility'; stackAbility: StackAbilitySnapshot; lifeCost?: number }
+  | {
+      op: 'copyStackAbility';
+      stackAbility: StackAbilitySnapshot;
+      lifeCost?: number;
+      copies?: number;
+    }
   /**
    * "Copy target triggered ability you control twice. You may choose new targets for the
    * copies." (Mister Fantastic, CR 707.10).
@@ -2440,6 +2476,32 @@ export type Effect =
    * the damage is doubled on a win and prevented on a loss (Desperate Gambit).
    */
   | { op: 'gambleNextDamage' }
+  /** "The next time that creature would deal combat damage this turn", the same (Impulsive Maneuvers). */
+  | { op: 'gambleTriggerObject'; won: boolean }
+  /** "When you next attack this turn, …" (All-Out Assault): fires once and lapses at cleanup. */
+  | { op: 'nextAttackThisTurn'; ability: Ability }
+  /**
+   * "Choose an opponent at random. Exile the top card of that player's library. Until end of turn,
+   * you may play that card … When you cast a spell this way, …" (The Ruinous Powers). `whenCast`'s
+   * event player is the card's owner.
+   */
+  | { op: 'exileRandomOpponentsTop'; whenCast: Ability }
+  /**
+   * "Tap all lands that player controls that could produce any type of mana that land could
+   * produce" (Mana Web): the trigger object is that land.
+   */
+  | { op: 'tapLandsSharingMana' }
+  /**
+   * "Until end of turn, permanents your opponents control gain "When this permanent deals damage to
+   * the player who cast ~, …"" (Hellish Rebuke): `ability`'s head watches only this player.
+   */
+  | { op: 'opposingPermanentsGainAgainstYou'; ability: Ability }
+  /**
+   * "Creatures you control gain flying until end of turn if a creature you control has flying. The
+   * same is true for …" (Concerted Effort): every keyword of the list, each kind of landwalk and
+   * protection they have included, read as this resolves.
+   */
+  | { op: 'creaturesShareKeywords'; keywords: KeywordAbility[]; landwalk: true; protection: true }
   /** "Each player returns up to two cards from their graveyard to their hand", in turn order. */
   | { op: 'eachPlayerReturnsFromGraveyard'; most: number }
   /**
@@ -2488,6 +2550,44 @@ export type Effect =
    * games here aren't, so nothing is rolled and nothing triggers (CR 706.7).
    */
   | { op: 'rollPlanarDie' }
+  /**
+   * "That creature's controller may have it deal damage …" (Pandemonium), "that player may exile a
+   * card from their graveyard. If the player doesn't, …" (Web of Inertia): the event player, or
+   * `player`, chooses, and `then` or `otherwise` follows.
+   */
+  | {
+      op: 'eventPlayerMay';
+      player?: EffectRef;
+      description: string;
+      /** `then` exiles a card from their graveyard, so an empty one is a "no". */
+      needsGraveyardCard?: true;
+      /** Saying yes pays this much life (Nazgûl Battle-Mace, CR 119.4). */
+      paysLife?: number;
+      then: Effect[];
+      otherwise?: Effect[];
+    }
+  /** "Exchange control of those permanents" (Confusion in the Ranks), if they still share a type. */
+  | { op: 'exchangeSharingCardType'; target: EffectRef }
+  /** "Exile each creature that crewed it this turn" (Golden Argosy). */
+  | { op: 'exileCrewOfSource' }
+  /** "Creatures they control can't attack you this turn" (Web of Inertia). */
+  | { op: 'cantBeAttackedThisTurn' }
+  /** "Target creature blocks it this turn if able" (Grappling Hook): the trigger's creature. */
+  | { op: 'mustBlockTriggerObject'; target: EffectRef }
+  /**
+   * "Creatures you control can't be the targets of spells or abilities your opponents control this
+   * turn" (Veilstone Amulet): a rule for the turn, so it covers creatures that come later too.
+   */
+  | { op: 'creaturesCantBeTargetedThisTurn' }
+  /** "That creature can't attack or block for as long as you control ~" (Possession Engine). */
+  | { op: 'holdBackWhileYouControlSource'; target: EffectRef }
+  /** "Any number of target players each draw …" (Curse of Surveillance). */
+  | { op: 'chosenPlayersDraw'; targetSlot: number; count: Value }
+  /** "Exiles that many cards from the top of their library. They may play those cards until the end
+   * of their next turn" (Expedited Inheritance). */
+  | { op: 'playerExilesTopToPlay'; player: EffectRef; count: Value }
+  /** "Sacrifice that permanent" (Grafted Wargear), if its controller is this ability's. */
+  | { op: 'sacrificeIfYours' }
   /** "Until your next turn, you can't be attacked except by [creatures]" (Island Sanctuary). */
   | { op: 'attackedOnlyByUntilYourTurn'; attackers: Selector }
   /** "Each commander creature you control deals damage equal to its power to that creature." */
@@ -4226,6 +4326,8 @@ export type Effect =
   | { op: 'counterStackObject'; stackObjectId: string }
   /** Equip (CR 702.6): attach the ability's source to the target permanent. */
   | { op: 'attachSelfTo'; target: EffectRef }
+  /** "Attach ~ to up to one target creature you control" (Sting, Bilbo's Sword). */
+  | { op: 'attachSelfToChosen'; targetSlot: number }
   /** "Unattach this permanent" (reconfigure, CR 702.151a). */
   | { op: 'unattachSource' }
   /**
@@ -4683,6 +4785,8 @@ export type Effect =
       orGraveyard?: true;
       /** "… attached to ~" (Danitha, New Benalia's Light). */
       attachedToSource?: true;
+      /** "… attached to it" (Holy Avenger): the trigger's creature. */
+      attachedToTriggerObject?: true;
       /** What the rest of the ability says about each card it put there (Sneak Attack). */
       stay?: TemporaryStay;
     }
@@ -5500,6 +5604,8 @@ export type Effect =
    */
   | {
       op: 'returnExiledWithSource';
+      /** "All other … cards exiled with ~" (Mirror of Life Trapping): not the one just exiled. */
+      exceptTriggerObject?: true;
       /** "Return each creature card exiled with this land" (Endless Sands). */
       filter?: Selector;
       /** "… onto the battlefield under your control" (Ghost Vacuum); otherwise its owner's. */
@@ -5546,7 +5652,13 @@ export type Effect =
   | { op: 'millAndReturnSpells' }
   | { op: 'hideawayExileTop4' }
   | { op: 'hideaway'; count: number }
-  | { op: 'playExiledCardFree' }
+  | {
+      op: 'playExiledCardFree';
+      /** "You may cast the exiled card" (Smuggler's Buggy): a land can't be played. */
+      castOnly?: true;
+      /** "If you do, …". */
+      then?: Effect[];
+    }
   /**
    * "Then it fights UP TO ONE target creature you don't control" (Primal Might) — the second
    * fighter is a variable-count slot (0 or 1, `TargetSpec.count`), not an ordinary target: an
@@ -6238,6 +6350,14 @@ export type ObjectTriggerWhen =
   | 'becomesBlocked'
   /** "Becomes blocked by a creature": once for each creature that blocks it (CR 509.3d). */
   | 'blockedByCreature'
+  /** "A spell or ability destroys" it (Karmic Justice); the event player controls that source. */
+  | 'destroyed'
+  /** "Becomes unattached from a permanent" (Grafted Wargear); the event object is that permanent. */
+  | 'becomesUnattached'
+  /** "Deals damage to a creature", combat or not (Sword of Kaldra): once for each hit. */
+  | 'dealsDamageToCreature'
+  /** "The final chapter ability of a Saga triggers" (Historian's Boon). */
+  | 'finalChapterTriggers'
   /** "Connives" (CR 701.50f): once the whole process is complete; conniving 0 is no event. */
   | 'connives'
   /** "Whenever a creature you control explores" (CR 701.44). */
@@ -6461,6 +6581,10 @@ export type TriggerHead =
        * "that creature" is the blocker (Barrow-Blade).
        */
       objectIsOpposing?: true;
+      /** `destroyed`: "a spell or ability an opponent controls" did it. */
+      byOpponent?: true;
+      /** `dealsDamageToCreature`: "to a blocking creature" (Kusari-Gama). */
+      damagedIsBlocking?: true;
       /** "Whenever ~ attacks a player" (Guild Artisan): not a planeswalker or battle. */
       attacksPlayer?: true;
       /**
@@ -6473,6 +6597,8 @@ export type TriggerHead =
        * `dealsCombatDamageToPlayer` and `dealsDamageToPlayer`, only damage to the controller.
        */
       toYou?: true;
+      /** The same for one player, named as the ability was granted (Hellish Rebuke). */
+      toPlayerId?: PlayerId;
       /** `countersPut`: once for each counter (Flourishing Defenses), not once a permanent. */
       perCounter?: true;
       /** `countersPut`: only a placement that includes this counter kind. */
@@ -6529,6 +6655,8 @@ export type TriggerHead =
       castFrom?: 'graveyard' | 'notHand' | 'hand' | 'exile' | 'yourGraveyard' | 'yourLibrary';
       /** Magecraft's "cast or copy": also fires once for each copy put on the stack (CR 707.10). */
       orCopies?: true;
+      /** "A spell other than the first spell they cast each turn" (Curse of Shaken Faith): 2. */
+      fromOrdinal?: number;
       /**
        * "With mana value equal to the number of charge counters on ~" (Chalice of the Void): the
        * counters as the spell is cast, never rechecked.
@@ -6559,6 +6687,8 @@ export type TriggerHead =
        * `'enchantedController'`: "the upkeep of enchanted creature's controller" (Stab Wound).
        */
       player: 'you' | 'each' | 'enchanted' | 'enchantedController' | 'opponent';
+      /** "At the beginning of each end step, enchanted player mills …": the event player is them. */
+      aboutEnchantedPlayer?: true;
     }
   /**
    * "At the beginning of each of your main phases" (Frontier Siege's Khans mode) — fires at

@@ -1,0 +1,69 @@
+{
+  "schemaVersion": 1,
+  "card": "Grafted Wargear",
+  "supportCards": [
+    {
+      "name": "Scenario Bear",
+      "typeLine": "Creature — Bear",
+      "manaCost": "{1}",
+      "oracleText": "",
+      "power": "2",
+      "toughness": "2"
+    },
+    {
+      "name": "Scenario Cub",
+      "typeLine": "Creature — Bear",
+      "manaCost": "{1}",
+      "oracleText": "",
+      "power": "2",
+      "toughness": "2"
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "grafted-wargear-changes-hands",
+      "title": "Grafted Wargear: no way back",
+      "clauses": [1, 2, 3],
+      "instructions": ["Grafted Wargear is on Scenario Bear. Equip Scenario Cub."],
+      "expectedOutcome": "Scenario Bear is sacrificed. Scenario Cub is a 5/4.",
+      "seats": {
+        "P1": {
+          "battlefield": [
+            {
+              "card": "Grafted Wargear",
+              "attachedTo": {
+                "player": "P1",
+                "card": "Scenario Bear"
+              }
+            },
+            "Scenario Bear",
+            "Scenario Cub"
+          ]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/Equip/",
+          "targets": ["Scenario Cub"]
+        }
+      ],
+      "expect": [
+        {
+          "zone": {
+            "player": "P1",
+            "zone": "graveyard",
+            "has": ["Scenario Bear"]
+          }
+        },
+        {
+          "stats": {
+            "card": "Scenario Cub",
+            "power": 5,
+            "toughness": 4
+          }
+        }
+      ]
+    }
+  ]
+}

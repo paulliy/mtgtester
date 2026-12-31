@@ -1,0 +1,53 @@
+{
+  "schemaVersion": 1,
+  "card": "Concerted Effort",
+  "supportCards": [
+    {
+      "name": "Scenario Drake",
+      "typeLine": "Creature — Drake",
+      "manaCost": "{1}",
+      "oracleText": "Flying",
+      "power": "2",
+      "toughness": "2"
+    },
+    {
+      "name": "Scenario Bear",
+      "typeLine": "Creature — Bear",
+      "manaCost": "{1}",
+      "oracleText": "",
+      "power": "2",
+      "toughness": "2"
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "concerted-effort-lifts-everyone",
+      "title": "Concerted Effort: together",
+      "clauses": [1],
+      "instructions": ["Your upkeep begins. You control Scenario Drake, which has flying."],
+      "expectedOutcome": "Scenario Bear has flying this turn.",
+      "turn": {
+        "player": "P4",
+        "number": 4
+      },
+      "continue": {
+        "throughPrecombatMains": 1
+      },
+      "seats": {
+        "P1": {
+          "battlefield": ["Concerted Effort", "Scenario Drake", "Scenario Bear"]
+        }
+      },
+      "script": [],
+      "expect": [
+        {
+          "keywords": {
+            "card": "Scenario Bear",
+            "has": ["flying"],
+            "lacks": ["trample"]
+          }
+        }
+      ]
+    }
+  ]
+}

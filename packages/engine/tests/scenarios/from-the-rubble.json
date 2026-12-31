@@ -1,0 +1,76 @@
+{
+  "schemaVersion": 1,
+  "card": "From the Rubble",
+  "supportCards": [
+    {
+      "name": "Scenario Wolf",
+      "typeLine": "Creature — Wolf",
+      "manaCost": "{1}",
+      "oracleText": "",
+      "power": "2",
+      "toughness": "2"
+    },
+    {
+      "name": "Scenario Bear",
+      "typeLine": "Creature — Bear",
+      "manaCost": "{1}",
+      "oracleText": "",
+      "power": "2",
+      "toughness": "2"
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "from-the-rubble-finds-the-wolf",
+      "title": "From the Rubble: only the chosen type",
+      "clauses": [1, 2],
+      "instructions": ["Cast From the Rubble and choose Wolf.", "Go to your end step."],
+      "expectedOutcome": "Scenario Wolf returns with a finality counter. Scenario Bear stays in the graveyard.",
+      "continue": {
+        "throughCombat": true,
+        "toPostcombatMain": true,
+        "toEndStep": true
+      },
+      "seats": {
+        "P1": {
+          "hand": ["From the Rubble"],
+          "battlefield": ["Plains", "Plains", "Plains", "Plains", "Plains", "Plains"],
+          "graveyard": ["Scenario Wolf", "Scenario Bear"]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/^Cast From the Rubble/"
+        },
+        {
+          "player": "P1",
+          "choose": "/^Wolf$/"
+        }
+      ],
+      "expect": [
+        {
+          "zone": {
+            "player": "P1",
+            "zone": "battlefield",
+            "has": ["Scenario Wolf"]
+          }
+        },
+        {
+          "zone": {
+            "player": "P1",
+            "zone": "graveyard",
+            "has": ["Scenario Bear"]
+          }
+        },
+        {
+          "counters": {
+            "card": "Scenario Wolf",
+            "counter": "finality",
+            "equals": 1
+          }
+        }
+      ]
+    }
+  ]
+}

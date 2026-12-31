@@ -34,6 +34,7 @@
     "Incubate",
     "Mana production variants",
     "Mana spend restrictions by spell/cost predicate",
+    "Per-player scope and chooser on effects",
     "Protection from creature types and players",
     "Put onto battlefield tapped and attacking or attached",
     "Random selection of permanent, player or card",
@@ -186,26 +187,6 @@
     },
     {
       "rank": 6,
-      "feature": "Per-player scope and chooser on effects",
-      "description": "Add player-scope/chooser fields so each player (or the event player/chosen opponent) performs hand-shuffle, sacrifice choice, return-to-hand, draw, mana and graveyard returns.",
-      "cards": 1,
-      "weightedCards": 1,
-      "weightedDecks": 9588,
-      "slotShare": 0.0000114,
-      "xmageKnown": 0,
-      "members": [
-        {
-          "name": "Expedited Inheritance",
-          "rank": 11484,
-          "decks": 9588,
-          "xmageBucket": "xmage-custom-classes",
-          "trial": "docs/reviews/card-compiler-trial-01",
-          "reason": "The schema cannot say that the damaged creature's controller (not this enchantment's controller) exiles and may play the cards until the end of that player's next turn: the only top-of-library exile playable effect is for the ability's controller and lasts until end of turn."
-        }
-      ]
-    },
-    {
-      "rank": 7,
       "feature": "Conditional spell cost modification",
       "description": "Extend costReduction/tax with conditions: spell cast from graveyard, target is tapped, spells targeting this creature, spells the drawing player casts.",
       "cards": 1,
@@ -496,6 +477,10 @@
     },
     {
       "name": "Essence of Orthodoxy",
+      "by": "modeled"
+    },
+    {
+      "name": "Expedited Inheritance",
       "by": "modeled"
     },
     {

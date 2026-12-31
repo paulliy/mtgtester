@@ -79,6 +79,12 @@ const support = [
   spell('Lab Ruin', 'Instant', '{B}', 'Destroy target creature.'),
   spell('Lab Raze', 'Sorcery', '{B}', 'Destroy target creature.'),
   spell('Lab Blaze', 'Sorcery', '{R}', 'Lab Blaze deals 3 damage to any target.'),
+  spell(
+    'Lab Quake',
+    'Sorcery',
+    '{R}',
+    'Lab Quake deals 2 damage to each creature without flying and each player.',
+  ),
   spell('Lab Flare', 'Sorcery', '{R}', 'Lab Flare deals 1 damage to any target.'),
   spell('Lab Cannon', 'Artifact', '{1}', '{1}: Lab Cannon deals 2 damage to any target.'),
   spell('Lab Negation', 'Instant', '{U}', 'Counter target spell.'),
@@ -319,6 +325,23 @@ describe('damage sent elsewhere', () => {
         p1('Declare attackers', ['P2']),
       ],
       expect: [life('P2', 28)],
+    });
+    // Creatures and players are damaged at one time, so one flip covers both.
+    play(gambit, {
+      seed: 'Desperate Gambit-1',
+      seats: board(mountains(3), [gambit, 'Lab Quake']),
+      script: [p1('/^Cast Lab Quake/'), p1(`/^Cast ${gambit}/`), p1('/^Lab Quake/')],
+      expect: [life('P1', 36), life('P2', 36)],
+    });
+    play(gambit, {
+      seed: 'Desperate Gambit-1',
+      seats: board(['Lab Brute', ...mountains(3)], [gambit, 'Lab Quake']),
+      script: [p1('/^Cast Lab Quake/'), p1(`/^Cast ${gambit}/`), p1('/^Lab Quake/')],
+      expect: [
+        life('P1', 36),
+        life('P2', 36),
+        inZone('P1', 'graveyard', { has: ['Lab Brute', 'Lab Quake'] }),
+      ],
     });
   });
 });

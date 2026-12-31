@@ -39,6 +39,7 @@ export function triggerEventFamily(
     case 'blockedByCreature':
     case 'connives':
     case 'explores':
+    case 'destroyed':
     case 'dealtDamageBySource':
     case 'dealsCombatDamageToCreature':
     case 'dealsCombatDamageToPlayer':
@@ -50,6 +51,9 @@ export function triggerEventFamily(
     case 'becomesTapped':
     case 'becomesUntapped':
     case 'becomesCrewed':
+    case 'becomesUnattached':
+    case 'dealsDamageToCreature':
+    case 'finalChapterTriggers':
     case 'exertedAsItAttacks':
     case 'turnedFaceUp':
     case 'fights':
@@ -170,6 +174,7 @@ export function triggerProvidesEventPlayer(when: TriggerHead['when']): boolean {
     case 'precombatMain':
     case 'secondMainPhase':
     case 'dealtDamageBySource':
+    case 'destroyed':
       return true;
     case 'enters':
     case 'dies':
@@ -182,6 +187,9 @@ export function triggerProvidesEventPlayer(when: TriggerHead['when']): boolean {
     case 'becomesTapped':
     case 'becomesUntapped':
     case 'becomesCrewed':
+    case 'becomesUnattached':
+    case 'dealsDamageToCreature':
+    case 'finalChapterTriggers':
     case 'exertedAsItAttacks':
     case 'turnedFaceUp':
     case 'fights':
@@ -261,6 +269,8 @@ export function validateTriggerHead(value: unknown, path: string, issues: Author
           'entersWithoutBeingPlayed',
           'excess',
           'objectIsOpposing',
+          'byOpponent',
+          'damagedIsBlocking',
           'attacksPlayer',
           'toOpponent',
           'counter',
@@ -282,6 +292,7 @@ export function validateTriggerHead(value: unknown, path: string, issues: Author
             'ordinal',
             'castFrom',
             'orCopies',
+            'fromOrdinal',
             'sharesCreatureType',
             'manaValueIsCounters',
             'sameNameInGraveyard',
@@ -307,6 +318,7 @@ export function validateTriggerHead(value: unknown, path: string, issues: Author
                 ...(head['when'] === 'expends' ? ['threshold'] : []),
                 ...(head['when'] === 'rollsDice' ? ['natural'] : []),
                 ...(head['when'] === 'commitsCrime' ? ['oncePerTurn'] : []),
+                ...(head['when'] === 'endStep' ? ['aboutEnchantedPlayer'] : []),
               ]),
   ];
   for (const key of Object.keys(head))
@@ -549,7 +561,12 @@ export function validateTriggerHead(value: unknown, path: string, issues: Author
       ['damagedBySourceThisTurn', true, 'dies'],
       ['cardFrom', 'library', 'putIntoGraveyardFromAnywhere'],
     ] as const)
-      if (head[field] !== undefined && (head[field] !== expected || head['when'] !== event))
+      if (
+        head[field] !== undefined &&
+        (head[field] !== expected ||
+          (head['when'] !== event &&
+            !(field === 'objectIsDamaged' && head['when'] === 'dealsDamageToCreature')))
+      )
         issues.push({
           path: `${path}.${field}`,
           message: `${field} requires a ${event} event`,

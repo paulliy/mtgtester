@@ -341,6 +341,7 @@ export function collectDamageModifiers(ctx: GameContext, event: DamageEvent): Da
   const now = damageMoment(ctx, event);
   for (const gamble of ctx.state.gambledDamage ?? []) {
     if (gamble.usedBy !== undefined && gamble.usedBy !== now) continue;
+    if (gamble.combatOnly === true && !event.combat) continue;
     if (!sourceIsObject(ctx, event.source, gamble.sourceObjectId)) continue;
     const use = (): void => {
       gamble.usedBy = now;
@@ -716,7 +717,8 @@ function damageMoment(ctx: GameContext, event: DamageEvent): string {
   const { turnNumber, step, instructionNum, combatPhasesThisTurn } = ctx.state;
   return event.combat
     ? `${turnNumber}:${combatPhasesThisTurn ?? 0}:${step}`
-    : `${turnNumber}:instruction-${instructionNum ?? 0}`;
+    : // Earthquake damages creatures and players in two instructions, at one time.
+      `${turnNumber}:instruction-${(ctx.damageDealtBatch === undefined ? undefined : ctx.damageBatchInstruction) ?? instructionNum ?? 0}`;
 }
 
 /** "When(ever) damage is prevented this way" (New Way Forward, Judgment of Alexander). */
