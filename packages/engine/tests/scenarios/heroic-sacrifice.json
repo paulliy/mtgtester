@@ -1,0 +1,115 @@
+{
+  "schemaVersion": 1,
+  "card": "Heroic Sacrifice",
+  "supportCards": [
+    {
+      "name": "Scenario Bear",
+      "typeLine": "Creature — Bear",
+      "manaCost": "{1}",
+      "oracleText": "",
+      "power": "2",
+      "toughness": "2"
+    },
+    {
+      "name": "Scenario Cub",
+      "typeLine": "Creature — Bear",
+      "manaCost": "{1}",
+      "oracleText": "",
+      "power": "2",
+      "toughness": "2"
+    },
+    {
+      "name": "Scenario Blaze",
+      "typeLine": "Sorcery",
+      "manaCost": "{R}{R}",
+      "oracleText": "Scenario Blaze deals 3 damage to any target."
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "heroic-sacrifice-passes-it-on",
+      "title": "Heroic Sacrifice: for the team",
+      "clauses": [
+        1
+      ],
+      "instructions": [
+        "Cast Heroic Sacrifice on Scenario Cub, which has a +1/+1 counter.",
+        "Cast Scenario Blaze on yourself.",
+        "Choose Scenario Bear for the counter."
+      ],
+      "expectedOutcome": "Scenario Cub dies in your place. Scenario Bear is 3/3 and you draw a card.",
+      "seats": {
+        "P1": {
+          "hand": [
+            "Heroic Sacrifice",
+            "Scenario Blaze"
+          ],
+          "battlefield": [
+            "Scenario Bear",
+            {
+              "card": "Scenario Cub",
+              "counters": {
+                "+1/+1": 1
+              }
+            },
+            "Plains",
+            "Plains",
+            "Mountain",
+            "Mountain"
+          ]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/^Cast Heroic Sacrifice/",
+          "targets": [
+            "Scenario Cub"
+          ]
+        },
+        {
+          "player": "P1",
+          "choose": "/^Cast Scenario Blaze/",
+          "targets": [
+            "P1"
+          ]
+        },
+        {
+          "player": "P1",
+          "choose": "/^Target Scenario Bear/"
+        }
+      ],
+      "expect": [
+        {
+          "life": {
+            "player": "P1",
+            "equals": 40
+          }
+        },
+        {
+          "stats": {
+            "card": "Scenario Bear",
+            "power": 3,
+            "toughness": 3
+          }
+        },
+        {
+          "zone": {
+            "player": "P1",
+            "zone": "graveyard",
+            "has": [
+              "Scenario Cub"
+            ]
+          }
+        },
+        {
+          "event": {
+            "type": "draw",
+            "payload": "P1",
+            "count": 1
+          }
+        }
+      ]
+    }
+  ]
+}

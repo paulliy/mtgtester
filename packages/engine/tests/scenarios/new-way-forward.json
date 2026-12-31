@@ -1,0 +1,91 @@
+{
+  "schemaVersion": 1,
+  "card": "New Way Forward",
+  "supportCards": [
+    {
+      "name": "Scenario Blaze",
+      "typeLine": "Sorcery",
+      "manaCost": "{R}{R}",
+      "oracleText": "Scenario Blaze deals 3 damage to any target."
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "new-way-forward-sends-it-back",
+      "title": "New Way Forward: return to sender",
+      "clauses": [
+        1
+      ],
+      "instructions": [
+        "On P2’s turn, P2 casts Scenario Blaze on you.",
+        "Cast New Way Forward and choose Scenario Blaze."
+      ],
+      "expectedOutcome": "You stay at 40 life and draw three cards. P2 is at 37.",
+      "turn": {
+        "player": "P2",
+        "number": 5
+      },
+      "seats": {
+        "P1": {
+          "hand": [
+            "New Way Forward"
+          ],
+          "battlefield": [
+            "Island",
+            "Mountain",
+            "Plains",
+            "Plains",
+            "Plains"
+          ]
+        },
+        "P2": {
+          "hand": [
+            "Scenario Blaze"
+          ],
+          "battlefield": [
+            "Mountain",
+            "Mountain"
+          ]
+        }
+      },
+      "script": [
+        {
+          "player": "P2",
+          "choose": "/^Cast Scenario Blaze/",
+          "targets": [
+            "P1"
+          ]
+        },
+        {
+          "player": "P1",
+          "choose": "/^Cast New Way Forward/"
+        },
+        {
+          "player": "P1",
+          "choose": "/Scenario Blaze/"
+        }
+      ],
+      "expect": [
+        {
+          "life": {
+            "player": "P1",
+            "equals": 40
+          }
+        },
+        {
+          "life": {
+            "player": "P2",
+            "equals": 37
+          }
+        },
+        {
+          "event": {
+            "type": "draw",
+            "payload": "P1",
+            "count": 3
+          }
+        }
+      ]
+    }
+  ]
+}

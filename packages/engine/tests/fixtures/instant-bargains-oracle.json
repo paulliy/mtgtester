@@ -1,0 +1,576 @@
+{
+  "schemaVersion": 1,
+  "source": "packages/server/fixtures/edhrec-pinned-oracle.json",
+  "pinnedAt": "2026-12-31",
+  "cards": [
+    {
+      "sha256": "cdb0103a2e291117ce262fb6383b054d4d7181fd6931c7d1d8bfe8e089407ba3",
+      "card": {
+        "oracleId": "e245a736-5f65-4159-8e39-e279e1f8794f",
+        "scryfallId": "32e166c2-4e4f-4004-a52f-7f0085c2db88",
+        "name": "Chant of Vitu-Ghazi",
+        "manaCost": "{6}{W}{W}",
+        "cmc": 8,
+        "colors": [
+          "W"
+        ],
+        "colorIdentity": [
+          "W"
+        ],
+        "typeLine": "Instant",
+        "supertypes": [],
+        "types": [
+          "Instant"
+        ],
+        "subtypes": [],
+        "oracleText": "Convoke (Your creatures can help cast this spell. Each creature you tap while casting this spell pays for {1} or one mana of that creature's color.)\nPrevent all damage that would be dealt by creatures this turn. You gain life equal to the damage prevented this way.",
+        "power": null,
+        "toughness": null,
+        "loyalty": null,
+        "defense": null,
+        "keywords": [
+          "Convoke"
+        ],
+        "layout": "normal",
+        "commanderLegality": "legal",
+        "isBasicLand": false
+      }
+    },
+    {
+      "sha256": "b2f19fd1c1af1087ca523df039c64c1cec636bd355518d4095adc7394d0c253b",
+      "card": {
+        "oracleId": "992e6845-1c6c-4b74-839c-317823bde15b",
+        "scryfallId": "d2e9aaaf-0b51-4721-b75c-923892a41743",
+        "name": "Critical Hit",
+        "manaCost": "{1}{R}",
+        "cmc": 2,
+        "colors": [
+          "R"
+        ],
+        "colorIdentity": [
+          "R"
+        ],
+        "typeLine": "Instant",
+        "supertypes": [],
+        "types": [
+          "Instant"
+        ],
+        "subtypes": [],
+        "oracleText": "Target creature gains double strike until end of turn.\nWhen you roll a natural 20, return this card from your graveyard to your hand. (A natural 20 is a roll that displays 20 on the die.)",
+        "power": null,
+        "toughness": null,
+        "loyalty": null,
+        "defense": null,
+        "keywords": [],
+        "layout": "normal",
+        "commanderLegality": "legal",
+        "isBasicLand": false
+      }
+    },
+    {
+      "sha256": "207ab6e3f7a90a70161bbe0e7ffbf99dc412c2da338ea1113b5dbdc89013cd15",
+      "card": {
+        "oracleId": "d8328d27-e27f-4c84-8ab5-cabb80a34f54",
+        "scryfallId": "f4245160-274e-4c39-9bcd-c64e9a44dfdb",
+        "name": "Desperate Gambit",
+        "manaCost": "{R}",
+        "cmc": 1,
+        "colors": [
+          "R"
+        ],
+        "colorIdentity": [
+          "R"
+        ],
+        "typeLine": "Instant",
+        "supertypes": [],
+        "types": [
+          "Instant"
+        ],
+        "subtypes": [],
+        "oracleText": "Choose a source you control and flip a coin. If you win the flip, the next time that source would deal damage this turn, it deals double that damage instead. If you lose the flip, the next time it would deal damage this turn, prevent that damage.",
+        "power": null,
+        "toughness": null,
+        "loyalty": null,
+        "defense": null,
+        "keywords": [
+          "Double"
+        ],
+        "layout": "normal",
+        "commanderLegality": "legal",
+        "isBasicLand": false
+      }
+    },
+    {
+      "sha256": "6a0b09fbf7f52ede01b1f5ff9edcfc6264bb8ffb62c37e32a5b1cde35a78da54",
+      "card": {
+        "oracleId": "e5345c28-7046-4ff3-a5d6-eeb7a0fb230b",
+        "scryfallId": "64266c41-b123-41e1-8006-07f2037bba72",
+        "name": "Flickerform",
+        "manaCost": "{1}{W}",
+        "cmc": 2,
+        "colors": [
+          "W"
+        ],
+        "colorIdentity": [
+          "W"
+        ],
+        "typeLine": "Enchantment — Aura",
+        "supertypes": [],
+        "types": [
+          "Enchantment"
+        ],
+        "subtypes": [
+          "Aura"
+        ],
+        "oracleText": "Enchant creature\n{2}{W}{W}: Exile enchanted creature and all Auras attached to it. At the beginning of the next end step, return that card to the battlefield under its owner's control. If you do, return the other cards exiled this way to the battlefield under their owners' control attached to that creature.",
+        "power": null,
+        "toughness": null,
+        "loyalty": null,
+        "defense": null,
+        "keywords": [
+          "Enchant"
+        ],
+        "layout": "normal",
+        "commanderLegality": "legal",
+        "isBasicLand": false
+      }
+    },
+    {
+      "sha256": "6d058d76c31319413888f2e1e012c96d338c1af8b2851844c70143c504917e4d",
+      "card": {
+        "oracleId": "1af63a5e-2bec-4f8d-a373-d9ce43a7d242",
+        "scryfallId": "d483b409-1853-4456-a077-daeb77e165ba",
+        "name": "Gideon's Sacrifice",
+        "manaCost": "{W}",
+        "cmc": 1,
+        "colors": [
+          "W"
+        ],
+        "colorIdentity": [
+          "W"
+        ],
+        "typeLine": "Instant",
+        "supertypes": [],
+        "types": [
+          "Instant"
+        ],
+        "subtypes": [],
+        "oracleText": "Choose a creature or planeswalker you control. All damage that would be dealt this turn to you and permanents you control is dealt to the chosen permanent instead (if it's still on the battlefield).",
+        "power": null,
+        "toughness": null,
+        "loyalty": null,
+        "defense": null,
+        "keywords": [],
+        "layout": "normal",
+        "commanderLegality": "legal",
+        "isBasicLand": false
+      }
+    },
+    {
+      "sha256": "9f8c7f9709746dd5dfb99910d7bd6cba2c2a119d8544d3cd0598259db714caca",
+      "card": {
+        "oracleId": "03c47f1c-02a7-428c-a126-9e85325ebc71",
+        "scryfallId": "ec7bd155-1dd6-4fc3-870f-e0905f8c6d42",
+        "name": "Heroic Sacrifice",
+        "manaCost": "{1}{W}",
+        "cmc": 2,
+        "colors": [
+          "W"
+        ],
+        "colorIdentity": [
+          "W"
+        ],
+        "typeLine": "Instant",
+        "supertypes": [],
+        "types": [
+          "Instant"
+        ],
+        "subtypes": [],
+        "oracleText": "Choose target creature you control. Until end of turn, all damage that would be dealt to you and creatures you control is dealt to the chosen creature instead (if it's still on the battlefield). When that creature dies this turn, put its counters on up to one target creature you control and draw a card.",
+        "power": null,
+        "toughness": null,
+        "loyalty": null,
+        "defense": null,
+        "keywords": [],
+        "layout": "normal",
+        "commanderLegality": "legal",
+        "isBasicLand": false
+      }
+    },
+    {
+      "sha256": "869bf1475884ea202076ff6f76579d41ec25d8785d274e9e1687d2cf5b972d92",
+      "card": {
+        "oracleId": "adca3929-4ecc-45bc-932e-604bcc32550a",
+        "scryfallId": "96a05063-0556-42e4-8d4c-8e92be160ef5",
+        "name": "Horned Loch-Whale // Lagoon Breach",
+        "manaCost": "{4}{U}{U}",
+        "cmc": 6,
+        "colors": [
+          "U"
+        ],
+        "colorIdentity": [
+          "U"
+        ],
+        "typeLine": "Creature — Whale",
+        "supertypes": [],
+        "types": [
+          "Creature"
+        ],
+        "subtypes": [
+          "Whale"
+        ],
+        "oracleText": "Flash\nWard {2}\nThis creature enters tapped unless it's your turn.",
+        "power": "6",
+        "toughness": "6",
+        "loyalty": null,
+        "defense": null,
+        "keywords": [
+          "Ward",
+          "Flash"
+        ],
+        "layout": "adventure",
+        "commanderLegality": "legal",
+        "isBasicLand": false,
+        "backFace": {
+          "name": "Lagoon Breach",
+          "typeLine": "Instant — Adventure",
+          "oracleText": "The owner of target attacking creature you don't control puts it on their choice of the top or bottom of their library.",
+          "manaCost": "{1}{U}",
+          "colors": [
+            "U"
+          ],
+          "power": null,
+          "toughness": null,
+          "loyalty": null,
+          "defense": null
+        }
+      }
+    },
+    {
+      "sha256": "7dafd6f17a44dd242cfe86d3d3acee9dd02d58e8d1ba07603c82b64cf5ca924a",
+      "card": {
+        "oracleId": "e3ad9287-ef13-4b66-9df8-b17e15bb4b0f",
+        "scryfallId": "ab54f283-92b6-4738-b2cd-fecb43750a4d",
+        "name": "Illusion of Choice",
+        "manaCost": "{U}",
+        "cmc": 1,
+        "colors": [
+          "U"
+        ],
+        "colorIdentity": [
+          "U"
+        ],
+        "typeLine": "Instant",
+        "supertypes": [],
+        "types": [
+          "Instant"
+        ],
+        "subtypes": [],
+        "oracleText": "You choose how each player votes this turn.\nDraw a card.",
+        "power": null,
+        "toughness": null,
+        "loyalty": null,
+        "defense": null,
+        "keywords": [],
+        "layout": "normal",
+        "commanderLegality": "legal",
+        "isBasicLand": false
+      }
+    },
+    {
+      "sha256": "0e67206e5887e09c7d19a3db9cda377886763d57ed4932f5bcb77302fc066ed4",
+      "card": {
+        "oracleId": "7d1769d0-d942-45b3-a31c-2bbe45e68661",
+        "scryfallId": "5160e700-3bca-4992-a772-48f1f124cee6",
+        "name": "Island Sanctuary",
+        "manaCost": "{1}{W}",
+        "cmc": 2,
+        "colors": [
+          "W"
+        ],
+        "colorIdentity": [
+          "W"
+        ],
+        "typeLine": "Enchantment",
+        "supertypes": [],
+        "types": [
+          "Enchantment"
+        ],
+        "subtypes": [],
+        "oracleText": "If you would draw a card during your draw step, instead you may skip that draw. If you do, until your next turn, you can't be attacked except by creatures with flying and/or islandwalk.",
+        "power": null,
+        "toughness": null,
+        "loyalty": null,
+        "defense": null,
+        "keywords": [],
+        "layout": "normal",
+        "commanderLegality": "legal",
+        "isBasicLand": false
+      }
+    },
+    {
+      "sha256": "2afc5344549f1c633c52951bc5040373f939ee232bedba79859a8486f128d4dd",
+      "card": {
+        "oracleId": "eb226c0d-a71b-4f9c-9fce-47d61dcfa8f8",
+        "scryfallId": "2327bf49-348c-44e5-9a6b-97ef1c810079",
+        "name": "Judgment of Alexander",
+        "manaCost": "{2}{W}",
+        "cmc": 3,
+        "colors": [
+          "W"
+        ],
+        "colorIdentity": [
+          "W"
+        ],
+        "typeLine": "Instant",
+        "supertypes": [],
+        "types": [
+          "Instant"
+        ],
+        "subtypes": [],
+        "oracleText": "Prevent all damage that would be dealt to you this turn by sources your opponents control. Whenever damage from a creature is prevented this way, each commander creature you control deals damage equal to its power to that creature.",
+        "power": null,
+        "toughness": null,
+        "loyalty": null,
+        "defense": null,
+        "keywords": [],
+        "layout": "normal",
+        "commanderLegality": "legal",
+        "isBasicLand": false
+      }
+    },
+    {
+      "sha256": "d7f5e820f6e2117abfd1bef83c9605310c8b965b73e652afd2ee35e5d1ddd846",
+      "card": {
+        "oracleId": "b0a6bf69-7e21-4d5c-ac72-5946d84fc2ca",
+        "scryfallId": "c516861c-68d9-4d02-a343-689dba0526c6",
+        "name": "Mages' Contest",
+        "manaCost": "{1}{R}{R}",
+        "cmc": 3,
+        "colors": [
+          "R"
+        ],
+        "colorIdentity": [
+          "R"
+        ],
+        "typeLine": "Instant",
+        "supertypes": [],
+        "types": [
+          "Instant"
+        ],
+        "subtypes": [],
+        "oracleText": "You and target spell's controller bid life. You start the bidding with a bid of 1. In turn order, each player may top the high bid. The bidding ends if the high bid stands. The high bidder loses life equal to the high bid. If you win the bidding, counter that spell.",
+        "power": null,
+        "toughness": null,
+        "loyalty": null,
+        "defense": null,
+        "keywords": [],
+        "layout": "normal",
+        "commanderLegality": "legal",
+        "isBasicLand": false
+      }
+    },
+    {
+      "sha256": "a400db4a8f3d4691a80360647ad4ecf83293776c591d9527c3b6f8f6a2b2a583",
+      "card": {
+        "oracleId": "dd25cab9-15cc-40f5-9b68-8f345dd7e952",
+        "scryfallId": "3c56fda1-d286-46b1-9617-4f7c430abb79",
+        "name": "Master of the Wild Hunt",
+        "manaCost": "{2}{G}{G}",
+        "cmc": 4,
+        "colors": [
+          "G"
+        ],
+        "colorIdentity": [
+          "G"
+        ],
+        "typeLine": "Creature — Human Shaman",
+        "supertypes": [],
+        "types": [
+          "Creature"
+        ],
+        "subtypes": [
+          "Human",
+          "Shaman"
+        ],
+        "oracleText": "At the beginning of your upkeep, create a 2/2 green Wolf creature token.\n{T}: Tap all untapped Wolf creatures you control. Each Wolf tapped this way deals damage equal to its power to target creature. That creature deals damage equal to its power divided as its controller chooses among any number of those Wolves.",
+        "power": "3",
+        "toughness": "3",
+        "loyalty": null,
+        "defense": null,
+        "keywords": [],
+        "layout": "normal",
+        "commanderLegality": "legal",
+        "isBasicLand": false
+      }
+    },
+    {
+      "sha256": "33cdd03744f1b77d024f63c1562680cdc47599cd1d5ad834db93068a5172eef2",
+      "card": {
+        "oracleId": "36a6925a-621e-47d6-8cb3-1b2886e1986e",
+        "scryfallId": "1124725d-e643-43a1-873e-255636c7f334",
+        "name": "Mogg Assassin",
+        "manaCost": "{2}{R}",
+        "cmc": 3,
+        "colors": [
+          "R"
+        ],
+        "colorIdentity": [
+          "R"
+        ],
+        "typeLine": "Creature — Goblin Assassin",
+        "supertypes": [],
+        "types": [
+          "Creature"
+        ],
+        "subtypes": [
+          "Goblin",
+          "Assassin"
+        ],
+        "oracleText": "{T}: You choose target creature an opponent controls, and that opponent chooses target creature. Flip a coin. If you win the flip, destroy the creature you chose. If you lose the flip, destroy the creature your opponent chose.",
+        "power": "2",
+        "toughness": "1",
+        "loyalty": null,
+        "defense": null,
+        "keywords": [],
+        "layout": "normal",
+        "commanderLegality": "legal",
+        "isBasicLand": false
+      }
+    },
+    {
+      "sha256": "0237f7aec7f950a44b83769580b558ee0bef398d13bf0eb016fc074a10920016",
+      "card": {
+        "oracleId": "429368e6-3de1-4a44-a062-86cbbb73e243",
+        "scryfallId": "d9d48f9e-79f0-478c-9db0-ff7ac4a8f401",
+        "name": "New Way Forward",
+        "manaCost": "{2}{U}{R}{W}",
+        "cmc": 5,
+        "colors": [
+          "R",
+          "U",
+          "W"
+        ],
+        "colorIdentity": [
+          "R",
+          "U",
+          "W"
+        ],
+        "typeLine": "Instant",
+        "supertypes": [],
+        "types": [
+          "Instant"
+        ],
+        "subtypes": [],
+        "oracleText": "The next time a source of your choice would deal damage to you this turn, prevent that damage. When damage is prevented this way, New Way Forward deals that much damage to that source's controller and you draw that many cards.",
+        "power": null,
+        "toughness": null,
+        "loyalty": null,
+        "defense": null,
+        "keywords": [],
+        "layout": "normal",
+        "commanderLegality": "legal",
+        "isBasicLand": false
+      }
+    },
+    {
+      "sha256": "026e83682a1ec7bbf9fd97a7bdeeca88206da7a6d641f92350052bc19f353d7b",
+      "card": {
+        "oracleId": "0a8956d0-bd37-4305-8443-4df043796f6e",
+        "scryfallId": "b293d4cb-0920-46ef-bf4e-fc6a796df290",
+        "name": "Sail into the West",
+        "manaCost": "{2}{G}{U}",
+        "cmc": 4,
+        "colors": [
+          "G",
+          "U"
+        ],
+        "colorIdentity": [
+          "G",
+          "U"
+        ],
+        "typeLine": "Instant",
+        "supertypes": [],
+        "types": [
+          "Instant"
+        ],
+        "subtypes": [],
+        "oracleText": "Will of the council — Starting with you, each player votes for return or embark. If return gets more votes, each player returns up to two cards from their graveyard to their hand, then you exile Sail into the West. If embark gets more votes or the vote is tied, each player may discard their hand and draw seven cards.",
+        "power": null,
+        "toughness": null,
+        "loyalty": null,
+        "defense": null,
+        "keywords": [
+          "Will of the council"
+        ],
+        "layout": "normal",
+        "commanderLegality": "legal",
+        "isBasicLand": false
+      }
+    },
+    {
+      "sha256": "23b7baafe440648aef793fa0748d6bb770907a78724a93cb35215ff92cf2c27b",
+      "card": {
+        "oracleId": "30c09562-0bca-4382-ae84-aca00e0eb89b",
+        "scryfallId": "b5346ed7-2e17-4d8c-9c4b-b5efdd26380d",
+        "name": "Savage Summoning",
+        "manaCost": "{G}",
+        "cmc": 1,
+        "colors": [
+          "G"
+        ],
+        "colorIdentity": [
+          "G"
+        ],
+        "typeLine": "Instant",
+        "supertypes": [],
+        "types": [
+          "Instant"
+        ],
+        "subtypes": [],
+        "oracleText": "This spell can't be countered.\nThe next creature spell you cast this turn can be cast as though it had flash. That spell can't be countered. That creature enters with an additional +1/+1 counter on it.",
+        "power": null,
+        "toughness": null,
+        "loyalty": null,
+        "defense": null,
+        "keywords": [],
+        "layout": "normal",
+        "commanderLegality": "legal",
+        "isBasicLand": false
+      }
+    },
+    {
+      "sha256": "04691c383808c0a54d2f936a39057254143b68e983c0f59cbb132743f951c24f",
+      "card": {
+        "oracleId": "cbf64c58-664f-431f-987e-08ae70d23f2b",
+        "scryfallId": "7af47a1b-8dc8-47d4-ab89-f6f07160a71a",
+        "name": "Tempt with Mayhem",
+        "manaCost": "{1}{R}{R}",
+        "cmc": 3,
+        "colors": [
+          "R"
+        ],
+        "colorIdentity": [
+          "R"
+        ],
+        "typeLine": "Instant",
+        "supertypes": [],
+        "types": [
+          "Instant"
+        ],
+        "subtypes": [],
+        "oracleText": "Tempting offer — Choose target instant or sorcery spell. Each opponent may copy that spell and may choose new targets for the copy they control. You copy that spell once plus an additional time for each opponent who copied the spell this way. You may choose new targets for the copies you control.",
+        "power": null,
+        "toughness": null,
+        "loyalty": null,
+        "defense": null,
+        "keywords": [
+          "Tempting offer"
+        ],
+        "layout": "normal",
+        "commanderLegality": "legal",
+        "isBasicLand": false
+      }
+    }
+  ]
+}

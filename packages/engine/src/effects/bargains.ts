@@ -32,12 +32,7 @@ import { pickAnyNumber } from './crowd';
 import { chooseDamageSource } from './damage-modifiers';
 import { flipCoin } from './library-splits';
 import { returnToOwnerLibraryChoices } from './owner-library-choices';
-import {
-  dealDamageToObject,
-  loseLife,
-  permanentSource,
-  type EffectSource,
-} from './resolve';
+import { dealDamageToObject, loseLife, permanentSource, type EffectSource } from './resolve';
 
 type Bargain = Extract<
   Effect,
@@ -152,7 +147,11 @@ function* strikeBack(
     const last = index === among.length - 1;
     // Everything is dealt once a creature is chosen, so the last one takes what is left.
     const amounts =
-      last && left < total ? [left] : last ? [left, 0] : Array.from({ length: left + 1 }, (_, i) => i);
+      last && left < total
+        ? [left]
+        : last
+          ? [left, 0]
+          : Array.from({ length: left + 1 }, (_, i) => i);
     let share = amounts[0] as number;
     if (amounts.length > 1) {
       const outcome = yield {
@@ -321,7 +320,8 @@ export function* resolveBargain(
       if (host === undefined) return;
       const auras = ctx.state.battlefield.filter(
         (perm) =>
-          perm.attachedTo === host.id && computeCharacteristics(ctx, perm).subtypes.includes('Aura'),
+          perm.attachedTo === host.id &&
+          computeCharacteristics(ctx, perm).subtypes.includes('Aura'),
       );
       for (const perm of [host, ...auras])
         emit(ctx, 'exile', { target: perm.name, source: source.name });

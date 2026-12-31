@@ -1,0 +1,120 @@
+{
+  "schemaVersion": 1,
+  "card": "Sail into the West",
+  "supportCards": [
+    {
+      "name": "Scenario Bear",
+      "typeLine": "Creature — Bear",
+      "manaCost": "{1}",
+      "oracleText": "",
+      "power": "2",
+      "toughness": "2"
+    },
+    {
+      "name": "Scenario Brute",
+      "typeLine": "Creature — Ogre",
+      "manaCost": "{2}",
+      "oracleText": "",
+      "power": "4",
+      "toughness": "4"
+    },
+    {
+      "name": "Scenario Toy",
+      "typeLine": "Artifact",
+      "manaCost": "{1}",
+      "oracleText": ""
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "sail-into-the-west-everyone-returns",
+      "title": "Sail into the West: homeward",
+      "clauses": [
+        1
+      ],
+      "instructions": [
+        "Cast Sail into the West and vote return, as everyone does.",
+        "Return Scenario Bear and Scenario Brute."
+      ],
+      "expectedOutcome": "Both cards are in your hand, and Sail into the West is in exile.",
+      "seats": {
+        "P1": {
+          "hand": [
+            "Sail into the West"
+          ],
+          "battlefield": [
+            "Forest",
+            "Island",
+            "Island",
+            "Island"
+          ],
+          "graveyard": [
+            "Scenario Bear",
+            "Scenario Brute",
+            "Scenario Toy"
+          ]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/^Cast Sail into the West/"
+        },
+        {
+          "player": "P1",
+          "choose": "/return/i"
+        },
+        {
+          "player": "P2",
+          "choose": "/return/i"
+        },
+        {
+          "player": "P3",
+          "choose": "/return/i"
+        },
+        {
+          "player": "P4",
+          "choose": "/return/i"
+        },
+        {
+          "player": "P1",
+          "choose": "/^Return Scenario Bear/"
+        },
+        {
+          "player": "P1",
+          "choose": "/^Return Scenario Brute/"
+        }
+      ],
+      "expect": [
+        {
+          "zone": {
+            "player": "P1",
+            "zone": "hand",
+            "has": [
+              "Scenario Bear",
+              "Scenario Brute"
+            ]
+          }
+        },
+        {
+          "zone": {
+            "player": "P1",
+            "zone": "graveyard",
+            "has": [
+              "Scenario Toy"
+            ]
+          }
+        },
+        {
+          "zone": {
+            "player": "P1",
+            "zone": "exile",
+            "has": [
+              "Sail into the West"
+            ]
+          }
+        }
+      ]
+    }
+  ]
+}
