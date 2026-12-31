@@ -11,7 +11,9 @@ import {
   type ScenarioRun,
 } from '../scenario/runner';
 
-const file = loadScenarioFile(new URL('../scenarios/horned-loch-whale-lagoon-breach.json', import.meta.url));
+const file = loadScenarioFile(
+  new URL('../scenarios/horned-loch-whale-lagoon-breach.json', import.meta.url),
+);
 
 describe('Horned Loch-Whale // Lagoon Breach', () => {
   it.each(file.scenarios.map((entry) => [entry.id, entry] as const))('%s', (_id, entry) => {

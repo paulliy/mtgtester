@@ -15,13 +15,8 @@
     {
       "id": "chant-of-vitu-ghazi-turns-damage-to-life",
       "title": "Chant of Vitu-Ghazi: thanks for the visit",
-      "clauses": [
-        2
-      ],
-      "instructions": [
-        "On P2’s turn, let Scenario Brute attack you.",
-        "Cast Chant of Vitu-Ghazi."
-      ],
+      "clauses": [2],
+      "instructions": ["On P2’s turn, let Scenario Brute attack you.", "Cast Chant of Vitu-Ghazi."],
       "expectedOutcome": "The 4 damage is prevented and you go to 44 life.",
       "turn": {
         "player": "P2",
@@ -33,9 +28,7 @@
       },
       "seats": {
         "P1": {
-          "hand": [
-            "Chant of Vitu-Ghazi"
-          ],
+          "hand": ["Chant of Vitu-Ghazi"],
           "battlefield": [
             "Plains",
             "Plains",
@@ -48,18 +41,14 @@
           ]
         },
         "P2": {
-          "battlefield": [
-            "Scenario Brute"
-          ]
+          "battlefield": ["Scenario Brute"]
         }
       },
       "script": [
         {
           "player": "P2",
           "choose": "Declare attackers",
-          "targets": [
-            "P1"
-          ]
+          "targets": ["P1"]
         },
         {
           "player": "P1",

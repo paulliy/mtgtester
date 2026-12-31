@@ -13,10 +13,7 @@
     {
       "id": "illusion-of-choice-stuffs-the-ballot",
       "title": "Illusion of Choice: a fair election",
-      "clauses": [
-        1,
-        2
-      ],
+      "clauses": [1, 2],
       "instructions": [
         "Cast Illusion of Choice, then Scenario Council.",
         "Vote knowledge for all four players."
@@ -24,15 +21,8 @@
       "expectedOutcome": "You draw a card for Illusion of Choice, then three more.",
       "seats": {
         "P1": {
-          "hand": [
-            "Illusion of Choice",
-            "Scenario Council"
-          ],
-          "battlefield": [
-            "Island",
-            "Island",
-            "Island"
-          ]
+          "hand": ["Illusion of Choice", "Scenario Council"],
+          "battlefield": ["Island", "Island", "Island"]
         }
       },
       "script": [

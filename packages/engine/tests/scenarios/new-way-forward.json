@@ -13,9 +13,7 @@
     {
       "id": "new-way-forward-sends-it-back",
       "title": "New Way Forward: return to sender",
-      "clauses": [
-        1
-      ],
+      "clauses": [1],
       "instructions": [
         "On P2’s turn, P2 casts Scenario Blaze on you.",
         "Cast New Way Forward and choose Scenario Blaze."
@@ -27,34 +25,19 @@
       },
       "seats": {
         "P1": {
-          "hand": [
-            "New Way Forward"
-          ],
-          "battlefield": [
-            "Island",
-            "Mountain",
-            "Plains",
-            "Plains",
-            "Plains"
-          ]
+          "hand": ["New Way Forward"],
+          "battlefield": ["Island", "Mountain", "Plains", "Plains", "Plains"]
         },
         "P2": {
-          "hand": [
-            "Scenario Blaze"
-          ],
-          "battlefield": [
-            "Mountain",
-            "Mountain"
-          ]
+          "hand": ["Scenario Blaze"],
+          "battlefield": ["Mountain", "Mountain"]
         }
       },
       "script": [
         {
           "player": "P2",
           "choose": "/^Cast Scenario Blaze/",
-          "targets": [
-            "P1"
-          ]
+          "targets": ["P1"]
         },
         {
           "player": "P1",

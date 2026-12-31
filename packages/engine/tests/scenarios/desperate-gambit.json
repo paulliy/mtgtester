@@ -15,9 +15,7 @@
     {
       "id": "desperate-gambit-doubles-the-hit",
       "title": "Desperate Gambit: call it",
-      "clauses": [
-        1
-      ],
+      "clauses": [1],
       "instructions": [
         "Cast Desperate Gambit and choose Scenario Brute. You win the flip.",
         "Attack P2 with Scenario Brute."
@@ -30,13 +28,8 @@
       },
       "seats": {
         "P1": {
-          "hand": [
-            "Desperate Gambit"
-          ],
-          "battlefield": [
-            "Scenario Brute",
-            "Mountain"
-          ]
+          "hand": ["Desperate Gambit"],
+          "battlefield": ["Scenario Brute", "Mountain"]
         }
       },
       "script": [
@@ -51,9 +44,7 @@
         {
           "player": "P1",
           "choose": "Declare attackers",
-          "targets": [
-            "P2"
-          ]
+          "targets": ["P2"]
         }
       ],
       "expect": [

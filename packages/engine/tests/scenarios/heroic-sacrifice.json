@@ -29,9 +29,7 @@
     {
       "id": "heroic-sacrifice-passes-it-on",
       "title": "Heroic Sacrifice: for the team",
-      "clauses": [
-        1
-      ],
+      "clauses": [1],
       "instructions": [
         "Cast Heroic Sacrifice on Scenario Cub, which has a +1/+1 counter.",
         "Cast Scenario Blaze on yourself.",
@@ -40,10 +38,7 @@
       "expectedOutcome": "Scenario Cub dies in your place. Scenario Bear is 3/3 and you draw a card.",
       "seats": {
         "P1": {
-          "hand": [
-            "Heroic Sacrifice",
-            "Scenario Blaze"
-          ],
+          "hand": ["Heroic Sacrifice", "Scenario Blaze"],
           "battlefield": [
             "Scenario Bear",
             {
@@ -63,16 +58,12 @@
         {
           "player": "P1",
           "choose": "/^Cast Heroic Sacrifice/",
-          "targets": [
-            "Scenario Cub"
-          ]
+          "targets": ["Scenario Cub"]
         },
         {
           "player": "P1",
           "choose": "/^Cast Scenario Blaze/",
-          "targets": [
-            "P1"
-          ]
+          "targets": ["P1"]
         },
         {
           "player": "P1",
@@ -97,9 +88,7 @@
           "zone": {
             "player": "P1",
             "zone": "graveyard",
-            "has": [
-              "Scenario Cub"
-            ]
+            "has": ["Scenario Cub"]
           }
         },
         {

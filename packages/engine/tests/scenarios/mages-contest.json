@@ -13,9 +13,7 @@
     {
       "id": "mages-contest-outbids",
       "title": "Mages’ Contest: going twice",
-      "clauses": [
-        1
-      ],
+      "clauses": [1],
       "instructions": [
         "On P2’s turn, P2 casts Scenario Study Hall.",
         "Cast Mages’ Contest. P2 bids 2, you bid 3, and P2 passes."
@@ -27,22 +25,12 @@
       },
       "seats": {
         "P1": {
-          "hand": [
-            "Mages' Contest"
-          ],
-          "battlefield": [
-            "Mountain",
-            "Mountain",
-            "Mountain"
-          ]
+          "hand": ["Mages' Contest"],
+          "battlefield": ["Mountain", "Mountain", "Mountain"]
         },
         "P2": {
-          "hand": [
-            "Scenario Study Hall"
-          ],
-          "battlefield": [
-            "Island"
-          ]
+          "hand": ["Scenario Study Hall"],
+          "battlefield": ["Island"]
         }
       },
       "script": [
@@ -53,9 +41,7 @@
         {
           "player": "P1",
           "choose": "/^Cast Mages' Contest/",
-          "targets": [
-            "Scenario Study Hall"
-          ]
+          "targets": ["Scenario Study Hall"]
         },
         {
           "player": "P2",
@@ -87,9 +73,7 @@
           "zone": {
             "player": "P2",
             "zone": "graveyard",
-            "has": [
-              "Scenario Study Hall"
-            ]
+            "has": ["Scenario Study Hall"]
           }
         }
       ]

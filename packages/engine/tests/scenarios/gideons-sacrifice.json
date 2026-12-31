@@ -29,9 +29,7 @@
     {
       "id": "gideons-sacrifice-takes-the-sting",
       "title": "Gideon’s Sacrifice: I’ve got this",
-      "clauses": [
-        1
-      ],
+      "clauses": [1],
       "instructions": [
         "Cast Gideon’s Sacrifice and choose Scenario Cub.",
         "Cast Scenario Sting on yourself."
@@ -39,16 +37,8 @@
       "expectedOutcome": "You stay at 40 life. Scenario Cub takes the 3 damage and dies.",
       "seats": {
         "P1": {
-          "hand": [
-            "Gideon's Sacrifice",
-            "Scenario Sting"
-          ],
-          "battlefield": [
-            "Scenario Bear",
-            "Scenario Cub",
-            "Plains",
-            "Mountain"
-          ]
+          "hand": ["Gideon's Sacrifice", "Scenario Sting"],
+          "battlefield": ["Scenario Bear", "Scenario Cub", "Plains", "Mountain"]
         }
       },
       "script": [
@@ -63,9 +53,7 @@
         {
           "player": "P1",
           "choose": "/^Cast Scenario Sting/",
-          "targets": [
-            "P1"
-          ]
+          "targets": ["P1"]
         }
       ],
       "expect": [
@@ -79,18 +67,14 @@
           "zone": {
             "player": "P1",
             "zone": "graveyard",
-            "has": [
-              "Scenario Cub"
-            ]
+            "has": ["Scenario Cub"]
           }
         },
         {
           "zone": {
             "player": "P1",
             "zone": "battlefield",
-            "has": [
-              "Scenario Bear"
-            ]
+            "has": ["Scenario Bear"]
           }
         }
       ]

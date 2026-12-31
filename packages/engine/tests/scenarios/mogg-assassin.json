@@ -23,9 +23,7 @@
     {
       "id": "mogg-assassin-wins-the-flip",
       "title": "Mogg Assassin: heads you lose",
-      "clauses": [
-        1
-      ],
+      "clauses": [1],
       "instructions": [
         "Activate Mogg Assassin on P2’s Scenario Brute.",
         "P2 chooses your Scenario Bear. You win the flip."
@@ -34,24 +32,17 @@
       "seed": "mogg-assassin-wins-the-flip-1",
       "seats": {
         "P1": {
-          "battlefield": [
-            "Mogg Assassin",
-            "Scenario Bear"
-          ]
+          "battlefield": ["Mogg Assassin", "Scenario Bear"]
         },
         "P2": {
-          "battlefield": [
-            "Scenario Brute"
-          ]
+          "battlefield": ["Scenario Brute"]
         }
       },
       "script": [
         {
           "player": "P1",
           "choose": "/Mogg Assassin/",
-          "targets": [
-            "Scenario Brute"
-          ]
+          "targets": ["Scenario Brute"]
         },
         {
           "player": "P2",
@@ -63,18 +54,14 @@
           "zone": {
             "player": "P2",
             "zone": "graveyard",
-            "has": [
-              "Scenario Brute"
-            ]
+            "has": ["Scenario Brute"]
           }
         },
         {
           "zone": {
             "player": "P1",
             "zone": "battlefield",
-            "has": [
-              "Scenario Bear"
-            ]
+            "has": ["Scenario Bear"]
           }
         }
       ]

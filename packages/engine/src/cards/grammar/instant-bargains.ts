@@ -121,10 +121,7 @@ export const BARGAIN_BLOCKS: readonly (readonly [RegExp, Block])[] = [
             {
               op: 'councilVote',
               choices: ['return', 'embark'],
-              more: [
-                { op: 'eachPlayerReturnsFromGraveyard', most },
-                { op: 'resolvingSpellExile' },
-              ],
+              more: [{ op: 'eachPlayerReturnsFromGraveyard', most }, { op: 'resolvingSpellExile' }],
               otherwise: [{ op: 'eachPlayerMayDiscardHandThenDraw', count }],
             },
           ];

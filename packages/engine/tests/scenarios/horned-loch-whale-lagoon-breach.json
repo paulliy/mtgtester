@@ -21,9 +21,7 @@
     {
       "id": "lagoon-breach-washes-away-an-attacker",
       "title": "Horned Loch-Whale: back to the deep",
-      "clauses": [
-        4
-      ],
+      "clauses": [4],
       "instructions": [
         "On P2’s turn, let Scenario Brute attack you.",
         "Cast Lagoon Breach on it. P2 puts it on the bottom."
@@ -39,34 +37,23 @@
       },
       "seats": {
         "P1": {
-          "hand": [
-            "Horned Loch-Whale // Lagoon Breach"
-          ],
-          "battlefield": [
-            "Island",
-            "Island"
-          ]
+          "hand": ["Horned Loch-Whale // Lagoon Breach"],
+          "battlefield": ["Island", "Island"]
         },
         "P2": {
-          "battlefield": [
-            "Scenario Brute"
-          ]
+          "battlefield": ["Scenario Brute"]
         }
       },
       "script": [
         {
           "player": "P2",
           "choose": "Declare attackers",
-          "targets": [
-            "P1"
-          ]
+          "targets": ["P1"]
         },
         {
           "player": "P1",
           "choose": "/Lagoon Breach/",
-          "targets": [
-            "Scenario Brute"
-          ]
+          "targets": ["Scenario Brute"]
         },
         {
           "player": "P2",
@@ -84,9 +71,7 @@
           "zone": {
             "player": "P2",
             "zone": "library",
-            "has": [
-              "Scenario Brute"
-            ]
+            "has": ["Scenario Brute"]
           }
         }
       ]
@@ -94,13 +79,8 @@
     {
       "id": "horned-loch-whale-surfaces",
       "title": "Horned Loch-Whale: surfacing",
-      "clauses": [
-        1,
-        3
-      ],
-      "instructions": [
-        "On P2’s turn, cast Horned Loch-Whale."
-      ],
+      "clauses": [1, 3],
+      "instructions": ["On P2’s turn, cast Horned Loch-Whale."],
       "expectedOutcome": "It enters tapped, because it isn’t your turn.",
       "turn": {
         "player": "P2",
@@ -108,17 +88,8 @@
       },
       "seats": {
         "P1": {
-          "hand": [
-            "Horned Loch-Whale // Lagoon Breach"
-          ],
-          "battlefield": [
-            "Island",
-            "Island",
-            "Island",
-            "Island",
-            "Island",
-            "Island"
-          ]
+          "hand": ["Horned Loch-Whale // Lagoon Breach"],
+          "battlefield": ["Island", "Island", "Island", "Island", "Island", "Island"]
         }
       },
       "script": [

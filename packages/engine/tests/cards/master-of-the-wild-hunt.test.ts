@@ -11,7 +11,9 @@ import {
   type ScenarioRun,
 } from '../scenario/runner';
 
-const file = loadScenarioFile(new URL('../scenarios/master-of-the-wild-hunt.json', import.meta.url));
+const file = loadScenarioFile(
+  new URL('../scenarios/master-of-the-wild-hunt.json', import.meta.url),
+);
 
 describe('Master of the Wild Hunt', () => {
   it.each(file.scenarios.map((entry) => [entry.id, entry] as const))('%s', (_id, entry) => {

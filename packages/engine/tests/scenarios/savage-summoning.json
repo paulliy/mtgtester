@@ -15,9 +15,7 @@
     {
       "id": "savage-summoning-ambush",
       "title": "Savage Summoning: surprise guest",
-      "clauses": [
-        2
-      ],
+      "clauses": [2],
       "instructions": [
         "On P2’s turn, cast Savage Summoning.",
         "Cast Scenario Brute, still on P2’s turn."
@@ -29,15 +27,8 @@
       },
       "seats": {
         "P1": {
-          "hand": [
-            "Savage Summoning",
-            "Scenario Brute"
-          ],
-          "battlefield": [
-            "Forest",
-            "Forest",
-            "Forest"
-          ]
+          "hand": ["Savage Summoning", "Scenario Brute"],
+          "battlefield": ["Forest", "Forest", "Forest"]
         }
       },
       "script": [

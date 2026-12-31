@@ -21,10 +21,7 @@
     {
       "id": "flickerform-blinks-the-lot",
       "title": "Flickerform: all together now",
-      "clauses": [
-        1,
-        2
-      ],
+      "clauses": [1, 2],
       "instructions": [
         "Activate Flickerform on your tapped Scenario Bear, which also wears Scenario Mantle.",
         "Go to the end step."
@@ -85,10 +82,7 @@
           "zone": {
             "player": "P1",
             "zone": "battlefield",
-            "has": [
-              "Flickerform",
-              "Scenario Mantle"
-            ]
+            "has": ["Flickerform", "Scenario Mantle"]
           }
         }
       ]

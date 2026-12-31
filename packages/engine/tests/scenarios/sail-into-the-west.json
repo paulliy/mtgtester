@@ -29,9 +29,7 @@
     {
       "id": "sail-into-the-west-everyone-returns",
       "title": "Sail into the West: homeward",
-      "clauses": [
-        1
-      ],
+      "clauses": [1],
       "instructions": [
         "Cast Sail into the West and vote return, as everyone does.",
         "Return Scenario Bear and Scenario Brute."
@@ -39,20 +37,9 @@
       "expectedOutcome": "Both cards are in your hand, and Sail into the West is in exile.",
       "seats": {
         "P1": {
-          "hand": [
-            "Sail into the West"
-          ],
-          "battlefield": [
-            "Forest",
-            "Island",
-            "Island",
-            "Island"
-          ],
-          "graveyard": [
-            "Scenario Bear",
-            "Scenario Brute",
-            "Scenario Toy"
-          ]
+          "hand": ["Sail into the West"],
+          "battlefield": ["Forest", "Island", "Island", "Island"],
+          "graveyard": ["Scenario Bear", "Scenario Brute", "Scenario Toy"]
         }
       },
       "script": [
@@ -90,28 +77,21 @@
           "zone": {
             "player": "P1",
             "zone": "hand",
-            "has": [
-              "Scenario Bear",
-              "Scenario Brute"
-            ]
+            "has": ["Scenario Bear", "Scenario Brute"]
           }
         },
         {
           "zone": {
             "player": "P1",
             "zone": "graveyard",
-            "has": [
-              "Scenario Toy"
-            ]
+            "has": ["Scenario Toy"]
           }
         },
         {
           "zone": {
             "player": "P1",
             "zone": "exile",
-            "has": [
-              "Sail into the West"
-            ]
+            "has": ["Sail into the West"]
           }
         }
       ]

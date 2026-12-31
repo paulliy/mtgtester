@@ -23,9 +23,7 @@
     {
       "id": "judgment-of-alexander-strikes-back",
       "title": "Judgment of Alexander: verdict delivered",
-      "clauses": [
-        1
-      ],
+      "clauses": [1],
       "instructions": [
         "On P2’s turn, let Scenario Bear attack you.",
         "Cast Judgment of Alexander. Your commander is Scenario Chief, a 3/3.",
@@ -41,35 +39,22 @@
         "toPostcombatMain": true
       },
       "commanders": {
-        "P1": [
-          "Scenario Chief"
-        ]
+        "P1": ["Scenario Chief"]
       },
       "seats": {
         "P1": {
-          "hand": [
-            "Judgment of Alexander"
-          ],
-          "battlefield": [
-            "Scenario Chief",
-            "Plains",
-            "Plains",
-            "Plains"
-          ]
+          "hand": ["Judgment of Alexander"],
+          "battlefield": ["Scenario Chief", "Plains", "Plains", "Plains"]
         },
         "P2": {
-          "battlefield": [
-            "Scenario Bear"
-          ]
+          "battlefield": ["Scenario Bear"]
         }
       },
       "script": [
         {
           "player": "P2",
           "choose": "Declare attackers",
-          "targets": [
-            "P1"
-          ]
+          "targets": ["P1"]
         },
         {
           "player": "P1",
@@ -78,9 +63,7 @@
         {
           "player": "P1",
           "choose": "Declare blockers",
-          "targets": [
-            "__no_block__"
-          ]
+          "targets": ["__no_block__"]
         }
       ],
       "expect": [
@@ -94,9 +77,7 @@
           "zone": {
             "player": "P2",
             "zone": "graveyard",
-            "has": [
-              "Scenario Bear"
-            ]
+            "has": ["Scenario Bear"]
           }
         }
       ]

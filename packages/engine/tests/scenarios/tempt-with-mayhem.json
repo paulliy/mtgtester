@@ -13,9 +13,7 @@
     {
       "id": "tempt-with-mayhem-one-taker",
       "title": "Tempt with Mayhem: one taker",
-      "clauses": [
-        1
-      ],
+      "clauses": [1],
       "instructions": [
         "Cast Scenario Study Hall, then Tempt with Mayhem on it.",
         "P2 takes a copy. P3 and P4 don’t."
@@ -23,16 +21,8 @@
       "expectedOutcome": "You gain 3 life three times, for 49. P2 is at 43.",
       "seats": {
         "P1": {
-          "hand": [
-            "Tempt with Mayhem",
-            "Scenario Study Hall"
-          ],
-          "battlefield": [
-            "Mountain",
-            "Mountain",
-            "Mountain",
-            "Mountain"
-          ]
+          "hand": ["Tempt with Mayhem", "Scenario Study Hall"],
+          "battlefield": ["Mountain", "Mountain", "Mountain", "Mountain"]
         }
       },
       "script": [
@@ -43,9 +33,7 @@
         {
           "player": "P1",
           "choose": "/^Cast Tempt with Mayhem/",
-          "targets": [
-            "Scenario Study Hall"
-          ]
+          "targets": ["Scenario Study Hall"]
         },
         {
           "player": "P2",
