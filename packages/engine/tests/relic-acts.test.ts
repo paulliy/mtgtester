@@ -186,8 +186,6 @@ const stats = (card: string, power: number, toughness: number) => ({
 const board = (battlefield: unknown[], hand: string[] = [], rest = {}) =>
   ({ P1: { battlefield, hand, ...rest } }) as Play['seats'];
 
-const plains = (count: number) => many('Plains', count);
-const mountains = (count: number) => many('Mountain', count);
 const dead = (player: 'P1' | 'P2', ...has: string[]) => inZone(player, 'graveyard', { has });
 const throughCombat = { throughCombat: true, toPostcombatMain: true } as const;
 const attack = (count = 1) => p1('Declare attackers', many('P2', count));
