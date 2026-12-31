@@ -526,7 +526,8 @@ export type Value =
   | { kind: 'countersOnTarget'; target: EffectRef; counter: string }
   /** "Where X is that artifact's mana value" (Hoard-Smelter Dragon) — the target's mana value. */
   | { kind: 'manaValueOfTarget'; target: EffectRef }
-  | { kind: 'commanderCastCount'; player?: 'you' }
+  /** `target`: "each time they've cast a commander" (Commander's Insight), the targeted player. */
+  | { kind: 'commanderCastCount'; player?: 'you'; target?: EffectRef }
   /** Number of distinct colors in the controller's commanders' color identity. */
   | { kind: 'commanderIdentityColorCount' }
   /** Among the commanders the player owns on the battlefield or in the command zone (Visions of Glory). */

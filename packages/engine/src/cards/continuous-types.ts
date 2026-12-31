@@ -138,6 +138,8 @@ export type ContinuousOp =
    * a static ability whose own effect applies later, in layer 7d, with the creature as its source.
    */
   | { layer: 6; addStaticEffect: GrantedStaticEffect }
+  /** "Hexproof from blue and from black" (Veil of Summer, CR 702.11d). */
+  | { layer: 6; addHexproofFrom: Color[] }
   /** "Protection from white and from black" (CR 702.16). */
   | {
       layer: 6;
@@ -242,6 +244,8 @@ export interface Characteristics {
   grantedStaticEffects?: GrantedStaticEffect[];
   /** Qualities this permanent has protection from (CR 702.16). */
   protectionFrom: ProtectionQuality[];
+  /** The colors this permanent has hexproof from; losing hexproof loses these (CR 702.11). */
+  hexproofFrom?: Color[];
   /** The qualities in `protectionFrom` that only effects sparing Auras gave (CR 702.16n). */
   protectionSparingAuras?: ProtectionQuality[];
   /** Computed evasion from a layer-6 effect, separate from printed characteristics. */

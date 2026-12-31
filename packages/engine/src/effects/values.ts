@@ -581,7 +581,9 @@ export function evaluateValueIn(ctx: GameContext, value: Value, scope: ValueScop
       );
     }
     case 'commanderCastCount': {
-      const player = ctx.state.players.find((p) => p.id === scope.controllerId);
+      const id =
+        typeof value.target === 'number' ? scope.targets?.[value.target] : scope.controllerId;
+      const player = ctx.state.players.find((p) => p.id === id);
       if (!player || !player.commanderCastCount) return 0;
       return Object.values(player.commanderCastCount).reduce((sum, n) => sum + n, 0);
     }

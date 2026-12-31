@@ -770,6 +770,13 @@ function parseSpellAdditionalCostUntraced(line: string, card?: OracleCard): Abil
     return [
       { kind: 'sacrificeOther', selector: allOf(YOURS, ofType('Land')), halfRoundedUp: true },
     ];
+  if (m[1] === 'sacrifice a creature that dealt damage this turn')
+    return [
+      {
+        kind: 'sacrificeOther',
+        selector: allOf(YOURS, ofType('Creature'), { kind: 'didDamageThisTurn' }),
+      },
+    ];
   // "Return a creature you control to its owner's hand" (Familiar's Ruse): the joint payment of
   // `planSpellPayment` chooses the permanent.
   const returned = (m[1] as string).match(/^return an? ([a-z]+) you control to its owner's hand$/);

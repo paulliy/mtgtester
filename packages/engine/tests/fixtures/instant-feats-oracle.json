@@ -1,0 +1,767 @@
+{
+  "schemaVersion": 1,
+  "source": "packages/server/fixtures/edhrec-pinned-oracle.json",
+  "pinnedAt": "2026-12-31",
+  "cards": [
+    {
+      "sha256": "acd3a770820fd46082f1b90f438b9ac9fbaca75555af0fdd7e6caa7937a19a59",
+      "card": {
+        "oracleId": "e4a85647-0b8c-40b2-a5d5-43c78877ce36",
+        "scryfallId": "012f5195-10ab-4b32-a5de-a79341cd536a",
+        "name": "Aether Spike",
+        "manaCost": "{1}{U}",
+        "cmc": 2,
+        "colors": [
+          "U"
+        ],
+        "colorIdentity": [
+          "U"
+        ],
+        "typeLine": "Instant",
+        "supertypes": [],
+        "types": [
+          "Instant"
+        ],
+        "subtypes": [],
+        "oracleText": "Choose target spell. You get {E}{E} (two energy counters), then you may pay any amount of {E}. Counter that spell unless its controller pays {1} for each {E} paid this way.",
+        "power": null,
+        "toughness": null,
+        "loyalty": null,
+        "defense": null,
+        "keywords": [],
+        "layout": "normal",
+        "commanderLegality": "legal",
+        "isBasicLand": false
+      }
+    },
+    {
+      "sha256": "08de95a13785d9e4a3dc86883e392941176e0cfa6cc4dc2fa4afc479cdd5f8a7",
+      "card": {
+        "oracleId": "46db3dc2-9eb1-4be3-96f9-0013119fcd97",
+        "scryfallId": "442f0af0-b745-49f2-9e95-2688403fc995",
+        "name": "Ancient Excavation",
+        "manaCost": "{2}{U}{B}",
+        "cmc": 4,
+        "colors": [
+          "B",
+          "U"
+        ],
+        "colorIdentity": [
+          "B",
+          "U"
+        ],
+        "typeLine": "Instant",
+        "supertypes": [],
+        "types": [
+          "Instant"
+        ],
+        "subtypes": [],
+        "oracleText": "Draw cards equal to the number of cards in your hand, then discard a card for each card drawn this way.\nBasic landcycling {2} ({2}, Discard this card: Search your library for a basic land card, reveal it, put it into your hand, then shuffle.)",
+        "power": null,
+        "toughness": null,
+        "loyalty": null,
+        "defense": null,
+        "keywords": [
+          "Landcycling",
+          "Basic landcycling",
+          "Typecycling",
+          "Cycling"
+        ],
+        "layout": "normal",
+        "commanderLegality": "legal",
+        "isBasicLand": false
+      }
+    },
+    {
+      "sha256": "889daba1320289e6a4caf988633aed20ba22c6e654349527f2f93be8e2682aef",
+      "card": {
+        "oracleId": "670df8be-21cd-49d8-92e3-d7cc38b256d6",
+        "scryfallId": "3fc7210c-da23-4cec-9195-4de75587f40f",
+        "name": "Back for More",
+        "manaCost": "{4}{B}{G}",
+        "cmc": 6,
+        "colors": [
+          "B",
+          "G"
+        ],
+        "colorIdentity": [
+          "B",
+          "G"
+        ],
+        "typeLine": "Instant",
+        "supertypes": [],
+        "types": [
+          "Instant"
+        ],
+        "subtypes": [],
+        "oracleText": "Return target creature card from your graveyard to the battlefield. When you do, it fights up to one target creature you don't control. (Each deals damage equal to its power to the other.)",
+        "power": null,
+        "toughness": null,
+        "loyalty": null,
+        "defense": null,
+        "keywords": [
+          "Fight"
+        ],
+        "layout": "normal",
+        "commanderLegality": "legal",
+        "isBasicLand": false
+      }
+    },
+    {
+      "sha256": "f94d8de238606b09a2b7a284f4e69dfe182380f936a0d9e6890fb54f3a3d9157",
+      "card": {
+        "oracleId": "c5b85aa7-6a76-4fe2-a63e-4f376b6c9af7",
+        "scryfallId": "d2cf2cd1-f7b3-4a23-a23a-6eb0af5451cf",
+        "name": "Battlefield Improvisation",
+        "manaCost": "{1}{W}",
+        "cmc": 2,
+        "colors": [
+          "W"
+        ],
+        "colorIdentity": [
+          "W"
+        ],
+        "typeLine": "Instant",
+        "supertypes": [],
+        "types": [
+          "Instant"
+        ],
+        "subtypes": [],
+        "oracleText": "Target creature gets +2/+2 until end of turn. If that creature is attacking, you may attach any number of Equipment you control to it.",
+        "power": null,
+        "toughness": null,
+        "loyalty": null,
+        "defense": null,
+        "keywords": [],
+        "layout": "normal",
+        "commanderLegality": "legal",
+        "isBasicLand": false
+      }
+    },
+    {
+      "sha256": "140f79dc15eb8ac68eeaf84a1eeaa7ba44c28e396c3e9c30260a750cecc4c0b6",
+      "card": {
+        "oracleId": "873694c0-c100-4d24-a74f-1ab26442dd18",
+        "scryfallId": "151eab82-d20f-433b-b3bb-1d44e2871d5c",
+        "name": "Brush Off",
+        "manaCost": "{2}{U}{U}",
+        "cmc": 4,
+        "colors": [
+          "U"
+        ],
+        "colorIdentity": [
+          "U"
+        ],
+        "typeLine": "Instant",
+        "supertypes": [],
+        "types": [
+          "Instant"
+        ],
+        "subtypes": [],
+        "oracleText": "This spell costs {1}{U} less to cast if it targets an instant or sorcery spell.\nCounter target spell.",
+        "power": null,
+        "toughness": null,
+        "loyalty": null,
+        "defense": null,
+        "keywords": [],
+        "layout": "normal",
+        "commanderLegality": "legal",
+        "isBasicLand": false
+      }
+    },
+    {
+      "sha256": "f6b2f7ccc13390aa7356a1a872b497b10628d1d0251735ad1d9020c0c1b014b8",
+      "card": {
+        "oracleId": "324af60d-142b-4b6c-afe9-6aa36267d5ee",
+        "scryfallId": "85edf6f9-b863-41e2-bb51-857ea2798090",
+        "name": "Chance for Glory",
+        "manaCost": "{1}{R}{W}",
+        "cmc": 3,
+        "colors": [
+          "R",
+          "W"
+        ],
+        "colorIdentity": [
+          "R",
+          "W"
+        ],
+        "typeLine": "Instant",
+        "supertypes": [],
+        "types": [
+          "Instant"
+        ],
+        "subtypes": [],
+        "oracleText": "Creatures you control gain indestructible. Take an extra turn after this one. At the beginning of that turn's end step, you lose the game.",
+        "power": null,
+        "toughness": null,
+        "loyalty": null,
+        "defense": null,
+        "keywords": [],
+        "layout": "normal",
+        "commanderLegality": "legal",
+        "isBasicLand": false
+      }
+    },
+    {
+      "sha256": "f3a8e31d96e381adeb71767673536741517d25ee209cd97f90aaaba5ed758c85",
+      "card": {
+        "oracleId": "54d7d7f8-22cd-4859-b203-924d248b422b",
+        "scryfallId": "1a40e4da-a631-4423-b70f-701b27b09f79",
+        "name": "Commander's Insight",
+        "manaCost": "{X}{U}{U}{U}",
+        "cmc": 3,
+        "colors": [
+          "U"
+        ],
+        "colorIdentity": [
+          "U"
+        ],
+        "typeLine": "Instant",
+        "supertypes": [],
+        "types": [
+          "Instant"
+        ],
+        "subtypes": [],
+        "oracleText": "Target player draws X cards plus an additional card for each time they've cast a commander from the command zone this game.",
+        "power": null,
+        "toughness": null,
+        "loyalty": null,
+        "defense": null,
+        "keywords": [],
+        "layout": "normal",
+        "commanderLegality": "legal",
+        "isBasicLand": false
+      }
+    },
+    {
+      "sha256": "a0c8c9fd1c938ffb0809c239ed56feee6c26b67246f8d5b3929bcb0ae2c24c70",
+      "card": {
+        "oracleId": "949a02ad-7530-4b2b-a1e3-0c70324e23d6",
+        "scryfallId": "f2206ff3-f02b-4598-b14b-9db0428f5aeb",
+        "name": "Dead Before Sunrise",
+        "manaCost": "{3}{R}",
+        "cmc": 4,
+        "colors": [
+          "R"
+        ],
+        "colorIdentity": [
+          "R"
+        ],
+        "typeLine": "Instant",
+        "supertypes": [],
+        "types": [
+          "Instant"
+        ],
+        "subtypes": [],
+        "oracleText": "Until end of turn, outlaw creatures you control get +1/+0 and gain \"{T}: This creature deals damage equal to its power to target creature.\" (Assassins, Mercenaries, Pirates, Rogues, and Warlocks are outlaws.)",
+        "power": null,
+        "toughness": null,
+        "loyalty": null,
+        "defense": null,
+        "keywords": [],
+        "layout": "normal",
+        "commanderLegality": "legal",
+        "isBasicLand": false
+      }
+    },
+    {
+      "sha256": "47a75027354658034b2424010cb27ae73f2f08d01498abcb19d1855069f2b42c",
+      "card": {
+        "oracleId": "69e12b1f-0fd9-43a9-b3db-fe08290442c6",
+        "scryfallId": "dcee6a8a-c3a8-43bc-beb9-be30d03ab952",
+        "name": "Invert Polarity",
+        "manaCost": "{U}{U}{R}",
+        "cmc": 3,
+        "colors": [
+          "R",
+          "U"
+        ],
+        "colorIdentity": [
+          "R",
+          "U"
+        ],
+        "typeLine": "Instant",
+        "supertypes": [],
+        "types": [
+          "Instant"
+        ],
+        "subtypes": [],
+        "oracleText": "Choose target spell, then flip a coin. If you win the flip, gain control of that spell and you may choose new targets for it. If you lose the flip, counter that spell.",
+        "power": null,
+        "toughness": null,
+        "loyalty": null,
+        "defense": null,
+        "keywords": [],
+        "layout": "normal",
+        "commanderLegality": "legal",
+        "isBasicLand": false
+      }
+    },
+    {
+      "sha256": "7a798c3537fcbbf4562975895df48b8fab119cd7bd98ea5ccae02acb38c1970e",
+      "card": {
+        "oracleId": "a43e98d1-684a-4198-bc7e-877b9f6d5357",
+        "scryfallId": "4bf08071-fbf8-463e-9a57-59dbf0280dd8",
+        "name": "Isildur's Fateful Strike",
+        "manaCost": "{2}{B}{B}",
+        "cmc": 4,
+        "colors": [
+          "B"
+        ],
+        "colorIdentity": [
+          "B"
+        ],
+        "typeLine": "Legendary Instant",
+        "supertypes": [
+          "Legendary"
+        ],
+        "types": [
+          "Instant"
+        ],
+        "subtypes": [],
+        "oracleText": "(You may cast a legendary instant only if you control a legendary creature or planeswalker.)\nDestroy target creature. If its controller has more than four cards in hand, they exile cards from their hand equal to the difference.",
+        "power": null,
+        "toughness": null,
+        "loyalty": null,
+        "defense": null,
+        "keywords": [],
+        "layout": "normal",
+        "commanderLegality": "legal",
+        "isBasicLand": false
+      }
+    },
+    {
+      "sha256": "ebda1a4c2fe71837b99b94dcfbdcce9f9892e951cb259b1d57f54a2055fa6ede",
+      "card": {
+        "oracleId": "c4660b3c-a234-4a3e-83e7-e2fa9d556685",
+        "scryfallId": "b2d9c467-6e56-401c-ade1-95dad7e4e766",
+        "name": "Lethal Scheme",
+        "manaCost": "{2}{B}{B}",
+        "cmc": 4,
+        "colors": [
+          "B"
+        ],
+        "colorIdentity": [
+          "B"
+        ],
+        "typeLine": "Instant",
+        "supertypes": [],
+        "types": [
+          "Instant"
+        ],
+        "subtypes": [],
+        "oracleText": "Convoke (Your creatures can help cast this spell. Each creature you tap while casting this spell pays for {1} or one mana of that creature's color.)\nDestroy target creature or planeswalker. Each creature that convoked this spell connives. (Draw a card, then discard a card. If you discarded a nonland card, put a +1/+1 counter on that creature.)",
+        "power": null,
+        "toughness": null,
+        "loyalty": null,
+        "defense": null,
+        "keywords": [
+          "Connive",
+          "Convoke"
+        ],
+        "layout": "normal",
+        "commanderLegality": "legal",
+        "isBasicLand": false
+      }
+    },
+    {
+      "sha256": "7265fe80a968cf01a77ea411be21730c5edf9d184a17a2a3bf4748e10b8ab8dc",
+      "card": {
+        "oracleId": "2daa5b89-e772-4a2b-ad52-bbbf148c7b2f",
+        "scryfallId": "4a778448-bcdd-4294-a947-fcadbffaac56",
+        "name": "Mutational Advantage",
+        "manaCost": "{1}{G}{U}",
+        "cmc": 3,
+        "colors": [
+          "G",
+          "U"
+        ],
+        "colorIdentity": [
+          "G",
+          "U"
+        ],
+        "typeLine": "Instant",
+        "supertypes": [],
+        "types": [
+          "Instant"
+        ],
+        "subtypes": [],
+        "oracleText": "Permanents you control with counters on them gain hexproof and indestructible until end of turn. Prevent all damage that would be dealt to those permanents this turn. Proliferate. (Choose any number of permanents and/or players, then give each another counter of each kind already there.)",
+        "power": null,
+        "toughness": null,
+        "loyalty": null,
+        "defense": null,
+        "keywords": [
+          "Proliferate"
+        ],
+        "layout": "normal",
+        "commanderLegality": "legal",
+        "isBasicLand": false
+      }
+    },
+    {
+      "sha256": "4b46e9c2d20a592bbee101c774b272d15748cbeec1ea4ea859a5eb640ad6c118",
+      "card": {
+        "oracleId": "611bfaa6-b098-48d9-9e49-1e7dc8687f15",
+        "scryfallId": "71701c28-f113-4d38-8fd3-a19cd9749661",
+        "name": "Repulsive Mutation",
+        "manaCost": "{X}{G}{U}",
+        "cmc": 2,
+        "colors": [
+          "G",
+          "U"
+        ],
+        "colorIdentity": [
+          "G",
+          "U"
+        ],
+        "typeLine": "Instant",
+        "supertypes": [],
+        "types": [
+          "Instant"
+        ],
+        "subtypes": [],
+        "oracleText": "Put X +1/+1 counters on target creature you control. Then counter up to one target spell unless its controller pays mana equal to the greatest power among creatures you control.",
+        "power": null,
+        "toughness": null,
+        "loyalty": null,
+        "defense": null,
+        "keywords": [],
+        "layout": "normal",
+        "commanderLegality": "legal",
+        "isBasicLand": false
+      }
+    },
+    {
+      "sha256": "944014090270ddb029416a85ccbc62ec5b0bf61515345341510ab4d5c28398b5",
+      "card": {
+        "oracleId": "9d136448-7331-4a61-b2ad-cfeb23dfa464",
+        "scryfallId": "c021868f-9ab8-4a52-b12e-3cc35c9d67f0",
+        "name": "Ride Down",
+        "manaCost": "{R}{W}",
+        "cmc": 2,
+        "colors": [
+          "R",
+          "W"
+        ],
+        "colorIdentity": [
+          "R",
+          "W"
+        ],
+        "typeLine": "Instant",
+        "supertypes": [],
+        "types": [
+          "Instant"
+        ],
+        "subtypes": [],
+        "oracleText": "Destroy target blocking creature. Creatures that were blocked by that creature this combat gain trample until end of turn.",
+        "power": null,
+        "toughness": null,
+        "loyalty": null,
+        "defense": null,
+        "keywords": [],
+        "layout": "normal",
+        "commanderLegality": "legal",
+        "isBasicLand": false
+      }
+    },
+    {
+      "sha256": "cbb8404f3c82fd31567673c5efa8b6e28b545c35297a0252f76631ffbcbb4e20",
+      "card": {
+        "oracleId": "bbd569cc-bc21-46df-b8eb-5b5bcd8fe762",
+        "scryfallId": "70a25a3a-c12a-49d3-8a91-a108dfa9d3c5",
+        "name": "Rush of Inspiration // Crackling Falls",
+        "manaCost": "{1}{U/R}{U/R}",
+        "cmc": 3,
+        "colors": [
+          "R",
+          "U"
+        ],
+        "colorIdentity": [
+          "R",
+          "U"
+        ],
+        "typeLine": "Instant",
+        "supertypes": [],
+        "types": [
+          "Instant"
+        ],
+        "subtypes": [],
+        "oracleText": "Draw two cards. Then discard a card at random unless you pay {E}{E} (two energy counters).",
+        "power": null,
+        "toughness": null,
+        "loyalty": null,
+        "defense": null,
+        "keywords": [],
+        "layout": "modal_dfc",
+        "commanderLegality": "legal",
+        "isBasicLand": false,
+        "backFace": {
+          "name": "Crackling Falls",
+          "typeLine": "Land",
+          "oracleText": "This land enters tapped.\n{T}: Add {U} or {R}.",
+          "manaCost": null,
+          "colors": [],
+          "power": null,
+          "toughness": null,
+          "loyalty": null,
+          "defense": null
+        }
+      }
+    },
+    {
+      "sha256": "9802b68bf74d063accdb14156cbd8c6771984e93f48ed7876bf045a41d3818a9",
+      "card": {
+        "oracleId": "f33d1132-064d-42f1-8814-95d27fde8bf8",
+        "scryfallId": "9b0205cb-c163-4332-9624-394e1024bf6a",
+        "name": "Shadow of the Grave",
+        "manaCost": "{1}{B}",
+        "cmc": 2,
+        "colors": [
+          "B"
+        ],
+        "colorIdentity": [
+          "B"
+        ],
+        "typeLine": "Instant",
+        "supertypes": [],
+        "types": [
+          "Instant"
+        ],
+        "subtypes": [],
+        "oracleText": "Return to your hand all cards in your graveyard that you cycled or discarded this turn.",
+        "power": null,
+        "toughness": null,
+        "loyalty": null,
+        "defense": null,
+        "keywords": [],
+        "layout": "normal",
+        "commanderLegality": "legal",
+        "isBasicLand": false
+      }
+    },
+    {
+      "sha256": "078949325a1bae10f6520863c8b77546fce4feb191e1a70d698ac84cb6cf4d2f",
+      "card": {
+        "oracleId": "1a8185ed-636b-49ad-bf24-2ab02c7fb91e",
+        "scryfallId": "2270642d-fe2a-4265-aff0-a24a43ebe0a1",
+        "name": "Swallowed by Leviathan",
+        "manaCost": "{2}{U}",
+        "cmc": 3,
+        "colors": [
+          "U"
+        ],
+        "colorIdentity": [
+          "U"
+        ],
+        "typeLine": "Instant",
+        "supertypes": [],
+        "types": [
+          "Instant"
+        ],
+        "subtypes": [],
+        "oracleText": "Choose target spell. Surveil 2, then counter the chosen spell unless its controller pays {1} for each card in your graveyard. (To surveil 2, look at the top two cards of your library, then put any number of them into your graveyard and the rest on top of your library in any order.)",
+        "power": null,
+        "toughness": null,
+        "loyalty": null,
+        "defense": null,
+        "keywords": [
+          "Surveil"
+        ],
+        "layout": "normal",
+        "commanderLegality": "legal",
+        "isBasicLand": false
+      }
+    },
+    {
+      "sha256": "f0af4246e3dc298a2a0ad2e6617aba1fe4a808bf2a42a1ffd56004a346306af3",
+      "card": {
+        "oracleId": "5483f787-7aca-4efe-a39a-ea29f8c07f0d",
+        "scryfallId": "e4b9260b-0993-42c5-9bcf-87ab394d51db",
+        "name": "Treacherous Greed",
+        "manaCost": "{1}{W}{B}",
+        "cmc": 3,
+        "colors": [
+          "B",
+          "W"
+        ],
+        "colorIdentity": [
+          "B",
+          "W"
+        ],
+        "typeLine": "Instant",
+        "supertypes": [],
+        "types": [
+          "Instant"
+        ],
+        "subtypes": [],
+        "oracleText": "As an additional cost to cast this spell, sacrifice a creature that dealt damage this turn.\nDraw three cards. Each opponent loses 3 life and you gain 3 life.",
+        "power": null,
+        "toughness": null,
+        "loyalty": null,
+        "defense": null,
+        "keywords": [],
+        "layout": "normal",
+        "commanderLegality": "legal",
+        "isBasicLand": false
+      }
+    },
+    {
+      "sha256": "f8f42c502bd33817a4ea5039fdcafa708b814e3187276cbea996cc9db1938e9f",
+      "card": {
+        "oracleId": "c9f2f0ae-5869-43dc-a225-4dfe3d37c166",
+        "scryfallId": "041606a6-d20b-4241-ae5a-2dd004c47487",
+        "name": "Urge to Feed",
+        "manaCost": "{B}{B}",
+        "cmc": 2,
+        "colors": [
+          "B"
+        ],
+        "colorIdentity": [
+          "B"
+        ],
+        "typeLine": "Instant",
+        "supertypes": [],
+        "types": [
+          "Instant"
+        ],
+        "subtypes": [],
+        "oracleText": "Target creature gets -3/-3 until end of turn. You may tap any number of untapped Vampire creatures you control. If you do, put a +1/+1 counter on each of those Vampires.",
+        "power": null,
+        "toughness": null,
+        "loyalty": null,
+        "defense": null,
+        "keywords": [],
+        "layout": "normal",
+        "commanderLegality": "legal",
+        "isBasicLand": false
+      }
+    },
+    {
+      "sha256": "256a6ef465be7997464559d8d21d6db3f888d0e201c6f3956179cf67181f97a7",
+      "card": {
+        "oracleId": "8e94ccdb-5978-440b-b7cd-11c7ca6b2c98",
+        "scryfallId": "116d4030-acd2-4aa2-8254-aaaff1264459",
+        "name": "You Cannot Pass!",
+        "manaCost": "{W}",
+        "cmc": 1,
+        "colors": [
+          "W"
+        ],
+        "colorIdentity": [
+          "W"
+        ],
+        "typeLine": "Instant",
+        "supertypes": [],
+        "types": [
+          "Instant"
+        ],
+        "subtypes": [],
+        "oracleText": "Destroy target creature that blocked or was blocked by a legendary creature this turn.",
+        "power": null,
+        "toughness": null,
+        "loyalty": null,
+        "defense": null,
+        "keywords": [],
+        "layout": "normal",
+        "commanderLegality": "legal",
+        "isBasicLand": false
+      }
+    },
+    {
+      "sha256": "5708fb8f69fb1eb0881db05e986d507dcab8e3523122179664b252b7d4474dab",
+      "card": {
+        "oracleId": "39bf633c-41a6-496d-8aef-1ab7befb503d",
+        "scryfallId": "8e591a23-15c3-4a65-a9d2-d1ce0f83552c",
+        "name": "Yuna's Whistle",
+        "manaCost": "{1}{G}{G}",
+        "cmc": 3,
+        "colors": [
+          "G"
+        ],
+        "colorIdentity": [
+          "G"
+        ],
+        "typeLine": "Instant",
+        "supertypes": [],
+        "types": [
+          "Instant"
+        ],
+        "subtypes": [],
+        "oracleText": "Reveal cards from the top of your library until you reveal a creature card. Put that card into your hand and the rest on the bottom of your library in a random order. When you reveal a creature card this way, put X +1/+1 counters on target creature you control, where X is the mana value of that card.",
+        "power": null,
+        "toughness": null,
+        "loyalty": null,
+        "defense": null,
+        "keywords": [],
+        "layout": "normal",
+        "commanderLegality": "legal",
+        "isBasicLand": false
+      }
+    },
+    {
+      "sha256": "4699d2a7f5e09f32af8c8459ec3a10b764bffc08ee67bf27e547bd927d2d2d82",
+      "card": {
+        "oracleId": "ae27fa09-ab73-44b4-8e86-44d626ec221d",
+        "scryfallId": "f91afbaf-e035-47cd-b493-0d5817fefa76",
+        "name": "Zimone's Hypothesis",
+        "manaCost": "{3}{U}{U}",
+        "cmc": 5,
+        "colors": [
+          "U"
+        ],
+        "colorIdentity": [
+          "U"
+        ],
+        "typeLine": "Instant",
+        "supertypes": [],
+        "types": [
+          "Instant"
+        ],
+        "subtypes": [],
+        "oracleText": "You may put a +1/+1 counter on a creature. Then choose odd or even. Return each creature with power of the chosen quality to its owner's hand. (Zero is even.)",
+        "power": null,
+        "toughness": null,
+        "loyalty": null,
+        "defense": null,
+        "keywords": [],
+        "layout": "normal",
+        "commanderLegality": "legal",
+        "isBasicLand": false
+      }
+    },
+    {
+      "sha256": "18aae790cfc2925fdc6e6fbd82ff965b94fcc4ca3e04e671ec664a4d41f7c972",
+      "card": {
+        "oracleId": "17e11f0c-4ac7-4060-9e0b-27cd5c151e50",
+        "scryfallId": "04839717-d2f9-481d-9d13-e4038dbcbb0e",
+        "name": "Zoyowa's Justice",
+        "manaCost": "{1}{R}",
+        "cmc": 2,
+        "colors": [
+          "R"
+        ],
+        "colorIdentity": [
+          "R"
+        ],
+        "typeLine": "Instant",
+        "supertypes": [],
+        "types": [
+          "Instant"
+        ],
+        "subtypes": [],
+        "oracleText": "The owner of target artifact or creature with mana value 1 or greater shuffles it into their library. Then that player discovers X, where X is its mana value. (They exile cards from the top of their library until they exile a nonland card with that mana value or less. They cast it without paying its mana cost or put it into their hand. They put the rest on the bottom in a random order.)",
+        "power": null,
+        "toughness": null,
+        "loyalty": null,
+        "defense": null,
+        "keywords": [
+          "Discover"
+        ],
+        "layout": "normal",
+        "commanderLegality": "legal",
+        "isBasicLand": false
+      }
+    }
+  ]
+}
