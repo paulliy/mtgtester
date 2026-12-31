@@ -1,0 +1,66 @@
+{
+  "schemaVersion": 1,
+  "card": "Battlefield Improvisation",
+  "supportCards": [
+    {
+      "name": "Scenario Bear",
+      "typeLine": "Creature — Bear",
+      "manaCost": "{1}",
+      "oracleText": "",
+      "power": "2",
+      "toughness": "2"
+    },
+    {
+      "name": "Scenario Blade",
+      "typeLine": "Artifact — Equipment",
+      "manaCost": "{1}",
+      "oracleText": "Equipped creature gets +1/+1.\nEquip {3}"
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "battlefield-improvisation-grabs-a-blade",
+      "title": "Battlefield Improvisation: whatever’s handy",
+      "clauses": [1],
+      "instructions": [
+        "Attack P2 with Scenario Bear.",
+        "Cast Battlefield Improvisation on it and attach Scenario Blade."
+      ],
+      "expectedOutcome": "Scenario Bear deals 5 damage, so P2 is at 35 life.",
+      "continue": {
+        "throughCombat": true,
+        "toPostcombatMain": true
+      },
+      "seats": {
+        "P1": {
+          "hand": ["Battlefield Improvisation"],
+          "battlefield": ["Scenario Bear", "Scenario Blade", "Plains", "Plains"]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "Declare attackers",
+          "targets": ["P2"]
+        },
+        {
+          "player": "P1",
+          "choose": "/^Cast Battlefield Improvisation/",
+          "targets": ["Scenario Bear"]
+        },
+        {
+          "player": "P1",
+          "choose": "/Scenario Blade/"
+        }
+      ],
+      "expect": [
+        {
+          "life": {
+            "player": "P2",
+            "equals": 35
+          }
+        }
+      ]
+    }
+  ]
+}

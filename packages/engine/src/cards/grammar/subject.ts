@@ -472,7 +472,7 @@ const QUALIFIERS: Record<string, Selector> = {
 };
 
 /** "Outlaw" (CR 700.12): an Assassin, Mercenary, Pirate, Rogue, or Warlock. */
-const OUTLAW: Selector = anyOf(
+export const OUTLAW: Selector = anyOf(
   ...['Assassin', 'Mercenary', 'Pirate', 'Rogue', 'Warlock'].map((subtype) => ofSubtype(subtype)),
 );
 
@@ -1561,6 +1561,14 @@ function parseTargetClauseUntraced(
     const damaged: Selector = { kind: 'dealtDamageThisTurn' };
     filter = filter === undefined ? damaged : allOf(filter, damaged);
     cleaned = damagedClause[1] as string;
+  }
+
+  // "sacrifice a creature that dealt damage this turn" (Treacherous Greed).
+  const dealer = cleaned.match(/^(.+) that dealt damage this turn$/);
+  if (dealer !== null) {
+    const dealt: Selector = { kind: 'didDamageThisTurn' };
+    filter = filter === undefined ? dealt : allOf(filter, dealt);
+    cleaned = dealer[1] as string;
   }
 
   // "target creature that dealt damage to you this turn" (Spear of Heliod).

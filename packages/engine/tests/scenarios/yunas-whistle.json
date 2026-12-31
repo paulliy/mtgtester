@@ -1,0 +1,63 @@
+{
+  "schemaVersion": 1,
+  "card": "Yuna's Whistle",
+  "supportCards": [
+    {
+      "name": "Scenario Bear",
+      "typeLine": "Creature — Bear",
+      "manaCost": "{1}",
+      "oracleText": "",
+      "power": "2",
+      "toughness": "2"
+    },
+    {
+      "name": "Scenario Brute",
+      "typeLine": "Creature — Ogre",
+      "manaCost": "{2}",
+      "oracleText": "",
+      "power": "4",
+      "toughness": "4"
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "yunas-whistle-calls-a-brute",
+      "title": "Yuna’s Whistle: here, boy",
+      "clauses": [1],
+      "instructions": [
+        "Cast Yuna’s Whistle. You reveal an Island, then Scenario Brute.",
+        "Put the counters on Scenario Bear."
+      ],
+      "expectedOutcome": "Scenario Brute is in your hand, and Scenario Bear has two +1/+1 counters.",
+      "seats": {
+        "P1": {
+          "hand": ["Yuna's Whistle"],
+          "battlefield": ["Scenario Bear", "Forest", "Forest", "Forest"],
+          "libraryTop": ["Island", "Scenario Brute"]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/^Cast Yuna's Whistle/"
+        }
+      ],
+      "expect": [
+        {
+          "stats": {
+            "card": "Scenario Bear",
+            "power": 4,
+            "toughness": 4
+          }
+        },
+        {
+          "zone": {
+            "player": "P1",
+            "zone": "hand",
+            "has": ["Scenario Brute"]
+          }
+        }
+      ]
+    }
+  ]
+}

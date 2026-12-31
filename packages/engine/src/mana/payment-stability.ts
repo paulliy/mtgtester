@@ -341,6 +341,7 @@ const OPS_OUTSIDE_PAYMENT = [
   'addRoomAbilityTrigger',
   // Only the kinds in `GRANTABLE_RULE_STATICS` are granted, and no payment reads one of those.
   'addRuleStatic',
+  'addHexproofFrom',
   'addProtection',
   'addProtectionFromChosenColor',
   'addProtectionFromChosenCreatureType',

@@ -518,6 +518,9 @@ export function cardZoneCandidate(
     get hasManaAbility() {
       return def.manaAbilities.length > 0;
     },
+    ...(card.zone === 'graveyard' && card.discardedTurn === ctx.state.turnNumber
+      ? { discardedThisTurn: true }
+      : {}),
     ...(card.zone === 'graveyard' && card.enteredGraveyard?.turn === ctx.state.turnNumber
       ? {
           putIntoGraveyardThisTurn: card.enteredGraveyard.fromBattlefield
@@ -1016,15 +1019,15 @@ export function colorsStopTargeting(
   kind: 'spell' | 'ability' | undefined,
 ): boolean {
   if (source === undefined || source.colors.length === 0) return false;
+  const shieldedFrom =
+    target.permanent === undefined
+      ? (ctx.state.hexproofFromColors ?? [])
+          .filter((shield) => shield.playerId === target.player)
+          .flatMap((shield) => shield.colors)
+      : (computeCharacteristics(ctx, target.permanent).hexproofFrom ?? []);
   if (
     target.player !== controllerId &&
-    ctx.state.hexproofFromColors?.some(
-      (shield) =>
-        shield.colors.some((color) => source.colors.includes(color)) &&
-        (target.permanent === undefined
-          ? shield.playerId === target.player
-          : shield.objectIds.includes(target.permanent.id)),
-    ) === true &&
+    shieldedFrom.some((color) => source.colors.includes(color)) &&
     !hexproofIgnored(ctx, controllerId, target)
   )
     return true;

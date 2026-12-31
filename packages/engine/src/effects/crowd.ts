@@ -100,7 +100,7 @@ export function* tapAnyNumber(
   ctx: GameContext,
   source: EffectSource,
   selector: Selector,
-): GameGen<number> {
+): GameGen<readonly EnginePermanent[]> {
   const candidates = ctx.state.battlefield.filter(
     (perm) => !perm.tapped && matchesSelector(ctx, perm, selector, source),
   );
@@ -122,7 +122,7 @@ export function* tapAnyNumber(
       'becomesTapped',
       chosen.map((permanent) => ({ permanent })),
     );
-  return chosen.length;
+  return chosen;
 }
 
 /** "Attach any number of Equipment you control to target creature you control" (Beatrix). */

@@ -4651,6 +4651,24 @@ function parseRuleStaticLine(lower: string, card: OracleCard): RuleStatic[] | nu
         return null;
       }
     }
+    // "This spell costs {1}{U} less to cast if it targets an instant or sorcery spell." (Brush Off).
+    const mixed = lower.match(
+      /^this spell costs \{(\d+)\}\{([wubrg])\} less to cast if it targets an instant or sorcery spell$/,
+    );
+    if (mixed !== null)
+      return [
+        {
+          kind: 'costReduction',
+          amount: constant(Number(mixed[1])),
+          coloredAmount: {
+            ...emptyCost(),
+            colored: { ...emptyCost().colored, [(mixed[2] as string).toUpperCase()]: 1 },
+          },
+          selfOnly: true,
+          targetFilter: anyOf(ofType('Instant'), ofType('Sorcery')),
+          targetsSpell: true,
+        },
+      ];
     // "as long as you've drawn two or more cards this turn" (Gwaihir) reads the same way.
     const ifControl = lower.match(
       /^(?:this spell|~) costs \{(\d+)\} less to cast (?:if|as long as) (.+)$/,

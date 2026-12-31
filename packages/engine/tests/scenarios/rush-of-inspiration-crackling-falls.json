@@ -1,0 +1,46 @@
+{
+  "schemaVersion": 1,
+  "card": "Rush of Inspiration // Crackling Falls",
+  "supportCards": [],
+  "scenarios": [
+    {
+      "id": "rush-of-inspiration-paid-in-energy",
+      "title": "Rush of Inspiration: keep them all",
+      "clauses": [1],
+      "instructions": ["Cast Rush of Inspiration.", "Pay {E}{E}."],
+      "expectedOutcome": "You drew two cards and discarded nothing.",
+      "seats": {
+        "P1": {
+          "hand": ["Rush of Inspiration // Crackling Falls"],
+          "battlefield": ["Island", "Island", "Island"],
+          "energy": 2
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/^Cast Rush of Inspiration/"
+        },
+        {
+          "player": "P1",
+          "choose": "/^Pay/"
+        }
+      ],
+      "expect": [
+        {
+          "energy": {
+            "player": "P1",
+            "equals": 0
+          }
+        },
+        {
+          "event": {
+            "type": "draw",
+            "payload": "P1",
+            "count": 2
+          }
+        }
+      ]
+    }
+  ]
+}

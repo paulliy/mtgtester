@@ -1,0 +1,43 @@
+{
+  "schemaVersion": 1,
+  "card": "Chance for Glory",
+  "supportCards": [
+    {
+      "name": "Scenario Bear",
+      "typeLine": "Creature — Bear",
+      "manaCost": "{1}",
+      "oracleText": "",
+      "power": "2",
+      "toughness": "2"
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "chance-for-glory-is-one-last-turn",
+      "title": "Chance for Glory: all or nothing",
+      "clauses": [1],
+      "instructions": ["Cast Chance for Glory."],
+      "expectedOutcome": "Scenario Bear has indestructible, and it stays indestructible.",
+      "seats": {
+        "P1": {
+          "hand": ["Chance for Glory"],
+          "battlefield": ["Scenario Bear", "Mountain", "Mountain", "Plains"]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/^Cast Chance for Glory/"
+        }
+      ],
+      "expect": [
+        {
+          "keywords": {
+            "card": "Scenario Bear",
+            "has": ["indestructible"]
+          }
+        }
+      ]
+    }
+  ]
+}

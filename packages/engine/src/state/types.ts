@@ -377,6 +377,8 @@ export interface EnginePermanent extends PermanentState, EngineObject, CastRecor
   blockedByOrdered: ObjectId[];
   /** The turn this object was last dealt damage ("was dealt damage this turn"); a new object has none. */
   dealtDamageTurn?: number;
+  /** The turn it last blocked, or was blocked by, a legendary creature (You Cannot Pass!). */
+  metLegendInCombatTurn?: number;
   /** True once a deathtouch source has damaged this creature this turn (CR 704.5h). */
   damagedByDeathtouch: boolean;
   /** The objects that dealt this permanent damage this turn ("dealt damage by this creature this turn"). */
@@ -601,6 +603,8 @@ export interface EngineCardObject extends EngineObject, CastRecord {
   colorsOfManaSpentToCast?: number;
   /** Creatures tapped for convoke to cast this card, retained until it enters. */
   creaturesConvokedToCast?: number;
+  /** The permanents tapped to convoke it (Lethal Scheme). */
+  convokedByIds?: ObjectId[];
   /** When this card arrived in the graveyard, for a static ability that works there (Anger). */
   graveyardTimestamp?: number;
   /** The turn this card was put into the graveyard it is in, and whether from the battlefield. */
@@ -1007,6 +1011,7 @@ export interface UntilEotEffect extends ContinuousEffect {
     | 'ptDelta'
     | 'grantKeyword'
     | 'grantProtection'
+    | 'grantHexproofFrom'
     | 'denyKeywords'
     | 'loseKeywords'
     | 'rewrite'
@@ -1034,6 +1039,8 @@ export interface UntilEotEffect extends ContinuousEffect {
    * op (`addProtection`) rather than riding on `keyword`.
    */
   protectionFrom?: ProtectionQuality[];
+  /** "Hexproof from blue and from black until end of turn" (Veil of Summer). */
+  hexproofFrom?: Color[];
   /** Keywords the affected permanents lose and can't have (`denyKeywords`, Arcane Lighthouse). */
   deniedKeywords?: KeywordAbility[];
   /** Keywords the affected permanents lose until end of turn (`loseKeywords`, Shadowspear). */
@@ -1363,7 +1370,7 @@ export interface EngineState extends GameState {
   nextSpellPaymentAids?: Record<PlayerId, ('convoke' | 'improvise')[]>;
   playerHexproofTurn?: Record<PlayerId, number>;
   /** "Hexproof from blue and from black until end of turn" (Veil of Summer), for these objects. */
-  hexproofFromColors?: { playerId?: PlayerId; objectIds: ObjectId[]; colors: Color[] }[];
+  hexproofFromColors?: { playerId: PlayerId; colors: Color[] }[];
   /**
    * The turn number during which each player may cast spells as though they had flash (Borne
    * Upon a Wind, CR 601.3b). Ends with the turn's until-end-of-turn effects (CR 514.2).

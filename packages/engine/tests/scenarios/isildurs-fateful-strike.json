@@ -1,0 +1,71 @@
+{
+  "schemaVersion": 1,
+  "card": "Isildur's Fateful Strike",
+  "supportCards": [
+    {
+      "name": "Scenario Chief",
+      "typeLine": "Legendary Creature — Bear",
+      "manaCost": "{2}",
+      "oracleText": "",
+      "power": "3",
+      "toughness": "3"
+    },
+    {
+      "name": "Scenario Brute",
+      "typeLine": "Creature — Ogre",
+      "manaCost": "{2}",
+      "oracleText": "",
+      "power": "4",
+      "toughness": "4"
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "isildurs-fateful-strike-trims-a-hand",
+      "title": "Isildur’s Fateful Strike: down to four",
+      "clauses": [1, 2],
+      "instructions": [
+        "With Scenario Chief on the battlefield, cast Isildur’s Fateful Strike on Scenario Brute.",
+        "P2 has five cards, so they exile one."
+      ],
+      "expectedOutcome": "Scenario Brute is destroyed, and P2’s Scenario Chief is in exile.",
+      "seats": {
+        "P1": {
+          "hand": ["Isildur's Fateful Strike"],
+          "battlefield": ["Scenario Chief", "Swamp", "Swamp", "Swamp", "Swamp"]
+        },
+        "P2": {
+          "battlefield": ["Scenario Brute"],
+          "hand": ["Scenario Chief", "Island", "Island", "Island", "Island"]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/^Cast Isildur's Fateful Strike/",
+          "targets": ["Scenario Brute"]
+        },
+        {
+          "player": "P2",
+          "choose": "/^Exile Scenario Chief/"
+        }
+      ],
+      "expect": [
+        {
+          "zone": {
+            "player": "P2",
+            "zone": "graveyard",
+            "has": ["Scenario Brute"]
+          }
+        },
+        {
+          "zone": {
+            "player": "P2",
+            "zone": "exile",
+            "has": ["Scenario Chief"]
+          }
+        }
+      ]
+    }
+  ]
+}
