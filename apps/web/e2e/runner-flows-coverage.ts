@@ -11712,6 +11712,21 @@ export function coverageFlows(h: Helpers): Record<string, Flow> {
       await activateAtStack(page, 'Echo, Perceptive Prodigy', /Copy/, /You gain 3 life/);
       await passStackUntil(page, life(page, 'P1').filter({ hasText: '46' }));
     },
+    'echo-perceptive-prodigy-initiative': async (page) => {
+      await castOnly(page, 'Scenario Envoy');
+      const island = cardChoice(page, 'Island', 'Put into your hand');
+      await passStackUntil(page, island);
+      await island.click();
+      await passStackUntil(page, hand(page, 'Island'));
+      await expect(permanent(page, 'P1', 'Echo, Perceptive Prodigy')).toHaveCount(1);
+    },
+    'esper-sentinel-below-zero': async (page) => {
+      await castOnly(page, 'Scenario Tonic');
+      const pay = page.getByRole('button', { name: /^Pay \{0\}/ }).first();
+      await passStackUntil(page, pay);
+      await pay.click();
+      await passStackUntil(page, life(page, 'P1').filter({ hasText: '43' }));
+    },
     'wonderscape-sage-town': async (page) => {
       await activateNamed(page, 'Wonderscape Sage', /Draw/);
       await passStackUntil(page, hand(page, 'Island'));

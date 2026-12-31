@@ -1022,6 +1022,7 @@
     "Esika's Chariot": "e95587af8b88b8daa747e07608e8deb321742ff6acc3dbae7cdc4f666c50cf13",
     "Esix, Fractal Bloom": "fd043d0095decb40c6301a0cd5806394f93b2af879cd5ec90d996aeae78c2efc",
     "Esoteric Duplicator": "a609e285fcc71fb8822cbbd150c52d2b7718f7f13d96eaf72101759d2f3bc49c",
+    "Esper Sentinel": "14b2d3731e0a85e78ff3261ca1e804f546c291a83daeebf1efbb50bce16a7cfe",
     "Espers to Magicite": "4841b5291dceb48859ac50e6aaaa35e64edfbea518161c39ca3b30ffaf6e3664",
     "Essence Flux": "4628d8059cdebbd932d04207481937898a72dfef72c4edf3cd64f6fe47b108b0",
     "Essence Sliver": "a3ecdc6e25a9958a415f6b1b38baf89fa0a1c473b1035f13ed28d9618655b4b1",
@@ -13211,6 +13212,38 @@
       "oracleText": "Choose target creature. Roll X six-sided dice. For each even result, put two -1/-1 counters on that creature. For each odd result, create a 1/2 blue Bird creature token with flying named Storm Crow.",
       "power": null,
       "toughness": null,
+      "loyalty": null,
+      "defense": null,
+      "keywords": [],
+      "layout": "normal",
+      "commanderLegality": "legal",
+      "isBasicLand": false
+    },
+    "14b2d3731e0a85e78ff3261ca1e804f546c291a83daeebf1efbb50bce16a7cfe": {
+      "oracleId": "5def9f38-0a0b-4e8d-9f9d-29dcb46520b4",
+      "scryfallId": "f3537373-ef54-4578-9d05-6216420ee349",
+      "name": "Esper Sentinel",
+      "manaCost": "{W}",
+      "cmc": 1,
+      "colors": [
+        "W"
+      ],
+      "colorIdentity": [
+        "W"
+      ],
+      "typeLine": "Artifact Creature — Human Soldier",
+      "supertypes": [],
+      "types": [
+        "Artifact",
+        "Creature"
+      ],
+      "subtypes": [
+        "Human",
+        "Soldier"
+      ],
+      "oracleText": "Whenever an opponent casts their first noncreature spell each turn, draw a card unless that player pays {X}, where X is this creature's power.",
+      "power": "1",
+      "toughness": "1",
       "loyalty": null,
       "defense": null,
       "keywords": [],

@@ -16572,7 +16572,7 @@ function* executeAbilityEffects(
         const owed =
           effect.genericValue === undefined
             ? printed
-            : addGeneric(printed, evaluateValueIn(ctx, effect.genericValue, scope));
+            : addGeneric(printed, Math.max(0, evaluateValueIn(ctx, effect.genericValue, scope)));
         const taxedId = ctx.state.stack.find((entry) => entry.id === t)?.controllerId;
         const paid = yield* counterUnlessPays(
           ctx,
@@ -16638,7 +16638,10 @@ function* executeAbilityEffects(
         const owed =
           effect.genericValue === undefined
             ? effect.cost
-            : addGeneric(effect.cost, evaluateValueIn(ctx, effect.genericValue, scope));
+            : addGeneric(
+                effect.cost,
+                Math.max(0, evaluateValueIn(ctx, effect.genericValue, scope)),
+              );
         const costDescription = describeManaCost(owed);
         const canAfford =
           // A payer who left the game cannot pay (CR 800.4): no prompt, just the unpaid branch.

@@ -1011,6 +1011,7 @@ export const SOURCE_FILES = [
   'packages/engine/tests/scenarios/esikas-chariot.json',
   'packages/engine/tests/scenarios/esix-fractal-bloom.json',
   'packages/engine/tests/scenarios/esoteric-duplicator.json',
+  'packages/engine/tests/scenarios/esper-sentinel.json',
   'packages/engine/tests/scenarios/espers-to-magicite.json',
   'packages/engine/tests/scenarios/essence-flux.json',
   'packages/engine/tests/scenarios/ethersworn-canonist.json',

@@ -7513,6 +7513,16 @@ export const RUNNER_SCENARIO_FILES: ReadonlyArray<{ name: string; file: CardScen
     ),
   },
   {
+    name: 'esper-sentinel.json',
+    file: scenarioFile(
+      'esper-sentinel.json',
+      readFileSync(
+        new URL('../../../../packages/engine/tests/scenarios/esper-sentinel.json', import.meta.url),
+        'utf8',
+      ),
+    ),
+  },
+  {
     name: 'espers-to-magicite.json',
     file: scenarioFile(
       'espers-to-magicite.json',
