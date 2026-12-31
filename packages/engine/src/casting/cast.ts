@@ -424,7 +424,11 @@ export function* chooseCountTargets(
     const chooserId =
       spec.opponentChooses === true
         ? yield* opponentWithTarget(ctx, playerId, sourceName, legal)
-        : playerId;
+        : // Mogg Assassin: "that opponent chooses target creature", anyone's.
+          ((spec.chosenByControllerOf === undefined
+            ? undefined
+            : findPermanent(ctx, ordinaryTargets[spec.chosenByControllerOf] as ObjectId)
+                ?.controllerId) ?? playerId);
     for (let index = 0; index < maximum; index++) {
       const candidates = withinGroupLimits(
         ctx,
@@ -433,7 +437,7 @@ export function* chooseCountTargets(
         legal.filter(
           (id) =>
             !picked.includes(id) &&
-            (chooserId === playerId || controls(ctx, chooserId, id)) &&
+            (spec.opponentChooses !== true || controls(ctx, chooserId, id)) &&
             countTargetsCanComplete(
               ctx,
               ability,

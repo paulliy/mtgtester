@@ -178,6 +178,8 @@ export type RuleStatic =
       instead?: Effect[];
       minimum?: number;
       emptyLibraryWins?: true;
+      /** "If you would draw a card during your draw step" (Island Sanctuary). */
+      duringYourDrawStep?: true;
       drawerDraws: number;
       controllerDraws: number;
     }

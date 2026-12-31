@@ -639,6 +639,19 @@ function attackRestrictionAllows(
     )
   )
     return false;
+  // "Until your next turn, you can't be attacked except by …" (Island Sanctuary): the player only.
+  if (
+    target.planeswalker === null &&
+    (ctx.state.attackedOnlyBy ?? []).some(
+      (rule) =>
+        rule.playerId === target.player.id &&
+        !matchesSelector(ctx, creature, rule.attackers, {
+          cardId: rule.sourceCardId,
+          controllerId: rule.playerId,
+        }),
+    )
+  )
+    return false;
   // Teyo's −2: every player's attacks are limited to the nearest opponent in a direction.
   if (
     (ctx.state.attackDirections ?? []).some(

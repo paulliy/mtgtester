@@ -315,6 +315,12 @@ function parsePlayerEvent(line: string): EventHead | null {
   const dice = line.match(/^whenever you roll one or more dice, (.*)$/);
   if (dice !== null)
     return { heads: [{ when: 'rollsDice', player: 'you' }], body: dice[1] as string };
+  const natural = line.match(/^when(?:ever)? you roll a natural (\d+), (.*)$/);
+  if (natural !== null)
+    return {
+      heads: [{ when: 'rollsDice', player: 'you', natural: Number(natural[1]) }],
+      body: natural[2] as string,
+    };
   // "Whenever you're dealt damage, … that many …" (Darien): the amount of each event.
   const dealt = line.match(/^whenever you(?:'re| are) dealt damage, (.*)$/);
   if (dealt !== null && /\bthat (?:many|much)\b/.test(dealt[1] as string))

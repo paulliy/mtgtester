@@ -6258,6 +6258,12 @@ export function queueCastTriggers(ctx: GameContext, spell: EngineStackObject): v
   );
   if (matching.length > 0) {
     spell.cantBeCountered = true;
+    for (const { withCounter } of matching)
+      if (withCounter !== undefined)
+        spell.entersWithCounters = {
+          ...spell.entersWithCounters,
+          [withCounter]: (spell.entersWithCounters?.[withCounter] ?? 0) + 1,
+        };
     ctx.state.nextMatchingSpellUncounterable = waiting.filter((entry) => !matching.includes(entry));
   }
   // "The next spell you cast this turn has convoke" is this one, whether or not it was used.
@@ -7617,6 +7623,8 @@ export function queuePlayerTriggersForEvent(
     land?: { permanent: EnginePermanent; from: Zone };
     /** `expends`: the player's total mana spent this turn before and after this payment. */
     expended?: { before: number; after: number };
+    /** `rollsDice`: what each die that counts shows, before any modifier (CR 706.2). */
+    naturals?: readonly number[];
   } = {},
 ): void {
   assertTriggerEventFamily(when, 'player');
@@ -7670,6 +7678,12 @@ export function queuePlayerTriggersForEvent(
       (facts.expended === undefined ||
         facts.expended.before >= spec.threshold ||
         facts.expended.after < spec.threshold)
+    )
+      return null;
+    if (
+      spec.when === 'rollsDice' &&
+      spec.natural !== undefined &&
+      facts.naturals?.includes(spec.natural) !== true
     )
       return null;
     if (spec.when === 'playsLand') {

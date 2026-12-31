@@ -318,6 +318,7 @@ import {
 } from '../present';
 import { millForCreature, setHandsAside, takeHandsBack, turnRoomDoor } from './table-acts';
 import { phaseOutAnyOf, resolveInstantAct } from './instant-acts';
+import { resolveBargain } from './bargains';
 import { resolveInstantTrade, stunDamaged, watchDamage } from './instant-trades';
 import {
   castFromGraveyardAsOnlySpell,
@@ -1005,14 +1006,25 @@ export function* dealDamageToCreature(
   // D in DEBT, so no damage is marked and no lifelink is gained), Guard Gomazoa, and the damage
   // doublers and halvers, ordered by the damaged permanent's controller when the order matters.
   if (opts.preparedAmount !== true)
-    amount = (yield* applyDamageModifiers(ctx, {
+  {
+    const adjusted = yield* applyDamageModifiers(ctx, {
       source,
       recipient: { kind: 'permanent', permanent: target },
       amount,
       combat: opts.combat,
       ...(opts.sourceTraits !== undefined ? { sourceTraits: opts.sourceTraits } : {}),
       ...(opts.dealtTotals !== undefined ? { batch: opts.dealtTotals } : {}),
-    })).amount;
+    });
+    amount = adjusted.amount;
+    if (adjusted.redirectedTo !== undefined) {
+      yield* dealRedirectedDamage(ctx, source, adjusted.redirectedTo, amount, {
+        combat: opts.combat,
+        sourceHasLifelink: opts.sourceHasLifelink,
+        ...(opts.dealtTotals === undefined ? {} : { dealtTotals: opts.dealtTotals }),
+      });
+      return;
+    }
+  }
   if (amount <= 0) return;
   // Excess damage this turn (Rith, Liberated Primeval) — the amount by which this single hit
   // exceeded what was needed to reduce the target to 0 toughness, accounting for damage already
@@ -1280,6 +1292,15 @@ function* dealRedirectedDamage(
     permanent === undefined
       ? source.lastKnownDamageKeywords?.includes(keyword) === true
       : hasKeyword(ctx, permanent, keyword);
+  // A planeswalker loses that much loyalty instead (CR 120.3c).
+  const { types } = computeCharacteristics(ctx, target);
+  if (types.includes('Planeswalker') && !types.includes('Creature'))
+    return yield* dealDamageToLoyaltyOrDefense(ctx, source, target, 'loyalty', amount, {
+      combat: opts.combat,
+      sourceHasLifelink: opts.sourceHasLifelink,
+      sourceTraits: effectSourceTraits(ctx, source),
+      preparedAmount: true,
+    });
   yield* dealDamageToCreature(ctx, source, target, amount, {
     combat: opts.combat,
     sourceHasDeathtouch: sourceHas('deathtouch'),
@@ -1356,16 +1377,30 @@ function* dealDamageToLoyaltyOrDefense(
   perm: EnginePermanent,
   counterKind: 'loyalty' | 'defense',
   amount: number,
-  opts: { combat: boolean; sourceHasLifelink: boolean; sourceTraits: ProtectionSource },
+  opts: {
+    combat: boolean;
+    sourceHasLifelink: boolean;
+    sourceTraits: ProtectionSource;
+    /** Redirected damage: every modifier already applied. */
+    preparedAmount?: true;
+  },
 ): GameGen<number> {
   if (amount <= 0) return 0;
-  amount = (yield* applyDamageModifiers(ctx, {
-    source,
-    recipient: { kind: 'permanent', permanent: perm },
-    amount,
-    combat: opts.combat,
-    sourceTraits: opts.sourceTraits,
-  })).amount;
+  if (opts.preparedAmount !== true) {
+    const adjusted = yield* applyDamageModifiers(ctx, {
+      source,
+      recipient: { kind: 'permanent', permanent: perm },
+      amount,
+      combat: opts.combat,
+      sourceTraits: opts.sourceTraits,
+    });
+    amount = adjusted.amount;
+    if (adjusted.redirectedTo !== undefined)
+      return yield* dealRedirectedDamage(ctx, source, adjusted.redirectedTo, amount, {
+        combat: opts.combat,
+        sourceHasLifelink: opts.sourceHasLifelink,
+      });
+  }
   if (amount <= 0) return 0;
   const have = counterCount(perm.counters, counterKind);
   if (counterKind === 'loyalty' && amount > have)
@@ -1831,6 +1866,11 @@ function drawReplacementsFor(
     )
       return [];
     if (rule.exceptFirstInDrawStep === true && firstInDrawStep) return [];
+    if (
+      rule.duringYourDrawStep === true &&
+      !(ctx.state.step === 'draw' && ctx.state.currentTurnPlayer === entry.controllerId)
+    )
+      return [];
     if (rule.firstEachTurn === true) {
       const seen = player.drawEventsThisTurn;
       const earlier =
@@ -4970,6 +5010,30 @@ function* executeAbilityEffects(
           destroy: (permanents) => destroySimultaneously(ctx, source, permanents, false),
           eventPlayer: () => ref('eventPlayer') as unknown as PlayerId | null,
           costCardId: scope.sacrificedCardId,
+        });
+        break;
+      case 'redirectDamageThisTurn':
+      case 'gambleNextDamage':
+      case 'eachPlayerReturnsFromGraveyard':
+      case 'temptWithCopies':
+      case 'bidLifeToCounter':
+      case 'chooseVotesThisTurn':
+      case 'packStrike':
+      case 'flickerHostWithAuras':
+      case 'returnHostWithAuras':
+      case 'targetToOwnersLibraryEnd':
+      case 'attackedOnlyByUntilYourTurn':
+      case 'eachDealsPowerTo':
+        yield* resolveBargain(ctx, source, controller, effect, {
+          target: ref,
+          matching: (selector) => affectedBy(ctx, source, selector),
+          counter: (id) => counterSpell(ctx, id, source.name),
+          copy: (spell, playerId) =>
+            copySpellOnStack(ctx, spell, playerId, source.name, true),
+          hostId: () => {
+            const self = sourceObjectState(ctx, scope);
+            return self !== undefined && 'attachedTo' in self ? self.attachedTo : null;
+          },
         });
         break;
       case 'damageEachChosenThen': {
@@ -11860,6 +11924,15 @@ function* executeAbilityEffects(
           ...(effect.half === true ? { half: true as const } : {}),
           ...(effect.sourceColors === undefined ? {} : { sourceColors: effect.sourceColors }),
           ...(effect.reflect !== undefined ? { reflect: effect.reflect } : {}),
+          ...(effect.gainsLife === true ? { gainsLife: true as const } : {}),
+          ...(effect.thenTrigger === undefined
+            ? {}
+            : {
+                thenTrigger: {
+                  ability: effect.thenTrigger,
+                  onlyFromCreatures: effect.onlyFromCreatures === true,
+                },
+              }),
           ...(effect.andPlaneswalkersYouControl === true
             ? { andPlaneswalkersTheyControl: true as const }
             : {}),
@@ -14530,6 +14603,7 @@ function* executeAbilityEffects(
           (ctx.state.nextMatchingSpellUncounterable ??= []).push({
             playerId: controller.id,
             filter: effect.filter,
+            ...(effect.withCounter === undefined ? {} : { withCounter: effect.withCounter }),
           });
         else (ctx.state.nextSpellUncounterable ??= {})[controller.id] = ctx.state.turnNumber;
         emit(ctx, 'nextSpellCantBeCountered', { source: source.name }, controller.id);
@@ -18579,6 +18653,16 @@ function* executeAbilityEffects(
  * it can itself be modified or prevented, which may queue more.
  */
 export function* flushDamageReflections(ctx: GameContext): GameGen<void> {
+  // "You gain life equal to the damage prevented this way" (Chant of Vitu-Ghazi), one gain for
+  // the damage prevented at the same time.
+  const owed = ctx.state.preventedLifeGain ?? [];
+  delete ctx.state.preventedLifeGain;
+  for (const playerId of new Set(owed.map((entry) => entry.playerId)))
+    yield* gainLife(
+      ctx,
+      playerById(ctx, playerId),
+      owed.reduce((sum, entry) => sum + (entry.playerId === playerId ? entry.amount : 0), 0),
+    );
   if (ctx.state.damageReflections.length === 0) return;
   // Reflected damage is its own damage event, so its lifelink is not summed into an open batch.
   const batch = ctx.lifelinkBatch;
@@ -20767,6 +20851,9 @@ export function endUntilEotEffects(ctx: GameContext): void {
   delete ctx.state.noncreatureSpellsProhibitedPlayers;
   delete ctx.state.nextSpellUncounterable;
   delete ctx.state.nextMatchingSpellUncounterable;
+  delete ctx.state.damageRedirections;
+  delete ctx.state.gambledDamage;
+  delete ctx.state.voteChooser;
   delete ctx.state.nextSpellPaymentAids;
   const expiring = ctx.state.effects.filter((effect) => effect.duration === undefined);
   if (expiring.length > 0) {

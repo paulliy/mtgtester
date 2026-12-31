@@ -4752,6 +4752,27 @@ function parseRuleStaticLine(lower: string, card: OracleCard): RuleStatic[] | nu
           controllerDraws: 0,
         },
       ];
+    // Island Sanctuary: a draw you may skip in your draw step.
+    if (
+      lower ===
+      "if you would draw a card during your draw step, instead you may skip that draw. if you do, until your next turn, you can't be attacked except by creatures with flying and/or islandwalk"
+    )
+      return [
+        {
+          kind: 'drawReplacement',
+          who: 'you',
+          duringYourDrawStep: true,
+          optional: true,
+          drawerDraws: 0,
+          controllerDraws: 0,
+          instead: [
+            {
+              op: 'attackedOnlyByUntilYourTurn',
+              attackers: anyOf(withKeyword('flying'), withKeyword('islandwalk')),
+            },
+          ],
+        },
+      ];
     const more = lower.match(
       /^if you would draw a card( except the first one you draw in each of your draw steps)?, (?:you )?draw (two|three) cards instead$/,
     );

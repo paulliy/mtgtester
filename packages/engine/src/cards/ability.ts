@@ -871,6 +871,8 @@ export interface TargetSpec {
    * an opponent, who picks the target among their own permanents. On a `count` slot of exactly one.
    */
   opponentChooses?: true;
+  /** "That opponent chooses target creature" (Mogg Assassin): the controller of this slot's target. */
+  chosenByControllerOf?: number;
 }
 
 /**
@@ -2199,6 +2201,15 @@ export type Effect =
       reflect?: 'toSourceController' | 'toSourceCreatureElseController';
       /** "... dealt to you and planeswalkers you control": the shield covers those too. */
       andPlaneswalkersYouControl?: true;
+      /** "You gain life equal to the damage prevented this way." */
+      gainsLife?: true;
+      /**
+       * "When(ever) damage is prevented this way, …": a trigger that reads the prevented amount as
+       * the damage dealt, the source's controller as the event player and, when the source is a
+       * creature, that creature as the trigger object. `onlyFromCreatures`: "damage from a creature".
+       */
+      thenTrigger?: Ability;
+      onlyFromCreatures?: true;
       /** "... by sources you don't control", checked as the damage would be dealt. */
       sources?: 'youDontControl';
       /** "... to you and creatures you control" (Safe Passage): also these permanents. */
@@ -2383,6 +2394,46 @@ export type Effect =
   /** "You may cast spells this turn as though they had flash" (Borne Upon a Wind, CR 601.3b):
    * the controller's timing permission until the turn ends (CR 514.2). */
   | { op: 'castAsThoughFlashThisTurn' }
+  /**
+   * "All damage that would be dealt this turn to you and [covers] is dealt to the chosen permanent
+   * instead" (CR 614.9): `target`, or one of `choose` picked as the spell resolves (Gideon's
+   * Sacrifice). It lasts while that object is on the battlefield.
+   */
+  | { op: 'redirectDamageThisTurn'; target?: EffectRef; choose?: Selector; covers: Selector }
+  /**
+   * "Choose a source you control and flip a coin": the next time it would deal damage this turn
+   * the damage is doubled on a win and prevented on a loss (Desperate Gambit).
+   */
+  | { op: 'gambleNextDamage' }
+  /** "Each player returns up to two cards from their graveyard to their hand", in turn order. */
+  | { op: 'eachPlayerReturnsFromGraveyard'; most: number }
+  /**
+   * "Each opponent may copy that spell … You copy that spell once plus an additional time for each
+   * opponent who copied" it (Tempt with Mayhem). Everyone may choose new targets.
+   */
+  | { op: 'temptWithCopies'; target: EffectRef }
+  /** Mages' Contest: you and the spell's controller bid life; if you win, counter it. */
+  | { op: 'bidLifeToCounter'; target: EffectRef }
+  /** "You choose how each player votes this turn." (CR 701.38) */
+  | { op: 'chooseVotesThisTurn' }
+  /**
+   * Master of the Wild Hunt: tap your untapped creatures that match; each deals damage equal to its
+   * power to the target, which deals its own power back, divided as its controller chooses.
+   */
+  | { op: 'packStrike'; selector: Selector; target: EffectRef }
+  /**
+   * "Exile enchanted creature and all Auras attached to it", returned at the next end step with the
+   * Auras attached to it again (Flickerform).
+   */
+  | { op: 'flickerHostWithAuras' }
+  /** Built by `flickerHostWithAuras`: the creature first, then, if it came back, its Auras. */
+  | { op: 'returnHostWithAuras'; hostId: string; auraIds: string[] }
+  /** "The owner of target creature puts it on their choice of the top or bottom of their library." */
+  | { op: 'targetToOwnersLibraryEnd'; target: EffectRef }
+  /** "Until your next turn, you can't be attacked except by [creatures]" (Island Sanctuary). */
+  | { op: 'attackedOnlyByUntilYourTurn'; attackers: Selector }
+  /** "Each commander creature you control deals damage equal to its power to that creature." */
+  | { op: 'eachDealsPowerTo'; selector: Selector; target: EffectRef }
   | { op: 'drawForEachOpponent' }
   | { op: 'drawTargetAndController'; target: EffectRef }
   | { op: 'inkshield' }
@@ -4645,7 +4696,8 @@ export type Effect =
   | { op: 'spellCantBeCountered'; target: EffectRef }
   /** "The next spell you cast this turn can't be countered" (Mistrise Village). */
   /** `filter`: "the next instant or sorcery spell" (Overmaster). */
-  | { op: 'nextSpellCantBeCountered'; filter?: Selector }
+  /** `withCounter`: "that creature enters with an additional +1/+1 counter" (Savage Summoning). */
+  | { op: 'nextSpellCantBeCountered'; filter?: Selector; withCounter?: string }
   /** "Enchanted creature phases out" (Vanishing). */
   | { op: 'phaseOutTarget'; target: EffectRef }
   /**
@@ -5996,7 +6048,8 @@ export type TriggerHead =
    */
   | { when: 'expends'; player: 'you'; threshold: number }
   /** "Whenever you roll one or more dice" (CR 706): once per instruction to roll. */
-  | { when: 'rollsDice'; player: 'you' }
+  /** `natural`: "when you roll a natural 20", one kept die that shows that number (Critical Hit). */
+  | { when: 'rollsDice'; player: 'you'; natural?: number }
   /** "Whenever you fully unlock a Room" (CR 709.5i): a Room you control gains its second door. */
   | { when: 'fullyUnlocksRoom'; player: 'you' }
   /**

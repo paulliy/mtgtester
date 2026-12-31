@@ -44,6 +44,7 @@ const targetFields = {
   spellWasntCast: 'unsupported',
   relatedTo: 'unsupported',
   opponentChooses: 'unsupported',
+  chosenByControllerOf: 'unsupported',
   perPlayer: 'unsupported',
   controllerPlayer: 'unsupported',
   slotGroup: 'unsupported',
