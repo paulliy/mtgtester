@@ -42,6 +42,17 @@ export function rollDice(
       },
       playerId,
     );
-  queuePlayerTriggersForEvent(ctx, 'rollsDice', playerId);
-  return rolls.filter((_, index) => !ignored.has(index));
+  const kept = rolls.filter((_, index) => !ignored.has(index));
+  queuePlayerTriggersForEvent(
+    ctx,
+    'rollsDice',
+    playerId,
+    undefined,
+    undefined,
+    undefined,
+    undefined,
+    undefined,
+    { naturals: kept },
+  );
+  return kept;
 }

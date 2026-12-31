@@ -1,0 +1,62 @@
+{
+  "schemaVersion": 1,
+  "card": "Sibylline Soothsayer",
+  "supportCards": [
+    {
+      "name": "Scenario Bear",
+      "typeLine": "Creature — Bear",
+      "manaCost": "{1}",
+      "oracleText": "",
+      "power": "2",
+      "toughness": "2"
+    },
+    {
+      "name": "Scenario Colossus",
+      "typeLine": "Creature — Giant",
+      "manaCost": "{6}",
+      "oracleText": "",
+      "power": "6",
+      "toughness": "6"
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "sibylline-soothsayer-sees-ahead",
+      "title": "Sibylline Soothsayer: in three turns",
+      "clauses": [1],
+      "instructions": [
+        "Cast Sibylline Soothsayer. Scenario Bear and Scenario Colossus are on top of your library."
+      ],
+      "expectedOutcome": "Scenario Colossus is in exile with three time counters. Scenario Bear goes to the bottom.",
+      "seats": {
+        "P1": {
+          "hand": ["Sibylline Soothsayer"],
+          "battlefield": ["Mountain", "Mountain", "Mountain"],
+          "libraryTop": ["Scenario Bear", "Scenario Colossus"]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/^Cast Sibylline Soothsayer/"
+        }
+      ],
+      "expect": [
+        {
+          "zone": {
+            "player": "P1",
+            "zone": "exile",
+            "has": ["Scenario Colossus"]
+          }
+        },
+        {
+          "zone": {
+            "player": "P1",
+            "zone": "library",
+            "has": ["Scenario Bear"]
+          }
+        }
+      ]
+    }
+  ]
+}

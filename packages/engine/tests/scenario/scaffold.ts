@@ -211,6 +211,8 @@ interface Draft {
   damageDealt?: number;
   /** The card's own types, so a mass effect the draft arranges never takes the card itself. */
   sourceTypes: readonly string[];
+  /** Whether the card does something of its own as it enters, which a copy of it does too. */
+  sourceEnters?: boolean;
   /** What a `destroyEach` destroyed: P2's arranged nontoken permanents, by whether a creature. */
   destroyed?: { count: number; creature: boolean };
   /** Tokens created tapped and attacking P2: only an attack trigger's combat has them deal damage. */
@@ -485,20 +487,19 @@ const ONE_TARGET: Partial<Record<Effect['op'], string>> = {
   exileEachChosen: 'exile',
   tapEachChosen: 'tapTarget',
   untapEachChosen: 'untapTarget',
+  returnToHandEachChosen: 'returnToHand',
   reanimateEachChosen: 'graveyardToBattlefield',
   putCountersEachChosen: 'putCounters',
+  pumpEachChosenUntilEot: 'pumpUntilEot',
   grantKeywordEachChosenUntilEot: 'grantKeywordUntilEot',
 };
+const COPIED_FIELDS = new Set(['op', 'counter', 'count', 'power', 'toughness', 'keyword']);
 
 function asOneTarget(effect: Effect): Effect {
   const op = ONE_TARGET[effect.op];
   // A rider ("those permanents are 4/4 creatures") is not drafted.
   const { targetSlot, ...rest } = effect as Effect & { targetSlot: number };
-  if (
-    op === undefined ||
-    Object.keys(rest).some((key) => !['op', 'counter', 'count', 'keyword'].includes(key))
-  )
-    return effect;
+  if (op === undefined || Object.keys(rest).some((key) => !COPIED_FIELDS.has(key))) return effect;
   return { ...rest, op, target: targetSlot } as Effect;
 }
 
@@ -520,8 +521,9 @@ function addEffect(
   // "Up to one target Zombie you control": the drafted creature has no such type to choose it by.
   if (
     effect !== given &&
-    (effect.op === 'putCounters' || effect.op === 'grantKeywordUntilEot') &&
-    (targetSlot(effect.target)?.spec as { filter?: Selector } | undefined)?.filter !== undefined
+    ['putCounters', 'grantKeywordUntilEot', 'pumpUntilEot'].includes(effect.op) &&
+    (targetSlot((effect as { target?: unknown }).target)?.spec as { filter?: Selector } | undefined)
+      ?.filter !== undefined
   )
     return `the ${given.op} effect on a restricted target`;
   const amountOf = (value: Value | number | undefined): number | null => {
@@ -800,6 +802,22 @@ function addEffect(
       draft.outcome.push(
         `${sourceName} returns to the battlefield${tapped === true ? ' tapped' : ''}`,
       );
+      return null;
+    }
+    case 'createTokenCopyOfSourceCard': {
+      // Embalm and eternalize (CR 702.128, 702.129): the card is exiled as a cost, and a token
+      // that's a copy of it enters, white or black, a Zombie, and for eternalize a 4/4.
+      if (draft.sourceEnters === true) return 'a token copy that also acts on arrival';
+      const power = e['basePower'] ?? Number(draft.sourcePower);
+      const toughness = e['baseToughness'] ?? Number(draft.sourceToughness);
+      if (typeof power !== 'number' || typeof toughness !== 'number')
+        return 'a token copy with no printed size';
+      draft.expect.push(
+        { event: { type: 'tokenCreated', payload: escapeRegex(`"${sourceName}`), count: 1 } },
+        { zone: { player: 'P1', zone: 'battlefield', has: [sourceName] } },
+        { stats: { card: sourceName, player: 'P1', power, toughness } },
+      );
+      draft.outcome.push(`P1 has a ${power}/${toughness} token copy of ${sourceName}`);
       return null;
     }
     case 'shuffleGraveyardIntoLibrary': {
@@ -2635,6 +2653,7 @@ function draftPart(
   draft.sourcePower = card.power;
   draft.sourceToughness = card.toughness;
   draft.sourceTypes = definition.types;
+  draft.sourceEnters = definition.triggers.some((entry) => entry.trigger?.when === 'enters');
   draft.attachedBonus = attachedBonus(definition);
   // A search must not find a basic the draft pays with, or the expectations could not tell them apart.
   const payCost =
@@ -2816,7 +2835,12 @@ function draftPart(
     const activated = part.activated!;
     const costs = activated.costs.filter((cost) => cost.kind !== 'mana');
     const zone = activated.zone ?? 'battlefield';
-    const allowed = zone === 'hand' ? new Set(['discardSelf']) : ALLOWED_COSTS;
+    const allowed =
+      zone === 'hand'
+        ? new Set(['discardSelf'])
+        : zone === 'graveyard'
+          ? new Set([...ALLOWED_COSTS, 'exileSelfFromGraveyard'])
+          : ALLOWED_COSTS;
     // A loyalty cost (CR 606.4): the planeswalker sits there with enough counters to pay it.
     const loyalty = costs.find((cost) => cost.kind === 'loyalty');
     // "Sacrifice another creature": one permanent of that kind waits to pay for it.
@@ -2883,6 +2907,10 @@ function draftPart(
     if (costs.some((cost) => cost.kind === 'discardSelf')) {
       draft.expect.unshift({ zone: { player: 'P1', zone: 'graveyard', has: [card.name] } });
       draft.outcome.unshift(`${card.name} is discarded`);
+    }
+    if (costs.some((cost) => cost.kind === 'exileSelfFromGraveyard')) {
+      draft.expect.unshift({ zone: { player: 'P1', zone: 'exile', has: [card.name] } });
+      draft.outcome.unshift(`${card.name} is exiled from the graveyard`);
     }
     if (costs.some((cost) => cost.kind === 'sacrificeSelf')) {
       draft.expect.unshift({ zone: { player: 'P1', zone: 'graveyard', has: [card.name] } });
@@ -3783,13 +3811,25 @@ export function scaffoldCard(card: OracleCard, resolve: CardResolver): ScaffoldR
       start: 'cast',
     });
   });
+  // "Embalm {3}{W}" and "Eternalize {2}{W}{W}" have no colon either (CR 702.128a, 702.129a).
+  const embalmLines = lines.flatMap((line, index) =>
+    /^(?:embalm|eternalize)\b/i.test(line) ? [index + 1] : [],
+  );
   // "Equip {2}" is an ability with no colon (CR 702.6a).
   const equipLines = lines.flatMap((line, index) => (/^equip\b/i.test(line) ? [index + 1] : []));
   definition.activatedAbilities.forEach((activated, index) => {
     const equips = /^equip\b/i.test(activated.ability.description ?? '');
     parts.push({
       part: `activatedAbilities[${index}]`,
-      clause: bestLine(activated.ability.description, equips ? equipLines : activatedLines, lines),
+      clause: bestLine(
+        activated.ability.description,
+        equips
+          ? equipLines
+          : /^(?:embalm|eternalize)\b/i.test(activated.ability.description ?? '')
+            ? embalmLines
+            : activatedLines,
+        lines,
+      ),
       ability: activated.ability,
       start: 'activate',
       activated,

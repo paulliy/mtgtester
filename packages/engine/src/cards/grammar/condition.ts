@@ -778,7 +778,15 @@ function parseMoreConditions(clause: string, card: OracleCard): Condition | null
       const word = m[2] as string;
       const type = CARD_TYPE_SINGULARS[word];
       const subtype = type === undefined ? resolveSubtype(titleCase(word), card) : null;
-      const kind = type !== undefined ? ofType(type) : subtype !== null ? ofSubtype(subtype) : null;
+      const kind =
+        type !== undefined
+          ? ofType(type)
+          : subtype !== null
+            ? ofSubtype(subtype)
+            : word === 'permanent'
+              ? // CR 110.4a: any card that isn't an instant or sorcery.
+                not(anyOf(ofType('Instant'), ofType('Sorcery')))
+              : null;
       const selector = kind === null || m[3] === undefined ? kind : allOf(kind, ofType('Creature'));
       if (selector !== null)
         return atLeast({ kind: 'countCardsInZone', zone: 'graveyard', selector, owner: 'you' }, n);

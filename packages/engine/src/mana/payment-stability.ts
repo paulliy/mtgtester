@@ -663,6 +663,7 @@ const RULES_IRRELEVANT_TO_PRODUCTION: ReadonlySet<string> = new Set([
   'opponentsSearchTop',
   'additionalVote',
   'rollsExtraDie',
+  'rollsExtraPlanarDie',
   'lethalDamageByPower',
   'tapCreaturesDiscount',
   'spendAnyTypeToCast',

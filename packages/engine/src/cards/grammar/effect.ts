@@ -5416,6 +5416,14 @@ function parseEffectSentenceUntraced(
       // here the controller of the spell or ability that targeted the Dragon.
       // A head whose event names no player (an artifact going to a graveyard, Sardian Avenger)
       // leaves "that player" without a referent here: refused rather than an unscoped reference.
+      // "~ deals 2 damage to that permanent or player" (Ghyrson Starn, Kelermorph): whichever the
+      // triggering damage was dealt to.
+      const toEither = s.match(/^~ deals (\d+) damage to that permanent or player$/);
+      if (toEither !== null) {
+        if (opts.eventPlayer !== true) return null;
+        const amount = constant(Number(toEither[1]));
+        return [{ op: 'dealDamageToDamaged', amount }];
+      }
       const toThatPlayer = s.match(/^~ deals (\d+) damage to that player$/);
       if (toThatPlayer !== null && opts.eventPlayer !== true && opts.subjectController !== true)
         return null;
@@ -6810,6 +6818,8 @@ function parseEffectSentenceUntraced(
   }
   // "the Ring tempts you" (CR 701.54) — the resolver asks which creature becomes the Ring-bearer.
   if (/^the ring tempts you$/i.test(s)) return [{ op: 'ringTemptsYou' }];
+  // Fractured Powerstone.
+  if (/^roll the planar die$/i.test(s)) return [{ op: 'rollPlanarDie' }];
   if (/^(?:you )?venture into the dungeon$/i.test(s)) return [{ op: 'ventureIntoDungeon' }];
   if (/^(?:you )?take the initiative$/i.test(s)) return [{ op: 'takeInitiative' }];
   // "You take the initiative, gain 3 life, draw a card, and create a Treasure token" (Dungeoneer's
@@ -6915,6 +6925,7 @@ const GRAVEYARD_TRIGGER_EVENTS: ReadonlySet<TriggerHead['when']> = new Set([
   'surveils',
   'commitsCrime',
   'fullyUnlocksRoom',
+  'rollsDice',
 ]);
 
 /** Whether the graveyard scans honor everything this head asks (they refuse rather than ignore). */
@@ -7262,7 +7273,9 @@ export function parseTriggerLine(line: string, card: OracleCard): Ability[] | nu
   // (Dingus Staff): the event player is the dying creature's controller as it last existed on
   // the battlefield (CR 603.10a). One dying creature per firing, so not for aggregate heads.
   if (
-    /(?:^| )that (?:creature|land|artifact|enchantment|permanent)'s controller\b/.test(body) &&
+    /(?:^| )that (?:creature|land|artifact|enchantment|permanent)'s controller\b|\btarget player other than its controller\b/.test(
+      body,
+    ) &&
     heads.every(
       (head) =>
         (head.when === 'dies' || head.when === 'enters' || head.when === 'dealtDamage') &&
@@ -9021,6 +9034,7 @@ function parseCharacteristicSentence(
   const changes = parseCharacteristicPredicates(m[2] as string, {
     xAllowed: knowsX(card, opts),
     quoted: (text) => parseGainedAbility(text, card, opts),
+    printed: card.oracleText,
   });
   if (changes === null) return null;
   const lasting = lastingFor;

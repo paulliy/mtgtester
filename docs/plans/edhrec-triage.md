@@ -6,20 +6,20 @@ Each of the 5917 cards in the [EDHREC ready list](edhrec-ready-list.md) that is 
 
 | Failing slot | Cards | Share of slots |
 | ------------ | ----: | -------------: |
-| line | 3924 | 19.67% |
-| subject | 962 | 4.46% |
-| effect | 581 | 2.58% |
-| cost | 171 | 0.59% |
-| target | 97 | 0.37% |
-| trigger event | 74 | 0.28% |
-| condition | 64 | 0.21% |
-| amount | 33 | 0.10% |
+| line | 3947 | 19.72% |
+| subject | 943 | 4.42% |
+| effect | 569 | 2.56% |
+| cost | 185 | 0.62% |
+| target | 96 | 0.37% |
+| trigger event | 73 | 0.28% |
+| condition | 62 | 0.20% |
+| amount | 31 | 0.09% |
 | card filter | 7 | 0.02% |
 | spell filter | 4 | 0.02% |
 
 `line` means no slot recorded a failure inside the line: the line matched no sentence shape at all.
 
-## line (3924)
+## line (3947)
 
 - 11 × `modular n` (Arcbound Ravager, Arcbound Crusher, Scrapyard Recombiner)
 - 10 × `when this land enters, it deals n damage to target opponent` (Abraded Bluffs, Bristling Backwoods, Jagged Barrens)
@@ -37,7 +37,7 @@ Each of the 5917 cards in the [EDHREC ready list](edhrec-ready-list.md) that is 
 - 5 × `suspend n—{m}` (Search for Tomorrow, Sol Talisman, Ancestral Vision)
 - 5 × `prowess` (Stormcatch Mentor, Queen Brahne, Monastery Swiftspear)
 
-## subject (962)
+## subject (943)
 
 - 26 × `target creature you control` (Bridgeworks Battle, Tyvar's Stand, Sylvan Safekeeper)
 - 25 × `~` (Yahenni, Undying Partisan, Paradise Druid, Poison Dart Frog)
@@ -55,7 +55,7 @@ Each of the 5917 cards in the [EDHREC ready list](edhrec-ready-list.md) that is 
 - 5 × `that creature` (Tragic Slip, Reyav, Master Smith, Ogre Battledriver)
 - 5 × `creatures with different powers` (Augur of Autumn, Redemption Choir, Leinore, Autumn Sovereign)
 
-## effect (581)
+## effect (569)
 
 - 11 × `look at the top n cards of your library` (Experimental Augury, Flow State, Kamahl's Druidic Vow)
 - 7 × `attacking` (Ilharg, the Raze-Boar, Persistent Marshstalker, Minion of the Mighty)
@@ -73,7 +73,7 @@ Each of the 5917 cards in the [EDHREC ready list](edhrec-ready-list.md) that is 
 - 4 × `regenerate this creature` (Blight Mamba, Hunted Troll, Skeletal Changeling)
 - 3 × `shuffle` (Eldritch Evolution, Scapeshift, White Orchid Phantom)
 
-## cost (171)
+## cost (185)
 
 - 5 × `enchanted land has "{m}` (Abundant Growth, Squirrel Nest, Gift of Paradise)
 - 4 × `all slivers have "{m}` (Gemhide Sliver, Crypt Sliver, Clot Sliver)
@@ -91,7 +91,7 @@ Each of the 5917 cards in the [EDHREC ready list](edhrec-ready-list.md) that is 
 - 1 × `{m}{m}, exile this card from your graveyard: put a flying counter, a deathtouch counter, and a lifelink counter on target creature. activate only as a sorcery` (Qarsi Revenant)
 - 1 × `when this creature enters, create n tokens that are copies of target noncreature permanent, except they're p/t dragon creatures in addition to their other types, and they have flying` (Astral Dragon)
 
-## target (97)
+## target (96)
 
 - 13 × `creatures` (Protection Magic, Cauldron of Souls, Swashbuckler Extraordinaire)
 - 5 × `creatures you control` (Eerie Interlude, Guardian of Faith, Verdurous Gearhulk)
@@ -109,7 +109,7 @@ Each of the 5917 cards in the [EDHREC ready list](edhrec-ready-list.md) that is 
 - 1 × `artifact, target creature, target enchantment,` (Decimate)
 - 1 × `noncreature permanents` (Terastodon)
 
-## trigger event (74)
+## trigger event (73)
 
 - 4 × `whenever enchanted land is tapped for mana, its controller adds an additional n mana of any color` (Fertile Ground, Trace of Abundance, Buried in the Garden)
 - 2 × `whenever this equipment becomes unattached from a permanent, sacrifice that permanent` (Grafted Exoskeleton, Grafted Wargear)
@@ -127,13 +127,12 @@ Each of the 5917 cards in the [EDHREC ready list](edhrec-ready-list.md) that is 
 - 1 × `whenever a spell or ability an opponent controls destroys a noncreature permanent you control, you may destroy target permanent that opponent controls` (Karmic Justice)
 - 1 × `whenever n or more zombies you control deal combat damage to n or more of your opponents, you may draw cards equal to the number of opponents dealt damage this way. if you do, discard that many cards` (Hordewing Skaab)
 
-## condition (64)
+## condition (62)
 
 - 5 × `this land entered this turn or if you control a basic land` (Dark Fortress, Gleaming Bastion, Hidden Lair)
 - 3 × `n or more mana was spent to cast that spell` (Exhibition Tidecaller, Thunderdrum Soloist, Muse Seeker)
 - 2 × `this equipment is attached to a creature` (Conqueror's Flail, Mirrormind Crown)
 - 2 × `this creature remains on the battlefield` (Tishana's Tidebinder, Sower of Temptation)
-- 2 × `~ remains on the battlefield` (The Wondrous Wasp, Intet, the Dreamer)
 - 1 × `your devotion to red is less than n` (Purphoros, God of the Forge)
 - 1 × `you control a legendary creature` (The Shire)
 - 1 × `it's the first end step of the turn` (Y'shtola Rhul)
@@ -144,10 +143,11 @@ Each of the 5917 cards in the [EDHREC ready list](edhrec-ready-list.md) that is 
 - 1 × `you waterbend {m}` (Waterbending Lesson)
 - 1 × `a counter was put on ~ this turn` (Wakka, Devoted Guardian)
 - 1 × `a nonland permanent left the battlefield this turn or a spell was warped this turn` (Elegy Acolyte)
+- 1 × `you don't control another dinosaur` (Pugnacious Hammerskull)
 
-## amount (33)
+## amount (31)
 
-- 10 × `its power` (Threefold Thunderhulk, Itzquinth, Firstborn of Gishath, Widespread Brutality)
+- 9 × `its power` (Threefold Thunderhulk, Itzquinth, Firstborn of Gishath, Widespread Brutality)
 - 2 × `the power of target creature you control` (Soul's Majesty, Wall of Reverence)
 - 2 × `that much` (Foul-Tongue Shriek, Amazing Alliance)
 - 2 × `that many` (Illuminate History, Whirlpool Rider)

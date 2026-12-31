@@ -86,6 +86,10 @@ export function expireDepartedPlayerEffects(ctx: GameContext): void {
     s.attackLifeTaxes = s.attackLifeTaxes.filter((entry) => !ends(entry.expires));
   if (s.blockRestrictions !== undefined)
     s.blockRestrictions = s.blockRestrictions.filter((entry) => !ends(entry.expires));
+  if (s.attackedOnlyBy !== undefined)
+    s.attackedOnlyBy = s.attackedOnlyBy.filter((entry) => !ends(entry.expires));
+  if (s.doubledDamageTo !== undefined)
+    s.doubledDamageTo = s.doubledDamageTo.filter((entry) => !ends(entry.expires));
   if (s.noncreatureSpellBans !== undefined)
     s.noncreatureSpellBans = s.noncreatureSpellBans.filter((entry) => !ends(entry.expires));
   if (s.spellTypeBans !== undefined)
@@ -225,6 +229,24 @@ function forgetLastTurn(ctx: GameContext, ap: EnginePlayerState): void {
 
   if (ctx.state.noncreatureSpellBans !== undefined)
     ctx.state.noncreatureSpellBans = ctx.state.noncreatureSpellBans.filter(
+      (entry) =>
+        entry.expires.kind !== 'untilNextTurn' ||
+        entry.expires.playerId !== ap.id ||
+        entry.expires.setTurn >= ctx.state.turnNumber,
+    );
+
+  // "Until your next turn, you can't be attacked except by …" (Island Sanctuary).
+  if (ctx.state.attackedOnlyBy !== undefined)
+    ctx.state.attackedOnlyBy = ctx.state.attackedOnlyBy.filter(
+      (entry) =>
+        entry.expires.kind !== 'untilNextTurn' ||
+        entry.expires.playerId !== ap.id ||
+        entry.expires.setTurn >= ctx.state.turnNumber,
+    );
+
+  // "Until your next turn, if a source would deal damage to that player …" (Lightning).
+  if (ctx.state.doubledDamageTo !== undefined)
+    ctx.state.doubledDamageTo = ctx.state.doubledDamageTo.filter(
       (entry) =>
         entry.expires.kind !== 'untilNextTurn' ||
         entry.expires.playerId !== ap.id ||
@@ -463,6 +485,7 @@ export function queueStepTriggers(
         if (spec.player === 'opponent' && perm.controllerId === apId) continue;
         const source = {
           cardId: perm.cardId,
+          objectId: perm.id,
           controllerId: perm.controllerId,
           eventPlayerId: apId,
         };

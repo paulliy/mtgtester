@@ -16,7 +16,7 @@
       "instructions": [
         "With Ondu Spiritdancer out, cast Scenario Glyph (an enchantment) and answer Yes to the trigger."
       ],
-      "expectedOutcome": "P1 gets a token copy of Scenario Glyph. The copy entering triggers again, but that trigger does nothing.",
+      "expectedOutcome": "P1 gets a token copy of Scenario Glyph. The copy entering doesn't trigger it again, because it has already been done this turn (CR 603.2h).",
       "seats": {
         "P1": {
           "battlefield": ["Ondu Spiritdancer", "Plains"],
@@ -50,7 +50,7 @@
         {
           "event": {
             "type": "triggerSkippedNoChoice",
-            "count": 1
+            "count": 0
           }
         }
       ]
@@ -62,7 +62,7 @@
       "instructions": [
         "With Ondu Spiritdancer out, cast Scenario Glyph and answer Yes, then cast a second Scenario Glyph."
       ],
-      "expectedOutcome": "Do this only once each turn: there are three Glyphs (two cast, one token), and the second cast's trigger does nothing.",
+      "expectedOutcome": "Do this only once each turn: there are three Glyphs (two cast, one token). The second one cast doesn't trigger it (CR 603.2h).",
       "seats": {
         "P1": {
           "battlefield": ["Ondu Spiritdancer", "Plains", "Plains"],
@@ -100,7 +100,7 @@
         {
           "event": {
             "type": "triggerSkippedNoChoice",
-            "count": 2
+            "count": 0
           }
         }
       ]

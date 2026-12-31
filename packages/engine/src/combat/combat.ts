@@ -639,6 +639,19 @@ function attackRestrictionAllows(
     )
   )
     return false;
+  // "Until your next turn, you can't be attacked except by …" (Island Sanctuary): the player only.
+  if (
+    target.planeswalker === null &&
+    (ctx.state.attackedOnlyBy ?? []).some(
+      (rule) =>
+        rule.playerId === target.player.id &&
+        !matchesSelector(ctx, creature, rule.attackers, {
+          cardId: rule.sourceCardId,
+          controllerId: rule.playerId,
+        }),
+    )
+  )
+    return false;
   // Teyo's −2: every player's attacks are limited to the nearest opponent in a direction.
   if (
     (ctx.state.attackDirections ?? []).some(
@@ -3139,6 +3152,7 @@ function* dealCombatDamage(
 
   // All combat damage in a step is dealt simultaneously (CR 510.2).
   emit(ctx, 'combatDamageStep', { step, assignments: assignments.length });
+  ctx.combatDamageEvent = {};
 
   // "Whenever ~ deals combat damage to a player" watches this step as one event, so the totals
   // are accumulated across assignments and the triggers queued once, after the damage is dealt.
@@ -3247,6 +3261,7 @@ function* dealCombatDamage(
     yield* gainLife(ctx, playerById(ctx, source.controllerId), amount);
 
   // Damage a prevention owes (Deflecting Palm) is dealt once every combat damage in the step has.
+  delete ctx.combatDamageEvent;
   yield* flushDamageReflections(ctx);
 
   const toPlayer = (permanent: EnginePermanent): { combatDamageToPlayer?: true } =>

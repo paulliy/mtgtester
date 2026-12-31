@@ -1,0 +1,93 @@
+{
+  "schemaVersion": 1,
+  "card": "The Fifth Doctor",
+  "supportCards": [
+    {
+      "name": "Scenario Bear",
+      "typeLine": "Creature — Bear",
+      "manaCost": "{1}",
+      "oracleText": "",
+      "power": "2",
+      "toughness": "2"
+    },
+    {
+      "name": "Scenario Cub",
+      "typeLine": "Creature — Bear",
+      "manaCost": "{1}",
+      "oracleText": "",
+      "power": "2",
+      "toughness": "2"
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "the-fifth-doctor-rewards-patience",
+      "title": "The Fifth Doctor: peaceful coexistence",
+      "clauses": [1],
+      "instructions": [
+        "Attack P2 with Scenario Bear only. Scenario Cub is tapped.",
+        "Go to your end step."
+      ],
+      "expectedOutcome": "The Fifth Doctor and Scenario Cub each get a +1/+1 counter, and Scenario Cub untaps. Scenario Bear stays a tapped 2/2.",
+      "continue": {
+        "throughCombat": true,
+        "toPostcombatMain": true,
+        "toEndStep": true
+      },
+      "seats": {
+        "P1": {
+          "battlefield": [
+            "The Fifth Doctor",
+            "Scenario Bear",
+            {
+              "card": "Scenario Cub",
+              "tapped": true
+            }
+          ]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "Declare attackers",
+          "targets": ["__no_attack__", "P2"]
+        }
+      ],
+      "expect": [
+        {
+          "stats": {
+            "card": "The Fifth Doctor",
+            "power": 3,
+            "toughness": 3
+          }
+        },
+        {
+          "stats": {
+            "card": "Scenario Cub",
+            "power": 3,
+            "toughness": 3
+          }
+        },
+        {
+          "tapped": {
+            "card": "Scenario Cub",
+            "equals": false
+          }
+        },
+        {
+          "stats": {
+            "card": "Scenario Bear",
+            "power": 2,
+            "toughness": 2
+          }
+        },
+        {
+          "tapped": {
+            "card": "Scenario Bear",
+            "equals": true
+          }
+        }
+      ]
+    }
+  ]
+}

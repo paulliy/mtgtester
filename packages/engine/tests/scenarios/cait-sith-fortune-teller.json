@@ -1,0 +1,76 @@
+{
+  "schemaVersion": 1,
+  "card": "Cait Sith, Fortune Teller",
+  "supportCards": [
+    {
+      "name": "Scenario Bear",
+      "typeLine": "Creature — Bear",
+      "manaCost": "{1}",
+      "oracleText": "",
+      "power": "2",
+      "toughness": "2"
+    },
+    {
+      "name": "Scenario Colossus",
+      "typeLine": "Creature — Giant",
+      "manaCost": "{6}",
+      "oracleText": "",
+      "power": "6",
+      "toughness": "6"
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "cait-sith-hits-the-jackpot",
+      "title": "Cait Sith, Fortune Teller: jackpot",
+      "clauses": [1],
+      "instructions": [
+        "Go to combat. Keep Scenario Colossus on top of your library.",
+        "Give Scenario Bear the bonus."
+      ],
+      "expectedOutcome": "Scenario Colossus, with mana value 6, is exiled. Scenario Bear is an 8/2 this turn.",
+      "continue": {
+        "throughCombat": true,
+        "toPostcombatMain": true
+      },
+      "seats": {
+        "P1": {
+          "battlefield": ["Cait Sith, Fortune Teller", "Scenario Bear"],
+          "libraryTop": ["Scenario Colossus"]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/Keep/"
+        },
+        {
+          "player": "P1",
+          "choose": "/Targets for/",
+          "targets": ["Scenario Bear"]
+        },
+        {
+          "player": "P1",
+          "choose": "Declare attackers",
+          "targets": ["__no_attack__", "__no_attack__"]
+        }
+      ],
+      "expect": [
+        {
+          "stats": {
+            "card": "Scenario Bear",
+            "power": 8,
+            "toughness": 2
+          }
+        },
+        {
+          "zone": {
+            "player": "P1",
+            "zone": "exile",
+            "has": ["Scenario Colossus"]
+          }
+        }
+      ]
+    }
+  ]
+}

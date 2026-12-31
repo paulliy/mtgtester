@@ -1,0 +1,52 @@
+{
+  "schemaVersion": 1,
+  "card": "Island Sanctuary",
+  "supportCards": [
+    {
+      "name": "Scenario Brute",
+      "typeLine": "Creature — Ogre",
+      "manaCost": "{2}",
+      "oracleText": "",
+      "power": "4",
+      "toughness": "4"
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "island-sanctuary-skips-a-card",
+      "title": "Island Sanctuary: do not disturb",
+      "clauses": [1],
+      "instructions": ["Go to the draw step of your next turn and skip the draw."],
+      "expectedOutcome": "You draw no card, and only creatures with flying or islandwalk can attack you.",
+      "continue": {
+        "throughPrecombatMains": 5
+      },
+      "seats": {
+        "P1": {
+          "battlefield": ["Island Sanctuary"]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/^Apply Island Sanctuary/"
+        }
+      ],
+      "expect": [
+        {
+          "event": {
+            "type": "attackersLimited",
+            "count": 1
+          }
+        },
+        {
+          "event": {
+            "type": "draw",
+            "payload": "P1",
+            "count": 0
+          }
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,105 @@
+{
+  "schemaVersion": 1,
+  "card": "Omega, Heartless Evolution",
+  "supportCards": [
+    {
+      "name": "Scenario Brute",
+      "typeLine": "Creature — Ogre",
+      "manaCost": "{2}",
+      "oracleText": "",
+      "power": "4",
+      "toughness": "4"
+    },
+    {
+      "name": "Scenario Toy",
+      "typeLine": "Artifact",
+      "manaCost": "{1}",
+      "oracleText": ""
+    },
+    {
+      "name": "Scenario Depths",
+      "typeLine": "Land",
+      "oracleText": "{T}: Add {C}."
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "omega-fires-the-wave-cannon",
+      "title": "Omega, Heartless Evolution: wave cannon",
+      "clauses": [1],
+      "instructions": [
+        "Cast Omega. You control two nonbasic lands.",
+        "Target P2’s Scenario Brute and P3’s Scenario Toy."
+      ],
+      "expectedOutcome": "Both are tapped with two stun counters each, and you gain 2 life.",
+      "seats": {
+        "P1": {
+          "hand": ["Omega, Heartless Evolution"],
+          "battlefield": [
+            "Scenario Depths",
+            "Scenario Depths",
+            "Forest",
+            "Forest",
+            "Forest",
+            "Island",
+            "Island"
+          ]
+        },
+        "P2": {
+          "battlefield": ["Scenario Brute"]
+        },
+        "P3": {
+          "battlefield": ["Scenario Toy"]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/^Cast Omega/"
+        },
+        {
+          "player": "P1",
+          "choose": "/^Target Scenario Brute/"
+        },
+        {
+          "player": "P1",
+          "choose": "/^Target Scenario Toy/"
+        }
+      ],
+      "expect": [
+        {
+          "tapped": {
+            "card": "Scenario Brute",
+            "equals": true
+          }
+        },
+        {
+          "tapped": {
+            "card": "Scenario Toy",
+            "equals": true
+          }
+        },
+        {
+          "counters": {
+            "card": "Scenario Brute",
+            "counter": "stun",
+            "equals": 2
+          }
+        },
+        {
+          "counters": {
+            "card": "Scenario Toy",
+            "counter": "stun",
+            "equals": 2
+          }
+        },
+        {
+          "life": {
+            "player": "P1",
+            "equals": 42
+          }
+        }
+      ]
+    }
+  ]
+}

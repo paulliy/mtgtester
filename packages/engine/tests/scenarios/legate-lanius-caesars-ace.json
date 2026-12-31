@@ -1,0 +1,84 @@
+{
+  "schemaVersion": 1,
+  "card": "Legate Lanius, Caesar's Ace",
+  "supportCards": [
+    {
+      "name": "Scenario Bear",
+      "typeLine": "Creature — Bear",
+      "manaCost": "{1}",
+      "oracleText": "",
+      "power": "2",
+      "toughness": "2"
+    },
+    {
+      "name": "Scenario Cub",
+      "typeLine": "Creature — Bear",
+      "manaCost": "{1}",
+      "oracleText": "",
+      "power": "2",
+      "toughness": "2"
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "legate-lanius-decimates",
+      "title": "Legate Lanius, Caesar’s Ace: decimation",
+      "clauses": [1, 2],
+      "instructions": [
+        "Cast Legate Lanius.",
+        "P2 sacrifices Scenario Bear and keeps Scenario Cub. P3 sacrifices their only creature."
+      ],
+      "expectedOutcome": "Two creatures were sacrificed, so Legate Lanius is a 4/4.",
+      "seats": {
+        "P1": {
+          "hand": ["Legate Lanius, Caesar's Ace"],
+          "battlefield": ["Swamp", "Swamp", "Mountain", "Mountain"]
+        },
+        "P2": {
+          "battlefield": ["Scenario Bear", "Scenario Cub"]
+        },
+        "P3": {
+          "battlefield": ["Scenario Bear"]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/^Cast Legate Lanius/"
+        },
+        {
+          "player": "P2",
+          "choose": "/Scenario Bear/"
+        },
+        {
+          "player": "P1",
+          "choose": "/Whenever an opponent sacrifices/"
+        }
+      ],
+      "expect": [
+        {
+          "stats": {
+            "card": "Legate Lanius, Caesar's Ace",
+            "power": 4,
+            "toughness": 4
+          }
+        },
+        {
+          "zone": {
+            "player": "P2",
+            "zone": "battlefield",
+            "has": ["Scenario Cub"],
+            "lacks": ["Scenario Bear"]
+          }
+        },
+        {
+          "zone": {
+            "player": "P3",
+            "zone": "graveyard",
+            "has": ["Scenario Bear"]
+          }
+        }
+      ]
+    }
+  ]
+}

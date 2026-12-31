@@ -1,0 +1,70 @@
+{
+  "schemaVersion": 1,
+  "card": "Mogg Assassin",
+  "supportCards": [
+    {
+      "name": "Scenario Brute",
+      "typeLine": "Creature — Ogre",
+      "manaCost": "{2}",
+      "oracleText": "",
+      "power": "4",
+      "toughness": "4"
+    },
+    {
+      "name": "Scenario Bear",
+      "typeLine": "Creature — Bear",
+      "manaCost": "{1}",
+      "oracleText": "",
+      "power": "2",
+      "toughness": "2"
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "mogg-assassin-wins-the-flip",
+      "title": "Mogg Assassin: heads you lose",
+      "clauses": [1],
+      "instructions": [
+        "Activate Mogg Assassin on P2’s Scenario Brute.",
+        "P2 chooses your Scenario Bear. You win the flip."
+      ],
+      "expectedOutcome": "Scenario Brute is destroyed, and Scenario Bear survives.",
+      "seed": "mogg-assassin-wins-the-flip-1",
+      "seats": {
+        "P1": {
+          "battlefield": ["Mogg Assassin", "Scenario Bear"]
+        },
+        "P2": {
+          "battlefield": ["Scenario Brute"]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/Mogg Assassin/",
+          "targets": ["Scenario Brute"]
+        },
+        {
+          "player": "P2",
+          "choose": "/Scenario Bear/"
+        }
+      ],
+      "expect": [
+        {
+          "zone": {
+            "player": "P2",
+            "zone": "graveyard",
+            "has": ["Scenario Brute"]
+          }
+        },
+        {
+          "zone": {
+            "player": "P1",
+            "zone": "battlefield",
+            "has": ["Scenario Bear"]
+          }
+        }
+      ]
+    }
+  ]
+}

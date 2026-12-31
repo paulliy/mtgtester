@@ -1,0 +1,496 @@
+{
+  "schemaVersion": 1,
+  "source": "packages/server/fixtures/edhrec-pinned-oracle.json",
+  "pinnedAt": "2026-12-31",
+  "cards": [
+    {
+      "sha256": "99b4ffca12d9ff80d1f4a1858cc5103fbe85a4629f9ec9e9e4b9b777186d6fc8",
+      "card": {
+        "oracleId": "5c326102-005d-463c-b9f7-14b034b66baa",
+        "scryfallId": "b42b2fb4-8016-462c-8764-2639adec931f",
+        "name": "Awakening of Vitu-Ghazi",
+        "manaCost": "{3}{G}{G}",
+        "cmc": 5,
+        "colors": [
+          "G"
+        ],
+        "colorIdentity": [
+          "G"
+        ],
+        "typeLine": "Instant",
+        "supertypes": [],
+        "types": [
+          "Instant"
+        ],
+        "subtypes": [],
+        "oracleText": "Put nine +1/+1 counters on target land you control. It becomes a legendary 0/0 Elemental creature with haste named Vitu-Ghazi. It's still a land.",
+        "power": null,
+        "toughness": null,
+        "loyalty": null,
+        "defense": null,
+        "keywords": [],
+        "layout": "normal",
+        "commanderLegality": "legal",
+        "isBasicLand": false
+      }
+    },
+    {
+      "sha256": "2075f2a66b41b28c85f69aaa70abb82c9cbc0cb73eae9b1b0946b67e3fece3c6",
+      "card": {
+        "oracleId": "a549d54f-2640-455c-8a93-bef4df2f9e8b",
+        "scryfallId": "f84b53c7-10db-40f6-a1d4-0baab88355e5",
+        "name": "Cairn Wanderer",
+        "manaCost": "{4}{B}",
+        "cmc": 5,
+        "colors": [
+          "B"
+        ],
+        "colorIdentity": [
+          "B"
+        ],
+        "typeLine": "Creature — Shapeshifter",
+        "supertypes": [],
+        "types": [
+          "Creature"
+        ],
+        "subtypes": [
+          "Shapeshifter"
+        ],
+        "oracleText": "Changeling (This card is every creature type.)\nAs long as a creature card with flying is in a graveyard, this creature has flying. The same is true for fear, first strike, double strike, deathtouch, haste, landwalk, lifelink, protection, reach, trample, shroud, and vigilance.",
+        "power": "4",
+        "toughness": "4",
+        "loyalty": null,
+        "defense": null,
+        "keywords": [
+          "Changeling"
+        ],
+        "layout": "normal",
+        "commanderLegality": "legal",
+        "isBasicLand": false
+      }
+    },
+    {
+      "sha256": "3e68578fd238a0e71793f0972b25346952ccdca734e7b04ceef4da1bbca8fec5",
+      "card": {
+        "oracleId": "d65728cf-e9ce-46d8-a890-e1295b18cfbe",
+        "scryfallId": "13798c8c-1aa5-4f95-979b-b971e73d715f",
+        "name": "Endless Detour",
+        "manaCost": "{G}{W}{U}",
+        "cmc": 3,
+        "colors": [
+          "G",
+          "U",
+          "W"
+        ],
+        "colorIdentity": [
+          "G",
+          "U",
+          "W"
+        ],
+        "typeLine": "Instant",
+        "supertypes": [],
+        "types": [
+          "Instant"
+        ],
+        "subtypes": [],
+        "oracleText": "The owner of target spell, nonland permanent, or card in a graveyard puts it on their choice of the top or bottom of their library.",
+        "power": null,
+        "toughness": null,
+        "loyalty": null,
+        "defense": null,
+        "keywords": [],
+        "layout": "normal",
+        "commanderLegality": "legal",
+        "isBasicLand": false
+      }
+    },
+    {
+      "sha256": "4841b5291dceb48859ac50e6aaaa35e64edfbea518161c39ca3b30ffaf6e3664",
+      "card": {
+        "oracleId": "06f7ec6d-d70e-44d8-bf43-ae667d244ab4",
+        "scryfallId": "6cb18871-dd23-4ce8-a535-16adefae63c0",
+        "name": "Espers to Magicite",
+        "manaCost": "{3}{B}",
+        "cmc": 4,
+        "colors": [
+          "B"
+        ],
+        "colorIdentity": [
+          "B"
+        ],
+        "typeLine": "Instant",
+        "supertypes": [],
+        "types": [
+          "Instant"
+        ],
+        "subtypes": [],
+        "oracleText": "Exile each opponent's graveyard. When you do, choose up to one target creature card exiled this way. Create a token that's a copy of that card, except it's an artifact and it loses all other card types.",
+        "power": null,
+        "toughness": null,
+        "loyalty": null,
+        "defense": null,
+        "keywords": [],
+        "layout": "normal",
+        "commanderLegality": "legal",
+        "isBasicLand": false
+      }
+    },
+    {
+      "sha256": "17d77207d26e13c31dcb32245b2e21d0d887abaab2a221714be81617736388d8",
+      "card": {
+        "oracleId": "af4f192a-9565-4377-b359-835fe4396e85",
+        "scryfallId": "aeaa7115-bebe-4650-9575-f7855c0055cd",
+        "name": "Fractured Powerstone",
+        "manaCost": "{2}",
+        "cmc": 2,
+        "colors": [],
+        "colorIdentity": [],
+        "typeLine": "Artifact",
+        "supertypes": [],
+        "types": [
+          "Artifact"
+        ],
+        "subtypes": [],
+        "oracleText": "{T}: Add {C}.\n{T}: Roll the planar die. Activate only as a sorcery.",
+        "power": null,
+        "toughness": null,
+        "loyalty": null,
+        "defense": null,
+        "keywords": [],
+        "layout": "normal",
+        "commanderLegality": "legal",
+        "isBasicLand": false
+      }
+    },
+    {
+      "sha256": "d48f014e66673960c66e77a84119ce66b2a9ddc32c1923ee11c095c55c116181",
+      "card": {
+        "oracleId": "b110b8e6-859b-4370-aceb-b21c6cf61532",
+        "scryfallId": "fa7349d9-c82f-4cf8-a852-92168d1f4966",
+        "name": "Ghyrson Starn, Kelermorph",
+        "manaCost": "{1}{U}{R}",
+        "cmc": 3,
+        "colors": [
+          "R",
+          "U"
+        ],
+        "colorIdentity": [
+          "R",
+          "U"
+        ],
+        "typeLine": "Legendary Creature — Tyranid Human",
+        "supertypes": [
+          "Legendary"
+        ],
+        "types": [
+          "Creature"
+        ],
+        "subtypes": [
+          "Tyranid",
+          "Human"
+        ],
+        "oracleText": "Ward {2} (Whenever this creature becomes the target of a spell or ability an opponent controls, counter it unless that player pays {2}.)\nThree Autostubs — Whenever another source you control deals exactly 1 damage to a permanent or player, Ghyrson Starn deals 2 damage to that permanent or player.",
+        "power": "3",
+        "toughness": "2",
+        "loyalty": null,
+        "defense": null,
+        "keywords": [
+          "Three Autostubs",
+          "Ward"
+        ],
+        "layout": "normal",
+        "commanderLegality": "legal",
+        "isBasicLand": false
+      }
+    },
+    {
+      "sha256": "b88f1be1733fdfb9a32e5ae38eff375782bbc3ad0ec4b9f5ece5eeb00fd4f99c",
+      "card": {
+        "oracleId": "81b06e8d-ed30-4f90-b729-0aa93b0d870f",
+        "scryfallId": "5ff34beb-9a69-4e15-91d3-be2100b73797",
+        "name": "Ichor Elixir",
+        "manaCost": "{4}",
+        "cmc": 4,
+        "colors": [],
+        "colorIdentity": [],
+        "typeLine": "Artifact",
+        "supertypes": [],
+        "types": [
+          "Artifact"
+        ],
+        "subtypes": [],
+        "oracleText": "If you would roll one or more planar dice, instead roll that many planar dice plus one and ignore one.\n{T}: Add {C}{C}.",
+        "power": null,
+        "toughness": null,
+        "loyalty": null,
+        "defense": null,
+        "keywords": [],
+        "layout": "normal",
+        "commanderLegality": "legal",
+        "isBasicLand": false
+      }
+    },
+    {
+      "sha256": "c3609d648b13028f37d7693767726a98a56789bf88cfa7fe942090749aa1c9ab",
+      "card": {
+        "oracleId": "48d1b217-b068-468c-bc6c-4bef9e44cc6e",
+        "scryfallId": "6add5d2a-950e-4bee-9850-e68f5f6d6142",
+        "name": "Lizard, Connors's Curse",
+        "manaCost": "{2}{G}{G}",
+        "cmc": 4,
+        "colors": [
+          "G"
+        ],
+        "colorIdentity": [
+          "G"
+        ],
+        "typeLine": "Legendary Creature — Lizard Villain",
+        "supertypes": [
+          "Legendary"
+        ],
+        "types": [
+          "Creature"
+        ],
+        "subtypes": [
+          "Lizard",
+          "Villain"
+        ],
+        "oracleText": "Trample\nLizard Formula — When Lizard, Connors's Curse enters, up to one other target creature loses all abilities and becomes a green Lizard creature with base power and toughness 4/4.",
+        "power": "5",
+        "toughness": "5",
+        "loyalty": null,
+        "defense": null,
+        "keywords": [
+          "Lizard Formula",
+          "Trample"
+        ],
+        "layout": "normal",
+        "commanderLegality": "legal",
+        "isBasicLand": false
+      }
+    },
+    {
+      "sha256": "d0938fe183919e084bffd6098c082a81b05404989bf727fe6a7bc34a0fe597df",
+      "card": {
+        "oracleId": "4ef4b4f9-47cd-4862-8cbb-b6e624d6e6fc",
+        "scryfallId": "b88a3b40-bf04-4017-be97-08ab86e331d1",
+        "name": "Promise of Aclazotz // Foul Rebirth",
+        "manaCost": "{1}{B}",
+        "cmc": 2,
+        "colors": [
+          "B"
+        ],
+        "colorIdentity": [
+          "B"
+        ],
+        "typeLine": "Enchantment",
+        "supertypes": [],
+        "types": [
+          "Enchantment"
+        ],
+        "subtypes": [],
+        "oracleText": "At the beginning of your end step, you may sacrifice a non-Demon creature. If you do, populate. (Create a token that's a copy of a creature token you control.)",
+        "power": null,
+        "toughness": null,
+        "loyalty": null,
+        "defense": null,
+        "keywords": [
+          "Populate"
+        ],
+        "layout": "adventure",
+        "commanderLegality": "legal",
+        "isBasicLand": false,
+        "backFace": {
+          "name": "Foul Rebirth",
+          "typeLine": "Sorcery — Adventure",
+          "oracleText": "Sacrifice a non-Demon creature. If you do, create a 4/3 white and black Vampire Demon creature token with flying.",
+          "manaCost": "{2}{B}",
+          "colors": [
+            "B"
+          ],
+          "power": null,
+          "toughness": null,
+          "loyalty": null,
+          "defense": null
+        }
+      }
+    },
+    {
+      "sha256": "75681dcd97d38a7b9620a87fc05c124e0fe82fd3ea873d28260a7cda19cf472d",
+      "card": {
+        "oracleId": "2903bd66-6948-445b-a18a-12e2ce1a86c3",
+        "scryfallId": "3d218091-d218-41ad-b666-c8ab3de7160a",
+        "name": "Pull from Eternity",
+        "manaCost": "{W}",
+        "cmc": 1,
+        "colors": [
+          "W"
+        ],
+        "colorIdentity": [
+          "W"
+        ],
+        "typeLine": "Instant",
+        "supertypes": [],
+        "types": [
+          "Instant"
+        ],
+        "subtypes": [],
+        "oracleText": "Put target face-up exiled card into its owner's graveyard.",
+        "power": null,
+        "toughness": null,
+        "loyalty": null,
+        "defense": null,
+        "keywords": [],
+        "layout": "normal",
+        "commanderLegality": "legal",
+        "isBasicLand": false
+      }
+    },
+    {
+      "sha256": "09243c8796e2500e1b361450d5cba6f417889ca60fc9e72620ad688a57462232",
+      "card": {
+        "oracleId": "e5ddacfb-e5a8-4885-a4c9-fa117f321293",
+        "scryfallId": "9f7983bf-2a3b-4428-8c01-35285f589da8",
+        "name": "Sudden Substitution",
+        "manaCost": "{2}{U}{U}",
+        "cmc": 4,
+        "colors": [
+          "U"
+        ],
+        "colorIdentity": [
+          "U"
+        ],
+        "typeLine": "Instant",
+        "supertypes": [],
+        "types": [
+          "Instant"
+        ],
+        "subtypes": [],
+        "oracleText": "Split second (As long as this spell is on the stack, players can't cast spells or activate abilities that aren't mana abilities.)\nExchange control of target noncreature spell and target creature. Then the spell's controller may choose new targets for it.",
+        "power": null,
+        "toughness": null,
+        "loyalty": null,
+        "defense": null,
+        "keywords": [
+          "Split second"
+        ],
+        "layout": "normal",
+        "commanderLegality": "legal",
+        "isBasicLand": false
+      }
+    },
+    {
+      "sha256": "6cfafc36a5174cb92de9e4d99d5f9208d3f6646305aaea0258bc2a645e38371a",
+      "card": {
+        "oracleId": "c19fdee3-5fbc-4e2d-ac23-85b46eacafdc",
+        "scryfallId": "c84ea0fd-efc7-4614-9f8f-41a3c71fceaa",
+        "name": "The Fourth Doctor",
+        "manaCost": "{2}{G}{U}",
+        "cmc": 4,
+        "colors": [
+          "G",
+          "U"
+        ],
+        "colorIdentity": [
+          "G",
+          "U"
+        ],
+        "typeLine": "Legendary Creature — Time Lord Doctor",
+        "supertypes": [
+          "Legendary"
+        ],
+        "types": [
+          "Creature"
+        ],
+        "subtypes": [
+          "Time",
+          "Lord",
+          "Doctor"
+        ],
+        "oracleText": "You may look at the top card of your library any time.\nWould You Like A...? — Once each turn, you may play a historic land or cast a historic spell from the top of your library. When you do, create a Food token. (Artifacts, legendaries, and Sagas are historic.)",
+        "power": "4",
+        "toughness": "4",
+        "loyalty": null,
+        "defense": null,
+        "keywords": [
+          "Food"
+        ],
+        "layout": "normal",
+        "commanderLegality": "legal",
+        "isBasicLand": false
+      }
+    },
+    {
+      "sha256": "acc787dae5edfc40ddc8c14fa48dcfb0bbecec09b1a704b441a5451e06b69ffd",
+      "card": {
+        "oracleId": "557bd3c9-1c60-480d-9650-30c317506097",
+        "scryfallId": "1d16f75d-988d-4417-9a5e-549b785f9dc4",
+        "name": "The Red Terror",
+        "manaCost": "{3}{R}",
+        "cmc": 4,
+        "colors": [
+          "R"
+        ],
+        "colorIdentity": [
+          "R"
+        ],
+        "typeLine": "Legendary Creature — Tyranid",
+        "supertypes": [
+          "Legendary"
+        ],
+        "types": [
+          "Creature"
+        ],
+        "subtypes": [
+          "Tyranid"
+        ],
+        "oracleText": "Advanced Species — Whenever a red source you control deals damage to one or more permanents and/or players, put a +1/+1 counter on The Red Terror.",
+        "power": "4",
+        "toughness": "3",
+        "loyalty": null,
+        "defense": null,
+        "keywords": [
+          "Advanced Species"
+        ],
+        "layout": "normal",
+        "commanderLegality": "legal",
+        "isBasicLand": false
+      }
+    },
+    {
+      "sha256": "69b690b79e058f7860cf8607e080a11f14326be6c7dcde11d87e16d026cf04f3",
+      "card": {
+        "oracleId": "a5f5e71e-83a7-468d-829a-6392b764c76e",
+        "scryfallId": "f231e981-0069-43ce-ac1c-c85ced613e93",
+        "name": "Witness Protection",
+        "manaCost": "{U}",
+        "cmc": 1,
+        "colors": [
+          "U"
+        ],
+        "colorIdentity": [
+          "U"
+        ],
+        "typeLine": "Enchantment — Aura",
+        "supertypes": [],
+        "types": [
+          "Enchantment"
+        ],
+        "subtypes": [
+          "Aura"
+        ],
+        "oracleText": "Enchant creature\nEnchanted creature loses all abilities and is a green and white Citizen creature with base power and toughness 1/1 named Legitimate Businessperson. (It loses all other colors, card types, creature types, and names.)",
+        "power": null,
+        "toughness": null,
+        "loyalty": null,
+        "defense": null,
+        "keywords": [
+          "Enchant"
+        ],
+        "layout": "normal",
+        "commanderLegality": "legal",
+        "isBasicLand": false
+      }
+    }
+  ]
+}

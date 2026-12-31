@@ -37,9 +37,10 @@ describe('the calibration set', () => {
     // Its other wrong patch was for Charmbreaker Devils, which the interpreter now reads.
     expect(wrong.map((item) => item.id)).toContain('thran-turbine');
     // A case leaves the set once the interpreter reads its card, so the set shrinks as coverage
-    // grows. A trial takes six wrong cases and four right ones: keep twice the wrong ones.
+    // grows: every patch accepted in review whose card is still unread is already in it. A trial
+    // takes six wrong cases and four right ones, so keep twice as many of each.
     expect(wrong.length).toBeGreaterThanOrEqual(12);
-    expect(committed.filter((item) => item.expected === 'same').length).toBeGreaterThanOrEqual(12);
+    expect(committed.filter((item) => item.expected === 'same').length).toBeGreaterThanOrEqual(8);
     expect(new Set(committed.map((item) => item.id)).size).toBe(committed.length);
   });
 

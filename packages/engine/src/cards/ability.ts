@@ -708,6 +708,12 @@ export type TargetKind =
    * graveyard; TargetSpec can specify another player slot or controller/opponent/any scope.
    */
   | 'cardInGraveyard'
+  /** "Target creature on the battlefield or creature card in a graveyard" (Taskmaster), anyone's. */
+  | 'creatureOrCreatureCard'
+  /** "Target spell, nonland permanent, or card in a graveyard" (Endless Detour), anyone's. */
+  | 'spellNonlandPermanentOrGraveyardCard'
+  /** "Target face-up exiled card" (Pull from Eternity), anyone's. */
+  | 'cardInExile'
   /**
    * "Counter target noncreature spell" (Stubborn Denial) — a spell on the stack whose card is
    * NOT a creature. This common adjective retains its existing kind. General stack-spell
@@ -720,6 +726,11 @@ export type TargetKind =
 /** One declared target slot of an ability. Effects reference it by its index. */
 export interface TargetSpec {
   kind: TargetKind;
+  /**
+   * "Exiled this way" (Espers to Magicite): the only exiled cards a `cardInExile` slot may take.
+   * Filled in as the reflexive ability triggers.
+   */
+  exiledIds?: ObjectId[];
   /** Select a uniformly random legal target as the trigger is put on the stack (Power Pack). */
   random?: true;
   /**
@@ -875,6 +886,10 @@ export interface TargetSpec {
    * an opponent, who picks the target among their own permanents. On a `count` slot of exactly one.
    */
   opponentChooses?: true;
+  /** "Target player other than its controller" (Lucy MacLean): not the event player. */
+  notEventPlayer?: true;
+  /** "That opponent chooses target creature" (Mogg Assassin): the controller of this slot's target. */
+  chosenByControllerOf?: number;
 }
 
 /**
@@ -1000,6 +1015,8 @@ export interface CopyExceptions {
    * no longer has go with it (CR 205.1a). Supertypes stay.
    */
   setTypes?: string[];
+  /** With `setTypes`: "he's a … Human Mercenary Villain creature" (Taskmaster), its only subtypes. */
+  setSubtypes?: string[];
   /** "it has vanishing 3 if that creature doesn't have vanishing" (Flesh Duplicate). */
   vanishingIfNone?: number;
   /** "if it's a creature, it … has changeling" (Moritte of the Frost). */
@@ -1077,6 +1094,11 @@ export interface TokenCopyFields {
   exceptNonLegendary?: boolean;
   /** "Except it's legendary" (Adagia, Windswept Bastion). */
   exceptLegendary?: true;
+  /**
+   * "It's an artifact and it loses all other card types" (Espers to Magicite): its only card types.
+   * Creature types go with the creature type (CR 205.1a); supertypes stay.
+   */
+  setTypes?: string[];
   addTypes?: string[];
   /** "it's a Spirit in addition to its other types". */
   addSubtypes?: string[];
@@ -1862,7 +1884,9 @@ export type Effect =
       count: Value;
       /** Done with X as the found card's mana value (Yuna's Whistle), when one is found. */
       then?: Effect[];
-      hit: 'hand' | 'battlefield' | 'rest';
+      /** `suspended`: exiled with `timeCounters` time counters, gaining suspend (Sibylline Soothsayer). */
+      hit: 'hand' | 'battlefield' | 'rest' | 'suspended';
+      timeCounters?: number;
       tapped?: true;
       /** "tapped and attacking" (Raph & Mikey): each picks a player its controller attacks. */
       attacking?: true;
@@ -2212,6 +2236,15 @@ export type Effect =
       reflect?: 'toSourceController' | 'toSourceCreatureElseController';
       /** "... dealt to you and planeswalkers you control": the shield covers those too. */
       andPlaneswalkersYouControl?: true;
+      /** "You gain life equal to the damage prevented this way." */
+      gainsLife?: true;
+      /**
+       * "When(ever) damage is prevented this way, …": a trigger that reads the prevented amount as
+       * the damage dealt, the source's controller as the event player and, when the source is a
+       * creature, that creature as the trigger object. `onlyFromCreatures`: "damage from a creature".
+       */
+      thenTrigger?: Ability;
+      onlyFromCreatures?: true;
       /** "... by sources you don't control", checked as the damage would be dealt. */
       sources?: 'youDontControl';
       /** "... to you and creatures you control" (Safe Passage): also these permanents. */
@@ -2396,6 +2429,69 @@ export type Effect =
   /** "You may cast spells this turn as though they had flash" (Borne Upon a Wind, CR 601.3b):
    * the controller's timing permission until the turn ends (CR 514.2). */
   | { op: 'castAsThoughFlashThisTurn' }
+  /**
+   * "All damage that would be dealt this turn to you and [covers] is dealt to the chosen permanent
+   * instead" (CR 614.9): `target`, or one of `choose` picked as the spell resolves (Gideon's
+   * Sacrifice). It lasts while that object is on the battlefield.
+   */
+  | { op: 'redirectDamageThisTurn'; target?: EffectRef; choose?: Selector; covers: Selector }
+  /**
+   * "Choose a source you control and flip a coin": the next time it would deal damage this turn
+   * the damage is doubled on a win and prevented on a loss (Desperate Gambit).
+   */
+  | { op: 'gambleNextDamage' }
+  /** "Each player returns up to two cards from their graveyard to their hand", in turn order. */
+  | { op: 'eachPlayerReturnsFromGraveyard'; most: number }
+  /**
+   * "Each opponent may copy that spell … You copy that spell once plus an additional time for each
+   * opponent who copied" it (Tempt with Mayhem). Everyone may choose new targets.
+   */
+  | { op: 'temptWithCopies'; target: EffectRef }
+  /** Mages' Contest: you and the spell's controller bid life; if you win, counter it. */
+  | { op: 'bidLifeToCounter'; target: EffectRef }
+  /** "You choose how each player votes this turn." (CR 701.38) */
+  | { op: 'chooseVotesThisTurn' }
+  /**
+   * Master of the Wild Hunt: tap your untapped creatures that match; each deals damage equal to its
+   * power to the target, which deals its own power back, divided as its controller chooses.
+   */
+  | { op: 'packStrike'; selector: Selector; target: EffectRef }
+  /**
+   * "Exile enchanted creature and all Auras attached to it", returned at the next end step with the
+   * Auras attached to it again (Flickerform).
+   */
+  | { op: 'flickerHostWithAuras' }
+  /** Built by `flickerHostWithAuras`: the creature first, then, if it came back, its Auras. */
+  | { op: 'returnHostWithAuras'; hostId: string; auraIds: string[] }
+  /** "The owner of target creature puts it on their choice of the top or bottom of their library." */
+  | { op: 'targetToOwnersLibraryEnd'; target: EffectRef }
+  /** "Put target face-up exiled card into its owner's graveyard" (Pull from Eternity). */
+  | { op: 'exiledCardToGraveyard'; target: EffectRef }
+  /**
+   * "~ deals 2 damage to that permanent or player" (Ghyrson Starn, Kelermorph): the one the damage
+   * of a `sourceDealsDamage` trigger was dealt to.
+   */
+  | { op: 'dealDamageToDamaged'; amount: Value }
+  /**
+   * "Exchange control of target noncreature spell and target creature. Then the spell's controller
+   * may choose new targets for it" (Sudden Substitution). Nothing is exchanged unless both are
+   * still legal under different controllers (CR 701.12b); the new targets are offered either way.
+   */
+  | { op: 'exchangeSpellAndPermanent'; target: EffectRef; secondTarget: EffectRef }
+  /**
+   * "Exile each opponent's graveyard. When you do, …" (Espers to Magicite, CR 603.12): `then` may
+   * target only the cards exiled this way.
+   */
+  | { op: 'exileOpponentsGraveyardsThen'; then: Ability }
+  /**
+   * "Roll the planar die" (Fractured Powerstone). Only a Planechase game has one (CR 901.3), and
+   * games here aren't, so nothing is rolled and nothing triggers (CR 706.7).
+   */
+  | { op: 'rollPlanarDie' }
+  /** "Until your next turn, you can't be attacked except by [creatures]" (Island Sanctuary). */
+  | { op: 'attackedOnlyByUntilYourTurn'; attackers: Selector }
+  /** "Each commander creature you control deals damage equal to its power to that creature." */
+  | { op: 'eachDealsPowerTo'; selector: Selector; target: EffectRef }
   | { op: 'drawForEachOpponent' }
   | { op: 'drawTargetAndController'; target: EffectRef }
   | { op: 'inkshield' }
@@ -2911,6 +3007,24 @@ export type Effect =
   | { op: 'secretVoteForPlayers' }
   /** Neera, Wild Mage. */
   | { op: 'tuckSpellThenRevealFree'; stackObjectId?: string }
+  /** Taskmaster: the source becomes a copy of the permanent or graveyard card chosen for a slot. */
+  | ({ op: 'becomeCopyOfChosen'; targetSlot: number; untilNextTurn: true } & CopyExceptions)
+  /** Midnight Crusader Shuttle: a creature the event player controls, yours until end of turn. */
+  | { op: 'borrowCreatureToAttack' }
+  /** Quistis Trepe: for its mana cost, with mana of any type, exiled instead of a graveyard. */
+  | { op: 'castTargetFromGraveyardPaying'; target: EffectRef }
+  /** Craig Boone: the creature's controller may take it instead. */
+  | { op: 'damageChosenUnlessController'; targetSlot: number; amount: Value }
+  /** Lightning: dealt to the event player or a permanent they control, until your next turn. */
+  | { op: 'doubleDamageToEventPlayerUntilYourTurn' }
+  /** Cait Sith: the card exiled may be played this turn, and `then`'s X is its mana value. */
+  | { op: 'exileTopToPlayThenReflexive'; then: Ability }
+  /** The Wondrous Wasp: they lose all abilities for as long as the source is on the battlefield. */
+  | { op: 'silenceWhileSourceRemains'; targetSlot: number }
+  /** Taigam: exile the spell whose casting triggered this, with time counters (CR 702.62). */
+  | { op: 'suspendCastSpell'; timeCounters: number; stackObjectId?: string }
+  /** Lucy MacLean: that player creates a copy of the event's token; `ifOpponent` if one did. */
+  | { op: 'targetPlayerCopiesTriggerObject'; target: EffectRef; ifOpponent: Effect[] }
   /** Another Round. */
   | { op: 'blinkAnyRepeatedly'; moreTimes: Value }
   /** Choice of Damnations. */
@@ -3938,6 +4052,8 @@ export type Effect =
       op: 'villainousChoice';
       target?: EffectRef;
       lostLifeAtLeast?: number;
+      /** Only an opponent with the most life, your choice among several (The Master). */
+      mostLife?: true;
       options: [VillainousOption, VillainousOption];
     }
   /**
@@ -5019,7 +5135,8 @@ export type Effect =
   | { op: 'spellCantBeCountered'; target: EffectRef }
   /** "The next spell you cast this turn can't be countered" (Mistrise Village). */
   /** `filter`: "the next instant or sorcery spell" (Overmaster). */
-  | { op: 'nextSpellCantBeCountered'; filter?: Selector }
+  /** `withCounter`: "that creature enters with an additional +1/+1 counter" (Savage Summoning). */
+  | { op: 'nextSpellCantBeCountered'; filter?: Selector; withCounter?: string }
   /** "Enchanted creature phases out" (Vanishing). */
   | { op: 'phaseOutTarget'; target: EffectRef }
   /**
@@ -5129,6 +5246,8 @@ export type Effect =
       from: { look: number; rest: 'bottomRandom' | 'graveyard' } | 'search';
       castOnly: boolean;
       anyType: boolean;
+      /** "As though it were mana of any color" (Siphon Insight): {C} still needs colorless mana. */
+      anyColor?: true;
       /** "Exile two of them face down" (Black Cat); one when omitted. */
       count?: number;
     }
@@ -5411,7 +5530,8 @@ export type Effect =
    */
   | {
       op: 'eachPlayerLosesFraction';
-      divisor: 2 | 3;
+      /** 10: "a tenth of the creatures they control" (Legate Lanius). */
+      divisor: 2 | 3 | 10;
       round: 'up' | 'down';
       /** "Each opponent loses half their life" (Betor); every player otherwise. */
       scope?: 'opponents' | 'you';
@@ -6380,7 +6500,8 @@ export type TriggerHead =
    */
   | { when: 'expends'; player: 'you'; threshold: number }
   /** "Whenever you roll one or more dice" (CR 706): once per instruction to roll. */
-  | { when: 'rollsDice'; player: 'you' }
+  /** `natural`: "when you roll a natural 20", one kept die that shows that number (Critical Hit). */
+  | { when: 'rollsDice'; player: 'you'; natural?: number }
   /** "Whenever you fully unlock a Room" (CR 709.5i): a Room you control gains its second door. */
   | { when: 'fullyUnlocksRoom'; player: 'you' }
   /**
@@ -6426,6 +6547,22 @@ export type TriggerHead =
       lifePaid?: true;
       /** "an ability of a creature or land": the permanent whose ability it is (Runic Armasaur). */
       sourceFilter?: Selector;
+    }
+  /**
+   * "Whenever a source you control deals damage" to one or more permanents or players (The Red
+   * Terror), spells included: once for each source in a damage event. With `eachHit`, once for each
+   * permanent or player it damages (Ghyrson Starn, Kelermorph).
+   */
+  | {
+      when: 'sourceDealsDamage';
+      player: 'you';
+      eachHit?: true;
+      /** "Exactly 1 damage". */
+      exactly?: number;
+      /** "Another source". */
+      other?: true;
+      /** "A red source". */
+      color?: Color;
     }
   /**
    * "Whenever damage that would be dealt to you is prevented" (Selfless Squire): queued once per

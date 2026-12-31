@@ -62141,6 +62141,380 @@
       ],
       "gameplayAiScenarioIds": []
     },
+    "1af63a5e-2bec-4f8d-a373-d9ce43a7d242": {
+      "name": "Gideon's Sacrifice",
+      "oracleSha256": "6d058d76c31319413888f2e1e012c96d338c1af8b2851844c70143c504917e4d",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "Choose a creature or planeswalker you control. All damage that would be dealt this turn to you and permanents you control is dealt to the chosen permanent instead (if it's still on the battlefield).",
+          "implementation": [
+            "engine: damage to you and your permanents goes to the chosen one instead"
+          ],
+          "engineTestIds": [
+            "cards/gideons-sacrifice.test.ts::gideons-sacrifice-takes-the-sting",
+            "instant-bargains.test.ts::gideons-sacrifice — Gideon’s Sacrifice: with the chosen creature gone, damage is dealt as usual"
+          ],
+          "viewerScenarioIds": ["gideons-sacrifice-takes-the-sting"]
+        }
+      ],
+      "gameplayAiScenarioIds": []
+    },
+    "03c47f1c-02a7-428c-a126-9e85325ebc71": {
+      "name": "Heroic Sacrifice",
+      "oracleSha256": "9f8c7f9709746dd5dfb99910d7bd6cba2c2a119d8544d3cd0598259db714caca",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "Choose target creature you control. Until end of turn, all damage that would be dealt to you and creatures you control is dealt to the chosen creature instead (if it's still on the battlefield). When that creature dies this turn, put its counters on up to one target creature you control and draw a card.",
+          "implementation": [
+            "engine: the target takes the damage, and leaves its counters and a card when it dies"
+          ],
+          "engineTestIds": [
+            "cards/heroic-sacrifice.test.ts::heroic-sacrifice-passes-it-on",
+            "instant-bargains.test.ts::heroic-sacrifice — Heroic Sacrifice: the counters may go nowhere, and only a death pays off"
+          ],
+          "viewerScenarioIds": ["heroic-sacrifice-passes-it-on"]
+        }
+      ],
+      "gameplayAiScenarioIds": []
+    },
+    "e245a736-5f65-4159-8e39-e279e1f8794f": {
+      "name": "Chant of Vitu-Ghazi",
+      "oracleSha256": "cdb0103a2e291117ce262fb6383b054d4d7181fd6931c7d1d8bfe8e089407ba3",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "Convoke (Your creatures can help cast this spell. Each creature you tap while casting this spell pays for {1} or one mana of that creature's color.)",
+          "implementation": ["interpreter: convoke"],
+          "engineTestIds": [
+            "instant-bargains.test.ts::chant-of-vitu-ghazi-convoke — Chant of Vitu-Ghazi: creatures help cast it"
+          ],
+          "viewerScenarioIds": []
+        },
+        {
+          "oracleText": "Prevent all damage that would be dealt by creatures this turn. You gain life equal to the damage prevented this way.",
+          "implementation": ["engine: prevent creatures’ damage, and gain that much life"],
+          "engineTestIds": [
+            "cards/chant-of-vitu-ghazi.test.ts::chant-of-vitu-ghazi-turns-damage-to-life",
+            "instant-bargains.test.ts::chant-of-vitu-ghazi — Chant of Vitu-Ghazi: a spell’s damage still lands"
+          ],
+          "viewerScenarioIds": ["chant-of-vitu-ghazi-turns-damage-to-life"]
+        }
+      ],
+      "gameplayAiScenarioIds": []
+    },
+    "429368e6-3de1-4a44-a062-86cbbb73e243": {
+      "name": "New Way Forward",
+      "oracleSha256": "0237f7aec7f950a44b83769580b558ee0bef398d13bf0eb016fc074a10920016",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "The next time a source of your choice would deal damage to you this turn, prevent that damage. When damage is prevented this way, New Way Forward deals that much damage to that source's controller and you draw that many cards.",
+          "implementation": [
+            "engine: a shield against one source, with a reflexive trigger for the damage prevented"
+          ],
+          "engineTestIds": [
+            "cards/new-way-forward.test.ts::new-way-forward-sends-it-back",
+            "instant-bargains.test.ts::new-way-forward — New Way Forward: another source, or the same one again, still hurts"
+          ],
+          "viewerScenarioIds": ["new-way-forward-sends-it-back"]
+        }
+      ],
+      "gameplayAiScenarioIds": []
+    },
+    "eb226c0d-a71b-4f9c-9fce-47d61dcfa8f8": {
+      "name": "Judgment of Alexander",
+      "oracleSha256": "2afc5344549f1c633c52951bc5040373f939ee232bedba79859a8486f128d4dd",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "Prevent all damage that would be dealt to you this turn by sources your opponents control. Whenever damage from a creature is prevented this way, each commander creature you control deals damage equal to its power to that creature.",
+          "implementation": [
+            "engine: prevent opponents’ damage, and strike back with your commanders"
+          ],
+          "engineTestIds": [
+            "cards/judgment-of-alexander.test.ts::judgment-of-alexander-strikes-back",
+            "instant-bargains.test.ts::judgment-of-alexander — Judgment of Alexander: only a creature’s damage is answered, and only by commanders"
+          ],
+          "viewerScenarioIds": ["judgment-of-alexander-strikes-back"]
+        }
+      ],
+      "gameplayAiScenarioIds": []
+    },
+    "d8328d27-e27f-4c84-8ab5-cabb80a34f54": {
+      "name": "Desperate Gambit",
+      "oracleSha256": "207ab6e3f7a90a70161bbe0e7ffbf99dc412c2da338ea1113b5dbdc89013cd15",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "Choose a source you control and flip a coin. If you win the flip, the next time that source would deal damage this turn, it deals double that damage instead. If you lose the flip, the next time it would deal damage this turn, prevent that damage.",
+          "implementation": ["engine: a coin flip doubles or prevents the source’s next damage"],
+          "engineTestIds": [
+            "cards/desperate-gambit.test.ts::desperate-gambit-doubles-the-hit",
+            "instant-bargains.test.ts::desperate-gambit — Desperate Gambit: only the next damage is doubled or prevented"
+          ],
+          "viewerScenarioIds": ["desperate-gambit-doubles-the-hit"]
+        }
+      ],
+      "gameplayAiScenarioIds": []
+    },
+    "0a8956d0-bd37-4305-8443-4df043796f6e": {
+      "name": "Sail into the West",
+      "oracleSha256": "026e83682a1ec7bbf9fd97a7bdeeca88206da7a6d641f92350052bc19f353d7b",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "Will of the council — Starting with you, each player votes for return or embark. If return gets more votes, each player returns up to two cards from their graveyard to their hand, then you exile Sail into the West. If embark gets more votes or the vote is tied, each player may discard their hand and draw seven cards.",
+          "implementation": ["engine: a council vote between returning cards and drawing new ones"],
+          "engineTestIds": [
+            "cards/sail-into-the-west.test.ts::sail-into-the-west-everyone-returns",
+            "instant-bargains.test.ts::sail-into-the-west — Sail into the West: a tie is for new cards, and each player may keep theirs"
+          ],
+          "viewerScenarioIds": ["sail-into-the-west-everyone-returns"]
+        }
+      ],
+      "gameplayAiScenarioIds": []
+    },
+    "992e6845-1c6c-4b74-839c-317823bde15b": {
+      "name": "Critical Hit",
+      "oracleSha256": "b2f19fd1c1af1087ca523df039c64c1cec636bd355518d4095adc7394d0c253b",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "Target creature gains double strike until end of turn.",
+          "implementation": ["interpreter: gains double strike until end of turn"],
+          "engineTestIds": ["cards/critical-hit.test.ts::critical-hit-hits-twice"],
+          "viewerScenarioIds": ["critical-hit-hits-twice"]
+        },
+        {
+          "oracleText": "When you roll a natural 20, return this card from your graveyard to your hand. (A natural 20 is a roll that displays 20 on the die.)",
+          "implementation": ["engine: a die showing 20 returns it from the graveyard"],
+          "engineTestIds": [
+            "instant-bargains.test.ts::critical-hit — Critical Hit: only a natural 20 brings it back"
+          ],
+          "viewerScenarioIds": []
+        }
+      ],
+      "gameplayAiScenarioIds": []
+    },
+    "30c09562-0bca-4382-ae84-aca00e0eb89b": {
+      "name": "Savage Summoning",
+      "oracleSha256": "23b7baafe440648aef793fa0748d6bb770907a78724a93cb35215ff92cf2c27b",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "This spell can't be countered.",
+          "implementation": ["interpreter: can’t be countered"],
+          "engineTestIds": [
+            "instant-bargains.test.ts::savage-summoning-itself — Savage Summoning: can’t be countered either"
+          ],
+          "viewerScenarioIds": []
+        },
+        {
+          "oracleText": "The next creature spell you cast this turn can be cast as though it had flash. That spell can't be countered. That creature enters with an additional +1/+1 counter on it.",
+          "implementation": [
+            "engine: the next creature spell has flash, can’t be countered and enters with a counter"
+          ],
+          "engineTestIds": [
+            "cards/savage-summoning.test.ts::savage-summoning-ambush",
+            "instant-bargains.test.ts::savage-summoning — Savage Summoning: one creature spell, which can’t be countered"
+          ],
+          "viewerScenarioIds": ["savage-summoning-ambush"]
+        }
+      ],
+      "gameplayAiScenarioIds": []
+    },
+    "cbf64c58-664f-431f-987e-08ae70d23f2b": {
+      "name": "Tempt with Mayhem",
+      "oracleSha256": "04691c383808c0a54d2f936a39057254143b68e983c0f59cbb132743f951c24f",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "Tempting offer — Choose target instant or sorcery spell. Each opponent may copy that spell and may choose new targets for the copy they control. You copy that spell once plus an additional time for each opponent who copied the spell this way. You may choose new targets for the copies you control.",
+          "implementation": [
+            "engine: each opponent may copy the spell, and you get a copy plus one for each who did"
+          ],
+          "engineTestIds": [
+            "cards/tempt-with-mayhem.test.ts::tempt-with-mayhem-one-taker",
+            "instant-bargains.test.ts::tempt-with-mayhem — Tempt with Mayhem: with no takers you still get one copy"
+          ],
+          "viewerScenarioIds": ["tempt-with-mayhem-one-taker"]
+        }
+      ],
+      "gameplayAiScenarioIds": []
+    },
+    "b0a6bf69-7e21-4d5c-ac72-5946d84fc2ca": {
+      "name": "Mages' Contest",
+      "oracleSha256": "d7f5e820f6e2117abfd1bef83c9605310c8b965b73e652afd2ee35e5d1ddd846",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "You and target spell's controller bid life. You start the bidding with a bid of 1. In turn order, each player may top the high bid. The bidding ends if the high bid stands. The high bidder loses life equal to the high bid. If you win the bidding, counter that spell.",
+          "implementation": ["engine: bid life in turns, and counter the spell if you win"],
+          "engineTestIds": [
+            "cards/mages-contest.test.ts::mages-contest-outbids",
+            "instant-bargains.test.ts::mages-contest — Mages’ Contest: the spell’s controller can pay to keep it"
+          ],
+          "viewerScenarioIds": ["mages-contest-outbids"]
+        }
+      ],
+      "gameplayAiScenarioIds": []
+    },
+    "e3ad9287-ef13-4b66-9df8-b17e15bb4b0f": {
+      "name": "Illusion of Choice",
+      "oracleSha256": "7dafd6f17a44dd242cfe86d3d3acee9dd02d58e8d1ba07603c82b64cf5ca924a",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "You choose how each player votes this turn.",
+          "implementation": ["engine: you choose each player’s vote this turn"],
+          "engineTestIds": [
+            "cards/illusion-of-choice.test.ts::illusion-of-choice-stuffs-the-ballot",
+            "instant-bargains.test.ts::illusion-of-choice — Illusion of Choice: the next turn, players vote for themselves"
+          ],
+          "viewerScenarioIds": ["illusion-of-choice-stuffs-the-ballot"]
+        },
+        {
+          "oracleText": "Draw a card.",
+          "implementation": ["interpreter: draw a card"],
+          "engineTestIds": [
+            "cards/illusion-of-choice.test.ts::illusion-of-choice-stuffs-the-ballot"
+          ],
+          "viewerScenarioIds": ["illusion-of-choice-stuffs-the-ballot"]
+        }
+      ],
+      "gameplayAiScenarioIds": []
+    },
+    "dd25cab9-15cc-40f5-9b68-8f345dd7e952": {
+      "name": "Master of the Wild Hunt",
+      "oracleSha256": "a400db4a8f3d4691a80360647ad4ecf83293776c591d9527c3b6f8f6a2b2a583",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "At the beginning of your upkeep, create a 2/2 green Wolf creature token.",
+          "implementation": ["interpreter: a Wolf token each upkeep"],
+          "engineTestIds": [
+            "cards/master-of-the-wild-hunt.test.ts::master-of-the-wild-hunt-raises-a-wolf"
+          ],
+          "viewerScenarioIds": ["master-of-the-wild-hunt-raises-a-wolf"]
+        },
+        {
+          "oracleText": "{T}: Tap all untapped Wolf creatures you control. Each Wolf tapped this way deals damage equal to its power to target creature. That creature deals damage equal to its power divided as its controller chooses among any number of those Wolves.",
+          "implementation": [
+            "engine: the pack bites, and the creature divides its own damage back"
+          ],
+          "engineTestIds": [
+            "cards/master-of-the-wild-hunt.test.ts::master-of-the-wild-hunt-sends-the-pack",
+            "instant-bargains.test.ts::master-of-the-wild-hunt — Master of the Wild Hunt: a tapped Wolf stays out of it"
+          ],
+          "viewerScenarioIds": ["master-of-the-wild-hunt-sends-the-pack"]
+        }
+      ],
+      "gameplayAiScenarioIds": []
+    },
+    "e5345c28-7046-4ff3-a5d6-eeb7a0fb230b": {
+      "name": "Flickerform",
+      "oracleSha256": "6a0b09fbf7f52ede01b1f5ff9edcfc6264bb8ffb62c37e32a5b1cde35a78da54",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "Enchant creature",
+          "implementation": ["interpreter: enchant creature"],
+          "engineTestIds": ["cards/flickerform.test.ts::flickerform-blinks-the-lot"],
+          "viewerScenarioIds": ["flickerform-blinks-the-lot"]
+        },
+        {
+          "oracleText": "{2}{W}{W}: Exile enchanted creature and all Auras attached to it. At the beginning of the next end step, return that card to the battlefield under its owner's control. If you do, return the other cards exiled this way to the battlefield under their owners' control attached to that creature.",
+          "implementation": ["engine: exile it with its Auras, and return them attached"],
+          "engineTestIds": [
+            "cards/flickerform.test.ts::flickerform-blinks-the-lot",
+            "instant-bargains.test.ts::flickerform — Flickerform: a token never comes back, and neither do its Auras"
+          ],
+          "viewerScenarioIds": ["flickerform-blinks-the-lot"]
+        }
+      ],
+      "gameplayAiScenarioIds": []
+    },
+    "adca3929-4ecc-45bc-932e-604bcc32550a": {
+      "name": "Horned Loch-Whale // Lagoon Breach",
+      "oracleSha256": "869bf1475884ea202076ff6f76579d41ec25d8785d274e9e1687d2cf5b972d92",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "Flash",
+          "implementation": ["interpreter: flash"],
+          "engineTestIds": [
+            "cards/horned-loch-whale-lagoon-breach.test.ts::horned-loch-whale-surfaces"
+          ],
+          "viewerScenarioIds": ["horned-loch-whale-surfaces"]
+        },
+        {
+          "oracleText": "Ward {2}",
+          "implementation": ["interpreter: ward {2}"],
+          "engineTestIds": [
+            "instant-bargains.test.ts::lagoon-breach-ward — Horned Loch-Whale: wards off a spell, and enters untapped on your turn"
+          ],
+          "viewerScenarioIds": []
+        },
+        {
+          "oracleText": "This creature enters tapped unless it's your turn.",
+          "implementation": ["interpreter: enters tapped unless it’s your turn"],
+          "engineTestIds": [
+            "cards/horned-loch-whale-lagoon-breach.test.ts::horned-loch-whale-surfaces"
+          ],
+          "viewerScenarioIds": ["horned-loch-whale-surfaces"]
+        },
+        {
+          "oracleText": "The owner of target attacking creature you don't control puts it on their choice of the top or bottom of their library.",
+          "implementation": ["engine: its owner chooses the top or bottom of their library"],
+          "engineTestIds": [
+            "cards/horned-loch-whale-lagoon-breach.test.ts::lagoon-breach-washes-away-an-attacker",
+            "instant-bargains.test.ts::lagoon-breach — Lagoon Breach: needs an attacker you don’t control"
+          ],
+          "viewerScenarioIds": ["lagoon-breach-washes-away-an-attacker"]
+        }
+      ],
+      "gameplayAiScenarioIds": []
+    },
+    "7d1769d0-d942-45b3-a31c-2bbe45e68661": {
+      "name": "Island Sanctuary",
+      "oracleSha256": "0e67206e5887e09c7d19a3db9cda377886763d57ed4932f5bcb77302fc066ed4",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "If you would draw a card during your draw step, instead you may skip that draw. If you do, until your next turn, you can't be attacked except by creatures with flying and/or islandwalk.",
+          "implementation": [
+            "engine: skip the draw, and only fliers and islandwalkers may attack you"
+          ],
+          "engineTestIds": [
+            "cards/island-sanctuary.test.ts::island-sanctuary-skips-a-card",
+            "instant-bargains.test.ts::island-sanctuary — Island Sanctuary: fliers still attack, and only a draw step’s draw is skipped"
+          ],
+          "viewerScenarioIds": ["island-sanctuary-skips-a-card"]
+        }
+      ],
+      "gameplayAiScenarioIds": []
+    },
+    "36a6925a-621e-47d6-8cb3-1b2886e1986e": {
+      "name": "Mogg Assassin",
+      "oracleSha256": "33cdd03744f1b77d024f63c1562680cdc47599cd1d5ad834db93068a5172eef2",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "{T}: You choose target creature an opponent controls, and that opponent chooses target creature. Flip a coin. If you win the flip, destroy the creature you chose. If you lose the flip, destroy the creature your opponent chose.",
+          "implementation": [
+            "engine: two targets, one of them the opponent’s pick, and a flip between them"
+          ],
+          "engineTestIds": [
+            "cards/mogg-assassin.test.ts::mogg-assassin-wins-the-flip",
+            "instant-bargains.test.ts::mogg-assassin — Mogg Assassin: losing the flip destroys what the opponent chose"
+          ],
+          "viewerScenarioIds": ["mogg-assassin-wins-the-flip"]
+        }
+      ],
+      "gameplayAiScenarioIds": []
+    },
     "4baa6145-216e-476b-b178-aaaa1e633701": {
       "name": "Tempt with Discovery",
       "oracleSha256": "b4fdac6c336f04aee55e431c4923f81902b081dd64c1057c83d12bc320f019ac",
@@ -63157,6 +63531,800 @@
           ],
           "engineTestIds": ["cards/portent-of-calamity.test.ts::portent-of-calamity-four-types"],
           "viewerScenarioIds": ["portent-of-calamity-four-types"]
+        }
+      ],
+      "gameplayAiScenarioIds": []
+    },
+    "585eb5bc-5a3d-44d8-b593-1ff0d67f96a7": {
+      "name": "Lightning, Army of One",
+      "oracleSha256": "b0086effb903d64bb7c39ccec63faad8bc345314144fdf93a374d7c9977c7513",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "First strike, trample, lifelink",
+          "implementation": ["interpreter: first strike, trample, lifelink"],
+          "engineTestIds": ["cards/lightning-army-of-one.test.ts::lightning-army-of-one-staggers"],
+          "viewerScenarioIds": ["lightning-army-of-one-staggers"]
+        },
+        {
+          "oracleText": "Stagger — Whenever Lightning deals combat damage to a player, until your next turn, if a source would deal damage to that player or a permanent that player controls, it deals double that damage instead.",
+          "implementation": [
+            "engine: damage to that player and their permanents is doubled until your next turn"
+          ],
+          "engineTestIds": [
+            "cards/lightning-army-of-one.test.ts::lightning-army-of-one-staggers",
+            "named-abilities.test.ts::lightning-army-of-one — Lightning, Army of One: that player’s permanents too, nobody else, until your next turn"
+          ],
+          "viewerScenarioIds": ["lightning-army-of-one-staggers"]
+        }
+      ],
+      "gameplayAiScenarioIds": []
+    },
+    "fbd37284-35ff-4409-b6d5-f813c06c4931": {
+      "name": "Wakka, Devoted Guardian",
+      "oracleSha256": "966e2032b55f0a55bd9190253c7b09c3a3dbb6caf3bb41f7b08dfaee14d217c9",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "Reach, trample",
+          "implementation": ["interpreter: reach, trample"],
+          "engineTestIds": [],
+          "viewerScenarioIds": []
+        },
+        {
+          "oracleText": "Whenever Wakka deals combat damage to a player, destroy up to one target artifact that player controls and put a +1/+1 counter on Wakka.",
+          "implementation": [
+            "interpreter: destroy up to one artifact that player controls and grow"
+          ],
+          "engineTestIds": ["cards/wakka-devoted-guardian.test.ts::wakka-leads-the-team"],
+          "viewerScenarioIds": ["wakka-leads-the-team"]
+        },
+        {
+          "oracleText": "Blitzball Captain — At the beginning of your end step, if a counter was put on Wakka this turn, put a +1/+1 counter on each other creature you control.",
+          "implementation": [
+            "engine: at your end step, if it got a counter this turn, the rest of the team grows"
+          ],
+          "engineTestIds": [
+            "cards/wakka-devoted-guardian.test.ts::wakka-leads-the-team",
+            "named-abilities.test.ts::wakka-devoted-guardian — Wakka, Devoted Guardian: no counter this turn, no counters for the team"
+          ],
+          "viewerScenarioIds": ["wakka-leads-the-team"]
+        }
+      ],
+      "gameplayAiScenarioIds": []
+    },
+    "f7d52eac-edc9-464b-a163-07c136aa6e4c": {
+      "name": "Elegy Acolyte",
+      "oracleSha256": "74ba64c7c695ef2e830427f2ae57a1dd176a38f054af38266302254683bf7640",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "Lifelink",
+          "implementation": ["interpreter: lifelink"],
+          "engineTestIds": [],
+          "viewerScenarioIds": []
+        },
+        {
+          "oracleText": "Whenever one or more creatures you control deal combat damage to a player, you draw a card and lose 1 life.",
+          "implementation": ["interpreter: draw a card and lose 1 life"],
+          "engineTestIds": [],
+          "viewerScenarioIds": []
+        },
+        {
+          "oracleText": "Void — At the beginning of your end step, if a nonland permanent left the battlefield this turn or a spell was warped this turn, create a 2/2 colorless Robot artifact creature token.",
+          "implementation": [
+            "engine: a Robot at your end step if a nonland permanent left the battlefield or a spell was warped"
+          ],
+          "engineTestIds": [
+            "cards/elegy-acolyte.test.ts::elegy-acolyte-fills-the-void",
+            "named-abilities.test.ts::elegy-acolyte — Elegy Acolyte: a warped spell counts, and a land leaving doesn’t"
+          ],
+          "viewerScenarioIds": ["elegy-acolyte-fills-the-void"]
+        }
+      ],
+      "gameplayAiScenarioIds": []
+    },
+    "49f2cbc3-bd03-48e6-b1c4-d7f315b8579d": {
+      "name": "Taigam, Master Opportunist",
+      "oracleSha256": "466ad702a044fe04a167e74d0d9b95491fc2d17c0d7f15104ce21fb17b92ee58",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "Flurry — Whenever you cast your second spell each turn, copy it, then exile the spell you cast with four time counters on it. If it doesn't have suspend, it gains suspend. (At the beginning of its owner's upkeep, they remove a time counter. When the last is removed, they may play it without paying its mana cost. If it's a creature, it has haste.)",
+          "implementation": ["engine: copy the second spell each turn, then suspend the original"],
+          "engineTestIds": [
+            "cards/taigam-master-opportunist.test.ts::taigam-saves-the-second-spell",
+            "named-abilities.test.ts::taigam-master-opportunist — Taigam, Master Opportunist: only the second spell, and a creature spell’s copy is a token"
+          ],
+          "viewerScenarioIds": ["taigam-saves-the-second-spell"]
+        }
+      ],
+      "gameplayAiScenarioIds": []
+    },
+    "5e166b42-252e-4f34-9610-dcddc04a62ff": {
+      "name": "Auron, Venerated Guardian",
+      "oracleSha256": "0211fa2159ada32f89929d918a5c527f16ec5fd2e5b4acb2ab8cc9093685ee54",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "Vigilance",
+          "implementation": ["interpreter: vigilance"],
+          "engineTestIds": ["cards/auron-venerated-guardian.test.ts::auron-shoots-first"],
+          "viewerScenarioIds": ["auron-shoots-first"]
+        },
+        {
+          "oracleText": "Shooting Star — Whenever Auron attacks, put a +1/+1 counter on it. When you do, exile target creature defending player controls with power less than Auron's power until Auron leaves the battlefield.",
+          "implementation": [
+            "engine: a reflexive exile that compares power with Auron after the counter"
+          ],
+          "engineTestIds": [
+            "cards/auron-venerated-guardian.test.ts::auron-shoots-first",
+            "named-abilities.test.ts::auron-venerated-guardian — Auron, Venerated Guardian: equal power is safe, and the creature returns when he leaves"
+          ],
+          "viewerScenarioIds": ["auron-shoots-first"]
+        }
+      ],
+      "gameplayAiScenarioIds": []
+    },
+    "31851cb6-0caf-4575-aa5e-41aeadccafc1": {
+      "name": "Cait Sith, Fortune Teller",
+      "oracleSha256": "4736f0223c41c193ce736e4178def5438d921125b2f63c5c064f7a81d5ee9ec2",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "Lucky Slots — At the beginning of combat on your turn, scry 1, then exile the top card of your library. You may play that card this turn. When you exile a card this way, target creature you control gets +X/+0 until end of turn, where X is that card's mana value.",
+          "implementation": [
+            "engine: scry, exile the top card to play this turn, and a reflexive pump for its mana value"
+          ],
+          "engineTestIds": [
+            "cards/cait-sith-fortune-teller.test.ts::cait-sith-hits-the-jackpot",
+            "named-abilities.test.ts::cait-sith-fortune-teller — Cait Sith, Fortune Teller: you may play the card, and X is its mana value"
+          ],
+          "viewerScenarioIds": ["cait-sith-hits-the-jackpot"]
+        }
+      ],
+      "gameplayAiScenarioIds": []
+    },
+    "74f4743b-06a9-48e3-9fdf-27a56660ac8e": {
+      "name": "Craig Boone, Novac Guard",
+      "oracleSha256": "03aa93f7dc349540c9e728b6e5376b8b7bc7c67eb0b1f8b56026541723646a6a",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "Reach, lifelink",
+          "implementation": ["interpreter: reach, lifelink"],
+          "engineTestIds": [],
+          "viewerScenarioIds": []
+        },
+        {
+          "oracleText": "One for My Baby — Whenever you attack with two or more creatures, put two quest counters on Craig Boone. When you do, Craig Boone deals damage equal to the number of quest counters on it to up to one target creature unless that creature's controller has Craig Boone deal that much damage to them.",
+          "implementation": [
+            "engine: two quest counters, then damage the creature’s controller may take instead"
+          ],
+          "engineTestIds": [
+            "cards/craig-boone-novac-guard.test.ts::craig-boone-takes-the-shot",
+            "named-abilities.test.ts::craig-boone-novac-guard — Craig Boone, Novac Guard: the creature takes it, and one attacker isn’t enough"
+          ],
+          "viewerScenarioIds": ["craig-boone-takes-the-shot"]
+        }
+      ],
+      "gameplayAiScenarioIds": []
+    },
+    "22fa2860-d746-4429-b7e3-3403bef27f7b": {
+      "name": "Midnight Crusader Shuttle",
+      "oracleSha256": "43d5823f72a0e2ec1c81eb8110a1a866109aef817337e549dd4ba42191962ed5",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "Midnight Entity — Whenever this Vehicle attacks, defending player faces a villainous choice — That player sacrifices a creature of their choice, or you gain control of a creature of your choice that player controls until end of turn. If you gain control of a creature this way, tap it, and it's attacking that player.",
+          "implementation": ["engine: a sacrifice, or a borrowed creature that joins the attack"],
+          "engineTestIds": [
+            "cards/midnight-crusader-shuttle.test.ts::midnight-crusader-shuttle-picks-up-a-passenger",
+            "named-abilities.test.ts::midnight-crusader-shuttle — Midnight Crusader Shuttle: a sacrifice instead, or a creature that goes home at end of turn"
+          ],
+          "viewerScenarioIds": ["midnight-crusader-shuttle-picks-up-a-passenger"]
+        },
+        {
+          "oracleText": "Crew 2",
+          "implementation": ["interpreter: crew 2"],
+          "engineTestIds": [
+            "cards/midnight-crusader-shuttle.test.ts::midnight-crusader-shuttle-picks-up-a-passenger"
+          ],
+          "viewerScenarioIds": ["midnight-crusader-shuttle-picks-up-a-passenger"]
+        }
+      ],
+      "gameplayAiScenarioIds": []
+    },
+    "dcd97730-b793-4c0c-b158-625ac3656b4a": {
+      "name": "Taskmaster, Mercenary Mimic",
+      "oracleSha256": "d3660d65cf7b9b93cf3766cce7b5f45c1fa1dac43de937649c12f0e27f92950f",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "Photographic Reflexes — At the beginning of your first main phase, until your next turn, Taskmaster becomes a copy of up to one target creature on the battlefield or creature card in a graveyard, except his name is Taskmaster, Mercenary Mimic and he's a legendary Human Mercenary Villain creature.",
+          "implementation": [
+            "engine: a copy until your next turn, of a creature or a creature card, with his own name and types"
+          ],
+          "engineTestIds": [
+            "cards/taskmaster-mercenary-mimic.test.ts::taskmaster-learns-to-fly",
+            "named-abilities.test.ts::taskmaster-mercenary-mimic — Taskmaster, Mercenary Mimic: a graveyard card works, and he is himself again next turn"
+          ],
+          "viewerScenarioIds": ["taskmaster-learns-to-fly"]
+        }
+      ],
+      "gameplayAiScenarioIds": []
+    },
+    "821e8648-222c-4b33-a8bd-e8bfff7dcd9e": {
+      "name": "Quistis Trepe",
+      "oracleSha256": "984b6a450a25dac25986eca9badf86045c2b173b5acc5f8417891f2553f66b87",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "Blue Magic — When Quistis Trepe enters, you may cast target instant or sorcery card from a graveyard, and mana of any type can be spent to cast that spell. If that spell would be put into a graveyard, exile it instead.",
+          "implementation": [
+            "engine: cast the card from any graveyard, with mana of any type, and exile it after"
+          ],
+          "engineTestIds": [
+            "cards/quistis-trepe.test.ts::quistis-trepe-learns-blue-magic",
+            "named-abilities.test.ts::quistis-trepe — Quistis Trepe: the card stays put when you decline or can’t pay"
+          ],
+          "viewerScenarioIds": ["quistis-trepe-learns-blue-magic"]
+        }
+      ],
+      "gameplayAiScenarioIds": []
+    },
+    "3173ca98-d46a-4de3-a95e-3eaad28d4017": {
+      "name": "Omega, Heartless Evolution",
+      "oracleSha256": "764c615654b02cd0e550079c832ad7a7d2cffa8973951bb0fcd518651eefb140",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "Wave Cannon — When Omega enters, for each opponent, tap up to one target nonland permanent that opponent controls. Put X stun counters on each of those permanents and you gain X life, where X is the number of nonbasic lands you control. (If a permanent with a stun counter would become untapped, remove one from it instead.)",
+          "implementation": [
+            "engine: up to one nonland permanent from each opponent, stunned for your nonbasic lands"
+          ],
+          "engineTestIds": [
+            "cards/omega-heartless-evolution.test.ts::omega-fires-the-wave-cannon",
+            "named-abilities.test.ts::omega-heartless-evolution — Omega, Heartless Evolution: one permanent from each opponent, and nothing for basic lands"
+          ],
+          "viewerScenarioIds": ["omega-fires-the-wave-cannon"]
+        }
+      ],
+      "gameplayAiScenarioIds": []
+    },
+    "494dc919-e429-491b-b19b-5037499e2dd6": {
+      "name": "Bygone Marvels",
+      "oracleSha256": "f5a41084b09fe132ec9aa8a8f8be0741a924029ef5512bf914b589afecb50d74",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "Descend 8 — When you cast this spell, if there are eight or more permanent cards in your graveyard, copy this spell twice. You may choose new targets for the copies.",
+          "implementation": [
+            "engine: two copies as you cast it, with eight permanent cards in your graveyard"
+          ],
+          "engineTestIds": [
+            "cards/bygone-marvels.test.ts::bygone-marvels-returns-three",
+            "named-abilities.test.ts::bygone-marvels — Bygone Marvels: seven permanent cards and an instant aren’t eight"
+          ],
+          "viewerScenarioIds": ["bygone-marvels-returns-three"]
+        },
+        {
+          "oracleText": "Return target permanent card from your graveyard to your hand. Exile Bygone Marvels.",
+          "implementation": ["engine: return a permanent card, then exile the spell"],
+          "engineTestIds": ["cards/bygone-marvels.test.ts::bygone-marvels-returns-three"],
+          "viewerScenarioIds": ["bygone-marvels-returns-three"]
+        }
+      ],
+      "gameplayAiScenarioIds": []
+    },
+    "a3fdb633-7fe9-4e72-a3a3-aa17b6f17864": {
+      "name": "Commander Sofia Daguerre",
+      "oracleSha256": "b2a9d2b08965232c7a2672fa1f8dbb869cddc8d7ee279dd3da10bda471a1dea5",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "Flash",
+          "implementation": ["interpreter: flash"],
+          "engineTestIds": [
+            "cards/commander-sofia-daguerre.test.ts::commander-sofia-daguerre-crash-lands"
+          ],
+          "viewerScenarioIds": ["commander-sofia-daguerre-crash-lands"]
+        },
+        {
+          "oracleText": "Crash Landing — When Commander Sofia Daguerre enters, destroy up to one target legendary permanent. That permanent's controller creates a Junk token. (It's an artifact with \"{T}, Sacrifice this token: Exile the top card of your library. You may play that card this turn. Activate only as a sorcery.\")",
+          "implementation": [
+            "engine: destroy a legendary permanent, and its controller gets a Junk token"
+          ],
+          "engineTestIds": [
+            "cards/commander-sofia-daguerre.test.ts::commander-sofia-daguerre-crash-lands",
+            "named-abilities.test.ts::commander-sofia-daguerre — Commander Sofia Daguerre: only a legendary permanent, and none is fine"
+          ],
+          "viewerScenarioIds": ["commander-sofia-daguerre-crash-lands"]
+        }
+      ],
+      "gameplayAiScenarioIds": []
+    },
+    "c6b5ca62-e5ee-4636-b12e-7c1d455e8384": {
+      "name": "Legate Lanius, Caesar's Ace",
+      "oracleSha256": "b000b11ae2191be607f0b13d2223e7942b0b2cf5bceca989728a05cdc78f1482",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "Decimate — When Legate Lanius enters, each opponent sacrifices a tenth of the creatures they control of their choice, rounded up.",
+          "implementation": [
+            "engine: each opponent sacrifices a tenth of their creatures, rounded up"
+          ],
+          "engineTestIds": [
+            "cards/legate-lanius-caesars-ace.test.ts::legate-lanius-decimates",
+            "named-abilities.test.ts::legate-lanius-caesars-ace — Legate Lanius, Caesar’s Ace: a tenth of eleven creatures is two"
+          ],
+          "viewerScenarioIds": ["legate-lanius-decimates"]
+        },
+        {
+          "oracleText": "Whenever an opponent sacrifices a creature, put a +1/+1 counter on Legate Lanius.",
+          "implementation": ["interpreter: grows whenever an opponent sacrifices a creature"],
+          "engineTestIds": ["cards/legate-lanius-caesars-ace.test.ts::legate-lanius-decimates"],
+          "viewerScenarioIds": ["legate-lanius-decimates"]
+        }
+      ],
+      "gameplayAiScenarioIds": []
+    },
+    "992ddd9f-e0db-4383-909c-6dacca41d188": {
+      "name": "The Fifth Doctor",
+      "oracleSha256": "64bfd0a2f3d4a3a518fb1d1c687c9acc31e79e175a07ca35919e34cbd13c4f73",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "Peaceful Coexistence — At the beginning of your end step, put a +1/+1 counter on each creature you control that didn't attack or enter this turn. Untap those creatures.",
+          "implementation": [
+            "engine: counters on, and untaps, your creatures that didn’t attack or enter this turn"
+          ],
+          "engineTestIds": [
+            "cards/the-fifth-doctor.test.ts::the-fifth-doctor-rewards-patience",
+            "named-abilities.test.ts::the-fifth-doctor — The Fifth Doctor: a creature that entered this turn has to wait"
+          ],
+          "viewerScenarioIds": ["the-fifth-doctor-rewards-patience"]
+        }
+      ],
+      "gameplayAiScenarioIds": []
+    },
+    "a3270e64-38d2-49e5-8a1e-a5e81205776b": {
+      "name": "Dragon Turtle",
+      "oracleSha256": "0c61f2528ec1712654a5f11e2b74dc5d3614dde81cecaeadc9257b2267fb36dc",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "Flash",
+          "implementation": ["interpreter: flash"],
+          "engineTestIds": ["cards/dragon-turtle.test.ts::dragon-turtle-drags-below"],
+          "viewerScenarioIds": ["dragon-turtle-drags-below"]
+        },
+        {
+          "oracleText": "Drag Below — When this creature enters, tap it and up to one target creature an opponent controls. They don't untap during their controllers' next untap steps.",
+          "implementation": [
+            "engine: taps itself and one creature, and both skip their next untap"
+          ],
+          "engineTestIds": [
+            "cards/dragon-turtle.test.ts::dragon-turtle-drags-below",
+            "named-abilities.test.ts::dragon-turtle — Dragon Turtle: both stay tapped through their next untap steps"
+          ],
+          "viewerScenarioIds": ["dragon-turtle-drags-below"]
+        }
+      ],
+      "gameplayAiScenarioIds": []
+    },
+    "5ad8963b-8091-4787-9147-20a1fe7bf0fb": {
+      "name": "The Wondrous Wasp",
+      "oracleSha256": "4fb343fa1ddb9ccec0e512c0ee74605321e029b19de094a19d7f7fd4409800d5",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "Flash",
+          "implementation": ["interpreter: flash"],
+          "engineTestIds": ["cards/the-wondrous-wasp.test.ts::the-wondrous-wasp-stings"],
+          "viewerScenarioIds": ["the-wondrous-wasp-stings"]
+        },
+        {
+          "oracleText": "Flying",
+          "implementation": ["interpreter: flying"],
+          "engineTestIds": ["cards/the-wondrous-wasp.test.ts::the-wondrous-wasp-stings"],
+          "viewerScenarioIds": ["the-wondrous-wasp-stings"]
+        },
+        {
+          "oracleText": "Wasp's Sting — When The Wondrous Wasp enters, tap up to one target creature. It loses all abilities for as long as The Wondrous Wasp remains on the battlefield.",
+          "implementation": [
+            "engine: tap a creature, which loses its abilities while the Wasp remains"
+          ],
+          "engineTestIds": [
+            "cards/the-wondrous-wasp.test.ts::the-wondrous-wasp-stings",
+            "named-abilities.test.ts::the-wondrous-wasp — The Wondrous Wasp: the abilities come back when the Wasp leaves"
+          ],
+          "viewerScenarioIds": ["the-wondrous-wasp-stings"]
+        }
+      ],
+      "gameplayAiScenarioIds": []
+    },
+    "e5e2e4ef-1d78-41eb-b634-1a90d4cb7125": {
+      "name": "The Master, Gallifrey's End",
+      "oracleSha256": "a2e54189149a53efa6783aee8a8ff715d8a2805af0c1129382cde2b41a932369",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "Make Them Pay — Whenever a nontoken artifact creature you control dies, you may exile it. If you do, choose an opponent with the most life among your opponents. That player faces a villainous choice — They lose 4 life, or you create a token that's a copy of that card.",
+          "implementation": [
+            "engine: exile the artifact creature, and the opponent with the most life picks 4 life or a token copy"
+          ],
+          "engineTestIds": [
+            "cards/the-master-gallifreys-end.test.ts::the-master-makes-them-pay",
+            "named-abilities.test.ts::the-master-gallifreys-end — The Master, Gallifrey’s End: they lose 4 life, and tokens don’t count"
+          ],
+          "viewerScenarioIds": ["the-master-makes-them-pay"]
+        }
+      ],
+      "gameplayAiScenarioIds": []
+    },
+    "1196a4cb-544c-4e7b-91cd-f0820b21a80d": {
+      "name": "Lucy MacLean, Positively Armed",
+      "oracleSha256": "eb000ac00453579fe516656ae238365d111119f9c78f645bd4f6b2f8ead00c82",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "Golden Rule — Whenever a token enters, you may have target player other than its controller create a token that's a copy of it, then you draw a card if an opponent created a token this way. Do this only once each turn.",
+          "implementation": [
+            "engine: a token copy for a player other than the token’s controller, and a card if an opponent took it"
+          ],
+          "engineTestIds": [
+            "cards/lucy-maclean-positively-armed.test.ts::lucy-maclean-shares",
+            "named-abilities.test.ts::lucy-maclean-positively-armed — Lucy MacLean, Positively Armed: once a turn, never its controller, and no card for a copy of your own"
+          ],
+          "viewerScenarioIds": ["lucy-maclean-shares"]
+        }
+      ],
+      "gameplayAiScenarioIds": []
+    },
+    "70718e4a-c3c2-4fcd-96f8-98cd7fee257c": {
+      "name": "Sibylline Soothsayer",
+      "oracleSha256": "c12de7f84e6f1ea985454445cd69ecc934b0c45ac00c44eb29d0bc3921a8b00f",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "Temporal Foresight — When this creature enters, reveal cards from the top of your library until you reveal a nonland card with mana value 3 or greater. Exile that card with three time counters on it. If it doesn't have suspend, it gains suspend. Put the rest of the revealed cards on the bottom of your library in a random order.",
+          "implementation": [
+            "engine: reveal until a nonland card with mana value 3 or more, and suspend it with three counters"
+          ],
+          "engineTestIds": [
+            "cards/sibylline-soothsayer.test.ts::sibylline-soothsayer-sees-ahead",
+            "named-abilities.test.ts::sibylline-soothsayer — Sibylline Soothsayer: lands and cheap cards are passed over"
+          ],
+          "viewerScenarioIds": ["sibylline-soothsayer-sees-ahead"]
+        }
+      ],
+      "gameplayAiScenarioIds": []
+    },
+    "b110b8e6-859b-4370-aceb-b21c6cf61532": {
+      "name": "Ghyrson Starn, Kelermorph",
+      "oracleSha256": "d48f014e66673960c66e77a84119ce66b2a9ddc32c1923ee11c095c55c116181",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "Ward {2} (Whenever this creature becomes the target of a spell or ability an opponent controls, counter it unless that player pays {2}.)",
+          "implementation": ["interpreter: ward {2}"],
+          "engineTestIds": [],
+          "viewerScenarioIds": []
+        },
+        {
+          "oracleText": "Three Autostubs — Whenever another source you control deals exactly 1 damage to a permanent or player, Ghyrson Starn deals 2 damage to that permanent or player.",
+          "implementation": ["engine: 2 more damage for each thing a source dealt exactly 1 to"],
+          "engineTestIds": [
+            "cards/ghyrson-starn-kelermorph.test.ts::ghyrson-starn-follows-up",
+            "closing-acts.test.ts::ghyrson-starn-kelermorph — Ghyrson Starn, Kelermorph: exactly 1 damage, to a player or a creature"
+          ],
+          "viewerScenarioIds": ["ghyrson-starn-follows-up"]
+        }
+      ],
+      "gameplayAiScenarioIds": []
+    },
+    "557bd3c9-1c60-480d-9650-30c317506097": {
+      "name": "The Red Terror",
+      "oracleSha256": "acc787dae5edfc40ddc8c14fa48dcfb0bbecec09b1a704b441a5451e06b69ffd",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "Advanced Species — Whenever a red source you control deals damage to one or more permanents and/or players, put a +1/+1 counter on The Red Terror.",
+          "implementation": [
+            "engine: one counter each time a red source deals damage, however many things it hit"
+          ],
+          "engineTestIds": [
+            "cards/the-red-terror.test.ts::the-red-terror-evolves",
+            "closing-acts.test.ts::the-red-terror — The Red Terror: one counter for a sweeper, however many things it hits"
+          ],
+          "viewerScenarioIds": ["the-red-terror-evolves"]
+        }
+      ],
+      "gameplayAiScenarioIds": []
+    },
+    "48d1b217-b068-468c-bc6c-4bef9e44cc6e": {
+      "name": "Lizard, Connors's Curse",
+      "oracleSha256": "c3609d648b13028f37d7693767726a98a56789bf88cfa7fe942090749aa1c9ab",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "Trample",
+          "implementation": ["interpreter: trample"],
+          "engineTestIds": [],
+          "viewerScenarioIds": []
+        },
+        {
+          "oracleText": "Lizard Formula — When Lizard, Connors's Curse enters, up to one other target creature loses all abilities and becomes a green Lizard creature with base power and toughness 4/4.",
+          "implementation": [
+            "engine: lose all abilities, colors and creature types, with no end to it"
+          ],
+          "engineTestIds": [
+            "cards/lizard-connorss-curse.test.ts::lizard-spreads-the-curse",
+            "closing-acts.test.ts::lizard-connorss-curse — Lizard, Connors’s Curse: the change lasts, and choosing nobody is fine"
+          ],
+          "viewerScenarioIds": ["lizard-spreads-the-curse"]
+        }
+      ],
+      "gameplayAiScenarioIds": []
+    },
+    "a5f5e71e-83a7-468d-829a-6392b764c76e": {
+      "name": "Witness Protection",
+      "oracleSha256": "69b690b79e058f7860cf8607e080a11f14326be6c7dcde11d87e16d026cf04f3",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "Enchant creature",
+          "implementation": ["interpreter: enchant creature"],
+          "engineTestIds": [
+            "cards/witness-protection.test.ts::witness-protection-two-of-them",
+            "cards/witness-protection.test.ts::witness-protection-hides-a-creature"
+          ],
+          "viewerScenarioIds": [
+            "witness-protection-two-of-them",
+            "witness-protection-hides-a-creature"
+          ]
+        },
+        {
+          "oracleText": "Enchanted creature loses all abilities and is a green and white Citizen creature with base power and toughness 1/1 named Legitimate Businessperson. (It loses all other colors, card types, creature types, and names.)",
+          "implementation": ["engine: lose abilities, set types, colors, size and name"],
+          "engineTestIds": [
+            "cards/witness-protection.test.ts::witness-protection-two-of-them",
+            "cards/witness-protection.test.ts::witness-protection-hides-a-creature",
+            "closing-acts.test.ts::witness-protection — Witness Protection: a 1/1 green and white Citizen without abilities or a second type"
+          ],
+          "viewerScenarioIds": [
+            "witness-protection-two-of-them",
+            "witness-protection-hides-a-creature"
+          ]
+        }
+      ],
+      "gameplayAiScenarioIds": []
+    },
+    "5c326102-005d-463c-b9f7-14b034b66baa": {
+      "name": "Awakening of Vitu-Ghazi",
+      "oracleSha256": "99b4ffca12d9ff80d1f4a1858cc5103fbe85a4629f9ec9e9e4b9b777186d6fc8",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "Put nine +1/+1 counters on target land you control. It becomes a legendary 0/0 Elemental creature with haste named Vitu-Ghazi. It's still a land.",
+          "implementation": [
+            "engine: nine counters, then a legendary 0/0 Elemental with haste and its own name"
+          ],
+          "engineTestIds": [
+            "cards/awakening-of-vitu-ghazi.test.ts::awakening-of-vitu-ghazi-attacks",
+            "closing-acts.test.ts::awakening-of-vitu-ghazi — Awakening of Vitu-Ghazi: two lands named Vitu-Ghazi, and only one stays"
+          ],
+          "viewerScenarioIds": ["awakening-of-vitu-ghazi-attacks"]
+        }
+      ],
+      "gameplayAiScenarioIds": []
+    },
+    "2903bd66-6948-445b-a18a-12e2ce1a86c3": {
+      "name": "Pull from Eternity",
+      "oracleSha256": "75681dcd97d38a7b9620a87fc05c124e0fe82fd3ea873d28260a7cda19cf472d",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "Put target face-up exiled card into its owner's graveyard.",
+          "implementation": ["engine: a target among face-up cards in exile"],
+          "engineTestIds": [
+            "cards/pull-from-eternity.test.ts::pull-from-eternity-finds-a-card",
+            "closing-acts.test.ts::pull-from-eternity — Pull from Eternity: a face-up exiled card goes to its owner’s graveyard"
+          ],
+          "viewerScenarioIds": ["pull-from-eternity-finds-a-card"]
+        }
+      ],
+      "gameplayAiScenarioIds": []
+    },
+    "d65728cf-e9ce-46d8-a890-e1295b18cfbe": {
+      "name": "Endless Detour",
+      "oracleSha256": "3e68578fd238a0e71793f0972b25346952ccdca734e7b04ceef4da1bbca8fec5",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "The owner of target spell, nonland permanent, or card in a graveyard puts it on their choice of the top or bottom of their library.",
+          "implementation": [
+            "engine: a spell, nonland permanent or graveyard card goes to an end of the library its owner picks"
+          ],
+          "engineTestIds": [
+            "cards/endless-detour.test.ts::endless-detour-from-a-graveyard",
+            "cards/endless-detour.test.ts::endless-detour-stops-a-spell",
+            "closing-acts.test.ts::endless-detour — Endless Detour: a spell, a permanent or a graveyard card, and its owner picks the end"
+          ],
+          "viewerScenarioIds": ["endless-detour-from-a-graveyard", "endless-detour-stops-a-spell"]
+        }
+      ],
+      "gameplayAiScenarioIds": []
+    },
+    "e5ddacfb-e5a8-4885-a4c9-fa117f321293": {
+      "name": "Sudden Substitution",
+      "oracleSha256": "09243c8796e2500e1b361450d5cba6f417889ca60fc9e72620ad688a57462232",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "Split second (As long as this spell is on the stack, players can't cast spells or activate abilities that aren't mana abilities.)",
+          "implementation": ["interpreter: split second"],
+          "engineTestIds": [
+            "cards/sudden-substitution.test.ts::sudden-substitution-turns-the-spell"
+          ],
+          "viewerScenarioIds": ["sudden-substitution-turns-the-spell"]
+        },
+        {
+          "oracleText": "Exchange control of target noncreature spell and target creature. Then the spell's controller may choose new targets for it.",
+          "implementation": ["engine: a spell and a creature trade controllers, then new targets"],
+          "engineTestIds": [
+            "cards/sudden-substitution.test.ts::sudden-substitution-turns-the-spell",
+            "closing-acts.test.ts::sudden-substitution — Sudden Substitution: the spell and the creature trade controllers"
+          ],
+          "viewerScenarioIds": ["sudden-substitution-turns-the-spell"]
+        }
+      ],
+      "gameplayAiScenarioIds": []
+    },
+    "06f7ec6d-d70e-44d8-bf43-ae667d244ab4": {
+      "name": "Espers to Magicite",
+      "oracleSha256": "4841b5291dceb48859ac50e6aaaa35e64edfbea518161c39ca3b30ffaf6e3664",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "Exile each opponent's graveyard. When you do, choose up to one target creature card exiled this way. Create a token that's a copy of that card, except it's an artifact and it loses all other card types.",
+          "implementation": [
+            "engine: exile every opponent’s graveyard, then a reflexive token copy that is only an artifact"
+          ],
+          "engineTestIds": [
+            "cards/espers-to-magicite.test.ts::espers-to-magicite-makes-a-crystal",
+            "closing-acts.test.ts::espers-to-magicite — Espers to Magicite: every opponent’s graveyard, and an artifact that is no creature"
+          ],
+          "viewerScenarioIds": ["espers-to-magicite-makes-a-crystal"]
+        }
+      ],
+      "gameplayAiScenarioIds": []
+    },
+    "a549d54f-2640-455c-8a93-bef4df2f9e8b": {
+      "name": "Cairn Wanderer",
+      "oracleSha256": "2075f2a66b41b28c85f69aaa70abb82c9cbc0cb73eae9b1b0946b67e3fece3c6",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "Changeling (This card is every creature type.)",
+          "implementation": ["interpreter: changeling"],
+          "engineTestIds": ["cards/cairn-wanderer.test.ts::cairn-wanderer-remembers"],
+          "viewerScenarioIds": ["cairn-wanderer-remembers"]
+        },
+        {
+          "oracleText": "As long as a creature card with flying is in a graveyard, this creature has flying. The same is true for fear, first strike, double strike, deathtouch, haste, landwalk, lifelink, protection, reach, trample, shroud, and vigilance.",
+          "implementation": ["engine: keywords of creature cards in every graveyard"],
+          "engineTestIds": [
+            "cards/cairn-wanderer.test.ts::cairn-wanderer-remembers",
+            "closing-acts.test.ts::cairn-wanderer — Cairn Wanderer: flying, protection and landwalk from the cards in graveyards"
+          ],
+          "viewerScenarioIds": ["cairn-wanderer-remembers"]
+        }
+      ],
+      "gameplayAiScenarioIds": []
+    },
+    "4ef4b4f9-47cd-4862-8cbb-b6e624d6e6fc": {
+      "name": "Promise of Aclazotz // Foul Rebirth",
+      "oracleSha256": "d0938fe183919e084bffd6098c082a81b05404989bf727fe6a7bc34a0fe597df",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "At the beginning of your end step, you may sacrifice a non-Demon creature. If you do, populate. (Create a token that's a copy of a creature token you control.)",
+          "implementation": [
+            "interpreter: an optional sacrifice of a non-Demon creature, then populate"
+          ],
+          "engineTestIds": [
+            "cards/promise-of-aclazotz-foul-rebirth.test.ts::promise-of-aclazotz-populates"
+          ],
+          "viewerScenarioIds": ["promise-of-aclazotz-populates"]
+        },
+        {
+          "oracleText": "Sacrifice a non-Demon creature. If you do, create a 4/3 white and black Vampire Demon creature token with flying.",
+          "implementation": ["engine: a sacrifice that must happen for the token to appear"],
+          "engineTestIds": [
+            "cards/promise-of-aclazotz-foul-rebirth.test.ts::foul-rebirth-makes-a-demon",
+            "closing-acts.test.ts::promise-of-aclazotz-foul-rebirth — Foul Rebirth: a creature that is no Demon, and none means no token"
+          ],
+          "viewerScenarioIds": ["foul-rebirth-makes-a-demon"]
+        }
+      ],
+      "gameplayAiScenarioIds": []
+    },
+    "c19fdee3-5fbc-4e2d-ac23-85b46eacafdc": {
+      "name": "The Fourth Doctor",
+      "oracleSha256": "6cfafc36a5174cb92de9e4d99d5f9208d3f6646305aaea0258bc2a645e38371a",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "You may look at the top card of your library any time.",
+          "implementation": ["interpreter: look at your top card any time"],
+          "engineTestIds": [
+            "cards/the-fourth-doctor.test.ts::the-fourth-doctor-offers-a-jelly-baby"
+          ],
+          "viewerScenarioIds": ["the-fourth-doctor-offers-a-jelly-baby"]
+        },
+        {
+          "oracleText": "Would You Like A...? — Once each turn, you may play a historic land or cast a historic spell from the top of your library. When you do, create a Food token. (Artifacts, legendaries, and Sagas are historic.)",
+          "implementation": [
+            "engine: one historic card from the top each turn, with a Food for it"
+          ],
+          "engineTestIds": [
+            "cards/the-fourth-doctor.test.ts::the-fourth-doctor-offers-a-jelly-baby",
+            "closing-acts.test.ts::the-fourth-doctor — The Fourth Doctor: one historic card each turn, with a Food for it"
+          ],
+          "viewerScenarioIds": ["the-fourth-doctor-offers-a-jelly-baby"]
+        }
+      ],
+      "gameplayAiScenarioIds": []
+    },
+    "af4f192a-9565-4377-b359-835fe4396e85": {
+      "name": "Fractured Powerstone",
+      "oracleSha256": "17d77207d26e13c31dcb32245b2e21d0d887abaab2a221714be81617736388d8",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "{T}: Add {C}.",
+          "implementation": ["interpreter: a mana ability"],
+          "engineTestIds": [],
+          "viewerScenarioIds": []
+        },
+        {
+          "oracleText": "{T}: Roll the planar die. Activate only as a sorcery.",
+          "implementation": ["engine: the planar die has no effect outside a Planechase game"],
+          "engineTestIds": [
+            "cards/fractured-powerstone.test.ts::fractured-powerstone-rolls",
+            "closing-acts.test.ts::fractured-powerstone — Fractured Powerstone: the planar die does nothing outside a Planechase game"
+          ],
+          "viewerScenarioIds": ["fractured-powerstone-rolls"]
+        }
+      ],
+      "gameplayAiScenarioIds": []
+    },
+    "81b06e8d-ed30-4f90-b729-0aa93b0d870f": {
+      "name": "Ichor Elixir",
+      "oracleSha256": "b88f1be1733fdfb9a32e5ae38eff375782bbc3ad0ec4b9f5ece5eeb00fd4f99c",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "If you would roll one or more planar dice, instead roll that many planar dice plus one and ignore one.",
+          "implementation": [
+            "engine: one more planar die, which matters only in a Planechase game"
+          ],
+          "engineTestIds": [
+            "cards/ichor-elixir.test.ts::ichor-elixir-pays",
+            "closing-acts.test.ts::ichor-elixir — Ichor Elixir: two mana, and an ordinary die is rolled as usual"
+          ],
+          "viewerScenarioIds": ["ichor-elixir-pays"]
+        },
+        {
+          "oracleText": "{T}: Add {C}{C}.",
+          "implementation": ["interpreter: a mana ability for {C}{C}"],
+          "engineTestIds": [
+            "cards/ichor-elixir.test.ts::ichor-elixir-pays",
+            "closing-acts.test.ts::ichor-elixir — Ichor Elixir: two mana, and an ordinary die is rolled as usual"
+          ],
+          "viewerScenarioIds": ["ichor-elixir-pays"]
         }
       ],
       "gameplayAiScenarioIds": []

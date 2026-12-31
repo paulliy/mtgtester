@@ -89,6 +89,11 @@ export type ContinuousOp =
       /** Supertypes to add ("becomes a legendary …") or to set alongside `setTypes`. */
       addSupertypes?: string[];
       setSupertypes?: string[];
+      /**
+       * "… named Legitimate Businessperson" (Witness Protection): the name it has instead of its
+       * own (CR 201.2). Nothing in the layers reads a name before layer 4, so it is set here.
+       */
+      setName?: string;
       /** "Isn't legendary" (Aeve, Progenitor Ooze). */
       removeSupertypes?: string[];
       /**
@@ -170,6 +175,20 @@ export type ContinuousOp =
    * Mana abilities are activated abilities too (CR 605.1a).
    */
   | { layer: 6; addActivatedAbilitiesOf: ActivatedAbilitySource }
+  /**
+   * "As long as a creature card with flying is in a graveyard, this creature has flying. The same is
+   * true for …, landwalk, …, protection, …" (Cairn Wanderer): each of these a card matching `filter`
+   * in any graveyard has, with every landwalk and protection ability as that card has it.
+   */
+  | {
+      layer: 6;
+      addKeywordsOfGraveyards: {
+        filter: Selector;
+        keywords: KeywordAbility[];
+        landwalk?: true;
+        protection?: true;
+      };
+    }
   /** "Loses all abilities" as an effect in its own right (Humility), distinct from the
    *  CR 305.7 consequence of a layer-4 subtype change. */
   | { layer: 6; loseAllAbilities: true }
@@ -218,6 +237,8 @@ export interface StaticEffect {
  * forced mana production to be special-cased.
  */
 export interface Characteristics {
+  /** A name an effect gave it instead of its own (Witness Protection). */
+  name?: string;
   supertypes: string[];
   types: string[];
   subtypes: string[];

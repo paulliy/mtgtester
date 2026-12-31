@@ -432,6 +432,10 @@ export type Condition =
         | 'permanentToHand'
         | 'committedCrime';
     }
+  /** Void: "if a nonland permanent left the battlefield this turn or a spell was warped this turn". */
+  | { kind: 'voidThisTurn' }
+  /** "If a counter was put on ~ this turn" (Wakka, Devoted Guardian). */
+  | { kind: 'counterPutOnSourceThisTurn' }
   /**
    * "If this card is in your graveyard" (Genesis, Master of Death): the very object the ability
    * came from is still in its owner's graveyard (CR 400.7), checked again on resolution.
@@ -636,6 +640,8 @@ export function isChoiceCondition(condition: Condition): boolean {
     case 'youAttackedThisTurn':
     case 'turnHistoryCount':
     case 'turnHistoryHappened':
+    case 'voidThisTurn':
+    case 'counterPutOnSourceThisTurn':
     case 'cardsLeftYourGraveyardThisTurn':
     case 'sourceInGraveyard':
     case 'controlsLandsWithSameName':
@@ -707,6 +713,13 @@ export function evaluateCondition(
     }
     case 'turnHistoryHappened':
       return ctx.state.turnHistory?.[condition.event]?.[source.controllerId] === true;
+    case 'voidThisTurn':
+      return ctx.state.turnHistory?.voidHappened === true;
+    case 'counterPutOnSourceThisTurn':
+      return (
+        source.objectId !== undefined &&
+        ctx.state.turnHistory?.countersPutOn?.[source.objectId] === true
+      );
     case 'cardsLeftYourGraveyardThisTurn':
       return (ctx.state.turnHistory?.cardsLeftGraveyard?.[source.controllerId] ?? 0) >= condition.n;
     case 'sourceInGraveyard':
