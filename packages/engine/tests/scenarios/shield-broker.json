@@ -1,0 +1,54 @@
+{
+  "schemaVersion": 1,
+  "card": "Shield Broker",
+  "supportCards": [
+    {
+      "name": "Scenario Ogre",
+      "typeLine": "Creature — Ogre",
+      "manaCost": "{3}",
+      "power": "4",
+      "toughness": "4"
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "shield-broker-brokers-an-ogre",
+      "title": "Shield Broker: a shielded creature changes sides",
+      "clauses": [1],
+      "instructions": ["Target P2's Scenario Ogre."],
+      "expectedOutcome": "P1 controls Scenario Ogre, which has a shield counter.",
+      "seats": {
+        "P1": {
+          "hand": ["Shield Broker"],
+          "battlefield": ["Mountain", "Mountain", "Mountain", "Island", "Island"]
+        },
+        "P2": {
+          "battlefield": ["Scenario Ogre"]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/^Cast Shield Broker/"
+        }
+      ],
+      "expect": [
+        {
+          "zone": {
+            "player": "P1",
+            "zone": "battlefield",
+            "has": ["Scenario Ogre"]
+          }
+        },
+        {
+          "counters": {
+            "card": "Scenario Ogre",
+            "counter": "shield",
+            "equals": 1,
+            "player": "P1"
+          }
+        }
+      ]
+    }
+  ]
+}

@@ -26,14 +26,24 @@ import {
   devoursAsItEnters,
   moveObject,
   paysEntersUnlessDiscard,
+  queueTriggersForEvent,
   queueTriggersForObject,
+  departedPermanent,
   enterAsOthersMakeIt,
   recordEnteredHistory,
   stackObjectDepth,
   applyPermanentGains,
 } from '../state/objects';
 import { roomDoorOf } from '../cards/spell-faces';
-import { spellDefinitionOf, spellHasLifelink, stackSourceTraits } from '../state/queries';
+import {
+  findPermanent,
+  getDefByOracleId,
+  sagaFinalChapter,
+  spellDefinitionOf,
+  spellHasLifelink,
+  stackSourceTraits,
+} from '../state/queries';
+import { evaluateValueIn } from '../effects/values';
 import type {
   EngineCardObject,
   EngineObject,
@@ -264,6 +274,7 @@ function* resolveTop(ctx: GameContext): GameGen<void> {
     }
   }
 
+  if (top.kind === 'triggeredAbility') noteFinalChapter(ctx, top);
   if (top.kind === 'spell') {
     const player = s.players.find((player) => player.id === top.controllerId);
     if (player !== undefined)
@@ -278,6 +289,64 @@ function* resolveTop(ctx: GameContext): GameGen<void> {
     yield* putPermanentSpellCopyOntoBattlefield(ctx, top);
   }
   emit(ctx, 'resolved', { description: top.description }, top.controllerId);
+}
+
+/** The counters a spell's permanent enters with, those counted as it enters (Torgal) included. */
+function entryCounters(
+  ctx: GameContext,
+  spell: EngineStackObject,
+): { withCounters?: Record<string, number> } {
+  if (spell.entersWithCounters === undefined && spell.entersWithMore === undefined) return {};
+  const withCounters = { ...spell.entersWithCounters };
+  for (const { counter, count, controllerId, sourceCardId } of spell.entersWithMore ?? [])
+    withCounters[counter] =
+      (withCounters[counter] ?? 0) + evaluateValueIn(ctx, count, { controllerId, sourceCardId });
+  return { withCounters };
+}
+
+/** Feather: exiled as it resolved, the card comes back at the beginning of the next end step. */
+function returnAtNextEndStep(
+  ctx: GameContext,
+  card: EngineCardObject,
+  by: NonNullable<EngineStackObject['returnsAfterResolving']>,
+): void {
+  ctx.state.delayedTriggers.push({
+    id: `dt-${ctx.state.nextObjectNum++}`,
+    sourceCardId: by.cardId,
+    sourceOracleId: by.oracleId,
+    controllerId: by.controllerId,
+    when: 'endStep',
+    expiry: 'onFire',
+    ability: {
+      kind: 'triggered',
+      targets: [],
+      effects: [{ op: 'returnCardToHand', objectId: card.id }],
+      description: `Return ${card.name} to its owner's hand`,
+    },
+  });
+}
+
+/** Narci: the final chapter ability of a Saga has resolved (CR 714.2d). */
+function noteFinalChapter(ctx: GameContext, resolved: EngineStackObject): void {
+  const chapter = resolved.ability?.trigger;
+  if (chapter === undefined || !('chapter' in chapter) || chapter.chapter === undefined) return;
+  const saga = findPermanent(ctx, resolved.sourceId ?? '');
+  const facts = resolved.sourceFacts;
+  const permanent = saga ?? (facts === undefined ? undefined : departedPermanent(facts));
+  if (permanent === undefined) return;
+  const chapters =
+    saga !== undefined
+      ? sagaFinalChapter(ctx, saga)
+      : Math.max(
+          0,
+          ...getDefByOracleId(ctx, permanent.oracleId, permanent.name).triggers.map((ability) =>
+            ability.trigger !== undefined && 'chapter' in ability.trigger
+              ? (ability.trigger.chapter ?? 0)
+              : 0,
+          ),
+        );
+  if (chapter.chapter === chapters)
+    queueTriggersForEvent(ctx, 'finalChapterResolved', [{ permanent }]);
 }
 
 export function* finishSpellCard(ctx: GameContext, spell: EngineStackObject): GameGen<void> {
@@ -316,7 +385,7 @@ export function* finishSpellCard(ctx: GameContext, spell: EngineStackObject): Ga
       // A Room spell cast as one door enters with that door unlocked (CR 709.5d).
       ...(unlockedDoor === undefined ? {} : { unlockedDoor }),
       ...(def.subtypes.includes('Aura') || bestowed ? { attachedTo: spell.targets[0] } : {}),
-      ...(spell.entersWithCounters === undefined ? {} : { withCounters: spell.entersWithCounters }),
+      ...entryCounters(ctx, spell),
       // Its sneak cost was paid (CR 702.190b).
       ...(spell.sneakAttack === undefined ? {} : { entersTapped: true }),
       // A bestowed Aura spell becomes a bestowed Aura (CR 702.103b).
@@ -380,8 +449,14 @@ export function* finishSpellCard(ctx: GameContext, spell: EngineStackObject): Ga
         timestamp: spell.hasteTimestamp ?? ctx.state.nextTimestamp++,
       });
     }
+  } else if (spell.returnsAfterResolving !== undefined) {
+    const exiled = yield* moveObject(ctx, card, { zone: 'exile' });
+    if (exiled !== null && exiled.zone === 'exile')
+      returnAtNextEndStep(ctx, exiled as EngineCardObject, spell.returnsAfterResolving);
   } else if (spell.exileOnResolution) {
-    yield* moveObject(ctx, card, { zone: 'exile' });
+    const exiled = yield* moveObject(ctx, card, { zone: 'exile' });
+    const host = ctx.state.battlefield.find((perm) => perm.id === spell.encodeOn);
+    if (exiled?.zone === 'exile' && host !== undefined) encodeOnCreature(ctx, exiled, host);
   } else if ((spell.optionalCostCounts?.buyback ?? 0) > 0) {
     // Buyback (CR 702.27a): "put this card into your hand as it resolves" — its owner's hand.
     yield* moveObject(ctx, card, { zone: 'hand' });
@@ -410,6 +485,28 @@ export function* finishSpellCard(ctx: GameContext, spell: EngineStackObject): Ga
   } else {
     yield* moveObject(ctx, card, { zone: 'graveyard' });
   }
+}
+
+/** The creature's own ability, whoever controls it later, for as long as both stay (CR 702.99c). */
+function encodeOnCreature(ctx: GameContext, card: EngineObject, host: EnginePermanent): void {
+  ctx.state.effects.push({
+    id: `eff-${ctx.state.nextObjectNum++}`,
+    sourceId: card.cardId,
+    description: `${card.name} is encoded on ${host.name}`,
+    targetCardIds: [host.cardId],
+    targetObjectIds: [host.id],
+    kind: 'grantAbility',
+    ability: {
+      kind: 'triggered',
+      trigger: { when: 'dealsCombatDamageToPlayer', subject: { kind: 'self' } },
+      targets: [],
+      effects: [{ op: 'castCopyOfExiled', objectId: card.id }],
+      description: `Whenever this creature deals combat damage to a player, you may copy ${card.name}, and you may cast the copy without paying its mana cost.`,
+    },
+    duration: 'permanent',
+    timestamp: ctx.state.nextTimestamp++,
+  });
+  emit(ctx, 'encoded', { name: card.name, target: host.name }, host.controllerId);
 }
 
 /**

@@ -3,8 +3,6 @@
  * may enter the engine, and the check that a promotion added cards and changed nothing else.
  */
 import { createHash } from 'node:crypto';
-import { readFileSync } from 'node:fs';
-import { resolve } from 'node:path';
 import { describe, expect, it } from 'vitest';
 import { interpretCard } from '@mtg/engine';
 import { pinnedPool, type PinnedRow } from '../../../../scripts/card-compiler/lib';
@@ -26,7 +24,6 @@ import {
   UNREAD_ROW,
 } from './unread-card.fixtures';
 
-const root = resolve(import.meta.dirname, '../../../..');
 const PATCH = UNREAD_PATCH;
 const patchBytes = Buffer.from(UNREAD_PATCH_TEXT);
 const PATCH_SHA = createHash('sha256').update(patchBytes).digest('hex');

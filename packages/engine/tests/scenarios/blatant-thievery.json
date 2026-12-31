@@ -1,0 +1,83 @@
+{
+  "schemaVersion": 1,
+  "card": "Blatant Thievery",
+  "supportCards": [
+    {
+      "name": "Scenario Ogre",
+      "typeLine": "Creature — Ogre",
+      "manaCost": "{3}",
+      "power": "4",
+      "toughness": "4"
+    },
+    {
+      "name": "Scenario Gem",
+      "typeLine": "Artifact",
+      "manaCost": "{1}",
+      "oracleText": "{T}: Add {C}."
+    },
+    {
+      "name": "Scenario Bear",
+      "typeLine": "Creature — Bear",
+      "manaCost": "{1}",
+      "power": "2",
+      "toughness": "2"
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "blatant-thievery-one-from-everyone",
+      "title": "Blatant Thievery: three opponents",
+      "clauses": [1],
+      "instructions": [
+        "Take Scenario Ogre from P2, Scenario Gem from P3 and Scenario Bear from P4."
+      ],
+      "expectedOutcome": "P1 controls all three.",
+      "seats": {
+        "P1": {
+          "hand": ["Blatant Thievery"],
+          "battlefield": [
+            "Mountain",
+            "Mountain",
+            "Mountain",
+            "Mountain",
+            "Island",
+            "Island",
+            "Island"
+          ]
+        },
+        "P2": {
+          "battlefield": ["Scenario Ogre"]
+        },
+        "P3": {
+          "battlefield": ["Scenario Gem"]
+        },
+        "P4": {
+          "battlefield": ["Scenario Bear"]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/^Cast Blatant Thievery/"
+        },
+        {
+          "player": "P1",
+          "choose": "/Scenario Ogre/"
+        },
+        {
+          "player": "P1",
+          "choose": "/Scenario Gem/"
+        }
+      ],
+      "expect": [
+        {
+          "zone": {
+            "player": "P1",
+            "zone": "battlefield",
+            "has": ["Scenario Ogre", "Scenario Gem", "Scenario Bear"]
+          }
+        }
+      ]
+    }
+  ]
+}

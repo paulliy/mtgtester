@@ -1,0 +1,88 @@
+{
+  "schemaVersion": 1,
+  "card": "Wibbly-wobbly, Timey-wimey",
+  "supportCards": [
+    {
+      "name": "Scenario Gem",
+      "typeLine": "Artifact",
+      "manaCost": "{1}",
+      "oracleText": "{T}: Add {C}."
+    },
+    {
+      "name": "Scenario Relic",
+      "typeLine": "Artifact",
+      "manaCost": "{3}",
+      "oracleText": "{T}: Add {C}."
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "wibbly-wobbly-timey-wimey-forward-and-back",
+      "title": "Wibbly-wobbly, Timey-wimey: two permanents with time counters",
+      "clauses": [1, 2],
+      "instructions": ["Remove a time counter from Scenario Gem and put one on Scenario Relic."],
+      "expectedOutcome": "Scenario Gem has 1 time counter, and Scenario Relic has 3.",
+      "seats": {
+        "P1": {
+          "battlefield": [
+            "Mountain",
+            "Island",
+            {
+              "card": "Scenario Gem",
+              "counters": {
+                "time": 2
+              }
+            },
+            {
+              "card": "Scenario Relic",
+              "counters": {
+                "time": 2
+              }
+            }
+          ],
+          "libraryTop": ["Island"],
+          "hand": ["Wibbly-wobbly, Timey-wimey"]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/^Cast Wibbly-wobbly, Timey-wimey/"
+        },
+        {
+          "player": "P1",
+          "choose": "/^Remove a time counter/"
+        },
+        {
+          "player": "P1",
+          "choose": "/^Put a time counter/"
+        }
+      ],
+      "expect": [
+        {
+          "counters": {
+            "card": "Scenario Gem",
+            "counter": "time",
+            "equals": 1,
+            "player": "P1"
+          }
+        },
+        {
+          "counters": {
+            "card": "Scenario Relic",
+            "counter": "time",
+            "equals": 3,
+            "player": "P1"
+          }
+        },
+        {
+          "zone": {
+            "player": "P1",
+            "zone": "hand",
+            "has": ["Island"]
+          }
+        }
+      ]
+    }
+  ]
+}

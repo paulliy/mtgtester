@@ -666,6 +666,11 @@ export function formatSpectatorLine(event: GameEvent): SpectatorLogLine | null {
         ...base,
         text: `removes a time counter from ${str(p, 'name') ?? 'a suspended card'} (${num(p, 'counters') ?? 0} left)`,
       };
+    case 'suspendTimeCounterAdded':
+      return {
+        ...base,
+        text: `puts a time counter on ${str(p, 'name') ?? 'a suspended card'} (${num(p, 'counters') ?? 0} now)`,
+      };
     case 'foretold':
       return { ...base, text: 'foretells a card' };
 

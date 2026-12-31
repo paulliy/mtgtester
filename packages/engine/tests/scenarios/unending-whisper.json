@@ -1,0 +1,60 @@
+{
+  "schemaVersion": 1,
+  "card": "Unending Whisper",
+  "supportCards": [
+    {
+      "name": "Scenario Ogre",
+      "typeLine": "Creature — Ogre",
+      "manaCost": "{3}",
+      "power": "4",
+      "toughness": "4"
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "unending-whisper-whispers-again",
+      "title": "Unending Whisper: harmonize with one creature",
+      "clauses": [1, 2],
+      "instructions": [
+        "Cast Unending Whisper from your graveyard, tapping Scenario Ogre and paying {1}{U}."
+      ],
+      "expectedOutcome": "P1 draws Swamp.",
+      "seats": {
+        "P1": {
+          "graveyard": ["Unending Whisper"],
+          "battlefield": ["Scenario Ogre", "Island", "Mountain"],
+          "libraryTop": ["Swamp"]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/^Cast Unending Whisper.*power 4/"
+        }
+      ],
+      "expect": [
+        {
+          "zone": {
+            "player": "P1",
+            "zone": "hand",
+            "has": ["Swamp"]
+          }
+        },
+        {
+          "tapped": {
+            "card": "Scenario Ogre",
+            "player": "P1",
+            "equals": true
+          }
+        },
+        {
+          "zone": {
+            "player": "P1",
+            "zone": "exile",
+            "has": ["Unending Whisper"]
+          }
+        }
+      ]
+    }
+  ]
+}

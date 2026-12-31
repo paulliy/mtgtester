@@ -1,0 +1,66 @@
+{
+  "schemaVersion": 1,
+  "card": "Azog, Moria's Ruin",
+  "supportCards": [
+    {
+      "name": "Scenario Ogre",
+      "typeLine": "Creature — Ogre",
+      "manaCost": "{3}",
+      "power": "4",
+      "toughness": "4"
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "azog-morias-ruin-amasses-for-the-victim",
+      "title": "Azog, Moria's Ruin: an opponent loses a creature",
+      "clauses": [1],
+      "instructions": ["Destroy P2's Scenario Ogre."],
+      "expectedOutcome": "P2 amasses Goblins 4, and P1 doesn't draw.",
+      "seats": {
+        "P1": {
+          "libraryTop": ["Island"],
+          "hand": ["Azog, Moria's Ruin"],
+          "battlefield": ["Mountain", "Mountain", "Swamp"]
+        },
+        "P2": {
+          "battlefield": ["Scenario Ogre"]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/^Cast Azog, Moria's Ruin/"
+        },
+        {
+          "player": "P1",
+          "choose": "/^Target.*Scenario Ogre/"
+        }
+      ],
+      "expect": [
+        {
+          "stats": {
+            "card": "Goblin Army",
+            "power": 4,
+            "toughness": 4,
+            "player": "P2"
+          }
+        },
+        {
+          "zone": {
+            "player": "P2",
+            "zone": "graveyard",
+            "has": ["Scenario Ogre"]
+          }
+        },
+        {
+          "zone": {
+            "player": "P1",
+            "zone": "hand",
+            "lacks": ["Island"]
+          }
+        }
+      ]
+    }
+  ]
+}

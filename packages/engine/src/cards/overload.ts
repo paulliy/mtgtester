@@ -40,6 +40,7 @@ const targetFields = {
   shareCreatureType: 'unsupported',
   differentControllers: 'unsupported',
   everyController: 'unsupported',
+  oneFromEach: 'unsupported',
   graveyardOwnerSlot: 'unsupported',
   graveyardOwnerScope: 'unsupported',
   tapState: 'unsupported',

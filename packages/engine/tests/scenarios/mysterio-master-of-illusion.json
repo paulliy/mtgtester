@@ -1,0 +1,65 @@
+{
+  "schemaVersion": 1,
+  "card": "Mysterio, Master of Illusion",
+  "supportCards": [
+    {
+      "name": "Scenario Thug",
+      "typeLine": "Creature — Human Villain",
+      "manaCost": "{1}",
+      "power": "2",
+      "toughness": "2"
+    },
+    {
+      "name": "Scenario Snap",
+      "typeLine": "Instant",
+      "manaCost": "{1}",
+      "oracleText": "Return target permanent to its owner's hand."
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "mysterio-master-of-illusion-illusions-vanish",
+      "title": "Mysterio, Master of Illusion: two Villains",
+      "clauses": [1],
+      "instructions": ["Cast Mysterio next to Scenario Thug, then return Mysterio to your hand."],
+      "expectedOutcome": "Both Illusions are exiled.",
+      "seats": {
+        "P1": {
+          "hand": ["Mysterio, Master of Illusion", "Scenario Snap"],
+          "battlefield": ["Mountain", "Mountain", "Mountain", "Island", "Scenario Thug", "Island"]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/^Cast Mysterio, Master of Illusion/"
+        },
+        {
+          "player": "P1",
+          "choose": "Pass priority"
+        },
+        {
+          "player": "P1",
+          "choose": "/^Cast Scenario Snap/",
+          "targets": ["Mysterio, Master of Illusion"]
+        }
+      ],
+      "expect": [
+        {
+          "zone": {
+            "player": "P1",
+            "zone": "battlefield",
+            "has": []
+          }
+        },
+        {
+          "zone": {
+            "player": "P1",
+            "zone": "hand",
+            "has": ["Mysterio, Master of Illusion"]
+          }
+        }
+      ]
+    }
+  ]
+}

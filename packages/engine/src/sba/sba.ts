@@ -276,15 +276,31 @@ function* processEliminations(ctx: GameContext): GameGen<void> {
 
 /** "For as long as The Wondrous Wasp remains on the battlefield" is over (CR 611.2b). */
 function endSourceBoundEffects(ctx: GameContext): void {
+  for (const card of ctx.state.exile) {
+    if (card.playableWhileControlling === undefined) continue;
+    const held = ctx.state.battlefield.some(
+      (perm) =>
+        perm.id === card.playableWhileControlling && perm.controllerId === card.playableUntilEotBy,
+    );
+    if (held) continue;
+    delete card.playableWhileControlling;
+    delete card.playableWhileExiled;
+    delete card.playableUntilEotBy;
+  }
   if (!ctx.state.effects.some((effect) => effect.whileSourceObjectId !== undefined)) return;
-  const here = new Set(ctx.state.battlefield.map((perm) => perm.id));
+  const here = new Map(ctx.state.battlefield.map((perm) => [perm.id, perm.controllerId]));
   ctx.state.effects = ctx.state.effects.filter(
-    ({ whileSourceObjectId }) => whileSourceObjectId === undefined || here.has(whileSourceObjectId),
+    ({ whileSourceObjectId: id, whileSourceControllerId: controller }) =>
+      id === undefined ||
+      (here.has(id) && (controller === undefined || here.get(id) === controller)),
   );
 }
 
 /** "For as long as that creature has a shadow counter on it" is over (Minas Morgul, CR 611.2b). */
 function endCounterBoundEffects(ctx: GameContext): void {
+  for (const perm of ctx.state.battlefield)
+    if (perm.controlChanges?.some(({ duration }) => duration.kind === 'whileCounter') === true)
+      refreshControlEffects(ctx, perm);
   if (!ctx.state.effects.some((effect) => effect.whileCounter !== undefined)) return;
   ctx.state.effects = ctx.state.effects.filter(
     (effect) =>

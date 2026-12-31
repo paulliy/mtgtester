@@ -1,0 +1,55 @@
+{
+  "schemaVersion": 1,
+  "card": "Part the Waterveil",
+  "supportCards": [],
+  "scenarios": [
+    {
+      "id": "part-the-waterveil-wakes-a-land",
+      "title": "Part the Waterveil: awaken for nine mana",
+      "clauses": [1, 2],
+      "instructions": ["Cast Part the Waterveil with awaken, targeting Forest."],
+      "expectedOutcome": "Forest is a 6/6 Elemental, and Part the Waterveil is exiled.",
+      "seats": {
+        "P1": {
+          "battlefield": [
+            "Mountain",
+            "Mountain",
+            "Mountain",
+            "Mountain",
+            "Mountain",
+            "Mountain",
+            "Island",
+            "Island",
+            "Island",
+            "Forest"
+          ],
+          "hand": ["Part the Waterveil"]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/^Cast Part the Waterveil.*awaken/",
+          "targets": ["Forest"]
+        }
+      ],
+      "expect": [
+        {
+          "stats": {
+            "card": "Forest",
+            "power": 6,
+            "toughness": 6,
+            "player": "P1"
+          }
+        },
+        {
+          "zone": {
+            "player": "P1",
+            "zone": "exile",
+            "has": ["Part the Waterveil"]
+          }
+        }
+      ]
+    }
+  ]
+}

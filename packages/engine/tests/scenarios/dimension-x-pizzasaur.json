@@ -1,0 +1,63 @@
+{
+  "schemaVersion": 1,
+  "card": "Dimension X Pizzasaur",
+  "supportCards": [
+    {
+      "name": "Scenario Bear",
+      "typeLine": "Creature — Bear",
+      "manaCost": "{1}",
+      "power": "2",
+      "toughness": "2"
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "dimension-x-pizzasaur-two-counters-one-kill",
+      "title": "Dimension X Pizzasaur: mana value 1",
+      "clauses": [1],
+      "instructions": ["Put two counters on Dimension X Pizzasaur and target P2's Scenario Bear."],
+      "expectedOutcome": "Scenario Bear is destroyed.",
+      "seats": {
+        "P1": {
+          "hand": ["Dimension X Pizzasaur"],
+          "battlefield": ["Mountain", "Mountain", "Mountain", "Swamp"]
+        },
+        "P2": {
+          "battlefield": ["Scenario Bear"]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/^Cast Dimension X Pizzasaur/"
+        },
+        {
+          "player": "P1",
+          "choose": "/^Targets for/",
+          "targets": ["Dimension X Pizzasaur"]
+        },
+        {
+          "player": "P1",
+          "choose": "/Scenario Bear/"
+        }
+      ],
+      "expect": [
+        {
+          "zone": {
+            "player": "P2",
+            "zone": "graveyard",
+            "has": ["Scenario Bear"]
+          }
+        },
+        {
+          "stats": {
+            "card": "Dimension X Pizzasaur",
+            "power": 4,
+            "toughness": 3,
+            "player": "P1"
+          }
+        }
+      ]
+    }
+  ]
+}

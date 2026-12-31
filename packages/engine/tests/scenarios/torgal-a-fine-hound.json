@@ -1,0 +1,59 @@
+{
+  "schemaVersion": 1,
+  "card": "Torgal, A Fine Hound",
+  "supportCards": [
+    {
+      "name": "Scenario Citizen",
+      "typeLine": "Creature — Human",
+      "manaCost": "{1}",
+      "power": "1",
+      "toughness": "1"
+    },
+    {
+      "name": "Scenario Hound",
+      "typeLine": "Creature — Dog",
+      "manaCost": "{1}",
+      "power": "2",
+      "toughness": "2"
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "torgal-a-fine-hound-the-pack-greets-a-human",
+      "title": "Torgal, A Fine Hound: two Dogs and Wolves",
+      "clauses": [1],
+      "instructions": ["Cast Scenario Citizen with Torgal and Scenario Hound on the battlefield."],
+      "expectedOutcome": "Scenario Citizen enters with two +1/+1 counters.",
+      "seats": {
+        "P1": {
+          "hand": ["Scenario Citizen"],
+          "battlefield": ["Torgal, A Fine Hound", "Scenario Hound", "Mountain"]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/^Cast Scenario Citizen/"
+        }
+      ],
+      "expect": [
+        {
+          "counters": {
+            "card": "Scenario Citizen",
+            "counter": "+1/+1",
+            "equals": 2,
+            "player": "P1"
+          }
+        },
+        {
+          "stats": {
+            "card": "Scenario Citizen",
+            "power": 3,
+            "toughness": 3,
+            "player": "P1"
+          }
+        }
+      ]
+    }
+  ]
+}

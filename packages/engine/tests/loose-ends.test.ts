@@ -222,10 +222,6 @@ const on = (card: string, host: string, player: 'P1' | 'P2' = 'P1') => ({
   attachedTo: { player, card: host },
 });
 const lands = (name: string, count: number) => many(name, count);
-const has = (player: 'P1' | 'P2', ...names: string[]) =>
-  inZone(player, 'battlefield', { has: names });
-const lacks = (player: 'P1' | 'P2', ...names: string[]) =>
-  inZone(player, 'battlefield', { lacks: names });
 
 describe('counters, copies and rewards', () => {
   it('all-will-be-one — All Will Be One: as much damage as the counters you put on one thing', () => {

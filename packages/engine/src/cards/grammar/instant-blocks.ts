@@ -22,6 +22,7 @@ import { constant } from '../value';
 import { emptyCost } from '../../mana/cost';
 
 import { ACT_BLOCKS } from './instant-acts';
+import { parseVoidInstead, RITE_BLOCKS } from './sorcery-rites';
 import { BARGAIN_BLOCKS } from './instant-bargains';
 import { FINAL_BLOCKS } from './final-acts';
 import { LOOSE_BLOCKS } from './loose-ends';
@@ -426,6 +427,8 @@ export function parseInstantBlock(
       },
     ];
   }
+  const voided = parseVoidInstead(body, effects);
+  if (voided !== null) return voided;
   for (const [pattern, read] of [
     ...BLOCKS,
     ...FEAT_BLOCKS,
@@ -435,6 +438,7 @@ export function parseInstantBlock(
     ...LAST_BLOCKS,
     ...FINAL_BLOCKS,
     ...LOOSE_BLOCKS,
+    ...RITE_BLOCKS,
   ]) {
     const match = body.match(pattern);
     if (match === null) continue;

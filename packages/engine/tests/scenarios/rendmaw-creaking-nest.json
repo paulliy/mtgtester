@@ -1,0 +1,65 @@
+{
+  "schemaVersion": 1,
+  "card": "Rendmaw, Creaking Nest",
+  "supportCards": [
+    {
+      "name": "Scenario Steed",
+      "typeLine": "Artifact Creature — Horse",
+      "manaCost": "{1}",
+      "oracleText": "",
+      "power": "1",
+      "toughness": "1"
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "rendmaw-creaking-nest-a-bird-for-everyone",
+      "title": "Rendmaw, Creaking Nest: an artifact creature spell",
+      "clauses": [2],
+      "instructions": ["Cast Scenario Steed, an artifact creature."],
+      "expectedOutcome": "Each player gets a tapped Bird.",
+      "seats": {
+        "P1": {
+          "hand": ["Scenario Steed"],
+          "battlefield": ["Rendmaw, Creaking Nest", "Mountain"]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/^Cast Scenario Steed/"
+        }
+      ],
+      "expect": [
+        {
+          "zone": {
+            "player": "P1",
+            "zone": "battlefield",
+            "has": ["Bird"]
+          }
+        },
+        {
+          "zone": {
+            "player": "P2",
+            "zone": "battlefield",
+            "has": ["Bird"]
+          }
+        },
+        {
+          "zone": {
+            "player": "P3",
+            "zone": "battlefield",
+            "has": ["Bird"]
+          }
+        },
+        {
+          "zone": {
+            "player": "P4",
+            "zone": "battlefield",
+            "has": ["Bird"]
+          }
+        }
+      ]
+    }
+  ]
+}

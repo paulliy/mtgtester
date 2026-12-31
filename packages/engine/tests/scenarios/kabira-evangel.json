@@ -1,0 +1,51 @@
+{
+  "schemaVersion": 1,
+  "card": "Kabira Evangel",
+  "supportCards": [
+    {
+      "name": "Scenario Friend",
+      "typeLine": "Creature — Human Ally",
+      "manaCost": "{1}",
+      "power": "1",
+      "toughness": "1"
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "kabira-evangel-blessed-against-red",
+      "title": "Kabira Evangel: protection from red",
+      "clauses": [1],
+      "instructions": ["Cast Kabira Evangel and choose red."],
+      "expectedOutcome": "Allies you control have protection from red.",
+      "seats": {
+        "P1": {
+          "battlefield": ["Mountain", "Mountain", "Plains", "Scenario Friend"],
+          "hand": ["Kabira Evangel"]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/^Cast Kabira Evangel/"
+        },
+        {
+          "player": "P1",
+          "choose": "/^(Yes|Use|Pay|Copy|Exile|Put|Add|Do|Return|Sacrifice|Look)/"
+        },
+        {
+          "player": "P1",
+          "choose": "Protection from R"
+        }
+      ],
+      "expect": [
+        {
+          "zone": {
+            "player": "P1",
+            "zone": "battlefield",
+            "has": ["Kabira Evangel", "Scenario Friend"]
+          }
+        }
+      ]
+    }
+  ]
+}

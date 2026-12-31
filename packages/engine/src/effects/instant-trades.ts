@@ -82,10 +82,10 @@ const namesOf = (cards: readonly { name: string }[]): string =>
   cards.length === 0 ? 'nothing' : cards.map((card) => card.name).join(', ');
 
 /** Put face down onto the battlefield as a 2/2 with ward {2} (CR 701.58a). */
-const CLOAKED = { faceDown: true, manifested: true, faceDownWard: true } as const;
+export const CLOAKED = { faceDown: true, manifested: true, faceDownWard: true } as const;
 
 /** Exile these permanents together; the ones that really went to exile, tokens included. */
-function* exileTogether(
+export function* exileTogether(
   ctx: GameContext,
   source: EffectSource,
   permanents: EnginePermanent[],

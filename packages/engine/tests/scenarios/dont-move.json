@@ -1,0 +1,79 @@
+{
+  "schemaVersion": 1,
+  "card": "Don't Move",
+  "supportCards": [
+    {
+      "name": "Scenario Ogre",
+      "typeLine": "Creature — Ogre",
+      "manaCost": "{3}",
+      "power": "4",
+      "toughness": "4"
+    },
+    {
+      "name": "Scenario Bear",
+      "typeLine": "Creature — Bear",
+      "manaCost": "{1}",
+      "power": "2",
+      "toughness": "2"
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "dont-move-nobody-moves",
+      "title": "Don't Move: a creature attacks later",
+      "clauses": [1],
+      "instructions": ["Cast Don't Move, then attack P2 with Scenario Bear."],
+      "expectedOutcome": "P2's tapped Scenario Ogre is destroyed at once, and Scenario Bear as it attacks.",
+      "continue": {
+        "throughCombat": true
+      },
+      "seats": {
+        "P1": {
+          "battlefield": ["Mountain", "Mountain", "Mountain", "Plains", "Plains", "Scenario Bear"],
+          "hand": ["Don't Move"]
+        },
+        "P2": {
+          "battlefield": [
+            {
+              "card": "Scenario Ogre",
+              "tapped": true
+            }
+          ]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/^Cast Don't Move/"
+        },
+        {
+          "player": "P1",
+          "choose": "Declare attackers",
+          "targets": ["P2"]
+        }
+      ],
+      "expect": [
+        {
+          "zone": {
+            "player": "P2",
+            "zone": "graveyard",
+            "has": ["Scenario Ogre"]
+          }
+        },
+        {
+          "zone": {
+            "player": "P1",
+            "zone": "graveyard",
+            "has": ["Scenario Bear"]
+          }
+        },
+        {
+          "life": {
+            "player": "P2",
+            "equals": 40
+          }
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,70 @@
+{
+  "schemaVersion": 1,
+  "card": "Bitterheart Witch",
+  "supportCards": [
+    {
+      "name": "Scenario Curse",
+      "typeLine": "Enchantment — Aura Curse",
+      "manaCost": "{1}",
+      "oracleText": "Enchant player\nWhenever enchanted player gains life, you gain 1 life."
+    },
+    {
+      "name": "Scenario Crush",
+      "typeLine": "Instant",
+      "manaCost": "{1}",
+      "oracleText": "Destroy target permanent."
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "bitterheart-witch-curses-on-the-way-out",
+      "title": "Bitterheart Witch: a Curse from the library",
+      "clauses": [2],
+      "instructions": ["Destroy your own Bitterheart Witch and target P2."],
+      "expectedOutcome": "Scenario Curse enters attached to P2.",
+      "seats": {
+        "P1": {
+          "hand": ["Scenario Crush"],
+          "battlefield": ["Bitterheart Witch", "Mountain"],
+          "libraryTop": ["Scenario Curse"]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/^Cast Scenario Crush/",
+          "targets": ["Bitterheart Witch"]
+        },
+        {
+          "player": "P1",
+          "choose": "/^Targets for/",
+          "targets": ["P2"]
+        },
+        {
+          "player": "P1",
+          "choose": "/^Search/"
+        },
+        {
+          "player": "P1",
+          "choose": "/Scenario Curse/"
+        }
+      ],
+      "expect": [
+        {
+          "zone": {
+            "player": "P1",
+            "zone": "battlefield",
+            "has": ["Scenario Curse"]
+          }
+        },
+        {
+          "zone": {
+            "player": "P1",
+            "zone": "graveyard",
+            "has": ["Bitterheart Witch"]
+          }
+        }
+      ]
+    }
+  ]
+}

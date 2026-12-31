@@ -1,0 +1,61 @@
+{
+  "schemaVersion": 1,
+  "card": "Tinybones, the Pickpocket",
+  "supportCards": [
+    {
+      "name": "Scenario Elf",
+      "typeLine": "Creature — Elf",
+      "manaCost": "{G}",
+      "power": "1",
+      "toughness": "1"
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "tinybones-the-pickpocket-casts-from-their-graveyard",
+      "title": "Tinybones, the Pickpocket: mana of any type",
+      "clauses": [2],
+      "instructions": [
+        "Attack P2, target Scenario Elf in P2's graveyard and cast it with red mana."
+      ],
+      "expectedOutcome": "Scenario Elf enters under P1's control.",
+      "continue": {
+        "throughCombat": true
+      },
+      "seats": {
+        "P1": {
+          "battlefield": ["Tinybones, the Pickpocket", "Mountain"]
+        },
+        "P2": {
+          "graveyard": ["Scenario Elf"]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "Declare attackers",
+          "targets": ["P2"]
+        },
+        {
+          "player": "P1",
+          "choose": "/^Cast/"
+        }
+      ],
+      "expect": [
+        {
+          "zone": {
+            "player": "P1",
+            "zone": "battlefield",
+            "has": ["Scenario Elf"]
+          }
+        },
+        {
+          "life": {
+            "player": "P2",
+            "equals": 39
+          }
+        }
+      ]
+    }
+  ]
+}

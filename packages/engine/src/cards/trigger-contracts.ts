@@ -42,6 +42,8 @@ export function triggerEventFamily(
     case 'destroyed':
     case 'dealtDamageBySource':
     case 'dealsCombatDamageToCreature':
+    case 'dealsDamageToCreature':
+    case 'finalChapterResolved':
     case 'dealsCombatDamageToPlayer':
     case 'dealsCombatDamageToPlayerOrPlaneswalker':
     case 'dealsDamageToOpponent':
@@ -52,7 +54,6 @@ export function triggerEventFamily(
     case 'becomesUntapped':
     case 'becomesCrewed':
     case 'becomesUnattached':
-    case 'dealsDamageToCreature':
     case 'finalChapterTriggers':
     case 'exertedAsItAttacks':
     case 'turnedFaceUp':
@@ -94,6 +95,8 @@ export function triggerEventFamily(
     case 'countersSpell':
     case 'proliferates':
     case 'surveils':
+    case 'discovers':
+    case 'manifestsDread':
     case 'activatesAbility':
     case 'sourceDealsDamage':
     case 'damagePreventedToPlayer':
@@ -156,6 +159,8 @@ export function triggerProvidesEventPlayer(when: TriggerHead['when']): boolean {
     case 'countersSpell':
     case 'proliferates':
     case 'surveils':
+    case 'discovers':
+    case 'manifestsDread':
     case 'activatesAbility':
     case 'sourceDealsDamage':
     case 'damagePreventedToPlayer':
@@ -188,11 +193,12 @@ export function triggerProvidesEventPlayer(when: TriggerHead['when']): boolean {
     case 'connives':
     case 'explores':
     case 'dealsCombatDamageToCreature':
+    case 'dealsDamageToCreature':
+    case 'finalChapterResolved':
     case 'becomesTapped':
     case 'becomesUntapped':
     case 'becomesCrewed':
     case 'becomesUnattached':
-    case 'dealsDamageToCreature':
     case 'finalChapterTriggers':
     case 'exertedAsItAttacks':
     case 'turnedFaceUp':
@@ -253,6 +259,8 @@ export function validateTriggerHead(value: unknown, path: string, issues: Author
           'toYou',
           'perCounter',
           'targetedBy',
+          'orYouTargeted',
+          'orYourSpellTargeted',
           'entersFrom',
           'entersWithoutManaSpentToCast',
           'entersNotFromYourHand',
@@ -558,6 +566,12 @@ export function validateTriggerHead(value: unknown, path: string, issues: Author
         path: `${path}.forMana`,
         message: 'tapped for mana requires a becomesTapped event',
       });
+    for (const field of ['orYouTargeted', 'orYourSpellTargeted'])
+      if (head[field] !== undefined && head['when'] !== 'becomesTargeted')
+        issues.push({
+          path: `${path}.${field}`,
+          message: `${field} requires a becomesTargeted event`,
+        });
     for (const [field, expected, event] of [
       ['noncombat', true, 'dealtDamage'],
       ['objectIsDamaged', true, 'dealsCombatDamageToCreature'],

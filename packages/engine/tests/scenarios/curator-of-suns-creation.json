@@ -1,0 +1,70 @@
+{
+  "schemaVersion": 1,
+  "card": "Curator of Sun's Creation",
+  "supportCards": [
+    {
+      "name": "Scenario Find",
+      "typeLine": "Sorcery",
+      "manaCost": "{1}",
+      "oracleText": "Discover 2."
+    },
+    {
+      "name": "Scenario Bear",
+      "typeLine": "Creature — Bear",
+      "manaCost": "{1}",
+      "power": "2",
+      "toughness": "2"
+    },
+    {
+      "name": "Scenario Salve",
+      "typeLine": "Sorcery",
+      "manaCost": "{1}",
+      "oracleText": "You gain 3 life."
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "curator-of-suns-creation-discovers-again",
+      "title": "Curator of Sun's Creation: discover 2 twice",
+      "clauses": [1],
+      "instructions": ["Discover Scenario Bear, then Scenario Salve, and cast both."],
+      "expectedOutcome": "Scenario Bear enters and P1 gains 3 life.",
+      "seats": {
+        "P1": {
+          "hand": ["Scenario Find"],
+          "battlefield": ["Curator of Sun's Creation", "Mountain"],
+          "libraryTop": ["Scenario Bear", "Island", "Scenario Salve", "Swamp"]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/^Cast Scenario Find/"
+        },
+        {
+          "player": "P1",
+          "choose": "/^Cast Scenario Bear/"
+        },
+        {
+          "player": "P1",
+          "choose": "/^Cast Scenario Salve/"
+        }
+      ],
+      "expect": [
+        {
+          "zone": {
+            "player": "P1",
+            "zone": "battlefield",
+            "has": ["Scenario Bear"]
+          }
+        },
+        {
+          "life": {
+            "player": "P1",
+            "equals": 43
+          }
+        }
+      ]
+    }
+  ]
+}
