@@ -1,0 +1,47 @@
+{
+  "schemaVersion": 1,
+  "card": "Avatar Roku, Firebender",
+  "supportCards": [],
+  "scenarios": [
+    {
+      "id": "avatar-roku-firebender-mana-for-any-attack",
+      "title": "Avatar Roku, Firebender: six red mana for an attack",
+      "clauses": [1],
+      "instructions": ["Attack P2 with Avatar Roku, then activate it twice with the mana."],
+      "expectedOutcome": "Two activations give Roku +6/+0, so P2 loses 12 life.",
+      "continue": {
+        "throughCombat": true
+      },
+      "seats": {
+        "P1": {
+          "battlefield": ["Avatar Roku, Firebender"]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "Declare attackers",
+          "targets": ["P2"]
+        },
+        {
+          "player": "P1",
+          "choose": "/\\+3\\/\\+0/",
+          "targets": ["Avatar Roku, Firebender"]
+        },
+        {
+          "player": "P1",
+          "choose": "/\\+3\\/\\+0/",
+          "targets": ["Avatar Roku, Firebender"]
+        }
+      ],
+      "expect": [
+        {
+          "life": {
+            "player": "P2",
+            "equals": 28
+          }
+        }
+      ]
+    }
+  ]
+}

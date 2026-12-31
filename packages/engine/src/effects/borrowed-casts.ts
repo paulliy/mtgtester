@@ -470,15 +470,27 @@ export function* exileOneOfTopToPlay(
   source: EffectSource,
   player: EnginePlayerState,
   count: number,
+  exileAll: boolean,
 ): GameGen<void> {
-  const looked = player.library.slice(0, Math.max(0, count));
+  const top = player.library.slice(0, Math.max(0, count));
+  const looked = exileAll
+    ? (yield* moveObjects(ctx, top, { zone: 'exile' })).flatMap((card) =>
+        card?.zone === 'exile' ? [card as EngineCardObject] : [],
+      )
+    : top;
   const chosen = yield* chooseCard(ctx, {
     player: player.id,
-    prompt: `${source.name}: choose a card to exile. You may play it this turn.`,
+    prompt: exileAll
+      ? `${source.name}: choose one of the exiled cards. You may play it this turn.`
+      : `${source.name}: choose a card to exile. You may play it this turn.`,
     cards: looked,
     type: 'pickCard',
-    verb: 'Exile',
+    verb: exileAll ? 'Choose' : 'Exile',
   });
+  if (exileAll) {
+    if (chosen !== null) grantExiledPlay(ctx, player.id, chosen, { until: 'endOfTurn' });
+    return;
+  }
   if (chosen !== null) {
     const moved = (yield* moveObject(ctx, chosen, { zone: 'exile' })) as EngineCardObject | null;
     if (moved?.zone === 'exile') grantExiledPlay(ctx, player.id, moved, { until: 'endOfTurn' });

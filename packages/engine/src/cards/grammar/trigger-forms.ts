@@ -34,6 +34,8 @@ import { graveyardCardTarget } from '../target-builders';
 import { parseSubject, type SlotAllocator } from './subject';
 import type { CountSlotAllocator } from './subject';
 import { readTokenAbility } from './token-abilities';
+import { FEAT_BODIES } from './trigger-feats';
+import { RITE_BODIES } from './trigger-rites';
 import { parseAmount } from './words';
 
 const CREATURE = ofType('Creature');
@@ -193,6 +195,21 @@ export function parseTriggerFormCondition(
       ? null
       : { kind: 'playerStat', who: 'you', stat: 'cardsInHand', cmp: '<=', n: n - 1 };
   }
+  // Confounding Conundrum: the entering land counts as one of the two.
+  if (
+    text === 'that player had another land enter the battlefield under their control this turn' &&
+    heads.every((head) => head.when === 'enters')
+  )
+    return {
+      kind: 'turnHistoryCount',
+      event: 'entered',
+      ofEventPlayer: true,
+      selector: ofType('Land'),
+      cmp: '>=',
+      n: 2,
+    };
+  if (text === 'one or more creatures died this turn')
+    return compare({ kind: 'creaturesDiedThisTurn' }, '>=', constant(1));
   const spent = text.match(/^([a-z]+) or more mana was spent to cast it$/);
   const least = text.match(/^at least ([a-z]+) mana was spent to cast it$/);
   if ((spent ?? least) !== null && heads.every((head) => head.when === 'castsSpell')) {
@@ -248,6 +265,8 @@ export interface TriggerFormBody {
   targets: TargetSpec[];
   /** "You may …" about the whole ability. */
   optional?: true;
+  /** What X is as the targets are chosen. */
+  targetsX?: Value;
 }
 
 export interface TriggerFormTools {
@@ -264,9 +283,11 @@ export interface TriggerFormTools {
   condition: (text: string) => Condition | null;
   /** The ability "when you do, …" makes; its X is what the instruction before it counted. */
   reflexive: (text: string, xBound: boolean) => Ability | null;
+  /** One whole triggered ability, for an effect that grants it. */
+  triggered: (text: string) => Ability | null;
 }
 
-interface Reading extends TriggerFormTools {
+export interface Reading extends TriggerFormTools {
   body: string;
   targets: TargetSpec[];
   alloc: SlotAllocator;
@@ -274,7 +295,8 @@ interface Reading extends TriggerFormTools {
   say: (text: string, more?: EventFormOptions) => Effect[] | null;
 }
 
-type Result = Effect[] | { effects: Effect[]; optional: true } | null;
+export type Result =
+  Effect[] | { effects: Effect[]; optional: true } | { effects: Effect[]; targetsX: Value } | null;
 
 export function parseTriggerFormBody(
   body: string,
@@ -292,7 +314,7 @@ export function parseTriggerFormBody(
             .replace(/\bthis (?:creature|artifact|enchantment|vehicle|permanent)\b/g, '~'),
     )
     .join('"');
-  for (const form of BODIES) {
+  for (const form of [...BODIES, ...RITE_BODIES, ...FEAT_BODIES]) {
     const targets: TargetSpec[] = [];
     const alloc: SlotAllocator = (kind, filter, controller, scope, extra) => {
       const narrowed = filter === undefined ? {} : { filter };
@@ -329,9 +351,7 @@ export function parseTriggerFormBody(
       say,
     });
     if (read !== null)
-      return Array.isArray(read)
-        ? { effects: read, targets }
-        : { effects: read.effects, targets, optional: true };
+      return Array.isArray(read) ? { effects: read, targets } : { ...read, targets };
   }
   return null;
 }
@@ -455,12 +475,14 @@ function manaBodies(r: Reading): Result {
 }
 
 const COLORS: readonly Color[] = ['W', 'U', 'B', 'R', 'G'];
+/** Every card type a Commander deck can hold (CR 205.2a); the reminder text leaves out Kindred. */
 const CARD_TYPES = [
   'Artifact',
   'Battle',
   'Creature',
   'Enchantment',
   'Instant',
+  'Kindred',
   'Land',
   'Planeswalker',
   'Sorcery',
@@ -949,10 +971,14 @@ function graveyardBodies(r: Reading): Result {
   if (
     r.body === "you may return that card to its owner's hand at the beginning of the next end step"
   )
-    return {
-      optional: true,
-      effects: [{ op: 'returnDiedTriggerObjectAtNextEndStep', returnUnder: 'owner', toHand: true }],
-    };
+    return [
+      {
+        op: 'returnDiedTriggerObjectAtNextEndStep',
+        returnUnder: 'owner',
+        toHand: true,
+        optional: true,
+      },
+    ];
   const pia = r.body.match(
     /^return that card to your hand unless target opponent has (?:~|this enchantment) deal (\d+) damage to them$/,
   );

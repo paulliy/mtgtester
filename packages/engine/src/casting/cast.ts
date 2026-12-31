@@ -26,6 +26,7 @@ import {
   castsItselfFromGraveyard,
   discardedThisTurn,
   mayCastCommanderFromCommand,
+  castWithExiler,
   mayCastWarped,
   casualtyCosts,
   isProwlCost,
@@ -207,6 +208,8 @@ function describeWardCost(cost: WardCost): string {
       return `sacrifice ${cost.noun}`;
     case 'discard':
       return 'discard a card';
+    case 'evidence':
+      return `collect evidence ${cost.amount}`;
   }
 }
 
@@ -951,6 +954,13 @@ function* proposeCast(
     obj.foretold.turn < s.turnNumber
       ? obj.foretold
       : null;
+  // Another permission for the same card would be the one used (CR 601.3), without the counter.
+  const exilerCounter =
+    resolutionPermission === undefined &&
+    payload.fromExile === true &&
+    obj.playableUntilEotBy !== player.id
+      ? castWithExiler(ctx, obj, player.id)
+      : undefined;
   if (
     resolutionPermission === undefined &&
     payload.fromExile === true &&
@@ -960,6 +970,7 @@ function* proposeCast(
     !plotCast &&
     !airbendCast &&
     !mayCastWarped(ctx, obj, player.id) &&
+    exilerCounter === undefined &&
     !(obj.ownerId === player.id && castsItselfFromExile(obj, def)) &&
     foretold === null
   ) {
@@ -989,6 +1000,8 @@ function* proposeCast(
     if (ctx.state.temporaryFlashback !== undefined) delete ctx.state.temporaryFlashback[obj.cardId];
     if (ctx.state.graveyardCastThisTurn !== undefined)
       delete ctx.state.graveyardCastThisTurn[obj.cardId];
+    if (ctx.state.temporaryGraveyardCasts !== undefined)
+      delete ctx.state.temporaryGraveyardCasts[obj.cardId];
   }
   const spellCard: EngineCardObject = {
     ...obj,
@@ -1067,6 +1080,7 @@ function* proposeCast(
   let evoked = false;
   let impended = false;
   let warped = false;
+  let entersWithCounter = exilerCounter;
   let energyAlternativeCostToPay = 0;
   if (payload.alternativeCast === 'energy') {
     const energyAlternativeCost = s.battlefield
@@ -1147,6 +1161,7 @@ function* proposeCast(
     evoked = alt.evoked === true;
     impended = alt.impended === true;
     warped = alt.mechanic === 'warp';
+    entersWithCounter = alt.entersWithCounter ?? exilerCounter;
   } else if (payload.alternativeCast === 'overload') {
     const alt = selectedAlternative;
     if (alt?.kind !== 'overload') throw new Error('missing overload cost');
@@ -1469,6 +1484,9 @@ function* proposeCast(
     ...(manaPayment.colorsOfManaSpent > 0
       ? { colorsOfManaSpentToCast: manaPayment.colorsOfManaSpent }
       : {}),
+    ...(manaPayment.artifactManaSpent > 0
+      ? { artifactManaSpentToCast: manaPayment.artifactManaSpent }
+      : {}),
     ...(manaPayment.treasureManaSpent > 0
       ? { treasureManaSpentToCast: manaPayment.treasureManaSpent }
       : {}),
@@ -1528,6 +1546,7 @@ function* proposeCast(
       : 'haste' in libraryTopGets
         ? { grantHasteOnResolution: true as const, hasteTimestamp: s.nextTimestamp++ }
         : { entersWithCounters: { [libraryTopGets.counter]: 1 } }),
+    ...(entersWithCounter === undefined ? {} : { entersWithCounters: { [entersWithCounter]: 1 } }),
     ...(returnedAttacker === undefined ? {} : { sneakAttack: returnedAttacker }),
     ...(resolutionPermission === undefined &&
     payload.fromExile !== true &&

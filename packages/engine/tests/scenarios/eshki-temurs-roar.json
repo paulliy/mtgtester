@@ -1,0 +1,64 @@
+{
+  "schemaVersion": 1,
+  "card": "Eshki, Temur's Roar",
+  "supportCards": [
+    {
+      "name": "Scenario Titan",
+      "typeLine": "Creature — Giant",
+      "manaCost": "{5}",
+      "power": "6",
+      "toughness": "6"
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "eshki-temurs-roar-the-spells-power",
+      "title": "Eshki, Temur's Roar: a card and damage for a big creature",
+      "clauses": [1],
+      "instructions": ["Cast Scenario Titan, with 6 power."],
+      "expectedOutcome": "Eshki gets a +1/+1 counter, P1 draws Plains, and each opponent takes 3 damage.",
+      "seats": {
+        "P1": {
+          "hand": ["Scenario Titan"],
+          "battlefield": ["Eshki, Temur's Roar", "Forest", "Forest", "Forest", "Forest", "Forest"],
+          "libraryTop": ["Plains"]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/^Cast Scenario Titan/"
+        }
+      ],
+      "expect": [
+        {
+          "counters": {
+            "card": "Eshki, Temur's Roar",
+            "counter": "+1/+1",
+            "equals": 1,
+            "player": "P1"
+          }
+        },
+        {
+          "zone": {
+            "player": "P1",
+            "zone": "hand",
+            "has": ["Plains"]
+          }
+        },
+        {
+          "life": {
+            "player": "P2",
+            "equals": 37
+          }
+        },
+        {
+          "life": {
+            "player": "P4",
+            "equals": 37
+          }
+        }
+      ]
+    }
+  ]
+}

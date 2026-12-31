@@ -1,11 +1,17 @@
 import type { PlayerId } from '@mtg/shared';
 import { evaluateCondition } from '../cards/condition';
 import type { AbilityCost, AlternativeCast } from '../cards/ability';
-import { allOf, ofType, powerAtLeast } from '../cards/selector';
+import { allOf, ofSubtype, ofType, powerAtLeast, selectMatches } from '../cards/selector';
 import type { CardDefinition } from '../cards/definition';
 import type { ParsedManaCost } from '../mana/cost';
 import { manaCostTextOf, subtractGeneric } from '../mana/cost';
-import { grantedSpellKeywords, spellCandidate, type SpellBeingCast } from '../state/queries';
+import {
+  cardZoneCandidate,
+  gatherRuleStatics,
+  grantedSpellKeywords,
+  spellCandidate,
+  type SpellBeingCast,
+} from '../state/queries';
 import { matchesSelector } from '../effects/continuous';
 import { evaluateValueIn } from '../effects/values';
 import { retraceCast } from '../cards/grammar/zone-grants';
@@ -172,7 +178,11 @@ function withGrantedGraveyardCasts(
   def: CardDefinition,
 ): CardDefinition {
   if (card.zone !== 'graveyard') return def;
-  const flashback = withCastThisTurn(ctx, card, withGrantedFlashback(ctx, card, def));
+  const flashback = withTemporaryCasts(
+    ctx,
+    card,
+    withCastThisTurn(ctx, card, withGrantedFlashback(ctx, card, def)),
+  );
   if (def.manaCost === null || !grantedGraveyardCast(ctx, card, 'retrace')) return flashback;
   return {
     ...flashback,
@@ -254,6 +264,50 @@ function withCastThisTurn(
   };
 }
 
+/**
+ * The ways to cast a graveyard card that last this turn: escape it was given (The Grim Captain's
+ * Locker), and foraging in addition to its mana cost (Osteomancer Adept), one way for each way to
+ * forage (CR 701.61a). A spell with no mana cost can't be cast by paying it (CR 118.6).
+ */
+function withTemporaryCasts(
+  ctx: GameContext,
+  card: EngineCardObject,
+  def: CardDefinition,
+): CardDefinition {
+  const { manaCost } = def;
+  const foraged = (ctx.state.forageCastsThisTurn ?? []).filter(
+    (one) =>
+      one.playerId === card.ownerId &&
+      selectMatches(cardZoneCandidate(ctx, card, card.ownerId), one.filter, {
+        cardId: card.cardId,
+        controllerId: card.ownerId,
+      }),
+  );
+  const granted: AlternativeCast[] = [
+    ...(ctx.state.temporaryGraveyardCasts?.[card.cardId] ?? []),
+    ...(manaCost === null ? [] : foraged.slice(0, 1)).flatMap(({ entersWithCounter }) =>
+      FORAGE_WAYS.map(({ cost, text }) => ({
+        kind: 'nonMana' as const,
+        from: 'graveyard' as const,
+        manaCost: manaCost!,
+        costs: [cost],
+        entersWithCounter,
+        description: `Forage: ${text}`,
+      })),
+    ),
+  ];
+  if (granted.length === 0) return def;
+  return { ...def, alternativeCasts: [...(def.alternativeCasts ?? []), ...granted] };
+}
+
+const FORAGE_WAYS: { cost: AbilityCost; text: string }[] = [
+  {
+    cost: { kind: 'exileOtherCardsFromGraveyard', count: 3 },
+    text: 'exile three other cards from your graveyard',
+  },
+  { cost: { kind: 'sacrificeOther', selector: ofSubtype('Food') }, text: 'sacrifice a Food' },
+];
+
 /** Mayhem (CR 702.187b): its owner discarded this graveyard card this turn. */
 export function discardedThisTurn(ctx: GameContext, card: EngineCardObject): boolean {
   return card.zone === 'graveyard' && card.discardedTurn === ctx.state.turnNumber;
@@ -274,6 +328,33 @@ export function mayCastWarped(
     card.warpedTurn !== undefined &&
     card.warpedTurn < ctx.state.turnNumber
   );
+}
+
+/**
+ * The counter a card gets when it's cast from exile because a permanent its owner controls exiled
+ * it and lets such spells be cast (Intrepid Paleontologist, CR 607.2a), or undefined when nothing
+ * does. Read as the cast begins (CR 601.3).
+ */
+export function castWithExiler(
+  ctx: GameContext,
+  card: EngineCardObject,
+  playerId: PlayerId,
+): string | undefined {
+  if (card.zone !== 'exile' || card.ownerId !== playerId || card.exiledFaceDown === true)
+    return undefined;
+  for (const { static: rule, controllerId, sourceCardId } of gatherRuleStatics(ctx)) {
+    if (rule.kind !== 'castOwnExiledWithSource' || controllerId !== playerId) continue;
+    const exiler = ctx.state.battlefield.find((perm) => perm.cardId === sourceCardId);
+    if (
+      exiler?.exiledWithIds?.includes(card.id) === true &&
+      selectMatches(cardZoneCandidate(ctx, card, playerId), rule.filter, {
+        cardId: sourceCardId,
+        controllerId,
+      })
+    )
+      return rule.entersWithCounter;
+  }
+  return undefined;
 }
 
 /** What casting `cardId` by `alternative` costs in mana, with that way's own discount taken off. */

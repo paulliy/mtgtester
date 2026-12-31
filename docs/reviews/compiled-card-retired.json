@@ -604,6 +604,13 @@
       "reason": "The interpreter now reads 'is dealt damage' triggers with 'that much/that many' (coverage batch 30)."
     },
     {
+      "name": "Brotherhood Spy",
+      "oracleId": "26d800b2-b312-4400-8357-615301971086",
+      "patchSha256": "04fb9dcdfe6a452f62229575c6e2ceed53b4afae6afb4e7bc64421ce00df7081",
+      "batch": "chunk-014",
+      "reason": "The grammar now reads the card"
+    },
+    {
       "name": "Bulk Up",
       "oracleId": "fade8af0-5fdb-4237-9dd6-48bfd1d62767",
       "patchSha256": "47d441e65af4d0dd7da794fae5e213268716da3b37bdf559a1544e823e17abf3",

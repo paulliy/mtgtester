@@ -46,7 +46,7 @@ import { revealCard } from './library-reveal';
 import { drawCards, gainLife, loseLife, payManaCost, type EffectSource } from './resolve';
 
 /** Cards or permanents picked one at a time until the player stops. */
-function* pickAnyNumber<T extends EngineCardObject | EnginePermanent>(
+export function* pickAnyNumber<T extends EngineCardObject | EnginePermanent>(
   ctx: GameContext,
   player: PlayerId,
   eligible: (chosen: readonly T[]) => readonly T[],

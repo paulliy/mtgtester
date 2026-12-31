@@ -1,0 +1,58 @@
+{
+  "schemaVersion": 1,
+  "card": "Tithing Blade // Consuming Sepulcher",
+  "supportCards": [
+    {
+      "name": "Scenario Bear",
+      "typeLine": "Creature — Bear",
+      "manaCost": "{1}",
+      "oracleText": "",
+      "power": "2",
+      "toughness": "2"
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "tithing-blade-crafts-with-a-creature",
+      "title": "Tithing Blade: craft with creature",
+      "clauses": [2],
+      "instructions": ["Craft Tithing Blade by exiling the creature card in your graveyard."],
+      "expectedOutcome": "Consuming Sepulcher is on the battlefield, and Scenario Bear is in exile.",
+      "seats": {
+        "P1": {
+          "battlefield": [
+            "Tithing Blade // Consuming Sepulcher",
+            "Swamp",
+            "Swamp",
+            "Swamp",
+            "Swamp",
+            "Swamp"
+          ],
+          "graveyard": ["Scenario Bear"]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/card from your graveyard/"
+        }
+      ],
+      "expect": [
+        {
+          "zone": {
+            "player": "P1",
+            "zone": "battlefield",
+            "has": ["Consuming Sepulcher"]
+          }
+        },
+        {
+          "zone": {
+            "player": "P1",
+            "zone": "exile",
+            "has": ["Scenario Bear"]
+          }
+        }
+      ]
+    }
+  ]
+}

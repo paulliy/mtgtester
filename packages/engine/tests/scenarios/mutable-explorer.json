@@ -1,0 +1,42 @@
+{
+  "schemaVersion": 1,
+  "card": "Mutable Explorer",
+  "supportCards": [],
+  "scenarios": [
+    {
+      "id": "mutable-explorer-mutavault",
+      "title": "Mutable Explorer: a Mutavault token",
+      "clauses": [2],
+      "instructions": ["Cast Mutable Explorer."],
+      "expectedOutcome": "P1 has a tapped Mutavault token.",
+      "seats": {
+        "P1": {
+          "hand": ["Mutable Explorer"],
+          "battlefield": ["Forest", "Forest", "Forest"]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/^Cast Mutable Explorer/"
+        }
+      ],
+      "expect": [
+        {
+          "zone": {
+            "player": "P1",
+            "zone": "battlefield",
+            "has": ["Mutavault"]
+          }
+        },
+        {
+          "tapped": {
+            "card": "Mutavault",
+            "player": "P1",
+            "equals": true
+          }
+        }
+      ]
+    }
+  ]
+}

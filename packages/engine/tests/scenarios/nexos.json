@@ -1,0 +1,44 @@
+{
+  "schemaVersion": 1,
+  "card": "Nexos",
+  "supportCards": [
+    {
+      "name": "Scenario Serpent",
+      "typeLine": "Creature — Serpent",
+      "manaCost": "{X}{G}",
+      "oracleText": "This creature enters with X +1/+1 counters on it.",
+      "power": "1",
+      "toughness": "1"
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "nexos-pays-for-x",
+      "title": "Nexos: logistics",
+      "clauses": [1],
+      "instructions": ["Cast Scenario Serpent with X = 2."],
+      "expectedOutcome": "Scenario Serpent is 3/3, paid for with two lands.",
+      "seats": {
+        "P1": {
+          "hand": ["Scenario Serpent"],
+          "battlefield": ["Nexos", "Forest", "Forest"]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/^Cast Scenario Serpent.*X=2/"
+        }
+      ],
+      "expect": [
+        {
+          "stats": {
+            "card": "Scenario Serpent",
+            "power": 3,
+            "toughness": 3
+          }
+        }
+      ]
+    }
+  ]
+}

@@ -44,6 +44,7 @@ import {
   opponentsOf,
   lifeBudget,
 } from '../state/queries';
+import { blockedAttackers } from '../state/objects';
 import type { GameContext } from '../state/types';
 import { canPay, describeManaCost } from '../mana/cost';
 import type { ParsedManaCost } from '../mana/cost';
@@ -396,6 +397,8 @@ export type Condition =
       event: 'entered' | 'died';
       /** Records under any player's control, not only the source's controller's. */
       anyPlayer?: true;
+      /** "Under their control" (Confounding Conundrum): the event player's records. */
+      ofEventPlayer?: true;
       selector: Selector;
       cmp: Comparison;
       n: number;
@@ -679,7 +682,9 @@ export function evaluateCondition(
       const records = ctx.state.turnHistory?.[condition.event] ?? [];
       const count = records.filter(
         (record) =>
-          (condition.anyPlayer === true || record.controllerId === source.controllerId) &&
+          (condition.anyPlayer === true ||
+            record.controllerId ===
+              (condition.ofEventPlayer === true ? source.eventPlayerId : source.controllerId)) &&
           selectMatches(record, condition.selector, source),
       ).length;
       return compare(count, condition.cmp, condition.n);
@@ -1250,7 +1255,7 @@ export function evaluateCondition(
         host !== undefined &&
         selectPermanents(ctx, condition.selector, source).some(
           (perm) =>
-            perm.blockedByOrdered.includes(host.id) || host.blockedByOrdered.includes(perm.id),
+            blockedAttackers(perm).includes(host.id) || blockedAttackers(host).includes(perm.id),
         )
       );
     }

@@ -68,6 +68,7 @@ import { greatestPowerInGraveyard } from './values';
 import type { LayerValueScope, Value } from '../cards/value';
 import type { ManaUnit } from '../mana/cost';
 import { manaValueOf, parseManaCost, type ParsedManaCost } from '../mana/cost';
+import { blockedAttackers } from '../state/objects';
 import type { EnginePermanent, GameContext } from '../state/types';
 import { blockersWereDeclared, cardZoneCandidate } from '../state/queries';
 import {
@@ -387,16 +388,22 @@ function gatherEffects(ctx: GameContext): LayerEffect[] {
       }
       // "Is the chosen type in addition to its other types" (Roaming Throne): the concrete type
       // lives on the permanent, so it is resolved here as well.
-      if ('addChosenSubtype' in s.op && s.op.addChosenSubtype === true) {
+      if (
+        s.op.layer === 4 &&
+        (s.op.addChosenSubtype === true || s.op.setChosenCreatureSubtype === true)
+      ) {
         if (source.chosenOption === undefined) continue;
-        const { addChosenSubtype: _chosen, ...rest } = s.op;
+        const { addChosenSubtype: adds, setChosenCreatureSubtype: _sets, ...rest } = s.op;
         out.push({
           applies: {
             kind: 'selector',
             selector: s.affects,
             source: { cardId: source.cardId, controllerId: source.controllerId },
           },
-          op: { ...rest, addSubtypes: [...(rest.addSubtypes ?? []), source.chosenOption] },
+          op:
+            adds === true
+              ? { ...rest, addSubtypes: [...(rest.addSubtypes ?? []), source.chosenOption] }
+              : { ...rest, setCreatureSubtypes: [source.chosenOption] },
           timestamp: source.timestamp,
           ...(boardCondition !== undefined ? { condition: boardCondition } : {}),
         });
@@ -633,7 +640,7 @@ function effectExists(ctx: GameContext, work: WorkMap, effect: LayerEffect): boo
     const host = hostId == null ? undefined : work.get(hostId)?.perm;
     if (host === undefined) return false;
     const fights = (perm: EnginePermanent): boolean =>
-      perm.blockedByOrdered.includes(host.id) || host.blockedByOrdered.includes(perm.id);
+      blockedAttackers(perm).includes(host.id) || blockedAttackers(host).includes(perm.id);
     return countMatching(ctx, work, condition.selector, source, fights) > 0;
   }
   // One opponent alone has to control that many, so the count is kept per player.

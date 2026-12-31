@@ -1,0 +1,61 @@
+{
+  "schemaVersion": 1,
+  "card": "Neheb, Dreadhorde Champion",
+  "supportCards": [],
+  "scenarios": [
+    {
+      "id": "neheb-dreadhorde-champion-discard-draw-mana",
+      "title": "Neheb, Dreadhorde Champion: cards and mana for the discard",
+      "clauses": [2],
+      "instructions": ["Attack P2, then discard Island and Swamp."],
+      "expectedOutcome": "P1 draws two cards and adds {R}{R}.",
+      "continue": {
+        "throughCombat": true
+      },
+      "seats": {
+        "P1": {
+          "hand": ["Island", "Swamp"],
+          "battlefield": ["Neheb, Dreadhorde Champion"],
+          "libraryTop": ["Plains", "Forest"]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "Declare attackers",
+          "targets": ["P2"]
+        },
+        {
+          "player": "P1",
+          "choose": "/Island/"
+        },
+        {
+          "player": "P1",
+          "choose": "/Swamp/"
+        }
+      ],
+      "expect": [
+        {
+          "zone": {
+            "player": "P1",
+            "zone": "hand",
+            "has": ["Plains", "Forest"]
+          }
+        },
+        {
+          "zone": {
+            "player": "P1",
+            "zone": "graveyard",
+            "has": ["Island", "Swamp"]
+          }
+        },
+        {
+          "life": {
+            "player": "P2",
+            "equals": 35
+          }
+        }
+      ]
+    }
+  ]
+}

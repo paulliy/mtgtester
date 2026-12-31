@@ -41,12 +41,12 @@
         },
         {
           "player": "P1",
-          "choose": "/^(Yes|Use|Pay|Copy|Exile|Put|Add|Do|Return|Sacrifice|Look)/"
+          "choose": "Declare attackers",
+          "targets": ["__no_attack__"]
         },
         {
           "player": "P1",
-          "choose": "Declare attackers",
-          "targets": ["__no_attack__"]
+          "choose": "/^(Yes|Use|Pay|Copy|Exile|Put|Add|Do|Return|Sacrifice|Look)/"
         }
       ],
       "expect": [

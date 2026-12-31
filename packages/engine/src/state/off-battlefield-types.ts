@@ -91,7 +91,25 @@ export function offBattlefieldSubtypes(
         : source.chosenOption === undefined
           ? []
           : [source.chosenOption];
-    result = [...new Set([...result, ...added])];
+    const kept =
+      rule.replaces === true && added.length > 0
+        ? result.filter((type) => !CREATURE_TYPES.includes(type))
+        : result;
+    result = [...new Set([...kept, ...added])];
   }
   return result;
+}
+
+/** A card's supertypes in `zone`: "land cards in your library are basic" (Rootpath Purifier). */
+export function offBattlefieldSupertypes(
+  ctx: GameContext,
+  def: Pick<CardDefinition, 'types' | 'supertypes'>,
+  holderId: PlayerId | string,
+  zone: string,
+): readonly string[] {
+  if (zone !== 'library' || def.supertypes.includes('Basic')) return def.supertypes;
+  for (const { rule } of offBattlefieldStatics(ctx, holderId))
+    if (rule.libraryBasic === true && appliesTo(rule, def.types))
+      return ['Basic', ...def.supertypes];
+  return def.supertypes;
 }

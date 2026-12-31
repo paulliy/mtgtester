@@ -1,0 +1,77 @@
+{
+  "schemaVersion": 1,
+  "card": "Protection Racket",
+  "supportCards": [
+    {
+      "name": "Scenario Ogre",
+      "typeLine": "Creature — Ogre",
+      "manaCost": "{3}",
+      "power": "4",
+      "toughness": "4"
+    },
+    {
+      "name": "Scenario Bear",
+      "typeLine": "Creature — Bear",
+      "manaCost": "{1}",
+      "power": "2",
+      "toughness": "2"
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "protection-racket-each-opponent-may-pay",
+      "title": "Protection Racket: life or a card for you",
+      "clauses": [1],
+      "instructions": ["At your upkeep, P2 pays 3 life for Scenario Ogre; the others decline."],
+      "expectedOutcome": "Scenario Ogre is exiled, and P1 takes the other two cards.",
+      "turn": {
+        "player": "P4"
+      },
+      "continue": {
+        "throughPrecombatMains": 1
+      },
+      "seats": {
+        "P1": {
+          "battlefield": ["Protection Racket"],
+          "libraryTop": ["Scenario Ogre", "Scenario Bear", "Scenario Ogre"]
+        }
+      },
+      "script": [
+        {
+          "player": "P2",
+          "choose": "/^Pay 3 life/"
+        },
+        {
+          "player": "P3",
+          "choose": "Decline"
+        },
+        {
+          "player": "P4",
+          "choose": "Decline"
+        }
+      ],
+      "expect": [
+        {
+          "life": {
+            "player": "P2",
+            "equals": 37
+          }
+        },
+        {
+          "zone": {
+            "player": "P1",
+            "zone": "exile",
+            "has": ["Scenario Ogre"]
+          }
+        },
+        {
+          "zone": {
+            "player": "P1",
+            "zone": "hand",
+            "has": ["Scenario Bear", "Scenario Ogre"]
+          }
+        }
+      ]
+    }
+  ]
+}

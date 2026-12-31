@@ -76,6 +76,36 @@ export function unearthAbility(cost: ParsedManaCost, description: string): Activ
 }
 
 /**
+ * Embalm and eternalize (CR 702.128a, 702.129a): "{cost}, Exile this card from your graveyard:
+ * Create a token that's a copy of it, except it's a white [black] Zombie [4/4 Zombie] in addition
+ * to its other types and has no mana cost. Activate only as a sorcery."
+ */
+export function embalmAbility(
+  keyword: 'embalm' | 'eternalize',
+  cost: ParsedManaCost,
+  description: string,
+): ActivatedAbility {
+  return {
+    costs: [{ kind: 'mana', cost }, { kind: 'exileSelfFromGraveyard' }],
+    timing: 'sorcery',
+    zone: 'graveyard',
+    ability: {
+      kind: 'activated',
+      targets: [],
+      effects: [
+        {
+          op: 'createTokenCopyOfSourceCard',
+          setColors: [keyword === 'eternalize' ? 'B' : 'W'],
+          addSubtypes: ['Zombie'],
+          ...(keyword === 'eternalize' ? { basePower: 4, baseToughness: 4 } : {}),
+        },
+      ],
+      description,
+    },
+  };
+}
+
+/**
  * Encore (CR 702.141a): "{cost}, Exile this card from your graveyard: For each opponent, create a
  * token copy that attacks that opponent this turn if able. They gain haste. Sacrifice them at the
  * beginning of the next end step. Activate only as a sorcery."

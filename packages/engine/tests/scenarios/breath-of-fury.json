@@ -1,0 +1,77 @@
+{
+  "schemaVersion": 1,
+  "card": "Breath of Fury",
+  "supportCards": [
+    {
+      "name": "Scenario Bear",
+      "typeLine": "Creature — Bear",
+      "manaCost": "{1}",
+      "power": "2",
+      "toughness": "2"
+    },
+    {
+      "name": "Scenario Ogre",
+      "typeLine": "Creature — Ogre",
+      "manaCost": "{3}",
+      "power": "4",
+      "toughness": "4"
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "breath-of-fury-second-combat",
+      "title": "Breath of Fury: another combat for the creature",
+      "clauses": [2],
+      "instructions": [
+        "Attack P2 with the enchanted Scenario Bear. Move Breath of Fury to Scenario Ogre, then attack P2 again."
+      ],
+      "expectedOutcome": "Scenario Bear is sacrificed. Scenario Ogre attacks in the additional combat phase.",
+      "continue": {
+        "throughCombat": true,
+        "toPostcombatMain": true
+      },
+      "seats": {
+        "P1": {
+          "battlefield": [
+            "Scenario Bear",
+            "Scenario Ogre",
+            {
+              "card": "Breath of Fury",
+              "attachedTo": {
+                "player": "P1",
+                "card": "Scenario Bear"
+              }
+            }
+          ]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "Declare attackers",
+          "targets": ["P2", "__no_attack__"]
+        },
+        {
+          "player": "P1",
+          "choose": "Declare attackers",
+          "targets": ["P2"]
+        }
+      ],
+      "expect": [
+        {
+          "zone": {
+            "player": "P1",
+            "zone": "graveyard",
+            "has": ["Scenario Bear", "Breath of Fury"]
+          }
+        },
+        {
+          "life": {
+            "player": "P2",
+            "equals": 34
+          }
+        }
+      ]
+    }
+  ]
+}

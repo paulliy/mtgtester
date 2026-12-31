@@ -66,6 +66,10 @@ const creature = (name: string, manaCost: string, size: string) => ({
   toughness: size,
 });
 const support = [
+  {
+    ...creature('Lab Duelist', '{1}', '1'),
+    oracleText: '{0}: Target player loses 50 life. Activate only during your turn.',
+  },
   creature('Lab Bear', '{1}', '2'),
   creature('Lab Brute', '{2}', '4'),
   creature('Lab Giant', '{2}{G}{G}', '5'),
@@ -86,6 +90,7 @@ const support = [
   spell('Lab Blade', 'Artifact — Equipment', '{1}', 'Equipped creature gets +1/+1.\nEquip {3}'),
   spell('Lab Sprout', 'Sorcery', '{G}', 'You gain 3 life.'),
   spell('Lab Flood', 'Sorcery', '{G}{G}{G}', 'You gain 3 life.'),
+  spell('Lab Recall', 'Instant', '{W}', 'Remove target blocking creature from combat.'),
   spell('Lab Ruin', 'Instant', '{B}', 'Destroy target creature.'),
   spell('Lab Raze', 'Sorcery', '{B}', 'Destroy target creature.'),
   spell('Lab Blaze', 'Sorcery', '{R}{R}', 'Lab Blaze deals 3 damage to target player.'),
@@ -236,6 +241,25 @@ describe('Hope of Ghirapur', () => {
       expect: [],
       ...nextTurn,
     });
+  });
+
+  it('hope-controller-gone — Hope of Ghirapur: the ban ends when the turn of a player who left would have begun', () => {
+    const seats = {
+      P1: { battlefield: [hope] },
+      P2: { battlefield: ['Lab Duelist', 'Forest'], hand: ['Lab Sprout'] },
+    } as Play['seats'];
+    const script = [
+      p1('Declare attackers', ['P2']),
+      p1('/^Hope of Ghirapur: /', ['P2']),
+      p2('/^Lab Duelist: /', ['P1']),
+      p2('/^Cast Lab Sprout/'),
+    ];
+    const until = (mains: number): Pick<Play, 'continue'> => ({
+      continue: { throughCombat: true, toPostcombatMain: true, throughPrecombatMains: mains },
+    });
+    // P1 leaves on P2's turn; P3 and P4 play theirs before P1's would have begun.
+    refused(hope, { seats, script, expect: [], ...until(3) });
+    play(hope, { seats, script, expect: [life('P2', 42)], ...until(4) });
   });
 });
 
@@ -454,6 +478,25 @@ describe('Sting, the Glinting Dagger', () => {
       expect: [
         inZone('P1', 'graveyard', { has: ['Lab Bear'] }),
         inZone('P2', 'graveyard', { has: ['Lab Ogre'] }),
+      ],
+    });
+  });
+
+  it('sting-blocker-removed — Sting, the Glinting Dagger: a Goblin removed from combat no longer counts', () => {
+    play(sting, {
+      seats: {
+        P1: { battlefield: ['Lab Bear', on(sting, 'Lab Bear'), 'Plains'], hand: ['Lab Recall'] },
+        P2: { battlefield: ['Lab Goblin', 'Lab Ogre'] },
+      } as Play['seats'],
+      script: [
+        p1('Declare attackers', ['P2']),
+        p2('Declare blockers', ['Lab Bear', 'Lab Bear']),
+        p1('/^Cast Lab Recall/', ['Lab Goblin']),
+      ],
+      ...throughCombat,
+      expect: [
+        inZone('P1', 'graveyard', { has: ['Lab Bear'] }),
+        inZone('P2', 'battlefield', { has: ['Lab Goblin'] }),
       ],
     });
   });

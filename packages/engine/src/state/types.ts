@@ -39,6 +39,7 @@ import type {
 import type {
   Ability,
   ActivatedAbility,
+  AlternativeCast,
   CardDefinition,
   KeywordAbility,
 } from '../cards/definition';
@@ -233,6 +234,8 @@ export interface EngineObject extends GameObject {
   preparedBy?: ObjectId;
   /** The active face while a modal DFC is on the battlefield. Non-battlefield cards use front. */
   face?: 'front' | 'back';
+  /** Set only while the engine works out how this card enters with its back face up (CR 712.14a). */
+  entersTransformed?: true;
   /**
    * A Room permanent's unlocked designations (CR 709.5c), in printed order. Absent means both
    * doors are locked; never present off the battlefield.
@@ -592,6 +595,8 @@ export interface EngineCardObject extends EngineObject, CastRecord {
   >;
   /** Mana from Treasure permanents spent to cast this card, retained until it enters. */
   treasureManaSpentToCast?: number;
+  /** Mana from artifact sources spent to cast it (Coin of Mastery). */
+  artifactManaSpentToCast?: number;
   /** How many colors of mana were spent to cast it (sunburst, CR 702.44a). */
   colorsOfManaSpentToCast?: number;
   /** Creatures tapped for convoke to cast this card, retained until it enters. */
@@ -994,6 +999,8 @@ export interface UntilEotEffect extends ContinuousEffect {
    * animated Forest is a creature dying).
    */
   targetObjectIds?: ObjectId[];
+  /** It ends once its permanent has none of these counters (Minas Morgul). */
+  whileCounter?: string;
   kind:
     | 'ptDelta'
     | 'grantKeyword'
@@ -1336,6 +1343,8 @@ export interface EngineState extends GameState {
   noncreatureSpellsProhibitedPlayers?: Record<PlayerId, number>;
   /** Players who can't cast noncreature spells until a player's next turn (Hope of Ghirapur). */
   noncreatureSpellBans?: { playerId: PlayerId; expires: EffectExpiry }[];
+  /** "Can't cast spells with the same name as that creature until your next turn". */
+  namedSpellBans?: { playerId: PlayerId; name: string; expires: EffectExpiry }[];
   /** Players whose next spell this turn can't be countered, by the turn it applies to. */
   nextSpellUncounterable?: Record<PlayerId, number>;
   /** "The next instant or sorcery spell you cast this turn can't be countered" (Overmaster). */
@@ -1452,6 +1461,10 @@ export interface EngineState extends GameState {
   temporaryFlashback?: Record<CardId, true>;
   /** Graveyard cards their owner may cast this turn (Emry). Cleared as `temporaryFlashback` is. */
   graveyardCastThisTurn?: Record<CardId, true | 'exileAfter'>;
+  /** Ways to cast graveyard cards that they have until end of turn (The Grim Captain's Locker). */
+  temporaryGraveyardCasts?: Record<CardId, AlternativeCast[]>;
+  /** "You may cast creature spells from your graveyard by foraging" (Osteomancer Adept), this turn. */
+  forageCastsThisTurn?: { playerId: PlayerId; filter: Selector; entersWithCounter: string }[];
 }
 
 /** Everything the engine's flow code operates on. `defs` is immutable per game. */

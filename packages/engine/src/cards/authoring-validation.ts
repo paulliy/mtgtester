@@ -843,9 +843,10 @@ function visit(value: unknown, path: string, issues: AuthoringIssue[], scope?: S
           // authored-but-absent choice rather than a mistake.
           const r = recipient as Record<string, unknown>;
           const namesSlot = Object.prototype.hasOwnProperty.call(r, 'targetPlayer');
+          const namesEvent = r['eventPlayer'] === true;
           const namesChoice = Object.prototype.hasOwnProperty.call(r, 'chooseOpponent');
           for (const key of Object.keys(r)) {
-            if (key !== 'targetPlayer' && key !== 'chooseOpponent') {
+            if (key !== 'targetPlayer' && key !== 'chooseOpponent' && key !== 'eventPlayer') {
               issues.push({
                 path: `${path}.recipient`,
                 message: 'recipient only supports targetPlayer or chooseOpponent',
@@ -881,7 +882,7 @@ function visit(value: unknown, path: string, issues: AuthoringIssue[], scope?: S
                 message: 'recipient chooseOpponent must be the boolean true',
               });
             }
-          } else {
+          } else if (!namesEvent) {
             issues.push({
               path: `${path}.recipient`,
               message: 'recipient must name targetPlayer or chooseOpponent',
@@ -1315,6 +1316,7 @@ function visit(value: unknown, path: string, issues: AuthoringIssue[], scope?: S
   if (
     [
       'countPermanentsControlledByTarget',
+      'damageDealtToTargetThisTurn',
       'cardsInTargetHand',
       'cardsInTargetGraveyard',
       'cardsDrawnThisTurnByTarget',

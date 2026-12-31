@@ -19,7 +19,7 @@ import { captureResolutionTargets } from '../targets/resolution';
 import { emit, debug } from '../log/log';
 import {
   atResolutionDepth,
-  createTokens,
+  createTokensThatMayDevour,
   forgetLibraryTop,
   makePermanent,
   chooseEnteringCounterTotals,
@@ -132,7 +132,12 @@ function* resolveTop(ctx: GameContext): GameGen<void> {
     delete top.spellDefinition;
     top.targets = [];
     emit(ctx, 'bestowTargetIllegal', { description: top.description }, top.controllerId);
-  } else if (anyChosen && !anyLegal) {
+  } else if (
+    anyChosen &&
+    !anyLegal &&
+    // "This ability still resolves if its target becomes illegal" (Gilded Drake).
+    top.ability?.effects.some((effect) => effect.op === 'exchangeSourceOrSacrifice') !== true
+  ) {
     emit(ctx, 'fizzle', { description: top.description }, top.controllerId);
     debug(ctx, 'stack', `${top.description} fizzles — all targets illegal`);
     if (top.card !== null) {
@@ -191,7 +196,7 @@ function* resolveTop(ctx: GameContext): GameGen<void> {
       (player) => player.id === top.giftRecipientId && !player.hasLost,
     );
     if (recipient !== undefined) {
-      if (gift === 'treasure') createTokens(ctx, TREASURE, 1, recipient.id);
+      if (gift === 'treasure') yield* createTokensThatMayDevour(ctx, TREASURE, 1, recipient.id);
       else if (gift === 'card') yield* drawCards(ctx, recipient, 1);
       else if (gift === 'extraTurn') {
         // Keep `extraTurnIds` aligned with the queue (see `GameState.extraTurnIds`).

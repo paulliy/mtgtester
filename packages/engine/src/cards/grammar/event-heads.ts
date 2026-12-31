@@ -142,6 +142,8 @@ const CREATURE_EVENTS: ReadonlyArray<[RegExp, (subject: TriggerSubject) => Trigg
   ],
   // "Whenever a creature you control connives" (Iron Monger, Sadistic Tycoon).
   [/^whenever (.+?) connives, (.*)$/, (subject) => ({ when: 'connives', subject })],
+  // "Whenever a creature you control explores" (Merfolk Cave-Diver).
+  [/^whenever (.+?) explores, (.*)$/, (subject) => ({ when: 'explores', subject })],
   // "Whenever ~ deals combat damage to a creature" (Mirri the Cursed).
   [
     /^whenever (.+?) deals combat damage to a creature, (.*)$/,

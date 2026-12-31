@@ -1,0 +1,59 @@
+{
+  "schemaVersion": 1,
+  "card": "Ancient Brass Dragon",
+  "supportCards": [
+    {
+      "name": "Scenario Bear",
+      "typeLine": "Creature — Bear",
+      "manaCost": "{1}",
+      "power": "2",
+      "toughness": "2"
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "ancient-brass-dragon-reanimates-for-the-roll",
+      "title": "Ancient Brass Dragon: creatures for the die roll",
+      "clauses": [2],
+      "instructions": ["Attack P2 and roll the d20, then target Scenario Bear."],
+      "expectedOutcome": "Scenario Bear enters under P1's control.",
+      "continue": {
+        "throughCombat": true
+      },
+      "seats": {
+        "P1": {
+          "battlefield": ["Ancient Brass Dragon"]
+        },
+        "P2": {
+          "graveyard": ["Scenario Bear"]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "Declare attackers",
+          "targets": ["P2"]
+        },
+        {
+          "player": "P1",
+          "choose": "Target Scenario Bear"
+        }
+      ],
+      "expect": [
+        {
+          "zone": {
+            "player": "P1",
+            "zone": "battlefield",
+            "has": ["Scenario Bear"]
+          }
+        },
+        {
+          "life": {
+            "player": "P2",
+            "equals": 33
+          }
+        }
+      ]
+    }
+  ]
+}

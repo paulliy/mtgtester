@@ -1,0 +1,65 @@
+{
+  "schemaVersion": 1,
+  "card": "Endless Whispers",
+  "supportCards": [
+    {
+      "name": "Scenario Bear",
+      "typeLine": "Creature — Bear",
+      "manaCost": "{1}",
+      "oracleText": "",
+      "power": "2",
+      "toughness": "2"
+    },
+    {
+      "name": "Scenario Ruin",
+      "typeLine": "Instant",
+      "manaCost": "{B}",
+      "oracleText": "Destroy target creature."
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "endless-whispers-changes-sides",
+      "title": "Endless Whispers: they hear them too",
+      "clauses": [1],
+      "instructions": [
+        "Cast Scenario Ruin on your own Scenario Bear.",
+        "Target P2 with its trigger, then continue to the next turn."
+      ],
+      "expectedOutcome": "P2 controls Scenario Bear.",
+      "seats": {
+        "P1": {
+          "hand": ["Scenario Ruin"],
+          "battlefield": ["Endless Whispers", "Scenario Bear", "Swamp"]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/^Cast Scenario Ruin/",
+          "targets": ["Scenario Bear"]
+        },
+        {
+          "player": "P1",
+          "choose": "/Targets/",
+          "targets": ["P2"]
+        }
+      ],
+      "expect": [
+        {
+          "zone": {
+            "player": "P2",
+            "zone": "battlefield",
+            "has": ["Scenario Bear"]
+          }
+        }
+      ],
+      "continue": {
+        "throughPrecombatMains": 1
+      },
+      "end": {
+        "turn": 5
+      }
+    }
+  ]
+}

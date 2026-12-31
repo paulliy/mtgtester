@@ -17,6 +17,7 @@ const abilityFields = {
   triggersOncePerTurn: 'unsupported',
   doOnceEachTurn: 'unsupported',
   targetsX: 'unsupported',
+  cantBeCopied: 'copy',
 } satisfies Record<keyof Ability, FieldRole>;
 const targetFields = {
   random: 'unsupported',
@@ -29,6 +30,7 @@ const targetFields = {
   manaValueAtMost: 'unsupported',
   atMost: 'unsupported',
   totalManaValueAtMost: 'unsupported',
+  totalManaValueAtMostX: 'unsupported',
   totalPowerAtMost: 'unsupported',
   differentNames: 'unsupported',
   equalToughness: 'unsupported',

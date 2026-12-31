@@ -37,6 +37,7 @@
  *     MTG_VERIFY_LAYER_CACHE=1 npx vitest run --testTimeout=300000
  */
 
+import { blockedAttackers } from '../state/objects';
 import type { EnginePermanent, GameContext } from '../state/types';
 import type { Characteristics } from '../cards/continuous-types';
 import { countWork } from '../work-counters';
@@ -542,7 +543,10 @@ function foldGameState(ctx: GameContext, includeGameState: boolean): void {
     }
     feed(s.eliminatedPlayers.length);
     // Which creature blocks which, for "blocking or blocked by a Goblin" (Sting).
-    for (const perm of s.battlefield) for (const id of perm.blockedByOrdered) feedString(id);
+    for (const perm of s.battlefield) {
+      for (const id of perm.blockedByOrdered) feedString(id);
+      for (const id of blockedAttackers(perm)) feedString(`${perm.id}>${id}`);
+    }
     feed(s.creaturesDiedThisTurn + 0x10000);
     feed(s.declareAttackersReachedThisTurn === true ? 1 : 0);
     feed(Object.keys(s.modifiedCreatureDiedThisTurn ?? {}).length);

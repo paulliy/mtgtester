@@ -1,0 +1,67 @@
+{
+  "schemaVersion": 1,
+  "card": "Journey to Eternity // Atzal, Cave of Eternity",
+  "supportCards": [
+    {
+      "name": "Scenario Bear",
+      "typeLine": "Creature — Bear",
+      "manaCost": "{1}",
+      "oracleText": "",
+      "power": "2",
+      "toughness": "2"
+    },
+    {
+      "name": "Scenario Ruin",
+      "typeLine": "Instant",
+      "manaCost": "{B}",
+      "oracleText": "Destroy target creature."
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "journey-to-eternity-both-return",
+      "title": "Journey to Eternity: there and back again",
+      "clauses": [2],
+      "instructions": ["Cast Scenario Ruin on Scenario Bear, the enchanted creature."],
+      "expectedOutcome": "Scenario Bear is back, and so is the Aura, as Atzal, Cave of Eternity.",
+      "seats": {
+        "P1": {
+          "hand": ["Scenario Ruin"],
+          "battlefield": [
+            "Scenario Bear",
+            {
+              "card": "Journey to Eternity // Atzal, Cave of Eternity",
+              "attachedTo": {
+                "player": "P1",
+                "card": "Scenario Bear"
+              }
+            },
+            "Swamp"
+          ]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/^Cast Scenario Ruin/",
+          "targets": ["Scenario Bear"]
+        }
+      ],
+      "expect": [
+        {
+          "zone": {
+            "player": "P1",
+            "zone": "battlefield",
+            "has": ["Scenario Bear", "Atzal, Cave of Eternity"]
+          }
+        },
+        {
+          "tapped": {
+            "card": "Atzal, Cave of Eternity",
+            "equals": false
+          }
+        }
+      ]
+    }
+  ]
+}

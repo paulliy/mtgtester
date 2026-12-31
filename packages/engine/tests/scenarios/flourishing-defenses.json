@@ -1,0 +1,70 @@
+{
+  "schemaVersion": 1,
+  "card": "Flourishing Defenses",
+  "supportCards": [
+    {
+      "name": "Scenario Ogre",
+      "typeLine": "Creature — Ogre",
+      "manaCost": "{3}",
+      "power": "4",
+      "toughness": "4"
+    },
+    {
+      "name": "Scenario Blight",
+      "typeLine": "Sorcery",
+      "manaCost": "{1}",
+      "oracleText": "Put two -1/-1 counters on target creature."
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "flourishing-defenses-one-for-each-counter",
+      "title": "Flourishing Defenses: an Elf Warrior for each counter",
+      "clauses": [1],
+      "instructions": ["Put two -1/-1 counters on Scenario Ogre."],
+      "expectedOutcome": "P1 creates two Elf Warriors.",
+      "seats": {
+        "P1": {
+          "hand": ["Scenario Blight"],
+          "battlefield": ["Flourishing Defenses", "Scenario Ogre", "Forest"]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/^Cast Scenario Blight/",
+          "targets": ["Scenario Ogre"]
+        },
+        {
+          "player": "P1",
+          "choose": "/Flourishing Defenses/"
+        },
+        {
+          "player": "P1",
+          "choose": "/^(Yes|Use|Pay|Copy|Exile|Put|Add|Do|Return|Sacrifice|Look)/"
+        },
+        {
+          "player": "P1",
+          "choose": "/^(Yes|Use|Pay|Copy|Exile|Put|Add|Do|Return|Sacrifice|Look)/"
+        }
+      ],
+      "expect": [
+        {
+          "zone": {
+            "player": "P1",
+            "zone": "battlefield",
+            "has": ["Elf Warrior", "Elf Warrior"]
+          }
+        },
+        {
+          "counters": {
+            "card": "Scenario Ogre",
+            "counter": "-1/-1",
+            "equals": 2,
+            "player": "P1"
+          }
+        }
+      ]
+    }
+  ]
+}

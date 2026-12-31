@@ -1,0 +1,65 @@
+{
+  "schemaVersion": 1,
+  "card": "Abigale, Eloquent First-Year",
+  "supportCards": [
+    {
+      "name": "Scenario Sprite",
+      "typeLine": "Creature — Faerie",
+      "manaCost": "{1}",
+      "power": "2",
+      "toughness": "2",
+      "oracleText": ""
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "abigale-eloquent-first-year-loses-and-gains",
+      "title": "Abigale, Eloquent First-Year: abilities traded for counters",
+      "clauses": [2],
+      "instructions": ["Cast Abigale and target your Scenario Sprite."],
+      "expectedOutcome": "Scenario Sprite has a flying, a first strike and a lifelink counter.",
+      "seats": {
+        "P1": {
+          "hand": ["Abigale, Eloquent First-Year"],
+          "battlefield": ["Scenario Sprite", "Plains", "Plains"]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/^Cast Abigale, Eloquent First-Year/"
+        },
+        {
+          "player": "P1",
+          "choose": "Target Scenario Sprite"
+        }
+      ],
+      "expect": [
+        {
+          "counters": {
+            "card": "Scenario Sprite",
+            "counter": "flying",
+            "equals": 1,
+            "player": "P1"
+          }
+        },
+        {
+          "counters": {
+            "card": "Scenario Sprite",
+            "counter": "first strike",
+            "equals": 1,
+            "player": "P1"
+          }
+        },
+        {
+          "counters": {
+            "card": "Scenario Sprite",
+            "counter": "lifelink",
+            "equals": 1,
+            "player": "P1"
+          }
+        }
+      ]
+    }
+  ]
+}
