@@ -61,6 +61,8 @@ import {
   moveObject,
   queueActivationTriggers,
   queueLandPlayed,
+  queueStackPutTriggers,
+  queueWhenCastThisWay,
   queuePlayerTriggersForEvent,
   unlockRoomDoor,
   applyPermanentGains,
@@ -328,6 +330,7 @@ function* applyPriorityActionBody(
       });
       if (gains !== undefined && played !== null && played.zone === 'battlefield')
         applyPermanentGains(ctx, played as EnginePermanent, gains);
+      queueWhenCastThisWay(ctx, obj as EngineCardObject, player.id, 0);
       queueLandPlayed(ctx, player.id, played, from);
       return;
     }
@@ -489,6 +492,7 @@ function* applyPriorityActionBody(
         };
         s.stack.push(stackEntry);
         breakYieldsForStop(ctx, stackEntry);
+        queueStackPutTriggers(ctx, stackEntry);
         emit(
           ctx,
           'activateAbility',
@@ -635,6 +639,7 @@ function* applyPriorityActionBody(
         };
         s.stack.push(stackEntry);
         breakYieldsForStop(ctx, stackEntry);
+        queueStackPutTriggers(ctx, stackEntry);
         emit(
           ctx,
           'activateAbility',
@@ -850,6 +855,7 @@ function* applyPriorityActionBody(
       }
       s.stack.push(stackEntry);
       breakYieldsForStop(ctx, stackEntry);
+      queueStackPutTriggers(ctx, stackEntry);
       emit(
         ctx,
         'activateAbility',
@@ -866,7 +872,13 @@ function* applyPriorityActionBody(
       queueWardTriggers(ctx, player.id, id, allTargets);
       queueBecomesTargetedTriggers(ctx, player.id, allTargets, 'ability', [], id);
       noteCrime(ctx, player.id, allTargets);
-      queueActivationTriggers(ctx, stackEntry, lifePaid, perm);
+      queueActivationTriggers(
+        ctx,
+        stackEntry,
+        lifePaid,
+        perm,
+        activated.costs.some((c) => c.kind === 'loyalty'),
+      );
       return;
     }
 

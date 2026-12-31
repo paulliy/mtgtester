@@ -3,8 +3,6 @@
  * may enter the engine, and the check that a promotion added cards and changed nothing else.
  */
 import { createHash } from 'node:crypto';
-import { readFileSync } from 'node:fs';
-import { resolve } from 'node:path';
 import { describe, expect, it } from 'vitest';
 import { interpretCard } from '@mtg/engine';
 import { pinnedPool, type PinnedRow } from '../../../../scripts/card-compiler/lib';
@@ -18,24 +16,29 @@ import {
   type VerifiedTexts,
 } from '../../../../scripts/card-compiler/promote';
 import type { QueueEntry } from '../../../../scripts/card-compiler/run';
+import {
+  UNREAD_LINES,
+  UNREAD_NAME,
+  UNREAD_PATCH,
+  UNREAD_PATCH_TEXT,
+  UNREAD_ROW,
+} from './unread-card.fixtures';
 
-const root = resolve(import.meta.dirname, '../../../..');
-const PATCH = 'docs/reviews/card-compiler-trial-chunk-005/patches/trenzalore-clocktower.json';
-const patchBytes = readFileSync(resolve(root, PATCH));
-const pinned = new Map(pinnedPool().map((row) => [row.card.name, row]));
-const clocktower = pinned.get('Trenzalore Clocktower')!;
+const PATCH = UNREAD_PATCH;
+const patchBytes = Buffer.from(UNREAD_PATCH_TEXT);
+const PATCH_SHA = createHash('sha256').update(patchBytes).digest('hex');
+const clocktower = UNREAD_ROW;
+const pinned = new Map([...pinnedPool(), clocktower].map((row) => [row.card.name, row]));
 
-/** Trenzalore Clocktower's queue entry, as if a reviewer had accepted it. It passed that trial's checks. */
+/** The unread card's queue entry, as if a reviewer had accepted it. It passed that trial's checks. */
 const accepted = (over: Partial<QueueEntry> = {}): QueueEntry => ({
-  name: 'Trenzalore Clocktower',
+  name: UNREAD_NAME,
   oracleId: clocktower.card.oracleId,
   source: 'compiler@claude-haiku-5-5',
   status: 'compiled-checked',
-  handledLines: [
-    '{1}{U}, {T}, Remove twelve time counters from ~ and exile it: Shuffle your graveyard and hand into your library, then draw seven cards. Activate only if you control a Time Lord.',
-  ],
+  handledLines: UNREAD_LINES,
   patch: PATCH,
-  patchSha256: '21de14f5be9f12ef999677ea1e263afc2262d7a9721c75cd143af005572decd9',
+  patchSha256: PATCH_SHA,
   trial: 'docs/reviews/card-compiler-trial-chunk-005',
   smokeExercised: true,
   review: { verdict: 'accepted', by: 'test' },
@@ -65,14 +68,12 @@ describe('promoting compiled cards', () => {
     expect(cards).toHaveLength(1);
     const card = cards[0]!;
     expect(card).toMatchObject({
-      name: 'Trenzalore Clocktower',
+      name: UNREAD_NAME,
       oracleId: clocktower.card.oracleId,
-      handledLines: [
-        '{1}{U}, {T}, Remove twelve time counters from ~ and exile it: Shuffle your graveyard and hand into your library, then draw seven cards. Activate only if you control a Time Lord.',
-      ],
+      handledLines: UNREAD_LINES,
       source: 'compiler@claude-haiku-5-5',
       trial: 'docs/reviews/card-compiler-trial-chunk-005',
-      patchSha256: '21de14f5be9f12ef999677ea1e263afc2262d7a9721c75cd143af005572decd9',
+      patchSha256: PATCH_SHA,
       acceptedBy: 'test',
     });
     expect(card.def.activatedAbilities).toHaveLength(1);
@@ -166,9 +167,9 @@ describe('promoting compiled cards', () => {
   });
 
   it('refuses a patch written for lines the card no longer leaves unparsed', () => {
-    // The patch is Trenzalore Clocktower's; any other unmodeled card's unparsed line is a different one.
+    // The patch is the unread card's; any other unmodeled card's unparsed line is a different one.
     const other = [...pinned.values()].find(
-      (row) => row.card.name !== 'Trenzalore Clocktower' && !interpretCard(row.card).modeled,
+      (row) => row.card.name !== UNREAD_NAME && !interpretCard(row.card).modeled,
     )!;
     const moved = Buffer.from(
       JSON.stringify({ ...JSON.parse(patchBytes.toString()), oracleId: other.card.oracleId }),
@@ -229,7 +230,7 @@ describe('the generated module', () => {
     // A batch left empty by `retire` is dropped, so retiring a whole batch restores the file.
     expect(module).not.toContain('CHUNK_00');
     const second = module.slice(module.indexOf('BATCH_CHUNK_02:'));
-    expect(second.indexOf('Trenzalore Clocktower')).toBeLessThan(second.indexOf('Zebra'));
+    expect(second.indexOf(UNREAD_NAME)).toBeLessThan(second.indexOf('Zebra'));
     expect(() => renderCompiledModule([{ id: 'Chunk 01', cards: [card] }])).toThrow(/batch id/);
   });
 });

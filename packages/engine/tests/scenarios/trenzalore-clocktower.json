@@ -1,0 +1,84 @@
+{
+  "schemaVersion": 1,
+  "card": "Trenzalore Clocktower",
+  "supportCards": [
+    {
+      "name": "Scenario Time Lord",
+      "typeLine": "Creature — Time Lord",
+      "manaCost": "{1}",
+      "oracleText": "",
+      "power": "1",
+      "toughness": "1"
+    },
+    {
+      "name": "Scenario Bear",
+      "typeLine": "Creature — Bear",
+      "manaCost": "{1}",
+      "oracleText": "",
+      "power": "2",
+      "toughness": "2"
+    },
+    {
+      "name": "Scenario Cub",
+      "typeLine": "Creature — Bear",
+      "manaCost": "{1}",
+      "oracleText": "",
+      "power": "2",
+      "toughness": "2"
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "trenzalore-clocktower-regenerates",
+      "title": "Trenzalore Clocktower: the twelfth hour",
+      "clauses": [1, 2],
+      "instructions": ["Activate the second ability of Trenzalore Clocktower."],
+      "expectedOutcome": "The land and its twelve counters are gone. Your graveyard and hand are in your library, and you have seven new cards.",
+      "seats": {
+        "P1": {
+          "hand": ["Scenario Bear"],
+          "graveyard": ["Scenario Cub"],
+          "battlefield": [
+            {
+              "card": "Trenzalore Clocktower",
+              "counters": {
+                "time": 12
+              }
+            },
+            "Scenario Time Lord",
+            "Island",
+            "Island"
+          ]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/Shuffle your graveyard and hand/"
+        }
+      ],
+      "expect": [
+        {
+          "zone": {
+            "player": "P1",
+            "zone": "exile",
+            "has": ["Trenzalore Clocktower"]
+          }
+        },
+        {
+          "zone": {
+            "player": "P1",
+            "zone": "graveyard",
+            "lacks": ["Scenario Cub"]
+          }
+        },
+        {
+          "event": {
+            "type": "draw",
+            "count": 7
+          }
+        }
+      ]
+    }
+  ]
+}

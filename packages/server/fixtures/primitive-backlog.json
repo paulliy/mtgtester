@@ -36,6 +36,7 @@
     "Incubate",
     "Mana production variants",
     "Mana spend restrictions by spell/cost predicate",
+    "Per-player scope and chooser on effects",
     "Protection from creature types and players",
     "Put onto battlefield tapped and attacking or attached",
     "Random selection of permanent, player or card",
@@ -84,54 +85,6 @@
     },
     {
       "rank": 2,
-      "feature": "Counters read from events and other permanents",
-      "description": "Add Values for number/kind of counters placed in the triggering event and counters on another permanent (token P/T).",
-      "cards": 2,
-      "weightedCards": 2,
-      "weightedDecks": 15870,
-      "slotShare": 0.00001888,
-      "xmageKnown": 0,
-      "members": [
-        {
-          "name": "Gutter Grime",
-          "rank": 12523,
-          "decks": 8060,
-          "xmageBucket": "xmage-custom-classes",
-          "trial": "docs/reviews/card-compiler-trial-02",
-          "reason": "The Ooze's power and toughness must track the slime counters on Gutter Grime, and no token value or token static reads another permanent's counters continuously."
-        },
-        {
-          "name": "Captain Marvel, Apex Avenger",
-          "rank": 12739,
-          "decks": 7810,
-          "xmageBucket": "xmage-custom-classes",
-          "trial": "docs/reviews/card-compiler-trial-02",
-          "reason": "No value reads the number of counters placed in the triggering event, so 'the same number and kind of counters' cannot be stated."
-        }
-      ]
-    },
-    {
-      "rank": 3,
-      "feature": "Per-player scope and chooser on effects",
-      "description": "Add player-scope/chooser fields so each player (or the event player/chosen opponent) performs hand-shuffle, sacrifice choice, return-to-hand, draw, mana and graveyard returns.",
-      "cards": 1,
-      "weightedCards": 1,
-      "weightedDecks": 9588,
-      "slotShare": 0.0000114,
-      "xmageKnown": 0,
-      "members": [
-        {
-          "name": "Expedited Inheritance",
-          "rank": 11484,
-          "decks": 9588,
-          "xmageBucket": "xmage-custom-classes",
-          "trial": "docs/reviews/card-compiler-trial-01",
-          "reason": "The schema cannot say that the damaged creature's controller (not this enchantment's controller) exiles and may play the cards until the end of that player's next turn: the only top-of-library exile playable effect is for the ability's controller and lasts until end of turn."
-        }
-      ]
-    },
-    {
-      "rank": 4,
       "feature": "Conditional spell cost modification",
       "description": "Extend costReduction/tax with conditions: spell cast from graveyard, target is tapped, spells targeting this creature, spells the drawing player casts.",
       "cards": 1,
@@ -152,7 +105,7 @@
       ]
     },
     {
-      "rank": 5,
+      "rank": 3,
       "feature": "Modern keyword actions (venture, ring tempts, suspect, crime)",
       "description": "Add venture, the Ring tempts you, suspect state and commit-a-crime trigger.",
       "cards": 1,
@@ -168,6 +121,26 @@
           "xmageBucket": "xmage-custom-classes",
           "trial": "docs/reviews/card-compiler-trial-02",
           "reason": "The schema has no suspected or suspect state, so 'If it's suspected, exile it. Otherwise, suspect it' cannot be said."
+        }
+      ]
+    },
+    {
+      "rank": 4,
+      "feature": "Counters read from events and other permanents",
+      "description": "Add Values for number/kind of counters placed in the triggering event and counters on another permanent (token P/T).",
+      "cards": 1,
+      "weightedCards": 1,
+      "weightedDecks": 7810,
+      "slotShare": 0.00000929,
+      "xmageKnown": 0,
+      "members": [
+        {
+          "name": "Captain Marvel, Apex Avenger",
+          "rank": 12739,
+          "decks": 7810,
+          "xmageBucket": "xmage-custom-classes",
+          "trial": "docs/reviews/card-compiler-trial-02",
+          "reason": "No value reads the number of counters placed in the triggering event, so 'the same number and kind of counters' cannot be stated."
         }
       ]
     }
@@ -188,14 +161,6 @@
       "xmageBucket": "xmage-custom-classes",
       "trial": "docs/reviews/card-compiler-trial-02",
       "reason": "The copy of a permanent spell must gain haste and an end-step sacrifice, and no op grants a copied permanent spell that rider."
-    },
-    {
-      "name": "Apple of Eden, Isu Relic",
-      "rank": 10999,
-      "decks": 10385,
-      "xmageBucket": "xmage-custom-classes",
-      "trial": "docs/reviews/card-compiler-trial-02",
-      "reason": "No effect looks at an opponent's hand and exiles it face down with play permission this turn, nor the draw-on-play follow-up and return at the next end step."
     }
   ],
   "ungrouped": [],
@@ -238,6 +203,10 @@
     },
     {
       "name": "Anticognition",
+      "by": "modeled"
+    },
+    {
+      "name": "Apple of Eden, Isu Relic",
       "by": "modeled"
     },
     {
@@ -445,6 +414,10 @@
       "by": "modeled"
     },
     {
+      "name": "Expedited Inheritance",
+      "by": "modeled"
+    },
+    {
       "name": "Expropriate",
       "by": "modeled"
     },
@@ -554,6 +527,10 @@
     },
     {
       "name": "Gryff's Boon",
+      "by": "modeled"
+    },
+    {
+      "name": "Gutter Grime",
       "by": "modeled"
     },
     {

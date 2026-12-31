@@ -35,6 +35,7 @@ import { planSpellPayment } from '../mana/spell-payment';
 import { fixedManaCapacity } from '../mana/capacity';
 import {
   completingGroup,
+  controllersOf,
   permanentManaValue,
   spellMatchesSelector,
   targetCandidates,
@@ -2815,7 +2816,10 @@ function priorityOptions(ctx: GameContext, player: EnginePlayerState): EngineAct
             if (!slotIsActive(activeSlots, slot)) continue;
             const targetOptions = targetOptionsFor(spec);
             if (isCountSlot(spec)) {
-              if (completingGroup(ctx, spec, [], targetOptions).length < countBounds(spec, x).min)
+              if (
+                completingGroup(ctx, spec, [], targetOptions).length <
+                countBounds(spec, x, () => controllersOf(ctx, targetOptions)).min
+              )
                 missingTarget = true;
               continue;
             }

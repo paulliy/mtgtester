@@ -6,8 +6,8 @@ import type { ObjectId, PlayerId } from '@mtg/shared';
 
 import { evaluateCondition } from '../cards/condition';
 import { effectSourceTraits, type EffectSource } from './resolve';
-import { additionalTypedTriggerCopies } from '../state/objects';
-import { triggersOf } from '../state/queries';
+import { additionalTypedTriggerCopies, queueTriggersForEvent } from '../state/objects';
+import { triggersOf, isCreaturePermanent } from '../state/queries';
 import type { GameContext } from '../state/types';
 
 /** The sources whose damage in one simultaneous event was already seen, by that event. */
@@ -32,6 +32,12 @@ export function queueSourceDamage(
     seenInEvent.set(event, seen);
     first = !seen.has(sourceKey);
     seen.add(sourceKey);
+  }
+  if (hit.playerId === undefined) {
+    const dealer = ctx.state.battlefield.find((perm) => perm.id === source.id);
+    const damaged = ctx.state.battlefield.find((perm) => perm.id === hit.permanentId);
+    if (dealer !== undefined && damaged !== undefined && isCreaturePermanent(ctx, damaged))
+      queueTriggersForEvent(ctx, 'dealsDamageToCreature', [{ permanent: dealer, damaged, amount }]);
   }
   for (const perm of ctx.state.battlefield) {
     if (perm.controllerId !== source.controllerId) continue;

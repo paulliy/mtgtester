@@ -376,7 +376,12 @@ export interface EnginePermanent extends PermanentState, EngineObject, CastRecor
   /** A chosen assignment prohibition lasts through all combats of this turn. */
   assignsNoCombatDamageTurn?: number;
   /** A resolved effect's fixed attack prohibition, active while the named counter remains. */
-  cantAttackPlayerWhileCounter?: Array<{ playerId: PlayerId; counter: string }>;
+  cantAttackPlayerWhileCounter?: Array<{
+    playerId: PlayerId;
+    counter: string;
+    /** Also goaded by that player, and can't block their creatures (Immortal Obligation). */
+    bound?: true;
+  }>;
   /** The prepared designation (CR 722.3a). */
   prepared?: true;
   /** Attacker this creature is blocking, while in combat. */
@@ -428,6 +433,8 @@ export interface EnginePermanent extends PermanentState, EngineObject, CastRecor
   mustAttackThisTurn?: boolean;
   /** A temporary requirement for this creature to block if able. */
   mustBlockThisTurn?: boolean;
+  /** Attackers it must block this turn if able, by object id (Grappling Hook). */
+  mustBlockAttackersThisTurn?: ObjectId[];
   /** The turn it "can block any number of creatures" (Valor Made Real). */
   blocksAnyNumberTurn?: number;
   /**
@@ -676,6 +683,14 @@ export interface EngineCardObject extends EngineObject, CastRecord {
   playableThroughNextTurn?: { playerId: PlayerId; grantedTurn: number; onlyThen?: true };
   /** With `playableUntilEotBy`: it is cast without paying its mana cost (Mind's Desire). */
   playableFree?: true;
+  /** "When you cast a spell this way" (The Ruinous Powers), for the player who may play it. */
+  whenCastThisWay?: {
+    ability: Ability;
+    controllerId: PlayerId;
+    sourceCardId: CardId;
+    sourceOracleId: OracleId;
+    sourceName: string;
+  };
   /** "Until your next end step" (Haste Magic): the grant ends as that player's end step begins. */
   playableUntilEndStepOf?: PlayerId;
   /** A temporary cast permission never permits playing a land face. */
@@ -851,6 +866,8 @@ export interface EngineStackObject extends StackObject {
   casualtyPaid?: number;
   /** What the permanent this spell becomes has gained (Serra Paragon, The Eighth Doctor). */
   permanentGains?: NonNullable<Extract<RuleStatic, { kind: 'playFromZone' }>['permanentGains']>;
+  /** What it gains as it enters, until that player's next turn (Jade Orb of Dragonkind). */
+  gainsUntilNextTurn?: { keyword: KeywordAbility; playerId: PlayerId }[];
   /** Counters its creature enters with (`castFromZone.creatureSpellGets`). */
   entersWithCounters?: Record<string, number>;
   /** The original hand-cast carried Rebound and should be exiled after resolving. */
@@ -937,6 +954,8 @@ export interface EnginePlayerState extends PlayerState {
    * venture marker is on, and the id its room abilities have as their source.
    */
   dungeon?: { id: string; name: string; room: string };
+  /** Face-down permanents of others this player looked at (Spy Network); see `knownHandCards`. */
+  knownFaceDownIds?: ObjectId[];
   /**
    * Cards this player saw in another player's hand with "look at target player's hand"
    * (CR 402.3). An entry stays true only while that owner's hand still holds that object id:
@@ -1160,6 +1179,8 @@ export interface CombatState {
 export interface PendingTrigger {
   /** The instruction whose event fired an aggregate trigger, so the rest of that event joins it. */
   instructionNum?: number;
+  /** `putsCounters`: what the counters were put on; more of the same event joins this trigger. */
+  countersPutOn?: string;
   sourceFacts?: ObjectFacts;
   /** Battlefield incarnation that generated the trigger, retained after it leaves. */
   sourceObjectId?: ObjectId;
@@ -1225,6 +1246,8 @@ export interface DelayedTrigger {
   stepPlayerId?: PlayerId;
   /** A `castsSpell` delayed trigger: only its controller's spells matching this filter. */
   castFilter?: Selector;
+  /** A `castsSpell` delayed trigger that a loyalty ability its controller activates fires too. */
+  orLoyaltyAbility?: Ability;
   /** Removed as soon as it fires ("when you NEXT cast"), whatever its expiry. */
   once?: true;
   /** Fires only during the extra turn with this id (`GameState.currentExtraTurnId`). */
@@ -1434,6 +1457,8 @@ export interface EngineState extends GameState {
     source: string;
     sourceObjectId: ObjectId;
     won: boolean;
+    /** "Would deal combat damage" (Impulsive Maneuvers). */
+    combatOnly?: true;
     usedBy?: string;
   }[];
   /** Life owed to players whose shield prevented damage, gained right after that event. */
@@ -1489,6 +1514,15 @@ export interface EngineState extends GameState {
    */
   nextSpellPaymentAids?: Record<PlayerId, ('convoke' | 'improvise')[]>;
   playerHexproofTurn?: Record<PlayerId, number>;
+  /**
+   * The turn in which creatures each player controls can't be the targets of their opponents'
+   * spells and abilities (Veilstone Amulet).
+   */
+  creaturesUntargetableTurn?: Record<PlayerId, number>;
+  /** "Can't attack or block for as long as you control ~" (Possession Engine). */
+  heldBack?: { objectId: ObjectId; sourceObjectId: ObjectId; playerId: PlayerId }[];
+  /** How many untapped lands each player controlled as this turn began (Power Surge). */
+  untappedLandsAtTurnStart?: Record<PlayerId, number>;
   /** "The next time you would lose the game this turn, instead …" (Stunning Reversal), oldest first. */
   gameLossReplacements?: { playerId: PlayerId; source: string; draw: number; life: number }[];
   /** "Hexproof from blue and from black until end of turn" (Veil of Summer), for these objects. */
@@ -1824,6 +1858,14 @@ export interface TurnHistory {
   enchantmentToGraveyard?: Record<PlayerId, true>;
   /** Players whose graveyard a creature card was put into from anywhere (Cloakwood Hermit). */
   creatureCardToGraveyard?: Record<PlayerId, true>;
+  /** How many cards were put into each player's graveyard from anywhere (Fraying Sanity). */
+  cardsToGraveyard?: Record<PlayerId, number>;
+  /** The creatures tapped to crew each Vehicle, by object ids (CR 702.122c). */
+  crewedBy?: Record<ObjectId, ObjectId[]>;
+  /** How many times each Vehicle became crewed this turn (Mindlink Mech). */
+  timesCrewed?: Record<ObjectId, number>;
+  /** What each blocking creature costs its controller this turn (War Cadence); effects add up. */
+  blockTax?: number;
   /** The instruction that first put a land card into this player's graveyard this turn. */
   landCardToGraveyardAt?: Record<PlayerId, number>;
   /**
@@ -1840,6 +1882,8 @@ export interface TurnHistory {
   damagedPlayers?: Record<ObjectId, PlayerId[]>;
   /** The damage each source has dealt, under the player who controlled it then (Dragon Cultist). */
   damageBySource?: Record<PlayerId, Record<string, number>>;
+  /** The combat damage each player was dealt this turn (Sidequest: Play Blitzball). */
+  combatDamageToPlayers?: Record<PlayerId, number>;
   /** Players dealt combat damage by a legendary creature (Blitzball). */
   combatDamagedByLegendaryCreature?: Record<PlayerId, true>;
   /** Players a permanent was put into the hand of from the battlefield (by owner). */

@@ -405,6 +405,19 @@ export function* finishSpellCard(ctx: GameContext, spell: EngineStackObject): Ga
     if (moved !== null && moved.zone === 'battlefield') {
       applyDash(ctx, spell, moved);
       applyWarp(ctx, spell, moved);
+      for (const { keyword, playerId } of spell.gainsUntilNextTurn ?? [])
+        ctx.state.effects.push({
+          id: `eff-${ctx.state.nextObjectNum++}`,
+          sourceId: spell.sourceCardId,
+          description: `${moved.name} has ${keyword} until ${playerId}'s next turn`,
+          targetCardIds: [moved.cardId],
+          targetObjectIds: [moved.id],
+          kind: 'grantKeyword',
+          keyword,
+          duration: 'untilNextTurn',
+          expires: { kind: 'untilNextTurn', playerId, setTurn: ctx.state.turnNumber },
+          timestamp: ctx.state.nextTimestamp++,
+        });
       if (spell.permanentGains !== undefined)
         applyPermanentGains(ctx, moved as EnginePermanent, spell.permanentGains);
       if (spell.sneakAttack !== undefined)

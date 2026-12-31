@@ -7,6 +7,7 @@
  * all objects the player owns leave the game, and the game continues among survivors.
  */
 
+import { bindTriggerTargets, endHeldBack } from '../effects/relic-acts';
 import { runCheckpointHook } from '../testing/checkpoint-hook';
 import type { TargetingSource } from '../targets/context';
 import { COMMANDER_DAMAGE_LETHAL } from '@mtg/shared';
@@ -55,6 +56,8 @@ import {
   applyAttachedControl,
   equipmentAllowsPower,
   stopBlockingAttacker,
+  noteUnattached,
+  queueStackPutTriggers,
 } from '../state/objects';
 import { counterCount } from '../state/counters';
 import { removeFinishedDungeons, takeInitiative } from '../state/dungeons';
@@ -317,6 +320,7 @@ function endCounterBoundEffects(ctx: GameContext): void {
 function* sbaPass(ctx: GameContext, resume?: object): GameGen<boolean> {
   endCounterBoundEffects(ctx);
   endSourceBoundEffects(ctx);
+  endHeldBack(ctx);
   const s = ctx.state;
   let acted = false;
   applyAttachedControl(ctx);
@@ -445,6 +449,7 @@ function* sbaPass(ctx: GameContext, resume?: object): GameGen<boolean> {
       case 'bestowEnded':
         debug(ctx, 'sba', `bestowed ${perm!.name} unattached — it is a creature again`);
         emit(ctx, 'bestowEnded', { name: perm!.name });
+        noteUnattached(ctx, perm!, perm!.attachedTo);
         perm!.attachedTo = null;
         delete perm!.bestowed;
         return true;
@@ -460,11 +465,13 @@ function* sbaPass(ctx: GameContext, resume?: object): GameGen<boolean> {
       case 'equipmentUnattached':
         debug(ctx, 'sba', `equipment ${perm!.name} illegally attached — unattached`);
         emit(ctx, 'sbaEquipmentUnattached', { name: perm!.name });
+        noteUnattached(ctx, perm!, perm!.attachedTo);
         perm!.attachedTo = null;
         return true;
       case 'nonAttachmentUnattached':
         debug(ctx, 'sba', `${perm!.name} is no Aura or Equipment — unattached`);
         emit(ctx, 'sbaEquipmentUnattached', { name: perm!.name });
+        noteUnattached(ctx, perm!, perm!.attachedTo);
         perm!.attachedTo = null;
         return true;
       case 'sagaSacrificed':
@@ -892,7 +899,12 @@ function* pushTriggerOnStack(ctx: GameContext, trigger: PendingTrigger): GameGen
       ? {}
       : { triggerObjectCardId: trigger.triggerObjectCardId }),
   };
-  let ability: Ability = bindTargetsX(ctx, trigger.ability, valueScope);
+  let ability: Ability = bindTriggerTargets(
+    ctx,
+    bindTargetsX(ctx, trigger.ability, valueScope),
+    trigger.scope,
+    trigger.sourceObjectId,
+  );
   let activeSlots: number[] | undefined;
   let modeLabel: string | undefined;
   const modes = trigger.ability.modes;
@@ -1040,7 +1052,11 @@ function* pushTriggerOnStack(ctx: GameContext, trigger: PendingTrigger): GameGen
     // no assignment at all (CR 603.3d).
     // A slot whose target is picked at random is already in `chosen` and not a menu here.
     const dependent =
-      ordinarySlots.some(({ slot }) => specs[slot]?.differentFromSlots !== undefined) &&
+      ordinarySlots.some(
+        ({ slot }) =>
+          specs[slot]?.differentFromSlots !== undefined ||
+          specs[slot]?.relatedTo?.how === 'manaValueAtMost',
+      ) &&
       !specs.some(
         (spec, slot) =>
           spec.count === undefined && spec.random === true && slotIsActive(activeSlots, slot),
@@ -1079,9 +1095,14 @@ function* pushTriggerOnStack(ctx: GameContext, trigger: PendingTrigger): GameGen
 
     // One decision carrying every ordinary slot. `isForced` auto-resolves it when each slot has
     // a single candidate, so the common "ETB, destroy the only creature" costs no AI call.
+    const chooser =
+      trigger.scope?.eventPlayerId !== undefined &&
+      ordinarySlots.every(({ slot }) => specs[slot]?.chosenByEventPlayer === true)
+        ? trigger.scope.eventPlayerId
+        : trigger.controllerId;
     const outcome = yield {
       decisionType: 'chooseTargets',
-      player: trigger.controllerId,
+      player: chooser,
       prompt: `Choose targets for ${trigger.sourceName} — ${announcedDescription(ability.description ?? '', modeLabel)}`,
       options: menus.map((menu) => ({
         type: 'chooseTargets',
@@ -1259,6 +1280,7 @@ function* pushTriggerOnStack(ctx: GameContext, trigger: PendingTrigger): GameGen
   };
   s.stack.push(stackEntry);
   breakYieldsForStop(ctx, stackEntry);
+  queueStackPutTriggers(ctx, stackEntry);
   // Ward and "becomes the target" watch every spell OR ABILITY (CR 702.21a), so a triggered
   // ability's targets count exactly like a cast spell's or an activated ability's.
   const allTargets = [

@@ -20,6 +20,7 @@ import type {
 } from '@mtg/shared';
 import type { EngineActionOption } from './decisions';
 import { scryfallIdOf } from './state/queries';
+import { faceDownPermanentVisibleTo } from './view/face-down';
 import type { EngineCardObject, EnginePermanent, GameContext } from './state/types';
 
 /** "1 card", "3 cards": a prompt's count with its noun, for a count that may be one. */
@@ -80,7 +81,7 @@ export function presentedCard(
     obj.zone === 'battlefield' &&
     'controllerId' in obj &&
     (obj.faceDown || obj.statuses.includes('faceDown')) &&
-    obj.controllerId !== viewerId;
+    !faceDownPermanentVisibleTo(ctx, { id: obj.id, controller: obj.controllerId }, viewerId);
   return {
     objectId: obj.id,
     name: hidden ? 'Face-down permanent' : obj.name,

@@ -1,0 +1,326 @@
+{
+  "schemaVersion": 1,
+  "source": "packages/server/fixtures/edhrec-pinned-oracle.json",
+  "pinnedAt": "2026-12-31",
+  "cards": [
+    {
+      "sha256": "c4df0ee1a993479710ee00e7246edab98ec1b4bbcbecb1e01a4319ae4b7f3cf9",
+      "card": {
+        "oracleId": "477374dc-042c-48f7-9ebe-99c15d8ae04f",
+        "scryfallId": "6d75e1f4-bd63-428e-8e6e-131594b3ba44",
+        "name": "All Will Be One",
+        "manaCost": "{3}{R}{R}",
+        "cmc": 5,
+        "colors": [
+          "R"
+        ],
+        "colorIdentity": [
+          "R"
+        ],
+        "typeLine": "Enchantment",
+        "supertypes": [],
+        "types": [
+          "Enchantment"
+        ],
+        "subtypes": [],
+        "oracleText": "Whenever you put one or more counters on a permanent or player, this enchantment deals that much damage to target opponent, creature an opponent controls, or planeswalker an opponent controls.",
+        "power": null,
+        "toughness": null,
+        "loyalty": null,
+        "defense": null,
+        "keywords": [],
+        "layout": "normal",
+        "commanderLegality": "legal",
+        "isBasicLand": false
+      }
+    },
+    {
+      "sha256": "79b2f8a0936a8fa2b97b783d2bbd78313413cf20297346eda309a3a18adfa7d0",
+      "card": {
+        "oracleId": "ae4249de-1b8c-4b15-8960-180557a15065",
+        "scryfallId": "af31a045-0387-44ff-b735-54e19b04d925",
+        "name": "Animal Friend",
+        "manaCost": "{1}{G}",
+        "cmc": 2,
+        "colors": [
+          "G"
+        ],
+        "colorIdentity": [
+          "G"
+        ],
+        "typeLine": "Enchantment — Aura",
+        "supertypes": [],
+        "types": [
+          "Enchantment"
+        ],
+        "subtypes": [
+          "Aura"
+        ],
+        "oracleText": "Enchant creature\nEnchanted creature has \"Whenever this creature attacks, create a 1/1 green Squirrel creature token. Put a +1/+1 counter on that token for each Aura and Equipment attached to this creature other than Animal Friend.\"",
+        "power": null,
+        "toughness": null,
+        "loyalty": null,
+        "defense": null,
+        "keywords": [
+          "Enchant"
+        ],
+        "layout": "normal",
+        "commanderLegality": "legal",
+        "isBasicLand": false
+      }
+    },
+    {
+      "sha256": "da6ec24ce432e91c981eb4fd6ff6bb4304f0802c98b9d5404c288c79ce4a061d",
+      "card": {
+        "oracleId": "009a4073-5946-4131-928c-c5c373745344",
+        "scryfallId": "28273a5b-57b3-4b7a-b017-5886c171c9c9",
+        "name": "Mindlink Mech",
+        "manaCost": "{2}{U}",
+        "cmc": 3,
+        "colors": [
+          "U"
+        ],
+        "colorIdentity": [
+          "U"
+        ],
+        "typeLine": "Artifact — Vehicle",
+        "supertypes": [],
+        "types": [
+          "Artifact"
+        ],
+        "subtypes": [
+          "Vehicle"
+        ],
+        "oracleText": "Flying\nWhenever this Vehicle becomes crewed for the first time each turn, until end of turn, this Vehicle becomes a copy of target nonlegendary creature that crewed it this turn, except it's 4/3, it's a Vehicle artifact in addition to its other types, and it has flying.\nCrew 1",
+        "power": "4",
+        "toughness": "3",
+        "loyalty": null,
+        "defense": null,
+        "keywords": [
+          "Flying",
+          "Crew"
+        ],
+        "layout": "normal",
+        "commanderLegality": "legal",
+        "isBasicLand": false
+      }
+    },
+    {
+      "sha256": "b467abdd07bf19ad1a88e21ac32cba1edc5ea107bf41a1cd4dcf9fa92bbd4a67",
+      "card": {
+        "oracleId": "b1ee0503-be92-4a06-89cd-5dfa937930d3",
+        "scryfallId": "4183e73d-609a-4292-b173-e39eb51949f3",
+        "name": "Overabundance",
+        "manaCost": "{1}{R}{G}",
+        "cmc": 3,
+        "colors": [
+          "G",
+          "R"
+        ],
+        "colorIdentity": [
+          "G",
+          "R"
+        ],
+        "typeLine": "Enchantment",
+        "supertypes": [],
+        "types": [
+          "Enchantment"
+        ],
+        "subtypes": [],
+        "oracleText": "Whenever a player taps a land for mana, that player adds one mana of any type that land produced, and this enchantment deals 1 damage to the player.",
+        "power": null,
+        "toughness": null,
+        "loyalty": null,
+        "defense": null,
+        "keywords": [],
+        "layout": "normal",
+        "commanderLegality": "legal",
+        "isBasicLand": false
+      }
+    },
+    {
+      "sha256": "89488c1e6db7d0e929bba1e45b8b47b6b9290acee2774db18bf9d90e448c38df",
+      "card": {
+        "oracleId": "7fcb8472-1e77-4dcd-b18f-8abf8806da08",
+        "scryfallId": "229f8a3d-d1a5-46d7-9b1b-e165397e6579",
+        "name": "Reap",
+        "manaCost": "{1}{G}",
+        "cmc": 2,
+        "colors": [
+          "G"
+        ],
+        "colorIdentity": [
+          "G"
+        ],
+        "typeLine": "Instant",
+        "supertypes": [],
+        "types": [
+          "Instant"
+        ],
+        "subtypes": [],
+        "oracleText": "Return up to X target cards from your graveyard to your hand, where X is the number of black permanents target opponent controls as you cast this spell.",
+        "power": null,
+        "toughness": null,
+        "loyalty": null,
+        "defense": null,
+        "keywords": [],
+        "layout": "normal",
+        "commanderLegality": "legal",
+        "isBasicLand": false
+      }
+    },
+    {
+      "sha256": "36eeb2d4208d62b16b364925db65fc7cb81c9ce27b335ddcdd901c1c71496ace",
+      "card": {
+        "oracleId": "81a5893a-764c-41ea-ba81-346b3c7558a4",
+        "scryfallId": "8a4bed3f-845c-4822-b8af-8b511dce6fe2",
+        "name": "Spy Network",
+        "manaCost": "{U}",
+        "cmc": 1,
+        "colors": [
+          "U"
+        ],
+        "colorIdentity": [
+          "U"
+        ],
+        "typeLine": "Instant",
+        "supertypes": [],
+        "types": [
+          "Instant"
+        ],
+        "subtypes": [],
+        "oracleText": "Look at target player's hand, the top card of that player's library, and any face-down creatures they control. Look at the top four cards of your library, then put them back in any order.",
+        "power": null,
+        "toughness": null,
+        "loyalty": null,
+        "defense": null,
+        "keywords": [],
+        "layout": "normal",
+        "commanderLegality": "legal",
+        "isBasicLand": false
+      }
+    },
+    {
+      "sha256": "00f64c4d49597db1c406feb1448e5802dac27cc8df478c6383a0ca1a9c5025d8",
+      "card": {
+        "oracleId": "c098c507-5154-423a-a70b-f6dfd4959cf6",
+        "scryfallId": "e44ee47c-95de-4090-97b6-188585d86b0c",
+        "name": "Sunken Palace",
+        "manaCost": null,
+        "cmc": 0,
+        "colors": [],
+        "colorIdentity": [
+          "U"
+        ],
+        "typeLine": "Land — Cave",
+        "supertypes": [],
+        "types": [
+          "Land"
+        ],
+        "subtypes": [
+          "Cave"
+        ],
+        "oracleText": "This land enters tapped.\n{T}: Add {U}.\n{1}{U}, {T}, Exile seven cards from your graveyard: Add {U}. When you spend this mana to cast a spell or activate an ability, copy that spell or ability. You may choose new targets for the copy. (Mana abilities can't be copied.)",
+        "power": null,
+        "toughness": null,
+        "loyalty": null,
+        "defense": null,
+        "keywords": [],
+        "layout": "normal",
+        "commanderLegality": "legal",
+        "isBasicLand": false
+      }
+    },
+    {
+      "sha256": "383a99b8e71355df633fd8079a5e4f301b2fd539d4753a98efbca313dc1346e1",
+      "card": {
+        "oracleId": "8c89ba89-9bb3-4609-873c-6f5a961733ce",
+        "scryfallId": "8051c5ec-54a6-45a8-8945-fb93c5feaa39",
+        "name": "The Irencrag",
+        "manaCost": "{2}",
+        "cmc": 2,
+        "colors": [],
+        "colorIdentity": [],
+        "typeLine": "Legendary Artifact",
+        "supertypes": [
+          "Legendary"
+        ],
+        "types": [
+          "Artifact"
+        ],
+        "subtypes": [],
+        "oracleText": "{T}: Add {C}.\nWhenever a legendary creature you control enters, you may have The Irencrag become a legendary Equipment artifact named Everflame, Heroes' Legacy. If you do, it gains equip {3} and \"Equipped creature gets +3/+3\" and loses all other abilities.",
+        "power": null,
+        "toughness": null,
+        "loyalty": null,
+        "defense": null,
+        "keywords": [],
+        "layout": "normal",
+        "commanderLegality": "legal",
+        "isBasicLand": false
+      }
+    },
+    {
+      "sha256": "20486acf09728d123f83ae1f39120b792fbc733f2a329a52cf3f869708f65592",
+      "card": {
+        "oracleId": "69143645-97b6-4c7c-9fa2-844fb3b99822",
+        "scryfallId": "64444549-1198-4465-91d5-02a7903691dc",
+        "name": "Trenzalore Clocktower",
+        "manaCost": null,
+        "cmc": 0,
+        "colors": [],
+        "colorIdentity": [
+          "U"
+        ],
+        "typeLine": "Legendary Land",
+        "supertypes": [
+          "Legendary"
+        ],
+        "types": [
+          "Land"
+        ],
+        "subtypes": [],
+        "oracleText": "{T}: Add {U}. Put a time counter on Trenzalore Clocktower.\n{1}{U}, {T}, Remove twelve time counters from Trenzalore Clocktower and exile it: Shuffle your graveyard and hand into your library, then draw seven cards. Activate only if you control a Time Lord.",
+        "power": null,
+        "toughness": null,
+        "loyalty": null,
+        "defense": null,
+        "keywords": [],
+        "layout": "normal",
+        "commanderLegality": "legal",
+        "isBasicLand": false
+      }
+    },
+    {
+      "sha256": "6cca8730a949490a834554dd24956e49c7c81bfc8f69d46535a05f4456a5f8cd",
+      "card": {
+        "oracleId": "49d0fdd6-cc8f-4fe1-a6bd-4321dac18404",
+        "scryfallId": "359434c4-7123-435b-890b-4e88f5bf2f49",
+        "name": "War Cadence",
+        "manaCost": "{2}{R}",
+        "cmc": 3,
+        "colors": [
+          "R"
+        ],
+        "colorIdentity": [
+          "R"
+        ],
+        "typeLine": "Enchantment",
+        "supertypes": [],
+        "types": [
+          "Enchantment"
+        ],
+        "subtypes": [],
+        "oracleText": "{X}{R}: This turn, creatures can't block unless their controller pays {X} for each blocking creature they control.",
+        "power": null,
+        "toughness": null,
+        "loyalty": null,
+        "defense": null,
+        "keywords": [],
+        "layout": "normal",
+        "commanderLegality": "legal",
+        "isBasicLand": false
+      }
+    }
+  ]
+}

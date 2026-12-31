@@ -810,6 +810,15 @@ export function resolveDynamicUnits(
   };
 }
 
+/** Every type of mana this permanent's own mana abilities could produce, whatever they cost. */
+export function producibleTypes(ctx: GameContext, perm: EnginePermanent): Set<string> {
+  return new Set(
+    computeCharacteristics(ctx, perm).manaAbilities.flatMap((ability) =>
+      resolveDynamicUnits(ctx, resolveConditionalUnits(ctx, ability, perm), perm).units.flat(),
+    ),
+  );
+}
+
 /**
  * "Add {G} for each creature you control" (Gaea's Cradle, Itlimoc) - expand a state-derived
  * AMOUNT into concrete units.
@@ -1872,6 +1881,15 @@ function manaSources(
         })
       )
         continue;
+      if (
+        rider.namedLikeExiled === true &&
+        !ctx.state.exile.some(
+          (card) =>
+            riderSource?.exiledWithIds?.includes(card.id) === true &&
+            card.name === (chars.name ?? perm.name),
+        )
+      )
+        continue;
       // "Tapped for mana" is activating a mana ability with {T} in its cost (CR 106.12).
       const riderApplies = (ability: ManaAbilitySpec): boolean =>
         rider.anyManaAbility === true ||
@@ -1908,6 +1926,18 @@ function manaSources(
         return alternatives.map((made, alternative) => {
           const next = {
             ...rest,
+            ...(rider.damage === undefined
+              ? {}
+              : {
+                  onActivate: [
+                    ...(rest.onActivate ?? []),
+                    {
+                      op: 'damageController' as const,
+                      amount: rider.damage,
+                      sourceCardId: entry.sourceCardId,
+                    },
+                  ],
+                }),
             units: made.units,
             ...(made.linked === true ? { linked: true as const } : {}),
             stateDependentProduction: true as const,

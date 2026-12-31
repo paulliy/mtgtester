@@ -1,0 +1,80 @@
+{
+  "schemaVersion": 1,
+  "card": "Hellish Rebuke",
+  "supportCards": [
+    {
+      "name": "Scenario Bear",
+      "typeLine": "Creature — Bear",
+      "manaCost": "{1}",
+      "oracleText": "",
+      "power": "2",
+      "toughness": "2"
+    },
+    {
+      "name": "Scenario Cub",
+      "typeLine": "Creature — Bear",
+      "manaCost": "{1}",
+      "oracleText": "",
+      "power": "2",
+      "toughness": "2"
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "hellish-rebuke-punishes-the-attacker",
+      "title": "Hellish Rebuke: worth the pain",
+      "clauses": [1],
+      "instructions": ["In P2’s turn, cast Hellish Rebuke.", "P2 attacks you with Scenario Bear."],
+      "expectedOutcome": "You are at 38. P2 sacrifices Scenario Bear, loses 2 life and is at 38.",
+      "turn": {
+        "player": "P2",
+        "number": 5
+      },
+      "continue": {
+        "throughCombat": true,
+        "toPostcombatMain": true
+      },
+      "seats": {
+        "P1": {
+          "hand": ["Hellish Rebuke"],
+          "battlefield": ["Swamp", "Swamp", "Swamp"]
+        },
+        "P2": {
+          "battlefield": ["Scenario Bear"]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/^Cast Hellish Rebuke/"
+        },
+        {
+          "player": "P2",
+          "choose": "Declare attackers",
+          "targets": ["P1"]
+        }
+      ],
+      "expect": [
+        {
+          "life": {
+            "player": "P1",
+            "equals": 38
+          }
+        },
+        {
+          "life": {
+            "player": "P2",
+            "equals": 38
+          }
+        },
+        {
+          "zone": {
+            "player": "P2",
+            "zone": "graveyard",
+            "has": ["Scenario Bear"]
+          }
+        }
+      ]
+    }
+  ]
+}

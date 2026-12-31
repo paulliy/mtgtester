@@ -1,0 +1,110 @@
+{
+  "schemaVersion": 1,
+  "card": "Duelist's Flame",
+  "supportCards": [
+    {
+      "name": "Scenario Bear",
+      "typeLine": "Creature — Bear",
+      "manaCost": "{1}",
+      "oracleText": "",
+      "power": "2",
+      "toughness": "2"
+    },
+    {
+      "name": "Scenario Cub",
+      "typeLine": "Creature — Bear",
+      "manaCost": "{1}",
+      "oracleText": "",
+      "power": "2",
+      "toughness": "2"
+    },
+    {
+      "name": "Scenario Gem",
+      "typeLine": "Artifact",
+      "manaCost": "{3}",
+      "oracleText": ""
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "duelists-flame-breaks-through",
+      "title": "Duelist’s Flame: through the shield",
+      "clauses": [1],
+      "instructions": [
+        "Attack P2 with Scenario Bear. Scenario Cub blocks it.",
+        "Cast Duelist’s Flame with X = 3.",
+        "Deal 2 damage to Scenario Cub and 3 to P2, then cast Scenario Gem."
+      ],
+      "expectedOutcome": "P2 is at 37, and Scenario Gem is on your battlefield.",
+      "continue": {
+        "throughCombat": true,
+        "toPostcombatMain": true
+      },
+      "seats": {
+        "P1": {
+          "hand": ["Duelist's Flame"],
+          "battlefield": [
+            "Scenario Bear",
+            "Mountain",
+            "Mountain",
+            "Mountain",
+            "Mountain",
+            "Mountain"
+          ],
+          "libraryTop": ["Island", "Scenario Gem", "Island", "Island"]
+        },
+        "P2": {
+          "battlefield": ["Scenario Cub"]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "Declare attackers",
+          "targets": ["P2"]
+        },
+        {
+          "player": "P2",
+          "choose": "Declare blockers",
+          "targets": ["Scenario Bear"]
+        },
+        {
+          "player": "P1",
+          "choose": "/^Cast Duelist's Flame .*X=3/",
+          "targets": ["Scenario Bear"]
+        },
+        {
+          "player": "P1",
+          "choose": "/^All 5 damage to P2/",
+          "split": {
+            "Scenario Cub": 2,
+            "P2": 3
+          }
+        },
+        {
+          "player": "P1",
+          "choose": "/^Exile Scenario Gem/"
+        },
+        {
+          "player": "P1",
+          "choose": "/^Cast Scenario Gem/"
+        }
+      ],
+      "expect": [
+        {
+          "life": {
+            "player": "P2",
+            "equals": 37
+          }
+        },
+        {
+          "zone": {
+            "player": "P1",
+            "zone": "battlefield",
+            "has": ["Scenario Gem"]
+          }
+        }
+      ]
+    }
+  ]
+}

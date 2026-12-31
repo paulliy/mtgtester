@@ -150,6 +150,8 @@ export type Condition =
   | { kind: 'opponentDiscardedThisTurn' }
   /** "an opponent was dealt combat damage by a legendary creature this turn" (Blitzball) */
   | { kind: 'opponentCombatDamagedByLegendaryThisTurn' }
+  /** "If a player was dealt 6 or more combat damage this turn" (Sidequest: Play Blitzball). */
+  | { kind: 'playerDealtCombatDamageThisTurn'; minDamage: number }
   /** "during extra turns" (Medomai the Ageless): the turn was given by an effect (CR 500.7). */
   | { kind: 'extraTurn' }
   /** "creatures you control have total power 10 or greater" (Mosswort Bridge). */
@@ -221,7 +223,11 @@ export type Condition =
    * "Whenever a creature you control enters, if you cast it" (The Sibsig Ceremony): the permanent
    * that entered, not this ability's source, was a spell this ability's controller cast.
    */
-  | { kind: 'triggerObjectWasCast'; /** "if you cast it from your hand" */ fromZone?: 'hand' }
+  | {
+      kind: 'triggerObjectWasCast';
+      /** "if you cast it from your hand" */ fromZone?: 'hand';
+      /** "if it was cast", whoever cast it (Mirror of Life Trapping). */ byAnyone?: true;
+    }
   /** "if there are four or more creature cards exiled with this artifact" (Negative Zone Portal). */
   | { kind: 'exiledWithSourceAtLeast'; cardType: string; n: number }
   /** "there are four or more card types among cards exiled with this creature" (Keen-Eyed Curator). */
@@ -569,6 +575,7 @@ export function isChoiceCondition(condition: Condition): boolean {
     case 'sourceYouControlledDealtDamageThisTurn':
     case 'opponentDiscardedThisTurn':
     case 'opponentCombatDamagedByLegendaryThisTurn':
+    case 'playerDealtCombatDamageThisTurn':
     case 'extraTurn':
     case 'totalCreaturePower':
     case 'isUntapped':
@@ -951,6 +958,10 @@ export function evaluateCondition(
       return opponentsOf(ctx, source.controllerId).some(
         (player) => ctx.state.turnHistory?.combatDamagedByLegendaryCreature?.[player.id] === true,
       );
+    case 'playerDealtCombatDamageThisTurn':
+      return Object.values(ctx.state.turnHistory?.combatDamageToPlayers ?? {}).some(
+        (amount) => amount >= condition.minDamage,
+      );
     case 'extraTurn':
       return ctx.state.currentExtraTurnId !== undefined;
     case 'opponentDiscardedThisTurn':
@@ -1111,7 +1122,7 @@ export function evaluateCondition(
       });
       return (
         entered?.castByPlayerId !== undefined &&
-        entered.castByPlayerId === source.controllerId &&
+        (condition.byAnyone === true || entered.castByPlayerId === source.controllerId) &&
         (condition.fromZone === undefined || entered.castFromZone === condition.fromZone)
       );
     }

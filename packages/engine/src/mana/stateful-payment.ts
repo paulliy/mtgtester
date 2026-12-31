@@ -724,11 +724,13 @@ export function searchPayment(
       : ownAbilities;
   /**
    * A rider that only puts counters nothing in this payment reads on its own source, or gives life
-   * to the opponents, whose life no payment of this player's spends or reads.
+   * to the opponents, whose life no payment of this player's spends or reads, and a trigger that
+   * waits for the next spell cast (Brass Infiniscope).
    */
   const inertRider = (effect: NonNullable<ManaSource['onActivate']>[number]): boolean =>
     premise &&
     (effect.op === 'eachOpponentGainsLife' ||
+      effect.op === 'nextCastThisTurn' ||
       (effect.op === 'putCounters' &&
         counterIsInert(effect.counter, definitionsInPlay(ctx), readersOfCounter(effect.counter))));
   // A source's own power ("add an amount of {G} equal to its power", Marwyn) is as fixed under the

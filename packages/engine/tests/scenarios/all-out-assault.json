@@ -1,0 +1,57 @@
+{
+  "schemaVersion": 1,
+  "card": "All-Out Assault",
+  "supportCards": [
+    {
+      "name": "Scenario Bear",
+      "typeLine": "Creature — Bear",
+      "manaCost": "{1}",
+      "oracleText": "",
+      "power": "2",
+      "toughness": "2"
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "all-out-assault-attacks-twice",
+      "title": "All-Out Assault: again",
+      "clauses": [1, 2],
+      "instructions": ["Cast All-Out Assault.", "Attack P2 with Scenario Bear in both combats."],
+      "expectedOutcome": "Scenario Bear hits for 3 twice, and P2 is at 34.",
+      "continue": {
+        "throughCombat": true,
+        "toPostcombatMain": true
+      },
+      "seats": {
+        "P1": {
+          "hand": ["All-Out Assault"],
+          "battlefield": ["Scenario Bear", "Mountain", "Mountain", "Mountain", "Plains", "Swamp"]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/^Cast All-Out Assault/"
+        },
+        {
+          "player": "P1",
+          "choose": "Declare attackers",
+          "targets": ["P2"]
+        },
+        {
+          "player": "P1",
+          "choose": "Declare attackers",
+          "targets": ["P2"]
+        }
+      ],
+      "expect": [
+        {
+          "life": {
+            "player": "P2",
+            "equals": 34
+          }
+        }
+      ]
+    }
+  ]
+}

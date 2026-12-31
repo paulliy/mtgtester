@@ -1,0 +1,73 @@
+{
+  "schemaVersion": 1,
+  "card": "Reap",
+  "supportCards": [
+    {
+      "name": "Scenario Bear",
+      "typeLine": "Creature — Bear",
+      "manaCost": "{1}",
+      "oracleText": "",
+      "power": "2",
+      "toughness": "2"
+    },
+    {
+      "name": "Scenario Cub",
+      "typeLine": "Creature — Bear",
+      "manaCost": "{1}",
+      "oracleText": "",
+      "power": "2",
+      "toughness": "2"
+    },
+    {
+      "name": "Scenario Night",
+      "typeLine": "Creature — Shade",
+      "manaCost": "{B}",
+      "oracleText": "",
+      "power": "1",
+      "toughness": "1"
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "reap-gathers",
+      "title": "Reap: two for two",
+      "clauses": [1],
+      "instructions": ["Cast Reap and target P2, then both creature cards in your graveyard."],
+      "expectedOutcome": "P2 controls two black permanents, so both cards return to your hand.",
+      "seats": {
+        "P1": {
+          "hand": ["Reap"],
+          "graveyard": ["Scenario Bear", "Scenario Cub"],
+          "battlefield": ["Forest", "Forest"]
+        },
+        "P2": {
+          "battlefield": ["Scenario Night", "Scenario Night"]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/^Cast Reap/",
+          "targets": ["P2"]
+        },
+        {
+          "player": "P1",
+          "choose": "/^Target Scenario Bear/"
+        },
+        {
+          "player": "P1",
+          "choose": "/^Target Scenario Cub/"
+        }
+      ],
+      "expect": [
+        {
+          "zone": {
+            "player": "P1",
+            "zone": "hand",
+            "has": ["Scenario Bear", "Scenario Cub"]
+          }
+        }
+      ]
+    }
+  ]
+}

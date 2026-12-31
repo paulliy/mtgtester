@@ -7,6 +7,10 @@ import { resolve } from 'node:path';
 import { describe, expect, it } from 'vitest';
 import { interpretCard } from '@mtg/engine';
 import {
+  CALIBRATION_PATH,
+  type CalibrationCase,
+} from '../../../../scripts/card-compiler/calibration';
+import {
   baselineCard,
   compileTarget,
   pinnedPool,
@@ -14,6 +18,7 @@ import {
   smokeTest,
   type SmokeResult,
 } from '../../../../scripts/card-compiler/lib';
+import { UNREAD_ROW } from './unread-card.fixtures';
 
 const root = resolve(import.meta.dirname, '../../../..');
 const patchOf = (slug: string, trial = '01') =>
@@ -25,6 +30,8 @@ const patchOf = (slug: string, trial = '01') =>
   ) as { def: Parameters<typeof smokeTest>[1] };
 const targetOf = (name: string) =>
   compileTarget(pinnedPool().find((row) => row.card.name === name)!)!;
+/** A card whose second ability no interpreter reads. */
+const unread = () => compileTarget(UNREAD_ROW)!;
 
 const run = (over: Partial<SmokeResult>): SmokeResult => ({
   ok: true,
@@ -59,7 +66,7 @@ describe('whether smoke exercised a patch', () => {
 
 describe('the baseline card', () => {
   it('is the card without its unparsed line, modeled by the interpreter alone', () => {
-    const target = targetOf('Trenzalore Clocktower');
+    const target = unread();
     const baseline = baselineCard(target)!;
     expect(baseline.oracleText).not.toContain('Time Lord');
     expect(baseline.oracleText).toContain('{T}: Add {U}.');
@@ -76,7 +83,7 @@ describe('the baseline card', () => {
 
 describe('smoke games for a patch', () => {
   it('pass, show the patch changed the game, and are reproducible', () => {
-    const target = targetOf('Trenzalore Clocktower');
+    const target = unread();
     const { def } = patchOf('trenzalore-clocktower', 'chunk-005');
     const runs = smokeTest(target, def);
     expect(runs.map((result) => result.scenario)).toEqual([
@@ -93,8 +100,12 @@ describe('smoke games for a patch', () => {
   }, 60_000);
 
   it('still pass for a patch that means the wrong thing: smoke is a crash net', () => {
-    // Trial 01's audit found this patch wrong (its mana may only activate abilities).
-    const runs = smokeTest(targetOf('Thran Turbine'), patchOf('thran-turbine').def);
+    // Broken on purpose for the calibration set: it leaves out one of the card's effects.
+    const { cases } = JSON.parse(readFileSync(resolve(root, CALIBRATION_PATH), 'utf8')) as {
+      cases: CalibrationCase[];
+    };
+    const broken = cases.find((item) => item.id === 'pilfer~drop-effect-n')!;
+    const runs = smokeTest(targetOf('Pilfer'), broken.def);
     expect(runs.every((result) => result.ok)).toBe(true);
   }, 60_000);
 });
@@ -203,6 +214,6 @@ describe('what the judge is shown', () => {
     });
     expect(minas).toHaveLength(1);
     expect(minas[0]).toContain('shadow');
-    expect(reminderTextFor(targetOf('Trenzalore Clocktower'))).toEqual([]);
+    expect(reminderTextFor(unread())).toEqual([]);
   });
 });

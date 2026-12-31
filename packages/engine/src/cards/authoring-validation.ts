@@ -208,7 +208,9 @@ function validateTargets(
         spec.relatedTo.slot >= slot ||
         targets[spec.relatedTo.slot] === undefined ||
         targets[spec.relatedTo.slot]!.count !== undefined ||
-        !['sameController', 'attached', 'controlledByPlayer'].includes(spec.relatedTo.how))
+        !['sameController', 'attached', 'manaValueAtMost', 'controlledByPlayer'].includes(
+          spec.relatedTo.how,
+        ))
     )
       issues.push({
         path: `${at}.relatedTo`,
@@ -429,6 +431,11 @@ function validateTargets(
         !targetDomains(spec.kind).every((domain) => domain === 'permanent'))
     )
       issues.push({ path: at, message: 'different controllers requires counted permanents' });
+    if (
+      spec.everyController !== undefined &&
+      ((spec.everyController as unknown) !== true || spec.differentControllers !== true)
+    )
+      issues.push({ path: at, message: 'every controller requires different controllers' });
     if (spec.oneFromEach !== undefined && spec.differentControllers !== true)
       issues.push({ path: at, message: 'one from each requires different controllers' });
     if (spec.graveyardOwnerSlot !== undefined) {

@@ -57,6 +57,7 @@ import {
   parseAffinity,
   parseHasAllActivatedAbilities,
 } from './grammar/ability-gifts';
+import { parseCounterThreshold, parsePaidSpellBlessing } from './grammar/final-acts';
 import { parseActivatedBlock } from './grammar/activated-blocks';
 import { parseInstantBlock } from './grammar/instant-blocks';
 import {
@@ -362,6 +363,10 @@ function substituteSelfName(text: string, name: string, legendary: boolean): str
   // Only a legendary card refers to itself by a short name (CR 201.5): "Wall of Mulch" writes
   // "Sacrifice a Wall", which is any Wall, not this one.
   if (!legendary) return out.replace(SELF_REFERENCE_RE, '~');
+  // "Sacrifice Apple of Eden" (Apple of Eden, Isu Relic): all of the name before its comma.
+  const comma = name.indexOf(',');
+  if (/ (?:of|the) /.test(name.slice(0, Math.max(0, comma))))
+    out = out.replace(wholeWord(escape(name.slice(0, comma))), '~');
   let shortAt = -1;
   for (const separator of [',', ' of ', ' the ']) {
     const at = name.indexOf(separator);
@@ -1302,6 +1307,21 @@ function parseManaProduction(effectText: string, card: OracleCard): ManaAbilityS
       return { ...base, restriction };
     }
   }
+  // "Add {U}. Put a time counter on Trenzalore Clocktower." is one mana ability (CR 605.1a).
+  {
+    const m = effectText.match(/^(add [^.]+)\. put an? ([a-z]+) counter on (?:~|this land)$/);
+    if (m !== null) {
+      const base = parseManaProduction(m[1] as string, card);
+      if (base === null) return null;
+      return {
+        ...base,
+        onActivate: [
+          ...(base.onActivate ?? []),
+          { op: 'putCounters', target: 'source', counter: m[2] as string, count: 1 },
+        ],
+      };
+    }
+  }
   // "If that mana is spent on an instant or sorcery spell, that spell can't be countered"
   // (Boseiju, Who Shelters All), "… on a creature spell, it gains haste" (Hall of the Bandit
   // Lord): the mana itself is unrestricted, and no ability triggers (CR 106.6).
@@ -1334,8 +1354,8 @@ function parseManaProduction(effectText: string, card: OracleCard): ManaAbilityS
         wantedTargets.push(filter === undefined ? { kind } : { kind, filter });
         return wantedTargets.length - 1;
       };
-      const effects: Effect[] = [];
-      for (const sentence of splitSentences(m[3] as string)) {
+      const effects: Effect[] = [...(parsePaidSpellBlessing(m[3] as string) ?? [])];
+      for (const sentence of effects.length > 0 ? [] : splitSentences(m[3] as string)) {
         const parsed = parseEffectSentence(sentence, alloc, card);
         if (parsed === null) return null;
         appendSentenceEffects(effects, sentence, parsed);
@@ -1490,6 +1510,36 @@ function parseManaProduction(effectText: string, card: OracleCard): ManaAbilityS
       return {
         ...base,
         onActivate: [{ op: 'eachOpponentGainsLife', amount: constant(Number(m[2])) }],
+      };
+  }
+  // Brass Infiniscope: the delayed trigger is set up as the mana is made, without using the stack.
+  {
+    const m = effectText.match(
+      /^(add [^.]+)\. when you next cast a spell with \{x\} in its mana cost this turn, you draw a card and gain half x life, rounded down\.?$/,
+    );
+    const base = m === null ? null : parseManaProduction(m[1] as string, card);
+    if (base !== null)
+      return {
+        ...base,
+        onActivate: [
+          {
+            op: 'nextCastThisTurn',
+            filter: { kind: 'hasXInCost' },
+            ability: {
+              kind: 'triggered',
+              optional: false,
+              targets: [],
+              effects: [
+                { op: 'draw', count: constant(1) },
+                {
+                  op: 'gainLife',
+                  amount: { kind: 'half', of: { kind: 'xValue' }, round: 'down' },
+                },
+              ],
+              description: 'You draw a card and gain half X life, rounded down.',
+            },
+          },
+        ],
       };
   }
   // The same with a life gain: still a mana ability (CR 605.1a), so the life is gained as the
@@ -2355,6 +2405,23 @@ export function parseQuotedGrant(
 ): ContinuousOp[] | null {
   const shortName = selfName.split(',')[0] as string;
   const names = (card.oracleText.match(/"[^"]*"/g) ?? []).some((text) => text.includes(shortName));
+  // "… for each Aura and Equipment attached to this creature other than Animal Friend": the one
+  // name a quoted ability may use, since the layers can say which permanent grants it.
+  if (/ attached to this creature other than ~\.?$/.test(quoted)) {
+    const ops = parseQuotedAbility(quoted.replace(/ other than ~/, ''), card);
+    return ops?.length === 1 && ops[0] !== undefined && 'addTrigger' in ops[0]
+      ? [
+          {
+            ...ops[0],
+            addTrigger: {
+              ...ops[0].addTrigger,
+              description: `${ops[0].addTrigger.description} other than ${selfName}.`,
+            },
+            exceptGranter: true,
+          },
+        ]
+      : null;
+  }
   if (names && quoted.includes('~')) return null;
   return parseQuotedAbility(quoted, card);
 }
@@ -2859,6 +2926,23 @@ function parseStaticLineShapes(lower: string, card: OracleCard): StaticEffect[] 
       ];
     }
   }
+  // "Equipped creature has menace, deathtouch, annihilator 1, and "Whenever …"" (Nazgûl
+  // Battle-Mace): each part read as if it stood alone.
+  {
+    const m = lower.match(/^equipped creature has ([a-z ,]+), annihilator (\d+), and ("[^"]+")$/);
+    const [plain, quoted] =
+      m === null
+        ? [null, null]
+        : [
+            parseStaticLine(
+              `equipped creature gets +0/+0 and has ${(m[1] as string).replace(/, /, ' and ')} and annihilator ${m[2] as string}`,
+              card,
+            ),
+            parseStaticLine(`equipped creature has ${m[3] as string}`, card),
+          ];
+    if (plain !== null && quoted !== null)
+      return [...plain.filter(({ op }) => op.layer !== 7), ...quoted];
+  }
   // "Enchanted creature gets +4/+4, has flying and first strike, and is an Angel in addition to
   // its other types" (Angelic Destiny): the creature type is a layer-4 addition (CR 205.1b), the
   // keywords layer 6 and the stats the same P/T modification sublayer as every attached buff.
@@ -3136,7 +3220,7 @@ const ENCHANTED_LAND_MANA_RIDER_RE =
  * as the land's mana ability resolves, to the player who tapped it.
  */
 const SAME_TYPE_LAND_MANA_RIDER_RE =
-  /^whenever (you tap|a player taps) a land for mana, (?:add|that player adds) one mana of any type that land produced$/;
+  /^whenever (you tap|a player taps) a land for mana, (?:add|that player adds) one mana of any type that land produced(?:, and (?:~|this enchantment) deals (\d+) damage to the player)?$/;
 /** "Whenever you tap a Swamp for mana, add an additional {B}" (Nirkana Revenant, Crypt Ghast). */
 const TAPPED_LAND_FIXED_MANA_RIDER_RE =
   /^whenever you tap an? ([a-z]+) for mana, add (?:an additional )?((?:\{[wubrgc]\})+)$/;
@@ -5437,11 +5521,27 @@ function parseRuleStaticLine(lower: string, card: OracleCard): RuleStatic[] | nu
           kind: 'manaActivationRider',
           // "a player taps a land": every land, and the mana goes to whoever tapped it.
           source: m[1] === 'you tap' ? allOf(ofType('Land'), YOURS) : ofType('Land'),
+          // Overabundance: part of the same triggered mana ability (CR 605.1b).
+          ...(m[2] === undefined ? {} : { damage: Number(m[2]) }),
           add: { kind: 'oneOfProducedTypes' },
         },
       ];
     }
   }
+  // Extraplanar Lens; `linkExileAndReturn` ties it to what its other ability exiled.
+  if (
+    /^whenever a land with the same name as the exiled card is tapped for mana, its controller adds one mana of any type that land produced$/.test(
+      lower,
+    )
+  )
+    return [
+      {
+        kind: 'manaActivationRider',
+        source: ofType('Land'),
+        namedLikeExiled: true,
+        add: { kind: 'oneOfProducedTypes' },
+      },
+    ];
   {
     const m = lower.match(ENCHANTED_LAND_COUNTED_MANA_RE);
     if (m !== null) {
@@ -6268,8 +6368,22 @@ export function interpretCardWithDiagnostics(card: OracleCard): {
   return { definition: result, failures };
 }
 
+/**
+ * "Time Lord" is one creature type (CR 205.3m), but the card importer splits subtypes on spaces.
+ * Reading it as one here is what "if you control a Time Lord" and every kindred effect look for.
+ */
+function joinTimeLord(card: OracleCard): OracleCard {
+  const at = card.subtypes.indexOf('Time');
+  if (at < 0 || card.subtypes[at + 1] !== 'Lord') return card;
+  return {
+    ...card,
+    subtypes: [...card.subtypes.slice(0, at), 'Time Lord', ...card.subtypes.slice(at + 2)],
+  };
+}
+
 /** The interpreted card with every description worded for a player (`nameSelf`). */
-function interpretNamed(card: OracleCard): CardDefinition {
+function interpretNamed(printed: OracleCard): CardDefinition {
+  const card = joinTimeLord(printed);
   return nameSelf(interpretOracleCard(card), card.name.split(' // ')[0] as string);
 }
 
@@ -6394,6 +6508,7 @@ function interpretOracleCard(card: OracleCard): CardDefinition {
   const staticEffects: StaticEffect[] = [];
   const othersEnterAs: NonNullable<CardDefinition['othersEnterAs']> = [];
   const additionalCountersOnEntry: { affects: Selector; counter: string; count: Value }[] = [];
+  const counterThresholdTriggers: NonNullable<CardDefinition['counterThresholdTriggers']> = [];
   const ruleStatics: RuleStatic[] = [];
   const entersWithCounters: Record<string, number | Value> = {};
   let entersWithCounterOfChoice: CardDefinition['entersWithCounterOfChoice'];
@@ -8302,6 +8417,13 @@ function interpretOracleCard(card: OracleCard): CardDefinition {
       }
     } // 4. A triggered ability.
     {
+      const threshold = parseCounterThreshold(line.toLowerCase());
+      if (threshold !== null) {
+        counterThresholdTriggers.push(threshold);
+        continue;
+      }
+    }
+    {
       let triggerText = line;
       let triggerEnd = lineIndex;
       const lowerLine = line.toLowerCase();
@@ -9574,7 +9696,7 @@ function interpretOracleCard(card: OracleCard): CardDefinition {
         n: stationTier,
       },
     });
-  if (!linkExileAndReturn(triggers))
+  if (!linkExileAndReturn(triggers, ruleStatics))
     reasons.push('unrecognized rules text: "return the exiled card" (no single linked exile)');
   if (
     !linkExiledAbilities(staticEffects, activatedAbilities) ||
@@ -9627,6 +9749,7 @@ function interpretOracleCard(card: OracleCard): CardDefinition {
         ...(castRestriction === undefined ? {} : { castRestriction }),
         ...(entersUnlessDiscard === undefined ? {} : { entersUnlessDiscard }),
         ...(additionalCountersOnEntry.length > 0 ? { additionalCountersOnEntry } : {}),
+        ...(counterThresholdTriggers.length > 0 ? { counterThresholdTriggers } : {}),
         ...(othersEnterAs.length > 0 ? { othersEnterAs } : {}),
         ...(pathwayLand !== null
           ? { entersChoosingOption: pathwayLand.entersChoosingOption }

@@ -17,6 +17,7 @@
  * a decision. First/double strike create the extra combat damage step when present (CR 510.5).
  */
 
+import { isHeldBack } from '../effects/relic-acts';
 import {
   isRingBearer,
   queueRingAttackTriggers,
@@ -120,6 +121,11 @@ function goaderIdsFor(ctx: GameContext, creature: EnginePermanent): Set<PlayerId
   return new Set([
     ...(creature.goadedBy ?? []).map((requirement) => requirement.goaderId),
     ...(chars.staticGoadedBy ?? []),
+    ...(creature.cantAttackPlayerWhileCounter ?? []).flatMap((entry) =>
+      entry.bound === true && counterCount(creature.counters, entry.counter) > 0
+        ? [entry.playerId]
+        : [],
+    ),
   ]);
 }
 
@@ -628,6 +634,7 @@ function attackRestrictionAllows(
     )
   )
     return false;
+  if (isHeldBack(ctx, creature)) return false;
   // "Can't attack you or planeswalkers you control" from a resolved spell (Illusionist's Gambit).
   // "Only creatures in the chosen pile can attack" (Fight or Flight) bars everything outside it.
   if (
@@ -838,6 +845,16 @@ export function canBlock(
   const keepsAbilities = (permanent: EnginePermanent): boolean =>
     computeCharacteristics(ctx, permanent).loseAbilities !== true;
   if (blocker.tapped && !tappedMayBlock(ctx, blocker)) return false;
+  if (isHeldBack(ctx, blocker)) return false;
+  if (
+    (blocker.cantAttackPlayerWhileCounter ?? []).some(
+      (entry) =>
+        entry.bound === true &&
+        entry.playerId === attacker.controllerId &&
+        counterCount(blocker.counters, entry.counter) > 0,
+    )
+  )
+    return false;
   if (blocker.cantBlock === true && keepsAbilities(blocker)) return false;
   if (computeCharacteristics(ctx, blocker).keywords.includes('decayed')) return false;
   if (attacker.cantBeBlocked === true && keepsAbilities(attacker)) return false;
@@ -2032,8 +2049,17 @@ function blockCandidatesFor(
         return requirements === 0 ? [] : [[attacker.id, requirements] as const];
       }),
     );
+    // A block that costs anything is never required (CR 509.1c).
+    if (ctx.state.turnHistory?.blockTax !== undefined)
+      return { candidates: able.map((entry) => ({ ...entry, mustBlock: false })) };
     const mustBlock = (blocker: EnginePermanent): boolean => blocker.mustBlockThisTurn === true;
-    if (lures.size === 0)
+    /** Attackers this creature must block this turn if able (Grappling Hook), one requirement each. */
+    const owed = (blocker: EnginePermanent, attackerId: ObjectId): number =>
+      (blocker.mustBlockAttackersThisTurn ?? []).filter((id) => id === attackerId).length;
+    if (
+      lures.size === 0 &&
+      !able.some(({ blocker, blockable }) => blockable.some(({ id }) => owed(blocker, id) > 0))
+    )
       return {
         candidates: able.map((entry) => ({ ...entry, mustBlock: mustBlock(entry.blocker) })),
       };
@@ -2046,7 +2072,7 @@ function blockCandidatesFor(
       weights: new Map(
         blockable.map((attacker) => [
           attacker.id,
-          (lures.get(attacker.id) ?? 0) + (mustBlock(blocker) ? 1 : 0),
+          (lures.get(attacker.id) ?? 0) + owed(blocker, attacker.id) + (mustBlock(blocker) ? 1 : 0),
         ]),
       ),
     }));
@@ -2089,6 +2115,26 @@ function blockCandidatesFor(
       requirements: { problem, most },
     };
   });
+}
+
+/** "Can't block unless their controller pays {X} for each blocking creature" (War Cadence). */
+const blockTaxFor = (ctx: GameContext, blocking: number): ParsedManaCost => ({
+  ...emptyCost(),
+  generic: blocking * (ctx.state.turnHistory?.blockTax ?? 0),
+});
+
+/** Whether the creatures' controller can pay for this many of them to block (CR 509.1d-f). */
+function canPayBlockTax(ctx: GameContext, defenderId: PlayerId, blocking: number): boolean {
+  const cost = blockTaxFor(ctx, blocking);
+  if (cost.generic === 0) return true;
+  const player = playerById(ctx, defenderId);
+  return canPay(
+    cost,
+    player.manaEntries,
+    manaSourcesFor(ctx, defenderId),
+    allowanceFor(ctx, defenderId, { kind: 'other' }),
+    player.life,
+  );
 }
 
 /** How many creatures may block an attacker, when any do. */
@@ -2246,6 +2292,14 @@ function validateBlockDeclaration(
   const blocking = candidates.filter(
     ({ blocker }) => (assignment.get(blocker.id) ?? null) !== null,
   );
+  const defenderId = blocking[0]?.blocker.controllerId;
+  if (defenderId !== undefined && !canPayBlockTax(ctx, defenderId, blocking.length))
+    for (const { blocker } of blocking)
+      violations.push({
+        subjectId: blocker.id,
+        kind: 'blockTax',
+        message: `Not enough mana to pay for every blocking creature at once`,
+      });
   const lone = blocking.length === 1 ? blocking[0]?.blocker : undefined;
   if (lone !== undefined && cantActAlone(ctx, lone, 'cantBlockAlone'))
     violations.push({
@@ -2425,6 +2479,16 @@ function applyBlockDeclaration(
     );
     queueRingBlockedTriggers(ctx, attacker, blockers);
   }
+}
+
+function* payBlockTax(
+  ctx: GameContext,
+  defenderId: PlayerId,
+  assignment: ReadonlyMap<ObjectId, ObjectId | null>,
+): GameGen<void> {
+  const blocking = [...assignment.values()].filter((attackerId) => attackerId !== null).length;
+  const cost = blockTaxFor(ctx, blocking);
+  if (cost.generic > 0) yield* payManaCost(ctx, playerById(ctx, defenderId), cost);
 }
 
 /**
@@ -2666,6 +2730,7 @@ function* declareBlockers(ctx: GameContext): GameGen<void> {
       if (violations.length === 0) {
         const extra = yield* chooseExtraBlocks(ctx, block, incoming, lastAssignment, chooser);
         applyBlockDeclaration(ctx, defenderId, candidates, lastAssignment, extra);
+        yield* payBlockTax(ctx, defenderId, lastAssignment);
         applied = true;
         break;
       }
@@ -2676,6 +2741,7 @@ function* declareBlockers(ctx: GameContext): GameGen<void> {
       const repaired = repairBlockDeclaration(ctx, block, lastAssignment);
       const extra = yield* chooseExtraBlocks(ctx, block, incoming, repaired, chooser);
       applyBlockDeclaration(ctx, defenderId, candidates, repaired, extra);
+      yield* payBlockTax(ctx, defenderId, repaired);
       emit(
         ctx,
         'blockDeclarationRepaired',
@@ -3311,7 +3377,6 @@ function* dealCombatDamage(
     queueTriggersForEvent(ctx, 'dealsDamage', dealt);
     queueTriggersForEvent(ctx, 'dealsCombatDamage', dealt);
     queueTriggersForEvent(ctx, 'dealsCombatDamageToCreature', damageToOneCreature);
-    queueTriggersForEvent(ctx, 'dealsDamageToCreature', damageToOneCreature);
     queueTriggersForEvent(ctx, 'dealtDamageBySource', damageBySources);
   });
   queueRingCombatDamageTriggers(ctx, damageToPlayers.keys());

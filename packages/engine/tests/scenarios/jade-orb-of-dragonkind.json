@@ -1,0 +1,50 @@
+{
+  "schemaVersion": 1,
+  "card": "Jade Orb of Dragonkind",
+  "supportCards": [
+    {
+      "name": "Scenario Dragon",
+      "typeLine": "Creature — Dragon",
+      "manaCost": "{G}",
+      "oracleText": "",
+      "power": "3",
+      "toughness": "3"
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "jade-orb-of-dragonkind-blesses",
+      "title": "Jade Orb of Dragonkind: a jade scale",
+      "clauses": [1],
+      "instructions": ["Cast Scenario Dragon with the mana of Jade Orb of Dragonkind."],
+      "expectedOutcome": "Scenario Dragon enters as a 4/4 with hexproof.",
+      "seats": {
+        "P1": {
+          "hand": ["Scenario Dragon"],
+          "battlefield": ["Jade Orb of Dragonkind"]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/^Cast Scenario Dragon/"
+        }
+      ],
+      "expect": [
+        {
+          "stats": {
+            "card": "Scenario Dragon",
+            "power": 4,
+            "toughness": 4
+          }
+        },
+        {
+          "keywords": {
+            "card": "Scenario Dragon",
+            "has": ["hexproof"]
+          }
+        }
+      ]
+    }
+  ]
+}

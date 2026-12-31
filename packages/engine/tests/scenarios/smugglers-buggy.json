@@ -1,0 +1,101 @@
+{
+  "schemaVersion": 1,
+  "card": "Smuggler's Buggy",
+  "supportCards": [
+    {
+      "name": "Scenario Brute",
+      "typeLine": "Creature — Ogre",
+      "manaCost": "{3}",
+      "oracleText": "",
+      "power": "4",
+      "toughness": "4"
+    },
+    {
+      "name": "Scenario Rush",
+      "typeLine": "Enchantment",
+      "manaCost": "{1}",
+      "oracleText": "Artifacts you control have haste."
+    },
+    {
+      "name": "Scenario Study Hall",
+      "typeLine": "Sorcery",
+      "manaCost": "{1}",
+      "oracleText": "You gain 3 life."
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "smugglers-buggy-delivers",
+      "title": "Smuggler’s Buggy: special delivery",
+      "clauses": [1, 2, 3],
+      "instructions": [
+        "Cast Smuggler’s Buggy and hide Scenario Study Hall.",
+        "Crew it with Scenario Brute and attack P2.",
+        "Cast the hidden card."
+      ],
+      "expectedOutcome": "You gain 3 life and are at 43. Smuggler’s Buggy is back in your hand.",
+      "continue": {
+        "throughCombat": true,
+        "toPostcombatMain": true
+      },
+      "seats": {
+        "P1": {
+          "hand": ["Smuggler's Buggy"],
+          "battlefield": [
+            "Scenario Brute",
+            "Scenario Rush",
+            "Mountain",
+            "Mountain",
+            "Mountain",
+            "Mountain"
+          ],
+          "libraryTop": ["Scenario Study Hall", "Island", "Island", "Island"]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/^Cast Smuggler's Buggy/"
+        },
+        {
+          "player": "P1",
+          "choose": "/Scenario Study Hall/"
+        },
+        {
+          "player": "P1",
+          "choose": "/Crew/"
+        },
+        {
+          "player": "P1",
+          "choose": "Declare attackers",
+          "targets": ["P2"]
+        },
+        {
+          "player": "P1",
+          "choose": "/^Play Scenario Study Hall/"
+        }
+      ],
+      "expect": [
+        {
+          "life": {
+            "player": "P1",
+            "equals": 43
+          }
+        },
+        {
+          "life": {
+            "player": "P2",
+            "equals": 35
+          }
+        },
+        {
+          "zone": {
+            "player": "P1",
+            "zone": "hand",
+            "has": ["Smuggler's Buggy"]
+          }
+        }
+      ]
+    }
+  ]
+}

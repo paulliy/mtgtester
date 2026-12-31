@@ -341,6 +341,7 @@ export function collectDamageModifiers(ctx: GameContext, event: DamageEvent): Da
   const now = damageMoment(ctx, event);
   for (const gamble of ctx.state.gambledDamage ?? []) {
     if (gamble.usedBy !== undefined && gamble.usedBy !== now) continue;
+    if (gamble.combatOnly === true && !event.combat) continue;
     if (!sourceIsObject(ctx, event.source, gamble.sourceObjectId)) continue;
     const use = (): void => {
       gamble.usedBy = now;

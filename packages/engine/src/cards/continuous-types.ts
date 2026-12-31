@@ -163,7 +163,11 @@ export type ContinuousOp =
   /** "Protection from each color that's not in your commander's color identity" (Commander's Plate). */
   | { layer: 6; addProtectionOutsideCommanderIdentity: true }
   /** Grant a triggered ability — "Equipped creature has 'Whenever …'". */
-  | { layer: 6; addTrigger: Ability }
+  /**
+   * `exceptGranter`: the ability counts what is attached "other than" the permanent granting it
+   * (Animal Friend), which the layer pass names (`bindGranter`).
+   */
+  | { layer: 6; addTrigger: Ability; exceptGranter?: true }
   /** Grant an activated ability — "Equipped creature has '{T}: Deal 1 damage...'". */
   | { layer: 6; addActivatedAbility: ActivatedAbility }
   /** Grant a mana ability — Chromatic Lantern's "Lands you control have '{T}: Add …'". */

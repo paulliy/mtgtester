@@ -1,0 +1,182 @@
+{
+  "schemaVersion": 1,
+  "card": "Sunken Palace",
+  "supportCards": [
+    {
+      "name": "Scenario Glance",
+      "typeLine": "Instant",
+      "manaCost": "{1}{U}",
+      "oracleText": "Target player gains 2 life."
+    },
+    {
+      "name": "Scenario Bear",
+      "typeLine": "Creature — Bear",
+      "manaCost": "{1}",
+      "oracleText": "",
+      "power": "2",
+      "toughness": "2"
+    },
+    {
+      "name": "Scenario Cub",
+      "typeLine": "Creature — Bear",
+      "manaCost": "{1}",
+      "oracleText": "",
+      "power": "2",
+      "toughness": "2"
+    },
+    {
+      "name": "Scenario Hero",
+      "typeLine": "Legendary Creature — Human",
+      "manaCost": "{2}",
+      "oracleText": "",
+      "power": "3",
+      "toughness": "3"
+    },
+    {
+      "name": "Scenario Night",
+      "typeLine": "Creature — Shade",
+      "manaCost": "{B}",
+      "oracleText": "",
+      "power": "1",
+      "toughness": "1"
+    },
+    {
+      "name": "Scenario Lurker",
+      "typeLine": "Creature — Beast",
+      "manaCost": "{4}",
+      "oracleText": "Morph {2}",
+      "power": "5",
+      "toughness": "5"
+    },
+    {
+      "name": "Scenario Duelist",
+      "typeLine": "Creature — Human Knight",
+      "manaCost": "{1}",
+      "oracleText": "Double strike",
+      "power": "3",
+      "toughness": "3"
+    },
+    {
+      "name": "Scenario Sword",
+      "typeLine": "Artifact — Equipment",
+      "manaCost": "{1}",
+      "oracleText": "Equipped creature gets +1/+1.\nEquip {1}"
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "sunken-palace-echoes",
+      "title": "Sunken Palace: an echo from below",
+      "clauses": [2, 3],
+      "instructions": [
+        "Tap Island and Forest for mana, then use the second ability of Sunken Palace and exile seven cards.",
+        "Cast Scenario Glance on yourself with that mana.",
+        "Choose P2 for the copy."
+      ],
+      "expectedOutcome": "You and P2 each gain 2 life.",
+      "manualMana": ["P1"],
+      "seats": {
+        "P1": {
+          "hand": ["Scenario Glance"],
+          "battlefield": ["Sunken Palace", "Island", "Forest", "Mountain"],
+          "graveyard": [
+            "Scenario Bear",
+            "Scenario Cub",
+            "Scenario Hero",
+            "Scenario Night",
+            "Scenario Lurker",
+            "Scenario Duelist",
+            "Scenario Sword"
+          ]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/^Island: add/"
+        },
+        {
+          "player": "P1",
+          "choose": "/^Forest: add/"
+        },
+        {
+          "player": "P1",
+          "choose": "/^Sunken Palace: add {U} .for/"
+        },
+        {
+          "player": "P1",
+          "choose": "/^Exile Scenario Bear$/"
+        },
+        {
+          "player": "P1",
+          "choose": "/^Exile Scenario Cub$/"
+        },
+        {
+          "player": "P1",
+          "choose": "/^Exile Scenario Hero$/"
+        },
+        {
+          "player": "P1",
+          "choose": "/^Exile Scenario Night$/"
+        },
+        {
+          "player": "P1",
+          "choose": "/^Exile Scenario Lurker$/"
+        },
+        {
+          "player": "P1",
+          "choose": "/^Exile Scenario Duelist$/"
+        },
+        {
+          "player": "P1",
+          "choose": "/^Cast Scenario Glance/",
+          "targets": ["P1"]
+        },
+        {
+          "player": "P1",
+          "choose": "/P2/"
+        }
+      ],
+      "expect": [
+        {
+          "life": {
+            "player": "P1",
+            "equals": 42
+          }
+        },
+        {
+          "life": {
+            "player": "P2",
+            "equals": 42
+          }
+        }
+      ]
+    },
+    {
+      "id": "sunken-palace-enters-tapped",
+      "title": "Sunken Palace: slow to open",
+      "clauses": [1],
+      "instructions": ["Play Sunken Palace."],
+      "expectedOutcome": "It enters tapped.",
+      "seats": {
+        "P1": {
+          "hand": ["Sunken Palace"]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/^Play Sunken Palace/"
+        }
+      ],
+      "expect": [
+        {
+          "tapped": {
+            "card": "Sunken Palace",
+            "equals": true
+          }
+        }
+      ]
+    }
+  ]
+}
