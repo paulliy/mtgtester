@@ -3393,7 +3393,70 @@
     "Zoyowa's Justice": "18aae790cfc2925fdc6e6fbd82ff965b94fcc4ca3e04e671ec664a4d41f7c972",
     "Zuko's Exile": "00beb89f7451f9831d99bcdf884761bcd86ab6b8f8ec3dba3cb68d18a239d52d",
     "Zur, Eternal Schemer": "7ed859cb961aeaf79ecefb2a8af97e5a4c2abc8aeb05ee223b030090097e2c34",
-    "Zurgo and Ojutai": "45392f93794edf49d1b74a1d73be74a4c4ce7f0815f3f49262a78b6a94618493"
+    "Zurgo and Ojutai": "45392f93794edf49d1b74a1d73be74a4c4ce7f0815f3f49262a78b6a94618493",
+    "Another Round": "6f02ee65902101ae4e5013180be118c2d1ae17ce20a3f78479d4f2e1e2ab3787",
+    "Attempted Murder": "14b2238485e5c7f0124d2590e6fdef64b28cb0b8e896757d9320fcf7a14c2700",
+    "Bring to Light": "dd109c3e3c9833c4a664b54f749afbc99c49e0823cd20e9336f916098b1f1efc",
+    "Celebrate the Harvest": "b47b61698971c219b0aea6997b855ee7450ad76469aa5ab38000c8839854b040",
+    "Choice of Damnations": "4e979b84d874fec7c00bf8d570d132a4ed27b628a1abc78c313ab99030ef2e57",
+    "Circuits Act": "1874ef54a81b48c349e09269b6248bbc8d24429794848d269daadf0937eff66f",
+    "Clowning Around": "2a65b528d9932537d6547d52e1bf5dc28cc2376b55a72e0a55bb7b610848d9a7",
+    "Cultural Exchange": "ffee1c1041768eee70548ca30d8e2cdba39dbac92fc564440e15cadd2cf03e34",
+    "Dance with Calamity": "f0363e3eae2fe9d461954f0446ae8f01e7c946728be1a10e8070080d14666ad6",
+    "Dire-Strain Rampage": "4e4e6a62dc9e0f08fb9bae29b78eea041aa491bf94237ddaf0ad9ed66adba971",
+    "Disorienting Choice": "df30680242640a33a9bcf50820a4a9a41ada1b9edf234b8a9d2d31e8fea4ec51",
+    "Ecological Appreciation": "0db0246d4291af38d6f35728c23ccd40259bcb5c6d54b3ded1cd223702331281",
+    "Emergent Ultimatum": "ba293ec82ce4aa54ade6cceea80c6a5389340b570177389a29e9776da8b0e470",
+    "Empty the Laboratory": "16a224bbe920816a50403bc41e76515b909ecb5b71ce5942966594b8ba6c2efe",
+    "Eventide's Shadow": "ff7192ca07e6a7ca1a91a942d855b0d5822dda4361462e234bc6f5c24089556e",
+    "Extract Brain": "0b464e22a15ea8467859ca1ad28f1c9a02b82055f5865c31517bf21e925f8a5e",
+    "Fiery Gambit": "0daa851f608386376870448df9868d7aba102e73f4cafec419eae8907fa71f22",
+    "From the Ashes": "9baa5db67840eace465f917be5c2e6fe076005ac118439d07946d1547ea56012",
+    "Game of Chaos": "a30d189996c04bceecc5c5c34bbb0ecaca82e9118fa2b32564af6fc9db8c3225",
+    "Green Sun's Twilight": "3b894059faf146eb3edf78ce207f7c862c86827118339eda96c3d191c5c84644",
+    "Guided Passage": "d788b6280fb728773ca1ae242ac7156560e6fee1ba2df1f2a8ec94ba061e0d99",
+    "Ignite Memories": "07aa051fd1b75143fe8c6cb2dfcd8125bc7d1e59df1fc8130c93db7a0ee162ff",
+    "Illicit Auction": "7b842700cbe724aef1053416e42bf90022c79db431f6b9b1d0bfe80d5e18fcc6",
+    "Imposing Grandeur": "7860fcf6d7a1be0691998ed1cce0d8c06ba386afec4e9ab95b8df028458f1257",
+    "Invoke Despair": "d211b0eb3f96851bce049309503705017c8be046cb0b324d62554fa219f5cf79",
+    "Khorvath's Fury": "082c90b9fe267009beb1432a0db5ff94f72abeee4363cc91c114860824341bbd",
+    "Life's Finale": "86e7ad1c075c65867c176d1d7793cc9b1484a28a9ecab1a4c1948d5cc0898ac2",
+    "Make an Example": "1d4f3f137c5e1d91a45924223b2b02caf025e2143fbe26ed89aa5d92327fba2d",
+    "Memories Returning": "4fe479e37bafa1bccf961e7a46776e51a2e6536d983e5298e694d20badaf2e07",
+    "Mob Verdict": "82884d4bd5d2a9fbaae2ae1f559a622fbe09bdf94c72d7517bf2b85c7c98b77d",
+    "Pain's Reward": "879467f3edd31d6d232d659f5a4fa51fd8a84c76bf0c93f852f584946728616b",
+    "Pir's Whim": "91140d3ca70f95f6c47265382b1bec4cd3d505e7f9af66410dc9f8b20ab5f558",
+    "Plague of Vermin": "cfba9f7f680c9ef331933330f509bf9e1d4170f5c508c5b7b172c21e9ed2fbfb",
+    "Portent of Calamity": "a2447b4fb0875df5fa3ecaf1032e348d9ea0d23f9adbab004f270a3bb431c9a9",
+    "Prisoner's Dilemma": "0cbf777b5144efacf34dae815f0f2a0e1c3ce02f00347aa4946675b1694a70c0",
+    "Profane Transfusion": "fb74a2a1b327ba44378911df8f711138325b7286c602b8739965d74a4166bcc1",
+    "Quiet Speculation": "eaa642b3dbdc847cbf1ff55c89725d139840cf1775be9fe353a3161443a107d3",
+    "Reckless Crew": "d59d5738b17ac80a90b07d0951495568230fa59fc466f68c8ab274529225e40a",
+    "Rejoin the Fight": "d797acf6f6119d041be0a5da90bddaa27a8c4f6b2588cc73dc21bbd84f1ee731",
+    "Retether": "3e08330e88e45211635a20b303a69dea17367c3537658ce644a090978394a790",
+    "Retraced Image": "3f454de833b5664209748dd6db5e150911c35215192ce0d23c711ad33aec5e11",
+    "Ringsight": "5bf471181cb608d08f3d5f7214a412dbb6aa96bf4a680b295789e1161541eb5a",
+    "Scrambleverse": "31752acd8846de5f0fad8552a760ca6735f69376024ea22b65283016ef6e209d",
+    "Seize the Spotlight": "d19b3db4d0bf4dcf2b4c3ba968b6bd5c61a93cc5f4d750228ae1e121acf0d6db",
+    "Selvala's Stampede": "a668ff5ac1d4b353af02770b4c4e1bf3519ae631dd44c64b825d72388ae34d11",
+    "Sinister Waltz": "05d65a1af7f63ed10bdfe6cffbea786bbca92b88389df2b2bfb3c7e0ddced47b",
+    "Spark of Creativity": "6e4778eda1a3055f93c3df6872add4ecf3ccdac234edf10e4d265d51b3e0b804",
+    "Squee's Revenge": "c5a7039c1abfb3c4c0e5081a430a95a081b665e0b158a351eb1a7cfe8260a0fa",
+    "Stick Together": "62dd73e98a0a61683ff51628dbb660aa842479dc1f4cddc26131a5683660ef67",
+    "Tempt with Discovery": "b4fdac6c336f04aee55e431c4923f81902b081dd64c1057c83d12bc320f019ac",
+    "Tempt with Reflections": "c9b7539acaf0a8fd14f99bde33c2e0c36748f70ecab3ec86cdee4292f9b73ef2",
+    "The Great Aurora": "2f49bf7cf3b3cb9142359a4bdc622dacece24bf621f4fec17e67f7b2c96bc687",
+    "The Nipton Lottery": "8ba61bd90c1e840751f773e43ba945321bf50a589849bde7dde0f904170db3b2",
+    "Thieves' Auction": "0ce1c64516819ddebec46c112dcb35d0ede7e7ae4a6a85edc88d3453fd626d83",
+    "Transmute Artifact": "41b80d3e61a11defa6425dcdc48b1a5d20c6f27a53457859dac5fdab898ac71d",
+    "Truth or Consequences": "a44f3e8940ba291024c0915afd5153d4dc8741322f6c4ceb93a205ceec19ae4b",
+    "Unexpected Results": "390fe46e4dc652cb2acceec79b002ac3bf0d6a5ee7b499603766d737292058a3",
+    "Virtus's Maneuver": "cd4c29a25c330998746cdb8d52b72759bf4c3da62ee776b5fdd49ae084db0f5e",
+    "Warp World": "7b0e90df048e1d0ced5e0d86f7a5d524e72f929d3c4e2ea82a938b25d4270382",
+    "Wave of Vitriol": "2a6d305d94fe994ef82c54c57f4e823612dd7c22266fdee3d14197a7afd222e3",
+    "Wheel of Misfortune": "3356e8fa40af8ae10809511eaa4da04b0073b7d15a91440ad21d78543ca83bf1",
+    "Winnowing": "65bbe7578b16b0f7a3f83b8c6df96272cb97d69061ee9cb49196f3065238cfb7",
+    "Worldsoul's Rage": "4742f0c31cd203e3b9f37f1145f486639440f17086f0cd229a7928ec0370adb3"
   },
   "cards": {
     "001a28bbd5192b79959f985b2195afbb590344de48122f54237674d1424e92cf": {
@@ -6105,6 +6168,36 @@
       "commanderLegality": "legal",
       "isBasicLand": false
     },
+    "05d65a1af7f63ed10bdfe6cffbea786bbca92b88389df2b2bfb3c7e0ddced47b": {
+      "oracleId": "36a7d1a6-4eb8-4ddc-942c-00fd2acbf2ee",
+      "scryfallId": "e44f81b2-768f-4874-99e3-2f87b73b0159",
+      "name": "Sinister Waltz",
+      "manaCost": "{3}{B}{R}",
+      "cmc": 5,
+      "colors": [
+        "B",
+        "R"
+      ],
+      "colorIdentity": [
+        "B",
+        "R"
+      ],
+      "typeLine": "Sorcery",
+      "supertypes": [],
+      "types": [
+        "Sorcery"
+      ],
+      "subtypes": [],
+      "oracleText": "Choose three target creature cards in your graveyard. Return two of them at random to the battlefield and put the other on the bottom of your library.",
+      "power": null,
+      "toughness": null,
+      "loyalty": null,
+      "defense": null,
+      "keywords": [],
+      "layout": "normal",
+      "commanderLegality": "legal",
+      "isBasicLand": false
+    },
     "05dbae0bbc42eb645fed0e2841920eea20296305f9fa4f3c26919fef3ca5545a": {
       "oracleId": "3d4b9d71-4275-4c18-a4dc-9aad234eb92c",
       "scryfallId": "54d762f6-e131-480f-b294-10f5a63d9c98",
@@ -7277,6 +7370,36 @@
       "commanderLegality": "legal",
       "isBasicLand": false
     },
+    "07aa051fd1b75143fe8c6cb2dfcd8125bc7d1e59df1fc8130c93db7a0ee162ff": {
+      "oracleId": "5f186092-0f87-4a0f-ac45-fff5359c93ae",
+      "scryfallId": "2f7b7831-27a1-4c0a-8ed1-6dddf2754d65",
+      "name": "Ignite Memories",
+      "manaCost": "{4}{R}",
+      "cmc": 5,
+      "colors": [
+        "R"
+      ],
+      "colorIdentity": [
+        "R"
+      ],
+      "typeLine": "Sorcery",
+      "supertypes": [],
+      "types": [
+        "Sorcery"
+      ],
+      "subtypes": [],
+      "oracleText": "Target player reveals a card at random from their hand. Ignite Memories deals damage to that player equal to that card's mana value.\nStorm (When you cast this spell, copy it for each spell cast before it this turn. You may choose new targets for the copies.)",
+      "power": null,
+      "toughness": null,
+      "loyalty": null,
+      "defense": null,
+      "keywords": [
+        "Storm"
+      ],
+      "layout": "normal",
+      "commanderLegality": "legal",
+      "isBasicLand": false
+    },
     "07ad8e579182678233640e9517f9bbd0ae226d5d01a722750dcf6e80aef35630": {
       "oracleId": "3fe5cfcd-b25f-49d8-9f60-8b4c388a9c68",
       "scryfallId": "d2dcb8ed-23e7-4cee-9f43-042232c6035a",
@@ -7388,6 +7511,34 @@
       "oracleText": "{2}{G}, {T}, Put a verse counter on Yisan: Search your library for a creature card with mana value equal to the number of verse counters on Yisan, put it onto the battlefield, then shuffle.",
       "power": "2",
       "toughness": "3",
+      "loyalty": null,
+      "defense": null,
+      "keywords": [],
+      "layout": "normal",
+      "commanderLegality": "legal",
+      "isBasicLand": false
+    },
+    "082c90b9fe267009beb1432a0db5ff94f72abeee4363cc91c114860824341bbd": {
+      "oracleId": "c3575cf9-847a-472c-94b3-ef70712c297d",
+      "scryfallId": "39107560-58d5-4a7d-84a0-df26f89856b4",
+      "name": "Khorvath's Fury",
+      "manaCost": "{4}{R}",
+      "cmc": 5,
+      "colors": [
+        "R"
+      ],
+      "colorIdentity": [
+        "R"
+      ],
+      "typeLine": "Sorcery",
+      "supertypes": [],
+      "types": [
+        "Sorcery"
+      ],
+      "subtypes": [],
+      "oracleText": "For each player, choose friend or foe. Each friend discards all cards from their hand, then draws that many cards plus one. Khorvath's Fury deals damage to each foe equal to the number of cards in their hand.",
+      "power": null,
+      "toughness": null,
       "loyalty": null,
       "defense": null,
       "keywords": [],
@@ -8661,6 +8812,36 @@
       "commanderLegality": "legal",
       "isBasicLand": false
     },
+    "0b464e22a15ea8467859ca1ad28f1c9a02b82055f5865c31517bf21e925f8a5e": {
+      "oracleId": "bb0eb9c2-c26d-452d-9e02-fc0bec2655c4",
+      "scryfallId": "8c3a4a44-5e75-42a4-8140-2105c2becff9",
+      "name": "Extract Brain",
+      "manaCost": "{X}{U}{B}",
+      "cmc": 2,
+      "colors": [
+        "B",
+        "U"
+      ],
+      "colorIdentity": [
+        "B",
+        "U"
+      ],
+      "typeLine": "Sorcery",
+      "supertypes": [],
+      "types": [
+        "Sorcery"
+      ],
+      "subtypes": [],
+      "oracleText": "Target opponent chooses X cards from their hand. Look at those cards. You may cast a spell from among them without paying its mana cost.",
+      "power": null,
+      "toughness": null,
+      "loyalty": null,
+      "defense": null,
+      "keywords": [],
+      "layout": "normal",
+      "commanderLegality": "legal",
+      "isBasicLand": false
+    },
     "0b6b41ebe52a4d0b25bcbd9c3d91350a3a826730915eaa82b3e4884fa6008ae9": {
       "oracleId": "2699005b-a471-429f-a9d8-fbf2077ee2fd",
       "scryfallId": "a8e9ea5a-5e10-4b77-baef-0352ff035483",
@@ -9304,6 +9485,36 @@
       "commanderLegality": "legal",
       "isBasicLand": false
     },
+    "0cbf777b5144efacf34dae815f0f2a0e1c3ce02f00347aa4946675b1694a70c0": {
+      "oracleId": "fecbbc79-2f74-46b3-a049-45736f904f58",
+      "scryfallId": "d678e736-7c29-433a-9a2a-b78749252377",
+      "name": "Prisoner's Dilemma",
+      "manaCost": "{3}{R}{R}",
+      "cmc": 5,
+      "colors": [
+        "R"
+      ],
+      "colorIdentity": [
+        "R"
+      ],
+      "typeLine": "Sorcery",
+      "supertypes": [],
+      "types": [
+        "Sorcery"
+      ],
+      "subtypes": [],
+      "oracleText": "Each opponent secretly chooses silence or snitch, then the choices are revealed. If each opponent chose silence, Prisoner's Dilemma deals 4 damage to each of them. If each opponent chose snitch, Prisoner's Dilemma deals 8 damage to each of them. Otherwise, Prisoner's Dilemma deals 12 damage to each opponent who chose silence.\nFlashback {5}{R}{R}",
+      "power": null,
+      "toughness": null,
+      "loyalty": null,
+      "defense": null,
+      "keywords": [
+        "Flashback"
+      ],
+      "layout": "normal",
+      "commanderLegality": "legal",
+      "isBasicLand": false
+    },
     "0cc76714bc2dc80205a250dfbc155df6a67bd93560370da13d31c0bc9b6d6bcc": {
       "oracleId": "142b2f24-49f6-4ef8-9731-9ae2e513f796",
       "scryfallId": "9847b22f-6660-4654-91a9-e0adb8606bab",
@@ -9332,6 +9543,34 @@
       "keywords": [
         "Flashback"
       ],
+      "layout": "normal",
+      "commanderLegality": "legal",
+      "isBasicLand": false
+    },
+    "0ce1c64516819ddebec46c112dcb35d0ede7e7ae4a6a85edc88d3453fd626d83": {
+      "oracleId": "230ee0b4-eb75-457f-b171-72d585cfb5aa",
+      "scryfallId": "c9e8ad32-a701-4b77-bb7e-0e440e4072da",
+      "name": "Thieves' Auction",
+      "manaCost": "{4}{R}{R}{R}",
+      "cmc": 7,
+      "colors": [
+        "R"
+      ],
+      "colorIdentity": [
+        "R"
+      ],
+      "typeLine": "Sorcery",
+      "supertypes": [],
+      "types": [
+        "Sorcery"
+      ],
+      "subtypes": [],
+      "oracleText": "Exile all nontoken permanents. Starting with you, each player chooses one of the exiled cards and puts it onto the battlefield tapped under their control. Repeat this process until all cards exiled this way have been chosen.",
+      "power": null,
+      "toughness": null,
+      "loyalty": null,
+      "defense": null,
+      "keywords": [],
       "layout": "normal",
       "commanderLegality": "legal",
       "isBasicLand": false
@@ -9561,6 +9800,62 @@
       ],
       "subtypes": [],
       "oracleText": "{T}: Add {C}.\n{1}, {T}: Put a storage counter on this land.\n{1}, Remove X storage counters from this land: Add X mana in any combination of {B} and/or {R}.",
+      "power": null,
+      "toughness": null,
+      "loyalty": null,
+      "defense": null,
+      "keywords": [],
+      "layout": "normal",
+      "commanderLegality": "legal",
+      "isBasicLand": false
+    },
+    "0daa851f608386376870448df9868d7aba102e73f4cafec419eae8907fa71f22": {
+      "oracleId": "78497c54-7179-41b7-9454-7b915fd96cd5",
+      "scryfallId": "a91376ed-5868-4887-8389-5ef5b9471786",
+      "name": "Fiery Gambit",
+      "manaCost": "{2}{R}",
+      "cmc": 3,
+      "colors": [
+        "R"
+      ],
+      "colorIdentity": [
+        "R"
+      ],
+      "typeLine": "Sorcery",
+      "supertypes": [],
+      "types": [
+        "Sorcery"
+      ],
+      "subtypes": [],
+      "oracleText": "Flip a coin until you lose a flip or choose to stop flipping. If you lose a flip, Fiery Gambit has no effect. If you win one or more flips, Fiery Gambit deals 3 damage to target creature. If you win two or more flips, Fiery Gambit deals 6 damage to each opponent. If you win three or more flips, draw nine cards and untap all lands you control.",
+      "power": null,
+      "toughness": null,
+      "loyalty": null,
+      "defense": null,
+      "keywords": [],
+      "layout": "normal",
+      "commanderLegality": "legal",
+      "isBasicLand": false
+    },
+    "0db0246d4291af38d6f35728c23ccd40259bcb5c6d54b3ded1cd223702331281": {
+      "oracleId": "0635ab65-fc1a-4e43-9e11-3a1ad3093830",
+      "scryfallId": "115f3d72-1aaf-4237-91b9-389256e5e5c8",
+      "name": "Ecological Appreciation",
+      "manaCost": "{X}{2}{G}",
+      "cmc": 3,
+      "colors": [
+        "G"
+      ],
+      "colorIdentity": [
+        "G"
+      ],
+      "typeLine": "Sorcery",
+      "supertypes": [],
+      "types": [
+        "Sorcery"
+      ],
+      "subtypes": [],
+      "oracleText": "Search your library and graveyard for up to four creature cards with different names that each have mana value X or less and reveal them. An opponent chooses two of those cards. Shuffle the chosen cards into your library and put the rest onto the battlefield. Exile Ecological Appreciation.",
       "power": null,
       "toughness": null,
       "loyalty": null,
@@ -12396,6 +12691,34 @@
       "commanderLegality": "legal",
       "isBasicLand": false
     },
+    "14b2238485e5c7f0124d2590e6fdef64b28cb0b8e896757d9320fcf7a14c2700": {
+      "oracleId": "89e90361-822f-42b6-9ed9-d94e6d24fb95",
+      "scryfallId": "840dd63f-55c7-4bf3-b748-b157721054ad",
+      "name": "Attempted Murder",
+      "manaCost": "{X}{B}{B}",
+      "cmc": 2,
+      "colors": [
+        "B"
+      ],
+      "colorIdentity": [
+        "B"
+      ],
+      "typeLine": "Sorcery",
+      "supertypes": [],
+      "types": [
+        "Sorcery"
+      ],
+      "subtypes": [],
+      "oracleText": "Choose target creature. Roll X six-sided dice. For each even result, put two -1/-1 counters on that creature. For each odd result, create a 1/2 blue Bird creature token with flying named Storm Crow.",
+      "power": null,
+      "toughness": null,
+      "loyalty": null,
+      "defense": null,
+      "keywords": [],
+      "layout": "normal",
+      "commanderLegality": "legal",
+      "isBasicLand": false
+    },
     "14c3720e5b473a2c4ee61d22bc60608480ddac0a8813d4514a828963e8353883": {
       "oracleId": "be5138fd-3e92-42b9-93c5-311e66bd443f",
       "scryfallId": "ffe7071e-a214-44e8-a571-129f0db44f76",
@@ -13224,6 +13547,34 @@
       "commanderLegality": "legal",
       "isBasicLand": false
     },
+    "16a224bbe920816a50403bc41e76515b909ecb5b71ce5942966594b8ba6c2efe": {
+      "oracleId": "84f3736f-5b2a-40f9-8c3b-c18f8c637c22",
+      "scryfallId": "191f6693-32d9-448d-8889-f98cf13c2277",
+      "name": "Empty the Laboratory",
+      "manaCost": "{X}{U}{U}",
+      "cmc": 2,
+      "colors": [
+        "U"
+      ],
+      "colorIdentity": [
+        "U"
+      ],
+      "typeLine": "Sorcery",
+      "supertypes": [],
+      "types": [
+        "Sorcery"
+      ],
+      "subtypes": [],
+      "oracleText": "Sacrifice X Zombies, then reveal cards from the top of your library until you reveal a number of Zombie creature cards equal to the number of Zombies sacrificed this way. Put those cards onto the battlefield and the rest on the bottom of your library in a random order.",
+      "power": null,
+      "toughness": null,
+      "loyalty": null,
+      "defense": null,
+      "keywords": [],
+      "layout": "normal",
+      "commanderLegality": "legal",
+      "isBasicLand": false
+    },
     "16bae101d2edef810a41250d670f3c5b3c2ba2e2a024becac704cfd6ee4da98a": {
       "oracleId": "3952c288-5633-4e40-abe6-18940d079644",
       "scryfallId": "17bfb8c5-9105-41e4-a58f-9c9eee32b18a",
@@ -13965,6 +14316,34 @@
       "keywords": [
         "Trample"
       ],
+      "layout": "normal",
+      "commanderLegality": "legal",
+      "isBasicLand": false
+    },
+    "1874ef54a81b48c349e09269b6248bbc8d24429794848d269daadf0937eff66f": {
+      "oracleId": "14421f6a-2cd6-4438-9ac9-dc06d2c7befb",
+      "scryfallId": "f21045d6-638e-4267-b353-c2c11db8d965",
+      "name": "Circuits Act",
+      "manaCost": "{2}{R}",
+      "cmc": 3,
+      "colors": [
+        "R"
+      ],
+      "colorIdentity": [
+        "R"
+      ],
+      "typeLine": "Sorcery",
+      "supertypes": [],
+      "types": [
+        "Sorcery"
+      ],
+      "subtypes": [],
+      "oracleText": "Roll three six-sided dice. For each different result, create a 1/1 white Clown Robot artifact creature token.",
+      "power": null,
+      "toughness": null,
+      "loyalty": null,
+      "defense": null,
+      "keywords": [],
       "layout": "normal",
       "commanderLegality": "legal",
       "isBasicLand": false
@@ -16158,6 +16537,34 @@
       "power": null,
       "toughness": null,
       "loyalty": "3",
+      "defense": null,
+      "keywords": [],
+      "layout": "normal",
+      "commanderLegality": "legal",
+      "isBasicLand": false
+    },
+    "1d4f3f137c5e1d91a45924223b2b02caf025e2143fbe26ed89aa5d92327fba2d": {
+      "oracleId": "591edddc-3736-44cf-9719-117c24ff3980",
+      "scryfallId": "b4ed0e64-c7d8-49a2-9d00-21076484da0a",
+      "name": "Make an Example",
+      "manaCost": "{3}{B}",
+      "cmc": 4,
+      "colors": [
+        "B"
+      ],
+      "colorIdentity": [
+        "B"
+      ],
+      "typeLine": "Sorcery",
+      "supertypes": [],
+      "types": [
+        "Sorcery"
+      ],
+      "subtypes": [],
+      "oracleText": "Each opponent separates the creatures they control into two piles. For each opponent, you choose one of their piles. Each opponent sacrifices the creatures in their chosen pile. (Piles can be empty.)",
+      "power": null,
+      "toughness": null,
+      "loyalty": null,
       "defense": null,
       "keywords": [],
       "layout": "normal",
@@ -21621,6 +22028,34 @@
       "commanderLegality": "legal",
       "isBasicLand": false
     },
+    "2a65b528d9932537d6547d52e1bf5dc28cc2376b55a72e0a55bb7b610848d9a7": {
+      "oracleId": "9ae778b4-f8dd-4dec-b949-5b8c29120512",
+      "scryfallId": "859428e7-0795-423b-b16f-fdb4335de2b8",
+      "name": "Clowning Around",
+      "manaCost": "{1}{W}",
+      "cmc": 2,
+      "colors": [
+        "W"
+      ],
+      "colorIdentity": [
+        "W"
+      ],
+      "typeLine": "Sorcery",
+      "supertypes": [],
+      "types": [
+        "Sorcery"
+      ],
+      "subtypes": [],
+      "oracleText": "Create two 1/1 white Clown Robot artifact creature tokens, then roll a six-sided die. If the result is equal to or less than the number of Robots you control, create a 1/1 white Clown Robot artifact creature token.",
+      "power": null,
+      "toughness": null,
+      "loyalty": null,
+      "defense": null,
+      "keywords": [],
+      "layout": "normal",
+      "commanderLegality": "legal",
+      "isBasicLand": false
+    },
     "2a69b4aaada63df83eafcabe722ccdd23347fda123f161bba850aec9c35e5615": {
       "oracleId": "a8631e87-bfc3-463b-bdd1-974ea1d79ae4",
       "scryfallId": "d8e243d6-c888-410f-8de0-51761c925a59",
@@ -21640,6 +22075,34 @@
       ],
       "subtypes": [],
       "oracleText": "Up to two target creatures you control each deal damage equal to their power to another target creature.",
+      "power": null,
+      "toughness": null,
+      "loyalty": null,
+      "defense": null,
+      "keywords": [],
+      "layout": "normal",
+      "commanderLegality": "legal",
+      "isBasicLand": false
+    },
+    "2a6d305d94fe994ef82c54c57f4e823612dd7c22266fdee3d14197a7afd222e3": {
+      "oracleId": "5b8b1f03-9e2e-40f2-97e0-c9fb8d780d56",
+      "scryfallId": "17328391-a510-42a0-8a00-4f61dd873c13",
+      "name": "Wave of Vitriol",
+      "manaCost": "{5}{G}{G}",
+      "cmc": 7,
+      "colors": [
+        "G"
+      ],
+      "colorIdentity": [
+        "G"
+      ],
+      "typeLine": "Sorcery",
+      "supertypes": [],
+      "types": [
+        "Sorcery"
+      ],
+      "subtypes": [],
+      "oracleText": "Each player sacrifices all artifacts, enchantments, and nonbasic lands they control. For each land sacrificed this way, its controller may search their library for a basic land card and put it onto the battlefield tapped. Then each player who searched their library this way shuffles.",
       "power": null,
       "toughness": null,
       "loyalty": null,
@@ -23733,6 +24196,34 @@
       "commanderLegality": "legal",
       "isBasicLand": false
     },
+    "2f49bf7cf3b3cb9142359a4bdc622dacece24bf621f4fec17e67f7b2c96bc687": {
+      "oracleId": "b9d7341e-10e7-43f9-bee2-e8053b287acd",
+      "scryfallId": "b1d0eb3b-00b9-42ca-9f7d-5543bffc3480",
+      "name": "The Great Aurora",
+      "manaCost": "{6}{G}{G}{G}",
+      "cmc": 9,
+      "colors": [
+        "G"
+      ],
+      "colorIdentity": [
+        "G"
+      ],
+      "typeLine": "Sorcery",
+      "supertypes": [],
+      "types": [
+        "Sorcery"
+      ],
+      "subtypes": [],
+      "oracleText": "Each player shuffles all cards from their hand and all permanents they own into their library, then draws that many cards. Each player may put any number of land cards from their hand onto the battlefield. Exile The Great Aurora.",
+      "power": null,
+      "toughness": null,
+      "loyalty": null,
+      "defense": null,
+      "keywords": [],
+      "layout": "normal",
+      "commanderLegality": "legal",
+      "isBasicLand": false
+    },
     "2f53c21a5c8ac5ca99a5ba14c866808b13c9bdf73c141584f0a041d5d580d0bd": {
       "oracleId": "dbf9c3e8-35dd-4b80-bd23-f43e21cfd991",
       "scryfallId": "028028d7-80ff-4d63-8b84-795f257a3456",
@@ -24552,6 +25043,34 @@
       "commanderLegality": "legal",
       "isBasicLand": false
     },
+    "31752acd8846de5f0fad8552a760ca6735f69376024ea22b65283016ef6e209d": {
+      "oracleId": "35fe3c61-8eaa-465d-ac34-63efda72fef2",
+      "scryfallId": "2b61fa9d-3f69-4632-be0e-09924ca88501",
+      "name": "Scrambleverse",
+      "manaCost": "{6}{R}{R}",
+      "cmc": 8,
+      "colors": [
+        "R"
+      ],
+      "colorIdentity": [
+        "R"
+      ],
+      "typeLine": "Sorcery",
+      "supertypes": [],
+      "types": [
+        "Sorcery"
+      ],
+      "subtypes": [],
+      "oracleText": "For each nonland permanent, choose a player at random. Then each player gains control of each permanent for which they were chosen. Untap those permanents.",
+      "power": null,
+      "toughness": null,
+      "loyalty": null,
+      "defense": null,
+      "keywords": [],
+      "layout": "normal",
+      "commanderLegality": "legal",
+      "isBasicLand": false
+    },
     "318680dd3806f930a0d4f04a8eb23833fe10e25c48070e7995dc0f22249b5196": {
       "oracleId": "da3e7d3d-2ca0-40c3-9602-fca37c92f507",
       "scryfallId": "c977d89a-bfd1-4e98-9d95-3e41c53dd188",
@@ -25148,6 +25667,34 @@
         "Surveil",
         "Menace"
       ],
+      "layout": "normal",
+      "commanderLegality": "legal",
+      "isBasicLand": false
+    },
+    "3356e8fa40af8ae10809511eaa4da04b0073b7d15a91440ad21d78543ca83bf1": {
+      "oracleId": "10aff3f6-8347-4e1b-b8e7-c204c9e46657",
+      "scryfallId": "74177b51-a300-49d9-8ea7-557b19cf80c7",
+      "name": "Wheel of Misfortune",
+      "manaCost": "{2}{R}",
+      "cmc": 3,
+      "colors": [
+        "R"
+      ],
+      "colorIdentity": [
+        "R"
+      ],
+      "typeLine": "Sorcery",
+      "supertypes": [],
+      "types": [
+        "Sorcery"
+      ],
+      "subtypes": [],
+      "oracleText": "Each player secretly chooses a number 0 or greater, then all players reveal those numbers simultaneously and determine the highest and lowest numbers revealed this way. Wheel of Misfortune deals damage equal to the highest number to each player who chose that number. Each player who didn't choose the lowest number discards their hand, then draws seven cards.",
+      "power": null,
+      "toughness": null,
+      "loyalty": null,
+      "defense": null,
+      "keywords": [],
       "layout": "normal",
       "commanderLegality": "legal",
       "isBasicLand": false
@@ -27589,6 +28136,36 @@
         "defense": null
       }
     },
+    "390fe46e4dc652cb2acceec79b002ac3bf0d6a5ee7b499603766d737292058a3": {
+      "oracleId": "048bdc4a-4d26-420c-88ed-23a073c30fff",
+      "scryfallId": "65e10a22-6070-48d7-99ab-45f770f16fd1",
+      "name": "Unexpected Results",
+      "manaCost": "{2}{G}{U}",
+      "cmc": 4,
+      "colors": [
+        "G",
+        "U"
+      ],
+      "colorIdentity": [
+        "G",
+        "U"
+      ],
+      "typeLine": "Sorcery",
+      "supertypes": [],
+      "types": [
+        "Sorcery"
+      ],
+      "subtypes": [],
+      "oracleText": "Shuffle your library, then reveal the top card. If it's a nonland card, you may cast it without paying its mana cost. If it's a land card, you may put it onto the battlefield and return Unexpected Results to its owner's hand.",
+      "power": null,
+      "toughness": null,
+      "loyalty": null,
+      "defense": null,
+      "keywords": [],
+      "layout": "normal",
+      "commanderLegality": "legal",
+      "isBasicLand": false
+    },
     "3916cb9ee5534ca09f35280bb5b79a6fa88789a9a76ee72ab51bfd6253192d90": {
       "oracleId": "5d96170f-14dd-496e-a485-bd3b9eedfe02",
       "scryfallId": "c8dd3a8d-5434-4405-8d17-e419a20f074a",
@@ -28278,6 +28855,34 @@
       "keywords": [
         "Warp"
       ],
+      "layout": "normal",
+      "commanderLegality": "legal",
+      "isBasicLand": false
+    },
+    "3b894059faf146eb3edf78ce207f7c862c86827118339eda96c3d191c5c84644": {
+      "oracleId": "0221330a-3e7a-40aa-9c78-85c88a4c1a53",
+      "scryfallId": "184c985d-cb70-41a7-9f66-3506708b7e26",
+      "name": "Green Sun's Twilight",
+      "manaCost": "{X}{G}",
+      "cmc": 1,
+      "colors": [
+        "G"
+      ],
+      "colorIdentity": [
+        "G"
+      ],
+      "typeLine": "Sorcery",
+      "supertypes": [],
+      "types": [
+        "Sorcery"
+      ],
+      "subtypes": [],
+      "oracleText": "Reveal the top X plus one cards of your library. Choose a creature card and/or a land card from among them. Put those cards into your hand and the rest on the bottom of your library in a random order. If X is 5 or more, instead put the chosen cards onto the battlefield or into your hand and the rest on the bottom of your library in a random order.",
+      "power": null,
+      "toughness": null,
+      "loyalty": null,
+      "defense": null,
+      "keywords": [],
       "layout": "normal",
       "commanderLegality": "legal",
       "isBasicLand": false
@@ -29230,6 +29835,34 @@
       "commanderLegality": "legal",
       "isBasicLand": false
     },
+    "3e08330e88e45211635a20b303a69dea17367c3537658ce644a090978394a790": {
+      "oracleId": "b693c24f-07d9-40fa-aa4a-8f7ba61f3452",
+      "scryfallId": "0faa005e-c753-4484-bf64-349350d59094",
+      "name": "Retether",
+      "manaCost": "{3}{W}",
+      "cmc": 4,
+      "colors": [
+        "W"
+      ],
+      "colorIdentity": [
+        "W"
+      ],
+      "typeLine": "Sorcery",
+      "supertypes": [],
+      "types": [
+        "Sorcery"
+      ],
+      "subtypes": [],
+      "oracleText": "Return each Aura card from your graveyard to the battlefield. Only creatures can be enchanted this way. (Aura cards that can't enchant a creature on the battlefield remain in your graveyard.)",
+      "power": null,
+      "toughness": null,
+      "loyalty": null,
+      "defense": null,
+      "keywords": [],
+      "layout": "normal",
+      "commanderLegality": "legal",
+      "isBasicLand": false
+    },
     "3e21262d1e5effde616d5ee3813377e47ad78c91a100198b32a0a542c7448f56": {
       "oracleId": "38839894-1706-4e11-8310-5ea8dd8866d9",
       "scryfallId": "c3cb0fff-da50-40b9-9839-68cdf25a0193",
@@ -29762,6 +30395,34 @@
       "oracleText": "Whenever a Sliver deals combat damage to a player, its controller may create a 1/1 colorless Sliver creature token.",
       "power": "3",
       "toughness": "3",
+      "loyalty": null,
+      "defense": null,
+      "keywords": [],
+      "layout": "normal",
+      "commanderLegality": "legal",
+      "isBasicLand": false
+    },
+    "3f454de833b5664209748dd6db5e150911c35215192ce0d23c711ad33aec5e11": {
+      "oracleId": "a97f2f2a-5a8c-4f8a-99d1-83ebc4b0bdba",
+      "scryfallId": "c62fa778-ce44-4a3e-958a-91dfe5398944",
+      "name": "Retraced Image",
+      "manaCost": "{U}",
+      "cmc": 1,
+      "colors": [
+        "U"
+      ],
+      "colorIdentity": [
+        "U"
+      ],
+      "typeLine": "Sorcery",
+      "supertypes": [],
+      "types": [
+        "Sorcery"
+      ],
+      "subtypes": [],
+      "oracleText": "Reveal a card in your hand, then put that card onto the battlefield if it has the same name as a permanent.",
+      "power": null,
+      "toughness": null,
       "loyalty": null,
       "defense": null,
       "keywords": [],
@@ -31023,6 +31684,34 @@
       ],
       "subtypes": [],
       "oracleText": "Create X tapped 2/2 black Necron Warrior artifact creature tokens, then you gain life equal to the number of artifacts you control. Exile Their Number Is Legion.\nYou may cast this card from your graveyard.",
+      "power": null,
+      "toughness": null,
+      "loyalty": null,
+      "defense": null,
+      "keywords": [],
+      "layout": "normal",
+      "commanderLegality": "legal",
+      "isBasicLand": false
+    },
+    "41b80d3e61a11defa6425dcdc48b1a5d20c6f27a53457859dac5fdab898ac71d": {
+      "oracleId": "dbe792f9-22be-4972-b418-99a6190c4421",
+      "scryfallId": "2888553d-5ed0-4e47-8cc2-1491b5557c53",
+      "name": "Transmute Artifact",
+      "manaCost": "{U}{U}",
+      "cmc": 2,
+      "colors": [
+        "U"
+      ],
+      "colorIdentity": [
+        "U"
+      ],
+      "typeLine": "Sorcery",
+      "supertypes": [],
+      "types": [
+        "Sorcery"
+      ],
+      "subtypes": [],
+      "oracleText": "Sacrifice an artifact. If you do, search your library for an artifact card. If that card's mana value is less than or equal to the sacrificed artifact's mana value, put it onto the battlefield. If it's greater, you may pay {X}, where X is the difference. If you do, put it onto the battlefield. If you don't, put it into its owner's graveyard. Then shuffle.",
       "power": null,
       "toughness": null,
       "loyalty": null,
@@ -33316,6 +34005,36 @@
       ],
       "subtypes": [],
       "oracleText": "Counter target creature spell with power or toughness 2 or less.",
+      "power": null,
+      "toughness": null,
+      "loyalty": null,
+      "defense": null,
+      "keywords": [],
+      "layout": "normal",
+      "commanderLegality": "legal",
+      "isBasicLand": false
+    },
+    "4742f0c31cd203e3b9f37f1145f486639440f17086f0cd229a7928ec0370adb3": {
+      "oracleId": "3b6ef144-bb98-4686-9718-204f1c3cf020",
+      "scryfallId": "1a54246e-1e22-4660-b2c8-fdfa2110b4fe",
+      "name": "Worldsoul's Rage",
+      "manaCost": "{X}{R}{G}",
+      "cmc": 2,
+      "colors": [
+        "G",
+        "R"
+      ],
+      "colorIdentity": [
+        "G",
+        "R"
+      ],
+      "typeLine": "Sorcery",
+      "supertypes": [],
+      "types": [
+        "Sorcery"
+      ],
+      "subtypes": [],
+      "oracleText": "Worldsoul's Rage deals X damage to any target. Put up to X land cards from your hand and/or graveyard onto the battlefield tapped.",
       "power": null,
       "toughness": null,
       "loyalty": null,
@@ -35919,6 +36638,38 @@
       "commanderLegality": "legal",
       "isBasicLand": false
     },
+    "4e4e6a62dc9e0f08fb9bae29b78eea041aa491bf94237ddaf0ad9ed66adba971": {
+      "oracleId": "55281479-9d30-4f3e-afd0-66b0df5de68c",
+      "scryfallId": "0f4a7c01-95ca-43bf-bc53-875cfb4bffa1",
+      "name": "Dire-Strain Rampage",
+      "manaCost": "{1}{R}{G}",
+      "cmc": 3,
+      "colors": [
+        "G",
+        "R"
+      ],
+      "colorIdentity": [
+        "G",
+        "R"
+      ],
+      "typeLine": "Sorcery",
+      "supertypes": [],
+      "types": [
+        "Sorcery"
+      ],
+      "subtypes": [],
+      "oracleText": "Destroy target artifact, enchantment, or land. If a land was destroyed this way, its controller may search their library for up to two basic land cards, put them onto the battlefield tapped, then shuffle. Otherwise, its controller may search their library for a basic land card, put it onto the battlefield tapped, then shuffle.\nFlashback {3}{R}{G}",
+      "power": null,
+      "toughness": null,
+      "loyalty": null,
+      "defense": null,
+      "keywords": [
+        "Flashback"
+      ],
+      "layout": "normal",
+      "commanderLegality": "legal",
+      "isBasicLand": false
+    },
     "4e63fe81fc6953ad87c5b9a63b600f8854de58debbd9701cf4e53ddc11250573": {
       "oracleId": "06f42f49-32f0-413b-8437-b8efa4d647c2",
       "scryfallId": "556dfe7a-43e8-4801-ad79-89ab2148eca6",
@@ -36119,6 +36870,36 @@
         "Flying",
         "Vigilance"
       ],
+      "layout": "normal",
+      "commanderLegality": "legal",
+      "isBasicLand": false
+    },
+    "4e979b84d874fec7c00bf8d570d132a4ed27b628a1abc78c313ab99030ef2e57": {
+      "oracleId": "506714a8-b9c2-443a-a9e8-ef9130e674ba",
+      "scryfallId": "05939f15-2d95-47df-b66f-131c3e7ea95f",
+      "name": "Choice of Damnations",
+      "manaCost": "{5}{B}",
+      "cmc": 6,
+      "colors": [
+        "B"
+      ],
+      "colorIdentity": [
+        "B"
+      ],
+      "typeLine": "Sorcery — Arcane",
+      "supertypes": [],
+      "types": [
+        "Sorcery"
+      ],
+      "subtypes": [
+        "Arcane"
+      ],
+      "oracleText": "Target opponent chooses a number. You may have that player lose that much life. If you don't, that player sacrifices all but that many permanents of their choice.",
+      "power": null,
+      "toughness": null,
+      "loyalty": null,
+      "defense": null,
+      "keywords": [],
       "layout": "normal",
       "commanderLegality": "legal",
       "isBasicLand": false
@@ -36565,6 +37346,36 @@
       "keywords": [
         "Reach",
         "Defender"
+      ],
+      "layout": "normal",
+      "commanderLegality": "legal",
+      "isBasicLand": false
+    },
+    "4fe479e37bafa1bccf961e7a46776e51a2e6536d983e5298e694d20badaf2e07": {
+      "oracleId": "6cdc6548-cb32-437f-850a-9002542ad3d5",
+      "scryfallId": "a753abfc-35d3-4faf-ab35-3b51aa778174",
+      "name": "Memories Returning",
+      "manaCost": "{2}{U}{U}",
+      "cmc": 4,
+      "colors": [
+        "U"
+      ],
+      "colorIdentity": [
+        "U"
+      ],
+      "typeLine": "Sorcery",
+      "supertypes": [],
+      "types": [
+        "Sorcery"
+      ],
+      "subtypes": [],
+      "oracleText": "Reveal the top five cards of your library. Put one of them into your hand. Then choose an opponent. They put one on the bottom of your library. Then you put one into your hand. Then they put one on the bottom of your library. Put the other into your hand.\nFlashback {7}{U}{U}",
+      "power": null,
+      "toughness": null,
+      "loyalty": null,
+      "defense": null,
+      "keywords": [
+        "Flashback"
       ],
       "layout": "normal",
       "commanderLegality": "legal",
@@ -41294,6 +42105,36 @@
       "commanderLegality": "legal",
       "isBasicLand": false
     },
+    "5bf471181cb608d08f3d5f7214a412dbb6aa96bf4a680b295789e1161541eb5a": {
+      "oracleId": "66e42be3-5125-41b4-9efe-8a6a66899bb6",
+      "scryfallId": "3700a65c-6f54-4d56-9c6f-8364c45a058c",
+      "name": "Ringsight",
+      "manaCost": "{1}{U}{B}",
+      "cmc": 3,
+      "colors": [
+        "B",
+        "U"
+      ],
+      "colorIdentity": [
+        "B",
+        "U"
+      ],
+      "typeLine": "Sorcery",
+      "supertypes": [],
+      "types": [
+        "Sorcery"
+      ],
+      "subtypes": [],
+      "oracleText": "The Ring tempts you. Search your library for a card that shares a color with a legendary creature you control, reveal it, put it into your hand, then shuffle.",
+      "power": null,
+      "toughness": null,
+      "loyalty": null,
+      "defense": null,
+      "keywords": [],
+      "layout": "normal",
+      "commanderLegality": "legal",
+      "isBasicLand": false
+    },
     "5c067367598458f5a1d6415e141acaa9627c834f0ed4c746675709b909a8b221": {
       "oracleId": "f522e161-f249-4add-8326-b6ab0de8ba57",
       "scryfallId": "9692fd8c-9eb0-459b-bd65-cd1018927d14",
@@ -44234,6 +45075,34 @@
       "commanderLegality": "legal",
       "isBasicLand": false
     },
+    "62dd73e98a0a61683ff51628dbb660aa842479dc1f4cddc26131a5683660ef67": {
+      "oracleId": "4abda0ad-0a2b-4bd9-81c7-56329e62311d",
+      "scryfallId": "8d77a57a-e30b-46d7-acb8-1d164c7dff78",
+      "name": "Stick Together",
+      "manaCost": "{3}{W}{W}",
+      "cmc": 5,
+      "colors": [
+        "W"
+      ],
+      "colorIdentity": [
+        "W"
+      ],
+      "typeLine": "Sorcery",
+      "supertypes": [],
+      "types": [
+        "Sorcery"
+      ],
+      "subtypes": [],
+      "oracleText": "Each player chooses a party from among creatures they control, then sacrifices the rest. (To choose a party, choose up to one each of Cleric, Rogue, Warrior, and Wizard.)",
+      "power": null,
+      "toughness": null,
+      "loyalty": null,
+      "defense": null,
+      "keywords": [],
+      "layout": "normal",
+      "commanderLegality": "legal",
+      "isBasicLand": false
+    },
     "62eeeb55adc168ceae6658f7fa3be28455e575ffec19af32a5365de6bca7911d": {
       "oracleId": "d85aa59b-c6aa-4b2f-885c-59d6e5e6e8b9",
       "scryfallId": "27691efa-052d-4afe-b9ef-159858ca660f",
@@ -45373,6 +46242,36 @@
       "loyalty": null,
       "defense": null,
       "keywords": [],
+      "layout": "normal",
+      "commanderLegality": "legal",
+      "isBasicLand": false
+    },
+    "65bbe7578b16b0f7a3f83b8c6df96272cb97d69061ee9cb49196f3065238cfb7": {
+      "oracleId": "8b834f83-951b-4b5c-b9f1-3d860baa3c0e",
+      "scryfallId": "f943a7d8-9550-427e-8c45-ef834329d345",
+      "name": "Winnowing",
+      "manaCost": "{4}{W}{W}",
+      "cmc": 6,
+      "colors": [
+        "W"
+      ],
+      "colorIdentity": [
+        "W"
+      ],
+      "typeLine": "Sorcery",
+      "supertypes": [],
+      "types": [
+        "Sorcery"
+      ],
+      "subtypes": [],
+      "oracleText": "Convoke (Your creatures can help cast this spell. Each creature you tap while casting this spell pays for {1} or one mana of that creature's color.)\nFor each player, you choose a creature that player controls. Then each player sacrifices all other creatures they control that don't share a creature type with the chosen creature they control.",
+      "power": null,
+      "toughness": null,
+      "loyalty": null,
+      "defense": null,
+      "keywords": [
+        "Convoke"
+      ],
       "layout": "normal",
       "commanderLegality": "legal",
       "isBasicLand": false
@@ -48612,6 +49511,34 @@
       "commanderLegality": "legal",
       "isBasicLand": false
     },
+    "6e4778eda1a3055f93c3df6872add4ecf3ccdac234edf10e4d265d51b3e0b804": {
+      "oracleId": "22504fd0-0353-4ef0-baf4-4b7be28d1a66",
+      "scryfallId": "718bf224-5e1b-439c-a998-ceec5c0a8903",
+      "name": "Spark of Creativity",
+      "manaCost": "{R}",
+      "cmc": 1,
+      "colors": [
+        "R"
+      ],
+      "colorIdentity": [
+        "R"
+      ],
+      "typeLine": "Sorcery",
+      "supertypes": [],
+      "types": [
+        "Sorcery"
+      ],
+      "subtypes": [],
+      "oracleText": "Choose target creature. Exile the top card of your library. You may have Spark of Creativity deal damage to that creature equal to the exiled card's mana value. If you don't, you may play that card until end of turn.",
+      "power": null,
+      "toughness": null,
+      "loyalty": null,
+      "defense": null,
+      "keywords": [],
+      "layout": "normal",
+      "commanderLegality": "legal",
+      "isBasicLand": false
+    },
     "6e4aa521c27b28fb2861e03abdda06a0e8b850bce340e5e4950ad313afe845f4": {
       "oracleId": "e958144e-01bc-46ff-8f56-ddf2eb098630",
       "scryfallId": "a75f6bb4-ab06-42ca-a0df-326d9a098a26",
@@ -48847,6 +49774,34 @@
       ],
       "subtypes": [],
       "oracleText": "Target player draws X cards and loses X life, where X is the number of cards in their graveyard.",
+      "power": null,
+      "toughness": null,
+      "loyalty": null,
+      "defense": null,
+      "keywords": [],
+      "layout": "normal",
+      "commanderLegality": "legal",
+      "isBasicLand": false
+    },
+    "6f02ee65902101ae4e5013180be118c2d1ae17ce20a3f78479d4f2e1e2ab3787": {
+      "oracleId": "8095ca78-db19-4724-a6ff-eacc85fa2274",
+      "scryfallId": "4f8dc511-e307-4412-bb79-375a6077312d",
+      "name": "Another Round",
+      "manaCost": "{X}{X}{2}{W}",
+      "cmc": 3,
+      "colors": [
+        "W"
+      ],
+      "colorIdentity": [
+        "W"
+      ],
+      "typeLine": "Sorcery",
+      "supertypes": [],
+      "types": [
+        "Sorcery"
+      ],
+      "subtypes": [],
+      "oracleText": "Exile any number of creatures you control, then return them to the battlefield under their owner's control. Then repeat this process X more times.",
       "power": null,
       "toughness": null,
       "loyalty": null,
@@ -52504,6 +53459,34 @@
       "commanderLegality": "legal",
       "isBasicLand": false
     },
+    "7860fcf6d7a1be0691998ed1cce0d8c06ba386afec4e9ab95b8df028458f1257": {
+      "oracleId": "c9ef02d6-717d-4f2a-aa10-0af717d6360f",
+      "scryfallId": "8d236055-d524-4312-9c6f-eddb34703e3e",
+      "name": "Imposing Grandeur",
+      "manaCost": "{4}{R}",
+      "cmc": 5,
+      "colors": [
+        "R"
+      ],
+      "colorIdentity": [
+        "R"
+      ],
+      "typeLine": "Sorcery",
+      "supertypes": [],
+      "types": [
+        "Sorcery"
+      ],
+      "subtypes": [],
+      "oracleText": "Each player may discard their hand and draw cards equal to the greatest mana value of a commander they own on the battlefield or in the command zone.",
+      "power": null,
+      "toughness": null,
+      "loyalty": null,
+      "defense": null,
+      "keywords": [],
+      "layout": "normal",
+      "commanderLegality": "legal",
+      "isBasicLand": false
+    },
     "787546cf748ab884e574351b5c12efe1ca171009f8dcce359846b3d1df378ad9": {
       "oracleId": "7b600c0e-5ad2-48a2-a147-346ca78c8629",
       "scryfallId": "e60aaa4e-267c-4909-8abe-414a04d2c127",
@@ -53614,6 +54597,34 @@
       "commanderLegality": "legal",
       "isBasicLand": false
     },
+    "7b0e90df048e1d0ced5e0d86f7a5d524e72f929d3c4e2ea82a938b25d4270382": {
+      "oracleId": "50a228a2-c8b6-4416-b0ab-417926a9b9b6",
+      "scryfallId": "aa6e1fb5-a06b-4e10-8cc7-785e0f0b298e",
+      "name": "Warp World",
+      "manaCost": "{5}{R}{R}{R}",
+      "cmc": 8,
+      "colors": [
+        "R"
+      ],
+      "colorIdentity": [
+        "R"
+      ],
+      "typeLine": "Sorcery",
+      "supertypes": [],
+      "types": [
+        "Sorcery"
+      ],
+      "subtypes": [],
+      "oracleText": "Each player shuffles all permanents they own into their library, then reveals that many cards from the top of their library. Each player puts all artifact, creature, and land cards revealed this way onto the battlefield, then does the same for enchantment cards, then puts all cards revealed this way that weren't put onto the battlefield on the bottom of their library.",
+      "power": null,
+      "toughness": null,
+      "loyalty": null,
+      "defense": null,
+      "keywords": [],
+      "layout": "normal",
+      "commanderLegality": "legal",
+      "isBasicLand": false
+    },
     "7b2aa0166b1f4c92a15576a89d678fa9ffa9a1a721812befe115d9493b9eb202": {
       "oracleId": "f2103ab8-a183-4db8-98dd-4146217b5125",
       "scryfallId": "d794e94e-5ba4-4caa-bd3d-737301056da1",
@@ -53759,6 +54770,34 @@
       "keywords": [
         "Secrets of the Soul"
       ],
+      "layout": "normal",
+      "commanderLegality": "legal",
+      "isBasicLand": false
+    },
+    "7b842700cbe724aef1053416e42bf90022c79db431f6b9b1d0bfe80d5e18fcc6": {
+      "oracleId": "dea8c725-455e-4668-877a-df388fe22255",
+      "scryfallId": "97d68c39-cfdd-4883-9058-d648d073ae36",
+      "name": "Illicit Auction",
+      "manaCost": "{3}{R}{R}",
+      "cmc": 5,
+      "colors": [
+        "R"
+      ],
+      "colorIdentity": [
+        "R"
+      ],
+      "typeLine": "Sorcery",
+      "supertypes": [],
+      "types": [
+        "Sorcery"
+      ],
+      "subtypes": [],
+      "oracleText": "Each player may bid life for control of target creature. You start the bidding with a bid of 0. In turn order, each player may top the high bid. The bidding ends if the high bid stands. The high bidder loses life equal to the high bid and gains control of the creature. (This effect lasts indefinitely.)",
+      "power": null,
+      "toughness": null,
+      "loyalty": null,
+      "defense": null,
+      "keywords": [],
       "layout": "normal",
       "commanderLegality": "legal",
       "isBasicLand": false
@@ -56948,6 +57987,36 @@
       "commanderLegality": "legal",
       "isBasicLand": false
     },
+    "82884d4bd5d2a9fbaae2ae1f559a622fbe09bdf94c72d7517bf2b85c7c98b77d": {
+      "oracleId": "cb91e09e-f7fb-44bc-b78f-de29705bd2d6",
+      "scryfallId": "e9bdc40b-ab7a-44a4-afb5-41b6fc2dffdc",
+      "name": "Mob Verdict",
+      "manaCost": "{2}{R}{R}",
+      "cmc": 4,
+      "colors": [
+        "R"
+      ],
+      "colorIdentity": [
+        "R"
+      ],
+      "typeLine": "Sorcery",
+      "supertypes": [],
+      "types": [
+        "Sorcery"
+      ],
+      "subtypes": [],
+      "oracleText": "Secret council — Each player secretly votes for another player, then those votes are revealed. For each vote an opponent received, Mob Verdict deals 2 damage to that player and each creature that player controls. For each vote you received, draw a card.",
+      "power": null,
+      "toughness": null,
+      "loyalty": null,
+      "defense": null,
+      "keywords": [
+        "Secret council"
+      ],
+      "layout": "normal",
+      "commanderLegality": "legal",
+      "isBasicLand": false
+    },
     "82969627cdaf339822e30d2030d0b69f02faf3a18b19fd398d9282b40ede6c58": {
       "oracleId": "78cb1f05-edad-4430-9095-f3eabd80bf41",
       "scryfallId": "087b6745-0b3c-428c-b5b2-7639fa30f8f5",
@@ -58783,6 +59852,34 @@
       "commanderLegality": "legal",
       "isBasicLand": false
     },
+    "86e7ad1c075c65867c176d1d7793cc9b1484a28a9ecab1a4c1948d5cc0898ac2": {
+      "oracleId": "0c1d5e6b-f6b6-4dc6-9bc1-3cc00b78da36",
+      "scryfallId": "ffd3fbd2-87c7-4f08-baaa-91d61c1114da",
+      "name": "Life's Finale",
+      "manaCost": "{4}{B}{B}",
+      "cmc": 6,
+      "colors": [
+        "B"
+      ],
+      "colorIdentity": [
+        "B"
+      ],
+      "typeLine": "Sorcery",
+      "supertypes": [],
+      "types": [
+        "Sorcery"
+      ],
+      "subtypes": [],
+      "oracleText": "Destroy all creatures, then search target opponent's library for up to three creature cards and put them into their graveyard. Then that player shuffles.",
+      "power": null,
+      "toughness": null,
+      "loyalty": null,
+      "defense": null,
+      "keywords": [],
+      "layout": "normal",
+      "commanderLegality": "legal",
+      "isBasicLand": false
+    },
     "86e9108305baaf95bbb7046d1011883356c37691fcf3a6b4d1ccec2d1d8a3ced": {
       "oracleId": "aa1a6646-c1e6-4bff-9092-43ee3e137914",
       "scryfallId": "95ff951b-a098-409c-86c8-373b6c9f8331",
@@ -59112,6 +60209,34 @@
       ],
       "subtypes": [],
       "oracleText": "Look at target player's hand.\nDraw a card.",
+      "power": null,
+      "toughness": null,
+      "loyalty": null,
+      "defense": null,
+      "keywords": [],
+      "layout": "normal",
+      "commanderLegality": "legal",
+      "isBasicLand": false
+    },
+    "879467f3edd31d6d232d659f5a4fa51fd8a84c76bf0c93f852f584946728616b": {
+      "oracleId": "4608c663-e088-40ca-a915-b6e39253eb98",
+      "scryfallId": "6d16da68-85f6-4d54-9751-9cf046f5e99a",
+      "name": "Pain's Reward",
+      "manaCost": "{2}{B}",
+      "cmc": 3,
+      "colors": [
+        "B"
+      ],
+      "colorIdentity": [
+        "B"
+      ],
+      "typeLine": "Sorcery",
+      "supertypes": [],
+      "types": [
+        "Sorcery"
+      ],
+      "subtypes": [],
+      "oracleText": "Each player may bid life. You start the bidding with a bid of any number. In turn order, each player may top the high bid. The bidding ends if the high bid stands. The high bidder loses life equal to the high bid and draws four cards.",
       "power": null,
       "toughness": null,
       "loyalty": null,
@@ -60987,6 +62112,36 @@
       "commanderLegality": "legal",
       "isBasicLand": false
     },
+    "8ba61bd90c1e840751f773e43ba945321bf50a589849bde7dde0f904170db3b2": {
+      "oracleId": "8af798a9-2198-4f39-aa6d-5420a0f1203c",
+      "scryfallId": "a0abd847-1c9d-45cd-a6d1-3a0cda3687cb",
+      "name": "The Nipton Lottery",
+      "manaCost": "{2}{B}{R}",
+      "cmc": 4,
+      "colors": [
+        "B",
+        "R"
+      ],
+      "colorIdentity": [
+        "B",
+        "R"
+      ],
+      "typeLine": "Sorcery",
+      "supertypes": [],
+      "types": [
+        "Sorcery"
+      ],
+      "subtypes": [],
+      "oracleText": "Choose a creature at random. You gain control of that creature until end of turn. Untap it. It gains haste until end of turn. Then destroy all other creatures.",
+      "power": null,
+      "toughness": null,
+      "loyalty": null,
+      "defense": null,
+      "keywords": [],
+      "layout": "normal",
+      "commanderLegality": "legal",
+      "isBasicLand": false
+    },
     "8c0501e88d90113a7aec7d7d5fa4d48c76b51bfac7c2c4e406d0b6520a991d6f": {
       "oracleId": "539d7c1a-b5e9-4204-9109-ddb2e8dec168",
       "scryfallId": "d9debe4f-c1cc-4b90-aae4-f31f737e2016",
@@ -62853,6 +64008,34 @@
       "oracleText": "You may have this creature enter as a copy of any creature card in a graveyard.",
       "power": "0",
       "toughness": "0",
+      "loyalty": null,
+      "defense": null,
+      "keywords": [],
+      "layout": "normal",
+      "commanderLegality": "legal",
+      "isBasicLand": false
+    },
+    "91140d3ca70f95f6c47265382b1bec4cd3d505e7f9af66410dc9f8b20ab5f558": {
+      "oracleId": "01c2b66a-66d1-4282-a078-b1fa737c57f4",
+      "scryfallId": "b816ce6e-d876-4c6d-83ed-e3887dcfa5d5",
+      "name": "Pir's Whim",
+      "manaCost": "{3}{G}",
+      "cmc": 4,
+      "colors": [
+        "G"
+      ],
+      "colorIdentity": [
+        "G"
+      ],
+      "typeLine": "Sorcery",
+      "supertypes": [],
+      "types": [
+        "Sorcery"
+      ],
+      "subtypes": [],
+      "oracleText": "For each player, choose friend or foe. Each friend searches their library for a land card, puts it onto the battlefield tapped, then shuffles. Each foe sacrifices an artifact or enchantment of their choice.",
+      "power": null,
+      "toughness": null,
       "loyalty": null,
       "defense": null,
       "keywords": [],
@@ -67458,6 +68641,34 @@
       "commanderLegality": "legal",
       "isBasicLand": false
     },
+    "9baa5db67840eace465f917be5c2e6fe076005ac118439d07946d1547ea56012": {
+      "oracleId": "3e229329-65e4-4240-959a-b97b26908c0e",
+      "scryfallId": "4529a3d2-e4e6-4cca-bcea-16b51f69bbec",
+      "name": "From the Ashes",
+      "manaCost": "{3}{R}",
+      "cmc": 4,
+      "colors": [
+        "R"
+      ],
+      "colorIdentity": [
+        "R"
+      ],
+      "typeLine": "Sorcery",
+      "supertypes": [],
+      "types": [
+        "Sorcery"
+      ],
+      "subtypes": [],
+      "oracleText": "Destroy all nonbasic lands. For each land destroyed this way, its controller may search their library for a basic land card and put it onto the battlefield. Then each player who searched their library this way shuffles.",
+      "power": null,
+      "toughness": null,
+      "loyalty": null,
+      "defense": null,
+      "keywords": [],
+      "layout": "normal",
+      "commanderLegality": "legal",
+      "isBasicLand": false
+    },
     "9bb13d41853e16160f5e38c4c1470a7b91403284e0e1306f001227d86a7435d5": {
       "oracleId": "bd002797-a545-4bee-88bf-b878436e7cca",
       "scryfallId": "989b299b-daa9-4bda-94e2-9a2f0e8f2bce",
@@ -69618,6 +70829,34 @@
       "commanderLegality": "legal",
       "isBasicLand": false
     },
+    "a2447b4fb0875df5fa3ecaf1032e348d9ea0d23f9adbab004f270a3bb431c9a9": {
+      "oracleId": "0d49187a-1c37-4c3a-afc2-fac2bbc6b29a",
+      "scryfallId": "8599e2dd-9164-4da3-814f-adccef3b9497",
+      "name": "Portent of Calamity",
+      "manaCost": "{X}{U}",
+      "cmc": 1,
+      "colors": [
+        "U"
+      ],
+      "colorIdentity": [
+        "U"
+      ],
+      "typeLine": "Sorcery",
+      "supertypes": [],
+      "types": [
+        "Sorcery"
+      ],
+      "subtypes": [],
+      "oracleText": "Reveal the top X cards of your library. For each card type, you may exile a card of that type from among them. Put the rest into your graveyard. You may cast a spell from among the exiled cards without paying its mana cost if you exiled four or more cards this way. Then put the rest of the exiled cards into your hand.",
+      "power": null,
+      "toughness": null,
+      "loyalty": null,
+      "defense": null,
+      "keywords": [],
+      "layout": "normal",
+      "commanderLegality": "legal",
+      "isBasicLand": false
+    },
     "a245970d50597f05578458f2052bdeb9c281e5a39b84ab628f04319fb23564c0": {
       "oracleId": "a8c047fc-20a9-4c62-b8a6-9ead56d60ad0",
       "scryfallId": "65005522-555e-4479-939c-be16e0262f6f",
@@ -69971,6 +71210,36 @@
       "loyalty": null,
       "defense": null,
       "keywords": [],
+      "layout": "normal",
+      "commanderLegality": "legal",
+      "isBasicLand": false
+    },
+    "a30d189996c04bceecc5c5c34bbb0ecaca82e9118fa2b32564af6fc9db8c3225": {
+      "oracleId": "b6756608-a618-4e26-a090-ea8fc992def1",
+      "scryfallId": "95b44933-6b0b-426a-97d4-7a7cf6ad1d65",
+      "name": "Game of Chaos",
+      "manaCost": "{R}{R}{R}",
+      "cmc": 3,
+      "colors": [
+        "R"
+      ],
+      "colorIdentity": [
+        "R"
+      ],
+      "typeLine": "Sorcery",
+      "supertypes": [],
+      "types": [
+        "Sorcery"
+      ],
+      "subtypes": [],
+      "oracleText": "Flip a coin. If you win the flip, you gain 1 life and target opponent loses 1 life, and you decide whether to flip again. If you lose the flip, you lose 1 life and that opponent gains 1 life, and that player decides whether to flip again. Double the life stakes with each flip.",
+      "power": null,
+      "toughness": null,
+      "loyalty": null,
+      "defense": null,
+      "keywords": [
+        "Double"
+      ],
       "layout": "normal",
       "commanderLegality": "legal",
       "isBasicLand": false
@@ -70394,6 +71663,38 @@
       "loyalty": null,
       "defense": null,
       "keywords": [],
+      "layout": "normal",
+      "commanderLegality": "legal",
+      "isBasicLand": false
+    },
+    "a44f3e8940ba291024c0915afd5153d4dc8741322f6c4ceb93a205ceec19ae4b": {
+      "oracleId": "58d944fb-d1ba-4141-baaf-37dd10978656",
+      "scryfallId": "ce8771cc-1042-47b1-b4fa-459c3eeece04",
+      "name": "Truth or Consequences",
+      "manaCost": "{2}{U}{R}",
+      "cmc": 4,
+      "colors": [
+        "R",
+        "U"
+      ],
+      "colorIdentity": [
+        "R",
+        "U"
+      ],
+      "typeLine": "Sorcery",
+      "supertypes": [],
+      "types": [
+        "Sorcery"
+      ],
+      "subtypes": [],
+      "oracleText": "Secret council — Each player secretly votes for truth or consequences, then those votes are revealed. You draw cards equal to the number of truth votes. Then choose an opponent at random. Truth or Consequences deals 3 damage to that player for each consequences vote.",
+      "power": null,
+      "toughness": null,
+      "loyalty": null,
+      "defense": null,
+      "keywords": [
+        "Secret council"
+      ],
       "layout": "normal",
       "commanderLegality": "legal",
       "isBasicLand": false
@@ -71600,6 +72901,36 @@
       "loyalty": null,
       "defense": null,
       "keywords": [],
+      "layout": "normal",
+      "commanderLegality": "legal",
+      "isBasicLand": false
+    },
+    "a668ff5ac1d4b353af02770b4c4e1bf3519ae631dd44c64b825d72388ae34d11": {
+      "oracleId": "9d2aea05-f55c-4355-950f-bfdc4e985e80",
+      "scryfallId": "b84e46c2-f3ea-49ff-8f8b-58aa6a1175a4",
+      "name": "Selvala's Stampede",
+      "manaCost": "{4}{G}{G}",
+      "cmc": 6,
+      "colors": [
+        "G"
+      ],
+      "colorIdentity": [
+        "G"
+      ],
+      "typeLine": "Sorcery",
+      "supertypes": [],
+      "types": [
+        "Sorcery"
+      ],
+      "subtypes": [],
+      "oracleText": "Council's dilemma — Starting with you, each player votes for wild or free. Reveal cards from the top of your library until you reveal a creature card for each wild vote. Put those creature cards onto the battlefield, then shuffle the rest into your library. You may put a permanent card from your hand onto the battlefield for each free vote.",
+      "power": null,
+      "toughness": null,
+      "loyalty": null,
+      "defense": null,
+      "keywords": [
+        "Council's dilemma"
+      ],
       "layout": "normal",
       "commanderLegality": "legal",
       "isBasicLand": false
@@ -77585,6 +78916,34 @@
       "commanderLegality": "legal",
       "isBasicLand": false
     },
+    "b47b61698971c219b0aea6997b855ee7450ad76469aa5ab38000c8839854b040": {
+      "oracleId": "de3764b9-9572-4f5c-8c90-82dedec47557",
+      "scryfallId": "70432583-33c1-4d1a-bb94-765f6d71fed3",
+      "name": "Celebrate the Harvest",
+      "manaCost": "{3}{G}",
+      "cmc": 4,
+      "colors": [
+        "G"
+      ],
+      "colorIdentity": [
+        "G"
+      ],
+      "typeLine": "Sorcery",
+      "supertypes": [],
+      "types": [
+        "Sorcery"
+      ],
+      "subtypes": [],
+      "oracleText": "Search your library for up to X basic land cards, where X is the number of different powers among creatures you control. Put those cards onto the battlefield tapped, then shuffle.",
+      "power": null,
+      "toughness": null,
+      "loyalty": null,
+      "defense": null,
+      "keywords": [],
+      "layout": "normal",
+      "commanderLegality": "legal",
+      "isBasicLand": false
+    },
     "b485a0266f0083cd46b6c86c79ac47a3935935a867e91ed63e37303211675681": {
       "oracleId": "12a165c4-229b-458b-8fc7-c1b7cba35a8e",
       "scryfallId": "6b2f6dc5-9fe8-49c1-b24c-1d99ce1da619",
@@ -77888,6 +79247,36 @@
       "defense": null,
       "keywords": [
         "Overload"
+      ],
+      "layout": "normal",
+      "commanderLegality": "legal",
+      "isBasicLand": false
+    },
+    "b4fdac6c336f04aee55e431c4923f81902b081dd64c1057c83d12bc320f019ac": {
+      "oracleId": "4baa6145-216e-476b-b178-aaaa1e633701",
+      "scryfallId": "79248b68-4fab-46da-ab15-5c71c1f68d4b",
+      "name": "Tempt with Discovery",
+      "manaCost": "{3}{G}",
+      "cmc": 4,
+      "colors": [
+        "G"
+      ],
+      "colorIdentity": [
+        "G"
+      ],
+      "typeLine": "Sorcery",
+      "supertypes": [],
+      "types": [
+        "Sorcery"
+      ],
+      "subtypes": [],
+      "oracleText": "Tempting offer — Search your library for a land card and put it onto the battlefield. Each opponent may search their library for a land card and put it onto the battlefield. For each opponent who searches a library this way, search your library for a land card and put it onto the battlefield. Then each player who searched a library this way shuffles.",
+      "power": null,
+      "toughness": null,
+      "loyalty": null,
+      "defense": null,
+      "keywords": [
+        "Tempting offer"
       ],
       "layout": "normal",
       "commanderLegality": "legal",
@@ -79869,6 +81258,38 @@
         "Plains"
       ],
       "oracleText": "({T}: Add {W}.)\nThis land enters tapped.\n{W}, {T}: Put target card from your graveyard on the bottom of your library. Activate only if you control two or more white permanents.",
+      "power": null,
+      "toughness": null,
+      "loyalty": null,
+      "defense": null,
+      "keywords": [],
+      "layout": "normal",
+      "commanderLegality": "legal",
+      "isBasicLand": false
+    },
+    "ba293ec82ce4aa54ade6cceea80c6a5389340b570177389a29e9776da8b0e470": {
+      "oracleId": "0eecdfb3-3b05-4051-a660-060ff6df80ef",
+      "scryfallId": "3a6a52ab-6d38-4429-9969-90064e615152",
+      "name": "Emergent Ultimatum",
+      "manaCost": "{B}{B}{G}{G}{G}{U}{U}",
+      "cmc": 7,
+      "colors": [
+        "B",
+        "G",
+        "U"
+      ],
+      "colorIdentity": [
+        "B",
+        "G",
+        "U"
+      ],
+      "typeLine": "Sorcery",
+      "supertypes": [],
+      "types": [
+        "Sorcery"
+      ],
+      "subtypes": [],
+      "oracleText": "Search your library for up to three monocolored cards with different names and exile them. An opponent chooses one of those cards. Shuffle that card into your library. You may cast the other cards without paying their mana costs. Exile Emergent Ultimatum.",
       "power": null,
       "toughness": null,
       "loyalty": null,
@@ -84389,6 +85810,36 @@
       "commanderLegality": "legal",
       "isBasicLand": false
     },
+    "c5a7039c1abfb3c4c0e5081a430a95a081b665e0b158a351eb1a7cfe8260a0fa": {
+      "oracleId": "3c9f3f26-339e-459e-9847-4e33aafb6f9b",
+      "scryfallId": "2b391ee3-c1cd-47bc-9540-977cbc32913e",
+      "name": "Squee's Revenge",
+      "manaCost": "{1}{U}{R}",
+      "cmc": 3,
+      "colors": [
+        "R",
+        "U"
+      ],
+      "colorIdentity": [
+        "R",
+        "U"
+      ],
+      "typeLine": "Sorcery",
+      "supertypes": [],
+      "types": [
+        "Sorcery"
+      ],
+      "subtypes": [],
+      "oracleText": "Choose a number. Flip a coin that many times or until you lose a flip, whichever comes first. If you win all the flips, draw two cards for each flip.",
+      "power": null,
+      "toughness": null,
+      "loyalty": null,
+      "defense": null,
+      "keywords": [],
+      "layout": "normal",
+      "commanderLegality": "legal",
+      "isBasicLand": false
+    },
     "c5bf8462092ae76c4e72dd9d8ff12e34fc1b3aaafc3a4afcd8e74da408d17fee": {
       "oracleId": "27177cb0-1670-488e-82be-4610da5a7de3",
       "scryfallId": "6c041d8a-0bce-4f5b-904e-ba98bfe7c50a",
@@ -86488,6 +87939,36 @@
       "commanderLegality": "legal",
       "isBasicLand": false
     },
+    "c9b7539acaf0a8fd14f99bde33c2e0c36748f70ecab3ec86cdee4292f9b73ef2": {
+      "oracleId": "76c142ef-0f07-4215-8d11-d25f7114c70d",
+      "scryfallId": "ebb0070f-8686-4127-91c3-4f1488e2d995",
+      "name": "Tempt with Reflections",
+      "manaCost": "{3}{U}",
+      "cmc": 4,
+      "colors": [
+        "U"
+      ],
+      "colorIdentity": [
+        "U"
+      ],
+      "typeLine": "Sorcery",
+      "supertypes": [],
+      "types": [
+        "Sorcery"
+      ],
+      "subtypes": [],
+      "oracleText": "Tempting offer — Choose target creature you control. Create a token that's a copy of that creature. Each opponent may create a token that's a copy of that creature. For each opponent who does, create a token that's a copy of that creature.",
+      "power": null,
+      "toughness": null,
+      "loyalty": null,
+      "defense": null,
+      "keywords": [
+        "Tempting offer"
+      ],
+      "layout": "normal",
+      "commanderLegality": "legal",
+      "isBasicLand": false
+    },
     "c9b945493d9da00b87d8ca57ebaa089a41fe662a6ed471b1a3b022b7a65a4238": {
       "oracleId": "d71bda4c-3dee-4398-8fd0-f77d8743b887",
       "scryfallId": "83f510b7-4cbd-4883-9c26-c8824bc668ac",
@@ -87832,6 +89313,34 @@
         "defense": null
       }
     },
+    "cd4c29a25c330998746cdb8d52b72759bf4c3da62ee776b5fdd49ae084db0f5e": {
+      "oracleId": "1c2d6b55-653a-41fd-8a5e-6463a992640b",
+      "scryfallId": "73f2e058-c1a8-4a66-b1da-1b3885c6736f",
+      "name": "Virtus's Maneuver",
+      "manaCost": "{2}{B}",
+      "cmc": 3,
+      "colors": [
+        "B"
+      ],
+      "colorIdentity": [
+        "B"
+      ],
+      "typeLine": "Sorcery",
+      "supertypes": [],
+      "types": [
+        "Sorcery"
+      ],
+      "subtypes": [],
+      "oracleText": "For each player, choose friend or foe. Each friend returns a creature card from their graveyard to their hand. Each foe sacrifices a creature of their choice.",
+      "power": null,
+      "toughness": null,
+      "loyalty": null,
+      "defense": null,
+      "keywords": [],
+      "layout": "normal",
+      "commanderLegality": "legal",
+      "isBasicLand": false
+    },
     "cd4deadd3315a0dc7a4fb3c9bfc11ebd861c095e0b7d5e56383c8e9ba6437678": {
       "oracleId": "92eed395-62ca-4293-882b-8565c40daab5",
       "scryfallId": "6ada256f-2e55-4c1f-b4d3-d7b10b498956",
@@ -88546,6 +90055,34 @@
       ],
       "subtypes": [],
       "oracleText": "{T}: Add one mana of any color.\n{1}, {T}: Put a bounty counter on target creature. Activate only as a sorcery.\nWhenever a creature with a bounty counter on it dies, each of its controller's opponents draws a card and gains 2 life.",
+      "power": null,
+      "toughness": null,
+      "loyalty": null,
+      "defense": null,
+      "keywords": [],
+      "layout": "normal",
+      "commanderLegality": "legal",
+      "isBasicLand": false
+    },
+    "cfba9f7f680c9ef331933330f509bf9e1d4170f5c508c5b7b172c21e9ed2fbfb": {
+      "oracleId": "efc12acf-ffef-40a6-b2ce-fe93e89ad840",
+      "scryfallId": "231613d6-d3b8-4b41-bc93-4d5da3fec5d0",
+      "name": "Plague of Vermin",
+      "manaCost": "{6}{B}",
+      "cmc": 7,
+      "colors": [
+        "B"
+      ],
+      "colorIdentity": [
+        "B"
+      ],
+      "typeLine": "Sorcery",
+      "supertypes": [],
+      "types": [
+        "Sorcery"
+      ],
+      "subtypes": [],
+      "oracleText": "Starting with you, each player may pay any amount of life. Repeat this process until no one pays life. Each player creates a 1/1 black Rat creature token for each 1 life they paid this way.",
       "power": null,
       "toughness": null,
       "loyalty": null,
@@ -89514,6 +91051,36 @@
       "commanderLegality": "legal",
       "isBasicLand": false
     },
+    "d19b3db4d0bf4dcf2b4c3ba968b6bd5c61a93cc5f4d750228ae1e121acf0d6db": {
+      "oracleId": "3d1b09a3-f151-4218-974b-02bb6159247a",
+      "scryfallId": "01fe0af9-55b4-4390-8de4-2cd58aa7efde",
+      "name": "Seize the Spotlight",
+      "manaCost": "{2}{R}",
+      "cmc": 3,
+      "colors": [
+        "R"
+      ],
+      "colorIdentity": [
+        "R"
+      ],
+      "typeLine": "Sorcery",
+      "supertypes": [],
+      "types": [
+        "Sorcery"
+      ],
+      "subtypes": [],
+      "oracleText": "Each opponent chooses fame or fortune. For each player who chose fame, gain control of a creature that player controls until end of turn. Untap those creatures and they gain haste until end of turn. For each player who chose fortune, you draw a card and create a Treasure token.",
+      "power": null,
+      "toughness": null,
+      "loyalty": null,
+      "defense": null,
+      "keywords": [
+        "Treasure"
+      ],
+      "layout": "normal",
+      "commanderLegality": "legal",
+      "isBasicLand": false
+    },
     "d1bbff061cf9949664fef0a0f27c26aae1413e512e17fc6b85db90ca429500e8": {
       "oracleId": "4b8736e2-fc41-4a25-bb6c-7351afc40981",
       "scryfallId": "66d47940-84f9-4479-8562-45e5148435d4",
@@ -89600,6 +91167,34 @@
       "oracleText": "Whenever this creature enters or attacks, you may attach any number of target Equipment to it. (Control of the Equipment doesn't change.)",
       "power": "2",
       "toughness": "2",
+      "loyalty": null,
+      "defense": null,
+      "keywords": [],
+      "layout": "normal",
+      "commanderLegality": "legal",
+      "isBasicLand": false
+    },
+    "d211b0eb3f96851bce049309503705017c8be046cb0b324d62554fa219f5cf79": {
+      "oracleId": "f9ee4c80-20fb-4322-be02-1c78d37d7a99",
+      "scryfallId": "35af9d5c-4449-4549-b549-c3ba4a67dee0",
+      "name": "Invoke Despair",
+      "manaCost": "{1}{B}{B}{B}{B}",
+      "cmc": 5,
+      "colors": [
+        "B"
+      ],
+      "colorIdentity": [
+        "B"
+      ],
+      "typeLine": "Sorcery",
+      "supertypes": [],
+      "types": [
+        "Sorcery"
+      ],
+      "subtypes": [],
+      "oracleText": "Target opponent sacrifices a creature of their choice. If they can't, they lose 2 life and you draw a card. Then repeat this process for an enchantment and a planeswalker.",
+      "power": null,
+      "toughness": null,
       "loyalty": null,
       "defense": null,
       "keywords": [],
@@ -91151,6 +92746,34 @@
       "commanderLegality": "legal",
       "isBasicLand": false
     },
+    "d59d5738b17ac80a90b07d0951495568230fa59fc466f68c8ab274529225e40a": {
+      "oracleId": "ced584a8-7548-4b4e-8ccf-04b66d255539",
+      "scryfallId": "bdd68d9d-b0b9-4915-8a12-658eb0e3dd4a",
+      "name": "Reckless Crew",
+      "manaCost": "{3}{R}",
+      "cmc": 4,
+      "colors": [
+        "R"
+      ],
+      "colorIdentity": [
+        "R"
+      ],
+      "typeLine": "Sorcery",
+      "supertypes": [],
+      "types": [
+        "Sorcery"
+      ],
+      "subtypes": [],
+      "oracleText": "Create X 2/1 red Dwarf Berserker creature tokens, where X is the number of Vehicles you control plus the number of Equipment you control. For each of those tokens, you may attach an Equipment you control to it.",
+      "power": null,
+      "toughness": null,
+      "loyalty": null,
+      "defense": null,
+      "keywords": [],
+      "layout": "normal",
+      "commanderLegality": "legal",
+      "isBasicLand": false
+    },
     "d5b18ba7956be7118501bc486db3177a7bc8ebca881b24c031834ada00e7a19c": {
       "oracleId": "3ceca713-38de-4428-a4f1-2146f6e98393",
       "scryfallId": "a7782044-616e-4d4f-b38f-93320ba19797",
@@ -92023,6 +93646,68 @@
       "loyalty": null,
       "defense": null,
       "keywords": [],
+      "layout": "normal",
+      "commanderLegality": "legal",
+      "isBasicLand": false
+    },
+    "d788b6280fb728773ca1ae242ac7156560e6fee1ba2df1f2a8ec94ba061e0d99": {
+      "oracleId": "f4b30f6c-09ac-407e-9c72-da64d212ce93",
+      "scryfallId": "b66c8ada-82a6-46d9-acd0-b4ff9e1e12bd",
+      "name": "Guided Passage",
+      "manaCost": "{G}{U}{R}",
+      "cmc": 3,
+      "colors": [
+        "G",
+        "R",
+        "U"
+      ],
+      "colorIdentity": [
+        "G",
+        "R",
+        "U"
+      ],
+      "typeLine": "Sorcery",
+      "supertypes": [],
+      "types": [
+        "Sorcery"
+      ],
+      "subtypes": [],
+      "oracleText": "Reveal the cards in your library. An opponent chooses from among them a creature card, a land card, and a noncreature, nonland card. You put the chosen cards into your hand. Then shuffle.",
+      "power": null,
+      "toughness": null,
+      "loyalty": null,
+      "defense": null,
+      "keywords": [],
+      "layout": "normal",
+      "commanderLegality": "legal",
+      "isBasicLand": false
+    },
+    "d797acf6f6119d041be0a5da90bddaa27a8c4f6b2588cc73dc21bbd84f1ee731": {
+      "oracleId": "d22ea32b-2128-4dcc-8b1c-c4c52f0b2f45",
+      "scryfallId": "f3140950-1ce2-41b8-91f9-da53bfbee963",
+      "name": "Rejoin the Fight",
+      "manaCost": "{5}{B}",
+      "cmc": 6,
+      "colors": [
+        "B"
+      ],
+      "colorIdentity": [
+        "B"
+      ],
+      "typeLine": "Sorcery",
+      "supertypes": [],
+      "types": [
+        "Sorcery"
+      ],
+      "subtypes": [],
+      "oracleText": "Mill three cards. Then starting with the next opponent in turn order, each opponent chooses a creature card in your graveyard that hasn't been chosen. Return each card chosen this way to the battlefield under your control.",
+      "power": null,
+      "toughness": null,
+      "loyalty": null,
+      "defense": null,
+      "keywords": [
+        "Mill"
+      ],
       "layout": "normal",
       "commanderLegality": "legal",
       "isBasicLand": false
@@ -94435,6 +96120,38 @@
       "commanderLegality": "legal",
       "isBasicLand": false
     },
+    "dd109c3e3c9833c4a664b54f749afbc99c49e0823cd20e9336f916098b1f1efc": {
+      "oracleId": "67183256-23cc-4af5-991e-d7148e942c63",
+      "scryfallId": "e3399260-a81a-475c-9b87-1efb1a13f8d6",
+      "name": "Bring to Light",
+      "manaCost": "{3}{G}{U}",
+      "cmc": 5,
+      "colors": [
+        "G",
+        "U"
+      ],
+      "colorIdentity": [
+        "G",
+        "U"
+      ],
+      "typeLine": "Sorcery",
+      "supertypes": [],
+      "types": [
+        "Sorcery"
+      ],
+      "subtypes": [],
+      "oracleText": "Converge — Search your library for a creature, instant, or sorcery card with mana value less than or equal to the number of colors of mana spent to cast this spell, exile that card, then shuffle. You may cast that card without paying its mana cost.",
+      "power": null,
+      "toughness": null,
+      "loyalty": null,
+      "defense": null,
+      "keywords": [
+        "Converge"
+      ],
+      "layout": "normal",
+      "commanderLegality": "legal",
+      "isBasicLand": false
+    },
     "dd1103eff5ecbf92809aa5e26608cd346bdb97c2e89103a538717fe66668ff4e": {
       "oracleId": "aa854d50-444c-49d9-bfb1-5476b33c1c0b",
       "scryfallId": "ea630ba1-22f9-4a10-bdc6-0d03128214f4",
@@ -94948,6 +96665,34 @@
       ],
       "subtypes": [],
       "oracleText": "Add {R} for each tapped land your opponents control.",
+      "power": null,
+      "toughness": null,
+      "loyalty": null,
+      "defense": null,
+      "keywords": [],
+      "layout": "normal",
+      "commanderLegality": "legal",
+      "isBasicLand": false
+    },
+    "df30680242640a33a9bcf50820a4a9a41ada1b9edf234b8a9d2d31e8fea4ec51": {
+      "oracleId": "7aa34ef4-5e11-491b-8dbe-6ef80e0ad26c",
+      "scryfallId": "a756a35d-a630-41a2-8b3d-6f1bafd7409a",
+      "name": "Disorienting Choice",
+      "manaCost": "{3}{G}",
+      "cmc": 4,
+      "colors": [
+        "G"
+      ],
+      "colorIdentity": [
+        "G"
+      ],
+      "typeLine": "Sorcery",
+      "supertypes": [],
+      "types": [
+        "Sorcery"
+      ],
+      "subtypes": [],
+      "oracleText": "For each opponent, choose up to one target artifact or enchantment that player controls. For each permanent chosen this way, its controller may exile it. Then if one or more of the chosen permanents are still on the battlefield, you search your library for up to that many land cards, put them onto the battlefield tapped, then shuffle.",
       "power": null,
       "toughness": null,
       "loyalty": null,
@@ -100059,6 +101804,34 @@
       "commanderLegality": "legal",
       "isBasicLand": false
     },
+    "eaa642b3dbdc847cbf1ff55c89725d139840cf1775be9fe353a3161443a107d3": {
+      "oracleId": "938f48a9-766e-41d3-a425-9c3a6adf675b",
+      "scryfallId": "cd12fd06-26c5-42d8-936c-fe10b778a561",
+      "name": "Quiet Speculation",
+      "manaCost": "{1}{U}",
+      "cmc": 2,
+      "colors": [
+        "U"
+      ],
+      "colorIdentity": [
+        "U"
+      ],
+      "typeLine": "Sorcery",
+      "supertypes": [],
+      "types": [
+        "Sorcery"
+      ],
+      "subtypes": [],
+      "oracleText": "Search target player's library for up to three cards with flashback and put them into that player's graveyard. Then the player shuffles.",
+      "power": null,
+      "toughness": null,
+      "loyalty": null,
+      "defense": null,
+      "keywords": [],
+      "layout": "normal",
+      "commanderLegality": "legal",
+      "isBasicLand": false
+    },
     "eaf285d7068832fb6d78eca3ee3884a71b61145c7702a9208dfb2afb522c6924": {
       "oracleId": "f96f1b4c-f06a-4374-8d8f-aaa06c6108c3",
       "scryfallId": "5197e8d6-cbfe-4469-95e1-f17eeb4715f1",
@@ -102183,6 +103956,34 @@
       "keywords": [
         "Waterbend"
       ],
+      "layout": "normal",
+      "commanderLegality": "legal",
+      "isBasicLand": false
+    },
+    "f0363e3eae2fe9d461954f0446ae8f01e7c946728be1a10e8070080d14666ad6": {
+      "oracleId": "615b4189-e800-408b-99e0-71ae7089b937",
+      "scryfallId": "69f34a40-30f8-4fdd-bb21-79171ba2f00d",
+      "name": "Dance with Calamity",
+      "manaCost": "{7}{R}",
+      "cmc": 8,
+      "colors": [
+        "R"
+      ],
+      "colorIdentity": [
+        "R"
+      ],
+      "typeLine": "Sorcery",
+      "supertypes": [],
+      "types": [
+        "Sorcery"
+      ],
+      "subtypes": [],
+      "oracleText": "Shuffle your library. As many times as you choose, you may exile the top card of your library. If the total mana value of the cards exiled this way is 13 or less, you may cast any number of spells from among those cards without paying their mana costs.",
+      "power": null,
+      "toughness": null,
+      "loyalty": null,
+      "defense": null,
+      "keywords": [],
       "layout": "normal",
       "commanderLegality": "legal",
       "isBasicLand": false
@@ -107662,6 +109463,34 @@
       "commanderLegality": "legal",
       "isBasicLand": false
     },
+    "fb74a2a1b327ba44378911df8f711138325b7286c602b8739965d74a4166bcc1": {
+      "oracleId": "2eaee808-b72a-4950-ab4f-ab8e8d12f838",
+      "scryfallId": "c04d8edb-7350-4ab5-b721-390784c66329",
+      "name": "Profane Transfusion",
+      "manaCost": "{6}{B}{B}{B}",
+      "cmc": 9,
+      "colors": [
+        "B"
+      ],
+      "colorIdentity": [
+        "B"
+      ],
+      "typeLine": "Sorcery",
+      "supertypes": [],
+      "types": [
+        "Sorcery"
+      ],
+      "subtypes": [],
+      "oracleText": "Two target players exchange life totals. You create an X/X colorless Horror artifact creature token, where X is the difference between those players' life totals.",
+      "power": null,
+      "toughness": null,
+      "loyalty": null,
+      "defense": null,
+      "keywords": [],
+      "layout": "normal",
+      "commanderLegality": "legal",
+      "isBasicLand": false
+    },
     "fb7c3d741bc29dab4c3b9e8ec262c5cd7d4b3cd70bc822a92a5bb53713fee191": {
       "oracleId": "3c7f2b29-9f42-41ab-a2d4-7a450fb0242d",
       "scryfallId": "6ca76614-78a1-4535-9162-70469d1e8a13",
@@ -109682,6 +111511,34 @@
       "commanderLegality": "legal",
       "isBasicLand": false
     },
+    "ff7192ca07e6a7ca1a91a942d855b0d5822dda4361462e234bc6f5c24089556e": {
+      "oracleId": "92ac8aa4-e23c-4ed9-8317-c249a17ce3d2",
+      "scryfallId": "9c5d71a6-8e68-4aee-b781-486276d17fce",
+      "name": "Eventide's Shadow",
+      "manaCost": "{4}{B}",
+      "cmc": 5,
+      "colors": [
+        "B"
+      ],
+      "colorIdentity": [
+        "B"
+      ],
+      "typeLine": "Sorcery",
+      "supertypes": [],
+      "types": [
+        "Sorcery"
+      ],
+      "subtypes": [],
+      "oracleText": "Remove any number of counters from among permanents on the battlefield. You draw cards and lose life equal to the number of counters removed this way.",
+      "power": null,
+      "toughness": null,
+      "loyalty": null,
+      "defense": null,
+      "keywords": [],
+      "layout": "normal",
+      "commanderLegality": "legal",
+      "isBasicLand": false
+    },
     "ff9a089b1474562a1dc75e86a4175fb3eaf92fffb089e5e1207ed1b2a90089cf": {
       "oracleId": "c857de66-f4e0-4e97-ad01-fac623af8225",
       "scryfallId": "2f5f2e19-41ce-40c6-9732-d0f88ad6735f",
@@ -109761,6 +111618,34 @@
       ],
       "subtypes": [],
       "oracleText": "This land enters tapped unless you control a Plains or an Island.\n{T}: Add {R}.\n{3}{R}, {T}: Exile the top card of your library. Until the end of your next turn, you may play that card.",
+      "power": null,
+      "toughness": null,
+      "loyalty": null,
+      "defense": null,
+      "keywords": [],
+      "layout": "normal",
+      "commanderLegality": "legal",
+      "isBasicLand": false
+    },
+    "ffee1c1041768eee70548ca30d8e2cdba39dbac92fc564440e15cadd2cf03e34": {
+      "oracleId": "c85ba59f-2851-4c75-86db-da798334850c",
+      "scryfallId": "d4f38d07-829c-4311-a61b-2785cf2266ef",
+      "name": "Cultural Exchange",
+      "manaCost": "{4}{U}{U}",
+      "cmc": 6,
+      "colors": [
+        "U"
+      ],
+      "colorIdentity": [
+        "U"
+      ],
+      "typeLine": "Sorcery",
+      "supertypes": [],
+      "types": [
+        "Sorcery"
+      ],
+      "subtypes": [],
+      "oracleText": "Choose any number of creatures target player controls. Choose the same number of creatures another target player controls. Those players exchange control of those creatures. (This effect lasts indefinitely.)",
       "power": null,
       "toughness": null,
       "loyalty": null,

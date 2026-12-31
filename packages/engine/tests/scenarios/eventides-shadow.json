@@ -1,0 +1,109 @@
+{
+  "schemaVersion": 1,
+  "card": "Eventide's Shadow",
+  "supportCards": [
+    {
+      "name": "Scenario Bear",
+      "typeLine": "Creature — Bear",
+      "manaCost": "{1}",
+      "power": "2",
+      "toughness": "2"
+    },
+    {
+      "name": "Scenario Ogre",
+      "typeLine": "Creature — Ogre",
+      "manaCost": "{3}",
+      "power": "4",
+      "toughness": "4"
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "eventides-shadow-three-counters",
+      "title": "Eventide's Shadow: three counters from two permanents",
+      "clauses": [1],
+      "instructions": [
+        "Remove both +1/+1 counters from Scenario Bear and the shield counter from P2's Scenario Ogre."
+      ],
+      "expectedOutcome": "P1 draws three cards and loses 3 life.",
+      "seats": {
+        "P1": {
+          "battlefield": [
+            "Mountain",
+            "Mountain",
+            "Mountain",
+            "Mountain",
+            "Swamp",
+            {
+              "card": "Scenario Bear",
+              "counters": {
+                "+1/+1": 2
+              }
+            }
+          ],
+          "libraryTop": ["Island", "Swamp", "Plains"],
+          "hand": ["Eventide's Shadow"]
+        },
+        "P2": {
+          "battlefield": [
+            {
+              "card": "Scenario Ogre",
+              "counters": {
+                "shield": 1
+              }
+            }
+          ]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/^Cast Eventide's Shadow/"
+        },
+        {
+          "player": "P1",
+          "choose": "/Scenario Bear/"
+        },
+        {
+          "player": "P1",
+          "choose": "/^Choose 2$/"
+        },
+        {
+          "player": "P1",
+          "choose": "/Scenario Ogre/"
+        }
+      ],
+      "expect": [
+        {
+          "zone": {
+            "player": "P1",
+            "zone": "hand",
+            "has": ["Island", "Swamp", "Plains"]
+          }
+        },
+        {
+          "life": {
+            "player": "P1",
+            "equals": 37
+          }
+        },
+        {
+          "stats": {
+            "card": "Scenario Bear",
+            "power": 2,
+            "toughness": 2,
+            "player": "P1"
+          }
+        },
+        {
+          "counters": {
+            "card": "Scenario Ogre",
+            "counter": "shield",
+            "equals": 0,
+            "player": "P2"
+          }
+        }
+      ]
+    }
+  ]
+}

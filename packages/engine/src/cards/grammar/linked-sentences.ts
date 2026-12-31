@@ -31,7 +31,8 @@ import { mergeBorrowedForms } from './borrowed-forms';
 import { mergeEchoForms } from './echo-forms';
 import { mergeShareForms } from './share-forms';
 import { mergeGroupForms } from './group-forms';
-import { mergePileForms } from './pile-forms';
+import { mergeForms, mergePileForms } from './pile-forms';
+import { SORCERY_FORMS } from './sorcery-acts';
 import { mergeTemporary } from './temporary';
 import { mergeVotes } from './votes';
 import { COLOR_WORDS, parseAmount } from './words';
@@ -385,6 +386,8 @@ function mergeInsteadParagraph(text: string, fragments: Fragments): string {
 export function mergeLinkedSentences(text: string, fragments: Fragments): string {
   // In this order: a later merge may read a form an earlier one made.
   const merges = [
+    // First: a whole procedure, before another form takes a part of it.
+    (line: string, found: Fragments) => mergeForms(SORCERY_FORMS, line, found),
     splitUntapIt,
     // First: "A. You may cast it. If you don't, B" is one instruction, not a general "if you don't".
     mergeBorrowedForms,

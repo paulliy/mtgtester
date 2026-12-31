@@ -1,0 +1,70 @@
+{
+  "schemaVersion": 1,
+  "card": "Truth or Consequences",
+  "supportCards": [],
+  "scenarios": [
+    {
+      "id": "truth-or-consequences-all-truth",
+      "title": "Truth or Consequences: four truth votes",
+      "clauses": [1],
+      "instructions": ["Everyone votes for truth."],
+      "expectedOutcome": "P1 draws four cards and nobody is dealt damage.",
+      "seats": {
+        "P1": {
+          "libraryTop": ["Island", "Island", "Island", "Island"],
+          "hand": ["Truth or Consequences"],
+          "battlefield": ["Mountain", "Mountain", "Island", "Mountain"]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/^Cast Truth or Consequences/"
+        },
+        {
+          "player": "P1",
+          "choose": "Vote for truth"
+        },
+        {
+          "player": "P2",
+          "choose": "Vote for truth"
+        },
+        {
+          "player": "P3",
+          "choose": "Vote for truth"
+        },
+        {
+          "player": "P4",
+          "choose": "Vote for truth"
+        }
+      ],
+      "expect": [
+        {
+          "zone": {
+            "player": "P1",
+            "zone": "hand",
+            "has": ["Island", "Island", "Island", "Island"]
+          }
+        },
+        {
+          "life": {
+            "player": "P2",
+            "equals": 40
+          }
+        },
+        {
+          "life": {
+            "player": "P3",
+            "equals": 40
+          }
+        },
+        {
+          "life": {
+            "player": "P4",
+            "equals": 40
+          }
+        }
+      ]
+    }
+  ]
+}

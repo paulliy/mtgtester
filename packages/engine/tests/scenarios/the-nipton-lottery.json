@@ -1,0 +1,55 @@
+{
+  "schemaVersion": 1,
+  "card": "The Nipton Lottery",
+  "supportCards": [
+    {
+      "name": "Scenario Ogre",
+      "typeLine": "Creature — Ogre",
+      "manaCost": "{3}",
+      "power": "4",
+      "toughness": "4"
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "the-nipton-lottery-one-winner",
+      "title": "The Nipton Lottery: one creature survives",
+      "clauses": [1],
+      "instructions": [
+        "Cast The Nipton Lottery with only Scenario Ogre on the battlefield, then attack P3."
+      ],
+      "expectedOutcome": "P1 takes Scenario Ogre and P3 loses 4 life.",
+      "continue": {
+        "throughCombat": true
+      },
+      "seats": {
+        "P1": {
+          "hand": ["The Nipton Lottery"],
+          "battlefield": ["Mountain", "Mountain", "Swamp", "Mountain"]
+        },
+        "P2": {
+          "battlefield": ["Scenario Ogre"]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/^Cast The Nipton Lottery/"
+        },
+        {
+          "player": "P1",
+          "choose": "Declare attackers",
+          "targets": ["P3"]
+        }
+      ],
+      "expect": [
+        {
+          "life": {
+            "player": "P3",
+            "equals": 36
+          }
+        }
+      ]
+    }
+  ]
+}

@@ -2506,6 +2506,17 @@ function knownBranch(condition: Condition): boolean | null {
     case 'castDuringYourMainPhase':
     case 'yourTurn':
       return true;
+    case 'notYourTurn':
+      return false;
+    // X is small, damage goes to a creature where it can, and what pays a cost is a plain card.
+    case 'announcedXAtLeast':
+      return condition.n >= 5 ? false : null;
+    case 'targetIsPlayer':
+      return false;
+    case 'controlledAsYouCast':
+      return condition.selector.kind === 'subtype' ? false : null;
+    case 'costObjectMatches':
+      return ['anyOf', 'subtype', 'type'].includes(condition.selector.kind) ? false : null;
     case 'countPermanents':
       if (condition.scope !== 'you' || condition.cmp !== '>=') return null;
       return condition.n >= 3 || (condition.n >= 1 && condition.selector.kind === 'subtype')
@@ -2517,6 +2528,11 @@ function knownBranch(condition: Condition): boolean | null {
         return n === 0 && condition.cmp === '<=' ? false : null;
       if (n === null || n < 1 || condition.cmp !== '>=') return null;
       if (condition.left.kind === 'sacrificedLegendary') return false;
+      // Drafted spells are small, and few of anything is around.
+      if (['spellManaValue', 'spellPower', 'xValue'].includes(condition.left.kind) && n >= 4)
+        return false;
+      if (['differentAmong', 'sacrificedCardTypes'].includes(condition.left.kind) && n >= 3)
+        return false;
       if (condition.left.kind === 'treasureManaSpent') return false;
       // The effect before it destroyed or discarded the one drafted card, a creature.
       if (condition.left.kind === 'destroyedThisWay') return n === 1;

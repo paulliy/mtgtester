@@ -1,0 +1,58 @@
+{
+  "schemaVersion": 1,
+  "card": "Prisoner's Dilemma",
+  "supportCards": [],
+  "scenarios": [
+    {
+      "id": "prisoners-dilemma-one-betrayed",
+      "title": "Prisoner's Dilemma: one opponent stays silent",
+      "clauses": [1],
+      "instructions": ["P2 chooses silence. P3 and P4 snitch."],
+      "expectedOutcome": "P2 is dealt 12 damage and the others none.",
+      "seats": {
+        "P1": {
+          "hand": ["Prisoner's Dilemma"],
+          "battlefield": ["Mountain", "Mountain", "Mountain", "Mountain", "Mountain"]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/^Cast Prisoner's Dilemma/"
+        },
+        {
+          "player": "P2",
+          "choose": "Silence"
+        },
+        {
+          "player": "P3",
+          "choose": "Snitch"
+        },
+        {
+          "player": "P4",
+          "choose": "Snitch"
+        }
+      ],
+      "expect": [
+        {
+          "life": {
+            "player": "P2",
+            "equals": 28
+          }
+        },
+        {
+          "life": {
+            "player": "P3",
+            "equals": 40
+          }
+        },
+        {
+          "life": {
+            "player": "P4",
+            "equals": 40
+          }
+        }
+      ]
+    }
+  ]
+}

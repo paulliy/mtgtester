@@ -1,0 +1,60 @@
+{
+  "schemaVersion": 1,
+  "card": "Worldsoul's Rage",
+  "supportCards": [],
+  "scenarios": [
+    {
+      "id": "worldsouls-rage-two-lands",
+      "title": "Worldsoul's Rage: X damage and X lands",
+      "clauses": [1],
+      "instructions": [
+        "Cast Worldsoul's Rage with X = 2 at P2, then choose Island in hand and Swamp in your graveyard."
+      ],
+      "expectedOutcome": "P2 loses 2 life and both lands enter tapped.",
+      "seats": {
+        "P1": {
+          "hand": ["Worldsoul's Rage", "Island"],
+          "graveyard": ["Swamp"],
+          "battlefield": ["Mountain", "Mountain", "Mountain", "Forest"]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/^Cast Worldsoul's Rage.*X=2/",
+          "targets": ["P2"]
+        },
+        {
+          "player": "P1",
+          "choose": "/Island/"
+        },
+        {
+          "player": "P1",
+          "choose": "/Swamp/"
+        }
+      ],
+      "expect": [
+        {
+          "life": {
+            "player": "P2",
+            "equals": 38
+          }
+        },
+        {
+          "tapped": {
+            "card": "Island",
+            "player": "P1",
+            "equals": true
+          }
+        },
+        {
+          "tapped": {
+            "card": "Swamp",
+            "player": "P1",
+            "equals": true
+          }
+        }
+      ]
+    }
+  ]
+}

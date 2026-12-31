@@ -1,0 +1,45 @@
+{
+  "schemaVersion": 1,
+  "card": "Retraced Image",
+  "supportCards": [
+    {
+      "name": "Scenario Relic",
+      "typeLine": "Artifact",
+      "manaCost": "{3}",
+      "oracleText": "{T}: Add {C}."
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "retraced-image-same-name",
+      "title": "Retraced Image: a card named like a permanent",
+      "clauses": [1],
+      "instructions": ["Reveal Scenario Relic while P2 controls another."],
+      "expectedOutcome": "P1's Scenario Relic enters the battlefield.",
+      "seats": {
+        "P1": {
+          "hand": ["Retraced Image", "Scenario Relic"],
+          "battlefield": ["Island"]
+        },
+        "P2": {
+          "battlefield": ["Scenario Relic"]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/^Cast Retraced Image/"
+        }
+      ],
+      "expect": [
+        {
+          "zone": {
+            "player": "P1",
+            "zone": "battlefield",
+            "has": ["Scenario Relic"]
+          }
+        }
+      ]
+    }
+  ]
+}

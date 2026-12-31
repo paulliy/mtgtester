@@ -1,0 +1,39 @@
+{
+  "schemaVersion": 1,
+  "card": "Unexpected Results",
+  "supportCards": [],
+  "scenarios": [
+    {
+      "id": "unexpected-results-a-shuffled-card",
+      "title": "Unexpected Results: whatever is on top",
+      "clauses": [1],
+      "instructions": ["Cast Unexpected Results and put the revealed land onto the battlefield."],
+      "expectedOutcome": "The land enters and Unexpected Results returns to P1's hand.",
+      "seats": {
+        "P1": {
+          "hand": ["Unexpected Results"],
+          "battlefield": ["Mountain", "Mountain", "Forest", "Island"]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/^Cast Unexpected Results/"
+        },
+        {
+          "player": "P1",
+          "choose": "/onto the battlefield/"
+        }
+      ],
+      "expect": [
+        {
+          "zone": {
+            "player": "P1",
+            "zone": "hand",
+            "has": ["Unexpected Results"]
+          }
+        }
+      ]
+    }
+  ]
+}

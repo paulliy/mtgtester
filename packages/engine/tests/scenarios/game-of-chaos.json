@@ -1,0 +1,45 @@
+{
+  "schemaVersion": 1,
+  "card": "Game of Chaos",
+  "supportCards": [],
+  "scenarios": [
+    {
+      "id": "game-of-chaos-one-flip",
+      "title": "Game of Chaos: one flip for 1 life",
+      "clauses": [1],
+      "instructions": ["Cast Game of Chaos at P2 and flip once."],
+      "expectedOutcome": "One player gains 1 life and the other loses 1.",
+      "seats": {
+        "P1": {
+          "hand": ["Game of Chaos"],
+          "battlefield": ["Mountain", "Mountain", "Mountain"]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/^Cast Game of Chaos/",
+          "targets": ["P2"]
+        },
+        {
+          "player": "P1",
+          "choose": "Stop"
+        }
+      ],
+      "expect": [
+        {
+          "life": {
+            "player": "P1",
+            "equals": 41
+          }
+        },
+        {
+          "life": {
+            "player": "P2",
+            "equals": 39
+          }
+        }
+      ]
+    }
+  ]
+}

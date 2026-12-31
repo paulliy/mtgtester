@@ -50,6 +50,8 @@ import {
 } from './trigger-rites';
 import { resolveTriggerDeed } from './trigger-deeds';
 import { resolveTriggerGambit } from './trigger-gambits';
+import { resolveSorceryAct, type ActTools } from './sorcery-acts';
+import { resolveSorceryGame } from './sorcery-games';
 import { colorsOf, resolveTriggerFeat } from './trigger-feats';
 import { PROTECTED_CARD_TYPES, type ProtectionQuality } from '../cards/continuous-types';
 import { playersInTurnOrderFrom } from '../targets/per-player';
@@ -704,7 +706,7 @@ function sameNameGroup(
  * them leaves, and death watchers see one simultaneous departure. Returns what each destroyed
  * one was as it left, for "destroyed this way".
  */
-function* destroySimultaneously(
+export function* destroySimultaneously(
   ctx: GameContext,
   source: EffectSource,
   affected: readonly EnginePermanent[],
@@ -1008,8 +1010,7 @@ export function* dealDamageToCreature(
   // Replacement and prevention effects (CR 616.1): the combat shield, protection (CR 702.16 — the
   // D in DEBT, so no damage is marked and no lifelink is gained), Guard Gomazoa, and the damage
   // doublers and halvers, ordered by the damaged permanent's controller when the order matters.
-  if (opts.preparedAmount !== true)
-  {
+  if (opts.preparedAmount !== true) {
     const adjusted = yield* applyDamageModifiers(ctx, {
       source,
       recipient: { kind: 'permanent', permanent: target },
@@ -4090,6 +4091,37 @@ function* executeAbilityEffects(
         return currentId === null ? [] : [currentId];
       }),
     );
+  /** What a one-off sorcery's procedure borrows from this resolution. */
+  const sorceryTools = (): ActTools => ({
+    run: (effects, more) =>
+      executeAbility(
+        ctx,
+        more?.as === undefined ? source : { ...source, controllerId: more.as },
+        // A target was checked as this began; another player's instructions don't choose it again.
+        more?.as === undefined
+          ? { ...ability, effects }
+          : {
+              ...ability,
+              targets: ability.targets.map(({ controller: _controller, ...spec }) => spec),
+              effects,
+            },
+        targets,
+        triggerObjectCardId,
+        { ...extraScope, ...(more?.x === undefined ? {} : { x: more.x }) },
+        countTargets,
+        divisionAmounts,
+      ),
+    ref,
+    chosen: (slot) => {
+      const spec = ability.targets[slot];
+      return spec === undefined
+        ? []
+        : (countTargets?.[slot] ?? []).flatMap((id) =>
+            stillLegal(id, spec, slot) ? (movedReferent(id) ?? []) : [],
+          );
+    },
+    amount: amountOf,
+  });
   /** One permanent gets +power/+toughness until end of turn (CR 611.2a). */
   const pumpUntilEot = (perm: EnginePermanent, power: number, toughness: number): void => {
     ctx.state.effects.push({
@@ -5040,8 +5072,7 @@ function* executeAbilityEffects(
           target: ref,
           matching: (selector) => affectedBy(ctx, source, selector),
           counter: (id) => counterStackObject(ctx, source, id),
-          copy: (spell, playerId) =>
-            copySpellOnStack(ctx, spell, playerId, source.name, true),
+          copy: (spell, playerId) => copySpellOnStack(ctx, spell, playerId, source.name, true),
           hostId: () => {
             const self = sourceObjectState(ctx, scope);
             return self !== undefined && 'attachedTo' in self ? self.attachedTo : null;
@@ -10156,6 +10187,73 @@ function* executeAbilityEffects(
           },
           thisAbility: (exceptions) => thisCopyAbility(ctx, source, ability, exceptions),
         });
+        break;
+      case 'blinkAnyRepeatedly':
+      case 'nameLifeOrPermanents':
+      case 'clearThenBasics':
+      case 'createEquippedCrew':
+      case 'draftThePermanents':
+      case 'exchangeChosenCreatures':
+      case 'exileOrGrantLands':
+      case 'fameOrFortune':
+      case 'friendOrFoe':
+      case 'horrorOfLifeDifference':
+      case 'keepParties':
+      case 'mayRenewHandForCommander':
+      case 'opponentsPileCreatures':
+      case 'payLifeForTokens':
+      case 'silenceOrSnitch':
+      case 'removeAnyCountersThen':
+      case 'returnAurasOntoCreatures':
+      case 'sacrificeEachKindOrPay':
+      case 'scramblePermanents':
+      case 'secretNumbersWheel':
+      case 'shuffleAwayThenDraw':
+      case 'stealRandomDestroyRest':
+      case 'shuffleAwayThenReveal':
+      case 'winnowCreatures':
+        yield* resolveSorceryAct(ctx, source, controller, effect, sorceryTools(), {
+          pay: (player, amount) => payLife(ctx, player, amount),
+          payable: (player) => (playerLifeLocked(ctx, player.id) ? 0 : Math.max(0, player.life)),
+          removeCounters: (perm, counter, count) => removeSomeCounters(ctx, perm, counter, count),
+          attach: (equipment, host) => attachPermanent(ctx, equipment, host),
+          canAttach: (equipment, host) => canAttach(ctx, equipment, host),
+        });
+        break;
+      case 'alternatePicks':
+      case 'bidLife':
+      case 'burnOrPlayTop':
+      case 'castOneTheyOffer':
+      case 'destroyThenBasics':
+      case 'doublingCoinDuel':
+      case 'exileOneOfEachType':
+      case 'flipChosenTimes':
+      case 'flipUntilStopped':
+      case 'opponentPicksFromLibrary':
+      case 'opponentsPickReturns':
+      case 'pressLuckThenCast':
+      case 'putLandsFromHandAndGraveyard':
+      case 'returnSomeAtRandom':
+      case 'revealForCreatureAndLand':
+      case 'revealNamesakeOntoBattlefield':
+      case 'revealRandomThenDamage':
+      case 'rollAtMost':
+      case 'rollDifferentResults':
+      case 'rollEvensAndOdds':
+      case 'searchBasicsPerPower':
+      case 'searchBothOpponentSplits':
+      case 'searchLibraryIntoGraveyard':
+      case 'searchSharingLegendColor':
+      case 'searchThenCastFree':
+      case 'secretVerdict':
+      case 'shuffleThenPlayTop':
+      case 'temptingLandSearch':
+      case 'tradeForRevealed':
+      case 'tradeForCostlierArtifact':
+      case 'votesDrawOrDamage':
+      case 'ultimatumSearch':
+      case 'wildOrFree':
+        yield* resolveSorceryGame(ctx, source, controller, effect, sorceryTools());
         break;
       case 'tokensCopyChosenToken':
         yield* tokensCopyChosenToken(ctx, source, controller);

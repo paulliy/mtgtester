@@ -1,0 +1,62 @@
+{
+  "schemaVersion": 1,
+  "card": "Ringsight",
+  "supportCards": [
+    {
+      "name": "Scenario Hero",
+      "typeLine": "Legendary Creature — Human",
+      "manaCost": "{1}{G}",
+      "power": "2",
+      "toughness": "2"
+    },
+    {
+      "name": "Scenario Cub",
+      "typeLine": "Creature — Bear",
+      "manaCost": "{G}",
+      "power": "1",
+      "toughness": "1"
+    },
+    {
+      "name": "Scenario Brute",
+      "typeLine": "Creature — Ogre",
+      "manaCost": "{2}{R}",
+      "power": "3",
+      "toughness": "3"
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "ringsight-shares-a-color",
+      "title": "Ringsight: a card of a legendary color",
+      "clauses": [1],
+      "instructions": ["Cast Ringsight with a green legendary creature and find Scenario Cub."],
+      "expectedOutcome": "The Ring tempts P1, and the green Scenario Cub goes to P1's hand.",
+      "seats": {
+        "P1": {
+          "battlefield": ["Mountain", "Island", "Swamp", "Scenario Hero"],
+          "libraryTop": ["Scenario Brute", "Scenario Cub"],
+          "hand": ["Ringsight"]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/^Cast Ringsight/"
+        },
+        {
+          "player": "P1",
+          "choose": "/Scenario Cub/"
+        }
+      ],
+      "expect": [
+        {
+          "zone": {
+            "player": "P1",
+            "zone": "hand",
+            "has": ["Scenario Cub"]
+          }
+        }
+      ]
+    }
+  ]
+}

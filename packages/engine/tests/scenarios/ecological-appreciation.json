@@ -1,0 +1,99 @@
+{
+  "schemaVersion": 1,
+  "card": "Ecological Appreciation",
+  "supportCards": [
+    {
+      "name": "Scenario Bear",
+      "typeLine": "Creature — Bear",
+      "manaCost": "{1}",
+      "power": "2",
+      "toughness": "2"
+    },
+    {
+      "name": "Scenario Twin",
+      "typeLine": "Creature — Bear",
+      "manaCost": "{1}",
+      "power": "2",
+      "toughness": "2"
+    },
+    {
+      "name": "Scenario Cleric",
+      "typeLine": "Creature — Human Cleric",
+      "manaCost": "{1}",
+      "power": "1",
+      "toughness": "1"
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "ecological-appreciation-three-found",
+      "title": "Ecological Appreciation: two go back",
+      "clauses": [1],
+      "instructions": [
+        "Cast Ecological Appreciation with X = 2 and find three creature cards. P2 shuffles away two."
+      ],
+      "expectedOutcome": "Scenario Bear enters the battlefield.",
+      "seats": {
+        "P1": {
+          "graveyard": ["Scenario Twin"],
+          "libraryTop": ["Scenario Bear", "Scenario Cleric"],
+          "hand": ["Ecological Appreciation"],
+          "battlefield": ["Mountain", "Mountain", "Mountain", "Mountain", "Forest"]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/^Cast Ecological Appreciation.*X=2/"
+        },
+        {
+          "player": "P1",
+          "choose": "/Scenario Bear/"
+        },
+        {
+          "player": "P1",
+          "choose": "/Scenario Cleric/"
+        },
+        {
+          "player": "P1",
+          "choose": "/Scenario Twin/"
+        },
+        {
+          "player": "P1",
+          "choose": "/P2/"
+        },
+        {
+          "player": "P2",
+          "choose": "/Scenario Cleric/"
+        },
+        {
+          "player": "P2",
+          "choose": "/Scenario Twin/"
+        }
+      ],
+      "expect": [
+        {
+          "zone": {
+            "player": "P1",
+            "zone": "battlefield",
+            "has": ["Scenario Bear"]
+          }
+        },
+        {
+          "zone": {
+            "player": "P1",
+            "zone": "library",
+            "has": ["Scenario Cleric", "Scenario Twin"]
+          }
+        },
+        {
+          "zone": {
+            "player": "P1",
+            "zone": "exile",
+            "has": ["Ecological Appreciation"]
+          }
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,83 @@
+{
+  "schemaVersion": 1,
+  "card": "Celebrate the Harvest",
+  "supportCards": [
+    {
+      "name": "Scenario Bear",
+      "typeLine": "Creature — Bear",
+      "manaCost": "{1}",
+      "power": "2",
+      "toughness": "2"
+    },
+    {
+      "name": "Scenario Twin",
+      "typeLine": "Creature — Bear",
+      "manaCost": "{1}",
+      "power": "2",
+      "toughness": "2"
+    },
+    {
+      "name": "Scenario Ogre",
+      "typeLine": "Creature — Ogre",
+      "manaCost": "{3}",
+      "power": "4",
+      "toughness": "4"
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "celebrate-the-harvest-two-powers",
+      "title": "Celebrate the Harvest: two different powers",
+      "clauses": [1],
+      "instructions": [
+        "Cast Celebrate the Harvest with powers 2, 2 and 4, and find Island and Swamp."
+      ],
+      "expectedOutcome": "Two basic lands enter tapped.",
+      "seats": {
+        "P1": {
+          "battlefield": [
+            "Mountain",
+            "Mountain",
+            "Mountain",
+            "Forest",
+            "Scenario Bear",
+            "Scenario Twin",
+            "Scenario Ogre"
+          ],
+          "libraryTop": ["Island", "Swamp"],
+          "hand": ["Celebrate the Harvest"]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/^Cast Celebrate the Harvest/"
+        },
+        {
+          "player": "P1",
+          "choose": "/Island/"
+        },
+        {
+          "player": "P1",
+          "choose": "/Swamp/"
+        }
+      ],
+      "expect": [
+        {
+          "tapped": {
+            "card": "Island",
+            "player": "P1",
+            "equals": true
+          }
+        },
+        {
+          "tapped": {
+            "card": "Swamp",
+            "player": "P1",
+            "equals": true
+          }
+        }
+      ]
+    }
+  ]
+}

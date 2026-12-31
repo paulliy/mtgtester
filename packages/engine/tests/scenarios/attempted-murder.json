@@ -1,0 +1,47 @@
+{
+  "schemaVersion": 1,
+  "card": "Attempted Murder",
+  "supportCards": [
+    {
+      "name": "Scenario Mammoth",
+      "typeLine": "Creature — Elephant",
+      "manaCost": "{5}",
+      "power": "5",
+      "toughness": "5"
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "attempted-murder-three-dice",
+      "title": "Attempted Murder: three dice",
+      "clauses": [1],
+      "instructions": ["Cast Attempted Murder with X = 3 on P2's Scenario Mammoth."],
+      "expectedOutcome": "Even results shrink Scenario Mammoth, and odd ones make Storm Crows.",
+      "seats": {
+        "P1": {
+          "hand": ["Attempted Murder"],
+          "battlefield": ["Mountain", "Mountain", "Mountain", "Swamp", "Swamp"]
+        },
+        "P2": {
+          "battlefield": ["Scenario Mammoth"]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/^Cast Attempted Murder.*X=3/",
+          "targets": ["Scenario Mammoth"]
+        }
+      ],
+      "expect": [
+        {
+          "zone": {
+            "player": "P1",
+            "zone": "battlefield",
+            "has": ["Storm Crow"]
+          }
+        }
+      ]
+    }
+  ]
+}

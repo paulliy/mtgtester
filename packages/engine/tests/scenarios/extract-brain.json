@@ -1,0 +1,74 @@
+{
+  "schemaVersion": 1,
+  "card": "Extract Brain",
+  "supportCards": [
+    {
+      "name": "Scenario Salve",
+      "typeLine": "Sorcery",
+      "manaCost": "{1}",
+      "oracleText": "You gain 3 life."
+    },
+    {
+      "name": "Scenario Ogre",
+      "typeLine": "Creature — Ogre",
+      "manaCost": "{3}",
+      "power": "4",
+      "toughness": "4"
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "extract-brain-one-of-two",
+      "title": "Extract Brain: a card P2 offers",
+      "clauses": [1],
+      "instructions": ["Cast Extract Brain with X = 1. P2 offers Scenario Salve."],
+      "expectedOutcome": "P1 casts Scenario Salve for free and gains 3 life.",
+      "seats": {
+        "P1": {
+          "hand": ["Extract Brain"],
+          "battlefield": ["Mountain", "Island", "Swamp"]
+        },
+        "P2": {
+          "hand": ["Scenario Salve", "Scenario Ogre"]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/^Cast Extract Brain.*X=1/",
+          "targets": ["P2"]
+        },
+        {
+          "player": "P2",
+          "choose": "/Scenario Salve/"
+        },
+        {
+          "player": "P1",
+          "choose": "/Cast Scenario Salve/"
+        }
+      ],
+      "expect": [
+        {
+          "life": {
+            "player": "P1",
+            "equals": 43
+          }
+        },
+        {
+          "zone": {
+            "player": "P2",
+            "zone": "graveyard",
+            "has": ["Scenario Salve"]
+          }
+        },
+        {
+          "zone": {
+            "player": "P2",
+            "zone": "hand",
+            "has": ["Scenario Ogre"]
+          }
+        }
+      ]
+    }
+  ]
+}
