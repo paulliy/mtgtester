@@ -699,6 +699,16 @@ const RULES_IRRELEVANT_TO_PRODUCTION: ReadonlySet<string> = new Set([
   'damageHalvedToYou',
   'preventCombatDamageToSelf',
   'preventDamage',
+  // How much life is gained or lost, or whether any is. A payment's bounds use life only where no
+  // mana ability can gain it (`lifeCanRise`), so ending one of these never makes a life payment
+  // easier than the root says (Boon Reflection beside a Phyrexian Altar halted an unpayable {1}{W},
+  // random deck 5247). "Your life total can't change" is not here: ending it lets life be paid.
+  'lifeGainReplacement',
+  'cantGainLife',
+  'opponentLifeGainBecomesLoss',
+  'opponentLossMultiplier',
+  // Thousand-Year Elixir: it only allows activations, so ending it takes sources away.
+  'activateAsThoughHaste',
   // Neither changes a source's production when it ends: a cost the opponents pay to target
   // (Terror of the Peaks, fuzz-26), rules for cards off the battlefield or not yet drawn, how a
   // token's or another permanent's entry is replaced (no fixed-capacity activation makes one), or

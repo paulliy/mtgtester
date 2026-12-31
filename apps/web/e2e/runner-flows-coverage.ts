@@ -17216,6 +17216,19 @@ export function coverageFlows(h: Helpers): Record<string, Flow> {
       await expect(life(page, 'P2').filter({ hasText: '36' })).toHaveCount(1);
       await expect(permanent(page, 'P1', 'Wedding Announcement')).toHaveCount(1);
     },
+    'blood-celebrant-trades-black-mana': async (page) => {
+      await castOnly(page, 'Scenario Hymn');
+      // 2 life for two trades, then 5 gained.
+      await passStackUntil(page, life(page, 'P1').filter({ hasText: '43' }));
+      await expect(permanent(page, 'P1', 'Swamp').locator('.tile.tapped')).not.toHaveCount(0);
+    },
+    'shadowblood-ridge-paid-through-blood-celebrant': async (page) => {
+      await castOnly(page, 'Scenario Hymn');
+      await passStackUntil(page, life(page, 'P1').filter({ hasText: '44' }));
+      await expect(permanent(page, 'P1', 'Shadowblood Ridge').locator('.tile.tapped')).toHaveCount(
+        1,
+      );
+    },
     'saheeli-drone-comes-off': async (page) => {
       const saheeli = permanent(page, 'P1', 'Saheeli, Sublime Artificer').first();
       await passUntil(page, saheeli.and(actionable(page)));
