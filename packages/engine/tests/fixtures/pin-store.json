@@ -261,6 +261,7 @@
     "Basri's Lieutenant": "11ada25f5aa01a06f88e6c5d6c3e2eb043773ee92fcc34a2439cc3f9ef2965a3",
     "Battlefield Improvisation": "f94d8de238606b09a2b7a284f4e69dfe182380f936a0d9e6890fb54f3a3d9157",
     "Battlemage's Bracers": "62233cbab624d0018133ea1a9ea22ada9534f817d79b75cb4d5285a78438d218",
+    "Batwing Brume": "312b57f81bdb213072f53483c079dd3ce81a676c401b5ef292ea2d8faa56dd2d",
     "Beacon of Immortality": "153f104e6866d6f1bd11a93d2c31e5653a7dc8a8d51dc3ca4ba21986b2c1f956",
     "Beacon of Unrest": "e8e9347132f2e3a9e1529d4ac633e47efaa45a78780e6efb21226d155a7c58d4",
     "Beanstalk Wurm // Plant Beans": "02f950e975bf811cef8ede88a5696b037d694e2bf32db8f67bafc9c9060c6648",
@@ -2136,6 +2137,7 @@
     "Mystic Remora": "1d1cc6e3169c56b64038ea4a887b0ebe7e3898aadf6fb5b35221630fe12d04a0",
     "Mystic Sanctuary": "e893509bf714c1d47fb25d292a62e3a3c8a39c7d40915c5f97d1fcabea94688e",
     "Mystical Teachings": "86f138459dd3ec490ad510495a3773386260aa96f84c0540787cfc94616f4a9b",
+    "Mythos of Nethroi": "a4628202b6c17f5434d784a2ecf6ed018e68f0ff4eebf2426038764d289bc078",
     "N'Yami-Class Mother Ship": "9e74589aa5f7bb672468901b3af9b6dab73bc6815e403a3c5c5709afaf9acc3f",
     "Naga Fleshcrafter": "f87023fb4203b867458a26b5d741d494b4cf050879f811dedc6f43937905e02d",
     "Nahiri's Lithoforming": "a1f33631d51243edeee3e8ca8bdb0cf1a7dafe457bd7dcf5485396ba422019dd",
@@ -2854,6 +2856,7 @@
     "Shuri, Wakandan Inventor": "a245970d50597f05578458f2052bdeb9c281e5a39b84ab628f04319fb23564c0",
     "Sibylline Soothsayer": "c12de7f84e6f1ea985454445cd69ecc934b0c45ac00c44eb29d0bc3921a8b00f",
     "Sidequest: Catch a Fish // Cooking Campsite": "3b3eebbc06c3c940792c818247d282da7ef9be5e1f9de999f8020ff1a2a23cd4",
+    "Sidequest: Play Blitzball // World Champion, Celestial Weapon": "c70f4a1ddc9bf13eed9961c27aa21a836e00346af1bf899dc3ede3163671de5d",
     "Sidewinder Sliver": "ecd540702f9e1d0241e90f61017b826c94a61eddd6078ba8779faa9dc147f201",
     "Sidisi, Brood Tyrant": "f53eb63544e658df5e1d84fa200709228a91cc2f33e90dda5089dffaa841d3b9",
     "Sidisi, Regent of the Mire": "364c4fccfe6589e9059435fdb5f05afe978dfff88e659acf856834daf5f4edb6",
@@ -26448,6 +26451,36 @@
         "Treasure",
         "Menace"
       ],
+      "layout": "normal",
+      "commanderLegality": "legal",
+      "isBasicLand": false
+    },
+    "312b57f81bdb213072f53483c079dd3ce81a676c401b5ef292ea2d8faa56dd2d": {
+      "oracleId": "fc8247f5-f7b2-4fc4-a9ea-90babad5fa42",
+      "scryfallId": "279450ca-29df-430d-b803-7ce18196260e",
+      "name": "Batwing Brume",
+      "manaCost": "{1}{W/B}",
+      "cmc": 2,
+      "colors": [
+        "B",
+        "W"
+      ],
+      "colorIdentity": [
+        "B",
+        "W"
+      ],
+      "typeLine": "Instant",
+      "supertypes": [],
+      "types": [
+        "Instant"
+      ],
+      "subtypes": [],
+      "oracleText": "Prevent all combat damage that would be dealt this turn if {W} was spent to cast this spell. Each player loses 1 life for each attacking creature they control if {B} was spent to cast this spell. (Do both if {W}{B} was spent.)",
+      "power": null,
+      "toughness": null,
+      "loyalty": null,
+      "defense": null,
+      "keywords": [],
       "layout": "normal",
       "commanderLegality": "legal",
       "isBasicLand": false
@@ -76386,6 +76419,36 @@
       "commanderLegality": "legal",
       "isBasicLand": false
     },
+    "a4628202b6c17f5434d784a2ecf6ed018e68f0ff4eebf2426038764d289bc078": {
+      "oracleId": "16da72a3-d980-4dd8-99f2-8191cce00978",
+      "scryfallId": "6abc24e1-e721-471a-9efd-547f320675b0",
+      "name": "Mythos of Nethroi",
+      "manaCost": "{2}{B}",
+      "cmc": 3,
+      "colors": [
+        "B"
+      ],
+      "colorIdentity": [
+        "B",
+        "G",
+        "W"
+      ],
+      "typeLine": "Instant",
+      "supertypes": [],
+      "types": [
+        "Instant"
+      ],
+      "subtypes": [],
+      "oracleText": "Destroy target nonland permanent if it's a creature or if {G}{W} was spent to cast this spell.",
+      "power": null,
+      "toughness": null,
+      "loyalty": null,
+      "defense": null,
+      "keywords": [],
+      "layout": "normal",
+      "commanderLegality": "legal",
+      "isBasicLand": false
+    },
     "a464f12641116391a70eee59f97f326d7db24c7ae7564cbc1ab7385cd968fede": {
       "oracleId": "1065eceb-9150-4ea4-bd6d-acaabda14e00",
       "scryfallId": "2efecdd9-bd3a-4b79-92da-6485589d5bde",
@@ -92384,6 +92447,52 @@
       "layout": "normal",
       "commanderLegality": "legal",
       "isBasicLand": false
+    },
+    "c70f4a1ddc9bf13eed9961c27aa21a836e00346af1bf899dc3ede3163671de5d": {
+      "oracleId": "9c0255ff-6579-4ce4-810d-01df9922ab33",
+      "scryfallId": "31e2ad37-73cf-4858-8a3a-fc1165cd21a7",
+      "name": "Sidequest: Play Blitzball // World Champion, Celestial Weapon",
+      "manaCost": "{2}{R}",
+      "cmc": 3,
+      "colors": [
+        "R"
+      ],
+      "colorIdentity": [
+        "R"
+      ],
+      "typeLine": "Enchantment",
+      "supertypes": [],
+      "types": [
+        "Enchantment"
+      ],
+      "subtypes": [],
+      "oracleText": "At the beginning of combat on your turn, target creature you control gets +2/+0 until end of turn.\nAt the end of combat on your turn, if a player was dealt 6 or more combat damage this turn, transform this enchantment, then attach it to a creature you control.",
+      "power": null,
+      "toughness": null,
+      "loyalty": null,
+      "defense": null,
+      "keywords": [
+        "Double Overdrive",
+        "Transform",
+        "Equip",
+        "Double"
+      ],
+      "layout": "transform",
+      "commanderLegality": "legal",
+      "isBasicLand": false,
+      "backFace": {
+        "name": "World Champion, Celestial Weapon",
+        "typeLine": "Legendary Artifact — Equipment",
+        "oracleText": "Double Overdrive — Equipped creature gets +2/+0 and has double strike.\nEquip {3} ({3}: Attach to target creature you control. Equip only as a sorcery.)",
+        "manaCost": null,
+        "colors": [
+          "R"
+        ],
+        "power": null,
+        "toughness": null,
+        "loyalty": null,
+        "defense": null
+      }
     },
     "c71ac9f3dc127356e520359592492996ae6eac1f3f1250aaf77e95adf4f37ef2": {
       "oracleId": "a275f7ac-7dae-4422-875a-f34f24b6f28a",

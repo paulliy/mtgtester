@@ -10,13 +10,26 @@ import { ofType, selectMatches, type Selector } from '../cards/selector';
 import { constant } from '../cards/value';
 import type { GameGen } from '../decisions';
 import { emit } from '../log/log';
+import { matchesSelector } from './continuous';
 import { reselectTargetsAtRandom } from '../stack/retarget';
 import { spellTargetOccurrences } from '../stack/target-occurrences';
-import { moveObject, moveObjects, movePermanentsTogether } from '../state/objects';
-import { cardZoneCandidate, findPermanent, playersInApnapOrder } from '../state/queries';
+import {
+  attachPermanent,
+  canAttach,
+  moveObject,
+  moveObjects,
+  movePermanentsTogether,
+} from '../state/objects';
+import {
+  cardZoneCandidate,
+  findPermanent,
+  isCreaturePermanent,
+  playersInApnapOrder,
+} from '../state/queries';
 import type {
   EngineCardObject,
   EngineObject,
+  EnginePermanent,
   EnginePlayerState,
   EngineStackObject,
   GameContext,
@@ -39,7 +52,9 @@ type FinalAct = Extract<
       | 'returnExiledToHand'
       | 'boundToYouWhileCounter'
       | 'createTokenSizedByCounters'
-      | 'blessPaidSpell';
+      | 'blessPaidSpell'
+      | 'ifColorsSpent'
+      | 'attachSourceToOneOfYours';
   }
 >;
 
@@ -49,6 +64,9 @@ interface FinalTools {
   eventPlayer: () => EnginePlayerState;
   /** The source as it is, or as it last was: what it exiled stays linked to it (CR 607.2a). */
   linkedSource: () => { exiledWithIds?: string[] } | undefined;
+  source: () => EnginePermanent | undefined;
+  /** The colors of the mana spent to cast this spell. */
+  colorsSpent: readonly string[];
   /** A copy of a spell under the controller's control, keeping its targets. */
   copy: (spell: EngineStackObject) => GameGen<EngineStackObject | undefined>;
   exiled: (cards: readonly (EngineObject | null)[]) => void;
@@ -332,6 +350,40 @@ export function* resolveFinalAct(
           },
         },
       ]);
+      return;
+    }
+    case 'ifColorsSpent': {
+      const target =
+        effect.target === undefined
+          ? undefined
+          : findPermanent(ctx, tools.ref(effect.target) as ObjectId);
+      const met =
+        effect.colors.every((color) => tools.colorsSpent.includes(color)) ||
+        (target !== undefined &&
+          effect.filter !== undefined &&
+          matchesSelector(ctx, target, effect.filter, {
+            cardId: source.cardId,
+            controllerId: source.controllerId,
+          }));
+      if (met) yield* tools.run(effect.then);
+      return;
+    }
+    case 'attachSourceToOneOfYours': {
+      const equipment = tools.source();
+      if (equipment === undefined) return;
+      const host = yield* chooseCard(ctx, {
+        player: controller.id,
+        prompt: `${equipment.name}: attach it to a creature you control`,
+        cards: state.battlefield.filter(
+          (perm) =>
+            perm.controllerId === controller.id &&
+            isCreaturePermanent(ctx, perm) &&
+            canAttach(ctx, equipment, perm),
+        ),
+        type: 'attach',
+        verb: 'Attach',
+      });
+      if (host !== null) attachPermanent(ctx, equipment, host);
       return;
     }
     case 'blessPaidSpell': {

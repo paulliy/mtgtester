@@ -22062,5 +22062,22 @@ export function coverageFlows(h: Helpers): Record<string, Flow> {
       await cardChoice(page, 'Island', 'Return').click();
       await passStackUntil(page, hand(page, 'Island'));
     },
+    'mythos-of-nethroi-pays-the-colors': async (page) => {
+      await castTargeting(page, 'Mythos of Nethroi', ['P2', 'Scenario Gem']);
+      await passStackUntil(page, inZone(page, 'P2', 'Graveyard', 'Scenario Gem'));
+    },
+    'batwing-brume-does-both': async (page) => {
+      // Hold it until P2 attacks.
+      await passUntil(page, logLine(page, /attack/));
+      await castOnly(page, 'Batwing Brume');
+      await passUntil(page, life(page, 'P2').filter({ hasText: '38' }));
+      await passStackUntil(page, life(page, 'P1').filter({ hasText: '40' }));
+    },
+    'sidequest-play-blitzball-wins-the-cup': async (page) => {
+      await attack(page, [['Scenario Brute', 'P2']]);
+      await passUntil(page, life(page, 'P2').filter({ hasText: '34' }));
+      await passUntil(page, permanent(page, 'P1', 'World Champion, Celestial Weapon').first());
+      await passStackUntil(page, powerToughness(page, 'P1', 'Scenario Brute', '8/4'));
+    },
   };
 }

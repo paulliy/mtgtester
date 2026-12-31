@@ -150,6 +150,8 @@ export type Condition =
   | { kind: 'opponentDiscardedThisTurn' }
   /** "an opponent was dealt combat damage by a legendary creature this turn" (Blitzball) */
   | { kind: 'opponentCombatDamagedByLegendaryThisTurn' }
+  /** "If a player was dealt 6 or more combat damage this turn" (Sidequest: Play Blitzball). */
+  | { kind: 'playerDealtCombatDamageThisTurn'; minDamage: number }
   /** "during extra turns" (Medomai the Ageless): the turn was given by an effect (CR 500.7). */
   | { kind: 'extraTurn' }
   /** "creatures you control have total power 10 or greater" (Mosswort Bridge). */
@@ -569,6 +571,7 @@ export function isChoiceCondition(condition: Condition): boolean {
     case 'sourceYouControlledDealtDamageThisTurn':
     case 'opponentDiscardedThisTurn':
     case 'opponentCombatDamagedByLegendaryThisTurn':
+    case 'playerDealtCombatDamageThisTurn':
     case 'extraTurn':
     case 'totalCreaturePower':
     case 'isUntapped':
@@ -935,6 +938,10 @@ export function evaluateCondition(
     case 'opponentCombatDamagedByLegendaryThisTurn':
       return opponentsOf(ctx, source.controllerId).some(
         (player) => ctx.state.turnHistory?.combatDamagedByLegendaryCreature?.[player.id] === true,
+      );
+    case 'playerDealtCombatDamageThisTurn':
+      return Object.values(ctx.state.turnHistory?.combatDamageToPlayers ?? {}).some(
+        (amount) => amount >= condition.minDamage,
       );
     case 'extraTurn':
       return ctx.state.currentExtraTurnId !== undefined;

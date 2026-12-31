@@ -1987,6 +1987,16 @@ export const RUNNER_SCENARIO_FILES: ReadonlyArray<{ name: string; file: CardScen
     ),
   },
   {
+    name: 'batwing-brume.json',
+    file: scenarioFile(
+      'batwing-brume.json',
+      readFileSync(
+        new URL('../../../../packages/engine/tests/scenarios/batwing-brume.json', import.meta.url),
+        'utf8',
+      ),
+    ),
+  },
+  {
     name: 'beacon-of-immortality.json',
     file: scenarioFile(
       'beacon-of-immortality.json',
@@ -15428,6 +15438,19 @@ export const RUNNER_SCENARIO_FILES: ReadonlyArray<{ name: string; file: CardScen
     ),
   },
   {
+    name: 'mythos-of-nethroi.json',
+    file: scenarioFile(
+      'mythos-of-nethroi.json',
+      readFileSync(
+        new URL(
+          '../../../../packages/engine/tests/scenarios/mythos-of-nethroi.json',
+          import.meta.url,
+        ),
+        'utf8',
+      ),
+    ),
+  },
+  {
     name: 'naga-fleshcrafter.json',
     file: scenarioFile(
       'naga-fleshcrafter.json',
@@ -20618,6 +20641,19 @@ export const RUNNER_SCENARIO_FILES: ReadonlyArray<{ name: string; file: CardScen
       readFileSync(
         new URL(
           '../../../../packages/engine/tests/scenarios/sidequest-catch-a-fish.json',
+          import.meta.url,
+        ),
+        'utf8',
+      ),
+    ),
+  },
+  {
+    name: 'sidequest-play-blitzball-world-champion-celestial-weapon.json',
+    file: scenarioFile(
+      'sidequest-play-blitzball-world-champion-celestial-weapon.json',
+      readFileSync(
+        new URL(
+          '../../../../packages/engine/tests/scenarios/sidequest-play-blitzball-world-champion-celestial-weapon.json',
           import.meta.url,
         ),
         'utf8',

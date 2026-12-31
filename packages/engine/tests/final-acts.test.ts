@@ -61,6 +61,13 @@ describe('reading the cards', () => {
       'Artifact',
     );
     near(
+      'Destroy target nonland permanent if it’s a creature or if {G}{U} was spent to cast this spell.',
+      'Instant',
+    );
+    near(
+      'At the end of combat on your turn, if a player was dealt 6 or more damage this turn, transform this enchantment, then attach it to a creature you control.',
+    );
+    near(
       'Whenever a player puts a nontoken creature onto the battlefield, that player returns two lands they control to their owner’s hand.',
     );
   });
@@ -205,9 +212,6 @@ const has = (player: 'P1' | 'P2', ...names: string[]) =>
   inZone(player, 'battlefield', { has: names });
 const lacks = (player: 'P1' | 'P2', ...names: string[]) =>
   inZone(player, 'battlefield', { lacks: names });
-const nextMain = { throughPrecombatMains: 1 } as const;
-/** P4's turn, so that P1's upkeep comes next. */
-const beforeMine = { turn: { player: 'P4' as const, number: 4 }, continue: nextMain };
 
 describe('storms that take a cast spell apart', () => {
   it('possibility-storm — Possibility Storm: a card that shares a type, then all of it goes under', () => {
@@ -632,6 +636,89 @@ describe('counters', () => {
       seats: board([burden, ...lands('Mountain', 4)], ['Lab Rally', 'Lab Relic']),
       script: [p1('/^Cast Lab Rally/'), p1('/^Cast Lab Relic/')],
       expect: [onField('Bear', 'Lab Relic'), inZone('P1', 'hand', { lacks: ['Mountain'] })],
+    });
+  });
+});
+
+describe('mana and combat damage looked back at', () => {
+  const mythos = 'Mythos of Nethroi';
+  const destroy = (sources: string[], target: string): Play => ({
+    seats: { ...board(sources, [mythos]), P2: { battlefield: ['Lab Bear', 'Lab Relic'] } },
+    script: [p1('/^Cast Mythos of Nethroi/', [target])],
+  });
+
+  it('mythos-of-nethroi — Mythos of Nethroi: a creature always, anything else for {G}{W}', () => {
+    play(mythos, {
+      ...destroy(lands('Swamp', 3), 'Lab Bear'),
+      expect: [dead('P2', 'Lab Bear')],
+    });
+    play(mythos, {
+      ...destroy(lands('Swamp', 3), 'Lab Relic'),
+      expect: [has('P2', 'Lab Relic')],
+    });
+    // Both colors are needed. The payment finds them although other lands could pay.
+    play(mythos, {
+      ...destroy(['Swamp', 'Swamp', 'Forest'], 'Lab Relic'),
+      expect: [has('P2', 'Lab Relic')],
+    });
+    play(mythos, {
+      ...destroy(['Swamp', 'Swamp', 'Island', 'Forest', 'Plains'], 'Lab Relic'),
+      expect: [dead('P2', 'Lab Relic')],
+    });
+  });
+
+  it('batwing-brume — Batwing Brume: each color does its own half', () => {
+    const brume = 'Batwing Brume';
+    const spec = (...sources: string[]): Play => ({
+      ...theirTurn,
+      continue: throughCombat,
+      end: 'gameOver',
+      seats: {
+        ...board(sources, [brume]),
+        P2: { battlefield: ['Lab Bear', 'Lab Cub', 'Lab Brute'] },
+      },
+      script: [
+        // It is an instant: hold it until they attack.
+        p2('Declare attackers', ['P1', 'P1', '__no_attack__']),
+        p1('/^Cast Batwing Brume/'),
+      ],
+    });
+    play(brume, { ...spec('Plains', 'Swamp'), expect: [life('P1', 40), life('P2', 38)] });
+    play(brume, { ...spec('Plains', 'Plains'), expect: [life('P1', 40), life('P2', 40)] });
+    play(brume, { ...spec('Swamp', 'Swamp'), expect: [life('P1', 36), life('P2', 38)] });
+  });
+
+  it('sidequest-play-blitzball — Sidequest: Play Blitzball: six combat damage to one player', () => {
+    const quest = 'Sidequest: Play Blitzball // World Champion, Celestial Weapon';
+    const spec = (mine: string[], attacks: string[], ...after: Play['script']): Play => ({
+      continue: throughCombat,
+      end: 'gameOver',
+      seats: board([quest, ...mine]),
+      script: [
+        ...(mine.length > 1 ? [aim(mine[0] as string)] : []),
+        p1('Declare attackers', attacks),
+        ...after,
+      ],
+    });
+    const champion = 'World Champion, Celestial Weapon';
+    play(quest, {
+      ...spec(['Lab Brute'], ['P2']),
+      expect: [
+        life('P2', 34),
+        onField(champion),
+        stats('Lab Brute', 8, 4),
+        { keywords: { card: 'Lab Brute', has: ['double strike'] } },
+      ],
+    });
+    // Two attackers add up, and you choose who gets the weapon.
+    play(quest, {
+      ...spec(['Lab Bear', 'Lab Cub'], ['P2', 'P2'], p1('/Lab Cub/')),
+      expect: [life('P2', 34), onField(champion), stats('Lab Cub', 4, 2)],
+    });
+    // Four and two to different players is no six to one.
+    play(quest, {
+      ...spec(['Lab Bear', 'Lab Cub'], ['P2', 'P3']),
+      expect: [life('P2', 36), life('P3', 38), lacks('P1', champion)],
     });
   });
 });

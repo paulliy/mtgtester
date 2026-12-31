@@ -202,6 +202,8 @@ export const EFFECT_REFERENCE_CONTRACTS = {
   boundToYouWhileCounter: { target: permanent },
   createTokenSizedByCounters: {},
   blessPaidSpell: {},
+  ifColorsSpent: { target: optionalRef(permanent) },
+  attachSourceToOneOfYours: {},
   gambleTriggerObject: {},
   nextAttackThisTurn: {},
   exileRandomOpponentsTop: {},

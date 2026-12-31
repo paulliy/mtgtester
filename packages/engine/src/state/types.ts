@@ -1837,6 +1837,8 @@ export interface TurnHistory {
   damagedPlayers?: Record<ObjectId, PlayerId[]>;
   /** The damage each source has dealt, under the player who controlled it then (Dragon Cultist). */
   damageBySource?: Record<PlayerId, Record<string, number>>;
+  /** The combat damage each player was dealt this turn (Sidequest: Play Blitzball). */
+  combatDamageToPlayers?: Record<PlayerId, number>;
   /** Players dealt combat damage by a legendary creature (Blitzball). */
   combatDamagedByLegendaryCreature?: Record<PlayerId, true>;
   /** Players a permanent was put into the hand of from the battlefield (by owner). */

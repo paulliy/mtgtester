@@ -9,7 +9,7 @@ import { castingCheckpoint } from './checkpoint';
 import { countBounds, isCountSlot } from '../targets/count-bounds';
 import { describeTargetForLog, dividedOver } from '../targets/division';
 import { countTargetsCanComplete, type CountedTargetChoices } from '../targets/announcement';
-import { chooseSpellPayment, planSpellPayment } from '../mana/spell-payment';
+import { chooseSpellPayment, paidColorsRead, planSpellPayment } from '../mana/spell-payment';
 /**
  * Shared casting entry point extracted from priority actions. Resolution permissions are
  * migrated here incrementally; this module owns configuration, targeting, payment, and casts.
@@ -1615,6 +1615,9 @@ function* proposeCast(
       treasureManaSpent: manaPayment.treasureManaSpent,
       snowManaSpent: manaPayment.snowManaSpent,
       colorsOfManaSpent: manaPayment.colorsOfManaSpent,
+      ...(paidColorsRead(printedSpellDef).length > 0
+        ? { manaColorsSpent: manaPayment.manaColorsSpent }
+        : {}),
       ...costFacts,
     },
   });

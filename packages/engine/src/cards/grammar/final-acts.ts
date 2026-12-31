@@ -93,6 +93,12 @@ function finalBodies(r: Reading): Result {
         to: 'hand',
       },
     ];
+  // Sidequest: Play Blitzball.
+  if (
+    /^transform (?:~|this enchantment), then attach it to a creature you control$/.test(body) &&
+    watches(r, 'endOfCombat')
+  )
+    return [{ op: 'transformSelf' }, { op: 'attachSourceToOneOfYours' }];
   // Gutter Grime.
   const grime = body.match(
     /^put an? ([a-z]+) counter on ~, then create a green ooze creature token with "~'s power and toughness are each equal to the number of ([a-z]+) counters on ~\.?"$/,
@@ -135,6 +141,44 @@ export const FINAL_BLOCKS: readonly (readonly [RegExp, Block])[] = [
           everyController: true,
           count: { min: 0, max: Infinity },
         }),
+      },
+    ],
+  ],
+  // Mythos of Nethroi.
+  [
+    /^destroy target nonland permanent if it's a creature or if \{g\}\{w\} was spent to cast (?:~|this spell)$/,
+    (_m, slot) => {
+      const target = slot({ kind: 'permanent', filter: not(LAND) });
+      return [
+        {
+          op: 'ifColorsSpent',
+          colors: ['G', 'W'],
+          target,
+          filter: CREATURE,
+          then: [{ op: 'destroy', target }],
+        },
+      ];
+    },
+  ],
+  // Batwing Brume.
+  [
+    /^prevent all combat damage that would be dealt this turn if \{w\} was spent to cast (?:~|this spell)[.;] each player loses 1 life for each attacking creature they control if \{b\} was spent to cast (?:~|this spell)$/,
+    () => [
+      { op: 'ifColorsSpent', colors: ['W'], then: [{ op: 'preventCombatDamageAll' }] },
+      {
+        op: 'ifColorsSpent',
+        colors: ['B'],
+        then: [
+          {
+            op: 'eachPlayerLosesLife',
+            perPlayer: true,
+            amount: {
+              kind: 'countPermanents',
+              selector: allOf(CREATURE, { kind: 'combatRole', role: 'attacking' }),
+              scope: 'you',
+            },
+          },
+        ],
       },
     ],
   ],

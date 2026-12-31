@@ -2526,6 +2526,20 @@ export type Effect =
    * "It enters with an additional +1/+1 counter on it and gains hexproof until your next turn"
    * (Jade Orb of Dragonkind): the spell this mana was spent on, filled in as it is paid.
    */
+  /**
+   * "Destroy target nonland permanent if it's a creature or if {G}{W} was spent to cast this spell"
+   * (Mythos of Nethroi), "Prevent all combat damage … if {W} was spent" (Batwing Brume): `then`
+   * happens when mana of every one of `colors` was spent, or when `target` matches `filter`.
+   */
+  | {
+      op: 'ifColorsSpent';
+      colors: string[];
+      target?: EffectRef;
+      filter?: Selector;
+      then: Effect[];
+    }
+  /** "Then attach it to a creature you control", this Equipment to one chosen as it resolves. */
+  | { op: 'attachSourceToOneOfYours' }
   | { op: 'blessPaidSpell'; counter: string; keyword: KeywordAbility; stackObjectId?: string }
   /** "The next time that creature would deal combat damage this turn", the same (Impulsive Maneuvers). */
   | { op: 'gambleTriggerObject'; won: boolean }

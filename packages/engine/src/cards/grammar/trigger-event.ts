@@ -865,6 +865,14 @@ function parseMoreTriggerHeads(firstLine: string, card: OracleCard): ParsedTrigg
     if (player === 'enchanted' && !card.subtypes.includes('Aura')) return null;
     return { heads: [{ when, player }], body: step[3] as string, ...none };
   }
+  // "At the end of combat on your turn, …" (Sidequest: Play Blitzball).
+  const combatEnd = firstLine.match(/^at the end of combat on your turn, (.*)$/);
+  if (combatEnd !== null)
+    return {
+      heads: [{ when: 'endOfCombat', player: 'you' }],
+      body: combatEnd[1] as string,
+      ...none,
+    };
   // "At the beginning of the upkeep of enchanted creature's controller" (Stab Wound).
   const hostUpkeep = firstLine.match(
     /^at the beginning of the upkeep of enchanted (?:creature|permanent|land|artifact)'s controller, (.*)$/,

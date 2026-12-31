@@ -96,6 +96,8 @@ export interface ValueScope {
   snowManaSpent?: number;
   /** How many colors of mana were spent to cast this spell (converge, sunburst). */
   colorsOfManaSpent?: number;
+  /** The colors themselves, for "if {G}{W} was spent to cast this spell" (Mythos of Nethroi). */
+  manaColorsSpent?: readonly string[];
   /** Life paid to activate the ability that fired an `activatesAbility` trigger (Verrak). */
   lifePaid?: number;
   /** Energy paid by a preceding variable-payment effect in this same resolution. */
@@ -227,6 +229,7 @@ export type TriggerScope = Pick<
   | 'artifactManaSpent'
   | 'snowManaSpent'
   | 'colorsOfManaSpent'
+  | 'manaColorsSpent'
   | 'eventPlayerId'
   | 'attackGroupIds'
   | 'eventGroupIds'

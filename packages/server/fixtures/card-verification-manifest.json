@@ -67913,6 +67913,85 @@
         }
       ],
       "gameplayAiScenarioIds": []
+    },
+    "16da72a3-d980-4dd8-99f2-8191cce00978": {
+      "name": "Mythos of Nethroi",
+      "oracleSha256": "a4628202b6c17f5434d784a2ecf6ed018e68f0ff4eebf2426038764d289bc078",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "Destroy target nonland permanent if it's a creature or if {G}{W} was spent to cast this spell.",
+          "implementation": [
+            "engine: the colors of the mana spent are remembered with the spell, and the payment looks for the ones it asks about"
+          ],
+          "engineTestIds": [
+            "cards/mythos-of-nethroi.test.ts::mythos-of-nethroi-pays-the-colors",
+            "final-acts.test.ts::mythos-of-nethroi — Mythos of Nethroi: a creature always, anything else for {G}{W}"
+          ],
+          "viewerScenarioIds": ["mythos-of-nethroi-pays-the-colors"]
+        }
+      ],
+      "gameplayAiScenarioIds": []
+    },
+    "fc8247f5-f7b2-4fc4-a9ea-90babad5fa42": {
+      "name": "Batwing Brume",
+      "oracleSha256": "312b57f81bdb213072f53483c079dd3ce81a676c401b5ef292ea2d8faa56dd2d",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "Prevent all combat damage that would be dealt this turn if {W} was spent to cast this spell. Each player loses 1 life for each attacking creature they control if {B} was spent to cast this spell. (Do both if {W}{B} was spent.)",
+          "implementation": ["engine: each half checks its own color of mana spent"],
+          "engineTestIds": [
+            "cards/batwing-brume.test.ts::batwing-brume-does-both",
+            "final-acts.test.ts::batwing-brume — Batwing Brume: each color does its own half"
+          ],
+          "viewerScenarioIds": ["batwing-brume-does-both"]
+        }
+      ],
+      "gameplayAiScenarioIds": []
+    },
+    "9c0255ff-6579-4ce4-810d-01df9922ab33": {
+      "name": "Sidequest: Play Blitzball // World Champion, Celestial Weapon",
+      "oracleSha256": "c70f4a1ddc9bf13eed9961c27aa21a836e00346af1bf899dc3ede3163671de5d",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "At the beginning of combat on your turn, target creature you control gets +2/+0 until end of turn.",
+          "implementation": ["interpreter: +2/+0 at your combat"],
+          "engineTestIds": [
+            "cards/sidequest-play-blitzball-world-champion-celestial-weapon.test.ts::sidequest-play-blitzball-wins-the-cup",
+            "final-acts.test.ts::sidequest-play-blitzball — Sidequest: Play Blitzball: six combat damage to one player"
+          ],
+          "viewerScenarioIds": ["sidequest-play-blitzball-wins-the-cup"]
+        },
+        {
+          "oracleText": "At the end of combat on your turn, if a player was dealt 6 or more combat damage this turn, transform this enchantment, then attach it to a creature you control.",
+          "implementation": [
+            "engine: the combat damage each player was dealt is counted; it transforms and is attached to one of your creatures"
+          ],
+          "engineTestIds": [
+            "cards/sidequest-play-blitzball-world-champion-celestial-weapon.test.ts::sidequest-play-blitzball-wins-the-cup",
+            "final-acts.test.ts::sidequest-play-blitzball — Sidequest: Play Blitzball: six combat damage to one player"
+          ],
+          "viewerScenarioIds": ["sidequest-play-blitzball-wins-the-cup"]
+        },
+        {
+          "oracleText": "Double Overdrive — Equipped creature gets +2/+0 and has double strike.",
+          "implementation": ["interpreter: +2/+0 and double strike"],
+          "engineTestIds": [
+            "cards/sidequest-play-blitzball-world-champion-celestial-weapon.test.ts::sidequest-play-blitzball-wins-the-cup",
+            "final-acts.test.ts::sidequest-play-blitzball — Sidequest: Play Blitzball: six combat damage to one player"
+          ],
+          "viewerScenarioIds": ["sidequest-play-blitzball-wins-the-cup"]
+        },
+        {
+          "oracleText": "Equip {3} ({3}: Attach to target creature you control. Equip only as a sorcery.)",
+          "implementation": ["interpreter: equip"],
+          "engineTestIds": [],
+          "viewerScenarioIds": []
+        }
+      ],
+      "gameplayAiScenarioIds": []
     }
   }
 }

@@ -412,6 +412,7 @@ const conditionShapes = {
   sourceYouControlledDealtDamageThisTurn: { minDamage: finite },
   opponentDiscardedThisTurn: {},
   opponentCombatDamagedByLegendaryThisTurn: {},
+  playerDealtCombatDamageThisTurn: { minDamage: finite },
   extraTurn: {},
   totalCreaturePower: {
     scope: oneOf('you', 'opponents', 'all'),
@@ -719,6 +720,8 @@ const effectExpressions = {
   boundToYouWhileCounter: { counter: text },
   createTokenSizedByCounters: { counter: text },
   blessPaidSpell: { counter: text },
+  ifColorsSpent: { filter: optional(selector) },
+  attachSourceToOneOfYours: {},
   gambleTriggerObject: {},
   nextAttackThisTurn: {},
   exileRandomOpponentsTop: {},

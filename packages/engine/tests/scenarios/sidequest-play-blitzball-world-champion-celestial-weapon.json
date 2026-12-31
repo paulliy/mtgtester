@@ -1,0 +1,64 @@
+{
+  "schemaVersion": 1,
+  "card": "Sidequest: Play Blitzball // World Champion, Celestial Weapon",
+  "supportCards": [
+    {
+      "name": "Scenario Brute",
+      "typeLine": "Creature — Ogre",
+      "manaCost": "{3}",
+      "oracleText": "",
+      "power": "4",
+      "toughness": "4"
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "sidequest-play-blitzball-wins-the-cup",
+      "title": "Sidequest: Play Blitzball: world champion",
+      "clauses": [1, 2, 3],
+      "instructions": ["Attack P2 with Scenario Brute. The Sidequest gives it +2/+0."],
+      "expectedOutcome": "P2 is dealt 6 combat damage. The Sidequest becomes World Champion, Celestial Weapon, attached to Scenario Brute.",
+      "continue": {
+        "throughCombat": true,
+        "toPostcombatMain": true
+      },
+      "end": "gameOver",
+      "seats": {
+        "P1": {
+          "battlefield": [
+            "Sidequest: Play Blitzball // World Champion, Celestial Weapon",
+            "Scenario Brute"
+          ]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "Declare attackers",
+          "targets": ["P2"]
+        }
+      ],
+      "expect": [
+        {
+          "life": {
+            "player": "P2",
+            "equals": 34
+          }
+        },
+        {
+          "stats": {
+            "card": "Scenario Brute",
+            "power": 8,
+            "toughness": 4
+          }
+        },
+        {
+          "keywords": {
+            "card": "Scenario Brute",
+            "has": ["double strike"]
+          }
+        }
+      ]
+    }
+  ]
+}

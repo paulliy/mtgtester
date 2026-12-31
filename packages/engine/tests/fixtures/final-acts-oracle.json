@@ -33,6 +33,39 @@
       }
     },
     {
+      "sha256": "312b57f81bdb213072f53483c079dd3ce81a676c401b5ef292ea2d8faa56dd2d",
+      "card": {
+        "oracleId": "fc8247f5-f7b2-4fc4-a9ea-90babad5fa42",
+        "scryfallId": "279450ca-29df-430d-b803-7ce18196260e",
+        "name": "Batwing Brume",
+        "manaCost": "{1}{W/B}",
+        "cmc": 2,
+        "colors": [
+          "B",
+          "W"
+        ],
+        "colorIdentity": [
+          "B",
+          "W"
+        ],
+        "typeLine": "Instant",
+        "supertypes": [],
+        "types": [
+          "Instant"
+        ],
+        "subtypes": [],
+        "oracleText": "Prevent all combat damage that would be dealt this turn if {W} was spent to cast this spell. Each player loses 1 life for each attacking creature they control if {B} was spent to cast this spell. (Do both if {W}{B} was spent.)",
+        "power": null,
+        "toughness": null,
+        "loyalty": null,
+        "defense": null,
+        "keywords": [],
+        "layout": "normal",
+        "commanderLegality": "legal",
+        "isBasicLand": false
+      }
+    },
+    {
       "sha256": "7a129a01bf0ccddc4723c2750de6ff8aa3526c624467bd90aab26ddb89307ab6",
       "card": {
         "oracleId": "3d177c04-9aa3-44b8-bbe4-df5de23a4ce6",
@@ -285,6 +318,39 @@
       }
     },
     {
+      "sha256": "a4628202b6c17f5434d784a2ecf6ed018e68f0ff4eebf2426038764d289bc078",
+      "card": {
+        "oracleId": "16da72a3-d980-4dd8-99f2-8191cce00978",
+        "scryfallId": "6abc24e1-e721-471a-9efd-547f320675b0",
+        "name": "Mythos of Nethroi",
+        "manaCost": "{2}{B}",
+        "cmc": 3,
+        "colors": [
+          "B"
+        ],
+        "colorIdentity": [
+          "B",
+          "G",
+          "W"
+        ],
+        "typeLine": "Instant",
+        "supertypes": [],
+        "types": [
+          "Instant"
+        ],
+        "subtypes": [],
+        "oracleText": "Destroy target nonland permanent if it's a creature or if {G}{W} was spent to cast this spell.",
+        "power": null,
+        "toughness": null,
+        "loyalty": null,
+        "defense": null,
+        "keywords": [],
+        "layout": "normal",
+        "commanderLegality": "legal",
+        "isBasicLand": false
+      }
+    },
+    {
       "sha256": "cf5e1ef4516f346c02b414a1ce8a1db4e524811c2e24d87c8d81f681b053f0c2",
       "card": {
         "oracleId": "8104e454-77f5-4d38-894e-41ed0d74c17c",
@@ -344,6 +410,55 @@
         "layout": "normal",
         "commanderLegality": "legal",
         "isBasicLand": false
+      }
+    },
+    {
+      "sha256": "c70f4a1ddc9bf13eed9961c27aa21a836e00346af1bf899dc3ede3163671de5d",
+      "card": {
+        "oracleId": "9c0255ff-6579-4ce4-810d-01df9922ab33",
+        "scryfallId": "31e2ad37-73cf-4858-8a3a-fc1165cd21a7",
+        "name": "Sidequest: Play Blitzball // World Champion, Celestial Weapon",
+        "manaCost": "{2}{R}",
+        "cmc": 3,
+        "colors": [
+          "R"
+        ],
+        "colorIdentity": [
+          "R"
+        ],
+        "typeLine": "Enchantment",
+        "supertypes": [],
+        "types": [
+          "Enchantment"
+        ],
+        "subtypes": [],
+        "oracleText": "At the beginning of combat on your turn, target creature you control gets +2/+0 until end of turn.\nAt the end of combat on your turn, if a player was dealt 6 or more combat damage this turn, transform this enchantment, then attach it to a creature you control.",
+        "power": null,
+        "toughness": null,
+        "loyalty": null,
+        "defense": null,
+        "keywords": [
+          "Double Overdrive",
+          "Transform",
+          "Equip",
+          "Double"
+        ],
+        "layout": "transform",
+        "commanderLegality": "legal",
+        "isBasicLand": false,
+        "backFace": {
+          "name": "World Champion, Celestial Weapon",
+          "typeLine": "Legendary Artifact — Equipment",
+          "oracleText": "Double Overdrive — Equipped creature gets +2/+0 and has double strike.\nEquip {3} ({3}: Attach to target creature you control. Equip only as a sorcery.)",
+          "manaCost": null,
+          "colors": [
+            "R"
+          ],
+          "power": null,
+          "toughness": null,
+          "loyalty": null,
+          "defense": null
+        }
       }
     }
   ]

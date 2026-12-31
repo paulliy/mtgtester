@@ -1224,6 +1224,8 @@ export function* dealDamageToPlayer(
       byObject[source.id] = [...(byObject[source.id] ?? []), target.id];
   }
   if (opts.combat) {
+    const taken = ((ctx.state.turnHistory ??= {}).combatDamageToPlayers ??= {});
+    taken[target.id] = (taken[target.id] ?? 0) + amount;
     const dealer = ctx.state.battlefield.find((permanent) => permanent.id === source.id);
     const facts = dealer === undefined ? undefined : computeCharacteristics(ctx, dealer);
     if (facts?.types.includes('Creature') && facts.supertypes.includes('Legendary'))
@@ -5170,11 +5172,15 @@ function* executeAbilityEffects(
       case 'boundToYouWhileCounter':
       case 'createTokenSizedByCounters':
       case 'blessPaidSpell':
+      case 'ifColorsSpent':
+      case 'attachSourceToOneOfYours':
         yield* resolveFinalAct(ctx, source, controller, effect, {
           ref,
           chosen: (slot) => chosenReferents(slot),
           eventPlayer: () => drawRecipient('eventPlayer'),
           linkedSource: () => sourceObjectState(ctx, scope),
+          source: sourcePermanent,
+          colorsSpent: scope.manaColorsSpent ?? [],
           copy: (spell) => copySpellOnStack(ctx, spell, controller.id, source.name, false),
           exiled: noteExiledCards,
           run: (effects) => runWith(effects),
@@ -21506,6 +21512,8 @@ export function* payManaCost(
   artifactManaSpent: number;
   snowManaSpent: number;
   colorsOfManaSpent: number;
+  /** Those colors. */
+  manaColorsSpent: string[];
   manaSpent: number;
   /** Creatures tapped for convoke: each paid one mana of the cost (CR 702.51a). */
   creaturesConvoked: number;
@@ -21829,6 +21837,14 @@ export function* payManaCost(
   const manaSpent =
     totalPips(paidManaCost) - spent.filter((entry) => entry.convoked === true).length;
   if (purpose.kind === 'castSpell') noteManaSpent(ctx, player.id, manaSpent);
+  // A creature tapped for convoke isn't mana, so it counts for no color.
+  const manaColorsSpent = [
+    ...new Set(
+      spent
+        .filter((entry) => entry.convoked !== true && entry.symbol !== 'C')
+        .map((entry) => entry.symbol as string),
+    ),
+  ];
   return {
     ...(hasteGrants.length === 0
       ? {}
@@ -21856,12 +21872,8 @@ export function* payManaCost(
         : 0,
     snowManaSpent:
       purpose.kind === 'castSpell' ? spent.filter((entry) => entry.snow === true).length : 0,
-    // A creature tapped for convoke isn't mana, so it counts for no color.
-    colorsOfManaSpent: new Set(
-      spent
-        .filter((entry) => entry.convoked !== true && entry.symbol !== 'C')
-        .map((entry) => entry.symbol),
-    ).size,
+    colorsOfManaSpent: manaColorsSpent.length,
+    manaColorsSpent,
     manaSpent,
     creaturesConvoked: spent.filter((entry) => entry.convoked === true).length,
     convokedByIds,
