@@ -3,8 +3,8 @@
  * - "This ability triggers only once each turn" on non-object heads (Poetic Ingenuity, Basim Ibn
  *   Ishaq, Harnesser of Storms): a second event that turn makes no trigger at all (CR 603.2h).
  * - "Do this only once each turn" after an optional trigger (Nykthos Paragon, Ondu
- *   Spiritdancer): the trigger still happens each time, but once the player has said yes that
- *   turn, later instances do nothing.
+ *   Spiritdancer): the trigger happens each time until the player has said yes that turn, and
+ *   not again after that (CR 603.2h).
  * - "Reveal/Look at the top N cards. You may put a <filter> card from among them into your hand.
  *   Put the rest into your graveyard." (Satyr Wayfinder, Grisly Salvage).
  * - "Mill N cards. You may put a <filter> card from among them into your hand." (Eerie
@@ -169,7 +169,8 @@ describe('batch 43', () => {
           ],
           expect: [
             { event: { type: 'tokenCreated', count: 1 } },
-            { event: { type: 'triggerSkippedNoChoice', count: 2 } },
+            // Once it has been done, the ability doesn't trigger again that turn (CR 603.2h).
+            { event: { type: 'triggerSkippedNoChoice', count: 0 } },
           ],
         },
         [glyph],
@@ -196,7 +197,8 @@ describe('batch 43', () => {
           ],
           expect: [
             { event: { type: 'tokenCreated', count: 1 } },
-            { event: { type: 'triggerSkippedNoChoice', count: 1 } },
+            // The copy it made is an enchantment entering after the yes: no trigger (CR 603.2h).
+            { event: { type: 'triggerSkippedNoChoice', count: 0 } },
           ],
         },
         [glyph],
