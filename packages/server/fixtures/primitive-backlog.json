@@ -16,7 +16,9 @@
     "Conditions on the triggering object or event player",
     "Count of distinct names/powers",
     "Count of objects affected by the previous effect",
+    "Counterspell riders",
     "Cross-player hand and graveyard comparison values",
+    "Damage prevention variants",
     "Devour",
     "Division/halving Value",
     "Dynamic mana-value comparand in selectors",
@@ -127,21 +129,21 @@
     },
     {
       "rank": 4,
-      "feature": "Damage prevention variants",
-      "description": "Add permanent prevent combat damage dealt by self and colored-source damage shields.",
+      "feature": "Another player's optional choice on resolution",
+      "description": "Add an effect where another player decides on resolution (opponent may sacrifice, each player may discard, defending player may let you draw) with a fallback branch.",
       "cards": 1,
       "weightedCards": 1,
-      "weightedDecks": 54401,
-      "slotShare": 0.00006471,
+      "weightedDecks": 50438,
+      "slotShare": 0.00005999,
       "xmageKnown": 0,
       "members": [
         {
-          "name": "Surge of Salvation",
-          "rank": 3042,
-          "decks": 54401,
+          "name": "Orzhov Advokist",
+          "rank": 3271,
+          "decks": 50438,
           "xmageBucket": "xmage-custom-classes",
           "trial": "docs/reviews/card-compiler-trial-02",
-          "reason": "The damage prevention cannot be limited to black or red sources, since createDamageShield has no color filter."
+          "reason": "The schema cannot say that only the players who put counters are then barred from attacking you until your next turn; eachPlayerMayPutCountersAndGoad would add an unwanted goad, and no restriction op is conditioned on that choice."
         }
       ]
     },
@@ -149,20 +151,12 @@
       "rank": 5,
       "feature": "Turn-history conditions",
       "description": "Add conditions for this-turn history: attacked, descended, any player (incl. you) lost N life, nonland permanent left battlefield / spell warped, Pirates dealt combat damage, creatures died under your control.",
-      "cards": 3,
-      "weightedCards": 3,
-      "weightedDecks": 50794,
-      "slotShare": 0.00006042,
-      "xmageKnown": 2,
+      "cards": 2,
+      "weightedCards": 2,
+      "weightedDecks": 27949,
+      "slotShare": 0.00003324,
+      "xmageKnown": 1,
       "members": [
-        {
-          "name": "Needle Drop",
-          "rank": 6572,
-          "decks": 22845,
-          "xmageBucket": "xmage-known-classes",
-          "trial": "docs/reviews/card-compiler-trial-01",
-          "reason": "The schema has no target restriction or selector for a permanent or player that was dealt damage this turn, so 'any target that was dealt damage this turn' cannot be stated exactly."
-        },
         {
           "name": "Admiral Beckett Brass",
           "rank": 7181,
@@ -183,26 +177,6 @@
     },
     {
       "rank": 6,
-      "feature": "Another player's optional choice on resolution",
-      "description": "Add an effect where another player decides on resolution (opponent may sacrifice, each player may discard, defending player may let you draw) with a fallback branch.",
-      "cards": 1,
-      "weightedCards": 1,
-      "weightedDecks": 50438,
-      "slotShare": 0.00005999,
-      "xmageKnown": 0,
-      "members": [
-        {
-          "name": "Orzhov Advokist",
-          "rank": 3271,
-          "decks": 50438,
-          "xmageBucket": "xmage-custom-classes",
-          "trial": "docs/reviews/card-compiler-trial-02",
-          "reason": "The schema cannot say that only the players who put counters are then barred from attacking you until your next turn; eachPlayerMayPutCountersAndGoad would add an unwanted goad, and no restriction op is conditioned on that choice."
-        }
-      ]
-    },
-    {
-      "rank": 7,
       "feature": "Random selection of permanent, player or card",
       "description": "Add random-choice ops: random one of chosen permanents, random player per permanent with control change, random card from hand to reveal/cast.",
       "cards": 2,
@@ -230,7 +204,7 @@
       ]
     },
     {
-      "rank": 8,
+      "rank": 7,
       "feature": "Face-down pile split with opponent choice",
       "description": "Add two-pile split where an opponent chooses which pile goes to hand.",
       "cards": 1,
@@ -250,7 +224,7 @@
       ]
     },
     {
-      "rank": 9,
+      "rank": 8,
       "feature": "Temporary or permanent characteristic-setting effects",
       "description": "Add set-base-P/T, add/lose types and abilities, set color, and become-copy effects with durations (EOT, until next turn, permanent) and X-valued P/T.",
       "cards": 2,
@@ -278,7 +252,7 @@
       ]
     },
     {
-      "rank": 10,
+      "rank": 9,
       "feature": "Modern keyword actions (venture, ring tempts, suspect, crime)",
       "description": "Add venture, the Ring tempts you, suspect state and commit-a-crime trigger.",
       "cards": 2,
@@ -306,7 +280,7 @@
       ]
     },
     {
-      "rank": 11,
+      "rank": 10,
       "feature": "Conditional spell cost modification",
       "description": "Extend costReduction/tax with conditions: spell cast from graveyard, target is tapped, spells targeting this creature, spells the drawing player casts.",
       "cards": 2,
@@ -335,7 +309,7 @@
       ]
     },
     {
-      "rank": 12,
+      "rank": 11,
       "feature": "Counters read from events and other permanents",
       "description": "Add Values for number/kind of counters placed in the triggering event and counters on another permanent (token P/T).",
       "cards": 2,
@@ -363,27 +337,7 @@
       ]
     },
     {
-      "rank": 13,
-      "feature": "Counterspell riders",
-      "description": "Add counter variants: counter then put on battlefield under your control, counter unless pay X with tap-lands penalty, lose life per creature for countered object's controller.",
-      "cards": 1,
-      "weightedCards": 1,
-      "weightedDecks": 13294,
-      "slotShare": 0.00001581,
-      "xmageKnown": 0,
-      "members": [
-        {
-          "name": "Power Sink",
-          "rank": 9500,
-          "decks": 13294,
-          "xmageBucket": "xmage-custom-classes",
-          "trial": "docs/reviews/card-compiler-trial-02",
-          "reason": "Tapping all lands with mana abilities that the spell's controller controls and losing all unspent mana, as the consequence of not paying X, has no effect form in the schema."
-        }
-      ]
-    },
-    {
-      "rank": 14,
+      "rank": 12,
       "feature": "Exile-and-return with delayed riders",
       "description": "Add exile with a delayed return including optional immediate return, attached Auras and returning all cards exiled by the source.",
       "cards": 1,
@@ -403,7 +357,7 @@
       ]
     },
     {
-      "rank": 15,
+      "rank": 13,
       "feature": "Shares-a-creature-type selector",
       "description": "Add a selector for cards sharing a creature type with the source or dying creature.",
       "cards": 1,
@@ -423,7 +377,7 @@
       ]
     },
     {
-      "rank": 16,
+      "rank": 14,
       "feature": "Per-player scope and chooser on effects",
       "description": "Add player-scope/chooser fields so each player (or the event player/chosen opponent) performs hand-shuffle, sacrifice choice, return-to-hand, draw, mana and graveyard returns.",
       "cards": 1,
@@ -443,7 +397,7 @@
       ]
     },
     {
-      "rank": 17,
+      "rank": 15,
       "feature": "Unless-you-do non-mana payments",
       "description": "Support 'unless you return a land / tap two creatures' as a choice with sacrifice-or-draw fallback.",
       "cards": 1,
@@ -463,7 +417,7 @@
       ]
     },
     {
-      "rank": 18,
+      "rank": 16,
       "feature": "Damage-would-kill replacement: exile instead",
       "description": "Add a this-turn replacement exiling creatures damaged by the effect that would die.",
       "cards": 1,
@@ -972,6 +926,10 @@
       "by": "modeled"
     },
     {
+      "name": "Needle Drop",
+      "by": "modeled"
+    },
+    {
       "name": "Nexos",
       "by": "modeled"
     },
@@ -997,6 +955,10 @@
     },
     {
       "name": "Plunge into Winter",
+      "by": "modeled"
+    },
+    {
+      "name": "Power Sink",
       "by": "modeled"
     },
     {
@@ -1117,6 +1079,10 @@
     },
     {
       "name": "Super Intelligence",
+      "by": "modeled"
+    },
+    {
+      "name": "Surge of Salvation",
       "by": "modeled"
     },
     {

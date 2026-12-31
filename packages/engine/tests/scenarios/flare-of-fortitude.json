@@ -1,0 +1,62 @@
+{
+  "schemaVersion": 1,
+  "card": "Flare of Fortitude",
+  "supportCards": [
+    {
+      "name": "Scenario Study Hall",
+      "typeLine": "Sorcery",
+      "manaCost": "{1}",
+      "oracleText": "You gain 3 life."
+    },
+    {
+      "name": "Scenario Bear",
+      "typeLine": "Creature — Bear",
+      "manaCost": "{1}",
+      "oracleText": "",
+      "power": "2",
+      "toughness": "2"
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "flare-of-fortitude-holds-still",
+      "title": "Flare of Fortitude: nothing moves",
+      "clauses": [2],
+      "instructions": [
+        "Cast Flare of Fortitude.",
+        "Cast Scenario Study Hall, which would gain you 3 life."
+      ],
+      "expectedOutcome": "You are still at 40 life, and Scenario Bear has hexproof and indestructible.",
+      "seats": {
+        "P1": {
+          "hand": ["Flare of Fortitude", "Scenario Study Hall"],
+          "battlefield": ["Scenario Bear", "Plains", "Plains", "Plains", "Plains", "Plains"]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/^Cast Flare of Fortitude/"
+        },
+        {
+          "player": "P1",
+          "choose": "/^Cast Scenario Study Hall/"
+        }
+      ],
+      "expect": [
+        {
+          "life": {
+            "player": "P1",
+            "equals": 40
+          }
+        },
+        {
+          "keywords": {
+            "card": "Scenario Bear",
+            "has": ["hexproof", "indestructible"]
+          }
+        }
+      ]
+    }
+  ]
+}

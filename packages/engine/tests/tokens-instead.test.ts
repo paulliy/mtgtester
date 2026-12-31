@@ -74,6 +74,11 @@ const support = [
   { ...creature('Lab Elf', '{1}', '1'), typeLine: 'Creature — Elf' },
   { ...creature('Lab Raptor', '{1}{G}', '3'), typeLine: 'Creature — Dinosaur' },
   { ...creature('Lab Zombie', '{1}', '2'), typeLine: 'Creature — Zombie' },
+  {
+    ...creature('Lab Spark', '{4}{B}', '4'),
+    typeLine: 'Creature \u2014 Elemental',
+    oracleText: 'When this creature enters, you gain 3 life.\nEvoke {B}',
+  },
   spell('Lab Trinket', 'Artifact', '{1}'),
   spell('Lab Banner', 'Enchantment', '{1}', 'Elves you control get +1/+1.'),
   spell(
@@ -449,6 +454,20 @@ describe('ways to cast or reuse a graveyard card', () => {
         inZone('P1', 'graveyard', { has: ['Lab Ration'] }),
       ],
     });
+    // Foraging is an additional cost, so it goes with another way to pay (evoke).
+    play(adept, {
+      seats: board([adept, 'Lab Ration', 'Swamp'], [], { graveyard: ['Lab Spark'] }),
+      script: [
+        allow,
+        p1('/^Cast Lab Spark.*[Ee]voke.*sacrifice a Food/'),
+        p1('/^Lab Spark: When this creature enters/'),
+      ],
+      expect: [
+        life('P1', 43),
+        inZone('P1', 'graveyard', { has: ['Lab Ration'] }),
+        inZone('P1', 'exile', { has: ['Lab Spark'] }),
+      ],
+    });
     // Neither way to forage, or not a creature spell.
     for (const [card, field, graveyard] of [
       ['Lab Brute', [], many('Lab Trinket', 2)],
@@ -542,6 +561,15 @@ describe('abilities of their own', () => {
       seats: seats(2),
       script: [pump],
       expect: [life('P2', 40), stats(inferno, 15, 14)],
+    });
+    // Destroyed in response with 20 power: nothing became 20, whatever it last had.
+    refused(inferno, {
+      seats: board(
+        [{ card: inferno, counters: { '+1/+1': 14 } }, 'Mountain', 'Mountain', 'Swamp'],
+        ['Lab Ruin'],
+      ),
+      script: [pump, p1('/^Cast Lab Ruin/', [inferno]), p1('/^Targets for/', ['P2'])],
+      expect: [],
     });
   });
 

@@ -6,20 +6,20 @@ Each of the 5917 cards in the [EDHREC ready list](edhrec-ready-list.md) that is 
 
 | Failing slot | Cards | Share of slots |
 | ------------ | ----: | -------------: |
-| line | 3683 | 18.84% |
-| subject | 1045 | 4.75% |
-| effect | 708 | 3.03% |
-| cost | 171 | 0.59% |
-| target | 106 | 0.39% |
+| line | 3708 | 18.96% |
+| subject | 1042 | 4.72% |
+| effect | 694 | 2.95% |
+| cost | 166 | 0.58% |
+| target | 105 | 0.39% |
 | trigger event | 74 | 0.28% |
-| condition | 73 | 0.23% |
+| condition | 71 | 0.22% |
 | amount | 45 | 0.13% |
 | card filter | 8 | 0.02% |
 | spell filter | 4 | 0.02% |
 
 `line` means no slot recorded a failure inside the line: the line matched no sentence shape at all.
 
-## line (3683)
+## line (3708)
 
 - 11 × `modular n` (Arcbound Ravager, Arcbound Crusher, Scrapyard Recombiner)
 - 10 × `when this land enters, it deals n damage to target opponent` (Abraded Bluffs, Bristling Backwoods, Jagged Barrens)
@@ -37,7 +37,7 @@ Each of the 5917 cards in the [EDHREC ready list](edhrec-ready-list.md) that is 
 - 5 × `suspend n—{m}` (Search for Tomorrow, Sol Talisman, Ancestral Vision)
 - 5 × `prowess` (Stormcatch Mentor, Queen Brahne, Monastery Swiftspear)
 
-## subject (1045)
+## subject (1042)
 
 - 26 × `target creature you control` (Bridgeworks Battle, Tyvar's Stand, Sylvan Safekeeper)
 - 25 × `~` (Yahenni, Undying Partisan, Paradise Druid, Poison Dart Frog)
@@ -55,7 +55,7 @@ Each of the 5917 cards in the [EDHREC ready list](edhrec-ready-list.md) that is 
 - 5 × `that creature` (Tragic Slip, Reyav, Master Smith, Ogre Battledriver)
 - 5 × `creatures with different powers` (Augur of Autumn, Redemption Choir, Leinore, Autumn Sovereign)
 
-## effect (708)
+## effect (694)
 
 - 15 × `look at the top n cards of your library` (Experimental Augury, Lim-Dûl's Vault, Flow State)
 - 8 × `attacking` (Ilharg, the Raze-Boar, Doors of Durin, Persistent Marshstalker)
@@ -73,14 +73,13 @@ Each of the 5917 cards in the [EDHREC ready list](edhrec-ready-list.md) that is 
 - 4 × `sacrifice it unless you pay {m}` (Gateway Plaza, Rupture Spire, Transguild Promenade)
 - 4 × `regenerate this creature` (Blight Mamba, Hunted Troll, Skeletal Changeling)
 
-## cost (171)
+## cost (166)
 
 - 5 × `enchanted land has "{m}` (Abundant Growth, Squirrel Nest, Gift of Paradise)
 - 4 × `all slivers have "{m}` (Gemhide Sliver, Crypt Sliver, Clot Sliver)
 - 3 × `enchanted creature has "{m}` (Splinter Twin, Elemental Mastery, Burning Anger)
 - 2 × `exile this card from your hand` (Simian Spirit Guide, Elvish Spirit Guide)
 - 2 × `until end of turn, target creature gains "{m}` (Retraction Helix, Banishing Knack)
-- 2 × `blight n or pay {m}` (Bogslither's Embrace, Wild Unraveling)
 - 1 × `you may sacrifice n or more creatures. when you do, copy this spell for each creature sacrificed this way` (Plumb the Forbidden)
 - 1 × `at the beginning of your upkeep, if you control thirty or more artifacts, you win the game` (Knuckles the Echidna)
 - 1 × `{m}{m}: target player searches their library for a card, then shuffles and puts that card on top` (Varragoth, Bloodsky Sire)
@@ -90,10 +89,11 @@ Each of the 5917 cards in the [EDHREC ready list](edhrec-ready-list.md) that is 
 - 1 × `whenever an enchantment you control enters and whenever you fully unlock a room, draw a card` (Entity Tracker)
 - 1 × `equipped creature has "{m}, {m}` (Umbral Mantle)
 - 1 × `{m}{m}, exile this card from your graveyard: put a flying counter, a deathtouch counter, and a lifelink counter on target creature. activate only as a sorcery` (Qarsi Revenant)
+- 1 × `when this creature enters, create n tokens that are copies of target noncreature permanent, except they're p/t dragon creatures in addition to their other types, and they have flying` (Astral Dragon)
 
-## target (106)
+## target (105)
 
-- 14 × `creatures` (Protection Magic, Cauldron of Souls, Swashbuckler Extraordinaire)
+- 13 × `creatures` (Protection Magic, Cauldron of Souls, Swashbuckler Extraordinaire)
 - 5 × `creatures you control` (Eerie Interlude, Guardian of Faith, Verdurous Gearhulk)
 - 4 × `creature, then proliferate` (Grim Affliction, Courage in Crisis, Spread the Sickness)
 - 2 × `artifacts and/or enchantments` (Angel of the Ruins, Force of Vigor)
@@ -127,7 +127,7 @@ Each of the 5917 cards in the [EDHREC ready list](edhrec-ready-list.md) that is 
 - 1 × `whenever a spell or ability an opponent controls destroys a noncreature permanent you control, you may destroy target permanent that opponent controls` (Karmic Justice)
 - 1 × `whenever n or more zombies you control deal combat damage to n or more of your opponents, you may draw cards equal to the number of opponents dealt damage this way. if you do, discard that many cards` (Hordewing Skaab)
 
-## condition (73)
+## condition (71)
 
 - 5 × `this land entered this turn or if you control a basic land` (Dark Fortress, Gleaming Bastion, Hidden Lair)
 - 3 × `n or more mana was spent to cast that spell` (Exhibition Tidecaller, Thunderdrum Soloist, Muse Seeker)

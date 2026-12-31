@@ -301,6 +301,8 @@ export interface CardDefinition {
   optionalAdditionalCost?: {
     mechanic: 'kicker' | 'squad' | 'offspring' | 'replicate' | 'buyback';
     cost: ParsedManaCost;
+    /** What it costs besides mana: "Buyback—Discard two cards" (Forbid). */
+    costs?: import('./ability').AbilityCost[];
     repeatable?: true;
   };
   /** Ravenous uses the spell's announced X for entry counters and its X>=5 draw trigger. */

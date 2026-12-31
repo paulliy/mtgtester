@@ -1,0 +1,60 @@
+{
+  "schemaVersion": 1,
+  "card": "Deprive",
+  "supportCards": [
+    {
+      "name": "Scenario Study Hall",
+      "typeLine": "Sorcery",
+      "manaCost": "{1}",
+      "oracleText": "You gain 3 life."
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "deprive-returns-a-land",
+      "title": "Deprive: a land for a spell",
+      "clauses": [1, 2],
+      "instructions": [
+        "Cast Scenario Study Hall.",
+        "In response, cast Deprive on it, returning an Island to your hand."
+      ],
+      "expectedOutcome": "Scenario Study Hall is countered and an Island is in your hand.",
+      "seats": {
+        "P1": {
+          "hand": ["Deprive", "Scenario Study Hall"],
+          "battlefield": ["Island", "Island", "Swamp"]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/^Cast Scenario Study Hall/"
+        },
+        {
+          "player": "P1",
+          "choose": "/^Cast Deprive/",
+          "targets": ["Scenario Study Hall"]
+        },
+        {
+          "player": "P1",
+          "choose": "/^Return to hand Island/"
+        }
+      ],
+      "expect": [
+        {
+          "life": {
+            "player": "P1",
+            "equals": 40
+          }
+        },
+        {
+          "zone": {
+            "player": "P1",
+            "zone": "hand",
+            "has": ["Island"]
+          }
+        }
+      ]
+    }
+  ]
+}

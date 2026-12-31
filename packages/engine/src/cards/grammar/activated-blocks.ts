@@ -753,10 +753,17 @@ const BLOCKS: readonly (readonly [RegExp, Block])[] = [
       {
         op: 'conditionalEffect',
         condition: {
-          kind: 'compareValues',
-          left: { kind: 'powerOfSource' },
-          cmp: '==',
-          right: constant(Number(m[1])),
+          kind: 'allOf',
+          of: [
+            // One that has left the battlefield got no bonus, whatever power it last had.
+            { kind: 'countPermanents', selector: THIS, scope: 'all', cmp: '>=', n: 1 },
+            {
+              kind: 'compareValues',
+              left: { kind: 'powerOfSource' },
+              cmp: '==',
+              right: constant(Number(m[1])),
+            },
+          ],
         },
         then: [
           {

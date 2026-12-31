@@ -40,6 +40,7 @@ const targetFields = {
   graveyardOwnerScope: 'unsupported',
   tapState: 'unsupported',
   dealtCombatDamageBySource: 'unsupported',
+  onlyInYourMainPhase: 'unsupported',
   spellWasntCast: 'unsupported',
   opponentChooses: 'unsupported',
   perPlayer: 'unsupported',
@@ -286,6 +287,19 @@ export function deriveOverloadAbility(ability: Ability | null): Ability | null {
       ],
     };
   }
+  // "Counter target spell you don't control" overloaded counters each of them (Counterflux).
+  if (
+    effect.op === 'counter' &&
+    Object.keys(effect).every((key) => key === 'op' || key === 'target') &&
+    effect.target === 0 &&
+    target.kind === 'spell' &&
+    target.controller === 'opponent'
+  )
+    return {
+      ...ability,
+      targets: [],
+      effects: [{ op: 'clearStack', whose: 'opponents', spellsOnly: true }],
+    };
   return null;
 }
 

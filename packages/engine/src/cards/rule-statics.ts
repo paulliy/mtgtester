@@ -442,7 +442,14 @@ export type RuleStatic =
       filter?: Selector;
       /** "Creature spells can't be countered" (Gaea's Herald): every player's spells. */
       allPlayers?: true;
+      /** "… by blue or black spells" (Autumn's Veil): only by a spell of one of these colors. */
+      bySpellsOfColors?: Color[];
     }
+  /**
+   * "Creatures you control can't be the targets of blue or black spells this turn" (Autumn's Veil):
+   * anyone's spells, and whichever permanents match at the time (CR 611.2c).
+   */
+  | { kind: 'cantBeTargetedBySpells'; affects: Selector; colors: Color[] }
   /**
    * "This turn, each creature you control enters with an additional +1/+1 counter on it" (Zameck
    * Guildmage): an entry replacement no permanent has (CR 614.1c). A permanent's own is

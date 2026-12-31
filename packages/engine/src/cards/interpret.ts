@@ -57,6 +57,7 @@ import {
   parseHasAllActivatedAbilities,
 } from './grammar/ability-gifts';
 import { parseActivatedBlock } from './grammar/activated-blocks';
+import { parseInstantBlock } from './grammar/instant-blocks';
 import {
   championTriggers,
   linkExileAndReturn,
@@ -4675,6 +4676,32 @@ function parseRuleStaticLine(lower: string, card: OracleCard): RuleStatic[] | nu
         ];
       }
     }
+    // "This spell costs {U} less to cast if an opponent cast two or more spells this turn."
+    // (Ertai's Scorn), "… {U}{U}{U} … has drawn four or more cards this turn" (Even the Score).
+    const coloredIf = lower.match(
+      /^this spell costs ((?:\{u\})+) less to cast if an opponent (cast two or more spells|has drawn four or more cards) this turn$/,
+    );
+    if (coloredIf !== null) {
+      const cast = coloredIf[2] === 'cast two or more spells';
+      return [
+        {
+          kind: 'costReduction',
+          amount: constant(0),
+          coloredAmount: {
+            ...emptyCost(),
+            colored: { ...emptyCost().colored, U: (coloredIf[1] as string).length / 3 },
+          },
+          selfOnly: true,
+          condition: {
+            kind: 'playerStat',
+            who: 'anOpponent',
+            stat: cast ? 'spellsCastThisTurn' : 'cardsDrawnThisTurn',
+            cmp: '>=',
+            n: cast ? 2 : 4,
+          },
+        },
+      ];
+    }
     const power = lower.match(
       /^(.+ spells?) you cast with power (\d+) or greater cost \{(\d+)\} less to cast$/,
     );
@@ -6559,6 +6586,12 @@ function interpretOracleCard(card: OracleCard): CardDefinition {
       /\b([Cc]opy (?:it|that spell|target [a-z ]+? (?:spell|ability)(?: you control)?(?: from an?(?:other)? [a-z' ]*?source(?: that's not a commander)?)?))\. You may choose new targets for the copy(?=\.|$)/g,
       '$1, choosing new targets for the copy',
     )
+    // "Creatures you control gain afterlife 1" (Afterlife Insurance): the triggered ability it
+    // stands for (CR 702.135a).
+    .replace(
+      /\bgain afterlife 1 until end of turn/g,
+      'gain "When this creature dies, create a 1/1 white and black Spirit creature token with flying." until end of turn',
+    )
     // Endless Whispers: "that player" is the opponent just chosen.
     .replace(
       /\bchoose (target opponent)\. That player (puts this card from its owner's graveyard)/gi,
@@ -6811,7 +6844,7 @@ function interpretOracleCard(card: OracleCard): CardDefinition {
       }
     }
     if (!isSpell && parseSpellAdditionalCostChoices(lower, card) === null) {
-      const additionalCosts = parseSpellAdditionalCost(lower);
+      const additionalCosts = parseSpellAdditionalCost(lower, card);
       if (additionalCosts?.every((cost) => cost.kind === 'sacrificeOther') === true) {
         spellAdditionalCosts.push(...additionalCosts);
         continue;
@@ -6827,7 +6860,7 @@ function interpretOracleCard(card: OracleCard): CardDefinition {
         spellAdditionalCostChoices = costChoices;
         continue;
       }
-      const additionalCosts = parseSpellAdditionalCost(lower);
+      const additionalCosts = parseSpellAdditionalCost(lower, card);
       if (additionalCosts !== null) {
         spellAdditionalCosts.push(...additionalCosts);
         if (
@@ -8588,8 +8621,16 @@ function interpretOracleCard(card: OracleCard): CardDefinition {
       }
     }
     // "Buyback {3}" (CR 702.27a): an optional additional cost; a spell whose buyback was paid goes
-    // to its owner's hand instead of the graveyard as it resolves (`stack/stack.ts`). A non-mana
-    // buyback cost ("Buyback—Discard two cards") stays unmodeled.
+    // to its owner's hand instead of the graveyard as it resolves (`stack/stack.ts`). "Buyback—Discard
+    // two cards" (Forbid) costs no mana.
+    if (isSpell && optionalAdditionalCost === undefined && lower === 'buyback—discard two cards') {
+      optionalAdditionalCost = {
+        mechanic: 'buyback',
+        cost: emptyCost(),
+        costs: [{ kind: 'discardCard', count: 2 }],
+      };
+      continue;
+    }
     {
       const m = lower.match(/^buyback ((?:\{[^}]+\})+)(?:\s*\(.*\))?\.?$/i);
       if (
@@ -8866,6 +8907,11 @@ function interpretOracleCard(card: OracleCard): CardDefinition {
     //    (based at the current spell slot count) so a partially-parsing line allocates no
     //    slots; merge only when the whole line parses.
     if (isSpell) {
+      const block = parseInstantBlock(lower, spellTargets, spellEffects);
+      if (block !== null) {
+        spellEffects.push(...block);
+        continue;
+      }
       if (
         lower ===
         "counter target spell. at the beginning of your next main phase, add an amount of {c} equal to that spell's mana value"

@@ -852,6 +852,12 @@ export interface TargetSpec {
   tapState?: 'untapped' | 'tapped';
   /** "Target player who was dealt combat damage by ~ this turn" (Hope of Ghirapur). */
   dealtCombatDamageBySource?: true;
+  /**
+   * "If you cast this spell during your main phase, you may exile up to one other target …" (Return
+   * to Dust): the slot takes nothing at any other time. The phase can't end with the spell on the
+   * stack, so it holds on resolution whenever it held at announcement.
+   */
+  onlyInYourMainPhase?: true;
   /** "Target spell you control that wasn't cast" (Errant, Street Artist): a copy (CR 707.10). */
   spellWasntCast?: true;
   /**
@@ -1565,6 +1571,15 @@ export type Effect =
       untilYourNextTurn?: true;
     }
   | { op: 'controllerHexproofUntilEot' }
+  /**
+   * "You and permanents you control gain hexproof from blue and from black until end of turn" (Veil
+   * of Summer, CR 702.11d): the permanents matching `selector` as this resolves (CR 611.2c), and
+   * the controller, can't be the targets of opponents' spells of those colors or abilities from
+   * sources of those colors.
+   */
+  | { op: 'hexproofFromColorsUntilEot'; colors: Color[]; selector: Selector; you: boolean }
+  /** "An opponent draws a card" (Baleful Mastery): the controller chooses which. */
+  | { op: 'chosenOpponentDraws'; count: number }
   | { op: 'exileSpellAndPlot'; target: EffectRef }
   | { op: 'sacrificeNonlandOrDiscardOrLoseLife'; target: EffectRef; amount: Value }
   /**
@@ -2065,6 +2080,8 @@ export type Effect =
       anyRecipient?: true;
       /** "... by creatures [your opponents control]": only from matching sources. */
       sourceFilter?: Selector;
+      /** "… by creatures other than target creature" (Terrifying Presence): never from this one. */
+      exceptSource?: EffectRef;
     }
   /** "Copy target … spell" (CR 707.10); `newTargets`: "you may choose new targets for the copy". */
   | {
@@ -2384,6 +2401,8 @@ export type Effect =
       op: 'clearStack';
       whose: 'all' | 'opponents';
       exileSpells?: true;
+      /** "Each spell you don't control" (Counterflux): abilities are left alone. */
+      spellsOnly?: true;
       unlessPays?: ParsedManaCost;
       /** "Create a … token for each spell and ability countered this way." */
       tokenEach?: TokenSpec;
@@ -2431,7 +2450,8 @@ export type Effect =
    * "Clash with an opponent. If you win, …" (CR 701.30). `process` comes before the clash, and the
    * two repeat for as long as you win: "If you win, repeat this process" (Hoarder's Greed).
    */
-  | { op: 'clash'; win: Effect[]; process?: Effect[] }
+  /** `lose`: what happens when you don't win (Whirlpool Whelm). */
+  | { op: 'clash'; win: Effect[]; lose?: Effect[]; process?: Effect[] }
   /**
    * Parley: "each player reveals the top card of their library. For each nonland card revealed this
    * way, …" (Cutthroat Negotiator). Each list reads the number of such cards as X.
@@ -2825,7 +2845,7 @@ export type Effect =
   | {
       op: 'targetIntoOwnersLibrary';
       target: EffectRef;
-      places: ('second' | 'fourth' | 'bottom')[];
+      places: ('top' | 'second' | 'fourth' | 'bottom')[];
     }
   /**
    * "Up to two target creatures you control each deal damage equal to their power to another target
@@ -4278,6 +4298,11 @@ export type Effect =
        * the countered spell's controller paid (an uncounterable spell's controller pays nothing).
        */
       ifPaid?: Effect[];
+      /**
+       * "If that player doesn't, they tap all lands with mana abilities they control and lose all
+       * unspent mana" (Power Sink).
+       */
+      elseTapsLands?: true;
     }
   /**
    * Execute `then` unless the designated player pays the cost (for example, Rhystic Study).
@@ -5199,6 +5224,8 @@ export type Effect =
       op: 'graveyardToLibraryEachChosen';
       targetSlot: number;
       position: 'top' | 'bottom' | 'shuffle';
+      /** "The owners of those cards shuffle them into their libraries" (Turn the Earth): only they do. */
+      ownersOnly?: true;
     }
   /**
    * "Exile that many cards from the top of your library. Until end of turn, you may cast
@@ -5417,6 +5444,8 @@ export interface SearchDestination {
    * battlefield tapped" (Scholar of New Horizons), decided once the card is found.
    */
   battlefieldTappedIf?: Condition;
+  /** Hand only: "put it into your hand or graveyard" (Dina's Guidance), decided once it is found. */
+  orGraveyard?: true;
 }
 
 /**
