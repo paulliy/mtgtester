@@ -1354,7 +1354,7 @@ const effectExpressions = {
   removeTargetFromCombat: {},
   cantBeBlockedExceptByThisTurn: { selector: optional(selector), onlyBy: selector },
   spellCantBeCountered: {},
-  nextSpellCantBeCountered: { filter: optional(selector), withCounter: optional(text) },
+  nextSpellCantBeCountered: { filter: optional(selector) },
   phaseOutTarget: {},
   limitAttacksToNearestOpponent: {},
   attackLifeTaxUntilYourNextTurn: {},
@@ -1513,6 +1513,7 @@ const effectExtraFields: Partial<Record<Effect['op'], Record<string, Check>>> = 
       condition((value as { condition?: unknown }).condition, path + '.condition', issues);
     }),
   },
+  nextSpellCantBeCountered: { withCounter: optional(text) },
   createDamageShield: {
     player: optional(oneOf('you')),
     target: optional(reference),

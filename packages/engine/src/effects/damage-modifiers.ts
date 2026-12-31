@@ -9,7 +9,7 @@
  * (CR 616.1f), and the rest are re-checked after each one.
  */
 
-import type { CardId, Color, ObjectId, OracleId, PlayerId } from '@mtg/shared';
+import type { Color, ObjectId, OracleId, PlayerId } from '@mtg/shared';
 import type { GameGen } from '../decisions';
 import { optionAt } from '../decisions';
 import { emit } from '../log/log';
@@ -27,6 +27,7 @@ import {
 import type { PreventionFollowUp } from '../cards/rule-statics';
 import type { ProtectionSource } from '../state/queries';
 import type {
+  CardId,
   DamageShield,
   EnginePermanent,
   EnginePlayerState,

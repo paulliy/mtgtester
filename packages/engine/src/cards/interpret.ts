@@ -188,6 +188,7 @@ import {
   powerAtLeast,
   powerAtMost,
   selectorIsEventOnlyInLayer,
+  withKeyword,
 } from './selector';
 import type { Value } from './value';
 import { constant, manaAmountEvaluable } from './value';

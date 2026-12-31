@@ -6914,6 +6914,7 @@ const GRAVEYARD_TRIGGER_EVENTS: ReadonlySet<TriggerHead['when']> = new Set([
   'surveils',
   'commitsCrime',
   'fullyUnlocksRoom',
+  'rollsDice',
 ]);
 
 /** Whether the graveyard scans honor everything this head asks (they refuse rather than ignore). */

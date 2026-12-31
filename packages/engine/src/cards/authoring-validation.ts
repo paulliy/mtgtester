@@ -1967,6 +1967,14 @@ function nestedScope(
     owningScope !== undefined
   )
     return { ...owningScope, eventPlayer: true };
+  // "When damage is prevented this way": the source, its controller and the amount prevented.
+  if (key === 'thenTrigger' && record['op'] === 'createDamageShield' && owningScope !== undefined)
+    return {
+      ...owningScope,
+      providedEventPlayer: true,
+      providedEventObject: 'permanent',
+      providedScopeFields: ['damageDealt'],
+    };
   if (key === 'then' && ENERGY_PAYMENT_OPS.has(String(record['op'])) && owningScope !== undefined)
     return {
       ...owningScope,

@@ -427,8 +427,9 @@ export function* chooseCountTargets(
         : // Mogg Assassin: "that opponent chooses target creature", anyone's.
           ((spec.chosenByControllerOf === undefined
             ? undefined
-            : findPermanent(ctx, ordinaryTargets[spec.chosenByControllerOf] as ObjectId)
-                ?.controllerId) ?? playerId);
+            : ctx.state.battlefield.find(
+                (perm) => perm.id === ordinaryTargets[spec.chosenByControllerOf as number],
+              )?.controllerId) ?? playerId);
     for (let index = 0; index < maximum; index++) {
       const candidates = withinGroupLimits(
         ctx,

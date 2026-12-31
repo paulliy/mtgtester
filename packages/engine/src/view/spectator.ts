@@ -837,6 +837,17 @@ export function formatSpectatorLine(event: GameEvent): SpectatorLogLine | null {
         ...base,
         text: `${num(p, 'amount') ?? 0} damage from ${sourceName(p, 'source') ?? 'a source'} to ${str(p, 'from') ?? 'a player'} is dealt to ${str(p, 'target') ?? 'a creature'} instead`,
       };
+    case 'damageWillBeRedirected':
+      return {
+        ...base,
+        text: `damage this turn is dealt to ${str(p, 'target') ?? 'a creature'} instead`,
+      };
+    case 'lifeBid':
+      return { ...base, text: `bids ${num(p, 'amount') ?? 0} life` };
+    case 'choosesVotes':
+      return { ...base, text: 'chooses how each player votes this turn' };
+    case 'attackersLimited':
+      return { ...base, text: 'limits who can attack them until their next turn' };
     case 'revealHandNoEligible':
       return {
         ...base,

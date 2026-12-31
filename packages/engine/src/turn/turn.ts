@@ -230,6 +230,15 @@ function forgetLastTurn(ctx: GameContext, ap: EnginePlayerState): void {
         entry.expires.setTurn >= ctx.state.turnNumber,
     );
 
+  // "Until your next turn, you can't be attacked except by …" (Island Sanctuary).
+  if (ctx.state.attackedOnlyBy !== undefined)
+    ctx.state.attackedOnlyBy = ctx.state.attackedOnlyBy.filter(
+      (entry) =>
+        entry.expires.kind !== 'untilNextTurn' ||
+        entry.expires.playerId !== ap.id ||
+        entry.expires.setTurn >= ctx.state.turnNumber,
+    );
+
   if (ctx.state.attackDirections !== undefined)
     ctx.state.attackDirections = ctx.state.attackDirections.filter(
       (entry) =>

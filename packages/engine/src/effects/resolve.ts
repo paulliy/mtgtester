@@ -5039,7 +5039,7 @@ function* executeAbilityEffects(
         yield* resolveBargain(ctx, source, controller, effect, {
           target: ref,
           matching: (selector) => affectedBy(ctx, source, selector),
-          counter: (id) => counterSpell(ctx, id, source.name),
+          counter: (id) => counterStackObject(ctx, source, id),
           copy: (spell, playerId) =>
             copySpellOnStack(ctx, spell, playerId, source.name, true),
           hostId: () => {
