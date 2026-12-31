@@ -1,0 +1,66 @@
+{
+  "schemaVersion": 1,
+  "card": "Candlekeep Inspiration",
+  "supportCards": [
+    {
+      "name": "Scenario Bear",
+      "typeLine": "Creature — Bear",
+      "manaCost": "{1}",
+      "power": "2",
+      "toughness": "2"
+    },
+    {
+      "name": "Scenario Salve",
+      "typeLine": "Sorcery",
+      "manaCost": "{1}",
+      "oracleText": "You gain 3 life."
+    },
+    {
+      "name": "Scenario Salute",
+      "typeLine": "Instant",
+      "manaCost": "{0}",
+      "oracleText": "You gain 2 life."
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "candlekeep-inspiration-three-spells",
+      "title": "Candlekeep Inspiration: three spell cards",
+      "clauses": [1],
+      "instructions": [
+        "Cast Candlekeep Inspiration with three instant and sorcery cards in your graveyard."
+      ],
+      "expectedOutcome": "Scenario Bear has base power and toughness 3/3.",
+      "seats": {
+        "P1": {
+          "battlefield": [
+            "Mountain",
+            "Mountain",
+            "Mountain",
+            "Mountain",
+            "Island",
+            "Scenario Bear"
+          ],
+          "graveyard": ["Scenario Salve", "Scenario Salve", "Scenario Salute"],
+          "hand": ["Candlekeep Inspiration"]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/^Cast Candlekeep Inspiration/"
+        }
+      ],
+      "expect": [
+        {
+          "stats": {
+            "card": "Scenario Bear",
+            "power": 3,
+            "toughness": 3,
+            "player": "P1"
+          }
+        }
+      ]
+    }
+  ]
+}

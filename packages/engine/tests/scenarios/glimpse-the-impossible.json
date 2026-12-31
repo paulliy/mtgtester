@@ -1,0 +1,69 @@
+{
+  "schemaVersion": 1,
+  "card": "Glimpse the Impossible",
+  "supportCards": [
+    {
+      "name": "Scenario Ogre",
+      "typeLine": "Creature — Ogre",
+      "manaCost": "{3}",
+      "power": "4",
+      "toughness": "4"
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "glimpse-the-impossible-one-played-two-spawn",
+      "title": "Glimpse the Impossible: one played, two left",
+      "clauses": [1],
+      "instructions": [
+        "Exile Island, Scenario Ogre and Swamp. Play Island and move to the end step."
+      ],
+      "expectedOutcome": "P1 gets two Eldrazi Spawn for the other two cards.",
+      "continue": {
+        "throughCombat": true,
+        "toPostcombatMain": true,
+        "toEndStep": true
+      },
+      "seats": {
+        "P1": {
+          "libraryTop": ["Island", "Scenario Ogre", "Swamp"],
+          "hand": ["Glimpse the Impossible"],
+          "battlefield": ["Mountain", "Mountain", "Mountain"]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/^Cast Glimpse the Impossible/"
+        },
+        {
+          "player": "P1",
+          "choose": "/^Play Island/"
+        }
+      ],
+      "expect": [
+        {
+          "zone": {
+            "player": "P1",
+            "zone": "battlefield",
+            "has": ["Island"]
+          }
+        },
+        {
+          "zone": {
+            "player": "P1",
+            "zone": "graveyard",
+            "has": ["Scenario Ogre", "Swamp"]
+          }
+        },
+        {
+          "zone": {
+            "player": "P1",
+            "zone": "battlefield",
+            "has": ["Eldrazi Spawn", "Eldrazi Spawn"]
+          }
+        }
+      ]
+    }
+  ]
+}

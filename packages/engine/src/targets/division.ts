@@ -9,7 +9,7 @@ import type { ObjectId } from '@mtg/shared';
 
 type DividedEffect = Extract<Effect, { op: 'dealDamageDivided' | 'putCountersDivided' }>;
 
-export function isDivided(effect: Effect): effect is DividedEffect {
+function isDivided(effect: Effect): effect is DividedEffect {
   return effect.op === 'dealDamageDivided' || effect.op === 'putCountersDivided';
 }
 
@@ -22,11 +22,14 @@ export interface Division {
   ask: (remaining: number) => string;
 }
 
+/** Damage dealt inside an effect that watches what it does (Ghired's Belligerence) divides too. */
+export const dividedEffects = (ability: Pick<Ability, 'effects'>): DividedEffect[] =>
+  ability.effects
+    .flatMap((effect) => (effect.op === 'damageThenOnDeath' ? effect.damageBy : [effect]))
+    .filter(isDivided);
+
 export function dividedOver(ability: Pick<Ability, 'effects'>, slot: number): Division | undefined {
-  const effect = ability.effects.find(
-    (candidate): candidate is DividedEffect =>
-      isDivided(candidate) && candidate.targetSlot === slot,
-  );
+  const effect = dividedEffects(ability).find((candidate) => candidate.targetSlot === slot);
   if (effect === undefined) return undefined;
   return effect.op === 'dealDamageDivided'
     ? {

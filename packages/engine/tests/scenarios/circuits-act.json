@@ -1,0 +1,35 @@
+{
+  "schemaVersion": 1,
+  "card": "Circuits Act",
+  "supportCards": [],
+  "scenarios": [
+    {
+      "id": "circuits-act-three-dice",
+      "title": "Circuits Act: three dice",
+      "clauses": [1],
+      "instructions": ["Cast Circuits Act."],
+      "expectedOutcome": "P1 creates a Clown Robot for each different result.",
+      "seats": {
+        "P1": {
+          "hand": ["Circuits Act"],
+          "battlefield": ["Mountain", "Mountain", "Mountain"]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/^Cast Circuits Act/"
+        }
+      ],
+      "expect": [
+        {
+          "zone": {
+            "player": "P1",
+            "zone": "battlefield",
+            "has": ["Clown Robot", "Clown Robot"]
+          }
+        }
+      ]
+    }
+  ]
+}

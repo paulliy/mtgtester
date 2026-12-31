@@ -1,0 +1,77 @@
+{
+  "schemaVersion": 1,
+  "card": "Dance of the Manse",
+  "supportCards": [
+    {
+      "name": "Scenario Relic",
+      "typeLine": "Artifact",
+      "manaCost": "{3}",
+      "oracleText": "{T}: Add {C}."
+    },
+    {
+      "name": "Scenario Shrine",
+      "typeLine": "Enchantment",
+      "manaCost": "{2}",
+      "oracleText": "Whenever you gain life, draw a card."
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "dance-of-the-manse-x-is-six",
+      "title": "Dance of the Manse: X is 6",
+      "clauses": [1],
+      "instructions": [
+        "Cast Dance of the Manse with X = 6 and return Scenario Relic and Scenario Shrine."
+      ],
+      "expectedOutcome": "Both return as 4/4 creatures.",
+      "seats": {
+        "P1": {
+          "graveyard": ["Scenario Relic", "Scenario Shrine"],
+          "hand": ["Dance of the Manse"],
+          "battlefield": [
+            "Mountain",
+            "Mountain",
+            "Mountain",
+            "Mountain",
+            "Mountain",
+            "Mountain",
+            "Plains",
+            "Island"
+          ]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/^Cast Dance of the Manse.*X=6/"
+        },
+        {
+          "player": "P1",
+          "choose": "/^Target.*Scenario Relic/"
+        },
+        {
+          "player": "P1",
+          "choose": "/^Target.*Scenario Shrine/"
+        }
+      ],
+      "expect": [
+        {
+          "stats": {
+            "card": "Scenario Relic",
+            "power": 4,
+            "toughness": 4,
+            "player": "P1"
+          }
+        },
+        {
+          "stats": {
+            "card": "Scenario Shrine",
+            "power": 4,
+            "toughness": 4,
+            "player": "P1"
+          }
+        }
+      ]
+    }
+  ]
+}

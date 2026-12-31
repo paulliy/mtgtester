@@ -1,0 +1,80 @@
+{
+  "schemaVersion": 1,
+  "card": "Memories Returning",
+  "supportCards": [
+    {
+      "name": "Scenario Ogre",
+      "typeLine": "Creature — Ogre",
+      "manaCost": "{3}",
+      "power": "4",
+      "toughness": "4"
+    },
+    {
+      "name": "Scenario Bear",
+      "typeLine": "Creature — Bear",
+      "manaCost": "{1}",
+      "power": "2",
+      "toughness": "2"
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "memories-returning-five-cards-in-turns",
+      "title": "Memories Returning: you and P2 take turns",
+      "clauses": [1],
+      "instructions": [
+        "Take Scenario Ogre, choose P2, who bottoms Scenario Bear, take Island, and P2 bottoms Swamp."
+      ],
+      "expectedOutcome": "P1 has Scenario Ogre, Island and Plains.",
+      "seats": {
+        "P1": {
+          "libraryTop": ["Scenario Ogre", "Scenario Bear", "Island", "Swamp", "Plains"],
+          "hand": ["Memories Returning"],
+          "battlefield": ["Mountain", "Mountain", "Island", "Island"]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/^Cast Memories Returning/"
+        },
+        {
+          "player": "P1",
+          "choose": "/Scenario Ogre/"
+        },
+        {
+          "player": "P1",
+          "choose": "/P2/"
+        },
+        {
+          "player": "P2",
+          "choose": "/Scenario Bear/"
+        },
+        {
+          "player": "P1",
+          "choose": "/Island/"
+        },
+        {
+          "player": "P2",
+          "choose": "/Swamp/"
+        }
+      ],
+      "expect": [
+        {
+          "zone": {
+            "player": "P1",
+            "zone": "hand",
+            "has": ["Scenario Ogre", "Island", "Plains"]
+          }
+        },
+        {
+          "zone": {
+            "player": "P1",
+            "zone": "library",
+            "has": ["Scenario Bear", "Swamp"]
+          }
+        }
+      ]
+    }
+  ]
+}

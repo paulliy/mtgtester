@@ -1,0 +1,48 @@
+{
+  "schemaVersion": 1,
+  "card": "Ignite Memories",
+  "supportCards": [
+    {
+      "name": "Scenario Ogre",
+      "typeLine": "Creature — Ogre",
+      "manaCost": "{3}",
+      "power": "4",
+      "toughness": "4"
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "ignite-memories-a-random-card",
+      "title": "Ignite Memories: a revealed card burns",
+      "clauses": [1],
+      "instructions": [
+        "Cast Ignite Memories on P2, whose only card is Scenario Ogre, mana value 3."
+      ],
+      "expectedOutcome": "P2 is dealt 3 damage.",
+      "seats": {
+        "P1": {
+          "hand": ["Ignite Memories"],
+          "battlefield": ["Mountain", "Mountain", "Mountain", "Mountain", "Mountain"]
+        },
+        "P2": {
+          "hand": ["Scenario Ogre"]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/^Cast Ignite Memories/",
+          "targets": ["P2"]
+        }
+      ],
+      "expect": [
+        {
+          "life": {
+            "player": "P2",
+            "equals": 37
+          }
+        }
+      ]
+    }
+  ]
+}

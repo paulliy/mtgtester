@@ -1,0 +1,76 @@
+{
+  "schemaVersion": 1,
+  "card": "Call of the Death-Dweller",
+  "supportCards": [
+    {
+      "name": "Scenario Bear",
+      "typeLine": "Creature — Bear",
+      "manaCost": "{1}",
+      "power": "2",
+      "toughness": "2"
+    },
+    {
+      "name": "Scenario Twin",
+      "typeLine": "Creature — Bear",
+      "manaCost": "{1}",
+      "power": "2",
+      "toughness": "2"
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "call-of-the-death-dweller-shares-the-counters",
+      "title": "Call of the Death-Dweller: one counter each",
+      "clauses": [1],
+      "instructions": [
+        "Return Scenario Bear and Scenario Twin. Give deathtouch to one and menace to the other."
+      ],
+      "expectedOutcome": "Scenario Bear has deathtouch and Scenario Twin menace.",
+      "seats": {
+        "P1": {
+          "graveyard": ["Scenario Bear", "Scenario Twin"],
+          "hand": ["Call of the Death-Dweller"],
+          "battlefield": ["Mountain", "Mountain", "Swamp"]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/^Cast Call of the Death-Dweller/"
+        },
+        {
+          "player": "P1",
+          "choose": "/^Target.*Scenario Bear/"
+        },
+        {
+          "player": "P1",
+          "choose": "/^Target.*Scenario Twin/"
+        },
+        {
+          "player": "P1",
+          "choose": "/Scenario Bear/"
+        },
+        {
+          "player": "P1",
+          "choose": "/Scenario Twin/"
+        }
+      ],
+      "expect": [
+        {
+          "keywords": {
+            "card": "Scenario Bear",
+            "player": "P1",
+            "has": ["deathtouch"]
+          }
+        },
+        {
+          "keywords": {
+            "card": "Scenario Twin",
+            "player": "P1",
+            "has": ["menace"]
+          }
+        }
+      ]
+    }
+  ]
+}

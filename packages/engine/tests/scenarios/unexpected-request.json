@@ -1,0 +1,64 @@
+{
+  "schemaVersion": 1,
+  "card": "Unexpected Request",
+  "supportCards": [
+    {
+      "name": "Scenario Ogre",
+      "typeLine": "Creature — Ogre",
+      "manaCost": "{3}",
+      "power": "4",
+      "toughness": "4"
+    },
+    {
+      "name": "Scenario Blade",
+      "typeLine": "Artifact — Equipment",
+      "manaCost": "{1}",
+      "oracleText": "Equipped creature gets +2/+0.\nEquip {1}"
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "unexpected-request-armed-and-borrowed",
+      "title": "Unexpected Request: a borrowed, armed creature",
+      "clauses": [1],
+      "instructions": ["Take P2's Scenario Ogre, attach Scenario Blade and attack P3."],
+      "expectedOutcome": "P3 loses 6 life.",
+      "continue": {
+        "throughCombat": true
+      },
+      "seats": {
+        "P1": {
+          "battlefield": ["Mountain", "Mountain", "Mountain", "Scenario Blade"],
+          "hand": ["Unexpected Request"]
+        },
+        "P2": {
+          "battlefield": ["Scenario Ogre"]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/^Cast Unexpected Request/",
+          "targets": ["Scenario Ogre"]
+        },
+        {
+          "player": "P1",
+          "choose": "/Scenario Blade/"
+        },
+        {
+          "player": "P1",
+          "choose": "Declare attackers",
+          "targets": ["P3"]
+        }
+      ],
+      "expect": [
+        {
+          "life": {
+            "player": "P3",
+            "equals": 34
+          }
+        }
+      ]
+    }
+  ]
+}

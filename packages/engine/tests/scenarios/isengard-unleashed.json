@@ -1,0 +1,57 @@
+{
+  "schemaVersion": 1,
+  "card": "Isengard Unleashed",
+  "supportCards": [
+    {
+      "name": "Scenario Bear",
+      "typeLine": "Creature — Bear",
+      "manaCost": "{1}",
+      "power": "2",
+      "toughness": "2"
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "isengard-unleashed-triple-damage",
+      "title": "Isengard Unleashed: triple damage",
+      "clauses": [1],
+      "instructions": ["Cast Isengard Unleashed and attack P2 with Scenario Bear."],
+      "expectedOutcome": "P2 loses 6 life.",
+      "continue": {
+        "throughCombat": true
+      },
+      "seats": {
+        "P1": {
+          "battlefield": [
+            "Mountain",
+            "Mountain",
+            "Mountain",
+            "Mountain",
+            "Mountain",
+            "Scenario Bear"
+          ],
+          "hand": ["Isengard Unleashed"]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/^Cast Isengard Unleashed/"
+        },
+        {
+          "player": "P1",
+          "choose": "Declare attackers",
+          "targets": ["P2"]
+        }
+      ],
+      "expect": [
+        {
+          "life": {
+            "player": "P2",
+            "equals": 34
+          }
+        }
+      ]
+    }
+  ]
+}

@@ -217,6 +217,8 @@ export interface ExtraCombat {
   sourceName: string;
   /** "At the beginning of that combat, untap all creatures you control" (Moraug). */
   untapAllAtBeginning?: true;
+  /** "At the beginning of that combat, untap all creatures that attacked this turn" (World at War). */
+  untapAttackersAtBeginning?: true;
   /** "…followed by an additional main phase" (Seize the Day). */
   additionalMain?: true;
   /** An additional beginning phase, not a combat phase: untap, upkeep and draw steps. */
@@ -434,6 +436,8 @@ export interface EnginePermanent extends PermanentState, EngineObject, CastRecor
    * replacement lasts for. It is about this object only (CR 400.7).
    */
   exileIfWouldDieTurn?: number;
+  /** "You can't sacrifice those creatures this turn" (Call for Aid): only that player can't. */
+  cantBeSacrificedBy?: { playerId: PlayerId; turn: number };
   /**
    * The players who exerted it: it won't untap during each one's next untap step, and that step
    * uses the entry up whoever controls it then (CR 701.43a-b).
@@ -611,6 +615,8 @@ export interface EngineCardObject extends EngineObject, CastRecord {
   creaturesConvokedToCast?: number;
   /** The permanents tapped to convoke it (Lethal Scheme). */
   convokedByIds?: ObjectId[];
+  /** The subtypes of those that have left since, as they last were (CR 608.2h). */
+  departedConvokerSubtypes?: string[];
   /** When this card arrived in the graveyard, for a static ability that works there (Anger). */
   graveyardTimestamp?: number;
   /** The turn this card was put into the graveyard it is in, and whether from the battlefield. */
@@ -648,7 +654,9 @@ export interface EngineCardObject extends EngineObject, CastRecord {
    * "Until the end of your next turn" (Reckless Impulse): cleanup keeps the `playableUntilEotBy`
    * grant until a cleanup in a later turn of `playerId` than `grantedTurn`.
    */
-  playableThroughNextTurn?: { playerId: PlayerId; grantedTurn: number };
+  playableThroughNextTurn?: { playerId: PlayerId; grantedTurn: number; onlyThen?: true };
+  /** With `playableUntilEotBy`: it is cast without paying its mana cost (Mind's Desire). */
+  playableFree?: true;
   /** "Until your next end step" (Haste Magic): the grant ends as that player's end step begins. */
   playableUntilEndStepOf?: PlayerId;
   /** A temporary cast permission never permits playing a land face. */
@@ -977,6 +985,8 @@ export interface EnginePlayerState extends PlayerState {
    * Cleared at the start of each turn.
    */
   spellsCastThisTurnRecords?: CastSpellRecord[];
+  /** How many spells of each name this player has cast this game (Approach of the Second Sun). */
+  spellsCastThisGame?: Record<string, number>;
   /** Names of spells this player has resolved this game, for Paradigm (CR 702.192). */
   resolvedSpellNames?: string[];
   /** Muldrotha-style graveyard play uses, keyed by the permanent type spent. */
@@ -1157,6 +1167,8 @@ export interface DelayedTrigger {
   expiry: 'endStep' | 'cleanup' | 'onFire' | 'permanent';
   /** Only a permanent the trigger's controller owns: "put into your graveyard" (Saffi). */
   ownedByYou?: true;
+  /** "Whenever a creature you control dealt damage this way dies" (Reckless Blaze): as it dies. */
+  controlledByYou?: true;
   /** A `leavesBattlefield` trigger: only a permanent that went to this zone. */
   leavesTo?: 'exile';
   /** Player affected by/deciding the delayed effect, independent of controller and step owner. */
@@ -1370,6 +1382,8 @@ export interface EngineState extends GameState {
   noncreatureSpellsProhibitedPlayers?: Record<PlayerId, number>;
   /** Players who can't cast noncreature spells until a player's next turn (Hope of Ghirapur). */
   noncreatureSpellBans?: { playerId: PlayerId; expires: EffectExpiry }[];
+  /** "Players can't cast creature or planeswalker spells until the end of your next turn". */
+  spellTypeBans?: { types: string[]; expires: EffectExpiry }[];
   /** "Can't cast spells with the same name as that creature until your next turn". */
   namedSpellBans?: { playerId: PlayerId; name: string; expires: EffectExpiry }[];
   /** Players whose next spell this turn can't be countered, by the turn it applies to. */

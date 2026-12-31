@@ -1,0 +1,73 @@
+{
+  "schemaVersion": 1,
+  "card": "Unfinished Business",
+  "supportCards": [
+    {
+      "name": "Scenario Bear",
+      "typeLine": "Creature — Bear",
+      "manaCost": "{1}",
+      "power": "2",
+      "toughness": "2"
+    },
+    {
+      "name": "Scenario Mantle",
+      "typeLine": "Enchantment — Aura",
+      "manaCost": "{1}",
+      "oracleText": "Enchant creature\nEnchanted creature gets +2/+2."
+    },
+    {
+      "name": "Scenario Blade",
+      "typeLine": "Artifact — Equipment",
+      "manaCost": "{1}",
+      "oracleText": "Equipped creature gets +2/+0.\nEquip {1}"
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "unfinished-business-dressed-up",
+      "title": "Unfinished Business: a creature with its gear",
+      "clauses": [1],
+      "instructions": ["Return Scenario Bear with Scenario Mantle and Scenario Blade."],
+      "expectedOutcome": "Scenario Bear is 6/4.",
+      "seats": {
+        "P1": {
+          "graveyard": ["Scenario Bear", "Scenario Mantle", "Scenario Blade"],
+          "hand": ["Unfinished Business"],
+          "battlefield": ["Mountain", "Mountain", "Mountain", "Plains", "Plains"]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/^Cast Unfinished Business/",
+          "targets": ["Scenario Bear"]
+        },
+        {
+          "player": "P1",
+          "choose": "/^Target.*Scenario Mantle/"
+        },
+        {
+          "player": "P1",
+          "choose": "/^Target.*Scenario Blade/"
+        }
+      ],
+      "expect": [
+        {
+          "stats": {
+            "card": "Scenario Bear",
+            "power": 6,
+            "toughness": 4,
+            "player": "P1"
+          }
+        },
+        {
+          "zone": {
+            "player": "P1",
+            "zone": "battlefield",
+            "has": ["Scenario Mantle", "Scenario Blade"]
+          }
+        }
+      ]
+    }
+  ]
+}

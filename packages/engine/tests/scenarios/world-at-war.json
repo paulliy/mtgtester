@@ -1,0 +1,64 @@
+{
+  "schemaVersion": 1,
+  "card": "World at War",
+  "supportCards": [
+    {
+      "name": "Scenario Bear",
+      "typeLine": "Creature — Bear",
+      "manaCost": "{1}",
+      "power": "2",
+      "toughness": "2"
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "world-at-war-a-second-combat",
+      "title": "World at War: a combat after the second main phase",
+      "clauses": [1],
+      "instructions": ["Cast World at War and attack P2 with Scenario Bear in both combats."],
+      "expectedOutcome": "P2 loses 4 life.",
+      "continue": {
+        "throughCombat": true,
+        "toPostcombatMain": true,
+        "toEndStep": true
+      },
+      "seats": {
+        "P1": {
+          "battlefield": [
+            "Mountain",
+            "Mountain",
+            "Mountain",
+            "Mountain",
+            "Mountain",
+            "Scenario Bear"
+          ],
+          "hand": ["World at War"]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/^Cast World at War/"
+        },
+        {
+          "player": "P1",
+          "choose": "Declare attackers",
+          "targets": ["P2"]
+        },
+        {
+          "player": "P1",
+          "choose": "Declare attackers",
+          "targets": ["P2"]
+        }
+      ],
+      "expect": [
+        {
+          "life": {
+            "player": "P2",
+            "equals": 36
+          }
+        }
+      ]
+    }
+  ]
+}

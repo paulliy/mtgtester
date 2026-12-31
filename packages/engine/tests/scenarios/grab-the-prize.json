@@ -1,0 +1,63 @@
+{
+  "schemaVersion": 1,
+  "card": "Grab the Prize",
+  "supportCards": [
+    {
+      "name": "Scenario Ogre",
+      "typeLine": "Creature — Ogre",
+      "manaCost": "{3}",
+      "power": "4",
+      "toughness": "4"
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "grab-the-prize-a-nonland-card",
+      "title": "Grab the Prize: a nonland card discarded",
+      "clauses": [1, 2],
+      "instructions": ["Discard Scenario Ogre to cast Grab the Prize."],
+      "expectedOutcome": "P1 draws two cards and each opponent is dealt 2 damage.",
+      "seats": {
+        "P1": {
+          "hand": ["Grab the Prize", "Scenario Ogre"],
+          "libraryTop": ["Island", "Swamp"],
+          "battlefield": ["Mountain", "Mountain"]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/^Cast Grab the Prize/"
+        }
+      ],
+      "expect": [
+        {
+          "zone": {
+            "player": "P1",
+            "zone": "hand",
+            "has": ["Island", "Swamp"]
+          }
+        },
+        {
+          "zone": {
+            "player": "P1",
+            "zone": "graveyard",
+            "has": ["Scenario Ogre"]
+          }
+        },
+        {
+          "life": {
+            "player": "P2",
+            "equals": 38
+          }
+        },
+        {
+          "life": {
+            "player": "P4",
+            "equals": 38
+          }
+        }
+      ]
+    }
+  ]
+}

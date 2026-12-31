@@ -812,6 +812,10 @@ export interface TargetSpec {
   differentNames?: true;
   /** "Any number of target creatures with equal toughness" (V.A.T.S.), a `count` slot. */
   equalToughness?: true;
+  /** "… creature cards that each have a different mana value" (Agadeem's Awakening), a `count` slot. */
+  differentManaValues?: true;
+  /** "Two target permanents that share a permanent type" (Role Reversal), a `count` slot. */
+  sharePermanentType?: true;
   /** "Two target creatures you control that share a creature type" (Secret Tunnel), a `count` slot. */
   shareCreatureType?: true;
   /**
@@ -1117,7 +1121,10 @@ export interface TokenCopyFields {
 
 /** How long, and with what mana, an exiled card may be played by the player who exiled it. */
 export interface ExilePlayTerms {
-  until: 'endOfTurn' | 'endOfYourNextTurn' | 'yourNextEndStep' | 'whileExiled';
+  /** `yourNextTurn`: during that turn only, not before it (Galvanic Relay). */
+  until: 'endOfTurn' | 'endOfYourNextTurn' | 'yourNextTurn' | 'yourNextEndStep' | 'whileExiled';
+  /** "Without paying its mana cost." */
+  free?: true;
   /** "You may cast that card": a land can't be played. */
   castOnly?: true;
   spend?: 'anyColor' | 'anyType';
@@ -2904,6 +2911,231 @@ export type Effect =
   | { op: 'secretVoteForPlayers' }
   /** Neera, Wild Mage. */
   | { op: 'tuckSpellThenRevealFree'; stackObjectId?: string }
+  /** Another Round. */
+  | { op: 'blinkAnyRepeatedly'; moreTimes: Value }
+  /** Choice of Damnations. */
+  | { op: 'nameLifeOrPermanents'; target: EffectRef }
+  /** From the Ashes, Wave of Vitriol. */
+  | { op: 'clearThenBasics'; how: 'destroy' | 'sacrifice'; selector: Selector; tapped?: true }
+  /** Reckless Crew. */
+  | { op: 'createEquippedCrew'; spec: TokenSpec; count: Value; plus: Value }
+  /** Thieves' Auction. */
+  | { op: 'draftThePermanents' }
+  /** Cultural Exchange. */
+  | { op: 'exchangeChosenCreatures'; targetSlot: number }
+  /** Disorienting Choice. */
+  | { op: 'exileOrGrantLands'; targetSlot: number }
+  /** Seize the Spotlight. */
+  | { op: 'fameOrFortune'; fortune: Effect[] }
+  /** Pir's Whim, Virtus's Maneuver, Khorvath's Fury. */
+  | {
+      op: 'friendOrFoe';
+      friend: 'searchLand' | 'returnCreature' | 'renewHand';
+      foe: 'sacrificeArtifactOrEnchantment' | 'sacrificeCreature' | 'damagePerCardInHand';
+    }
+  /** Profane Transfusion. */
+  | { op: 'horrorOfLifeDifference'; targetSlot: number }
+  /** Stick Together. */
+  | { op: 'keepParties' }
+  /** Imposing Grandeur. */
+  | { op: 'mayRenewHandForCommander' }
+  /** Make an Example. */
+  | { op: 'opponentsPileCreatures' }
+  /** Plague of Vermin. */
+  | { op: 'payLifeForTokens'; spec: TokenSpec }
+  /** Prisoner's Dilemma. */
+  | { op: 'silenceOrSnitch'; silence: number; snitch: number; betrayed: number }
+  /** Eventide's Shadow; X is how many. */
+  | { op: 'removeAnyCountersThen'; then: Effect[] }
+  /** Retether. */
+  | { op: 'returnAurasOntoCreatures' }
+  /** Invoke Despair. */
+  | { op: 'sacrificeEachKindOrPay'; target: EffectRef; kinds: string[]; orLoses: number }
+  /** Scrambleverse. */
+  | { op: 'scramblePermanents' }
+  /** Wheel of Misfortune. */
+  | { op: 'secretNumbersWheel'; draw: number }
+  /** The Great Aurora. */
+  | { op: 'shuffleAwayThenDraw' }
+  /** The Nipton Lottery. */
+  | { op: 'stealRandomDestroyRest' }
+  /** Warp World. */
+  | { op: 'shuffleAwayThenReveal' }
+  /** Winnowing. */
+  | { op: 'winnowCreatures' }
+  /** Glimpse the Impossible, Mind's Desire, Dream Harvest, Stolen Goods, Galvanic Relay. */
+  | {
+      op: 'exileTopsForPlay';
+      /** Whose library; yours by default. */
+      target?: EffectRef;
+      fromEachOpponent?: true;
+      /** Exactly one of these three says when to stop. */
+      count?: Value;
+      totalReaches?: number;
+      untilNonland?: true;
+      playUntil: ExilePlayTerms['until'];
+      free?: true;
+      castOnly?: true;
+      /** "If any remain exiled at the next end step, put them into your graveyard, then create …" */
+      leftoverToken?: TokenSpec;
+    }
+  /** Mnemonic Betrayal; Shadow of the Enemy's `stays` exiled. */
+  | { op: 'exileGraveyardsToCast'; target?: EffectRef; filter?: Selector; stays?: true }
+  /** What is left of those cards at the end step. Engine-built only. */
+  | { op: 'buryExiled'; objectIds: string[]; tokenEach?: TokenSpec }
+  /** Ensnared by the Mara. */
+  | { op: 'castOrBurnChoice'; count: number }
+  /** Abstract Performance. */
+  | { op: 'castFromUnchosenPile'; count: number }
+  /** Brilliant Ultimatum. */
+  | { op: 'playFromOnePile'; count: number }
+  /** Soulfire Eruption. */
+  | { op: 'exileTopPerTarget'; targetSlot: number }
+  /** Make Your Own Luck. */
+  | { op: 'plotOneOfTop'; count: number }
+  /** Surge to Victory. */
+  | { op: 'copyExiledOnDamage'; target: EffectRef; whenDamage: Ability }
+  /** Its trigger. Engine-built only. */
+  | { op: 'castCopyOfExiled'; objectId: string }
+  /** Unfinished Business. */
+  | { op: 'returnThenAttach'; target: EffectRef; targetSlot: number }
+  /** Jolted Awake. */
+  | { op: 'payEnergyToReturn'; targetSlot: number }
+  /** Command the Dreadhorde. */
+  | { op: 'damageYouByManaValues'; targetSlot: number }
+  /** Call of the Death-Dweller. */
+  | { op: 'returnWithSharedCounters'; targetSlot: number; counters: string[] }
+  /** Bounty of Skemfar. */
+  | { op: 'landAndKindFromTop'; count: number; kinds: [Selector] }
+  /** Turntimber Symbiosis. */
+  | { op: 'putCreatureWithBonus'; count: number; bonusUpTo: number; counterCount: number }
+  /** Anchor to Reality. */
+  | { op: 'searchThenIfCheaper'; filter: Selector; than: Value; then: Effect[] }
+  /** Emergent Sequence. */
+  | { op: 'searchBasicToAnimate'; changes: CharacteristicChange[]; plusCounters: Value }
+  /** Verdant Mastery. */
+  | { op: 'splitFoundBasics'; count: number; yours: number; oneTheirs?: true }
+  /** Ingenious Mastery: the chosen opponent is the "you" of `then`. */
+  | { op: 'chosenOpponentDoes'; then: Effect[] }
+  /** Indomitable Creativity. */
+  | { op: 'destroyThenReveal'; targetSlot: number; until: Selector }
+  /** Irencrag Feat. */
+  | { op: 'limitSpellsThisTurn'; moreSpells: number }
+  /** Localized Destruction. */
+  | { op: 'payEnergyToSpare' }
+  /** Wrath of the Skies. */
+  | { op: 'payEnergyToDestroy'; selector: Selector }
+  /** Suppression Ray. */
+  | { op: 'tapThenStunForEnergy'; tapThem: Effect[] }
+  /** Nahiri's Lithoforming. */
+  | { op: 'sacrificeLandsForCards'; count: Value }
+  /** World at War. */
+  | { op: 'combatAfterSecondMain' }
+  /** Last Night Together. */
+  | { op: 'combatForChosen'; targetSlot: number }
+  /** Call for Aid. */
+  | { op: 'borrowAllCreatures'; target: EffectRef }
+  /** Lavalanche. */
+  | { op: 'burnPlayerAndCreatures'; target: EffectRef; amount: Value }
+  /** Ghired's Belligerence, Reckless Blaze. */
+  | { op: 'damageThenOnDeath'; damageBy: Effect[]; then: Effect[]; onlyYours?: true }
+  /** Burn from Within. */
+  | { op: 'burnAndUnmake'; target: EffectRef; amount: Value }
+  /** Approach of the Second Sun. */
+  | { op: 'winOrReturnSeventh'; life: Value }
+  /** Unexpected Request. */
+  | { op: 'lendEquipment'; target: EffectRef }
+  /** Its end step half. Engine-built only. */
+  | { op: 'detachEquipment'; objectId: string }
+  /** Reverse the Sands. */
+  | { op: 'redistributeLife' }
+  /** Single Combat: until the end of your next turn. */
+  | { op: 'banSpellTypes'; types: string[] }
+  /** Everything Comes to Dust. */
+  | { op: 'exileAllButConvokedKinds' }
+  /** Candlekeep Inspiration. */
+  | { op: 'basePtPerSpellCard' }
+  /** Rise and Shine: one of `target` and `selector`. */
+  | { op: 'animateWithCounters'; target?: EffectRef; selector?: Selector; counterCount: number }
+  /** Red Sun's Twilight. */
+  | { op: 'destroyThenBorrowCopies'; targetSlot: number }
+  /** Valgavoth's Onslaught. */
+  | { op: 'manifestDreadTimes'; count: Value }
+  /** Hunted by The Family. */
+  | { op: 'humbledOrCopied'; targetSlot: number }
+  /** Expropriate. */
+  | { op: 'timeOrMoney' }
+  /** Memories Returning. */
+  | { op: 'alternatePicks'; count: number }
+  /** Pain's Reward, Illicit Auction; the high bidder is the "you" of `then`. */
+  | { op: 'bidLife'; opening: 'any' | 'zero'; then: Effect[] }
+  /** Spark of Creativity. */
+  | { op: 'burnOrPlayTop'; target: EffectRef }
+  /** Extract Brain. */
+  | { op: 'castOneTheyOffer'; target: EffectRef; count: Value }
+  /** Dire-Strain Rampage. */
+  | { op: 'destroyThenBasics'; target: EffectRef }
+  /** Game of Chaos. */
+  | { op: 'doublingCoinDuel'; target: EffectRef }
+  /** Portent of Calamity. */
+  | { op: 'exileOneOfEachType'; count: Value }
+  /** Squee's Revenge. */
+  | { op: 'flipChosenTimes'; drawPerFlip: number }
+  /** Fiery Gambit: what one, two and three wins add. */
+  | { op: 'flipUntilStopped'; one: Effect[]; two: Effect[]; three: Effect[] }
+  /** Guided Passage. */
+  | { op: 'opponentPicksFromLibrary'; kinds: Selector[] }
+  /** Rejoin the Fight. */
+  | { op: 'opponentsPickReturns'; filter: Selector }
+  /** Dance with Calamity. */
+  | { op: 'pressLuckThenCast'; totalAtMost: number }
+  /** Worldsoul's Rage. */
+  | { op: 'putLandsFromHandAndGraveyard'; count: Value }
+  /** Sinister Waltz. */
+  | { op: 'returnSomeAtRandom'; targetSlot: number; count: number }
+  /** Green Sun's Twilight. */
+  | { op: 'revealForCreatureAndLand'; x: Value; fieldFrom: number }
+  /** Retraced Image. */
+  | { op: 'revealNamesakeOntoBattlefield' }
+  /** Ignite Memories. */
+  | { op: 'revealRandomThenDamage'; target: EffectRef }
+  /** Clowning Around. */
+  | { op: 'rollAtMost'; sides: number; rollLimit: Value; then: Effect[] }
+  /** Circuits Act: `then` once for each. */
+  | { op: 'rollDifferentResults'; count: number; sides: number; then: Effect[] }
+  /** Attempted Murder. */
+  | { op: 'rollEvensAndOdds'; count: Value; sides: number; even: Effect[]; odd: Effect[] }
+  /** Celebrate the Harvest. */
+  | { op: 'searchBasicsPerPower' }
+  /** Ecological Appreciation. */
+  | { op: 'searchBothOpponentSplits'; maxManaValue: Value }
+  /** Life's Finale, Quiet Speculation. */
+  | {
+      op: 'searchLibraryIntoGraveyard';
+      target: EffectRef;
+      count: number;
+      what: 'creature' | 'flashback';
+    }
+  /** Ringsight. */
+  | { op: 'searchSharingLegendColor' }
+  /** Bring to Light. */
+  | { op: 'searchThenCastFree'; filter: Selector; maxManaValue: Value }
+  /** Mob Verdict. */
+  | { op: 'secretVerdict'; damage: number }
+  /** Unexpected Results. */
+  | { op: 'shuffleThenPlayTop'; ifLand: Effect[] }
+  /** Tempt with Discovery. */
+  | { op: 'temptingLandSearch' }
+  /** Empty the Laboratory. */
+  | { op: 'tradeForRevealed'; selector: Selector; count: Value }
+  /** Transmute Artifact. */
+  | { op: 'tradeForCostlierArtifact' }
+  /** Truth or Consequences. */
+  | { op: 'votesDrawOrDamage'; damage: number }
+  /** Emergent Ultimatum. */
+  | { op: 'ultimatumSearch' }
+  /** Selvala's Stampede. */
+  | { op: 'wildOrFree' }
   /**
    * Baral and Kari Zev: a spell of mana value below `below` from your hand that shares a card type
    * with the spell that was cast (`types`, filled in as the ability triggers), or else `otherwise`.
@@ -3402,7 +3634,7 @@ export type Effect =
   | {
       op: 'returnRandomFromGraveyard';
       filter: Selector;
-      count: number;
+      count: number | Value;
       to: 'hand' | 'battlefield';
       /** "If it's a creature card, put it onto the battlefield. Otherwise, …" (Deadbridge Chant). */
       battlefieldIf?: Selector;

@@ -1,0 +1,58 @@
+{
+  "schemaVersion": 1,
+  "card": "Jolted Awake",
+  "supportCards": [
+    {
+      "name": "Scenario Twin",
+      "typeLine": "Creature — Bear",
+      "manaCost": "{1}",
+      "power": "2",
+      "toughness": "2"
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "jolted-awake-two-energy",
+      "title": "Jolted Awake: two energy for a 2-drop",
+      "clauses": [1],
+      "instructions": ["Target Scenario Twin, mana value 1, in your graveyard and pay 1 energy."],
+      "expectedOutcome": "Scenario Twin returns and P1 has one energy left.",
+      "seats": {
+        "P1": {
+          "graveyard": ["Scenario Twin"],
+          "hand": ["Jolted Awake"],
+          "battlefield": ["Plains"]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/^Cast Jolted Awake/"
+        },
+        {
+          "player": "P1",
+          "choose": "/^Target.*Scenario Twin/"
+        },
+        {
+          "player": "P1",
+          "choose": "/^Pay 1 energy/"
+        }
+      ],
+      "expect": [
+        {
+          "zone": {
+            "player": "P1",
+            "zone": "battlefield",
+            "has": ["Scenario Twin"]
+          }
+        },
+        {
+          "energy": {
+            "player": "P1",
+            "equals": 1
+          }
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,84 @@
+{
+  "schemaVersion": 1,
+  "card": "Portent of Calamity",
+  "supportCards": [
+    {
+      "name": "Scenario Relic",
+      "typeLine": "Artifact",
+      "manaCost": "{3}",
+      "oracleText": "{T}: Add {C}."
+    },
+    {
+      "name": "Scenario Ogre",
+      "typeLine": "Creature — Ogre",
+      "manaCost": "{3}",
+      "power": "4",
+      "toughness": "4"
+    },
+    {
+      "name": "Scenario Salve",
+      "typeLine": "Sorcery",
+      "manaCost": "{1}",
+      "oracleText": "You gain 3 life."
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "portent-of-calamity-four-types",
+      "title": "Portent of Calamity: four card types",
+      "clauses": [1],
+      "instructions": [
+        "Cast Portent of Calamity with X = 4 and exile all four cards, then cast Scenario Salve."
+      ],
+      "expectedOutcome": "P1 gains 3 life and the other three cards go to P1's hand.",
+      "seats": {
+        "P1": {
+          "libraryTop": ["Scenario Relic", "Scenario Ogre", "Scenario Salve", "Island"],
+          "hand": ["Portent of Calamity"],
+          "battlefield": ["Mountain", "Mountain", "Mountain", "Mountain", "Island"]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/^Cast Portent of Calamity.*X=4/"
+        },
+        {
+          "player": "P1",
+          "choose": "/Scenario Relic/"
+        },
+        {
+          "player": "P1",
+          "choose": "/Scenario Ogre/"
+        },
+        {
+          "player": "P1",
+          "choose": "/Island/"
+        },
+        {
+          "player": "P1",
+          "choose": "/Scenario Salve/"
+        },
+        {
+          "player": "P1",
+          "choose": "/Cast Scenario Salve/"
+        }
+      ],
+      "expect": [
+        {
+          "life": {
+            "player": "P1",
+            "equals": 43
+          }
+        },
+        {
+          "zone": {
+            "player": "P1",
+            "zone": "hand",
+            "has": ["Scenario Relic", "Scenario Ogre", "Island"]
+          }
+        }
+      ]
+    }
+  ]
+}

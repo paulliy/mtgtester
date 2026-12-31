@@ -1,0 +1,72 @@
+{
+  "schemaVersion": 1,
+  "card": "Tempt with Discovery",
+  "supportCards": [],
+  "scenarios": [
+    {
+      "id": "tempt-with-discovery-one-opponent-accepts",
+      "title": "Tempt with Discovery: one opponent takes the offer",
+      "clauses": [1],
+      "instructions": [
+        "Cast Tempt with Discovery and find Island. P2 also searches, so you find Swamp too."
+      ],
+      "expectedOutcome": "P1 gets Island and Swamp, and P2 gets Plains.",
+      "seats": {
+        "P1": {
+          "libraryTop": ["Island", "Swamp"],
+          "hand": ["Tempt with Discovery"],
+          "battlefield": ["Mountain", "Mountain", "Mountain", "Forest"]
+        },
+        "P2": {
+          "libraryTop": ["Plains"]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/^Cast Tempt with Discovery/"
+        },
+        {
+          "player": "P1",
+          "choose": "/Island/"
+        },
+        {
+          "player": "P2",
+          "choose": "Search your library"
+        },
+        {
+          "player": "P2",
+          "choose": "/Plains/"
+        },
+        {
+          "player": "P3",
+          "choose": "Don't search"
+        },
+        {
+          "player": "P4",
+          "choose": "Don't search"
+        },
+        {
+          "player": "P1",
+          "choose": "/Swamp/"
+        }
+      ],
+      "expect": [
+        {
+          "zone": {
+            "player": "P1",
+            "zone": "battlefield",
+            "has": ["Island", "Swamp"]
+          }
+        },
+        {
+          "zone": {
+            "player": "P2",
+            "zone": "battlefield",
+            "has": ["Plains"]
+          }
+        }
+      ]
+    }
+  ]
+}

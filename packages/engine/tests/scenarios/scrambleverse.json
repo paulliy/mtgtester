@@ -1,0 +1,70 @@
+{
+  "schemaVersion": 1,
+  "card": "Scrambleverse",
+  "supportCards": [
+    {
+      "name": "Scenario Ogre",
+      "typeLine": "Creature — Ogre",
+      "manaCost": "{3}",
+      "power": "4",
+      "toughness": "4"
+    },
+    {
+      "name": "Scenario Bear",
+      "typeLine": "Creature — Bear",
+      "manaCost": "{1}",
+      "power": "2",
+      "toughness": "2"
+    },
+    {
+      "name": "Scenario Mammoth",
+      "typeLine": "Creature — Elephant",
+      "manaCost": "{5}",
+      "power": "5",
+      "toughness": "5"
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "scrambleverse-random-owners",
+      "title": "Scrambleverse: three creatures, random owners",
+      "clauses": [1],
+      "instructions": ["Cast Scrambleverse with three creatures on your battlefield."],
+      "expectedOutcome": "Scenario Ogre comes back to P1 and the other two go to opponents.",
+      "seats": {
+        "P1": {
+          "battlefield": [
+            "Mountain",
+            "Mountain",
+            "Mountain",
+            "Mountain",
+            "Mountain",
+            "Mountain",
+            "Mountain",
+            "Mountain",
+            "Scenario Ogre",
+            "Scenario Bear",
+            "Scenario Mammoth"
+          ],
+          "hand": ["Scrambleverse"]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/^Cast Scrambleverse/"
+        }
+      ],
+      "expect": [
+        {
+          "zone": {
+            "player": "P1",
+            "zone": "battlefield",
+            "has": ["Scenario Ogre"],
+            "lacks": ["Scenario Bear", "Scenario Mammoth"]
+          }
+        }
+      ]
+    }
+  ]
+}

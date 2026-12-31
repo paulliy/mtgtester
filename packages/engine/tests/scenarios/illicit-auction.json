@@ -1,0 +1,81 @@
+{
+  "schemaVersion": 1,
+  "card": "Illicit Auction",
+  "supportCards": [
+    {
+      "name": "Scenario Ogre",
+      "typeLine": "Creature — Ogre",
+      "manaCost": "{3}",
+      "power": "4",
+      "toughness": "4"
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "illicit-auction-sold",
+      "title": "Illicit Auction: a creature for 2 life",
+      "clauses": [1],
+      "instructions": ["Target P2's Scenario Ogre. P2 bids 1, you bid 2."],
+      "expectedOutcome": "P1 loses 2 life and controls Scenario Ogre.",
+      "seats": {
+        "P1": {
+          "hand": ["Illicit Auction"],
+          "battlefield": ["Mountain", "Mountain", "Mountain", "Mountain", "Mountain"]
+        },
+        "P2": {
+          "battlefield": ["Scenario Ogre"]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/^Cast Illicit Auction/",
+          "targets": ["Scenario Ogre"]
+        },
+        {
+          "player": "P2",
+          "choose": "/^Choose 1$/"
+        },
+        {
+          "player": "P3",
+          "choose": "Don't bid"
+        },
+        {
+          "player": "P4",
+          "choose": "Don't bid"
+        },
+        {
+          "player": "P1",
+          "choose": "/^Choose 2$/"
+        },
+        {
+          "player": "P2",
+          "choose": "Don't bid"
+        },
+        {
+          "player": "P3",
+          "choose": "Don't bid"
+        },
+        {
+          "player": "P4",
+          "choose": "Don't bid"
+        }
+      ],
+      "expect": [
+        {
+          "life": {
+            "player": "P1",
+            "equals": 38
+          }
+        },
+        {
+          "zone": {
+            "player": "P1",
+            "zone": "battlefield",
+            "has": ["Scenario Ogre"]
+          }
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,76 @@
+{
+  "schemaVersion": 1,
+  "card": "Khorvath's Fury",
+  "supportCards": [],
+  "scenarios": [
+    {
+      "id": "khorvaths-fury-a-friend-and-foes",
+      "title": "Khorvath's Fury: a new hand, and damage for theirs",
+      "clauses": [1],
+      "instructions": [
+        "Call yourself a friend and everyone else a foe. You hold one card and P2 holds three."
+      ],
+      "expectedOutcome": "P1 discards one card and draws two. P2 is dealt 3 damage.",
+      "seats": {
+        "P1": {
+          "hand": ["Khorvath's Fury", "Island"],
+          "libraryTop": ["Forest", "Swamp"],
+          "battlefield": ["Mountain", "Mountain", "Mountain", "Mountain", "Mountain"]
+        },
+        "P2": {
+          "hand": ["Plains", "Plains", "Plains"]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/^Cast Khorvath's Fury/"
+        },
+        {
+          "player": "P1",
+          "choose": "Friend: P1"
+        },
+        {
+          "player": "P1",
+          "choose": "Foe: P2"
+        },
+        {
+          "player": "P1",
+          "choose": "Foe: P3"
+        },
+        {
+          "player": "P1",
+          "choose": "Foe: P4"
+        }
+      ],
+      "expect": [
+        {
+          "zone": {
+            "player": "P1",
+            "zone": "graveyard",
+            "has": ["Island"]
+          }
+        },
+        {
+          "zone": {
+            "player": "P1",
+            "zone": "hand",
+            "has": ["Forest", "Swamp"]
+          }
+        },
+        {
+          "life": {
+            "player": "P2",
+            "equals": 37
+          }
+        },
+        {
+          "life": {
+            "player": "P3",
+            "equals": 40
+          }
+        }
+      ]
+    }
+  ]
+}

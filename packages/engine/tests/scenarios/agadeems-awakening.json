@@ -1,0 +1,61 @@
+{
+  "schemaVersion": 1,
+  "card": "Agadeem's Awakening // Agadeem, the Undercrypt",
+  "supportCards": [
+    {
+      "name": "Scenario Bear",
+      "typeLine": "Creature — Bear",
+      "manaCost": "{1}",
+      "power": "2",
+      "toughness": "2"
+    },
+    {
+      "name": "Scenario Ogre",
+      "typeLine": "Creature — Ogre",
+      "manaCost": "{3}",
+      "power": "4",
+      "toughness": "4"
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "agadeems-awakening-different-values",
+      "title": "Agadeem's Awakening // Agadeem, the Undercrypt: mana values 1 and 3",
+      "clauses": [1],
+      "instructions": [
+        "Cast Agadeem's Awakening with X = 3 and return Scenario Bear and Scenario Ogre."
+      ],
+      "expectedOutcome": "Both enter the battlefield.",
+      "seats": {
+        "P1": {
+          "graveyard": ["Scenario Bear", "Scenario Ogre"],
+          "hand": ["Agadeem's Awakening // Agadeem, the Undercrypt"],
+          "battlefield": ["Mountain", "Mountain", "Mountain", "Swamp", "Swamp", "Swamp"]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/^Cast Agadeem's Awakening.*X=3/"
+        },
+        {
+          "player": "P1",
+          "choose": "/^Target.*Scenario Bear/"
+        },
+        {
+          "player": "P1",
+          "choose": "/^Target.*Scenario Ogre/"
+        }
+      ],
+      "expect": [
+        {
+          "zone": {
+            "player": "P1",
+            "zone": "battlefield",
+            "has": ["Scenario Bear", "Scenario Ogre"]
+          }
+        }
+      ]
+    }
+  ]
+}

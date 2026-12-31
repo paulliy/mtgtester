@@ -1,0 +1,80 @@
+{
+  "schemaVersion": 1,
+  "card": "Cultural Exchange",
+  "supportCards": [
+    {
+      "name": "Scenario Bear",
+      "typeLine": "Creature — Bear",
+      "manaCost": "{1}",
+      "power": "2",
+      "toughness": "2"
+    },
+    {
+      "name": "Scenario Ogre",
+      "typeLine": "Creature — Ogre",
+      "manaCost": "{3}",
+      "power": "4",
+      "toughness": "4"
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "cultural-exchange-one-for-one",
+      "title": "Cultural Exchange: a Bear for an Ogre",
+      "clauses": [1],
+      "instructions": ["Target yourself and P2, then exchange Scenario Bear for Scenario Ogre."],
+      "expectedOutcome": "P1 controls Scenario Ogre and P2 Scenario Bear.",
+      "seats": {
+        "P1": {
+          "battlefield": [
+            "Mountain",
+            "Mountain",
+            "Mountain",
+            "Mountain",
+            "Island",
+            "Island",
+            "Scenario Bear"
+          ],
+          "hand": ["Cultural Exchange"]
+        },
+        "P2": {
+          "battlefield": ["Scenario Ogre"]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/^Cast Cultural Exchange/"
+        },
+        {
+          "player": "P1",
+          "choose": "Target P1"
+        },
+        {
+          "player": "P1",
+          "choose": "Target P2"
+        },
+        {
+          "player": "P1",
+          "choose": "/Scenario Bear/"
+        }
+      ],
+      "expect": [
+        {
+          "zone": {
+            "player": "P1",
+            "zone": "battlefield",
+            "has": ["Scenario Ogre"]
+          }
+        },
+        {
+          "zone": {
+            "player": "P2",
+            "zone": "battlefield",
+            "has": ["Scenario Bear"]
+          }
+        }
+      ]
+    }
+  ]
+}

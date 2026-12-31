@@ -1,0 +1,71 @@
+{
+  "schemaVersion": 1,
+  "card": "Ghired's Belligerence",
+  "supportCards": [
+    {
+      "name": "Scenario Bear",
+      "typeLine": "Creature — Bear",
+      "manaCost": "{1}",
+      "power": "2",
+      "toughness": "2"
+    },
+    {
+      "name": "Scenario Rally",
+      "typeLine": "Sorcery",
+      "manaCost": "{1}",
+      "oracleText": "Create a 1/1 white Soldier creature token."
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "ghireds-belligerence-populates",
+      "title": "Ghired's Belligerence: a death populates",
+      "clauses": [1],
+      "instructions": ["Create a Soldier, then deal 2 damage to P2's Scenario Bear."],
+      "expectedOutcome": "Scenario Bear dies and P1 gets another Soldier.",
+      "seats": {
+        "P1": {
+          "hand": ["Ghired's Belligerence", "Scenario Rally"],
+          "battlefield": ["Mountain", "Mountain", "Mountain", "Mountain", "Mountain"]
+        },
+        "P2": {
+          "battlefield": ["Scenario Bear"]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/^Cast Scenario Rally/"
+        },
+        {
+          "player": "P1",
+          "choose": "/^Cast Ghired's Belligerence.*X=2/"
+        },
+        {
+          "player": "P1",
+          "choose": "/^Target.*Scenario Bear/"
+        },
+        {
+          "player": "P1",
+          "choose": "Choose no more targets"
+        }
+      ],
+      "expect": [
+        {
+          "zone": {
+            "player": "P2",
+            "zone": "graveyard",
+            "has": ["Scenario Bear"]
+          }
+        },
+        {
+          "zone": {
+            "player": "P1",
+            "zone": "battlefield",
+            "has": ["Soldier", "Soldier"]
+          }
+        }
+      ]
+    }
+  ]
+}

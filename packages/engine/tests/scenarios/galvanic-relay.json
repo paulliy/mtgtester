@@ -1,0 +1,60 @@
+{
+  "schemaVersion": 1,
+  "card": "Galvanic Relay",
+  "supportCards": [
+    {
+      "name": "Scenario Salve",
+      "typeLine": "Sorcery",
+      "manaCost": "{1}",
+      "oracleText": "You gain 3 life."
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "galvanic-relay-storm-two",
+      "title": "Galvanic Relay: a second spell this turn",
+      "clauses": [1, 2],
+      "instructions": ["Cast Scenario Salve, then Galvanic Relay with storm 1."],
+      "expectedOutcome": "Two cards are exiled for P1's next turn.",
+      "seats": {
+        "P1": {
+          "hand": ["Galvanic Relay", "Scenario Salve"],
+          "battlefield": ["Mountain", "Mountain", "Mountain", "Mountain"],
+          "libraryTop": ["Island", "Swamp"]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/^Cast Scenario Salve/"
+        },
+        {
+          "player": "P1",
+          "choose": "/^Cast Galvanic Relay/"
+        }
+      ],
+      "expect": [
+        {
+          "zone": {
+            "player": "P1",
+            "zone": "exile",
+            "has": ["Island"]
+          }
+        },
+        {
+          "zone": {
+            "player": "P1",
+            "zone": "exile",
+            "has": ["Swamp"]
+          }
+        },
+        {
+          "life": {
+            "player": "P1",
+            "equals": 43
+          }
+        }
+      ]
+    }
+  ]
+}

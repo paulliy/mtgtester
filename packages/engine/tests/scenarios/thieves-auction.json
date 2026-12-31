@@ -1,0 +1,89 @@
+{
+  "schemaVersion": 1,
+  "card": "Thieves' Auction",
+  "supportCards": [
+    {
+      "name": "Scenario Ogre",
+      "typeLine": "Creature — Ogre",
+      "manaCost": "{3}",
+      "power": "4",
+      "toughness": "4"
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "thieves-auction-first-pick",
+      "title": "Thieves' Auction: you pick first",
+      "clauses": [1],
+      "instructions": ["Cast Thieves' Auction and take P2's Scenario Ogre first."],
+      "expectedOutcome": "Scenario Ogre enters tapped under P1's control.",
+      "seats": {
+        "P1": {
+          "hand": ["Thieves' Auction"],
+          "battlefield": [
+            "Mountain",
+            "Mountain",
+            "Mountain",
+            "Mountain",
+            "Mountain",
+            "Mountain",
+            "Mountain"
+          ]
+        },
+        "P2": {
+          "battlefield": ["Scenario Ogre"]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/^Cast Thieves' Auction/"
+        },
+        {
+          "player": "P1",
+          "choose": "/Scenario Ogre/"
+        },
+        {
+          "player": "P2",
+          "choose": "/Mountain/"
+        },
+        {
+          "player": "P3",
+          "choose": "/Mountain/"
+        },
+        {
+          "player": "P4",
+          "choose": "/Mountain/"
+        },
+        {
+          "player": "P1",
+          "choose": "/Mountain/"
+        },
+        {
+          "player": "P2",
+          "choose": "/Mountain/"
+        },
+        {
+          "player": "P3",
+          "choose": "/Mountain/"
+        }
+      ],
+      "expect": [
+        {
+          "tapped": {
+            "card": "Scenario Ogre",
+            "player": "P1",
+            "equals": true
+          }
+        },
+        {
+          "zone": {
+            "player": "P2",
+            "zone": "battlefield",
+            "has": ["Mountain", "Mountain"]
+          }
+        }
+      ]
+    }
+  ]
+}

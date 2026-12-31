@@ -1,0 +1,72 @@
+{
+  "schemaVersion": 1,
+  "card": "Empty the Laboratory",
+  "supportCards": [
+    {
+      "name": "Scenario Ghoul",
+      "typeLine": "Creature — Zombie",
+      "manaCost": "{1}",
+      "power": "2",
+      "toughness": "2"
+    },
+    {
+      "name": "Scenario Husk",
+      "typeLine": "Creature — Zombie",
+      "manaCost": "{4}",
+      "power": "4",
+      "toughness": "4"
+    },
+    {
+      "name": "Scenario Ogre",
+      "typeLine": "Creature — Ogre",
+      "manaCost": "{3}",
+      "power": "4",
+      "toughness": "4"
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "empty-the-laboratory-a-better-zombie",
+      "title": "Empty the Laboratory: one Zombie for another",
+      "clauses": [1],
+      "instructions": ["Cast Empty the Laboratory with X = 1 and sacrifice Scenario Ghoul."],
+      "expectedOutcome": "Scenario Husk is the next Zombie and enters. Scenario Ogre goes to the bottom.",
+      "seats": {
+        "P1": {
+          "battlefield": ["Mountain", "Island", "Island", "Scenario Ghoul"],
+          "libraryTop": ["Scenario Ogre", "Scenario Husk"],
+          "hand": ["Empty the Laboratory"]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/^Cast Empty the Laboratory.*X=1/"
+        }
+      ],
+      "expect": [
+        {
+          "zone": {
+            "player": "P1",
+            "zone": "graveyard",
+            "has": ["Scenario Ghoul"]
+          }
+        },
+        {
+          "zone": {
+            "player": "P1",
+            "zone": "battlefield",
+            "has": ["Scenario Husk"]
+          }
+        },
+        {
+          "zone": {
+            "player": "P1",
+            "zone": "library",
+            "has": ["Scenario Ogre"]
+          }
+        }
+      ]
+    }
+  ]
+}

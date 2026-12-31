@@ -1,0 +1,48 @@
+{
+  "schemaVersion": 1,
+  "card": "Burn from Within",
+  "supportCards": [
+    {
+      "name": "Scenario Idol",
+      "typeLine": "Creature — Golem",
+      "manaCost": "{2}",
+      "power": "3",
+      "toughness": "3",
+      "oracleText": "Indestructible"
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "burn-from-within-exiles-the-indestructible",
+      "title": "Burn from Within: an indestructible creature",
+      "clauses": [1],
+      "instructions": ["Cast Burn from Within with X = 3 on P2's Scenario Idol."],
+      "expectedOutcome": "Scenario Idol loses indestructible and is exiled.",
+      "seats": {
+        "P1": {
+          "hand": ["Burn from Within"],
+          "battlefield": ["Mountain", "Mountain", "Mountain", "Mountain"]
+        },
+        "P2": {
+          "battlefield": ["Scenario Idol"]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/^Cast Burn from Within.*X=3/",
+          "targets": ["Scenario Idol"]
+        }
+      ],
+      "expect": [
+        {
+          "zone": {
+            "player": "P2",
+            "zone": "exile",
+            "has": ["Scenario Idol"]
+          }
+        }
+      ]
+    }
+  ]
+}

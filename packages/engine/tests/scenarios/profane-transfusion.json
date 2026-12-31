@@ -1,0 +1,78 @@
+{
+  "schemaVersion": 1,
+  "card": "Profane Transfusion",
+  "supportCards": [
+    {
+      "name": "Scenario Gift",
+      "typeLine": "Sorcery",
+      "manaCost": "{1}",
+      "oracleText": "You gain 5 life."
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "profane-transfusion-five-apart",
+      "title": "Profane Transfusion: life totals 5 apart",
+      "clauses": [1],
+      "instructions": ["Gain 5 life, then exchange your life total with P2's."],
+      "expectedOutcome": "P1 has 40 life, P2 has 45, and P1 creates a 5/5 Horror.",
+      "seats": {
+        "P1": {
+          "hand": ["Profane Transfusion", "Scenario Gift"],
+          "battlefield": [
+            "Mountain",
+            "Mountain",
+            "Mountain",
+            "Mountain",
+            "Mountain",
+            "Mountain",
+            "Swamp",
+            "Swamp",
+            "Swamp",
+            "Mountain"
+          ]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/^Cast Scenario Gift/"
+        },
+        {
+          "player": "P1",
+          "choose": "/^Cast Profane Transfusion/"
+        },
+        {
+          "player": "P1",
+          "choose": "Target P1"
+        },
+        {
+          "player": "P1",
+          "choose": "Target P2"
+        }
+      ],
+      "expect": [
+        {
+          "life": {
+            "player": "P1",
+            "equals": 40
+          }
+        },
+        {
+          "life": {
+            "player": "P2",
+            "equals": 45
+          }
+        },
+        {
+          "stats": {
+            "card": "Horror",
+            "power": 5,
+            "toughness": 5,
+            "player": "P1"
+          }
+        }
+      ]
+    }
+  ]
+}

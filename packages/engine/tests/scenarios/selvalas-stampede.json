@@ -1,0 +1,79 @@
+{
+  "schemaVersion": 1,
+  "card": "Selvala's Stampede",
+  "supportCards": [
+    {
+      "name": "Scenario Bear",
+      "typeLine": "Creature — Bear",
+      "manaCost": "{1}",
+      "power": "2",
+      "toughness": "2"
+    },
+    {
+      "name": "Scenario Ogre",
+      "typeLine": "Creature — Ogre",
+      "manaCost": "{3}",
+      "power": "4",
+      "toughness": "4"
+    },
+    {
+      "name": "Scenario Relic",
+      "typeLine": "Artifact",
+      "manaCost": "{3}",
+      "oracleText": "{T}: Add {C}."
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "selvalas-stampede-three-wild-one-free",
+      "title": "Selvala's Stampede: three wild votes and one free",
+      "clauses": [1],
+      "instructions": [
+        "Three players vote wild and P4 votes free. Put Scenario Relic onto the battlefield."
+      ],
+      "expectedOutcome": "Three creatures come from the library and Scenario Relic from the hand.",
+      "seats": {
+        "P1": {
+          "hand": ["Selvala's Stampede", "Scenario Relic"],
+          "libraryTop": ["Scenario Bear", "Island", "Scenario Ogre", "Scenario Bear"],
+          "battlefield": ["Mountain", "Mountain", "Mountain", "Mountain", "Forest", "Forest"]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/^Cast Selvala's Stampede/"
+        },
+        {
+          "player": "P1",
+          "choose": "Vote for wild"
+        },
+        {
+          "player": "P2",
+          "choose": "Vote for wild"
+        },
+        {
+          "player": "P3",
+          "choose": "Vote for wild"
+        },
+        {
+          "player": "P4",
+          "choose": "Vote for free"
+        },
+        {
+          "player": "P1",
+          "choose": "/Scenario Relic/"
+        }
+      ],
+      "expect": [
+        {
+          "zone": {
+            "player": "P1",
+            "zone": "battlefield",
+            "has": ["Scenario Bear", "Scenario Bear", "Scenario Ogre", "Scenario Relic"]
+          }
+        }
+      ]
+    }
+  ]
+}

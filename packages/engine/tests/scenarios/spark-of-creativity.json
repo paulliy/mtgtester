@@ -1,0 +1,68 @@
+{
+  "schemaVersion": 1,
+  "card": "Spark of Creativity",
+  "supportCards": [
+    {
+      "name": "Scenario Ogre",
+      "typeLine": "Creature — Ogre",
+      "manaCost": "{3}",
+      "power": "4",
+      "toughness": "4"
+    },
+    {
+      "name": "Scenario Mammoth",
+      "typeLine": "Creature — Elephant",
+      "manaCost": "{5}",
+      "power": "5",
+      "toughness": "5"
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "spark-of-creativity-burns",
+      "title": "Spark of Creativity: the exiled card burns",
+      "clauses": [1],
+      "instructions": [
+        "Target P2's Scenario Ogre, exile Scenario Mammoth, mana value 5, and deal the damage."
+      ],
+      "expectedOutcome": "Scenario Ogre dies.",
+      "seats": {
+        "P1": {
+          "libraryTop": ["Scenario Mammoth"],
+          "hand": ["Spark of Creativity"],
+          "battlefield": ["Mountain"]
+        },
+        "P2": {
+          "battlefield": ["Scenario Ogre"]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/^Cast Spark of Creativity/",
+          "targets": ["Scenario Ogre"]
+        },
+        {
+          "player": "P1",
+          "choose": "/^Deal 5 damage/"
+        }
+      ],
+      "expect": [
+        {
+          "zone": {
+            "player": "P2",
+            "zone": "graveyard",
+            "has": ["Scenario Ogre"]
+          }
+        },
+        {
+          "zone": {
+            "player": "P1",
+            "zone": "exile",
+            "has": ["Scenario Mammoth"]
+          }
+        }
+      ]
+    }
+  ]
+}

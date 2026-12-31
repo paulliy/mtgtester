@@ -5890,6 +5890,11 @@ function queueObjectEventTriggers(
     if (delayed.leavesTo !== undefined && matchingSubject.toZone !== delayed.leavesTo) continue;
     if (delayed.ownedByYou === true && matchingSubject.permanent.ownerId !== delayed.controllerId)
       continue;
+    if (
+      delayed.controlledByYou === true &&
+      matchingSubject.permanent.controllerId !== delayed.controllerId
+    )
+      continue;
 
     const scope: TriggerScope = {
       ...eventObjectScope(ctx, matchingSubject.permanent),
@@ -5936,6 +5941,11 @@ function rememberLeavingSourceTraits(
     const scope = entry.triggerScope;
     if ((scope?.triggerObjectId ?? scope?.eventObjectId) === perm.id)
       scope!.triggerObjectFacts = facts;
+    if (entry.card?.convokedByIds?.includes(perm.id) === true)
+      entry.card.departedConvokerSubtypes = [
+        ...(entry.card.departedConvokerSubtypes ?? []),
+        ...facts.candidate.subtypes,
+      ];
   }
   for (const pending of ctx.state.pendingTriggers) {
     const scope = pending.scope;
@@ -6352,6 +6362,7 @@ export function queueCastTriggers(ctx: GameContext, spell: EngineStackObject): v
   const manaValue = spellManaValue(def, spell.announcedX);
   const castThisTurn = (caster.spellsCastThisTurnRecords ??= []);
   const castFromZone = spell.card?.castFromZone;
+  (caster.spellsCastThisGame ??= {})[def.name] = (caster.spellsCastThisGame[def.name] ?? 0) + 1;
   castThisTurn.push({
     objectId: spell.sourceId,
     candidate,

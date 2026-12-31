@@ -129,6 +129,7 @@ import { parseCopyForm } from './copy-forms';
 import { ASKS_BY_ITSELF_RE, parseRepeatSentence } from './repeat-forms';
 import { parseAnswerSentence } from './answer-forms';
 import { parseSpellFormSentence } from './spell-forms';
+import { parseSorceryAct } from './sorcery-acts';
 import { parseTriggerFormBody, parseTriggerFormCondition } from './trigger-forms';
 import { readTokenAbility } from './token-abilities';
 import { parseBorrowedSentence } from './borrowed-forms';
@@ -7954,6 +7955,15 @@ export function parseEffectSentence(
   ...args: Parameters<typeof parseEffectSentenceUntraced>
 ): ReturnType<typeof parseEffectSentenceUntraced> {
   if (startsThisTurnTrigger(args[0])) return parseThisTurnTrigger(args[0], args[2]);
+  // First: a whole procedure, no part of which means what it says alone.
+  const act = parseSorceryAct(
+    args[0].toLowerCase().replace(/’/g, "'").replace(/\.$/, ''),
+    args[1],
+    args[2],
+    args[3] ?? {},
+    (text, more) => parseEffectSentence(text, args[1], args[2], { ...args[3], ...more }),
+  );
+  if (act !== null) return act;
   // "The next time you would draw a card this turn, … instead" (the Words of enchantments).
   const nextDraw = args[0].match(
     /^the next time you would draw a card this turn, (.+) instead\.?$/i,

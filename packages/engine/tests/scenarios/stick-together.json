@@ -1,0 +1,91 @@
+{
+  "schemaVersion": 1,
+  "card": "Stick Together",
+  "supportCards": [
+    {
+      "name": "Scenario Cleric",
+      "typeLine": "Creature — Human Cleric",
+      "manaCost": "{1}",
+      "power": "1",
+      "toughness": "1"
+    },
+    {
+      "name": "Scenario Rogue",
+      "typeLine": "Creature — Human Rogue",
+      "manaCost": "{1}",
+      "power": "1",
+      "toughness": "1"
+    },
+    {
+      "name": "Scenario Ogre",
+      "typeLine": "Creature — Ogre",
+      "manaCost": "{3}",
+      "power": "4",
+      "toughness": "4"
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "stick-together-the-party-stays",
+      "title": "Stick Together: the party stays",
+      "clauses": [1],
+      "instructions": ["Choose Scenario Cleric and Scenario Rogue for your party."],
+      "expectedOutcome": "P1 sacrifices Scenario Ogre, and so does P2.",
+      "seats": {
+        "P1": {
+          "battlefield": [
+            "Mountain",
+            "Mountain",
+            "Mountain",
+            "Plains",
+            "Plains",
+            "Scenario Cleric",
+            "Scenario Rogue",
+            "Scenario Ogre"
+          ],
+          "hand": ["Stick Together"]
+        },
+        "P2": {
+          "battlefield": ["Scenario Ogre"]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/^Cast Stick Together/"
+        },
+        {
+          "player": "P1",
+          "choose": "/Scenario Cleric/"
+        },
+        {
+          "player": "P1",
+          "choose": "/Scenario Rogue/"
+        }
+      ],
+      "expect": [
+        {
+          "zone": {
+            "player": "P1",
+            "zone": "battlefield",
+            "has": ["Scenario Cleric", "Scenario Rogue"]
+          }
+        },
+        {
+          "zone": {
+            "player": "P1",
+            "zone": "graveyard",
+            "has": ["Scenario Ogre"]
+          }
+        },
+        {
+          "zone": {
+            "player": "P2",
+            "zone": "graveyard",
+            "has": ["Scenario Ogre"]
+          }
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,67 @@
+{
+  "schemaVersion": 1,
+  "card": "Metamorphosis",
+  "supportCards": [
+    {
+      "name": "Scenario Mammoth",
+      "typeLine": "Creature — Elephant",
+      "manaCost": "{5}",
+      "power": "5",
+      "toughness": "5"
+    },
+    {
+      "name": "Scenario Titan",
+      "typeLine": "Creature — Giant",
+      "manaCost": "{6}",
+      "power": "6",
+      "toughness": "6"
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "metamorphosis-a-bigger-creature",
+      "title": "Metamorphosis: six mana for a creature",
+      "clauses": [1, 2],
+      "instructions": [
+        "Sacrifice Scenario Mammoth, mana value 5, for six green mana and cast Scenario Titan."
+      ],
+      "expectedOutcome": "Scenario Titan enters.",
+      "seats": {
+        "P1": {
+          "hand": ["Metamorphosis", "Scenario Titan"],
+          "battlefield": ["Forest", "Scenario Mammoth"]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/^Cast Metamorphosis/"
+        },
+        {
+          "player": "P1",
+          "choose": "/[Gg]reen|\\{G\\}/"
+        },
+        {
+          "player": "P1",
+          "choose": "/^Cast Scenario Titan/"
+        }
+      ],
+      "expect": [
+        {
+          "zone": {
+            "player": "P1",
+            "zone": "battlefield",
+            "has": ["Scenario Titan"]
+          }
+        },
+        {
+          "zone": {
+            "player": "P1",
+            "zone": "graveyard",
+            "has": ["Scenario Mammoth"]
+          }
+        }
+      ]
+    }
+  ]
+}
