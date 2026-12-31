@@ -1,0 +1,123 @@
+{
+  "schemaVersion": 1,
+  "card": "Spy Network",
+  "supportCards": [
+    {
+      "name": "Scenario Lurker",
+      "typeLine": "Creature — Beast",
+      "manaCost": "{4}",
+      "oracleText": "Morph {2}",
+      "power": "5",
+      "toughness": "5"
+    },
+    {
+      "name": "Scenario Study Hall",
+      "typeLine": "Sorcery",
+      "manaCost": "{1}",
+      "oracleText": "You gain 3 life."
+    },
+    {
+      "name": "Scenario Bear",
+      "typeLine": "Creature — Bear",
+      "manaCost": "{1}",
+      "oracleText": "",
+      "power": "2",
+      "toughness": "2"
+    },
+    {
+      "name": "Scenario Cub",
+      "typeLine": "Creature — Bear",
+      "manaCost": "{1}",
+      "oracleText": "",
+      "power": "2",
+      "toughness": "2"
+    },
+    {
+      "name": "Scenario Gem",
+      "typeLine": "Artifact",
+      "manaCost": "{3}",
+      "oracleText": ""
+    },
+    {
+      "name": "Scenario Duelist",
+      "typeLine": "Creature — Human Knight",
+      "manaCost": "{1}",
+      "oracleText": "Double strike",
+      "power": "3",
+      "toughness": "3"
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "spy-network-sees-everything",
+      "title": "Spy Network: nothing stays hidden",
+      "clauses": [1],
+      "instructions": [
+        "In P2’s turn, P2 casts a face-down creature, then Scenario Study Hall.",
+        "Cast Spy Network on P2.",
+        "Put your top four cards in a new order."
+      ],
+      "expectedOutcome": "You know the face-down creature is Scenario Lurker. P2 gained 3 life.",
+      "turn": {
+        "player": "P2",
+        "number": 5
+      },
+      "seats": {
+        "P1": {
+          "hand": ["Spy Network"],
+          "battlefield": ["Island"],
+          "libraryTop": ["Scenario Bear", "Scenario Cub", "Scenario Gem", "Scenario Duelist"]
+        },
+        "P2": {
+          "hand": ["Scenario Lurker", "Scenario Study Hall"],
+          "battlefield": ["Plains", "Plains", "Plains", "Plains"]
+        }
+      },
+      "script": [
+        {
+          "player": "P2",
+          "choose": "/^Cast .*face down/"
+        },
+        {
+          "player": "P2",
+          "choose": "/^Cast Scenario Study Hall/"
+        },
+        {
+          "player": "P1",
+          "choose": "/^Cast Spy Network/",
+          "targets": ["P2"]
+        },
+        {
+          "player": "P1",
+          "choose": "/^Choose a new top order/"
+        },
+        {
+          "player": "P1",
+          "choose": "/Scenario Duelist/"
+        },
+        {
+          "player": "P1",
+          "choose": "/Scenario Gem/"
+        },
+        {
+          "player": "P1",
+          "choose": "/Scenario Cub/"
+        }
+      ],
+      "expect": [
+        {
+          "life": {
+            "player": "P2",
+            "equals": 43
+          }
+        },
+        {
+          "event": {
+            "type": "lookAtFaceDown",
+            "count": 1
+          }
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,61 @@
+{
+  "schemaVersion": 1,
+  "card": "Paranormal Analyst",
+  "supportCards": [
+    {
+      "name": "Scenario Dread",
+      "typeLine": "Sorcery",
+      "manaCost": "{1}",
+      "oracleText": "Manifest dread."
+    },
+    {
+      "name": "Scenario Ogre",
+      "typeLine": "Creature — Ogre",
+      "manaCost": "{3}",
+      "power": "4",
+      "toughness": "4"
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "paranormal-analyst-keeps-the-other-card",
+      "title": "Paranormal Analyst: manifest dread",
+      "clauses": [1],
+      "instructions": ["Manifest Island. Scenario Ogre goes to the graveyard."],
+      "expectedOutcome": "Scenario Ogre goes to P1's hand.",
+      "seats": {
+        "P1": {
+          "hand": ["Scenario Dread"],
+          "battlefield": ["Paranormal Analyst", "Mountain"],
+          "libraryTop": ["Island", "Scenario Ogre"]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/^Cast Scenario Dread/"
+        },
+        {
+          "player": "P1",
+          "choose": "/Island/"
+        }
+      ],
+      "expect": [
+        {
+          "zone": {
+            "player": "P1",
+            "zone": "hand",
+            "has": ["Scenario Ogre"]
+          }
+        },
+        {
+          "zone": {
+            "player": "P1",
+            "zone": "graveyard",
+            "lacks": ["Scenario Ogre"]
+          }
+        }
+      ]
+    }
+  ]
+}

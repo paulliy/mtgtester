@@ -1,0 +1,50 @@
+{
+  "schemaVersion": 1,
+  "card": "Foreboding Fruit",
+  "supportCards": [],
+  "scenarios": [
+    {
+      "id": "foreboding-fruit-three-black-mana",
+      "title": "Foreboding Fruit: adamant",
+      "clauses": [1, 2],
+      "instructions": ["Cast Foreboding Fruit with three black mana, targeting yourself."],
+      "expectedOutcome": "P1 draws two cards, loses 2 life and creates a Food.",
+      "seats": {
+        "P1": {
+          "libraryTop": ["Island", "Plains"],
+          "hand": ["Foreboding Fruit"],
+          "battlefield": ["Swamp", "Swamp", "Swamp"]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/^Cast Foreboding Fruit/",
+          "targets": ["P1"]
+        }
+      ],
+      "expect": [
+        {
+          "zone": {
+            "player": "P1",
+            "zone": "hand",
+            "has": ["Island", "Plains"]
+          }
+        },
+        {
+          "life": {
+            "player": "P1",
+            "equals": 38
+          }
+        },
+        {
+          "zone": {
+            "player": "P1",
+            "zone": "battlefield",
+            "has": ["Food"]
+          }
+        }
+      ]
+    }
+  ]
+}

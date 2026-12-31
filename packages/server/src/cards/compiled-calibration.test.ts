@@ -32,14 +32,14 @@ describe('the calibration set', () => {
     expect(committed).toEqual(JSON.parse(JSON.stringify(buildCalibrationSet())));
   }, 60_000);
 
-  it('holds the patch the trial 01 audit found wrong that is still a target, and correct ones', () => {
-    const wrong = committed.filter((item) => item.expected === 'different');
-    // Its other wrong patch was for Charmbreaker Devils, which the interpreter now reads.
-    expect(wrong.map((item) => item.id)).toContain('thran-turbine');
+  it('holds enough wrong patches and correct ones', () => {
     // A case leaves the set once the interpreter reads its card, so the set shrinks as coverage
-    // grows. A trial takes six wrong cases and four right ones: keep twice the wrong ones.
-    expect(wrong.length).toBeGreaterThanOrEqual(12);
-    expect(committed.filter((item) => item.expected === 'same').length).toBeGreaterThanOrEqual(12);
+    // grows: every patch accepted in review whose card is still unread is already in it, and both
+    // patches that the trial 01 audit found wrong have left. A trial takes six wrong and four right.
+    const count = (expected: CalibrationCase['expected']) =>
+      committed.filter((item) => item.expected === expected).length;
+    expect(count('different')).toBeGreaterThanOrEqual(8);
+    expect(count('same')).toBeGreaterThanOrEqual(8);
     expect(new Set(committed.map((item) => item.id)).size).toBe(committed.length);
   });
 
@@ -70,19 +70,31 @@ describe('the calibration set', () => {
 });
 
 describe('choosing calibration cases for a trial', () => {
+  // Made up, because the committed set shrinks each time the engine learns to read one of its cards.
+  const pool: CalibrationCase[] = Array.from({ length: 12 }, (_, at) => `Card ${at + 1}`).flatMap(
+    (name) =>
+      (['same', 'different'] as const).map((expected) => ({
+        id: `${name}~${expected}`,
+        name,
+        expected,
+        origin: 'test',
+        def: {},
+      })),
+  );
+
   it('is repeatable, takes one case per card, and leans to wrong cases', () => {
-    const picked = pickCases(committed, 'chunk-001', 10, new Set());
-    expect(pickCases(committed, 'chunk-001', 10, new Set())).toEqual(picked);
+    const picked = pickCases(pool, 'chunk-001', 10, new Set());
+    expect(pickCases(pool, 'chunk-001', 10, new Set())).toEqual(picked);
     expect(picked).toHaveLength(10);
     expect(new Set(picked.map((item) => item.name)).size).toBe(10);
     expect(picked.filter((item) => item.expected === 'different')).toHaveLength(6);
-    expect(pickCases(committed, 'chunk-002', 10, new Set())).not.toEqual(picked);
+    expect(pickCases(pool, 'chunk-002', 10, new Set())).not.toEqual(picked);
   });
 
   it('leaves out a card the trial compiles itself', () => {
-    const first = pickCases(committed, 'chunk-001', 10, new Set());
+    const first = pickCases(pool, 'chunk-001', 10, new Set());
     const excluded = new Set([first[0]!.name]);
-    const again = pickCases(committed, 'chunk-001', 10, excluded);
+    const again = pickCases(pool, 'chunk-001', 10, excluded);
     expect(again.map((item) => item.name)).not.toContain(first[0]!.name);
     expect(again).toHaveLength(10);
   });

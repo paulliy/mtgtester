@@ -36,10 +36,15 @@ import type { CountSlotAllocator } from './subject';
 import { readTokenAbility } from './token-abilities';
 import { DEED_BODIES } from './trigger-deeds';
 import { GAMBIT_BODIES } from './trigger-gambits';
+import { CREATURE_ACT_BODIES } from './creature-acts';
 import { MOVE_BODIES } from './trigger-moves';
 import { NAMED_BODIES, parseNamedAbilityCondition } from './named-abilities';
 import { FEAT_BODIES } from './trigger-feats';
 import { RITE_BODIES } from './trigger-rites';
+import { FINAL_BODIES } from './final-acts';
+import { LOOSE_BODIES } from './loose-ends';
+import { LAST_BODIES } from './last-acts';
+import { RELIC_BODIES } from './relic-triggers';
 import { parseAmount } from './words';
 
 const CREATURE = ofType('Creature');
@@ -228,6 +233,8 @@ export function parseTriggerFormCondition(
     const counters = sourceCounters(text);
     if (counters !== null) return counters;
   }
+  const loyalty = anyLoyalty(text);
+  if (loyalty !== null) return loyalty;
   const entered = text.match(
     /^another ([a-z]+) entered the battlefield under your control this turn$/,
   );
@@ -244,6 +251,13 @@ export function parseTriggerFormCondition(
         };
   }
   return null;
+}
+
+/** "~ has loyalty counters on it" (Gatewatch Beacon): one or more of them. */
+function anyLoyalty(text: string): Condition | null {
+  return /^(?:~|this artifact) has loyalty counters on it$/.test(text)
+    ? { kind: 'sourceHasCounters', counter: 'loyalty', cmp: '>=', n: 1 }
+    : null;
 }
 
 /** "It has fewer than / exactly / N or more … counters on it", where "it" is the card itself. */
@@ -332,7 +346,12 @@ export function parseTriggerFormBody(
     ...DEED_BODIES,
     ...GAMBIT_BODIES,
     ...MOVE_BODIES,
+    ...CREATURE_ACT_BODIES,
     ...NAMED_BODIES,
+    ...LAST_BODIES,
+    ...FINAL_BODIES,
+    ...LOOSE_BODIES,
+    ...RELIC_BODIES,
   ]) {
     const targets: TargetSpec[] = [];
     const alloc: SlotAllocator = (kind, filter, controller, scope, extra) => {

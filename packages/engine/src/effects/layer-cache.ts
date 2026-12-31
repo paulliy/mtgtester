@@ -565,6 +565,7 @@ function foldGameState(ctx: GameContext, includeGameState: boolean): void {
     feed(Object.keys(s.turnHistory?.permanentToHand ?? {}).length);
     feed(Object.values(s.turnHistory?.damagedPlayers ?? {}).flat().length);
     feed(Object.keys(s.turnHistory?.combatDamagedByLegendaryCreature ?? {}).length);
+    for (const amount of Object.values(s.turnHistory?.combatDamageToPlayers ?? {})) feed(amount);
     feed(Object.keys(s.turnHistory?.committedCrime ?? {}).length);
     feed(s.turnHistory?.voidHappened === true ? 1 : 0);
     feed(Object.keys(s.turnHistory?.countersPutOn ?? {}).length);

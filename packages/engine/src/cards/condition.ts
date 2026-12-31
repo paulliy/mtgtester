@@ -150,6 +150,8 @@ export type Condition =
   | { kind: 'opponentDiscardedThisTurn' }
   /** "an opponent was dealt combat damage by a legendary creature this turn" (Blitzball) */
   | { kind: 'opponentCombatDamagedByLegendaryThisTurn' }
+  /** "If a player was dealt 6 or more combat damage this turn" (Sidequest: Play Blitzball). */
+  | { kind: 'playerDealtCombatDamageThisTurn'; minDamage: number }
   /** "during extra turns" (Medomai the Ageless): the turn was given by an effect (CR 500.7). */
   | { kind: 'extraTurn' }
   /** "creatures you control have total power 10 or greater" (Mosswort Bridge). */
@@ -221,7 +223,11 @@ export type Condition =
    * "Whenever a creature you control enters, if you cast it" (The Sibsig Ceremony): the permanent
    * that entered, not this ability's source, was a spell this ability's controller cast.
    */
-  | { kind: 'triggerObjectWasCast'; /** "if you cast it from your hand" */ fromZone?: 'hand' }
+  | {
+      kind: 'triggerObjectWasCast';
+      /** "if you cast it from your hand" */ fromZone?: 'hand';
+      /** "if it was cast", whoever cast it (Mirror of Life Trapping). */ byAnyone?: true;
+    }
   /** "if there are four or more creature cards exiled with this artifact" (Negative Zone Portal). */
   | { kind: 'exiledWithSourceAtLeast'; cardType: string; n: number }
   /** "there are four or more card types among cards exiled with this creature" (Keen-Eyed Curator). */
@@ -299,6 +305,10 @@ export type Condition =
   | { kind: 'yourTurn' }
   /** "if it's not that player's turn" (Price of Glory), negated: the event player's own turn. */
   | { kind: 'eventPlayersTurn' }
+  /** "That player attacked you during their last turn" (O-Kagachi). */
+  | { kind: 'eventPlayerAttackedYouLastTurn' }
+  /** This turn's first attack of yours with that much power (Desert Were-Worm). */
+  | { kind: 'justAttackedWithTotalPower'; atLeast: number }
   /** "If it's the first combat phase of the turn" (Genji Glove). */
   | { kind: 'firstCombatPhaseThisTurn' }
   /** "Enchanted player's first upkeep each turn" (Paradox Haze): this turn's first upkeep step. */
@@ -565,6 +575,7 @@ export function isChoiceCondition(condition: Condition): boolean {
     case 'sourceYouControlledDealtDamageThisTurn':
     case 'opponentDiscardedThisTurn':
     case 'opponentCombatDamagedByLegendaryThisTurn':
+    case 'playerDealtCombatDamageThisTurn':
     case 'extraTurn':
     case 'totalCreaturePower':
     case 'isUntapped':
@@ -618,6 +629,8 @@ export function isChoiceCondition(condition: Condition): boolean {
     case 'notYourTurn':
     case 'yourTurn':
     case 'eventPlayersTurn':
+    case 'eventPlayerAttackedYouLastTurn':
+    case 'justAttackedWithTotalPower':
     case 'firstCombatPhaseThisTurn':
     case 'firstUpkeepThisTurn':
     case 'postcombatMainPhase':
@@ -826,6 +839,19 @@ export function evaluateCondition(
       return ctx.state.currentTurnPlayer !== source.controllerId;
     case 'yourTurn':
       return ctx.state.currentTurnPlayer === source.controllerId;
+    case 'eventPlayerAttackedYouLastTurn': {
+      const them = source.eventPlayerId;
+      const attacks =
+        them === undefined ? undefined : ctx.state.attackedOnOwnTurns?.[them as PlayerId];
+      // During that player's own turn, their last one is the turn before it.
+      const last = ctx.state.currentTurnPlayer === them ? attacks?.before : attacks?.latest;
+      return last?.includes(source.controllerId) === true;
+    }
+    case 'justAttackedWithTotalPower': {
+      const attacks = ctx.state.turnHistory?.attackPowers?.[source.controllerId] ?? [];
+      const big = attacks.filter((power) => power >= condition.atLeast);
+      return big.length === 1 && attacks.at(-1) === big[0];
+    }
     case 'eventPlayersTurn':
       return ctx.state.currentTurnPlayer === source.eventPlayerId;
     case 'duringStep':
@@ -931,6 +957,10 @@ export function evaluateCondition(
     case 'opponentCombatDamagedByLegendaryThisTurn':
       return opponentsOf(ctx, source.controllerId).some(
         (player) => ctx.state.turnHistory?.combatDamagedByLegendaryCreature?.[player.id] === true,
+      );
+    case 'playerDealtCombatDamageThisTurn':
+      return Object.values(ctx.state.turnHistory?.combatDamageToPlayers ?? {}).some(
+        (amount) => amount >= condition.minDamage,
       );
     case 'extraTurn':
       return ctx.state.currentExtraTurnId !== undefined;
@@ -1092,7 +1122,7 @@ export function evaluateCondition(
       });
       return (
         entered?.castByPlayerId !== undefined &&
-        entered.castByPlayerId === source.controllerId &&
+        (condition.byAnyone === true || entered.castByPlayerId === source.controllerId) &&
         (condition.fromZone === undefined || entered.castFromZone === condition.fromZone)
       );
     }

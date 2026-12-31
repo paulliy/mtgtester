@@ -1,0 +1,92 @@
+{
+  "schemaVersion": 1,
+  "card": "Fraying Sanity",
+  "supportCards": [
+    {
+      "name": "Scenario Grind",
+      "typeLine": "Sorcery",
+      "manaCost": "{U}",
+      "oracleText": "Target player mills three cards."
+    },
+    {
+      "name": "Scenario Trinket",
+      "typeLine": "Artifact",
+      "manaCost": "{1}",
+      "oracleText": ""
+    },
+    {
+      "name": "Scenario Pebble",
+      "typeLine": "Artifact",
+      "manaCost": "{1}",
+      "oracleText": ""
+    },
+    {
+      "name": "Scenario Bear",
+      "typeLine": "Creature — Bear",
+      "manaCost": "{1}",
+      "oracleText": "",
+      "power": "2",
+      "toughness": "2"
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "fraying-sanity-doubles-the-mill",
+      "title": "Fraying Sanity: once more",
+      "clauses": [2],
+      "instructions": ["Cast Scenario Grind on P2.", "Go to the end step."],
+      "expectedOutcome": "P2 milled three cards, and then three more.",
+      "continue": {
+        "throughCombat": true,
+        "toPostcombatMain": true,
+        "toEndStep": true
+      },
+      "end": "gameOver",
+      "seats": {
+        "P1": {
+          "hand": ["Scenario Grind"],
+          "battlefield": [
+            {
+              "card": "Fraying Sanity",
+              "enchantedPlayer": "P2"
+            },
+            "Island"
+          ]
+        },
+        "P2": {
+          "libraryTop": [
+            "Forest",
+            "Swamp",
+            "Mountain",
+            "Scenario Trinket",
+            "Scenario Pebble",
+            "Scenario Bear",
+            "Forest"
+          ]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/^Cast Scenario Grind/",
+          "targets": ["P2"]
+        }
+      ],
+      "expect": [
+        {
+          "zone": {
+            "player": "P2",
+            "zone": "graveyard",
+            "has": ["Scenario Trinket", "Scenario Pebble", "Scenario Bear"]
+          }
+        },
+        {
+          "event": {
+            "type": "mill",
+            "count": 6
+          }
+        }
+      ]
+    }
+  ]
+}

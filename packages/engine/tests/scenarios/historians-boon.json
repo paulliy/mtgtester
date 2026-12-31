@@ -1,0 +1,51 @@
+{
+  "schemaVersion": 1,
+  "card": "Historian's Boon",
+  "scenarios": [
+    {
+      "id": "historians-boon-closes-the-book",
+      "title": "Historian’s Boon: the last chapter",
+      "clauses": [2],
+      "instructions": [
+        "Urza’s Saga has two lore counters. Your turn begins.",
+        "Put Urza’s Saga’s ability on the stack first."
+      ],
+      "expectedOutcome": "You have a 4/4 Angel.",
+      "turn": {
+        "player": "P4",
+        "number": 4
+      },
+      "continue": {
+        "throughPrecombatMains": 1
+      },
+      "seats": {
+        "P1": {
+          "battlefield": [
+            "Historian's Boon",
+            {
+              "card": "Urza's Saga",
+              "counters": {
+                "lore": 2
+              }
+            }
+          ]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/^Urza's Saga/"
+        }
+      ],
+      "expect": [
+        {
+          "stats": {
+            "card": "Angel",
+            "power": 4,
+            "toughness": 4
+          }
+        }
+      ]
+    }
+  ]
+}

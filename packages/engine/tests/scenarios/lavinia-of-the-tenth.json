@@ -1,0 +1,55 @@
+{
+  "schemaVersion": 1,
+  "card": "Lavinia of the Tenth",
+  "supportCards": [
+    {
+      "name": "Scenario Ogre",
+      "typeLine": "Creature — Ogre",
+      "manaCost": "{3}",
+      "power": "4",
+      "toughness": "4"
+    },
+    {
+      "name": "Scenario Mammoth",
+      "typeLine": "Creature — Elephant",
+      "manaCost": "{5}",
+      "power": "5",
+      "toughness": "5"
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "lavinia-of-the-tenth-detains-the-cheap",
+      "title": "Lavinia of the Tenth: two mana values",
+      "clauses": [2],
+      "instructions": [
+        "Cast Lavinia. P2 controls Scenario Ogre, mana value 3, and Scenario Mammoth, mana value 5."
+      ],
+      "expectedOutcome": "Only Scenario Ogre is detained.",
+      "seats": {
+        "P1": {
+          "hand": ["Lavinia of the Tenth"],
+          "battlefield": ["Mountain", "Mountain", "Mountain", "Plains", "Island"]
+        },
+        "P2": {
+          "battlefield": ["Scenario Ogre", "Scenario Mammoth"]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/^Cast Lavinia of the Tenth/"
+        }
+      ],
+      "expect": [
+        {
+          "zone": {
+            "player": "P1",
+            "zone": "battlefield",
+            "has": ["Lavinia of the Tenth"]
+          }
+        }
+      ]
+    }
+  ]
+}

@@ -42,6 +42,7 @@ import type {
   EnginePlayerState,
   GameContext,
 } from '../state/types';
+import { permanentManaValue } from '../targets/legality';
 import { grantExiledPlay } from './borrowed-casts';
 import { chooseCard } from './choose';
 import { computeCharacteristics, matchesSelector } from './continuous';
@@ -705,9 +706,13 @@ export function* resolveTriggerMove(
         cardMatches(ctx, source, card, effect.filter),
       );
       for (const hit of hits) {
-        const worth = manaValueOf(ctx, hit);
-        yield* moveObject(ctx, hit, { zone: 'battlefield', controllerId: player.id });
-        loseLife(ctx, player, worth);
+        const entered = yield* moveObject(ctx, hit, {
+          zone: 'battlefield',
+          controllerId: player.id,
+        });
+        // The permanent's own mana value: it may have entered as a copy (CR 707.2).
+        const permanent = entered === null ? undefined : findPermanent(ctx, entered.id);
+        if (permanent !== undefined) loseLife(ctx, player, permanentManaValue(ctx, permanent));
       }
       yield* bottomCards(ctx, rest);
       return;

@@ -259,6 +259,8 @@ export function targetIsLegal(
       !['precombatMain', 'postcombatMain'].includes(ctx.state.phase))
   )
     return false;
+  if (spec.exceptIds?.includes(candidate) === true) return false;
+  if (spec.permanentIds !== undefined && !spec.permanentIds.includes(candidate)) return false;
   if (spec.differentPlayerTargetSlots?.some((slot) => context.chosenTargets?.[slot] === candidate))
     return false;
   if (spec.differentFromSlots?.some((slot) => context.chosenTargets?.[slot] === candidate))
@@ -269,13 +271,16 @@ export function targetIsLegal(
     if (chosen === undefined) {
       if (context.phase !== 'preview' && context.phase !== undefined) return false;
     } else {
-      const other = findPermanent(ctx, chosen);
       const self = findPermanent(ctx, candidate);
+      if (spec.relatedTo.how === 'controlledByPlayer') return self?.controllerId === chosen;
+      const other = findPermanent(ctx, chosen);
       if (other === undefined || self === undefined) return false;
       if (
-        spec.relatedTo.how === 'attached'
-          ? self.attachedTo !== other.id
-          : self.controllerId !== other.controllerId
+        spec.relatedTo.how === 'manaValueAtMost'
+          ? targetManaValue(ctx, self.id) > targetManaValue(ctx, other.id)
+          : spec.relatedTo.how === 'attached'
+            ? self.attachedTo !== other.id
+            : self.controllerId !== other.controllerId
       )
         return false;
     }
@@ -283,6 +288,7 @@ export function targetIsLegal(
   const source = {
     cardId: context.sourceCardId ?? '',
     controllerId,
+    ...(eventPlayerId === undefined ? {} : { eventPlayerId }),
     ...(filter !== undefined && selectorReadsSourcePower(filter)
       ? sourcePowerFor(ctx, context)
       : {}),
@@ -457,6 +463,18 @@ export function targetIsLegal(
         };
         if (!targeted.some((id) => id !== null && qualifies(id))) return false;
       }
+      if (spec.spellTargetsOnePermanentOrPlayer === true) {
+        const [only, ...others] = new Set(
+          [...entry.targets, ...Object.values(entry.countTargets ?? {}).flat()].filter(Boolean),
+        );
+        if (
+          only === undefined ||
+          others.length > 0 ||
+          (findPermanent(ctx, only) === undefined &&
+            !ctx.state.players.some((player) => (player.id as string) === only))
+        )
+          return false;
+      }
       if (spec.stackTargetsYouOrCreatureYouControl === true) {
         const targets = [...entry.targets, ...Object.values(entry.countTargets ?? {}).flat()];
         if (
@@ -514,6 +532,10 @@ export function targetIsLegal(
         )) &&
       matchesController(player.id) &&
       (spec.notEventPlayer !== true || player.id !== eventPlayerId) &&
+      (spec.controlsMoreThanEventPlayer === undefined ||
+        (eventPlayerId !== undefined &&
+          controlledCount(ctx, player.id, spec.controlsMoreThanEventPlayer) >
+            controlledCount(ctx, eventPlayerId, spec.controlsMoreThanEventPlayer))) &&
       (spec.dealtCombatDamageBySource !== true ||
         (context.sourceCardId !== undefined &&
           ctx.state.combatDamagePlayersBySource[context.sourceCardId]?.includes(player.id) ===
@@ -534,6 +556,14 @@ export function targetIsLegal(
     return false;
   if (context.targeting !== false) {
     if (hasKeyword(ctx, permanent, 'shroud')) return false;
+    // "Creatures you control can't be the targets of spells or abilities your opponents control
+    // this turn" (Veilstone Amulet): no keyword, so nothing that ignores hexproof gets past it.
+    if (
+      permanent.controllerId !== controllerId &&
+      ctx.state.creaturesUntargetableTurn?.[permanent.controllerId] === ctx.state.turnNumber &&
+      computeCharacteristics(ctx, permanent).types.includes('Creature')
+    )
+      return false;
     if (
       permanent.controllerId !== controllerId &&
       hasKeyword(ctx, permanent, 'hexproof') &&
@@ -565,6 +595,14 @@ export function targetIsLegal(
       return false;
   }
   return filter === undefined || matchesSelector(ctx, permanent, filter, source);
+}
+
+function controlledCount(ctx: GameContext, playerId: PlayerId, selector: Selector): number {
+  return ctx.state.battlefield.filter(
+    (perm) =>
+      perm.controllerId === playerId &&
+      matchesSelector(ctx, perm, selector, { cardId: '', controllerId: playerId }),
+  ).length;
 }
 
 export function targetCandidates(
@@ -756,6 +794,11 @@ function creatureTypesOf(ctx: GameContext, id: ObjectId): string[] {
   return computeCharacteristics(ctx, permanent).subtypes.filter((type) =>
     CREATURE_TYPES.includes(type),
   );
+}
+
+/** How many different players control these permanents. */
+export function controllersOf(ctx: GameContext, ids: readonly ObjectId[]): number {
+  return new Set(ids.map((id) => controllerOfPermanent(ctx, id))).size;
 }
 
 function controllerOfPermanent(ctx: GameContext, id: ObjectId): PlayerId | undefined {

@@ -1,0 +1,58 @@
+{
+  "schemaVersion": 1,
+  "card": "Y'shtola Rhul",
+  "supportCards": [
+    {
+      "name": "Scenario Greeter",
+      "typeLine": "Creature — Elf",
+      "manaCost": "{1}",
+      "power": "1",
+      "toughness": "1",
+      "oracleText": "When this creature enters, you gain 1 life."
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "yshtola-rhul-two-end-steps",
+      "title": "Y'shtola Rhul: an extra end step",
+      "clauses": [1],
+      "instructions": ["Blink Scenario Greeter in both end steps."],
+      "expectedOutcome": "P1 gains 1 life twice, and there is no third end step.",
+      "continue": {
+        "throughCombat": true,
+        "toPostcombatMain": true,
+        "toEndStep": true
+      },
+      "seats": {
+        "P1": {
+          "battlefield": ["Y'shtola Rhul", "Scenario Greeter"]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "Declare attackers",
+          "targets": ["__no_attack__", "__no_attack__"]
+        },
+        {
+          "player": "P1",
+          "choose": "/^Targets for/",
+          "targets": ["Scenario Greeter"]
+        },
+        {
+          "player": "P1",
+          "choose": "/^Targets for/",
+          "targets": ["Scenario Greeter"]
+        }
+      ],
+      "expect": [
+        {
+          "life": {
+            "player": "P1",
+            "equals": 42
+          }
+        }
+      ]
+    }
+  ]
+}

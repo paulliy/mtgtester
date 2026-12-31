@@ -1,0 +1,70 @@
+{
+  "schemaVersion": 1,
+  "card": "The Belligerent",
+  "supportCards": [
+    {
+      "name": "Scenario Brute",
+      "typeLine": "Creature — Ogre",
+      "manaCost": "{3}",
+      "oracleText": "",
+      "power": "4",
+      "toughness": "4"
+    },
+    {
+      "name": "Scenario Trinket",
+      "typeLine": "Artifact",
+      "manaCost": "{1}",
+      "oracleText": ""
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "the-belligerent-opens-the-hold",
+      "title": "The Belligerent: the hold is open",
+      "clauses": [1, 2],
+      "instructions": [
+        "Crew The Belligerent with Scenario Brute and attack P2.",
+        "Play Island, then cast Scenario Trinket, both from the top of your library."
+      ],
+      "expectedOutcome": "You have a Treasure, an Island and Scenario Trinket.",
+      "continue": {
+        "throughCombat": true,
+        "toPostcombatMain": true
+      },
+      "seats": {
+        "P1": {
+          "battlefield": ["The Belligerent", "Scenario Brute"],
+          "libraryTop": ["Island", "Scenario Trinket"]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/Crew/"
+        },
+        {
+          "player": "P1",
+          "choose": "Declare attackers",
+          "targets": ["P2"]
+        },
+        {
+          "player": "P1",
+          "choose": "/^Play Island/"
+        },
+        {
+          "player": "P1",
+          "choose": "/^Cast Scenario Trinket/"
+        }
+      ],
+      "expect": [
+        {
+          "zone": {
+            "player": "P1",
+            "zone": "battlefield",
+            "has": ["Island", "Scenario Trinket"]
+          }
+        }
+      ]
+    }
+  ]
+}

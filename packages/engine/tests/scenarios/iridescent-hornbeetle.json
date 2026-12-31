@@ -1,0 +1,61 @@
+{
+  "schemaVersion": 1,
+  "card": "Iridescent Hornbeetle",
+  "supportCards": [
+    {
+      "name": "Scenario Boost",
+      "typeLine": "Sorcery",
+      "manaCost": "{1}",
+      "oracleText": "Put a +1/+1 counter on target creature."
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "iridescent-hornbeetle-an-insect-for-a-counter",
+      "title": "Iridescent Hornbeetle: one counter this turn",
+      "clauses": [1],
+      "instructions": ["Put a +1/+1 counter on Iridescent Hornbeetle, then move to the end step."],
+      "expectedOutcome": "P1 creates one Insect.",
+      "continue": {
+        "throughCombat": true,
+        "toPostcombatMain": true,
+        "toEndStep": true
+      },
+      "seats": {
+        "P1": {
+          "hand": ["Scenario Boost"],
+          "battlefield": ["Iridescent Hornbeetle", "Mountain"]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/^Cast Scenario Boost/",
+          "targets": ["Iridescent Hornbeetle"]
+        },
+        {
+          "player": "P1",
+          "choose": "Declare attackers",
+          "targets": ["__no_attack__"]
+        }
+      ],
+      "expect": [
+        {
+          "zone": {
+            "player": "P1",
+            "zone": "battlefield",
+            "has": ["Insect"]
+          }
+        },
+        {
+          "counters": {
+            "card": "Iridescent Hornbeetle",
+            "counter": "+1/+1",
+            "equals": 1,
+            "player": "P1"
+          }
+        }
+      ]
+    }
+  ]
+}

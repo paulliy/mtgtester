@@ -1,4 +1,20 @@
-import type { EngineCardObject } from '../state/types';
+import type { ObjectId } from '@mtg/shared';
+
+import type { EngineCardObject, GameContext } from '../state/types';
+
+/** Its controller may, and so may a player who has looked at it (CR 708.5, Spy Network). */
+export function faceDownPermanentVisibleTo(
+  ctx: GameContext,
+  permanent: { id: ObjectId; controller: string },
+  playerId: string | undefined,
+): boolean {
+  return (
+    permanent.controller === playerId ||
+    ctx.state.players
+      .find(({ id }) => id === playerId)
+      ?.knownFaceDownIds?.includes(permanent.id) === true
+  );
+}
 
 /**
  * May this player look at this face-down exiled card (CR 406.3)? The players an effect names

@@ -21,6 +21,8 @@ export type ScopeField =
   | 'treasureManaSpent'
   | 'snowManaSpent'
   | 'colorsOfManaSpent'
+  | 'blackManaSpent'
+  | 'desertManaSpent'
   | 'energyPaid'
   | 'dieRolled'
   | 'damageDealtThisWay'
@@ -52,6 +54,8 @@ export const VALUE_SCOPE_NEEDS: Record<Value['kind'], ScopeField | null> = {
   powerOfTwo: null,
   sum: null,
   cardsDiscardedThisTurn: null,
+  plusCountersYouPutOnYours: null,
+  turnTally: null,
   countPermanents: null,
   countTappedPermanents: null,
   countPermanentsControlledByTarget: null,
@@ -98,6 +102,8 @@ export const VALUE_SCOPE_NEEDS: Record<Value['kind'], ScopeField | null> = {
   treasureManaSpent: 'treasureManaSpent',
   snowManaSpent: 'snowManaSpent',
   colorsOfManaSpent: 'colorsOfManaSpent',
+  blackManaSpent: 'blackManaSpent',
+  desertManaSpent: 'desertManaSpent',
   energyPaid: 'energyPaid',
   dieRolled: 'dieRolled',
   damageDealtThisWay: 'damageDealtThisWay',
@@ -114,6 +120,7 @@ export const VALUE_SCOPE_NEEDS: Record<Value['kind'], ScopeField | null> = {
   sacrificedLegendary: 'sacrificedLegendary',
   sacrificedCardTypes: 'sacrificedCardTypes',
   countersOnSelf: null,
+  countersOnObject: null,
   allCountersOnSelf: null,
   countersOnTarget: null,
   manaValueOfTarget: null,
@@ -151,6 +158,9 @@ export const VALUE_SCOPE_NEEDS: Record<Value['kind'], ScopeField | null> = {
   eventPlayerCounters: null,
   colorsOfTarget: null,
   cursesOnEventPlayer: null,
+  cardsIntoGraveyardThisTurn: null,
+  untappedLandsAtTurnStart: null,
+  spellsCastBeforeThisOne: null,
   revealedManaValue: 'revealedManaValue',
   tappedCreaturesControlledByTarget: null,
   attackingCreatures: null,
@@ -184,15 +194,19 @@ export const TRIGGER_SCOPE_FIELDS: Record<TriggerWhen, readonly ScopeField[]> = 
   rollsDice: [],
   commitsCrime: [],
   fullyUnlocksRoom: [],
+  putsCounters: ['damageDealt'],
   losesLife: ['damageDealt'],
   paysLife: ['damageDealt'],
   drawsCard: [],
   foretells: [],
   searchesLibrary: [],
   votingFinished: ['damageDealt'],
+  putOntoStackWithOneTarget: [],
   countersSpell: [],
   proliferates: [],
   surveils: [],
+  discovers: ['damageDealt'],
+  manifestsDread: [],
   activatesAbility: [],
   damagePreventedToPlayer: ['damageDealt'],
   playerDealtDamage: ['damageDealt'],
@@ -215,8 +229,13 @@ export const TRIGGER_SCOPE_FIELDS: Record<TriggerWhen, readonly ScopeField[]> = 
   becomesBlocked: [],
   blockedByCreature: [],
   connives: [],
+  destroyed: [],
+  becomesUnattached: [],
+  finalChapterTriggers: [],
+  dealsDamageToCreature: ['damageDealt'],
   explores: [],
   dealsCombatDamageToCreature: ['damageDealt'],
+  finalChapterResolved: [],
   dealtDamageBySource: ['damageDealt'],
   becomesTapped: [],
   becomesCrewed: [],

@@ -3,6 +3,7 @@ import { eventObjectFacts, sourceObjectFacts, targetObjectFacts } from '../cards
 import { counterCount } from '../state/counters';
 import { assertNever } from '../utils/assert-never';
 import { EngineInvariantError } from '../errors';
+import type { PlayerId } from '@mtg/shared';
 import type { ScopeField } from '../cards/scope-contracts';
 /**
  * Resolution-time `Value` evaluation — the half that reads *current* characteristics.
@@ -20,6 +21,7 @@ import {
   halfOf,
   powerOfTwo,
   lifeBelowStarting,
+  turnTally,
   type Value,
   type ValueScope,
 } from '../cards/value';
@@ -198,6 +200,10 @@ export function evaluateValueIn(ctx: GameContext, value: Value, scope: ValueScop
           ? discarded.filter((fact) => fact.types.includes(value.type ?? '')).length
           : Math.max(0, ...discarded.map((fact) => fact.manaValue));
     }
+    case 'turnTally':
+      return turnTally(ctx, value.tally, scope.controllerId as PlayerId);
+    case 'plusCountersYouPutOnYours':
+      return ctx.state.turnHistory?.plusCountersOnOwnCreatures?.[scope.controllerId] ?? 0;
     case 'cardsDiscardedThisTurn':
       return (
         ctx.state.players.find((p) => p.id === scope.controllerId)?.discardedCardsThisTurn ?? 0
@@ -247,6 +253,7 @@ export function evaluateValueIn(ctx: GameContext, value: Value, scope: ValueScop
       return ctx.state.battlefield.filter(
         (perm) =>
           perm.attachedTo === hostId &&
+          perm.id !== value.exceptId &&
           isCountedAttachment(value, computeCharacteristics(ctx, perm).subtypes),
       ).length;
     }
@@ -487,6 +494,10 @@ export function evaluateValueIn(ctx: GameContext, value: Value, scope: ValueScop
       return scopeFact(scope, 'snowManaSpent');
     case 'colorsOfManaSpent':
       return scopeFact(scope, 'colorsOfManaSpent');
+    case 'blackManaSpent':
+      return scopeFact(scope, 'blackManaSpent');
+    case 'desertManaSpent':
+      return scopeFact(scope, 'desertManaSpent');
     case 'energyPaid':
       return scopeFact(scope, 'energyPaid');
     case 'dieRolled':
@@ -541,6 +552,10 @@ export function evaluateValueIn(ctx: GameContext, value: Value, scope: ValueScop
       return scopeFact(scope, 'sacrificedLegendary');
     case 'sacrificedCardTypes':
       return scopeFact(scope, 'sacrificedCardTypes');
+    case 'countersOnObject': {
+      const holder = ctx.state.battlefield.find((perm) => perm.id === value.objectId);
+      return holder === undefined ? 0 : counterCount(holder.counters, value.counter);
+    }
     case 'countersOnSelf': {
       const facts = sourceObjectFacts(ctx, scope);
       return facts === undefined ? 0 : counterCount(facts.counters, value.counter);
@@ -727,6 +742,16 @@ export function evaluateValueIn(ctx: GameContext, value: Value, scope: ValueScop
       if (typeof value.target !== 'number') return 0;
       return targetObjectFacts(ctx, scope, value.target)?.candidate.colors?.length ?? 0;
     }
+    case 'cardsIntoGraveyardThisTurn':
+      return scope.eventPlayerId === undefined
+        ? 0
+        : (ctx.state.turnHistory?.cardsToGraveyard?.[scope.eventPlayerId] ?? 0);
+    case 'untappedLandsAtTurnStart':
+      return scope.eventPlayerId === undefined
+        ? 0
+        : (ctx.state.untappedLandsAtTurnStart?.[scope.eventPlayerId] ?? 0);
+    case 'spellsCastBeforeThisOne':
+      throw new Error('engine bug: the spells cast before one were not counted as it was cast');
     case 'cursesOnEventPlayer':
       return scope.eventPlayerId === undefined
         ? 0

@@ -353,16 +353,6 @@ export function registerCoveragePr09Overrides(): void {
     'PR09 composes exact library, casting, and keyword instructions through the production engine.',
   );
   replaceCard(
-    'ad9d969e-def5-45a3-b65b-0c776f62ef0e',
-    'Into the Time Vortex',
-    ['instant/sorcery with no interpretable effect'],
-    {
-      keywords: ['cascade', 'rebound'],
-      spellAbility: spell({ effects: [], description: 'Cascade; rebound' }),
-    },
-    'PR09 composes exact library, casting, and keyword instructions through the production engine.',
-  );
-  replaceCard(
     'd4b5e09b-9ca2-4b51-a4f8-080741810df8',
     "Mind's Dilation",
     [
@@ -581,7 +571,6 @@ export function registerCoveragePr09Overrides(): void {
     'Improvisation Capstone',
     [
       'unrecognized rules text: "Exile cards from the top of your library until you exile cards with total mana value 4 or greater. You may cast any number of spells from among them without paying their mana costs."',
-      'unrecognized rules text: "Paradigm"',
     ],
     {
       spellAbility: spell({

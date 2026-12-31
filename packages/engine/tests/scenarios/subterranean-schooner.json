@@ -1,0 +1,62 @@
+{
+  "schemaVersion": 1,
+  "card": "Subterranean Schooner",
+  "supportCards": [
+    {
+      "name": "Scenario Bear",
+      "typeLine": "Creature — Bear",
+      "manaCost": "{1}",
+      "oracleText": "",
+      "power": "2",
+      "toughness": "2"
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "subterranean-schooner-explores",
+      "title": "Subterranean Schooner: the crew looks around",
+      "clauses": [1, 2],
+      "instructions": [
+        "Crew the Schooner with Scenario Bear.",
+        "Attack P2 with it. The top card of your library is a land."
+      ],
+      "expectedOutcome": "Scenario Bear explores, and Island is in your hand.",
+      "continue": {
+        "throughCombat": true,
+        "toPostcombatMain": true
+      },
+      "seats": {
+        "P1": {
+          "battlefield": ["Subterranean Schooner", "Scenario Bear"],
+          "libraryTop": ["Island"]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/Crew/"
+        },
+        {
+          "player": "P1",
+          "choose": "Declare attackers",
+          "targets": ["P2"]
+        }
+      ],
+      "expect": [
+        {
+          "zone": {
+            "player": "P1",
+            "zone": "hand",
+            "has": ["Island"]
+          }
+        },
+        {
+          "life": {
+            "player": "P2",
+            "equals": 37
+          }
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,80 @@
+{
+  "schemaVersion": 1,
+  "card": "Eye of the Storm",
+  "supportCards": [
+    {
+      "name": "Scenario Study Hall",
+      "typeLine": "Sorcery",
+      "manaCost": "{1}",
+      "oracleText": "You gain 3 life."
+    },
+    {
+      "name": "Scenario Jolt",
+      "typeLine": "Instant",
+      "manaCost": "{1}",
+      "oracleText": "You gain 3 life."
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "eye-of-the-storm-gathers",
+      "title": "Eye of the Storm: it keeps growing",
+      "clauses": [1],
+      "instructions": [
+        "Cast Scenario Study Hall, then the copy of it.",
+        "Cast Scenario Jolt, then a copy of each exiled card."
+      ],
+      "expectedOutcome": "You gain 3 life three times and are at 49. Both cards are in exile.",
+      "seats": {
+        "P1": {
+          "hand": ["Scenario Study Hall", "Scenario Jolt"],
+          "battlefield": [
+            "Eye of the Storm",
+            "Mountain",
+            "Mountain",
+            "Mountain",
+            "Mountain",
+            "Mountain"
+          ]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/^Cast Scenario Study Hall \\(/"
+        },
+        {
+          "player": "P1",
+          "choose": "/^Cast the copy of Scenario Study Hall/"
+        },
+        {
+          "player": "P1",
+          "choose": "/^Cast Scenario Jolt \\(/"
+        },
+        {
+          "player": "P1",
+          "choose": "/^Cast the copy of Scenario Study Hall/"
+        },
+        {
+          "player": "P1",
+          "choose": "/^Cast the copy of Scenario Jolt/"
+        }
+      ],
+      "expect": [
+        {
+          "life": {
+            "player": "P1",
+            "equals": 49
+          }
+        },
+        {
+          "zone": {
+            "player": "P1",
+            "zone": "exile",
+            "has": ["Scenario Study Hall", "Scenario Jolt"]
+          }
+        }
+      ]
+    }
+  ]
+}

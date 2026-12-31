@@ -502,6 +502,22 @@ export const ENCHANTMENT_TYPES: readonly string[] = [
   'Shrine',
 ];
 
+/** The land types that aren't basic land types (CR 205.3i). */
+export const NONBASIC_LAND_TYPES = [
+  'Cave',
+  'Desert',
+  'Gate',
+  'Lair',
+  'Locus',
+  'Mine',
+  'Planet',
+  'Power-Plant',
+  'Sphere',
+  'Tower',
+  'Town',
+  "Urza's",
+];
+
 /** The subtypes that go with each permanent card type (CR 205.3). */
 export const SUBTYPES_BY_CARD_TYPE: Readonly<Record<string, readonly string[]>> = {
   Artifact: ARTIFACT_TYPES,

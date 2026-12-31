@@ -33,6 +33,7 @@
 
 import { isRingBearer } from '../state/ring';
 import { offBattlefieldTypes } from '../state/off-battlefield-types';
+import { bindGranter } from './loose-ends';
 import type { CardDefinition } from '../cards/definition';
 import type { Color, PlayerId } from '@mtg/shared';
 import { selectedPermanentDefinition } from '../cards/spell-faces';
@@ -423,7 +424,7 @@ function gatherEffects(ctx: GameContext): LayerEffect[] {
             sourceName: source.name,
           },
         },
-        op: s.op,
+        op: bindGranter(s.op, source.id),
         timestamp: source.timestamp,
         ...(boardCondition !== undefined ? { condition: boardCondition } : {}),
       });
@@ -1168,6 +1169,8 @@ function scopeOf(
   return {
     controllerId: source.controllerId,
     sourceCounters: work.get(source.cardId)?.perm.counters ?? {},
+    countersOnObject: (objectId, counter) =>
+      ctx.state.battlefield.find((perm) => perm.id === objectId)?.counters[counter] ?? 0,
     countPermanents: (selector, who) =>
       counted(selector, who, selectorReads(selector), () =>
         countMatching(ctx, work, selector, source, (perm) => {
@@ -1808,6 +1811,11 @@ function applyCounters(work: WorkMap): void {
       entry.chars.power += Number(change[1]) * count;
       entry.chars.toughness += Number(change[2]) * count;
     }
+    // "Each hone counter on an Equipment grants +1/+0 to equipped creature" (Sting, Bilbo's Sword).
+    const honed = entry.perm.counters['hone'] ?? 0;
+    if (honed > 0 && entry.perm.attachedTo !== null && entry.chars.subtypes.includes('Equipment'))
+      for (const host of work.values())
+        if (host.perm.id === entry.perm.attachedTo) host.chars.power += honed;
   }
 }
 const STAT_COUNTER_RE = /^([+-]\d+)\/([+-]\d+)$/;
@@ -1863,7 +1871,7 @@ function runLayers(ctx: GameContext, perms: EnginePermanent[]): LayerPassResult 
 }
 
 /** The layer 7d effects of static abilities that layer 6 gave a permanent (Inspiring Leader). */
-function grantedStatics(work: WorkMap): LayerEffect[] {
+function grantedStatics(ctx: GameContext, work: WorkMap): LayerEffect[] {
   const out: LayerEffect[] = [];
   for (const { perm, chars } of work.values())
     for (const { affects: selector, op } of chars.grantedStaticEffects ?? [])
@@ -1871,7 +1879,12 @@ function grantedStatics(work: WorkMap): LayerEffect[] {
         applies: {
           kind: 'selector',
           selector,
-          source: { cardId: perm.cardId, controllerId: perm.controllerId },
+          source: {
+            cardId: perm.cardId,
+            controllerId: perm.controllerId,
+            // "Equipped creature gets +3/+3" (Everflame, Heroes' Legacy).
+            attachedToCardId: attachedCardId(ctx, perm),
+          },
         },
         op,
         timestamp: perm.timestamp,
@@ -2010,7 +2023,7 @@ function runLayerPass(
   }
   applyCounters(work); // 7c
   passCandidates.clear();
-  applyGroup(ctx, work, [...group('7d'), ...grantedStatics(work)], false);
+  applyGroup(ctx, work, [...group('7d'), ...grantedStatics(ctx, work)], false);
   applyGroup(ctx, work, group('7e'), false);
 
   const out = new Map<string, Characteristics>();

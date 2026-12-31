@@ -1368,6 +1368,10 @@ export function parseManaSpendClause(clause: string, card: OracleCard): ManaRest
     return { purposes: ['castSpell', 'activateAbility'], filter: spell, description };
   }
 
+  // Sunken Palace.
+  if (clause === 'cast a spell or activate an ability')
+    return { purposes: ['castSpell', 'activateAbility'], description };
+
   // "activate abilities" (Cryptic Trilobite): of any source.
   if (clause === 'activate abilities') return { purposes: ['activateAbility'], description };
 
@@ -7063,6 +7067,17 @@ export function parseTriggerLine(line: string, card: OracleCard): Ability[] | nu
   ) {
     // "Whenever another nontoken creature you control enters, if it wasn't cast" (Preston).
     condition = { kind: 'triggerObjectWasNotCast' };
+    body = iff[2] as string;
+  } else if (
+    iff !== null &&
+    iff[1] === 'it was cast' &&
+    heads.every(
+      (head) =>
+        head.when === 'enters' && head.subject.kind === 'permanent' && head.aggregate === undefined,
+    )
+  ) {
+    // "Whenever a creature enters, if it was cast" (Mirror of Life Trapping): by any player.
+    condition = { kind: 'triggerObjectWasCast', byAnyone: true };
     body = iff[2] as string;
   } else if (
     iff !== null &&

@@ -1,0 +1,50 @@
+{
+  "schemaVersion": 1,
+  "card": "Lightning, Security Sergeant",
+  "supportCards": [],
+  "scenarios": [
+    {
+      "id": "lightning-security-sergeant-keeps-the-card",
+      "title": "Lightning, Security Sergeant: the top card is exiled",
+      "clauses": [2],
+      "instructions": ["Attack P2, then play the exiled Island."],
+      "expectedOutcome": "Island enters the battlefield.",
+      "continue": {
+        "throughCombat": true,
+        "toPostcombatMain": true
+      },
+      "seats": {
+        "P1": {
+          "libraryTop": ["Island", "Swamp"],
+          "battlefield": ["Lightning, Security Sergeant"]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "Declare attackers",
+          "targets": ["P2"]
+        },
+        {
+          "player": "P1",
+          "choose": "/^Play Island/"
+        }
+      ],
+      "expect": [
+        {
+          "zone": {
+            "player": "P1",
+            "zone": "battlefield",
+            "has": ["Island"]
+          }
+        },
+        {
+          "life": {
+            "player": "P2",
+            "equals": 38
+          }
+        }
+      ]
+    }
+  ]
+}

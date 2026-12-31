@@ -1,0 +1,69 @@
+{
+  "schemaVersion": 1,
+  "card": "Possibility Storm",
+  "supportCards": [
+    {
+      "name": "Scenario Study Hall",
+      "typeLine": "Sorcery",
+      "manaCost": "{1}",
+      "oracleText": "You gain 3 life."
+    },
+    {
+      "name": "Scenario Trinket",
+      "typeLine": "Artifact",
+      "manaCost": "{1}",
+      "oracleText": ""
+    },
+    {
+      "name": "Scenario Gem",
+      "typeLine": "Artifact",
+      "manaCost": "{3}",
+      "oracleText": ""
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "possibility-storm-swaps-the-spell",
+      "title": "Possibility Storm: something of the same kind",
+      "clauses": [1],
+      "instructions": [
+        "Cast Scenario Trinket.",
+        "The storm exiles it, then Scenario Study Hall and Scenario Gem. Cast Scenario Gem for free."
+      ],
+      "expectedOutcome": "Scenario Gem is on your battlefield. Scenario Trinket and Scenario Study Hall are at the bottom of your library.",
+      "seats": {
+        "P1": {
+          "hand": ["Scenario Trinket"],
+          "battlefield": ["Possibility Storm", "Mountain"],
+          "libraryTop": ["Scenario Study Hall", "Scenario Gem"]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/^Cast Scenario Trinket/"
+        },
+        {
+          "player": "P1",
+          "choose": "/^Cast Scenario Gem without/"
+        }
+      ],
+      "expect": [
+        {
+          "zone": {
+            "player": "P1",
+            "zone": "battlefield",
+            "has": ["Scenario Gem"]
+          }
+        },
+        {
+          "zone": {
+            "player": "P1",
+            "zone": "library",
+            "has": ["Scenario Trinket", "Scenario Study Hall"]
+          }
+        }
+      ]
+    }
+  ]
+}

@@ -162,6 +162,8 @@ const PAYMENT_STATE_KINDS: ReadonlySet<string> = new Set([
   'treasureManaSpent',
   'snowManaSpent',
   'colorsOfManaSpent',
+  'blackManaSpent',
+  'desertManaSpent',
 ]);
 
 /** The `PAYMENT_STATE_KINDS` only a life payment, a life gain or damage changes. */

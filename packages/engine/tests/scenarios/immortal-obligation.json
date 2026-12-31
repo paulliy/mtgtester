@@ -1,0 +1,83 @@
+{
+  "schemaVersion": 1,
+  "card": "Immortal Obligation",
+  "supportCards": [
+    {
+      "name": "Scenario Bear",
+      "typeLine": "Creature — Bear",
+      "manaCost": "{1}",
+      "oracleText": "",
+      "power": "2",
+      "toughness": "2"
+    },
+    {
+      "name": "Scenario Fury",
+      "typeLine": "Enchantment",
+      "manaCost": "{1}",
+      "oracleText": "Creatures you control have haste."
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "immortal-obligation-binds",
+      "title": "Immortal Obligation: a debt to pay",
+      "clauses": [1],
+      "instructions": [
+        "In P2’s turn, cast Immortal Obligation on the Scenario Bear in P2’s graveyard.",
+        "P2 attacks. Scenario Bear has haste and is goaded, but it can’t attack you."
+      ],
+      "expectedOutcome": "Scenario Bear attacks P3, who is at 38.",
+      "turn": {
+        "player": "P2",
+        "number": 5
+      },
+      "continue": {
+        "throughCombat": true,
+        "toPostcombatMain": true
+      },
+      "seats": {
+        "P1": {
+          "hand": ["Immortal Obligation"],
+          "battlefield": ["Plains", "Plains"]
+        },
+        "P2": {
+          "battlefield": ["Scenario Fury"],
+          "graveyard": ["Scenario Bear"]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/^Cast Immortal Obligation/",
+          "targets": ["Scenario Bear"]
+        },
+        {
+          "player": "P2",
+          "choose": "Declare attackers",
+          "targets": ["P3"]
+        }
+      ],
+      "expect": [
+        {
+          "life": {
+            "player": "P3",
+            "equals": 38
+          }
+        },
+        {
+          "life": {
+            "player": "P1",
+            "equals": 40
+          }
+        },
+        {
+          "counters": {
+            "card": "Scenario Bear",
+            "counter": "duty",
+            "equals": 1
+          }
+        }
+      ]
+    }
+  ]
+}

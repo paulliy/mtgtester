@@ -1,0 +1,80 @@
+{
+  "schemaVersion": 1,
+  "card": "Yosei, the Morning Star",
+  "supportCards": [
+    {
+      "name": "Scenario Crush",
+      "typeLine": "Instant",
+      "manaCost": "{1}",
+      "oracleText": "Destroy target permanent."
+    },
+    {
+      "name": "Scenario Ogre",
+      "typeLine": "Creature — Ogre",
+      "manaCost": "{3}",
+      "power": "4",
+      "toughness": "4"
+    },
+    {
+      "name": "Scenario Bear",
+      "typeLine": "Creature — Bear",
+      "manaCost": "{1}",
+      "power": "2",
+      "toughness": "2"
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "yosei-the-morning-star-locks-one-player",
+      "title": "Yosei, the Morning Star: two targets",
+      "clauses": [2],
+      "instructions": ["Destroy Yosei, target P2 and tap Scenario Ogre and Scenario Bear."],
+      "expectedOutcome": "Both are tapped.",
+      "seats": {
+        "P1": {
+          "hand": ["Scenario Crush"],
+          "battlefield": ["Yosei, the Morning Star", "Mountain"]
+        },
+        "P2": {
+          "battlefield": ["Scenario Ogre", "Scenario Bear"]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/^Cast Scenario Crush/",
+          "targets": ["Yosei, the Morning Star"]
+        },
+        {
+          "player": "P1",
+          "choose": "/^Targets for/",
+          "targets": ["P2"]
+        },
+        {
+          "player": "P1",
+          "choose": "/^Target.*Scenario Ogre/"
+        },
+        {
+          "player": "P1",
+          "choose": "/^Target.*Scenario Bear/"
+        }
+      ],
+      "expect": [
+        {
+          "tapped": {
+            "card": "Scenario Ogre",
+            "player": "P2",
+            "equals": true
+          }
+        },
+        {
+          "tapped": {
+            "card": "Scenario Bear",
+            "player": "P2",
+            "equals": true
+          }
+        }
+      ]
+    }
+  ]
+}

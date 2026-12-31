@@ -59,6 +59,11 @@ function parseTurnHistoryClause(text: string, card: OracleCard): Condition | nul
     return { kind: 'turnHistoryHappened', event: 'creatureCardToGraveyard' };
   if (text === 'an opponent was dealt combat damage by a legendary creature this turn')
     return { kind: 'opponentCombatDamagedByLegendaryThisTurn' };
+  const hurt = text.match(/^a player was dealt (\w+) or more combat damage this turn$/);
+  if (hurt !== null) {
+    const minDamage = parseAmount(hurt[1] as string);
+    return minDamage === null ? null : { kind: 'playerDealtCombatDamageThisTurn', minDamage };
+  }
   // Dragon Cultist: the damage of one source, as it was controlled when it dealt it.
   const dealt = text.match(/^a source you controlled dealt (\w+) or more damage this turn$/);
   if (dealt !== null) {
@@ -696,6 +701,8 @@ function parseMoreConditions(clause: string, card: OracleCard): Condition | null
       of: atLeast({ kind: 'lifeTotal', scope: 'you' }, STARTING_LIFE),
     };
   if (clause === 'it was cast') return { kind: 'sourceWasCast' };
+  // All-Out Assault.
+  if (clause === "it's your main phase") return { kind: 'duringYourMainPhase' };
   if (clause === 'you control your commander') return { kind: 'controlsYourCommander' };
   if (clause === "you're the monarch") return { kind: 'youAreMonarch' };
   if (/^(?:~|this (?:artifact|creature|enchantment|land|permanent)) is untapped$/.test(clause))

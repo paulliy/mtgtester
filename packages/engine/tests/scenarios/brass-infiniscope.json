@@ -1,0 +1,57 @@
+{
+  "schemaVersion": 1,
+  "card": "Brass Infiniscope",
+  "supportCards": [
+    {
+      "name": "Scenario Fountain",
+      "typeLine": "Sorcery",
+      "manaCost": "{X}",
+      "oracleText": "You gain X life."
+    },
+    {
+      "name": "Scenario Trinket",
+      "typeLine": "Artifact",
+      "manaCost": "{1}",
+      "oracleText": ""
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "brass-infiniscope-spots-x",
+      "title": "Brass Infiniscope: a longer look",
+      "clauses": [1],
+      "instructions": [
+        "Cast Scenario Fountain with X = 5, using Brass Infiniscope and three Mountains."
+      ],
+      "expectedOutcome": "You draw Scenario Trinket and gain 2 life, then Scenario Fountain gives you 5. You are at 47.",
+      "seats": {
+        "P1": {
+          "hand": ["Scenario Fountain"],
+          "battlefield": ["Brass Infiniscope", "Mountain", "Mountain", "Mountain"],
+          "libraryTop": ["Scenario Trinket"]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/^Cast Scenario Fountain .*X=5/"
+        }
+      ],
+      "expect": [
+        {
+          "life": {
+            "player": "P1",
+            "equals": 47
+          }
+        },
+        {
+          "zone": {
+            "player": "P1",
+            "zone": "hand",
+            "has": ["Scenario Trinket"]
+          }
+        }
+      ]
+    }
+  ]
+}

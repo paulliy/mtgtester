@@ -836,9 +836,11 @@ export function smokeTest(
 ): SmokeResult[] {
   const scenarios = smokeScenarios(target);
   const stored = ({ digest: _digest, ...run }: SmokeResult): SmokeResult => run;
-  if (def === null) return scenarios.map((scenario) => stored(runSmoke(target, scenario)));
+  // The target's own card, which a test may have worded differently from the pinned one.
+  const own = (name: string): OracleCard => (name === target.name ? target.card : cardByName(name));
+  if (def === null) return scenarios.map((scenario) => stored(runSmoke(target, scenario, own)));
   const runs = withPatch(target, def, () =>
-    scenarios.map((scenario) => runSmoke(target, scenario)),
+    scenarios.map((scenario) => runSmoke(target, scenario, own)),
   );
   const baseline = baselineCard(target);
   if (baseline === null) return runs.map(stored);

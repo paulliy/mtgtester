@@ -35,6 +35,7 @@ import { planSpellPayment } from '../mana/spell-payment';
 import { fixedManaCapacity } from '../mana/capacity';
 import {
   completingGroup,
+  controllersOf,
   permanentManaValue,
   spellMatchesSelector,
   targetCandidates,
@@ -2400,7 +2401,8 @@ function priorityOptions(ctx: GameContext, player: EnginePlayerState): EngineAct
               [...spellAdditionalCosts, ...(alt.costs ?? [])],
               selectedSpellDefinition(def, alt),
               { alternativeCast: alt.kind, altIndex: index },
-              alt.from === 'graveyard' && alt.entersWithCounter !== undefined
+              alt.mechanic === 'harmonize' ||
+                (alt.from === 'graveyard' && alt.entersWithCounter !== undefined)
                 ? // Each way to forage is its own choice, so it's named (Osteomancer Adept).
                   ` (${alt.description})`
                 : alt.dashed === true
@@ -2426,7 +2428,7 @@ function priorityOptions(ctx: GameContext, player: EnginePlayerState): EngineAct
                 spellAbility: alt.ability,
               },
               { alternativeCast: alt.kind, altIndex: index },
-              ' via Overload',
+              alt.mechanic === 'awaken' ? ' with awaken' : ' via Overload',
             );
             break;
           case 'adventure':
@@ -2814,7 +2816,10 @@ function priorityOptions(ctx: GameContext, player: EnginePlayerState): EngineAct
             if (!slotIsActive(activeSlots, slot)) continue;
             const targetOptions = targetOptionsFor(spec);
             if (isCountSlot(spec)) {
-              if (completingGroup(ctx, spec, [], targetOptions).length < countBounds(spec, x).min)
+              if (
+                completingGroup(ctx, spec, [], targetOptions).length <
+                countBounds(spec, x, () => controllersOf(ctx, targetOptions)).min
+              )
                 missingTarget = true;
               continue;
             }

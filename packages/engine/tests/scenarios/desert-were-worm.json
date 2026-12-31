@@ -1,0 +1,51 @@
+{
+  "schemaVersion": 1,
+  "card": "Desert Were-Worm",
+  "supportCards": [
+    {
+      "name": "Scenario Giant",
+      "typeLine": "Creature — Giant",
+      "manaCost": "{6}",
+      "power": "8",
+      "toughness": "8"
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "desert-were-worm-twelve-power-attacks-twice",
+      "title": "Desert Were-Worm: 14 power attacks",
+      "clauses": [2],
+      "instructions": ["Attack P2 with Desert Were-Worm and Scenario Giant in both combats."],
+      "expectedOutcome": "P2 loses 12 life in each combat.",
+      "continue": {
+        "throughCombat": true,
+        "toPostcombatMain": true
+      },
+      "seats": {
+        "P1": {
+          "battlefield": ["Desert Were-Worm", "Mountain", "Mountain", "Scenario Giant"]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "Declare attackers",
+          "targets": ["P2", "P2"]
+        },
+        {
+          "player": "P1",
+          "choose": "Declare attackers",
+          "targets": ["P2", "P2"]
+        }
+      ],
+      "expect": [
+        {
+          "life": {
+            "player": "P2",
+            "equals": 16
+          }
+        }
+      ]
+    }
+  ]
+}

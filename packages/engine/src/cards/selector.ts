@@ -284,6 +284,8 @@ export type Selector =
   | { kind: 'manaCostIs'; manaCosts: string[] }
   /** "With {X} in its mana cost" (Geometer's Arthropod). */
   | { kind: 'hasXInCost' }
+  /** "A card with two or more card types" (Rendmaw); supertypes and subtypes aren't card types. */
+  | { kind: 'cardTypesAtLeast'; n: number }
   /** Does the permanent have any counter of any kind on it (Rishkar, Peema Renegade)? Not
    * event-only: counters are real state, not a layer's derived output. */
   | { kind: 'hasAnyCounter' }
@@ -649,6 +651,7 @@ export function selectorIsEventOnly(selector: Selector): boolean {
     case 'manaValueParity':
     case 'manaCostIs':
     case 'hasXInCost':
+    case 'cardTypesAtLeast':
     case 'hasAnyCounter':
     case 'hasCounter':
     case 'isToken':
@@ -830,6 +833,8 @@ export function selectMatches(
     case 'toughnessAtMostX':
     case 'powerAtMostX':
       return false;
+    case 'cardTypesAtLeast':
+      return new Set(candidate.types).size >= selector.n;
     case 'hasXInCost':
       return candidate.manaCostText?.includes('{X}') === true;
     case 'manaCostIs':

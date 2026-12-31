@@ -7,7 +7,10 @@ import type { TargetSpec } from '../cards/ability';
 export function countBounds(
   spec: TargetSpec & { count: NonNullable<TargetSpec['count']> },
   x: number,
+  /** How many players control one of its legal targets, for `everyController`. */
+  controllers: () => number,
 ): { min: number; max: number } {
+  if (spec.everyController === true) return { min: controllers(), max: controllers() };
   if (spec.xTargets === undefined) return spec.count;
   return { min: spec.xTargets === 'exactly' ? x : 0, max: x };
 }

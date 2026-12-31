@@ -13,13 +13,16 @@ import {
   attackedPlaneswalker,
   keptCastChoices,
   playsWithHandRevealed,
+  spellCandidate,
   spellDefinitionOf,
   canBeSacrificed,
   isModified,
   playersInApnapOrder,
   grantedSpellKeywords,
   type PermanentGains,
+  sagaFinalChapter,
   delayedSourceName,
+  producibleTypes,
 } from './queries';
 /**
  * Object identity and zone movement (CR 400.7, brief §5.2). A card changing zones becomes
@@ -72,6 +75,7 @@ import {
 import { CREATURE_TYPES, SUBTYPES_BY_CARD_TYPE } from '../cards/creature-types';
 import { vanishingUpkeepTrigger } from '../cards/templates';
 import { debug, emit } from '../log/log';
+import { spellTargetOccurrences } from '../stack/target-occurrences';
 import { manaCostTextOf, parseManaCost } from '../mana/cost';
 import type { ParsedManaCost } from '../mana/cost';
 import {
@@ -678,6 +682,14 @@ export function refreshControlEffects(
       }
       case 'untilEndOfTurn':
         return !(opts?.expireEndOfTurn ?? false);
+      case 'untilEndOfNextTurn':
+        return !(
+          opts?.expireEndOfTurn === true &&
+          entry.duration.playerId === ctx.state.currentTurnPlayer &&
+          entry.duration.setTurn < ctx.state.turnNumber
+        );
+      case 'whileCounter':
+        return counterCount(perm.counters, entry.duration.counter) > 0;
     }
   });
   if (surviving.length === 0) delete perm.controlChanges;
@@ -1029,6 +1041,8 @@ export function makePermanent(
     treasureManaSpent: (obj as EngineCardObject).treasureManaSpentToCast ?? 0,
     artifactManaSpent: (obj as EngineCardObject).artifactManaSpentToCast ?? 0,
     colorsOfManaSpent: (obj as EngineCardObject).colorsOfManaSpentToCast ?? 0,
+    blackManaSpent: (obj as EngineCardObject).blackManaSpentToCast ?? 0,
+    desertManaSpent: (obj as EngineCardObject).desertManaSpentToCast ?? 0,
     // How the spell that becomes it was cast (impending's time counters, CR 702.176a): the spell
     // has left the stack, and the permanent isn't on the battlefield yet.
     sourceCastState: enteringCastState(obj),
@@ -3776,12 +3790,28 @@ export function attachPermanent(
   // An Equipment that lost reconfigure while it was attached stays what that made it only until it
   // moves; one that has it stops being a creature (CR 702.151b).
   const reconfigures = hasReconfigure(ctx, attachment) || attachment.reconfigured === true;
+  const formerHost = attachment.attachedTo;
   attachment.attachedTo = host.id;
+  if (formerHost !== host.id) noteUnattached(ctx, attachment, formerHost);
   attachment.timestamp = ctx.state.nextTimestamp++;
   if (reconfigures) attachment.reconfigured = true;
   else delete attachment.reconfigured;
   emit(ctx, 'attach', { equipment: attachment.name, to: host.name });
   return true;
+}
+
+/**
+ * "Whenever this Equipment becomes unattached from a permanent" (Grafted Wargear). A former host
+ * that has left the battlefield too can't be sacrificed, so nothing is queued for it.
+ */
+export function noteUnattached(
+  ctx: GameContext,
+  attachment: EnginePermanent,
+  formerHostId: string | null,
+): void {
+  const host = ctx.state.battlefield.find((perm) => perm.id === formerHostId);
+  if (host !== undefined)
+    queueTriggersForEvent(ctx, 'becomesUnattached', [{ permanent: attachment, formerHost: host }]);
 }
 
 /** The tokens one "create `count` tokens" event makes, its replacements applied. */
@@ -4611,6 +4641,8 @@ export interface TriggerEventSubject {
    * Aura's side.
    */
   attackers?: readonly EnginePermanent[];
+  /** `becomesUnattached`: what it was attached to. */
+  formerHost?: EnginePermanent;
 }
 
 /**
@@ -5383,14 +5415,86 @@ export function departedPermanent(facts: ObjectFacts): EnginePermanent {
 }
 
 /** Remember who put a counter on a creature this turn (Lasting Tarfire). */
+/** Whether anything in this game watches counters like All Will Be One, per definition count. */
+const counterWatched = new WeakMap<object, { size: number; watched: boolean }>();
+
+/**
+ * `playerId` put `amount` counters on a permanent or player (CR 122.6). All that one event puts
+ * there, of any kinds and from any number of sources, is one trigger: toxic creatures dealing
+ * combat damage to a player together are.
+ */
+export function notePutsCounters(
+  ctx: GameContext,
+  playerId: PlayerId,
+  putOn: string,
+  amount: number,
+): void {
+  if (amount <= 0) return;
+  let known = counterWatched.get(ctx.defs);
+  if (known?.size !== ctx.defs.size) {
+    known = {
+      size: ctx.defs.size,
+      watched: [...ctx.defs.values()].some((def) =>
+        def.triggers.some((ability) => ability.trigger?.when === 'putsCounters'),
+      ),
+    };
+    counterWatched.set(ctx.defs, known);
+  }
+  if (!known.watched) return;
+  const earlier = ctx.state.pendingTriggers.filter(
+    (pending) =>
+      pending.countersPutOn === putOn &&
+      pending.scope?.eventPlayerId === playerId &&
+      pending.instructionNum === (ctx.state.instructionNum ?? 0),
+  );
+  for (const pending of earlier)
+    pending.scope = {
+      ...pending.scope,
+      damageDealt: (pending.scope?.damageDealt ?? 0) + amount,
+    };
+  if (earlier.length === 0)
+    queuePlayerTriggersForEvent(
+      ctx,
+      'putsCounters',
+      playerId,
+      amount,
+      undefined,
+      undefined,
+      undefined,
+      undefined,
+      { putOn },
+    );
+}
+
 function notePutCounters(ctx: GameContext, subjects: TriggerEventSubject[]): void {
-  for (const { permanent, playerId, counterKinds } of subjects) {
+  for (const { permanent, playerId, counterCounts } of subjects)
+    if (playerId !== undefined)
+      notePutsCounters(
+        ctx,
+        playerId,
+        permanent.id,
+        Object.values(counterCounts ?? {}).reduce(
+          (sum, { before, after }) => sum + Math.max(0, after - before),
+          0,
+        ),
+      );
+  for (const { permanent, playerId, counterKinds, counterCounts } of subjects) {
     if (
       playerId !== undefined &&
       counterKinds?.includes('+1/+1') === true &&
       permanent.plusCountersPutByThisTurn?.includes(playerId) !== true
     )
       (permanent.plusCountersPutByThisTurn ??= []).push(playerId);
+    const plus = counterCounts?.['+1/+1'];
+    if (
+      plus !== undefined &&
+      playerId !== undefined &&
+      permanent.controllerId === playerId &&
+      computeCharacteristics(ctx, permanent).types.includes('Creature')
+    ) {
+      const put = ((ctx.state.turnHistory ??= {}).plusCountersOnOwnCreatures ??= {});
+      put[playerId] = (put[playerId] ?? 0) + Math.max(0, plus.after - plus.before);
+    }
     if (playerId === undefined || ctx.state.putCounterOnCreatureThisTurn?.includes(playerId))
       continue;
     if (computeCharacteristics(ctx, permanent).types.includes('Creature'))
@@ -5405,6 +5509,7 @@ function queueObjectEventTriggers(
 ): void {
   assertTriggerEventFamily(when, 'object');
   if (subjects.length === 0) return;
+  const finalChapters: TriggerEventSubject[] = [];
   if (when === 'becomesTapped')
     for (const { permanent } of subjects)
       permanent.timesTappedThisTurn = (permanent.timesTappedThisTurn ?? 0) + 1;
@@ -5517,6 +5622,8 @@ function queueObjectEventTriggers(
         if (when === 'dealsDamageToOpponent' && s.playerId === source.controllerId) return false;
         if ('toYou' in spec && spec.toYou === true && s.playerId !== source.controllerId)
           return false;
+        if ('toPlayerId' in spec && spec.toPlayerId !== undefined && s.playerId !== spec.toPlayerId)
+          return false;
         if ('toOpponent' in spec && spec.toOpponent === true && s.playerId === source.controllerId)
           return false;
         if ('toEnchantedPlayer' in spec && spec.toEnchantedPlayer === true) {
@@ -5525,6 +5632,14 @@ function queueObjectEventTriggers(
             return false;
         }
         if ('forMana' in spec && spec.forMana === true && s.forMana !== true) return false;
+        if ('byOpponent' in spec && spec.byOpponent === true && s.playerId === source.controllerId)
+          return false;
+        if (
+          'damagedIsBlocking' in spec &&
+          spec.damagedIsBlocking === true &&
+          s.damaged?.blocking == null
+        )
+          return false;
         if ('noncombat' in spec && spec.noncombat === true && s.noncombat !== true) return false;
         if ('combat' in spec && spec.combat === true && s.noncombat === true) return false;
         if ('excess' in spec && spec.excess === true && (s.excess ?? 0) <= 0) return false;
@@ -5558,6 +5673,12 @@ function queueObjectEventTriggers(
           'firstAttackThisTurn' in spec &&
           spec.firstAttackThisTurn === true &&
           (s.permanent.timesAttackedThisTurn ?? 0) !== 1
+        )
+          return false;
+        if (
+          'firstCrewThisTurn' in spec &&
+          spec.firstCrewThisTurn === true &&
+          ctx.state.turnHistory?.timesCrewed?.[s.permanent.id] !== 1
         )
           return false;
         // "Becomes tapped for the first time during each of your turns" (Tale of Katara and Toph):
@@ -5661,13 +5782,15 @@ function queueObjectEventTriggers(
           const eventObject =
             opposing !== undefined
               ? opposing
-              : 'objectIsDamaged' in spec &&
-                  spec.objectIsDamaged === true &&
-                  first.damaged !== undefined
-                ? first.damaged
-                : spec.subject.kind === 'self'
-                  ? undefined
-                  : first.permanent;
+              : first.formerHost !== undefined
+                ? first.formerHost
+                : 'objectIsDamaged' in spec &&
+                    spec.objectIsDamaged === true &&
+                    first.damaged !== undefined
+                  ? first.damaged
+                  : spec.subject.kind === 'self'
+                    ? undefined
+                    : first.permanent;
           const eventPlayerId =
             'defendingPlayerIsEventPlayer' in spec &&
             spec.defendingPlayerIsEventPlayer === true &&
@@ -5677,8 +5800,10 @@ function queueObjectEventTriggers(
                 ? first.playerId
                 : // "That creature's controller" (Dingus Staff): the dying permanent's controller
                   // as it last existed on the battlefield (CR 603.10a).
-                  'subjectControllerIsEventPlayer' in spec &&
-                    spec.subjectControllerIsEventPlayer === true
+                  // "That player", for a sacrifice, is who sacrificed it: only its controller can.
+                  (spec.when === 'sacrificed' && readsEventPlayer(ability)) ||
+                    ('subjectControllerIsEventPlayer' in spec &&
+                      spec.subjectControllerIsEventPlayer === true)
                   ? first.permanent.controllerId
                   : spec.aggregate === 'byEventPlayer'
                     ? byEventPlayerKey(first)
@@ -5796,10 +5921,19 @@ function queueObjectEventTriggers(
             ...(Object.keys(scope).length > 0 ? { scope } : {}),
           });
           debug(ctx, 'stack', `trigger queued: ${source.name} — ${ability.description ?? ''}`);
+          if (
+            'chapter' in spec &&
+            spec.chapter !== undefined &&
+            spec.chapter === sagaFinalChapter(ctx, source)
+          )
+            finalChapters.push({ permanent: source });
         }
       }
     }
   }
+
+  // Each time it triggers, an extra time included (Historian's Boon).
+  for (const saga of finalChapters) queueObjectEventTriggers(ctx, 'finalChapterTriggers', [saga]);
 
   // Graveyard-functioning triggers (CR 112.6a/603.6d, Spit Flame) — a card whose ability says
   // it works from the graveyard is scanned here in addition to the battlefield; nothing else
@@ -5977,6 +6111,13 @@ function rememberLeavingSourceTraits(
   batchFacts?: ObjectFacts,
 ): void {
   const facts = batchFacts ?? captureObjectFacts(ctx, perm);
+  // Mana Web's trigger still taps the lands that share a type with the one that left (CR 608.2h).
+  if (
+    [...ctx.state.stack, ...ctx.state.pendingTriggers].some((entry) =>
+      entry.ability?.effects.some((effect) => effect.op === 'tapLandsSharingMana'),
+    )
+  )
+    facts.producibleMana = [...producibleTypes(ctx, perm)];
   perm.lastKnownFacts = facts;
   ctx.resolutionObjectFacts?.set(perm.id, facts);
   for (const entry of ctx.state.stack) {
@@ -6103,6 +6244,8 @@ function castFromMatches(
   spec: Extract<TriggerSpec, { when: 'castsSpell' }>,
   spell: EngineStackObject,
 ): boolean {
+  if (spec.cardOnly === true && (spell.card === null || spell.card.isCardCopy === true))
+    return false;
   if (spec.castFrom === undefined) return true;
   const origin = spell.card?.castFromZone;
   if (origin === undefined) return false;
@@ -6141,6 +6284,15 @@ function castSpellPower(ctx: GameContext, spell: EngineStackObject): number {
           });
   }
   return power;
+}
+
+const eventPlayerReaders = new WeakMap<Ability, boolean>();
+/** Whether `ability` asks about "that player". Without that, simultaneous triggers stay alike. */
+function readsEventPlayer(ability: Ability): boolean {
+  let reads = eventPlayerReaders.get(ability);
+  if (reads === undefined)
+    eventPlayerReaders.set(ability, (reads = JSON.stringify(ability).includes('"eventPlayer')));
+  return reads;
 }
 
 const eventGroupReaders = new WeakMap<Ability, boolean>();
@@ -6334,6 +6486,7 @@ function queueSpellWatcherTriggers(
  * per copy. A copy is never cast, so nothing else that watches casting sees it.
  */
 export function queueSpellCopyTriggers(ctx: GameContext, copy: EngineStackObject): void {
+  queueStackPutTriggers(ctx, copy);
   const def = spellDefinitionOf(ctx, copy);
   queueSpellWatcherTriggers(
     ctx,
@@ -6345,6 +6498,7 @@ export function queueSpellCopyTriggers(ctx: GameContext, copy: EngineStackObject
 }
 
 export function queueCastTriggers(ctx: GameContext, spell: EngineStackObject): void {
+  queueStackPutTriggers(ctx, spell);
   const def = spellDefinitionOf(ctx, spell);
 
   const caster = playerById(ctx, spell.controllerId);
@@ -6431,10 +6585,11 @@ export function queueCastTriggers(ctx: GameContext, spell: EngineStackObject): v
     spec: Extract<TriggerSpec, { when: 'castsSpell' }>,
     from: SelectorSource,
   ): boolean =>
-    spec.ordinal === undefined ||
-    castThisTurn.filter(
-      (record) => spec.filter === undefined || selectMatches(record.candidate, spec.filter, from),
-    ).length === spec.ordinal;
+    (spec.fromOrdinal === undefined || castThisTurn.length >= spec.fromOrdinal) &&
+    (spec.ordinal === undefined ||
+      castThisTurn.filter(
+        (record) => spec.filter === undefined || selectMatches(record.candidate, spec.filter, from),
+      ).length === spec.ordinal);
 
   queueSpellWatcherTriggers(ctx, spell, candidate, manaValue, ordinalMatches);
 
@@ -6499,6 +6654,8 @@ export function queueCastTriggers(ctx: GameContext, spell: EngineStackObject): v
         spellTargetCount: spellTargetCount(spell),
         spellPower: candidate.power ?? 0,
         eventPlayerId: spell.controllerId,
+        // "Half X life" (Brass Infiniscope): that spell's X.
+        ...(spell.announcedX === undefined ? {} : { x: spell.announcedX }),
       },
     });
     debug(ctx, 'stack', `delayed cast trigger queued: ${delayed.id} — ${spell.description}`);
@@ -6508,6 +6665,9 @@ export function queueCastTriggers(ctx: GameContext, spell: EngineStackObject): v
     ctx.state.delayedTriggers = ctx.state.delayedTriggers.filter(
       (delayed) => !firedCastDelayed.has(delayed.id),
     );
+
+  // "When you cast a spell this way" (The Ruinous Powers).
+  if (spell.card !== null) queueWhenCastThisWay(ctx, spell.card, spell.controllerId, manaValue);
 
   // Graveyard-functioning cast triggers (CR 112.6a, Aurora Phoenix): a card whose ability says
   // it works from the graveyard watches casts from there, under its owner's control.
@@ -6724,10 +6884,61 @@ function bindTriggeringStackObject(ability: Ability, stackObjectId: string | und
   };
 }
 
+const BOUND_TO_SPELL: ReadonlySet<Effect['op']> = new Set([
+  'suspendCastSpell',
+  'returnAfterResolving',
+  'moreCountersOnCastSpell',
+]);
+
 /** Bind a cast trigger's `copyCastSpell` effects to the spell that was cast. */
+/** "The number of instant and sorcery spells cast before that spell this turn" (Sentinel Tower). */
+function withEarlierSpells(ctx: GameContext, ability: Ability): Ability {
+  const bind = (value: Value): Value =>
+    value.kind === 'plus'
+      ? { ...value, of: bind(value.of) }
+      : value.kind === 'spellsCastBeforeThisOne'
+        ? {
+            kind: 'const',
+            n:
+              ctx.state.players
+                .flatMap((player) => player.spellsCastThisTurnRecords ?? [])
+                .filter(({ candidate }) =>
+                  selectMatches(candidate, value.filter, {
+                    cardId: '',
+                    controllerId: candidate.controllerId,
+                  }),
+                ).length - 1,
+          }
+        : value;
+  const effects = ability.effects.map((effect) =>
+    effect.op === 'dealDamage' && typeof effect.amount !== 'number'
+      ? { ...effect, amount: bind(effect.amount) }
+      : effect,
+  );
+  return effects.some((effect, i) => JSON.stringify(effect) !== JSON.stringify(ability.effects[i]))
+    ? { ...ability, effects }
+    : ability;
+}
+
 function bindCastSpell(ctx: GameContext, unbound: Ability, spell: EngineStackObject): Ability {
-  const triggering = bindTriggeringStackObject(unbound, spell.id);
   const { types } = spellDefinitionOf(ctx, spell);
+  const triggering = bindTriggeringStackObject(
+    unbound.effects.some(
+      ({ op }) => op === 'exileCastThenKindred' || op === 'exileCastThenCopyLinked',
+    )
+      ? {
+          ...unbound,
+          effects: unbound.effects.map((effect) =>
+            effect.op === 'exileCastThenKindred'
+              ? { ...effect, stackObjectId: spell.id, types: [...types] }
+              : effect.op === 'exileCastThenCopyLinked'
+                ? { ...effect, stackObjectId: spell.id }
+                : effect,
+          ),
+        }
+      : unbound,
+    spell.id,
+  );
   // "A spell … that shares a card type with it" (Baral and Kari Zev), whatever becomes of the spell.
   const ability = triggering.effects.some(({ op }) => op === 'castSharingTypeElse')
     ? {
@@ -6745,11 +6956,15 @@ function bindCastSpell(ctx: GameContext, unbound: Ability, spell: EngineStackObj
               : effect,
           ),
         }
-      : triggering.effects.some(({ op }) => op === 'suspendCastSpell')
+      : triggering.effects.some(({ op }) => BOUND_TO_SPELL.has(op))
         ? {
             ...triggering,
             effects: triggering.effects.map((effect) =>
-              effect.op === 'suspendCastSpell' ? { ...effect, stackObjectId: spell.id } : effect,
+              effect.op === 'suspendCastSpell' ||
+              effect.op === 'returnAfterResolving' ||
+              effect.op === 'moreCountersOnCastSpell'
+                ? { ...effect, stackObjectId: spell.id }
+                : effect,
             ),
           }
         : triggering;
@@ -6759,7 +6974,7 @@ function bindCastSpell(ctx: GameContext, unbound: Ability, spell: EngineStackObj
     effect.op === 'copyCastSpell' ||
     (effect.op === 'unlessPays' && effect.then.some(copies)) ||
     (effect.op === 'conditionalEffect' && [...effect.then, ...effect.else].some(copies));
-  if (!ability.effects.some(copies)) return ability;
+  if (!ability.effects.some(copies)) return withEarlierSpells(ctx, ability);
   const snapshot = castSpellSnapshot(ctx, spell);
   const copyCount = (effect: Extract<Effect, { op: 'copyCastSpell' }>): number | Value => {
     if (effect.perEarlierInstantOrSorcery === true)
@@ -6791,6 +7006,7 @@ function bindCastSpell(ctx: GameContext, unbound: Ability, spell: EngineStackObj
                         .filter((id) => id !== spell.controllerId),
               }),
           ...(effect.exceptNonLegendary === true ? { exceptNonLegendary: true as const } : {}),
+          ...(effect.copyAlso === undefined ? {} : { copyAlso: effect.copyAlso }),
           ...(effect.optional === true ? { optional: true as const } : {}),
           ...(effect.oncePerTurn === true ? { oncePerTurn: true as const } : {}),
           ...(effect.keepTargets === true ? { keepTargets: true as const } : {}),
@@ -6925,6 +7141,15 @@ export function queueKeywordCastTriggers(ctx: GameContext, spell: EngineStackObj
     def,
     cardId: spell.sourceCardId,
   })) {
+    // Gravestorm (CR 702.69a): a copy for each permanent put into a graveyard this turn.
+    if (grant.ability === 'gravestorm') {
+      const buried = ctx.state.turnHistory?.permanentsToGraveyards ?? 0;
+      keywordTrigger(`Gravestorm (${buried})`, {
+        op: 'replicateCopies',
+        count: buried,
+        spell: castSpellSnapshot(ctx, spell, def),
+      });
+    }
     if (grant.ability === 'ripple')
       keywordTrigger(`Ripple ${grant.cards}`, {
         op: 'ripple',
@@ -7049,7 +7274,8 @@ export function* movePermanentsTogether(
     buried?.add(perm.id);
   }
   // Revolt, for each permanent of the event (`queueLeaveBattlefieldTriggers` does the single moves).
-  for (const perm of permanents) recordLeftBattlefield(ctx, perm);
+  for (const perm of permanents)
+    recordLeftBattlefield(ctx, perm, destinations.get(perm.id) === 'graveyard');
   const pendingStart = ctx.state.pendingTriggers.length;
   if (reason === 'sacrifice') {
     for (const permanent of permanents) recordSacrifice(ctx, permanent);
@@ -7067,6 +7293,8 @@ export function* movePermanentsTogether(
       toZone: destinations.get(permanent.id)!,
     })),
   );
+  for (const perm of permanents)
+    if (perm.attachedTo !== null) noteUnattached(ctx, perm, perm.attachedTo);
   queueTriggersForEvent(
     ctx,
     'dies',
@@ -7112,9 +7340,10 @@ function queueLeaveBattlefieldTriggers(ctx: GameContext, obj: EngineObject, to: 
   const perm = obj as EnginePermanent;
   if (perm.controllerId === undefined) return;
   // Revolt: "if a permanent left the battlefield under your control this turn".
-  recordLeftBattlefield(ctx, perm);
+  recordLeftBattlefield(ctx, perm, to === 'graveyard');
   // "leaves the battlefield" — for any destination, read with last-known information.
   queueTriggersForEvent(ctx, 'leavesBattlefield', [{ permanent: perm, toZone: to }]);
+  if (perm.attachedTo !== null) noteUnattached(ctx, perm, perm.attachedTo);
   // "dies" means battlefield → graveyard (CR 700.4). The pre-move battlefield object
   // carries the controller.
   if (to === 'graveyard') {
@@ -7171,25 +7400,35 @@ function recordCreatureDeath(ctx: GameContext, perm: EnginePermanent): void {
  * definition), so a game whose definitions read none never needs them. Checked per definition
  * object once, again only as definitions are added.
  */
-const TURN_HISTORY_SCAN = new WeakMap<object, { size: number; reads: boolean }>();
-const READS_TURN_HISTORY = new WeakMap<object, boolean>();
-function gameReadsTurnHistoryRecords(ctx: GameContext): boolean {
-  const cached = TURN_HISTORY_SCAN.get(ctx.defs);
+type Scan = { size: number; reads: boolean };
+const KIND_SCANS = new Map<
+  string,
+  { games: WeakMap<object, Scan>; defs: WeakMap<object, boolean> }
+>();
+/** Whether any definition in this game mentions this kind of value or condition. */
+export function gameReads(ctx: GameContext, kind: string): boolean {
+  let scans = KIND_SCANS.get(kind);
+  if (scans === undefined)
+    KIND_SCANS.set(kind, (scans = { games: new WeakMap(), defs: new WeakMap() }));
+  const cached = scans.games.get(ctx.defs);
   if (cached !== undefined && (cached.reads || cached.size === ctx.defs.size)) return cached.reads;
   let reads = false;
   for (const def of ctx.defs.values()) {
-    let readsHere = READS_TURN_HISTORY.get(def);
+    let readsHere = scans.defs.get(def);
     if (readsHere === undefined) {
-      readsHere = /"(?:turnHistoryCount|attackedWith)"/.test(JSON.stringify(def));
-      READS_TURN_HISTORY.set(def, readsHere);
+      readsHere = JSON.stringify(def).includes(`"${kind}"`);
+      scans.defs.set(def, readsHere);
     }
     if (readsHere) {
       reads = true;
       break;
     }
   }
-  TURN_HISTORY_SCAN.set(ctx.defs, { size: ctx.defs.size, reads });
+  scans.games.set(ctx.defs, { size: ctx.defs.size, reads });
   return reads;
+}
+function gameReadsTurnHistoryRecords(ctx: GameContext): boolean {
+  return gameReads(ctx, 'turnHistoryCount') || gameReads(ctx, 'attackedWith');
 }
 
 /** "During any turn you attacked with a Rogue": the attackers, as they were declared. */
@@ -7204,7 +7443,13 @@ export function recordAttackedHistory(
 }
 
 /** Revolt: "if a permanent left the battlefield under your control this turn". */
-function recordLeftBattlefield(ctx: GameContext, perm: EnginePermanent): void {
+function recordLeftBattlefield(ctx: GameContext, perm: EnginePermanent, buried: boolean): void {
+  if (buried) {
+    const history = (ctx.state.turnHistory ??= {});
+    history.permanentsToGraveyards = (history.permanentsToGraveyards ?? 0) + 1;
+    if (computeCharacteristics(ctx, perm).types.includes('Artifact'))
+      history.artifactsToGraveyards = (history.artifactsToGraveyards ?? 0) + 1;
+  }
   ((ctx.state.turnHistory ??= {}).permanentLeftBattlefield ??= {})[perm.controllerId] = true;
   // Void: as it last existed on the battlefield (CR 603.10a).
   if (
@@ -7244,6 +7489,12 @@ function recordGraveyardHistory(ctx: GameContext, card: EngineObject, from: Zone
   if (from === to) return;
   if (from === 'graveyard') recordCardLeftGraveyard(ctx, card.ownerId);
   if (to !== 'graveyard') return;
+  const buried = ((ctx.state.turnHistory ??= {}).cardsToGraveyard ??= {});
+  buried[card.ownerId] = (buried[card.ownerId] ?? 0) + 1;
+  if (from === 'hand' || from === 'library') {
+    const counts = ((ctx.state.turnHistory ??= {}).cardsToGraveyardFromHandOrLibrary ??= {});
+    counts[card.ownerId] = (counts[card.ownerId] ?? 0) + 1;
+  }
   // The printed card types; a card a test registers no definition for falls back to its own
   // front-face type line.
   const types =
@@ -7351,6 +7602,19 @@ function queueAttackDeclarationTriggersIn(
   declared: readonly EnginePermanent[],
 ): void {
   const attackingPlayers = [...new Set(declared.map((a) => a.controllerId))];
+  // "When you next attack this turn" (All-Out Assault).
+  ctx.state.delayedTriggers = ctx.state.delayedTriggers.filter((delayed) => {
+    if (delayed.when !== 'attackDeclared' || !attackingPlayers.includes(delayed.controllerId))
+      return true;
+    ctx.state.pendingTriggers.push({
+      controllerId: delayed.controllerId,
+      sourceCardId: delayed.sourceCardId,
+      sourceOracleId: delayed.sourceOracleId,
+      sourceName: 'Delayed Trigger',
+      ability: delayed.ability,
+    });
+    return false;
+  });
   const watchers: (TriggerWatcher & { attachedTo: string | null })[] = [
     ...ctx.state.battlefield.map((source) => ({
       id: source.id,
@@ -7584,10 +7848,11 @@ export function queueActivationTriggers(
   ability: EngineStackObject,
   lifePaid: number,
   source?: EnginePermanent,
+  loyalty = false,
 ): void {
   assertTriggerEventFamily('activatesAbility', 'player');
   // Queueing changes only the pending triggers, which no layer reads (`withReadScope`).
-  withReadScope(ctx, () => queueActivationTriggersIn(ctx, ability, lifePaid, source));
+  withReadScope(ctx, () => queueActivationTriggersIn(ctx, ability, lifePaid, source, loyalty));
 }
 
 function queueActivationTriggersIn(
@@ -7595,8 +7860,14 @@ function queueActivationTriggersIn(
   ability: EngineStackObject,
   lifePaid: number,
   source: EnginePermanent | undefined,
+  loyalty: boolean,
 ): void {
   const playerId = ability.controllerId;
+  // "When you spend this mana to … activate an ability, copy that … ability" (Sunken Palace) was
+  // queued by the payment.
+  for (const pending of ctx.state.pendingTriggers)
+    if (pending.controllerId === playerId && pending.sourceCardId.startsWith('mana:'))
+      pending.ability = bindActivatedAbility(pending.ability, ability, lifePaid);
   // The permanent as it is, or last was when its own cost removed it (CR 608.2h).
   const sourceCandidate = (): SelectorCandidate | undefined =>
     source === undefined
@@ -7630,6 +7901,21 @@ function queueActivationTriggersIn(
       })),
     ),
   ];
+  // "Or activate a loyalty ability this turn" (Repeated Reverberation): one trigger for whichever
+  // comes first.
+  if (loyalty)
+    ctx.state.delayedTriggers = ctx.state.delayedTriggers.filter((delayed) => {
+      if (delayed.orLoyaltyAbility === undefined || delayed.controllerId !== playerId) return true;
+      ctx.state.pendingTriggers.push({
+        controllerId: delayed.controllerId,
+        sourceCardId: delayed.sourceCardId,
+        sourceOracleId: delayed.sourceOracleId,
+        sourceName: 'Delayed Trigger',
+        ability: bindActivatedAbility(delayed.orLoyaltyAbility, ability, lifePaid),
+        scope: { eventPlayerId: playerId, lifePaid },
+      });
+      return false;
+    });
   for (const watcher of watchers) {
     for (const watched of watcher.abilities) {
       const spec = watched.trigger;
@@ -7701,6 +7987,7 @@ function bindActivatedAbility(
         op: 'copyStackAbility' as const,
         stackAbility: snapshot,
         ...(effect.mayPayLifeAgain === true ? { lifeCost: lifePaid } : {}),
+        ...(effect.copies === undefined ? {} : { copies: effect.copies }),
       };
     });
   return { ...watched, effects: bind(watched.effects) };
@@ -7732,6 +8019,68 @@ export function noteCrime(
   ((ctx.state.turnHistory ??= {}).committedCrime ??= {})[playerId] = true;
   emit(ctx, 'crime', { player: playerId }, playerId);
   queuePlayerTriggersForEvent(ctx, 'commitsCrime', playerId);
+}
+
+/** "When you cast a spell this way", "whenever you play a land … this way" (Apple of Eden). */
+export function queueWhenCastThisWay(
+  ctx: GameContext,
+  card: EngineCardObject,
+  playerId: PlayerId,
+  manaValue: number,
+): void {
+  const thisWay = card.whenCastThisWay;
+  if (thisWay === undefined || thisWay.controllerId !== playerId) return;
+  ctx.state.pendingTriggers.push({
+    controllerId: thisWay.controllerId,
+    sourceCardId: thisWay.sourceCardId,
+    sourceOracleId: thisWay.sourceOracleId,
+    sourceName: thisWay.sourceName,
+    ability: thisWay.ability,
+    scope: { spellManaValue: manaValue, eventPlayerId: card.ownerId },
+  });
+}
+
+/** Whether any card in this game watches the stack like Grip of Chaos, per definition count. */
+const stackPutWatched = new WeakMap<object, { size: number; watched: boolean }>();
+
+/**
+ * Queue "whenever a spell or ability is put onto the stack, if it has a single target" for `entry`
+ * (Grip of Chaos): one targeting occurrence, an object named twice counting twice (CR 115.9a).
+ */
+export function queueStackPutTriggers(ctx: GameContext, entry: EngineStackObject): void {
+  let known = stackPutWatched.get(ctx.defs);
+  if (known?.size !== ctx.defs.size) {
+    known = {
+      size: ctx.defs.size,
+      watched: [...ctx.defs.values()].some((def) =>
+        def.triggers.some((ability) => ability.trigger?.when === 'putOntoStackWithOneTarget'),
+      ),
+    };
+    stackPutWatched.set(ctx.defs, known);
+  }
+  if (!known.watched || spellTargetOccurrences(entry).length !== 1) return;
+  withReadScope(ctx, () => {
+    for (const perm of ctx.state.battlefield)
+      for (const ability of triggersOf(ctx, perm)) {
+        if (ability.trigger?.when !== 'putOntoStackWithOneTarget') continue;
+        const copies = 1 + additionalTypedTriggerCopies(ctx, perm);
+        for (let copy = 0; copy < copies; copy++)
+          ctx.state.pendingTriggers.push({
+            controllerId: perm.controllerId,
+            sourceCardId: perm.cardId,
+            sourceObjectId: perm.id,
+            sourceOracleId: perm.oracleId,
+            sourceName: perm.name,
+            ability: {
+              ...ability,
+              effects: ability.effects.map((effect) =>
+                effect.op === 'reselectAtRandom' ? { ...effect, stackObjectId: entry.id } : effect,
+              ),
+            },
+            scope: { eventPlayerId: entry.controllerId },
+          });
+      }
+  });
 }
 
 /** "Whenever you play a land" (CR 305.4): `played` is what entered, from the zone `from`. */
@@ -7788,6 +8137,8 @@ export function queuePlayerTriggersForEvent(
     | 'countersSpell'
     | 'proliferates'
     | 'surveils'
+    | 'discovers'
+    | 'manifestsDread'
     | 'damagePreventedToPlayer'
     | 'playerDealtDamage'
     | 'commitsCrime'
@@ -7795,7 +8146,8 @@ export function queuePlayerTriggersForEvent(
     | 'expends'
     | 'rollsDice'
     | 'fullyUnlocksRoom'
-    | 'votingFinished',
+    | 'votingFinished'
+    | 'putsCounters',
   playerId: PlayerId,
   amount?: number,
   /** `playerDealtDamage`: who controls the source that dealt the damage; it is the event player. */
@@ -7811,8 +8163,12 @@ export function queuePlayerTriggersForEvent(
     land?: { permanent: EnginePermanent; from: Zone };
     /** `expends`: the player's total mana spent this turn before and after this payment. */
     expended?: { before: number; after: number };
+    /** `manifestsDread`: the card put into the graveyard. */
+    leftoverId?: ObjectId;
     /** `rollsDice`: what each die that counts shows, before any modifier (CR 706.2). */
     naturals?: readonly number[];
+    /** `putsCounters`: the permanent or player they were put on. */
+    putOn?: string;
   } = {},
 ): void {
   assertTriggerEventFamily(when, 'player');
@@ -7918,7 +8274,14 @@ export function queuePlayerTriggersForEvent(
       sourceOracleId: watcher.oracleId,
       sourceName: watcher.name,
       ability,
-      scope: { eventPlayerId, ...(amount !== undefined ? { damageDealt: amount } : {}) },
+      scope: {
+        eventPlayerId,
+        ...(amount !== undefined ? { damageDealt: amount } : {}),
+        ...(facts.leftoverId === undefined ? {} : { eventGroupIds: [facts.leftoverId] }),
+      },
+      ...(facts.putOn === undefined
+        ? {}
+        : { countersPutOn: facts.putOn, instructionNum: ctx.state.instructionNum ?? 0 }),
     });
     debug(ctx, 'stack', `${when} trigger queued: ${watcher.name}`);
   };
@@ -7974,6 +8337,61 @@ export function queuePlayerTriggersForEvent(
           const event = eventFor(ability, watcher);
           if (event !== null) queue(ability, watcher, event.eventPlayerId);
         }
+      }
+    }
+  });
+}
+
+/**
+ * `becomesTargeted` heads that also watch their controller (Unsettled Mariner) or their
+ * controller's spells (Surrak, Elusive Hunter): targets that are no permanents.
+ */
+export function queueOtherTargetedTriggers(
+  ctx: GameContext,
+  sourceControllerId: PlayerId,
+  targets: readonly ObjectId[],
+  stackId: ObjectId,
+): void {
+  const players = ctx.state.players.filter(({ id }) => targets.includes(id as never));
+  const spells = ctx.state.stack.filter(({ id, kind }) => kind === 'spell' && targets.includes(id));
+  if (players.length + spells.length === 0) return;
+  withReadScope(ctx, () => {
+    for (const watcher of ctx.state.battlefield) {
+      if (watcher.controllerId === sourceControllerId) continue;
+      for (const ability of triggersOf(ctx, watcher)) {
+        const spec = ability.trigger;
+        if (spec?.when !== 'becomesTargeted' || ability.functionsInGraveyard === true) continue;
+        const { orYourSpellTargeted } = spec;
+        const times =
+          (spec.orYouTargeted === true
+            ? players.filter(({ id }) => id === watcher.controllerId).length
+            : 0) +
+          (orYourSpellTargeted === undefined
+            ? 0
+            : spells.filter(
+                (spell) =>
+                  spell.controllerId === watcher.controllerId &&
+                  selectMatches(
+                    spellCandidate(
+                      ctx,
+                      spell.controllerId,
+                      spellDefinitionOf(ctx, spell),
+                      spell.sourceCardId,
+                    ),
+                    orYourSpellTargeted,
+                    { cardId: watcher.cardId, controllerId: watcher.controllerId },
+                  ),
+              ).length);
+        for (let n = 0; n < times * (1 + additionalTypedTriggerCopies(ctx, watcher)); n++)
+          ctx.state.pendingTriggers.push({
+            controllerId: watcher.controllerId,
+            sourceCardId: watcher.cardId,
+            sourceObjectId: watcher.id,
+            sourceOracleId: watcher.oracleId,
+            sourceName: watcher.name,
+            ability: bindTriggeringStackObject(ability, stackId),
+            scope: { eventPlayerId: sourceControllerId },
+          });
       }
     }
   });

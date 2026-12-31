@@ -3,12 +3,14 @@ import type { TargetingSource } from '../targets/context';
 import { supportsAdditionalXAnnouncement } from '../cards/cost-contracts';
 import { bindSpellX } from '../cards/selector';
 import { selectedSpellDefinition } from '../cards/spell-faces';
+import { controllersOf } from '../targets/legality';
 import { castingPreviewContext } from './preview';
 import { castingCheckpoint } from './checkpoint';
 import { countBounds, isCountSlot } from '../targets/count-bounds';
+import { controlledLimit } from '../effects/loose-ends';
 import { describeTargetForLog, dividedOver } from '../targets/division';
 import { countTargetsCanComplete, type CountedTargetChoices } from '../targets/announcement';
-import { chooseSpellPayment, planSpellPayment } from '../mana/spell-payment';
+import { chooseSpellPayment, paidColorsRead, planSpellPayment } from '../mana/spell-payment';
 /**
  * Shared casting entry point extracted from priority actions. Resolution permissions are
  * migrated here incrementally; this module owns configuration, targeting, payment, and casts.
@@ -56,6 +58,7 @@ import {
   queueCastTriggers,
   queueKeywordCastTriggers,
   noteCrime,
+  queueOtherTargetedTriggers,
   queueTriggersForEvent,
   recordCardLeftGraveyard,
   removeFromCurrentZone,
@@ -264,6 +267,7 @@ export function queueBecomesTargetedTriggers(
       };
     });
   queueTriggersForEvent(ctx, 'becomesTargeted', subjects);
+  queueOtherTargetedTriggers(ctx, sourceControllerId, [...new Set(targets)], stackId);
 }
 
 function validatePlayFromZonePermission(
@@ -427,14 +431,6 @@ export function* chooseCountTargets(
       : `${sourceName} — ${ability.description}`;
   for (const [slot, spec] of ability.targets.entries()) {
     if (!isCountSlot(spec) || (activeSlots !== undefined && !activeSlots.includes(slot))) continue;
-    const bounds = countBounds(spec, x);
-    const divided = dividedOver(ability, slot);
-    const total =
-      divided === undefined
-        ? undefined
-        : evaluateValueIn(ctx, divided.total, { controllerId: playerId, sourceCardId, x });
-    const maximum = Math.min(bounds.max, total ?? Infinity);
-    const picked: ObjectId[] = [];
     const legal = computeTargetOptions(
       ctx,
       spec,
@@ -444,6 +440,18 @@ export function* chooseCountTargets(
       ordinaryTargets,
       sourceCardId,
     );
+    const bounds = countBounds(spec, x, () => controllersOf(ctx, legal));
+    const divided = dividedOver(ability, slot);
+    const total =
+      divided === undefined
+        ? undefined
+        : evaluateValueIn(ctx, divided.total, { controllerId: playerId, sourceCardId, x });
+    const maximum = Math.min(
+      bounds.max,
+      total ?? Infinity,
+      controlledLimit(ctx, spec, ordinaryTargets, playerId),
+    );
+    const picked: ObjectId[] = [];
     // Arena: an opponent the controller picks chooses among their own permanents.
     const chooserId =
       spec.opponentChooses === true
@@ -476,6 +484,7 @@ export function* chooseCountTargets(
       );
       if (candidates.length === 0) break;
       const canStop =
+        spec.oneFromEach !== true &&
         picked.length >= bounds.min &&
         countTargetsCanComplete(
           ctx,
@@ -1471,6 +1480,7 @@ function* proposeCast(
       isCommander: obj.isCommander,
       zone: obj.zone,
       spellDefinition: printedSpellDef,
+      stackObjectId: spellCard.id,
     },
     [],
     payment.reservedObjectIds,
@@ -1528,6 +1538,10 @@ function* proposeCast(
       : {}),
     ...(manaPayment.colorsOfManaSpent > 0
       ? { colorsOfManaSpentToCast: manaPayment.colorsOfManaSpent }
+      : {}),
+    ...(manaPayment.blackManaSpent > 0 ? { blackManaSpentToCast: manaPayment.blackManaSpent } : {}),
+    ...(manaPayment.desertManaSpent > 0
+      ? { desertManaSpentToCast: manaPayment.desertManaSpent }
       : {}),
     ...(manaPayment.artifactManaSpent > 0
       ? { artifactManaSpentToCast: manaPayment.artifactManaSpent }
@@ -1613,6 +1627,11 @@ function* proposeCast(
       treasureManaSpent: manaPayment.treasureManaSpent,
       snowManaSpent: manaPayment.snowManaSpent,
       colorsOfManaSpent: manaPayment.colorsOfManaSpent,
+      ...(paidColorsRead(printedSpellDef).length > 0
+        ? { manaColorsSpent: manaPayment.manaColorsSpent }
+        : {}),
+      blackManaSpent: manaPayment.blackManaSpent,
+      desertManaSpent: manaPayment.desertManaSpent,
       ...costFacts,
     },
   });
@@ -1627,7 +1646,7 @@ function* proposeCast(
       player: player.id,
       name: printedSpellDef.name,
       cardId: obj.cardId,
-      targets,
+      targets: [...targets],
       fromCommand: payload.fromCommand,
       commanderTax: tax,
       ...(resolutionPermission === undefined ? {} : { duringResolution: true }),
