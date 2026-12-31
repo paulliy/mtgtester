@@ -13,6 +13,7 @@ import { describe, expect, it } from 'vitest';
 import { interpretCard } from '../src/cards/interpret';
 import { executeAbility } from '../src/effects/resolve';
 import { createGame } from '../src/state/game';
+import { delayedSourceName } from '../src/state/queries';
 import type { EngineStackObject, GameContext } from '../src/state/types';
 import { queueTriggersForEvent } from '../src/state/objects';
 import { queueStepTriggers, runTurn } from '../src/turn/turn';
@@ -632,5 +633,14 @@ describe('Increment 16: Delayed triggers and granted abilities', () => {
     );
 
     expect(p1.hand.length).toBe(initialHandCount + 1);
+  });
+
+  it('a delayed trigger is named after the card that made it', () => {
+    const ctx = pod();
+    const def = interpretCard(huntersInsight());
+    ctx.defs.set(def.oracleId, def);
+    expect(delayedSourceName(ctx, def.oracleId)).toBe("Hunter's Insight");
+    // An emblem or a dungeon has no card behind it.
+    expect(delayedSourceName(ctx, '' as never)).toBe('Delayed Trigger');
   });
 });

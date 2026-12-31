@@ -2207,7 +2207,7 @@ export function coverageFlows(h: Helpers): Record<string, Flow> {
         logLines(page, /will take an extra turn after this one \(Final Fortune\)/),
       ).toHaveCount(1);
       // The extra turn's end step: its delayed trigger takes P1 out of the game.
-      await expect(logLines(page, /^loses the game \(a delayed trigger/)).toHaveCount(1);
+      await expect(logLines(page, /^loses the game \(Final Fortune/)).toHaveCount(1);
       await expect(logLines(page, /P1 is eliminated/)).toHaveCount(1);
     },
     'final-fortune-not-this-turn': async (page) => {
