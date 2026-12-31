@@ -383,6 +383,13 @@ describe('votes, bids and offers', () => {
       ...spec([p2('/^Bid 41 life/'), p1('/^Let the bid/')]),
       expect: [{ event: { type: 'playerEliminated', payload: 'P2', count: 1 } }],
     });
+    // Two players who never pass still finish: the last raise on offer is 100 past both life totals.
+    const raise = (bid: number) =>
+      bid % 2 === 0 ? p2(`/^Bid ${bid} life/`) : p1(`/^Bid ${bid} life/`);
+    play(contest, {
+      ...spec(Array.from({ length: 139 }, (_, at) => raise(at + 2))),
+      expect: [{ event: { type: 'playerEliminated', payload: 'P2', count: 1 } }],
+    });
     // A bid of 1 may stand, and a bid must top the last one.
     play(contest, {
       ...spec([p2('/^Let the bid/')]),
