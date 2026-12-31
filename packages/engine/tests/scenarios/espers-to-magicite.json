@@ -23,35 +23,19 @@
     {
       "id": "espers-to-magicite-makes-a-crystal",
       "title": "Espers to Magicite: a crystal",
-      "clauses": [
-        1
-      ],
-      "instructions": [
-        "Cast Espers to Magicite.",
-        "Target Scenario Drake."
-      ],
+      "clauses": [1],
+      "instructions": ["Cast Espers to Magicite.", "Target Scenario Drake."],
       "expectedOutcome": "Both graveyards are exiled. You have a Scenario Drake token that is an artifact and not a creature.",
       "seats": {
         "P1": {
-          "hand": [
-            "Espers to Magicite"
-          ],
-          "battlefield": [
-            "Swamp",
-            "Swamp",
-            "Swamp",
-            "Swamp"
-          ]
+          "hand": ["Espers to Magicite"],
+          "battlefield": ["Swamp", "Swamp", "Swamp", "Swamp"]
         },
         "P2": {
-          "graveyard": [
-            "Scenario Drake"
-          ]
+          "graveyard": ["Scenario Drake"]
         },
         "P3": {
-          "graveyard": [
-            "Scenario Bear"
-          ]
+          "graveyard": ["Scenario Bear"]
         }
       },
       "script": [
@@ -69,27 +53,21 @@
           "zone": {
             "player": "P1",
             "zone": "battlefield",
-            "has": [
-              "Scenario Drake"
-            ]
+            "has": ["Scenario Drake"]
           }
         },
         {
           "zone": {
             "player": "P2",
             "zone": "exile",
-            "has": [
-              "Scenario Drake"
-            ]
+            "has": ["Scenario Drake"]
           }
         },
         {
           "zone": {
             "player": "P3",
             "zone": "exile",
-            "has": [
-              "Scenario Bear"
-            ]
+            "has": ["Scenario Bear"]
           }
         }
       ]

@@ -29,28 +29,16 @@
     {
       "id": "the-red-terror-evolves",
       "title": "The Red Terror: advanced species",
-      "clauses": [
-        1
-      ],
-      "instructions": [
-        "Cast Scenario Storm. It hits every creature."
-      ],
+      "clauses": [1],
+      "instructions": ["Cast Scenario Storm. It hits every creature."],
       "expectedOutcome": "The Red Terror gets one +1/+1 counter, not one for each creature. It is a 5/4 with 1 damage on it.",
       "seats": {
         "P1": {
-          "hand": [
-            "Scenario Storm"
-          ],
-          "battlefield": [
-            "The Red Terror",
-            "Mountain"
-          ]
+          "hand": ["Scenario Storm"],
+          "battlefield": ["The Red Terror", "Mountain"]
         },
         "P2": {
-          "battlefield": [
-            "Scenario Golem",
-            "Scenario Titan"
-          ]
+          "battlefield": ["Scenario Golem", "Scenario Titan"]
         }
       },
       "script": [

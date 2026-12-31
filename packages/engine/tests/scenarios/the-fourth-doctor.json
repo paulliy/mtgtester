@@ -21,25 +21,13 @@
     {
       "id": "the-fourth-doctor-offers-a-jelly-baby",
       "title": "The Fourth Doctor: would you like a...?",
-      "clauses": [
-        1,
-        2
-      ],
-      "instructions": [
-        "Cast Scenario Relic from the top of your library."
-      ],
+      "clauses": [1, 2],
+      "instructions": ["Cast Scenario Relic from the top of your library."],
       "expectedOutcome": "Scenario Relic is on your battlefield, and you have a Food.",
       "seats": {
         "P1": {
-          "battlefield": [
-            "The Fourth Doctor",
-            "Plains",
-            "Plains"
-          ],
-          "libraryTop": [
-            "Scenario Relic",
-            "Scenario Bear"
-          ]
+          "battlefield": ["The Fourth Doctor", "Plains", "Plains"],
+          "libraryTop": ["Scenario Relic", "Scenario Bear"]
         }
       },
       "script": [
@@ -53,10 +41,7 @@
           "zone": {
             "player": "P1",
             "zone": "battlefield",
-            "has": [
-              "Scenario Relic",
-              "Food"
-            ]
+            "has": ["Scenario Relic", "Food"]
           }
         }
       ]

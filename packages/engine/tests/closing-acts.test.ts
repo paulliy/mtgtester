@@ -163,15 +163,8 @@ const board = (battlefield: unknown[], hand: string[] = [], rest = {}) =>
 const plains = (count: number) => many('Plains', count);
 const mountains = (count: number) => many('Mountain', count);
 const dead = (player: 'P1' | 'P2', ...has: string[]) => inZone(player, 'graveyard', { has });
-const wholeTurn = {
-  throughCombat: true,
-  toPostcombatMain: true,
-  toEndStep: true,
-  throughNextTurn: true,
-} as const;
 const throughCombat = { throughCombat: true, toPostcombatMain: true } as const;
 const attack = (count = 1) => p1('Declare attackers', many('P2', count));
-const stay = (count = 1) => p1('Declare attackers', many('__no_attack__', count));
 const noBlock = p2('Declare blockers', ['__no_block__']);
 const throughEndStep = { throughCombat: true, toPostcombatMain: true, toEndStep: true } as const;
 const event = (type: string, count: number, payload?: string) => ({

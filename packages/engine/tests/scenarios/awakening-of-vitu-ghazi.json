@@ -12,9 +12,7 @@
     {
       "id": "awakening-of-vitu-ghazi-attacks",
       "title": "Awakening of Vitu-Ghazi: the land walks",
-      "clauses": [
-        1
-      ],
+      "clauses": [1],
       "instructions": [
         "Cast Awakening of Vitu-Ghazi on your Scenario Grove.",
         "Attack P2 with it."
@@ -26,33 +24,20 @@
       },
       "seats": {
         "P1": {
-          "hand": [
-            "Awakening of Vitu-Ghazi"
-          ],
-          "battlefield": [
-            "Scenario Grove",
-            "Forest",
-            "Forest",
-            "Forest",
-            "Forest",
-            "Forest"
-          ]
+          "hand": ["Awakening of Vitu-Ghazi"],
+          "battlefield": ["Scenario Grove", "Forest", "Forest", "Forest", "Forest", "Forest"]
         }
       },
       "script": [
         {
           "player": "P1",
           "choose": "/^Cast Awakening/",
-          "targets": [
-            "Scenario Grove"
-          ]
+          "targets": ["Scenario Grove"]
         },
         {
           "player": "P1",
           "choose": "Declare attackers",
-          "targets": [
-            "P2"
-          ]
+          "targets": ["P2"]
         }
       ],
       "expect": [

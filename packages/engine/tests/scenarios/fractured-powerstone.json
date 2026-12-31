@@ -5,18 +5,12 @@
     {
       "id": "fractured-powerstone-rolls",
       "title": "Fractured Powerstone: no planes here",
-      "clauses": [
-        2
-      ],
-      "instructions": [
-        "Use the planar die ability."
-      ],
+      "clauses": [2],
+      "instructions": ["Use the planar die ability."],
       "expectedOutcome": "Fractured Powerstone is tapped. Nothing else happens, because this isn’t a Planechase game.",
       "seats": {
         "P1": {
-          "battlefield": [
-            "Fractured Powerstone"
-          ]
+          "battlefield": ["Fractured Powerstone"]
         }
       },
       "script": [

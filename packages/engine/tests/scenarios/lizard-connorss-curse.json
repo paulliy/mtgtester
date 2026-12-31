@@ -15,29 +15,16 @@
     {
       "id": "lizard-spreads-the-curse",
       "title": "Lizard, Connors’s Curse: lizard formula",
-      "clauses": [
-        2
-      ],
-      "instructions": [
-        "Cast Lizard. Target Scenario Drake."
-      ],
+      "clauses": [2],
+      "instructions": ["Cast Lizard. Target Scenario Drake."],
       "expectedOutcome": "Scenario Drake is a 4/4 Lizard without flying.",
       "seats": {
         "P1": {
-          "hand": [
-            "Lizard, Connors's Curse"
-          ],
-          "battlefield": [
-            "Forest",
-            "Forest",
-            "Forest",
-            "Forest"
-          ]
+          "hand": ["Lizard, Connors's Curse"],
+          "battlefield": ["Forest", "Forest", "Forest", "Forest"]
         },
         "P2": {
-          "battlefield": [
-            "Scenario Drake"
-          ]
+          "battlefield": ["Scenario Drake"]
         }
       },
       "script": [
@@ -61,9 +48,7 @@
         {
           "keywords": {
             "card": "Scenario Drake",
-            "lacks": [
-              "flying"
-            ]
+            "lacks": ["flying"]
           }
         }
       ]

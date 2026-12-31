@@ -23,27 +23,18 @@
     {
       "id": "cairn-wanderer-remembers",
       "title": "Cairn Wanderer: what the dead could do",
-      "clauses": [
-        1,
-        2
-      ],
+      "clauses": [1, 2],
       "instructions": [
         "Look at Cairn Wanderer. Scenario Drake is in your graveyard and Scenario Fish is in P2’s."
       ],
       "expectedOutcome": "Cairn Wanderer has flying and islandwalk, and not trample.",
       "seats": {
         "P1": {
-          "battlefield": [
-            "Cairn Wanderer"
-          ],
-          "graveyard": [
-            "Scenario Drake"
-          ]
+          "battlefield": ["Cairn Wanderer"],
+          "graveyard": ["Scenario Drake"]
         },
         "P2": {
-          "graveyard": [
-            "Scenario Fish"
-          ]
+          "graveyard": ["Scenario Fish"]
         }
       },
       "script": [],
@@ -51,13 +42,8 @@
         {
           "keywords": {
             "card": "Cairn Wanderer",
-            "has": [
-              "flying",
-              "islandwalk"
-            ],
-            "lacks": [
-              "trample"
-            ]
+            "has": ["flying", "islandwalk"],
+            "lacks": ["trample"]
           }
         }
       ]

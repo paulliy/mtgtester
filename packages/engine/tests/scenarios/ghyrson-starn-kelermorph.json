@@ -13,31 +13,20 @@
     {
       "id": "ghyrson-starn-follows-up",
       "title": "Ghyrson Starn, Kelermorph: three autostubs",
-      "clauses": [
-        2
-      ],
-      "instructions": [
-        "Cast Scenario Flare on P2."
-      ],
+      "clauses": [2],
+      "instructions": ["Cast Scenario Flare on P2."],
       "expectedOutcome": "Scenario Flare deals exactly 1 damage, so Ghyrson Starn deals 2 more. P2 is at 37.",
       "seats": {
         "P1": {
-          "hand": [
-            "Scenario Flare"
-          ],
-          "battlefield": [
-            "Ghyrson Starn, Kelermorph",
-            "Mountain"
-          ]
+          "hand": ["Scenario Flare"],
+          "battlefield": ["Ghyrson Starn, Kelermorph", "Mountain"]
         }
       },
       "script": [
         {
           "player": "P1",
           "choose": "/^Cast Scenario Flare/",
-          "targets": [
-            "P2"
-          ]
+          "targets": ["P2"]
         }
       ],
       "expect": [

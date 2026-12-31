@@ -31,10 +31,7 @@
     {
       "id": "witness-protection-two-of-them",
       "title": "Witness Protection: one name for two legends",
-      "clauses": [
-        1,
-        2
-      ],
+      "clauses": [1, 2],
       "instructions": [
         "Scenario Chief already has a Witness Protection on it.",
         "Enchant Scenario Leader with another.",
@@ -43,9 +40,7 @@
       "expectedOutcome": "Both are legendary 1/1 Citizens named Legitimate Businessperson, so the legend rule leaves you only one.",
       "seats": {
         "P1": {
-          "hand": [
-            "Witness Protection"
-          ],
+          "hand": ["Witness Protection"],
           "battlefield": [
             "Scenario Chief",
             "Scenario Leader",
@@ -64,9 +59,7 @@
         {
           "player": "P1",
           "choose": "/^Cast Witness Protection/",
-          "targets": [
-            "Scenario Leader"
-          ]
+          "targets": ["Scenario Leader"]
         },
         {
           "player": "P1",
@@ -85,9 +78,7 @@
           "zone": {
             "player": "P1",
             "zone": "graveyard",
-            "has": [
-              "Scenario Leader"
-            ]
+            "has": ["Scenario Leader"]
           }
         }
       ]
@@ -95,36 +86,23 @@
     {
       "id": "witness-protection-hides-a-creature",
       "title": "Witness Protection: a new identity",
-      "clauses": [
-        1,
-        2
-      ],
-      "instructions": [
-        "Enchant P2’s Scenario Drake."
-      ],
+      "clauses": [1, 2],
+      "instructions": ["Enchant P2’s Scenario Drake."],
       "expectedOutcome": "Scenario Drake is a 1/1 without flying.",
       "seats": {
         "P1": {
-          "hand": [
-            "Witness Protection"
-          ],
-          "battlefield": [
-            "Island"
-          ]
+          "hand": ["Witness Protection"],
+          "battlefield": ["Island"]
         },
         "P2": {
-          "battlefield": [
-            "Scenario Drake"
-          ]
+          "battlefield": ["Scenario Drake"]
         }
       },
       "script": [
         {
           "player": "P1",
           "choose": "/^Cast Witness Protection/",
-          "targets": [
-            "Scenario Drake"
-          ]
+          "targets": ["Scenario Drake"]
         }
       ],
       "expect": [
@@ -138,9 +116,7 @@
         {
           "keywords": {
             "card": "Scenario Drake",
-            "lacks": [
-              "flying"
-            ]
+            "lacks": ["flying"]
           }
         }
       ]
