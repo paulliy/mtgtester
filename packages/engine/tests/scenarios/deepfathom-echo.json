@@ -1,0 +1,58 @@
+{
+  "schemaVersion": 1,
+  "card": "Deepfathom Echo",
+  "supportCards": [
+    {
+      "name": "Scenario Mammoth",
+      "typeLine": "Creature — Elephant",
+      "manaCost": "{5}",
+      "power": "5",
+      "toughness": "5"
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "deepfathom-echo-explores-then-copies",
+      "title": "Deepfathom Echo: a copy for the turn",
+      "clauses": [1],
+      "instructions": ["Move to combat, explore Island and copy Scenario Mammoth."],
+      "expectedOutcome": "Island goes to hand and P1 has two Scenario Mammoths.",
+      "continue": {
+        "throughCombat": true
+      },
+      "seats": {
+        "P1": {
+          "battlefield": ["Deepfathom Echo", "Scenario Mammoth"],
+          "libraryTop": ["Island"]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/Scenario Mammoth/"
+        },
+        {
+          "player": "P1",
+          "choose": "Declare attackers",
+          "targets": ["__no_attack__", "__no_attack__"]
+        }
+      ],
+      "expect": [
+        {
+          "zone": {
+            "player": "P1",
+            "zone": "battlefield",
+            "has": ["Scenario Mammoth", "Scenario Mammoth"]
+          }
+        },
+        {
+          "zone": {
+            "player": "P1",
+            "zone": "hand",
+            "has": ["Island"]
+          }
+        }
+      ]
+    }
+  ]
+}

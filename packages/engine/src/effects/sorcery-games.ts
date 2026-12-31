@@ -59,7 +59,7 @@ import {
   manaValueOf,
   mayCastFree,
 } from './trigger-gambits';
-import { castVotes } from './votes';
+import { castVotes, finishVoting } from './votes';
 
 /** Effects this module carries out. */
 export type SorceryGameEffect = Extract<
@@ -300,6 +300,7 @@ function* tally(
   if (secret)
     for (const { voter, choice } of cast)
       emit(ctx, 'vote', { source: source.name, voter, name: choice }, voter);
+  finishVoting(ctx, first, cast);
   return cast.map(({ choice }) => choice);
 }
 

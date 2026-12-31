@@ -3,7 +3,7 @@ import type { Selector } from './selector';
 import { assertNever } from '../utils/assert-never';
 
 export type TargetDomain =
-  'permanent' | 'player' | 'spell' | 'stackAbility' | 'graveyard' | 'command';
+  'permanent' | 'player' | 'spell' | 'stackAbility' | 'graveyard' | 'exile' | 'command';
 export interface ReferenceContract {
   domains: readonly TargetDomain[];
   selection: 'ordinary' | 'counted';
@@ -51,6 +51,7 @@ const graveyard: ReferenceContract = {
   domains: ['graveyard'],
   selection: 'ordinary',
 };
+const exiled: ReferenceContract = { domains: ['exile'], selection: 'ordinary' };
 const spell: ReferenceContract = { domains: ['spell'], selection: 'ordinary' };
 const stack: ReferenceContract = {
   domains: ['spell', 'stackAbility'],
@@ -163,6 +164,25 @@ export const EFFECT_REFERENCE_CONTRACTS = {
   phaseOutAnyOfChosen: { targetSlot: many(permanent) },
   damageEachChosenThen: { targetSlot: many(permanent) },
   searchDifferentNamesAtRandom: {},
+  redirectDamageThisTurn: { target: optionalRef(permanent) },
+  gambleNextDamage: {},
+  eachPlayerReturnsFromGraveyard: {},
+  temptWithCopies: { target: stack },
+  bidLifeToCounter: { target: stack },
+  chooseVotesThisTurn: {},
+  packStrike: { target: permanent },
+  flickerHostWithAuras: {},
+  returnHostWithAuras: {},
+  targetToOwnersLibraryEnd: {
+    target: { domains: ['permanent', 'spell', 'graveyard'], selection: 'ordinary' },
+  },
+  exiledCardToGraveyard: { target: exiled },
+  dealDamageToDamaged: {},
+  exchangeSpellAndPermanent: { target: spell, secondTarget: permanent },
+  exileOpponentsGraveyardsThen: {},
+  rollPlanarDie: {},
+  attackedOnlyByUntilYourTurn: {},
+  eachDealsPowerTo: { target: permanent },
   swapForRevealed: { target: optionalRef(permanent), targetSlot: optionalRef(many(permanent)) },
   exileEachRevealLater: {},
   replaceNextGameLoss: {},
@@ -603,6 +623,45 @@ export const EFFECT_REFERENCE_CONTRACTS = {
   searchThenTuckSource: {},
   secretVoteForPlayers: {},
   tuckSpellThenRevealFree: {},
+  attachChosenToEventObject: { targetSlot: many(permanent) },
+  catchUpOnBasics: {},
+  convokersGetCounter: {},
+  damageRandomOpponent: {},
+  destroyOneLandEach: {},
+  destroyThenBurnController: { target: permanent },
+  eachExilesFromGraveyardThen: {},
+  eachExilesTopYouPlayLesser: {},
+  eachFlipsOrSacrifices: {},
+  eventPlayerMayCheer: {},
+  eventPlayerMayDrawForTax: {},
+  exileKinThenCounters: {},
+  exileTopThenSacrificeToPlay: {},
+  exileTopsForAttackTurns: {},
+  extraUpkeepsAfterPhase: {},
+  flipUpTo: {},
+  mayCollectEvidenceThen: {},
+  mayCopyAnother: {},
+  mayTakeTopThen: {},
+  mayTapThen: {},
+  opponentsSacrificeSharingType: {},
+  revealHandLandsEnter: {},
+  revealTopMayPutChanged: {},
+  sacrificeAtRandomUntilLand: { target: player },
+  settleVotes: {},
+  spendCountersToExile: {},
+  surveilThenTake: {},
+  takeUntilFromLibrary: { target: player },
+  tradeGraveyardChoices: {},
+  weakerAttackerGains: { target: permanent },
+  becomeCopyOfChosen: { targetSlot: many(permanentOrCard) },
+  borrowCreatureToAttack: {},
+  castTargetFromGraveyardPaying: { target: graveyard },
+  damageChosenUnlessController: { targetSlot: many(permanent) },
+  doubleDamageToEventPlayerUntilYourTurn: {},
+  exileTopToPlayThenReflexive: {},
+  silenceWhileSourceRemains: { targetSlot: many(permanent) },
+  suspendCastSpell: {},
+  targetPlayerCopiesTriggerObject: { target: player },
   lookThenSacrificeToPut: {},
   removeFromAnyNumberThen: {},
   rollEachDie: {},
@@ -909,7 +968,10 @@ export const EFFECT_REFERENCE_CONTRACTS = {
   extraCombatPhase: {},
   extraBeginningPhase: {},
   extraUpkeepStep: {},
-  copyCardToken: { target: optionalRef(graveyard), targetSlot: optionalRef(many(graveyard)) },
+  copyCardToken: {
+    target: optionalRef(graveyard),
+    targetSlot: optionalRef(many({ domains: ['graveyard', 'exile'], selection: 'ordinary' })),
+  },
   eachPlayerChoosesThenDestroy: {},
   exileCreaturesForTokens: {},
   becomeMonarch: {},
@@ -1072,6 +1134,12 @@ export function targetDomains(kind: TargetKind): readonly TargetDomain[] {
       return ['spell', 'permanent'];
     case 'cardInGraveyard':
       return ['graveyard'];
+    case 'creatureOrCreatureCard':
+      return ['permanent', 'graveyard'];
+    case 'spellNonlandPermanentOrGraveyardCard':
+      return ['spell', 'permanent', 'graveyard'];
+    case 'cardInExile':
+      return ['exile'];
     case 'commanderInCommandZone':
       return ['command'];
     case 'anyTarget':

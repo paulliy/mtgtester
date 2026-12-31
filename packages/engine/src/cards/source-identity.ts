@@ -1,3 +1,5 @@
+import type { ObjectId } from '@mtg/shared';
+
 import type { EngineCardObject, EnginePermanent, GameContext } from '../state/types';
 import type { ValueScope } from './value';
 import type { SelectorCandidate } from './selector';
@@ -13,6 +15,8 @@ export interface SourceCastState {
   impended?: true;
   /** How many creatures were tapped for convoke to cast it (CR 702.51). */
   convoked?: number;
+  /** Which creatures those were (Zephyr Singer). */
+  convokedByIds?: readonly ObjectId[];
   /** Addendum: the resolving spell was cast during its caster's main phase. */
   castDuringOwnMainPhase?: boolean;
   /** Its caster controlled what its `controlledAsYouCast` condition names as it was cast. */

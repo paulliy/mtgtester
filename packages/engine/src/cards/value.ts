@@ -67,6 +67,8 @@ export interface ValueScope {
   /** A resolving spell's selected stack characteristics, including announced X. */
   resolvingSourceManaValue?: number;
   sourceCastState?: SourceCastState;
+  /** The creatures that convoked the permanent whose enters ability this is. */
+  convokedByIds?: readonly ObjectId[];
   /** The X announced when the spell was cast (CR 601.2b). */
   x?: number;
   /** Damage that caused the trigger — Old Gnawbone's "that many". */
@@ -248,6 +250,7 @@ export type TriggerScope = Pick<
   | 'triggerObjectFacts'
   | 'resolvingOptionalCostCounts'
   | 'x'
+  | 'convokedByIds'
 >;
 
 export type Value =

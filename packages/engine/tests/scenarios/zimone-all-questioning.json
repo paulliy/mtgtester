@@ -1,0 +1,46 @@
+{
+  "schemaVersion": 1,
+  "card": "Zimone, All-Questioning",
+  "supportCards": [],
+  "scenarios": [
+    {
+      "id": "zimone-all-questioning-three-is-prime",
+      "title": "Zimone, All-Questioning: three lands",
+      "clauses": [1],
+      "instructions": ["Play Forest as your third land and move to the end step."],
+      "expectedOutcome": "Primo, the Indivisible is 3/3.",
+      "continue": {
+        "throughCombat": true,
+        "toPostcombatMain": true,
+        "toEndStep": true
+      },
+      "seats": {
+        "P1": {
+          "hand": ["Forest"],
+          "battlefield": ["Zimone, All-Questioning", "Island", "Island"]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/^Play Forest/"
+        },
+        {
+          "player": "P1",
+          "choose": "Declare attackers",
+          "targets": ["__no_attack__"]
+        }
+      ],
+      "expect": [
+        {
+          "stats": {
+            "card": "Primo, the Indivisible",
+            "power": 3,
+            "toughness": 3,
+            "player": "P1"
+          }
+        }
+      ]
+    }
+  ]
+}

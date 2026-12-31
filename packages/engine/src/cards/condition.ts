@@ -267,6 +267,8 @@ export type Condition =
    * spent and the source's current power can be read together.
    */
   | { kind: 'compareValues'; left: Value; cmp: Comparison; right: Value }
+  /** "If you control a prime number of lands" (Zimone, All-Questioning). */
+  | { kind: 'isPrime'; number: Value }
   /**
    * "Khans — ..." / "Dragons — ..." (Frontier Siege): gates one of two static/triggered
    * clauses by the mode chosen as the permanent entered (`EnginePermanent.chosenOption`),
@@ -405,7 +407,8 @@ export type Condition =
    */
   | {
       kind: 'turnHistoryCount';
-      event: 'entered' | 'died';
+      /** `attacked`: declared as attackers, as they were then (Avengers Assemble!). */
+      event: 'entered' | 'died' | 'attacked';
       /** Records under any player's control, not only the source's controller's. */
       anyPlayer?: true;
       /** "Under their control" (Confounding Conundrum): the event player's records. */
@@ -432,6 +435,10 @@ export type Condition =
         | 'permanentToHand'
         | 'committedCrime';
     }
+  /** Void: "if a nonland permanent left the battlefield this turn or a spell was warped this turn". */
+  | { kind: 'voidThisTurn' }
+  /** "If a counter was put on ~ this turn" (Wakka, Devoted Guardian). */
+  | { kind: 'counterPutOnSourceThisTurn' }
   /**
    * "If this card is in your graveyard" (Genesis, Master of Death): the very object the ability
    * came from is still in its owner's graveyard (CR 400.7), checked again on resolution.
@@ -601,6 +608,7 @@ export function isChoiceCondition(condition: Condition): boolean {
     case 'alternativeCostPaid':
     case 'opponentCastThisTurn':
     case 'compareValues':
+    case 'isPrime':
     case 'chosenOptionIs':
     case 'controlsYourCommander':
     case 'controlsACommander':
@@ -636,6 +644,8 @@ export function isChoiceCondition(condition: Condition): boolean {
     case 'youAttackedThisTurn':
     case 'turnHistoryCount':
     case 'turnHistoryHappened':
+    case 'voidThisTurn':
+    case 'counterPutOnSourceThisTurn':
     case 'cardsLeftYourGraveyardThisTurn':
     case 'sourceInGraveyard':
     case 'controlsLandsWithSameName':
@@ -707,6 +717,13 @@ export function evaluateCondition(
     }
     case 'turnHistoryHappened':
       return ctx.state.turnHistory?.[condition.event]?.[source.controllerId] === true;
+    case 'voidThisTurn':
+      return ctx.state.turnHistory?.voidHappened === true;
+    case 'counterPutOnSourceThisTurn':
+      return (
+        source.objectId !== undefined &&
+        ctx.state.turnHistory?.countersPutOn?.[source.objectId] === true
+      );
     case 'cardsLeftYourGraveyardThisTurn':
       return (ctx.state.turnHistory?.cardsLeftGraveyard?.[source.controllerId] ?? 0) >= condition.n;
     case 'sourceInGraveyard':
@@ -1006,6 +1023,12 @@ export function evaluateCondition(
       if (source.triggerObjectCardId === undefined) return false;
       const perm = eventObjectState(ctx, scope);
       return perm?.hadToAttackThisCombat === true;
+    }
+    case 'isPrime': {
+      const n = evaluateValueIn(ctx, condition.number, scope as ValueScope);
+      if (n < 2) return false;
+      for (let factor = 2; factor * factor <= n; factor++) if (n % factor === 0) return false;
+      return true;
     }
     case 'compareValues': {
       const valueScope = scope as ValueScope;

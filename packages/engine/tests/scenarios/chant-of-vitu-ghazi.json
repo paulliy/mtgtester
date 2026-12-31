@@ -1,0 +1,68 @@
+{
+  "schemaVersion": 1,
+  "card": "Chant of Vitu-Ghazi",
+  "supportCards": [
+    {
+      "name": "Scenario Brute",
+      "typeLine": "Creature — Ogre",
+      "manaCost": "{2}",
+      "oracleText": "",
+      "power": "4",
+      "toughness": "4"
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "chant-of-vitu-ghazi-turns-damage-to-life",
+      "title": "Chant of Vitu-Ghazi: thanks for the visit",
+      "clauses": [2],
+      "instructions": ["On P2’s turn, let Scenario Brute attack you.", "Cast Chant of Vitu-Ghazi."],
+      "expectedOutcome": "The 4 damage is prevented and you go to 44 life.",
+      "turn": {
+        "player": "P2",
+        "number": 5
+      },
+      "continue": {
+        "throughCombat": true,
+        "toPostcombatMain": true
+      },
+      "seats": {
+        "P1": {
+          "hand": ["Chant of Vitu-Ghazi"],
+          "battlefield": [
+            "Plains",
+            "Plains",
+            "Plains",
+            "Plains",
+            "Plains",
+            "Plains",
+            "Plains",
+            "Plains"
+          ]
+        },
+        "P2": {
+          "battlefield": ["Scenario Brute"]
+        }
+      },
+      "script": [
+        {
+          "player": "P2",
+          "choose": "Declare attackers",
+          "targets": ["P1"]
+        },
+        {
+          "player": "P1",
+          "choose": "/^Cast Chant of Vitu-Ghazi/"
+        }
+      ],
+      "expect": [
+        {
+          "life": {
+            "player": "P1",
+            "equals": 44
+          }
+        }
+      ]
+    }
+  ]
+}

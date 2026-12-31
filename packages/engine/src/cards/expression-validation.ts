@@ -452,6 +452,7 @@ const conditionShapes = {
   targetSpellControllerPoisoned: { target: reference, atLeast: positiveInteger },
   alternativeCostPaid: {},
   opponentCastThisTurn: { selector: selector },
+  isPrime: { number: (value, path, issues) => numericExpression(value, path, issues) },
   compareValues: {
     left: (value, path, issues) => numericExpression(value, path, issues),
     cmp: oneOf('>=', '<=', '=='),
@@ -520,7 +521,7 @@ const conditionShapes = {
   modifiedCreatureDiedUnderYourControlThisTurn: {},
   youAttackedThisTurn: {},
   turnHistoryCount: {
-    event: oneOf('entered', 'died'),
+    event: oneOf('entered', 'died', 'attacked'),
     anyPlayer: optional(flag),
     ofEventPlayer: optional(flag),
     selector: selector,
@@ -541,6 +542,8 @@ const conditionShapes = {
     ),
   },
   sourceInGraveyard: {},
+  voidThisTurn: {},
+  counterPutOnSourceThisTurn: {},
   cardsLeftYourGraveyardThisTurn: { n: positiveInteger },
   not: { of: condition },
 } satisfies Shapes<Condition>;
@@ -589,6 +592,17 @@ const selectorOr =
 type ExpressionFields<T> = {
   [F in keyof T as Extract<T[F], Selector | Value | Condition> extends never ? never : F]-?: Check;
 };
+/** Counters with their numbers: no expression in them, but as easily mistyped. */
+const ENTERS_WITH = {
+  entersWith: optional(
+    arrayOf((group, path, issues) => {
+      const { counter, count } = group as { counter?: unknown; count?: unknown };
+      text(counter, `${path}.counter`, issues);
+      positiveInteger(count, `${path}.count`, issues);
+    }),
+  ),
+};
+
 const effectExpressions = {
   putCounterOnChosenPerColor: { selector },
   becomeCopyOfBoundCard: {},
@@ -664,6 +678,23 @@ const effectExpressions = {
   phaseOutAnyOfChosen: {},
   damageEachChosenThen: { amount: numberValue },
   searchDifferentNamesAtRandom: { filter: selector },
+  redirectDamageThisTurn: { choose: optional(selector), covers: selector },
+  gambleNextDamage: {},
+  eachPlayerReturnsFromGraveyard: { most: positiveInteger },
+  temptWithCopies: {},
+  bidLifeToCounter: {},
+  chooseVotesThisTurn: {},
+  packStrike: { selector },
+  flickerHostWithAuras: {},
+  returnHostWithAuras: {},
+  targetToOwnersLibraryEnd: {},
+  attackedOnlyByUntilYourTurn: { attackers: selector },
+  exiledCardToGraveyard: {},
+  dealDamageToDamaged: { amount: numberValue },
+  exchangeSpellAndPermanent: {},
+  exileOpponentsGraveyardsThen: {},
+  rollPlanarDie: {},
+  eachDealsPowerTo: { selector },
   swapForRevealed: { find: selector },
   exileEachRevealLater: { selector, find: selector },
   replaceNextGameLoss: {},
@@ -1032,7 +1063,7 @@ const effectExpressions = {
   opponentsPileCreatures: {},
   payLifeForTokens: {},
   silenceOrSnitch: {},
-  exileTopsForPlay: { count: optional(numberValue) },
+  exileTopsForPlay: { count: optional(numberValue), filter: optional(selector) },
   exileGraveyardsToCast: { filter: optional(selector) },
   buryExiled: {},
   castOrBurnChoice: {},
@@ -1154,6 +1185,45 @@ const effectExpressions = {
   searchThenTuckSource: { filter: selector },
   secretVoteForPlayers: {},
   tuckSpellThenRevealFree: {},
+  attachChosenToEventObject: {},
+  catchUpOnBasics: { filter: selector },
+  convokersGetCounter: {},
+  damageRandomOpponent: { amount: numberValue },
+  destroyOneLandEach: { filter: selector },
+  destroyThenBurnController: { amount: numberValue },
+  eachExilesFromGraveyardThen: { counted: selector },
+  eachExilesTopYouPlayLesser: {},
+  eachFlipsOrSacrifices: { selector: selector },
+  eventPlayerMayCheer: {},
+  eventPlayerMayDrawForTax: {},
+  exileKinThenCounters: {},
+  exileTopThenSacrificeToPlay: { selector: selector },
+  exileTopsForAttackTurns: { count: numberValue, attackedWith: selector },
+  extraUpkeepsAfterPhase: { count: numberValue },
+  flipUpTo: {},
+  mayCollectEvidenceThen: {},
+  mayCopyAnother: { selector: selector },
+  mayTakeTopThen: { filter: selector },
+  mayTapThen: { selector: selector },
+  opponentsSacrificeSharingType: {},
+  revealHandLandsEnter: {},
+  revealTopMayPutChanged: { filter: selector },
+  sacrificeAtRandomUntilLand: {},
+  settleVotes: {},
+  spendCountersToExile: {},
+  surveilThenTake: { maxManaValue: numberValue },
+  takeUntilFromLibrary: { filter: selector },
+  tradeGraveyardChoices: { filter: selector },
+  weakerAttackerGains: {},
+  becomeCopyOfChosen: {},
+  borrowCreatureToAttack: {},
+  castTargetFromGraveyardPaying: {},
+  damageChosenUnlessController: { amount: numberValue },
+  doubleDamageToEventPlayerUntilYourTurn: {},
+  exileTopToPlayThenReflexive: {},
+  silenceWhileSourceRemains: {},
+  suspendCastSpell: { timeCounters: positiveInteger },
+  targetPlayerCopiesTriggerObject: {},
   lookThenSacrificeToPut: { filter: selector },
   removeFromAnyNumberThen: { selector: selector },
   rollEachDie: { count: numberValue },
@@ -1341,13 +1411,8 @@ const effectExpressions = {
   untapBoundIf: { condition: condition },
   gainControl: { selector: selector },
   graveyardToBattlefield: {
-    entersWith: optional(
-      arrayOf((group, path, issues) => {
-        const { counter, count } = group as { counter?: unknown; count?: unknown };
-        text(counter, `${path}.counter`, issues);
-        positiveInteger(count, `${path}.count`, issues);
-      }),
-    ),
+    counterIfMatching: optional(selector),
+    ...ENTERS_WITH,
   },
   reanimateAndLoseLife: {},
   graveyardToHand: {},
@@ -1603,6 +1668,7 @@ const effectExtraFields: Partial<Record<Effect['op'], Record<string, Check>>> = 
       condition((value as { condition?: unknown }).condition, path + '.condition', issues);
     }),
   },
+  nextSpellCantBeCountered: { withCounter: optional(text) },
   createDamageShield: {
     player: optional(oneOf('you')),
     target: optional(reference),
@@ -1615,6 +1681,8 @@ const effectExtraFields: Partial<Record<Effect['op'], Record<string, Check>>> = 
     andPlaneswalkersYouControl: optional(flag),
     sources: optional(oneOf('youDontControl')),
     anyRecipient: optional(flag),
+    gainsLife: optional(flag),
+    onlyFromCreatures: optional(flag),
   },
   eachPlayerMayPutCountersAndGoad: { counter: text },
   // The executor reads only 'all'; anything else would silently mean "your graveyard".

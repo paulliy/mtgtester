@@ -392,6 +392,41 @@ const BLOCKS: readonly (readonly [RegExp, Block])[] = [
           ];
     },
   ],
+  // Master of the Wild Hunt.
+  [
+    /^tap all untapped wolf creatures you control\. each wolf tapped this way deals damage equal to its power to target creature\. that creature deals damage equal to its power divided as its controller chooses among any number of those wolves$/,
+    (_m, slot) => [
+      {
+        op: 'packStrike',
+        selector: allOf(YOURS, ofType('Creature'), ofSubtype('Wolf')),
+        target: slot({ kind: 'creature' }),
+      },
+    ],
+  ],
+  // Flickerform.
+  [
+    /^exile enchanted creature and all auras attached to it\. at the beginning of the next end step, return that card to the battlefield under its owner's control\. if you do, return the other cards exiled this way to the battlefield under their owners' control attached to that creature$/,
+    () => [{ op: 'flickerHostWithAuras' }],
+  ],
+  // Mogg Assassin.
+  [
+    /^you choose target creature an opponent controls, and that opponent chooses target creature\. flip a coin; on a win destroy the creature you chose; on a lose destroy the creature your opponent chose$/,
+    (_m, slot) => {
+      const yours = slot({ kind: 'creature', controller: 'opponent' });
+      const theirs = slot({
+        kind: 'creature',
+        count: { min: 1, max: 1 },
+        chosenByControllerOf: yours,
+      });
+      return [
+        {
+          op: 'flipCoin',
+          onWin: [{ op: 'destroy', target: yours }],
+          onLose: [{ op: 'destroyEachChosen', targetSlot: theirs }],
+        },
+      ];
+    },
+  ],
   // Arena.
   [
     /^tap target creature you control and target creature of an opponent's choice they control\. those creatures fight each other$/,

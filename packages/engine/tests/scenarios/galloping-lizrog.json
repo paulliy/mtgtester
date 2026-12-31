@@ -1,0 +1,72 @@
+{
+  "schemaVersion": 1,
+  "card": "Galloping Lizrog",
+  "supportCards": [
+    {
+      "name": "Scenario Bear",
+      "typeLine": "Creature — Bear",
+      "manaCost": "{1}",
+      "power": "2",
+      "toughness": "2"
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "galloping-lizrog-doubles-the-counters",
+      "title": "Galloping Lizrog: two counters become four",
+      "clauses": [2],
+      "instructions": ["Remove both counters from Scenario Bear."],
+      "expectedOutcome": "Galloping Lizrog is 7/7.",
+      "seats": {
+        "P1": {
+          "battlefield": [
+            "Mountain",
+            "Mountain",
+            "Mountain",
+            "Forest",
+            "Island",
+            {
+              "card": "Scenario Bear",
+              "counters": {
+                "+1/+1": 2
+              }
+            }
+          ],
+          "hand": ["Galloping Lizrog"]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/^Cast Galloping Lizrog/"
+        },
+        {
+          "player": "P1",
+          "choose": "/^Remove a counter/"
+        },
+        {
+          "player": "P1",
+          "choose": "/^Remove a counter/"
+        }
+      ],
+      "expect": [
+        {
+          "stats": {
+            "card": "Galloping Lizrog",
+            "power": 7,
+            "toughness": 7,
+            "player": "P1"
+          }
+        },
+        {
+          "stats": {
+            "card": "Scenario Bear",
+            "power": 2,
+            "toughness": 2,
+            "player": "P1"
+          }
+        }
+      ]
+    }
+  ]
+}

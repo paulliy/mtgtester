@@ -3,7 +3,7 @@
  * a graveyard named by its owner. Tried only once every other head failed (see trigger-event.ts).
  */
 
-import type { OracleCard } from '@mtg/shared';
+import type { Color, OracleCard } from '@mtg/shared';
 import type { Condition } from '../condition';
 import { SELF_SUBJECT, type TriggerHead, type TriggerSubject } from '../ability';
 import { allOf, anyOf, ofSupertype, ofType, SELF, type Selector } from '../selector';
@@ -31,6 +31,14 @@ const PERMANENT_TYPES: Record<string, string> = {
   enchantment: 'Enchantment',
   land: 'Land',
   planeswalker: 'Planeswalker',
+};
+
+const SOURCE_COLORS: Record<string, Color> = {
+  white: 'W',
+  blue: 'U',
+  black: 'B',
+  red: 'R',
+  green: 'G',
 };
 
 const permanent = (selector: Selector): TriggerSubject => ({ kind: 'permanent', selector });
@@ -195,6 +203,41 @@ function parseDamageHead(line: string, card: OracleCard): EventHead | null {
       heads: [{ when: 'dealsDamageToPlayer', subject: permanent(allOf()), toYou: true }],
       body: byPermanent[1] as string,
     };
+  // "Whenever another source you control deals exactly 1 damage to a permanent or player" (Ghyrson
+  // Starn, Kelermorph).
+  const exact = line.match(
+    /^whenever (a|another) source you control deals exactly (\w+) damage to a permanent or player, (.*)$/,
+  );
+  if (exact !== null) {
+    const exactly = parseAmount(exact[2] as string);
+    if (exactly === null || exactly < 1) return null;
+    return {
+      heads: [
+        {
+          when: 'sourceDealsDamage',
+          player: 'you',
+          eachHit: true,
+          exactly,
+          ...(exact[1] === 'another' ? { other: true as const } : {}),
+        },
+      ],
+      body: exact[3] as string,
+    };
+  }
+  // "Whenever a red source you control deals damage to one or more permanents and/or players" (The
+  // Red Terror).
+  const colored = line.match(
+    /^whenever a (?:(white|blue|black|red|green) )?source you control deals damage to one or more permanents and\/or players, (.*)$/,
+  );
+  if (colored !== null) {
+    const color = SOURCE_COLORS[colored[1] ?? ''];
+    return {
+      heads: [
+        { when: 'sourceDealsDamage', player: 'you', ...(color === undefined ? {} : { color }) },
+      ],
+      body: colored[2] as string,
+    };
+  }
   // "Whenever this creature deals combat damage to an opponent" (Hydra Omnivore).
   const toOpponent = line.match(/^whenever (.+?) deals combat damage to an opponent, (.*)$/);
   if (toOpponent !== null) {
@@ -315,6 +358,12 @@ function parsePlayerEvent(line: string): EventHead | null {
   const dice = line.match(/^whenever you roll one or more dice, (.*)$/);
   if (dice !== null)
     return { heads: [{ when: 'rollsDice', player: 'you' }], body: dice[1] as string };
+  const natural = line.match(/^when(?:ever)? you roll a natural (\d+), (.*)$/);
+  if (natural !== null)
+    return {
+      heads: [{ when: 'rollsDice', player: 'you', natural: Number(natural[1]) }],
+      body: natural[2] as string,
+    };
   // "Whenever you're dealt damage, … that many …" (Darien): the amount of each event.
   const dealt = line.match(/^whenever you(?:'re| are) dealt damage, (.*)$/);
   if (dealt !== null && /\bthat (?:many|much)\b/.test(dealt[1] as string))

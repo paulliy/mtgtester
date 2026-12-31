@@ -31609,15 +31609,32 @@
     "toughness": 4,
     "triggers": [
       {
-        "description": "Whenever this creature blocks a creature, return that creature to its owner's hand at end of combat",
+        "description": "Whenever this creature blocks a creature, return that creature to its owner's hand at end of combat.",
         "effects": [
           {
-            "op": "returnBlockedCreatureAtEndOfCombat"
+            "ability": {
+              "description": "Return that creature to its owner's hand",
+              "effects": [
+                {
+                  "op": "returnToHand",
+                  "target": "triggerObject"
+                }
+              ],
+              "kind": "triggered",
+              "targets": []
+            },
+            "expiry": "onFire",
+            "op": "registerDelayedTrigger",
+            "sameObject": true,
+            "target": "triggerObject",
+            "when": "endOfCombat"
           }
         ],
         "kind": "triggered",
+        "optional": false,
         "targets": [],
         "trigger": {
+          "objectIsOpposing": true,
           "subject": {
             "kind": "self"
           },

@@ -1,0 +1,785 @@
+{
+  "schemaVersion": 1,
+  "source": "packages/server/fixtures/edhrec-pinned-oracle.json",
+  "pinnedAt": "2026-12-31",
+  "cards": [
+    {
+      "sha256": "0211fa2159ada32f89929d918a5c527f16ec5fd2e5b4acb2ab8cc9093685ee54",
+      "card": {
+        "oracleId": "5e166b42-252e-4f34-9610-dcddc04a62ff",
+        "scryfallId": "cb82d614-13d8-40ec-9213-8e6852d37c9c",
+        "name": "Auron, Venerated Guardian",
+        "manaCost": "{3}{W}",
+        "cmc": 4,
+        "colors": [
+          "W"
+        ],
+        "colorIdentity": [
+          "W"
+        ],
+        "typeLine": "Legendary Creature — Human Spirit Samurai",
+        "supertypes": [
+          "Legendary"
+        ],
+        "types": [
+          "Creature"
+        ],
+        "subtypes": [
+          "Human",
+          "Spirit",
+          "Samurai"
+        ],
+        "oracleText": "Vigilance\nShooting Star — Whenever Auron attacks, put a +1/+1 counter on it. When you do, exile target creature defending player controls with power less than Auron's power until Auron leaves the battlefield.",
+        "power": "2",
+        "toughness": "5",
+        "loyalty": null,
+        "defense": null,
+        "keywords": [
+          "Vigilance",
+          "Shooting Star"
+        ],
+        "layout": "normal",
+        "commanderLegality": "legal",
+        "isBasicLand": false
+      }
+    },
+    {
+      "sha256": "f5a41084b09fe132ec9aa8a8f8be0741a924029ef5512bf914b589afecb50d74",
+      "card": {
+        "oracleId": "494dc919-e429-491b-b19b-5037499e2dd6",
+        "scryfallId": "3cc95fd4-901e-4a96-9c20-9e8ecf5cfb7c",
+        "name": "Bygone Marvels",
+        "manaCost": "{G}{G}",
+        "cmc": 2,
+        "colors": [
+          "G"
+        ],
+        "colorIdentity": [
+          "G"
+        ],
+        "typeLine": "Sorcery",
+        "supertypes": [],
+        "types": [
+          "Sorcery"
+        ],
+        "subtypes": [],
+        "oracleText": "Descend 8 — When you cast this spell, if there are eight or more permanent cards in your graveyard, copy this spell twice. You may choose new targets for the copies.\nReturn target permanent card from your graveyard to your hand. Exile Bygone Marvels.",
+        "power": null,
+        "toughness": null,
+        "loyalty": null,
+        "defense": null,
+        "keywords": [
+          "Descend"
+        ],
+        "layout": "normal",
+        "commanderLegality": "legal",
+        "isBasicLand": false
+      }
+    },
+    {
+      "sha256": "4736f0223c41c193ce736e4178def5438d921125b2f63c5c064f7a81d5ee9ec2",
+      "card": {
+        "oracleId": "31851cb6-0caf-4575-aa5e-41aeadccafc1",
+        "scryfallId": "3e0f6c53-6bbf-4d4c-bbbf-4dab22297527",
+        "name": "Cait Sith, Fortune Teller",
+        "manaCost": "{3}{R}",
+        "cmc": 4,
+        "colors": [
+          "R"
+        ],
+        "colorIdentity": [
+          "R"
+        ],
+        "typeLine": "Legendary Artifact Creature — Cat Moogle",
+        "supertypes": [
+          "Legendary"
+        ],
+        "types": [
+          "Artifact",
+          "Creature"
+        ],
+        "subtypes": [
+          "Cat",
+          "Moogle"
+        ],
+        "oracleText": "Lucky Slots — At the beginning of combat on your turn, scry 1, then exile the top card of your library. You may play that card this turn. When you exile a card this way, target creature you control gets +X/+0 until end of turn, where X is that card's mana value.",
+        "power": "3",
+        "toughness": "3",
+        "loyalty": null,
+        "defense": null,
+        "keywords": [
+          "Lucky Slots",
+          "Scry"
+        ],
+        "layout": "normal",
+        "commanderLegality": "legal",
+        "isBasicLand": false
+      }
+    },
+    {
+      "sha256": "b2a9d2b08965232c7a2672fa1f8dbb869cddc8d7ee279dd3da10bda471a1dea5",
+      "card": {
+        "oracleId": "a3fdb633-7fe9-4e72-a3a3-aa17b6f17864",
+        "scryfallId": "712697a4-69b4-4237-9340-96f0e5a32229",
+        "name": "Commander Sofia Daguerre",
+        "manaCost": "{3}{W}",
+        "cmc": 4,
+        "colors": [
+          "W"
+        ],
+        "colorIdentity": [
+          "W"
+        ],
+        "typeLine": "Legendary Creature — Human Pilot",
+        "supertypes": [
+          "Legendary"
+        ],
+        "types": [
+          "Creature"
+        ],
+        "subtypes": [
+          "Human",
+          "Pilot"
+        ],
+        "oracleText": "Flash\nCrash Landing — When Commander Sofia Daguerre enters, destroy up to one target legendary permanent. That permanent's controller creates a Junk token. (It's an artifact with \"{T}, Sacrifice this token: Exile the top card of your library. You may play that card this turn. Activate only as a sorcery.\")",
+        "power": "1",
+        "toughness": "3",
+        "loyalty": null,
+        "defense": null,
+        "keywords": [
+          "Crash Landing",
+          "Flash"
+        ],
+        "layout": "normal",
+        "commanderLegality": "legal",
+        "isBasicLand": false
+      }
+    },
+    {
+      "sha256": "03aa93f7dc349540c9e728b6e5376b8b7bc7c67eb0b1f8b56026541723646a6a",
+      "card": {
+        "oracleId": "74f4743b-06a9-48e3-9fdf-27a56660ac8e",
+        "scryfallId": "63d83dad-21c3-4777-84b0-3c775585b5fd",
+        "name": "Craig Boone, Novac Guard",
+        "manaCost": "{1}{R}{W}",
+        "cmc": 3,
+        "colors": [
+          "R",
+          "W"
+        ],
+        "colorIdentity": [
+          "R",
+          "W"
+        ],
+        "typeLine": "Legendary Creature — Human Soldier",
+        "supertypes": [
+          "Legendary"
+        ],
+        "types": [
+          "Creature"
+        ],
+        "subtypes": [
+          "Human",
+          "Soldier"
+        ],
+        "oracleText": "Reach, lifelink\nOne for My Baby — Whenever you attack with two or more creatures, put two quest counters on Craig Boone. When you do, Craig Boone deals damage equal to the number of quest counters on it to up to one target creature unless that creature's controller has Craig Boone deal that much damage to them.",
+        "power": "3",
+        "toughness": "3",
+        "loyalty": null,
+        "defense": null,
+        "keywords": [
+          "Lifelink",
+          "Reach",
+          "One for My Baby"
+        ],
+        "layout": "normal",
+        "commanderLegality": "legal",
+        "isBasicLand": false
+      }
+    },
+    {
+      "sha256": "0c61f2528ec1712654a5f11e2b74dc5d3614dde81cecaeadc9257b2267fb36dc",
+      "card": {
+        "oracleId": "a3270e64-38d2-49e5-8a1e-a5e81205776b",
+        "scryfallId": "d436ba80-386f-40ad-b0ca-a98cc50de964",
+        "name": "Dragon Turtle",
+        "manaCost": "{1}{U}{U}",
+        "cmc": 3,
+        "colors": [
+          "U"
+        ],
+        "colorIdentity": [
+          "U"
+        ],
+        "typeLine": "Creature — Dragon Turtle",
+        "supertypes": [],
+        "types": [
+          "Creature"
+        ],
+        "subtypes": [
+          "Dragon",
+          "Turtle"
+        ],
+        "oracleText": "Flash\nDrag Below — When this creature enters, tap it and up to one target creature an opponent controls. They don't untap during their controllers' next untap steps.",
+        "power": "3",
+        "toughness": "5",
+        "loyalty": null,
+        "defense": null,
+        "keywords": [
+          "Flash"
+        ],
+        "layout": "normal",
+        "commanderLegality": "legal",
+        "isBasicLand": false
+      }
+    },
+    {
+      "sha256": "74ba64c7c695ef2e830427f2ae57a1dd176a38f054af38266302254683bf7640",
+      "card": {
+        "oracleId": "f7d52eac-edc9-464b-a163-07c136aa6e4c",
+        "scryfallId": "c69ed7c7-1f49-4299-b3e6-75150258ac59",
+        "name": "Elegy Acolyte",
+        "manaCost": "{2}{B}{B}",
+        "cmc": 4,
+        "colors": [
+          "B"
+        ],
+        "colorIdentity": [
+          "B"
+        ],
+        "typeLine": "Creature — Human Cleric",
+        "supertypes": [],
+        "types": [
+          "Creature"
+        ],
+        "subtypes": [
+          "Human",
+          "Cleric"
+        ],
+        "oracleText": "Lifelink\nWhenever one or more creatures you control deal combat damage to a player, you draw a card and lose 1 life.\nVoid — At the beginning of your end step, if a nonland permanent left the battlefield this turn or a spell was warped this turn, create a 2/2 colorless Robot artifact creature token.",
+        "power": "4",
+        "toughness": "4",
+        "loyalty": null,
+        "defense": null,
+        "keywords": [
+          "Lifelink",
+          "Void"
+        ],
+        "layout": "normal",
+        "commanderLegality": "legal",
+        "isBasicLand": false
+      }
+    },
+    {
+      "sha256": "b000b11ae2191be607f0b13d2223e7942b0b2cf5bceca989728a05cdc78f1482",
+      "card": {
+        "oracleId": "c6b5ca62-e5ee-4636-b12e-7c1d455e8384",
+        "scryfallId": "f14eb369-b8e3-4abf-9e77-79d1fe5b426f",
+        "name": "Legate Lanius, Caesar's Ace",
+        "manaCost": "{2}{B}{R}",
+        "cmc": 4,
+        "colors": [
+          "B",
+          "R"
+        ],
+        "colorIdentity": [
+          "B",
+          "R"
+        ],
+        "typeLine": "Legendary Creature — Human Soldier",
+        "supertypes": [
+          "Legendary"
+        ],
+        "types": [
+          "Creature"
+        ],
+        "subtypes": [
+          "Human",
+          "Soldier"
+        ],
+        "oracleText": "Decimate — When Legate Lanius enters, each opponent sacrifices a tenth of the creatures they control of their choice, rounded up.\nWhenever an opponent sacrifices a creature, put a +1/+1 counter on Legate Lanius.",
+        "power": "2",
+        "toughness": "2",
+        "loyalty": null,
+        "defense": null,
+        "keywords": [
+          "Decimate"
+        ],
+        "layout": "normal",
+        "commanderLegality": "legal",
+        "isBasicLand": false
+      }
+    },
+    {
+      "sha256": "b0086effb903d64bb7c39ccec63faad8bc345314144fdf93a374d7c9977c7513",
+      "card": {
+        "oracleId": "585eb5bc-5a3d-44d8-b593-1ff0d67f96a7",
+        "scryfallId": "1103da9c-300c-406b-997d-9e5bb7cd02d6",
+        "name": "Lightning, Army of One",
+        "manaCost": "{1}{R}{W}",
+        "cmc": 3,
+        "colors": [
+          "R",
+          "W"
+        ],
+        "colorIdentity": [
+          "R",
+          "W"
+        ],
+        "typeLine": "Legendary Creature — Human Soldier",
+        "supertypes": [
+          "Legendary"
+        ],
+        "types": [
+          "Creature"
+        ],
+        "subtypes": [
+          "Human",
+          "Soldier"
+        ],
+        "oracleText": "First strike, trample, lifelink\nStagger — Whenever Lightning deals combat damage to a player, until your next turn, if a source would deal damage to that player or a permanent that player controls, it deals double that damage instead.",
+        "power": "3",
+        "toughness": "2",
+        "loyalty": null,
+        "defense": null,
+        "keywords": [
+          "Lifelink",
+          "Stagger",
+          "First strike",
+          "Trample",
+          "Double"
+        ],
+        "layout": "normal",
+        "commanderLegality": "legal",
+        "isBasicLand": false
+      }
+    },
+    {
+      "sha256": "eb000ac00453579fe516656ae238365d111119f9c78f645bd4f6b2f8ead00c82",
+      "card": {
+        "oracleId": "1196a4cb-544c-4e7b-91cd-f0820b21a80d",
+        "scryfallId": "2a5150ee-d177-48f5-9c93-edfaa95922ab",
+        "name": "Lucy MacLean, Positively Armed",
+        "manaCost": "{4}{W}",
+        "cmc": 5,
+        "colors": [
+          "W"
+        ],
+        "colorIdentity": [
+          "W"
+        ],
+        "typeLine": "Legendary Creature — Human Survivor",
+        "supertypes": [
+          "Legendary"
+        ],
+        "types": [
+          "Creature"
+        ],
+        "subtypes": [
+          "Human",
+          "Survivor"
+        ],
+        "oracleText": "Golden Rule — Whenever a token enters, you may have target player other than its controller create a token that's a copy of it, then you draw a card if an opponent created a token this way. Do this only once each turn.",
+        "power": "3",
+        "toughness": "5",
+        "loyalty": null,
+        "defense": null,
+        "keywords": [
+          "Golden Rule"
+        ],
+        "layout": "normal",
+        "commanderLegality": "legal",
+        "isBasicLand": false
+      }
+    },
+    {
+      "sha256": "43d5823f72a0e2ec1c81eb8110a1a866109aef817337e549dd4ba42191962ed5",
+      "card": {
+        "oracleId": "22fa2860-d746-4429-b7e3-3403bef27f7b",
+        "scryfallId": "0a8dcf01-8e2c-439c-81c4-650dd01ecb65",
+        "name": "Midnight Crusader Shuttle",
+        "manaCost": "{4}",
+        "cmc": 4,
+        "colors": [],
+        "colorIdentity": [],
+        "typeLine": "Artifact — Vehicle",
+        "supertypes": [],
+        "types": [
+          "Artifact"
+        ],
+        "subtypes": [
+          "Vehicle"
+        ],
+        "oracleText": "Midnight Entity — Whenever this Vehicle attacks, defending player faces a villainous choice — That player sacrifices a creature of their choice, or you gain control of a creature of your choice that player controls until end of turn. If you gain control of a creature this way, tap it, and it's attacking that player.\nCrew 2",
+        "power": "3",
+        "toughness": "4",
+        "loyalty": null,
+        "defense": null,
+        "keywords": [
+          "Crew",
+          "Midnight Entity"
+        ],
+        "layout": "normal",
+        "commanderLegality": "legal",
+        "isBasicLand": false
+      }
+    },
+    {
+      "sha256": "764c615654b02cd0e550079c832ad7a7d2cffa8973951bb0fcd518651eefb140",
+      "card": {
+        "oracleId": "3173ca98-d46a-4de3-a95e-3eaad28d4017",
+        "scryfallId": "9a8eb7e6-0c0b-42d0-aa90-2d3d29bc15aa",
+        "name": "Omega, Heartless Evolution",
+        "manaCost": "{5}{G}{U}",
+        "cmc": 7,
+        "colors": [
+          "G",
+          "U"
+        ],
+        "colorIdentity": [
+          "G",
+          "U"
+        ],
+        "typeLine": "Legendary Artifact Creature — Robot",
+        "supertypes": [
+          "Legendary"
+        ],
+        "types": [
+          "Artifact",
+          "Creature"
+        ],
+        "subtypes": [
+          "Robot"
+        ],
+        "oracleText": "Wave Cannon — When Omega enters, for each opponent, tap up to one target nonland permanent that opponent controls. Put X stun counters on each of those permanents and you gain X life, where X is the number of nonbasic lands you control. (If a permanent with a stun counter would become untapped, remove one from it instead.)",
+        "power": "8",
+        "toughness": "8",
+        "loyalty": null,
+        "defense": null,
+        "keywords": [
+          "Wave Cannon"
+        ],
+        "layout": "normal",
+        "commanderLegality": "legal",
+        "isBasicLand": false
+      }
+    },
+    {
+      "sha256": "984b6a450a25dac25986eca9badf86045c2b173b5acc5f8417891f2553f66b87",
+      "card": {
+        "oracleId": "821e8648-222c-4b33-a8bd-e8bfff7dcd9e",
+        "scryfallId": "61784cbd-92e9-43c7-a1a8-4004b1bf4dae",
+        "name": "Quistis Trepe",
+        "manaCost": "{2}{U}",
+        "cmc": 3,
+        "colors": [
+          "U"
+        ],
+        "colorIdentity": [
+          "U"
+        ],
+        "typeLine": "Legendary Creature — Human Wizard",
+        "supertypes": [
+          "Legendary"
+        ],
+        "types": [
+          "Creature"
+        ],
+        "subtypes": [
+          "Human",
+          "Wizard"
+        ],
+        "oracleText": "Blue Magic — When Quistis Trepe enters, you may cast target instant or sorcery card from a graveyard, and mana of any type can be spent to cast that spell. If that spell would be put into a graveyard, exile it instead.",
+        "power": "2",
+        "toughness": "2",
+        "loyalty": null,
+        "defense": null,
+        "keywords": [
+          "Blue Magic"
+        ],
+        "layout": "normal",
+        "commanderLegality": "legal",
+        "isBasicLand": false
+      }
+    },
+    {
+      "sha256": "c12de7f84e6f1ea985454445cd69ecc934b0c45ac00c44eb29d0bc3921a8b00f",
+      "card": {
+        "oracleId": "70718e4a-c3c2-4fcd-96f8-98cd7fee257c",
+        "scryfallId": "145daf0b-55a3-45a9-b653-e6e4a461d629",
+        "name": "Sibylline Soothsayer",
+        "manaCost": "{2}{R}",
+        "cmc": 3,
+        "colors": [
+          "R"
+        ],
+        "colorIdentity": [
+          "R"
+        ],
+        "typeLine": "Creature — Human Warlock",
+        "supertypes": [],
+        "types": [
+          "Creature"
+        ],
+        "subtypes": [
+          "Human",
+          "Warlock"
+        ],
+        "oracleText": "Temporal Foresight — When this creature enters, reveal cards from the top of your library until you reveal a nonland card with mana value 3 or greater. Exile that card with three time counters on it. If it doesn't have suspend, it gains suspend. Put the rest of the revealed cards on the bottom of your library in a random order.",
+        "power": "3",
+        "toughness": "2",
+        "loyalty": null,
+        "defense": null,
+        "keywords": [
+          "Temporal Foresight"
+        ],
+        "layout": "normal",
+        "commanderLegality": "legal",
+        "isBasicLand": false
+      }
+    },
+    {
+      "sha256": "466ad702a044fe04a167e74d0d9b95491fc2d17c0d7f15104ce21fb17b92ee58",
+      "card": {
+        "oracleId": "49f2cbc3-bd03-48e6-b1c4-d7f315b8579d",
+        "scryfallId": "8693d631-05f6-414d-9e49-6385746e8960",
+        "name": "Taigam, Master Opportunist",
+        "manaCost": "{1}{U}",
+        "cmc": 2,
+        "colors": [
+          "U"
+        ],
+        "colorIdentity": [
+          "U"
+        ],
+        "typeLine": "Legendary Creature — Human Monk",
+        "supertypes": [
+          "Legendary"
+        ],
+        "types": [
+          "Creature"
+        ],
+        "subtypes": [
+          "Human",
+          "Monk"
+        ],
+        "oracleText": "Flurry — Whenever you cast your second spell each turn, copy it, then exile the spell you cast with four time counters on it. If it doesn't have suspend, it gains suspend. (At the beginning of its owner's upkeep, they remove a time counter. When the last is removed, they may play it without paying its mana cost. If it's a creature, it has haste.)",
+        "power": "2",
+        "toughness": "2",
+        "loyalty": null,
+        "defense": null,
+        "keywords": [
+          "Flurry"
+        ],
+        "layout": "normal",
+        "commanderLegality": "legal",
+        "isBasicLand": false
+      }
+    },
+    {
+      "sha256": "d3660d65cf7b9b93cf3766cce7b5f45c1fa1dac43de937649c12f0e27f92950f",
+      "card": {
+        "oracleId": "dcd97730-b793-4c0c-b158-625ac3656b4a",
+        "scryfallId": "0d4265fd-cbfa-4e57-89fd-a1d757acfe81",
+        "name": "Taskmaster, Mercenary Mimic",
+        "manaCost": "{2}{U}{B}",
+        "cmc": 4,
+        "colors": [
+          "B",
+          "U"
+        ],
+        "colorIdentity": [
+          "B",
+          "U"
+        ],
+        "typeLine": "Legendary Creature — Human Mercenary Villain",
+        "supertypes": [
+          "Legendary"
+        ],
+        "types": [
+          "Creature"
+        ],
+        "subtypes": [
+          "Human",
+          "Mercenary",
+          "Villain"
+        ],
+        "oracleText": "Photographic Reflexes — At the beginning of your first main phase, until your next turn, Taskmaster becomes a copy of up to one target creature on the battlefield or creature card in a graveyard, except his name is Taskmaster, Mercenary Mimic and he's a legendary Human Mercenary Villain creature.",
+        "power": "3",
+        "toughness": "5",
+        "loyalty": null,
+        "defense": null,
+        "keywords": [
+          "Photographic Reflexes"
+        ],
+        "layout": "normal",
+        "commanderLegality": "legal",
+        "isBasicLand": false
+      }
+    },
+    {
+      "sha256": "64bfd0a2f3d4a3a518fb1d1c687c9acc31e79e175a07ca35919e34cbd13c4f73",
+      "card": {
+        "oracleId": "992ddd9f-e0db-4383-909c-6dacca41d188",
+        "scryfallId": "2f548f4b-77b9-47bb-b262-a851fdf0124f",
+        "name": "The Fifth Doctor",
+        "manaCost": "{2}{W}{U}",
+        "cmc": 4,
+        "colors": [
+          "U",
+          "W"
+        ],
+        "colorIdentity": [
+          "U",
+          "W"
+        ],
+        "typeLine": "Legendary Creature — Time Lord Doctor",
+        "supertypes": [
+          "Legendary"
+        ],
+        "types": [
+          "Creature"
+        ],
+        "subtypes": [
+          "Time",
+          "Lord",
+          "Doctor"
+        ],
+        "oracleText": "Peaceful Coexistence — At the beginning of your end step, put a +1/+1 counter on each creature you control that didn't attack or enter this turn. Untap those creatures.",
+        "power": "2",
+        "toughness": "2",
+        "loyalty": null,
+        "defense": null,
+        "keywords": [
+          "Peaceful Coexistence"
+        ],
+        "layout": "normal",
+        "commanderLegality": "legal",
+        "isBasicLand": false
+      }
+    },
+    {
+      "sha256": "a2e54189149a53efa6783aee8a8ff715d8a2805af0c1129382cde2b41a932369",
+      "card": {
+        "oracleId": "e5e2e4ef-1d78-41eb-b634-1a90d4cb7125",
+        "scryfallId": "7efb5dd0-abc4-4741-9d90-d8d93b03cf21",
+        "name": "The Master, Gallifrey's End",
+        "manaCost": "{2}{B}{R}",
+        "cmc": 4,
+        "colors": [
+          "B",
+          "R"
+        ],
+        "colorIdentity": [
+          "B",
+          "R"
+        ],
+        "typeLine": "Legendary Creature — Time Lord Rogue",
+        "supertypes": [
+          "Legendary"
+        ],
+        "types": [
+          "Creature"
+        ],
+        "subtypes": [
+          "Time",
+          "Lord",
+          "Rogue"
+        ],
+        "oracleText": "Make Them Pay — Whenever a nontoken artifact creature you control dies, you may exile it. If you do, choose an opponent with the most life among your opponents. That player faces a villainous choice — They lose 4 life, or you create a token that's a copy of that card.",
+        "power": "4",
+        "toughness": "3",
+        "loyalty": null,
+        "defense": null,
+        "keywords": [
+          "Make Them Pay"
+        ],
+        "layout": "normal",
+        "commanderLegality": "legal",
+        "isBasicLand": false
+      }
+    },
+    {
+      "sha256": "4fb343fa1ddb9ccec0e512c0ee74605321e029b19de094a19d7f7fd4409800d5",
+      "card": {
+        "oracleId": "5ad8963b-8091-4787-9147-20a1fe7bf0fb",
+        "scryfallId": "484e80a4-1d5f-4c27-98a8-ee2ef9d6cbdc",
+        "name": "The Wondrous Wasp",
+        "manaCost": "{1}{U}",
+        "cmc": 2,
+        "colors": [
+          "U"
+        ],
+        "colorIdentity": [
+          "U"
+        ],
+        "typeLine": "Legendary Creature — Human Hero",
+        "supertypes": [
+          "Legendary"
+        ],
+        "types": [
+          "Creature"
+        ],
+        "subtypes": [
+          "Human",
+          "Hero"
+        ],
+        "oracleText": "Flash\nFlying\nWasp's Sting — When The Wondrous Wasp enters, tap up to one target creature. It loses all abilities for as long as The Wondrous Wasp remains on the battlefield.",
+        "power": "2",
+        "toughness": "1",
+        "loyalty": null,
+        "defense": null,
+        "keywords": [
+          "Flying",
+          "Wasp's Sting",
+          "Flash"
+        ],
+        "layout": "normal",
+        "commanderLegality": "legal",
+        "isBasicLand": false
+      }
+    },
+    {
+      "sha256": "966e2032b55f0a55bd9190253c7b09c3a3dbb6caf3bb41f7b08dfaee14d217c9",
+      "card": {
+        "oracleId": "fbd37284-35ff-4409-b6d5-f813c06c4931",
+        "scryfallId": "9f7fcef4-99fc-4df2-b0f5-4398f71b2fcf",
+        "name": "Wakka, Devoted Guardian",
+        "manaCost": "{2}{G}{W}",
+        "cmc": 4,
+        "colors": [
+          "G",
+          "W"
+        ],
+        "colorIdentity": [
+          "G",
+          "W"
+        ],
+        "typeLine": "Legendary Creature — Human Warrior",
+        "supertypes": [
+          "Legendary"
+        ],
+        "types": [
+          "Creature"
+        ],
+        "subtypes": [
+          "Human",
+          "Warrior"
+        ],
+        "oracleText": "Reach, trample\nWhenever Wakka deals combat damage to a player, destroy up to one target artifact that player controls and put a +1/+1 counter on Wakka.\nBlitzball Captain — At the beginning of your end step, if a counter was put on Wakka this turn, put a +1/+1 counter on each other creature you control.",
+        "power": "4",
+        "toughness": "4",
+        "loyalty": null,
+        "defense": null,
+        "keywords": [
+          "Reach",
+          "Trample",
+          "Blitzball Captain"
+        ],
+        "layout": "normal",
+        "commanderLegality": "legal",
+        "isBasicLand": false
+      }
+    }
+  ]
+}

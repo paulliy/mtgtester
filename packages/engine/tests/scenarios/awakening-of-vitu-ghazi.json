@@ -1,0 +1,60 @@
+{
+  "schemaVersion": 1,
+  "card": "Awakening of Vitu-Ghazi",
+  "supportCards": [
+    {
+      "name": "Scenario Grove",
+      "typeLine": "Land",
+      "oracleText": "{1}, {T}: You gain 1 life."
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "awakening-of-vitu-ghazi-attacks",
+      "title": "Awakening of Vitu-Ghazi: the land walks",
+      "clauses": [1],
+      "instructions": [
+        "Cast Awakening of Vitu-Ghazi on your Scenario Grove.",
+        "Attack P2 with it."
+      ],
+      "expectedOutcome": "Scenario Grove is a 9/9 with haste and is still a land. P2 is at 31.",
+      "continue": {
+        "throughCombat": true,
+        "toPostcombatMain": true
+      },
+      "seats": {
+        "P1": {
+          "hand": ["Awakening of Vitu-Ghazi"],
+          "battlefield": ["Scenario Grove", "Forest", "Forest", "Forest", "Forest", "Forest"]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/^Cast Awakening/",
+          "targets": ["Scenario Grove"]
+        },
+        {
+          "player": "P1",
+          "choose": "Declare attackers",
+          "targets": ["P2"]
+        }
+      ],
+      "expect": [
+        {
+          "stats": {
+            "card": "Scenario Grove",
+            "power": 9,
+            "toughness": 9
+          }
+        },
+        {
+          "life": {
+            "player": "P2",
+            "equals": 31
+          }
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,59 @@
+{
+  "schemaVersion": 1,
+  "card": "Zephyr Singer",
+  "supportCards": [
+    {
+      "name": "Scenario Bear",
+      "typeLine": "Creature — Bear",
+      "manaCost": "{1}",
+      "power": "2",
+      "toughness": "2"
+    },
+    {
+      "name": "Scenario Elf",
+      "typeLine": "Creature — Elf",
+      "manaCost": "{1}",
+      "power": "1",
+      "toughness": "1"
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "zephyr-singer-crew-takes-flight",
+      "title": "Zephyr Singer: two creatures convoke it",
+      "clauses": [3],
+      "instructions": ["Tap Scenario Bear and Scenario Elf for convoke."],
+      "expectedOutcome": "Each of them gets a flying counter.",
+      "seats": {
+        "P1": {
+          "battlefield": ["Island", "Island", "Scenario Bear", "Scenario Elf"],
+          "hand": ["Zephyr Singer"]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/^Cast Zephyr Singer/"
+        }
+      ],
+      "expect": [
+        {
+          "counters": {
+            "card": "Scenario Bear",
+            "counter": "flying",
+            "equals": 1,
+            "player": "P1"
+          }
+        },
+        {
+          "counters": {
+            "card": "Scenario Elf",
+            "counter": "flying",
+            "equals": 1,
+            "player": "P1"
+          }
+        }
+      ]
+    }
+  ]
+}

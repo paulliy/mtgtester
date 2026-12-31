@@ -1,0 +1,48 @@
+{
+  "schemaVersion": 1,
+  "card": "Ichor Elixir",
+  "supportCards": [
+    {
+      "name": "Scenario Trinket",
+      "typeLine": "Artifact",
+      "manaCost": "{1}",
+      "oracleText": ""
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "ichor-elixir-pays",
+      "title": "Ichor Elixir: two mana and an extra die",
+      "clauses": [1, 2],
+      "instructions": ["Cast Scenario Trinket with mana from Ichor Elixir."],
+      "expectedOutcome": "Scenario Trinket is on the battlefield, and Ichor Elixir is tapped.",
+      "seats": {
+        "P1": {
+          "hand": ["Scenario Trinket"],
+          "battlefield": ["Ichor Elixir"]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/^Cast Scenario Trinket/"
+        }
+      ],
+      "expect": [
+        {
+          "zone": {
+            "player": "P1",
+            "zone": "battlefield",
+            "has": ["Scenario Trinket"]
+          }
+        },
+        {
+          "tapped": {
+            "card": "Ichor Elixir",
+            "equals": true
+          }
+        }
+      ]
+    }
+  ]
+}

@@ -508,6 +508,16 @@ describe('cards and life', () => {
       script: [cast, p1('/^Cast Lab Siphon/', ['P1']), p1('/^Cast Lab Siphon/', ['P1'])],
       expect: [{ event: { type: 'playerEliminated', payload: 'P1', count: 1 } }],
     });
+    // Seven draws from an empty library: the player falls to the next check (CR 704.5b).
+    support.push(spell('Lab Deluge', 'Sorcery', '{B}', 'Exile all cards from your library.'));
+    play(reversal, {
+      seats: board(swamps(6), [reversal, 'Lab Siphon', 'Lab Deluge'], { life: 5 }),
+      script: [p1('/^Cast Lab Deluge/'), p1('/^Cast Lab Siphon/', ['P1']), cast],
+      expect: [
+        { event: { type: 'gameLossReplaced', count: 1 } },
+        { event: { type: 'playerEliminated', payload: 'P1', count: 1 } },
+      ],
+    });
   });
 
   it('pair-o-dice-lost — Pair o’ Dice Lost: a card worth more than the roll stays', () => {

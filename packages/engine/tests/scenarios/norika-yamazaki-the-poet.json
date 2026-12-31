@@ -1,0 +1,59 @@
+{
+  "schemaVersion": 1,
+  "card": "Norika Yamazaki, the Poet",
+  "supportCards": [
+    {
+      "name": "Scenario Shrine",
+      "typeLine": "Enchantment",
+      "manaCost": "{2}",
+      "oracleText": "Whenever you gain life, draw a card."
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "norika-yamazaki-the-poet-an-enchantment-returns",
+      "title": "Norika Yamazaki, the Poet: a Samurai attacks alone",
+      "clauses": [2],
+      "instructions": [
+        "Attack P2 with Norika alone, target Scenario Shrine and cast it from the graveyard."
+      ],
+      "expectedOutcome": "Scenario Shrine enters the battlefield.",
+      "continue": {
+        "throughCombat": true,
+        "toPostcombatMain": true
+      },
+      "seats": {
+        "P1": {
+          "battlefield": ["Norika Yamazaki, the Poet", "Mountain", "Mountain"],
+          "graveyard": ["Scenario Shrine"]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "Declare attackers",
+          "targets": ["P2"]
+        },
+        {
+          "player": "P1",
+          "choose": "/^Cast Scenario Shrine/"
+        }
+      ],
+      "expect": [
+        {
+          "zone": {
+            "player": "P1",
+            "zone": "battlefield",
+            "has": ["Scenario Shrine"]
+          }
+        },
+        {
+          "life": {
+            "player": "P2",
+            "equals": 37
+          }
+        }
+      ]
+    }
+  ]
+}

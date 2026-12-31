@@ -1,0 +1,61 @@
+{
+  "schemaVersion": 1,
+  "card": "Cheering Crowd",
+  "supportCards": [
+    {
+      "name": "Scenario Salve",
+      "typeLine": "Sorcery",
+      "manaCost": "{1}",
+      "oracleText": "You gain 3 life."
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "cheering-crowd-mana-for-the-cheer",
+      "title": "Cheering Crowd: a counter and one mana",
+      "clauses": [1],
+      "instructions": [
+        "In your first main phase, put a counter on Cheering Crowd and cast Scenario Salve with the mana."
+      ],
+      "expectedOutcome": "P1 gains 3 life and Cheering Crowd is 3/3.",
+      "turn": {
+        "player": "P4"
+      },
+      "continue": {
+        "throughPrecombatMains": 1
+      },
+      "seats": {
+        "P1": {
+          "hand": ["Scenario Salve"],
+          "battlefield": ["Cheering Crowd"]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/^Put a /"
+        },
+        {
+          "player": "P1",
+          "choose": "/^Cast Scenario Salve/"
+        }
+      ],
+      "expect": [
+        {
+          "life": {
+            "player": "P1",
+            "equals": 43
+          }
+        },
+        {
+          "stats": {
+            "card": "Cheering Crowd",
+            "power": 3,
+            "toughness": 3,
+            "player": "P1"
+          }
+        }
+      ]
+    }
+  ]
+}

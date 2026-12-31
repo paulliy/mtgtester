@@ -1,0 +1,61 @@
+{
+  "schemaVersion": 1,
+  "card": "Family's Favor",
+  "supportCards": [
+    {
+      "name": "Scenario Bear",
+      "typeLine": "Creature — Bear",
+      "manaCost": "{1}",
+      "power": "2",
+      "toughness": "2"
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "familys-favor-a-counter-for-a-card",
+      "title": "Family's Favor: a shield counter traded for a card",
+      "clauses": [1],
+      "instructions": ["Attack P2 with Scenario Bear."],
+      "expectedOutcome": "The shield counter is removed when Scenario Bear deals damage, and P1 draws Island.",
+      "continue": {
+        "throughCombat": true
+      },
+      "seats": {
+        "P1": {
+          "battlefield": ["Family's Favor", "Scenario Bear"],
+          "libraryTop": ["Island"]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "Declare attackers",
+          "targets": ["P2"]
+        }
+      ],
+      "expect": [
+        {
+          "zone": {
+            "player": "P1",
+            "zone": "hand",
+            "has": ["Island"]
+          }
+        },
+        {
+          "counters": {
+            "card": "Scenario Bear",
+            "counter": "shield",
+            "equals": 0,
+            "player": "P1"
+          }
+        },
+        {
+          "life": {
+            "player": "P2",
+            "equals": 38
+          }
+        }
+      ]
+    }
+  ]
+}

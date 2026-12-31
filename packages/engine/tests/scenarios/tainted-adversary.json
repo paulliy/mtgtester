@@ -1,0 +1,47 @@
+{
+  "schemaVersion": 1,
+  "card": "Tainted Adversary",
+  "supportCards": [],
+  "scenarios": [
+    {
+      "id": "tainted-adversary-two-zombies",
+      "title": "Tainted Adversary: the cost paid once",
+      "clauses": [2],
+      "instructions": ["Cast Tainted Adversary and pay {2}{B} once."],
+      "expectedOutcome": "It is 3/4 and P1 has two decayed Zombies.",
+      "seats": {
+        "P1": {
+          "battlefield": ["Mountain", "Swamp", "Swamp", "Swamp", "Swamp"],
+          "hand": ["Tainted Adversary"]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/^Cast Tainted Adversary/"
+        },
+        {
+          "player": "P1",
+          "choose": "/^Pay/"
+        }
+      ],
+      "expect": [
+        {
+          "stats": {
+            "card": "Tainted Adversary",
+            "power": 3,
+            "toughness": 4,
+            "player": "P1"
+          }
+        },
+        {
+          "zone": {
+            "player": "P1",
+            "zone": "battlefield",
+            "has": ["Zombie", "Zombie"]
+          }
+        }
+      ]
+    }
+  ]
+}

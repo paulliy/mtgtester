@@ -1,0 +1,68 @@
+{
+  "schemaVersion": 1,
+  "card": "Robber of the Rich",
+  "supportCards": [
+    {
+      "name": "Scenario Ripple",
+      "typeLine": "Sorcery",
+      "manaCost": "{U}",
+      "oracleText": "You gain 3 life."
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "robber-of-the-rich-casts-the-stolen-card",
+      "title": "Robber of the Rich: a bigger hand is robbed",
+      "clauses": [2],
+      "instructions": [
+        "Attack P2, who has more cards in hand, then cast Scenario Ripple with red mana."
+      ],
+      "expectedOutcome": "P1 gains 3 life from P2's card.",
+      "continue": {
+        "throughCombat": true,
+        "toPostcombatMain": true
+      },
+      "seats": {
+        "P1": {
+          "battlefield": ["Robber of the Rich", "Mountain"]
+        },
+        "P2": {
+          "hand": ["Plains", "Plains"],
+          "libraryTop": ["Scenario Ripple"]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "Declare attackers",
+          "targets": ["P2"]
+        },
+        {
+          "player": "P1",
+          "choose": "/^Cast Scenario Ripple/"
+        }
+      ],
+      "expect": [
+        {
+          "life": {
+            "player": "P1",
+            "equals": 43
+          }
+        },
+        {
+          "life": {
+            "player": "P2",
+            "equals": 38
+          }
+        },
+        {
+          "zone": {
+            "player": "P2",
+            "zone": "graveyard",
+            "has": ["Scenario Ripple"]
+          }
+        }
+      ]
+    }
+  ]
+}

@@ -30,7 +30,13 @@ describe('card report', () => {
   });
 
   it('reports an unsupported card with the ledger reason and only the evidence the ledger holds', () => {
-    const lightning = lab.find((card) => card.name === 'Lightning, Army of One')!;
+    // The printed card is read now, so a changed line stands in for one the engine can't read.
+    const printed = lab.find((card) => card.name === 'Lightning, Army of One')!;
+    const lightning = {
+      ...printed,
+      oracleText: printed.oracleText.replace('double that damage', 'half that damage'),
+    };
+    expect(lightning.oracleText).not.toBe(printed.oracleText);
     const ledger: CatalogAudit = new Map([
       [
         lightning.oracleId,

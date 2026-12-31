@@ -46,6 +46,8 @@ const targetFields = {
   spellWasntCast: 'unsupported',
   relatedTo: 'unsupported',
   opponentChooses: 'unsupported',
+  chosenByControllerOf: 'unsupported',
+  notEventPlayer: 'unsupported',
   perPlayer: 'unsupported',
   controllerPlayer: 'unsupported',
   slotGroup: 'unsupported',
@@ -57,6 +59,7 @@ const targetFields = {
   stackSource: 'unsupported',
   spellTargets: 'unsupported',
   differentFromSlots: 'unsupported',
+  exiledIds: 'unsupported',
 } satisfies Record<keyof TargetSpec, FieldRole>;
 const returnFields = {
   op: 'lower',

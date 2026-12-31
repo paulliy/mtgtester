@@ -1,0 +1,54 @@
+{
+  "schemaVersion": 1,
+  "card": "Winter Soldier, Reborn Avenger",
+  "supportCards": [
+    {
+      "name": "Scenario Paragon",
+      "typeLine": "Creature — Human Hero",
+      "manaCost": "{1}",
+      "power": "2",
+      "toughness": "2"
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "winter-soldier-reborn-avenger-a-hero-returns",
+      "title": "Winter Soldier, Reborn Avenger: a Hero returns",
+      "clauses": [1],
+      "instructions": ["Attack P2 and target Scenario Paragon."],
+      "expectedOutcome": "Scenario Paragon returns with a +1/+1 counter.",
+      "continue": {
+        "throughCombat": true
+      },
+      "seats": {
+        "P1": {
+          "graveyard": ["Scenario Paragon"],
+          "battlefield": ["Winter Soldier, Reborn Avenger"]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "Declare attackers",
+          "targets": ["P2"]
+        }
+      ],
+      "expect": [
+        {
+          "stats": {
+            "card": "Scenario Paragon",
+            "power": 3,
+            "toughness": 3,
+            "player": "P1"
+          }
+        },
+        {
+          "life": {
+            "player": "P2",
+            "equals": 37
+          }
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,84 @@
+{
+  "schemaVersion": 1,
+  "card": "Neriv, Crackling Vanguard",
+  "supportCards": [
+    {
+      "name": "Scenario Horde",
+      "typeLine": "Sorcery",
+      "manaCost": "{1}",
+      "oracleText": "Create two 1/1 white Soldier creature tokens."
+    },
+    {
+      "name": "Scenario Hoard",
+      "typeLine": "Sorcery",
+      "manaCost": "{1}",
+      "oracleText": "Create two Treasure tokens."
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "neriv-crackling-vanguard-two-token-names",
+      "title": "Neriv, Crackling Vanguard: two token names",
+      "clauses": [3],
+      "instructions": [
+        "Create Soldiers and Treasures, attack P2 with your commander Neriv, then play Island."
+      ],
+      "expectedOutcome": "Two cards are exiled. Island is played and Swamp stays in exile.",
+      "commanders": {
+        "P1": ["Neriv, Crackling Vanguard"]
+      },
+      "continue": {
+        "throughCombat": true,
+        "toPostcombatMain": true
+      },
+      "seats": {
+        "P1": {
+          "hand": ["Scenario Horde", "Scenario Hoard"],
+          "battlefield": ["Neriv, Crackling Vanguard", "Mountain", "Mountain"],
+          "libraryTop": ["Island", "Swamp", "Plains"]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/^Cast Scenario Horde/"
+        },
+        {
+          "player": "P1",
+          "choose": "/^Cast Scenario Hoard/"
+        },
+        {
+          "player": "P1",
+          "choose": "Declare attackers",
+          "targets": ["P2"]
+        },
+        {
+          "player": "P1",
+          "choose": "/^Play Island/"
+        }
+      ],
+      "expect": [
+        {
+          "zone": {
+            "player": "P1",
+            "zone": "battlefield",
+            "has": ["Island"]
+          }
+        },
+        {
+          "zone": {
+            "player": "P1",
+            "zone": "exile",
+            "has": ["Swamp"]
+          }
+        },
+        {
+          "life": {
+            "player": "P2",
+            "equals": 36
+          }
+        }
+      ]
+    }
+  ]
+}

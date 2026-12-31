@@ -913,6 +913,16 @@ export function mayPlayExiled(
   playerId: PlayerId,
 ): boolean {
   if (card.playableUntilEotBy !== playerId) return false;
+  const attackedWith = card.playableIfAttackedWith;
+  if (
+    attackedWith !== undefined &&
+    ctx.state.turnHistory?.attacked?.some(
+      (attacker) =>
+        attacker.controllerId === playerId &&
+        selectMatches(attacker, attackedWith, { cardId: card.cardId, controllerId: playerId }),
+    ) !== true
+  )
+    return false;
   const later = card.playableThroughNextTurn;
   return (
     later?.onlyThen !== true ||
@@ -2386,6 +2396,7 @@ export function spellCostIncreaseFor(
     }
     if (rule.kind !== 'spellCostIncrease') continue;
     if (rule.opponentsOnly === true && entry.controllerId === casterId) continue;
+    if (rule.yoursOnly === true && entry.controllerId !== casterId) continue;
     if (rule.exceptCastersTurn === true && ctx.state.currentTurnPlayer === casterId) continue;
     if (rule.filter !== undefined) {
       candidate ??= spellCandidate(ctx, casterId, spell.def, spell.cardId);

@@ -1,0 +1,75 @@
+{
+  "schemaVersion": 1,
+  "card": "All-Seeing Arbiter",
+  "supportCards": [
+    {
+      "name": "Scenario Ogre",
+      "typeLine": "Creature — Ogre",
+      "manaCost": "{3}",
+      "power": "4",
+      "toughness": "4"
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "all-seeing-arbiter-weakens-by-discard",
+      "title": "All-Seeing Arbiter: one mana value in the graveyard",
+      "clauses": [2, 3],
+      "instructions": ["Attack P2, draw two cards and discard Island. Target P3's Scenario Ogre."],
+      "expectedOutcome": "Scenario Ogre is 3/4.",
+      "continue": {
+        "throughCombat": true
+      },
+      "seats": {
+        "P1": {
+          "libraryTop": ["Island", "Swamp"],
+          "battlefield": ["All-Seeing Arbiter"]
+        },
+        "P3": {
+          "battlefield": ["Scenario Ogre"]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "Declare attackers",
+          "targets": ["P2"]
+        },
+        {
+          "player": "P1",
+          "choose": "/Island/"
+        }
+      ],
+      "expect": [
+        {
+          "stats": {
+            "card": "Scenario Ogre",
+            "power": 3,
+            "toughness": 4,
+            "player": "P3"
+          }
+        },
+        {
+          "zone": {
+            "player": "P1",
+            "zone": "hand",
+            "has": ["Swamp"]
+          }
+        },
+        {
+          "zone": {
+            "player": "P1",
+            "zone": "graveyard",
+            "has": ["Island"]
+          }
+        },
+        {
+          "life": {
+            "player": "P2",
+            "equals": 35
+          }
+        }
+      ]
+    }
+  ]
+}

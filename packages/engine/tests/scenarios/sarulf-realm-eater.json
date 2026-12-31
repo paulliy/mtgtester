@@ -1,0 +1,80 @@
+{
+  "schemaVersion": 1,
+  "card": "Sarulf, Realm Eater",
+  "supportCards": [
+    {
+      "name": "Scenario Bear",
+      "typeLine": "Creature — Bear",
+      "manaCost": "{1}",
+      "power": "2",
+      "toughness": "2"
+    },
+    {
+      "name": "Scenario Ogre",
+      "typeLine": "Creature — Ogre",
+      "manaCost": "{3}",
+      "power": "4",
+      "toughness": "4"
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "sarulf-realm-eater-eats-the-small",
+      "title": "Sarulf, Realm Eater: two counters removed",
+      "clauses": [2],
+      "instructions": ["Remove two counters from Sarulf in your upkeep."],
+      "expectedOutcome": "Scenario Bear, mana value 1, is exiled. Scenario Ogre, mana value 3, stays.",
+      "turn": {
+        "player": "P4"
+      },
+      "continue": {
+        "throughPrecombatMains": 1
+      },
+      "seats": {
+        "P1": {
+          "battlefield": [
+            {
+              "card": "Sarulf, Realm Eater",
+              "counters": {
+                "+1/+1": 2
+              }
+            }
+          ]
+        },
+        "P2": {
+          "battlefield": ["Scenario Bear", "Scenario Ogre"]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/^(Yes|Use|Pay|Copy|Exile|Put|Add|Do|Return|Sacrifice|Look)/"
+        }
+      ],
+      "expect": [
+        {
+          "zone": {
+            "player": "P2",
+            "zone": "exile",
+            "has": ["Scenario Bear"]
+          }
+        },
+        {
+          "zone": {
+            "player": "P2",
+            "zone": "battlefield",
+            "has": ["Scenario Ogre"]
+          }
+        },
+        {
+          "stats": {
+            "card": "Sarulf, Realm Eater",
+            "power": 3,
+            "toughness": 3,
+            "player": "P1"
+          }
+        }
+      ]
+    }
+  ]
+}

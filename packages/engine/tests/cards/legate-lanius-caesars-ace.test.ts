@@ -1,0 +1,26 @@
+/**
+ * Legate Lanius, Caesar's Ace (triggered abilities with a name of their own): its clauses as scenarios in ../scenarios/legate-lanius-caesars-ace.json, driven through
+ * the production engine. A script that meets a decision it does not expect fails the run, and the
+ * run is asserted, so that fails the test on an `expect`.
+ */
+import { describe, expect, it } from 'vitest';
+import {
+  loadScenarioFile,
+  runScenario,
+  scenarioFailures,
+  type ScenarioRun,
+} from '../scenario/runner';
+
+const file = loadScenarioFile(
+  new URL('../scenarios/legate-lanius-caesars-ace.json', import.meta.url),
+);
+
+describe("Legate Lanius, Caesar's Ace", () => {
+  it.each(file.scenarios.map((entry) => [entry.id, entry] as const))('%s', (_id, entry) => {
+    let run: ScenarioRun | undefined;
+    expect(() => {
+      run = runScenario(file, entry);
+    }).not.toThrow();
+    expect(scenarioFailures(run!, entry)).toEqual([]);
+  });
+});

@@ -131,6 +131,8 @@ function outlastDepartedPlayer(s: GameContext['state'], departedId: PlayerId): v
   remap(s.attackLifeTaxes);
   remap(s.blockRestrictions);
   remap(s.noncreatureSpellBans);
+  remap(s.attackedOnlyBy);
+  remap(s.doubledDamageTo);
   remap(s.spellTypeBans);
   remap(
     s.effects.filter(
@@ -269,6 +271,15 @@ function* processEliminations(ctx: GameContext): GameGen<void> {
   }
 }
 
+/** "For as long as The Wondrous Wasp remains on the battlefield" is over (CR 611.2b). */
+function endSourceBoundEffects(ctx: GameContext): void {
+  if (!ctx.state.effects.some((effect) => effect.whileSourceObjectId !== undefined)) return;
+  const here = new Set(ctx.state.battlefield.map((perm) => perm.id));
+  ctx.state.effects = ctx.state.effects.filter(
+    ({ whileSourceObjectId }) => whileSourceObjectId === undefined || here.has(whileSourceObjectId),
+  );
+}
+
 /** "For as long as that creature has a shadow counter on it" is over (Minas Morgul, CR 611.2b). */
 function endCounterBoundEffects(ctx: GameContext): void {
   if (!ctx.state.effects.some((effect) => effect.whileCounter !== undefined)) return;
@@ -289,6 +300,7 @@ function endCounterBoundEffects(ctx: GameContext): void {
  */
 function* sbaPass(ctx: GameContext, resume?: object): GameGen<boolean> {
   endCounterBoundEffects(ctx);
+  endSourceBoundEffects(ctx);
   const s = ctx.state;
   let acted = false;
   applyAttachedControl(ctx);
@@ -347,11 +359,10 @@ function* sbaPass(ctx: GameContext, resume?: object): GameGen<boolean> {
               : null;
     if (reason === null) continue;
     acted = true;
-    if (yield* replaceGameLoss(ctx, player)) {
-      // CR 704.5b looks only at draws since the last check: this one is spent.
-      player.attemptedDrawFromEmptyLibrary = false;
-      continue;
-    }
+    // CR 704.5b looks only at draws since the last check: an earlier one is spent here. A draw the
+    // replacement itself makes from an empty library (Stunning Reversal) counts at the next check.
+    player.attemptedDrawFromEmptyLibrary = false;
+    if (yield* replaceGameLoss(ctx, player)) continue;
     markLoss(ctx, player, reason);
   }
   if (acted) {
@@ -465,7 +476,12 @@ function* sbaPass(ctx: GameContext, resume?: object): GameGen<boolean> {
           prompt: `You control ${group.length} legendary permanents named ${name}. Choose one to keep; the rest go to their owners' graveyards.`,
           options: group.map((p) => ({
             type: 'keepLegend',
-            description: `Keep ${name} (${p.id})`,
+            // One an effect renamed is told apart by the name on its card (Witness Protection), and
+            // by its object id only when that name is no help either.
+            description:
+              p.name !== name && group.filter((other) => other.name === p.name).length === 1
+                ? `Keep ${name} (${p.name})`
+                : `Keep ${name} (${p.id})`,
             payload: p.id,
           })),
         };
@@ -720,9 +736,10 @@ function findBattlefieldSba(ctx: GameContext): BattlefieldSba | undefined {
         )
       )
         continue;
-      const group = byName.get(perm.name) ?? [];
+      const name = charsOf(perm).name ?? perm.name;
+      const group = byName.get(name) ?? [];
       group.push(perm);
-      byName.set(perm.name, group);
+      byName.set(name, group);
     }
     for (const [name, group] of byName)
       if (group.length >= 2) return { kind: 'legendRule', player: player.id, name, group };
@@ -739,6 +756,14 @@ function* placePendingTriggers(ctx: GameContext): GameGen<boolean> {
   // "This ability triggers only once each turn" (Ability.triggersOncePerTurn): the source's first
   // trigger this turn is the only one, extra-trigger copies included (CR 603.2d).
   const waiting = s.pendingTriggers.filter((trigger) => {
+    // "Do this only once each turn" (CR 603.2h): once it has been done, the ability doesn't trigger.
+    if (
+      trigger.ability.doOnceEachTurn === true &&
+      s.onceEachTurnActionsTaken?.includes(
+        `${trigger.sourceObjectId ?? trigger.sourceCardId}:doOnce:${trigger.ability.description ?? ''}`,
+      ) === true
+    )
+      return false;
     if (trigger.ability.triggersOncePerTurn !== true) return true;
     const key = `${trigger.sourceObjectId ?? trigger.sourceCardId}:triggersOnce:${trigger.ability.description ?? ''}`;
     const taken = (s.onceEachTurnActionsTaken ??= []);

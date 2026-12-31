@@ -1,0 +1,125 @@
+{
+  "schemaVersion": 1,
+  "card": "Witness Protection",
+  "supportCards": [
+    {
+      "name": "Scenario Chief",
+      "typeLine": "Legendary Creature — Bear",
+      "manaCost": "{2}",
+      "oracleText": "",
+      "power": "3",
+      "toughness": "3"
+    },
+    {
+      "name": "Scenario Leader",
+      "typeLine": "Legendary Creature — Human",
+      "manaCost": "{3}{G}{W}",
+      "oracleText": "",
+      "power": "3",
+      "toughness": "3"
+    },
+    {
+      "name": "Scenario Drake",
+      "typeLine": "Creature — Drake",
+      "manaCost": "{1}",
+      "oracleText": "Flying",
+      "power": "2",
+      "toughness": "2"
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "witness-protection-two-of-them",
+      "title": "Witness Protection: one name for two legends",
+      "clauses": [1, 2],
+      "instructions": [
+        "Scenario Chief already has a Witness Protection on it.",
+        "Enchant Scenario Leader with another.",
+        "Keep Scenario Chief."
+      ],
+      "expectedOutcome": "Both are legendary 1/1 Citizens named Legitimate Businessperson, so the legend rule leaves you only one.",
+      "seats": {
+        "P1": {
+          "hand": ["Witness Protection"],
+          "battlefield": [
+            "Scenario Chief",
+            "Scenario Leader",
+            {
+              "card": "Witness Protection",
+              "attachedTo": {
+                "player": "P1",
+                "card": "Scenario Chief"
+              }
+            },
+            "Island"
+          ]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/^Cast Witness Protection/",
+          "targets": ["Scenario Leader"]
+        },
+        {
+          "player": "P1",
+          "choose": "/Scenario Chief/"
+        }
+      ],
+      "expect": [
+        {
+          "stats": {
+            "card": "Scenario Chief",
+            "power": 1,
+            "toughness": 1
+          }
+        },
+        {
+          "zone": {
+            "player": "P1",
+            "zone": "graveyard",
+            "has": ["Scenario Leader"]
+          }
+        }
+      ]
+    },
+    {
+      "id": "witness-protection-hides-a-creature",
+      "title": "Witness Protection: a new identity",
+      "clauses": [1, 2],
+      "instructions": ["Enchant P2’s Scenario Drake."],
+      "expectedOutcome": "Scenario Drake is a 1/1 without flying.",
+      "seats": {
+        "P1": {
+          "hand": ["Witness Protection"],
+          "battlefield": ["Island"]
+        },
+        "P2": {
+          "battlefield": ["Scenario Drake"]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/^Cast Witness Protection/",
+          "targets": ["Scenario Drake"]
+        }
+      ],
+      "expect": [
+        {
+          "stats": {
+            "card": "Scenario Drake",
+            "power": 1,
+            "toughness": 1
+          }
+        },
+        {
+          "keywords": {
+            "card": "Scenario Drake",
+            "lacks": ["flying"]
+          }
+        }
+      ]
+    }
+  ]
+}

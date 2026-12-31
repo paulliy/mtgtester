@@ -1,0 +1,47 @@
+{
+  "schemaVersion": 1,
+  "card": "Kemba, Kha Enduring",
+  "supportCards": [
+    {
+      "name": "Scenario Blade",
+      "typeLine": "Artifact — Equipment",
+      "manaCost": "{1}",
+      "oracleText": "Equipped creature gets +2/+0.\nEquip {1}"
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "kemba-kha-enduring-arms-the-new-cat",
+      "title": "Kemba, Kha Enduring: Equipment for a new Cat",
+      "clauses": [1],
+      "instructions": ["Cast Kemba and target Scenario Blade."],
+      "expectedOutcome": "Scenario Blade is attached to Kemba, who is 5/3.",
+      "seats": {
+        "P1": {
+          "battlefield": ["Mountain", "Plains", "Scenario Blade"],
+          "hand": ["Kemba, Kha Enduring"]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/^Cast Kemba, Kha Enduring/"
+        },
+        {
+          "player": "P1",
+          "choose": "/^Target.*Scenario Blade/"
+        }
+      ],
+      "expect": [
+        {
+          "stats": {
+            "card": "Kemba, Kha Enduring",
+            "power": 5,
+            "toughness": 3,
+            "player": "P1"
+          }
+        }
+      ]
+    }
+  ]
+}

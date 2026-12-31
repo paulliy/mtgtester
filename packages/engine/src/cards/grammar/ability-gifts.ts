@@ -3,11 +3,12 @@
  * spells you cast (CR 702.41a).
  */
 import type { OracleCard } from '@mtg/shared';
-import type { ActivatedAbility, Effect } from '../ability';
+import type { ActivatedAbility, Effect, KeywordAbility } from '../ability';
 import type { ActivatedAbilitySource, StaticEffect } from '../continuous-types';
 import type { RuleStatic } from '../rule-statics';
-import { allOf, type Selector } from '../selector';
+import { allOf, ofType, type Selector } from '../selector';
 import { parseMassSubject, parseSearchFilter } from './subject';
+import { KEYWORD_SET } from './words';
 
 /** The cards or permanents named after "all activated abilities of". */
 function parseAbilitySource(text: string, card: OracleCard): ActivatedAbilitySource | null {
@@ -48,6 +49,32 @@ export function parseHasAllActivatedAbilities(
   lower: string,
   card: OracleCard,
 ): StaticEffect[] | null {
+  // Cairn Wanderer.
+  const shared = lower.match(
+    /^as long as a creature card with ([a-z ]+) is in a graveyard, (?:~|this creature) has \1\. the same is true for (.+)$/,
+  );
+  if (shared !== null) {
+    const words = [
+      shared[1] as string,
+      ...(shared[2] as string).replace(/\.$/, '').split(/, and |, | and /),
+    ];
+    const keywords = words.filter((word) => word !== 'landwalk' && word !== 'protection');
+    if (keywords.some((word) => !KEYWORD_SET.has(word))) return null;
+    return [
+      {
+        affects: { kind: 'self' },
+        op: {
+          layer: 6,
+          addKeywordsOfGraveyards: {
+            filter: ofType('Creature'),
+            keywords: keywords as KeywordAbility[],
+            ...(words.includes('landwalk') ? { landwalk: true as const } : {}),
+            ...(words.includes('protection') ? { protection: true as const } : {}),
+          },
+        },
+      },
+    ];
+  }
   let source: ActivatedAbilitySource | null = null;
   const top = TOP_CARD_RE.exec(lower);
   if (top !== null) {

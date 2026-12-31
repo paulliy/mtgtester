@@ -223,6 +223,8 @@ export interface ExtraCombat {
   additionalMain?: true;
   /** An additional beginning phase, not a combat phase: untap, upkeep and draw steps. */
   beginning?: true;
+  /** With `beginning`: only this many upkeep steps (Obeka, Splitter of Seconds). */
+  upkeeps?: number;
 }
 
 export interface EngineObject extends GameObject {
@@ -512,6 +514,8 @@ export interface EnginePermanent extends PermanentState, EngineObject, CastRecor
   >;
   /** X announced for the spell that became this permanent (Ravenous). */
   announcedX?: number;
+  /** The creatures tapped to convoke the spell that became this permanent (Zephyr Singer). */
+  convokedByIds?: ObjectId[];
   /** The `key` chosen for `CardDefinition.entersChoosingOption`, e.g. a color or mode. */
   chosenOption?: string;
   /** Printed identity saved while a layer-1 copy effect is active. */
@@ -613,6 +617,11 @@ export interface EngineCardObject extends EngineObject, CastRecord {
   colorsOfManaSpentToCast?: number;
   /** Creatures tapped for convoke to cast this card, retained until it enters. */
   creaturesConvokedToCast?: number;
+  /**
+   * "During any turn you attacked with a Rogue, you may cast that card" (Robber of the Rich): the
+   * permission counts only in a turn its player attacked with a match.
+   */
+  playableIfAttackedWith?: Selector;
   /** The permanents tapped to convoke it (Lethal Scheme). */
   convokedByIds?: ObjectId[];
   /** The subtypes of those that have left since, as they last were (CR 608.2h). */
@@ -978,6 +987,8 @@ export interface EnginePlayerState extends PlayerState {
   noncreatureSpellsCastThisTurn: number;
   /** Discard actions this turn, irrespective of a replacement's destination. */
   discardedCardsThisTurn?: number;
+  /** The cards this player cycled this turn (Valiant Rescuer's "for the first time"). */
+  cycledThisTurn?: CardId[];
   /**
    * Those spells in cast order, by their characteristics as cast: "your fourth noncreature spell
    * each turn" (The Fantasticar), "the total mana value of other spells you've cast this turn"
@@ -1031,6 +1042,8 @@ export interface UntilEotEffect extends ContinuousEffect {
   targetObjectIds?: ObjectId[];
   /** It ends once its permanent has none of these counters (Minas Morgul). */
   whileCounter?: string;
+  /** It ends once this object isn't on the battlefield (The Wondrous Wasp). */
+  whileSourceObjectId?: ObjectId;
   kind:
     | 'ptDelta'
     | 'grantKeyword'
@@ -1192,6 +1205,10 @@ export interface DelayedTrigger {
 /** "Prevent all damage that would be dealt to you this turn" and its relatives (CR 615). */
 export interface DamageShield {
   id: string;
+  /** Its player gains life equal to the damage it prevents (Chant of Vitu-Ghazi). */
+  gainsLife?: true;
+  /** "When damage is prevented this way" (New Way Forward), only from creatures if so noted. */
+  thenTrigger?: { ability: Ability; onlyFromCreatures: boolean };
   /** The spell or ability that created it, as last known information. */
   effectSource: import('../effects/resolve').EffectSource;
   /** The player whose damage it prevents; absent for a shield on one permanent (`object`). */
@@ -1333,6 +1350,8 @@ export interface EngineState extends GameState {
   attackersThisTurn?: Record<PlayerId, ObjectId[]>;
   /** What happened this turn for the "this turn" conditions (`turnHistory*`). Cleared at the start of each turn. */
   turnHistory?: TurnHistory;
+  /** Each vote finished this turn, for "whenever players finish voting" (Grudge Keeper). */
+  finishedVotes?: { voter: PlayerId; choice: string }[][];
   /**
    * "If this is the second time this ability has resolved this turn" (Rumor Gatherer): how many
    * times each counted ability has resolved this turn, keyed by the source's battlefield object
@@ -1361,6 +1380,40 @@ export interface EngineState extends GameState {
   damageShields: DamageShield[];
   /** Reflections queued by prevention, drained by `flushDamageReflections` (transient). */
   damageReflections: DamageReflection[];
+  /** Damage to this player and what `covers` matches is dealt to `toId` instead, this turn. */
+  damageRedirections?: {
+    id: string;
+    source: string;
+    sourceCardId: CardId;
+    playerId: PlayerId;
+    covers: Selector;
+    toId: ObjectId;
+  }[];
+  /**
+   * "The next time that source would deal damage this turn", doubled after a won flip and prevented
+   * after a lost one (Desperate Gambit). `usedBy` names the damage event it applied to, so all the
+   * damage dealt at that time is covered and nothing after it is.
+   */
+  gambledDamage?: {
+    id: string;
+    source: string;
+    sourceObjectId: ObjectId;
+    won: boolean;
+    usedBy?: string;
+  }[];
+  /** Life owed to players whose shield prevented damage, gained right after that event. */
+  preventedLifeGain?: { playerId: PlayerId; amount: number }[];
+  /** Who chooses how each player votes this turn: the last such effect (Illusion of Choice). */
+  voteChooser?: PlayerId;
+  /** "Until your next turn, you can't be attacked except by …" (Island Sanctuary). */
+  attackedOnlyBy?: {
+    playerId: PlayerId;
+    sourceCardId: CardId;
+    attackers: Selector;
+    expires: EffectExpiry;
+  }[];
+  /** Damage to this player or a permanent they control is doubled (Lightning, Army of One). */
+  doubledDamageTo?: { id: string; source: string; playerId: PlayerId; expires: EffectExpiry }[];
   /** The chain of the reflection being dealt right now, empty for an original damage event. */
   damageChain: string[];
   /** Players protected from dropping below 1 life until the end of the turn (Angel's Grace). */
@@ -1392,6 +1445,8 @@ export interface EngineState extends GameState {
   nextMatchingSpellUncounterable?: {
     playerId: PlayerId;
     filter: import('../cards/selector').Selector;
+    /** The permanent that spell becomes also enters with one of these (Savage Summoning). */
+    withCounter?: string;
   }[];
   /**
    * "The next spell you cast this turn has convoke" (Wand of the Worldsoul): what each player's
@@ -1563,6 +1618,8 @@ export interface GameContext {
    * as one `dealsDamage` event per source when it closes (CR 603.2c).
    */
   damageDealtBatch?: Map<ObjectId, { permanent: EnginePermanent; amount: number }>;
+  /** Open while a combat damage step deals its damage, all of it at once (CR 510.2). */
+  combatDamageEvent?: object;
   /**
    * Running total of noncombat damage actually dealt, per source card (after prevention and
    * replacement). A resolving ability reads the change across its own instructions as "the damage
@@ -1712,6 +1769,8 @@ export interface TurnHistory {
   created?: SelectorCandidate[];
   /** Each creature that died, by last-known information (CR 603.10a); `controllerId` is its controller as it died. */
   died?: SelectorCandidate[];
+  /** Each creature declared as an attacker, as it was then; `controllerId` attacked with it. */
+  attacked?: SelectorCandidate[];
   /** Players under whose control a permanent left the battlefield (revolt). */
   permanentLeftBattlefield?: Record<PlayerId, true>;
   /** Players who descended: a permanent card was put into their graveyard from anywhere (CR 700.11). */
@@ -1746,6 +1805,10 @@ export interface TurnHistory {
   combatDamagedByLegendaryCreature?: Record<PlayerId, true>;
   /** Players a permanent was put into the hand of from the battlefield (by owner). */
   permanentToHand?: Record<PlayerId, true>;
+  /** Each permanent a counter was put on, one it entered with included (Wakka). */
+  countersPutOn?: Record<ObjectId, true>;
+  /** A nonland permanent left the battlefield, or a spell was warped (void). */
+  voidHappened?: true;
   /** Players who committed a crime (CR 700.13). */
   committedCrime?: Record<PlayerId, true>;
 }

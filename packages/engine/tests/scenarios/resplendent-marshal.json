@@ -1,0 +1,78 @@
+{
+  "schemaVersion": 1,
+  "card": "Resplendent Marshal",
+  "supportCards": [
+    {
+      "name": "Scenario Bear",
+      "typeLine": "Creature — Bear",
+      "manaCost": "{1}",
+      "power": "2",
+      "toughness": "2"
+    },
+    {
+      "name": "Scenario Twin",
+      "typeLine": "Creature — Bear",
+      "manaCost": "{1}",
+      "power": "2",
+      "toughness": "2"
+    },
+    {
+      "name": "Scenario Ogre",
+      "typeLine": "Creature — Ogre",
+      "manaCost": "{3}",
+      "power": "4",
+      "toughness": "4"
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "resplendent-marshal-honors-the-fallen",
+      "title": "Resplendent Marshal: a shared creature type",
+      "clauses": [2],
+      "instructions": ["Exile Scenario Twin, a Bear, from your graveyard."],
+      "expectedOutcome": "Scenario Bear gets a +1/+1 counter and Scenario Ogre doesn't.",
+      "seats": {
+        "P1": {
+          "battlefield": ["Mountain", "Plains", "Plains", "Scenario Bear", "Scenario Ogre"],
+          "graveyard": ["Scenario Twin"],
+          "hand": ["Resplendent Marshal"]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/^Cast Resplendent Marshal/"
+        },
+        {
+          "player": "P1",
+          "choose": "/Scenario Twin/"
+        }
+      ],
+      "expect": [
+        {
+          "stats": {
+            "card": "Scenario Bear",
+            "power": 3,
+            "toughness": 3,
+            "player": "P1"
+          }
+        },
+        {
+          "stats": {
+            "card": "Scenario Ogre",
+            "power": 4,
+            "toughness": 4,
+            "player": "P1"
+          }
+        },
+        {
+          "zone": {
+            "player": "P1",
+            "zone": "exile",
+            "has": ["Scenario Twin"]
+          }
+        }
+      ]
+    }
+  ]
+}

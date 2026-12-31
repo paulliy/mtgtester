@@ -1,0 +1,74 @@
+{
+  "schemaVersion": 1,
+  "card": "Gutless Plunderer",
+  "supportCards": [
+    {
+      "name": "Scenario Bear",
+      "typeLine": "Creature — Bear",
+      "manaCost": "{1}",
+      "power": "2",
+      "toughness": "2"
+    },
+    {
+      "name": "Scenario Ogre",
+      "typeLine": "Creature — Ogre",
+      "manaCost": "{3}",
+      "power": "4",
+      "toughness": "4"
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "gutless-plunderer-one-kept-on-top",
+      "title": "Gutless Plunderer: one card kept",
+      "clauses": [2],
+      "instructions": [
+        "Attack P2 with Scenario Bear, cast Gutless Plunderer and keep Scenario Ogre on top."
+      ],
+      "expectedOutcome": "Island and Swamp go to the graveyard.",
+      "continue": {
+        "throughCombat": true,
+        "toPostcombatMain": true
+      },
+      "seats": {
+        "P1": {
+          "battlefield": ["Mountain", "Mountain", "Swamp", "Scenario Bear"],
+          "libraryTop": ["Island", "Scenario Ogre", "Swamp"],
+          "hand": ["Gutless Plunderer"]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "Declare attackers",
+          "targets": ["P2"]
+        },
+        {
+          "player": "P1",
+          "choose": "/^Cast Gutless Plunderer/"
+        },
+        {
+          "player": "P1",
+          "choose": "/Scenario Ogre/"
+        }
+      ],
+      "expect": [
+        {
+          "zone": {
+            "player": "P1",
+            "zone": "graveyard",
+            "has": ["Island", "Swamp"],
+            "lacks": ["Scenario Ogre"]
+          }
+        },
+        {
+          "zone": {
+            "player": "P1",
+            "zone": "library",
+            "has": ["Scenario Ogre"]
+          }
+        }
+      ]
+    }
+  ]
+}

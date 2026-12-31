@@ -33,9 +33,12 @@ export function parseOptionalTargetSentence(
   const { allocCount } = opts;
   if (allocCount === undefined) return null;
   const changes = s.match(
-    /^up to one (other )?target (artifact|creature)( you control)? (becomes .+ until end of turn)$/,
+    /^up to one (other )?target (artifact|creature)( you control)? ((?:loses all abilities and )?becomes .+)$/,
   );
   if (changes !== null) {
+    // Without "until end of turn" it lasts for as long as the creature does (Lizard, Connors's
+    // Curse).
+    const lasting = !(changes[4] as string).endsWith(' until end of turn');
     const becomes = parseCharacteristicPredicates(
       (changes[4] as string).replace(/ until end of turn$/, ''),
     );
@@ -51,7 +54,14 @@ export function parseOptionalTargetSentence(
           {
             op: 'forEachChosen',
             targetSlot,
-            then: [{ op: 'changeCharacteristics', target: 'triggerObject', changes: becomes }],
+            then: [
+              {
+                op: 'changeCharacteristics',
+                target: 'triggerObject',
+                changes: becomes,
+                ...(lasting ? { duration: 'permanent' as const } : {}),
+              },
+            ],
           },
         ];
   }

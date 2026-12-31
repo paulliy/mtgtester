@@ -1,0 +1,45 @@
+{
+  "schemaVersion": 1,
+  "card": "Flamehold Grappler",
+  "supportCards": [
+    {
+      "name": "Scenario Salve",
+      "typeLine": "Sorcery",
+      "manaCost": "{1}",
+      "oracleText": "You gain 3 life."
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "flamehold-grappler-the-next-spell-twice",
+      "title": "Flamehold Grappler: the next spell is copied",
+      "clauses": [2],
+      "instructions": ["Cast Flamehold Grappler, then Scenario Salve."],
+      "expectedOutcome": "Scenario Salve and its copy gain 6 life.",
+      "seats": {
+        "P1": {
+          "hand": ["Flamehold Grappler", "Scenario Salve"],
+          "battlefield": ["Island", "Mountain", "Plains", "Mountain"]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/^Cast Flamehold Grappler/"
+        },
+        {
+          "player": "P1",
+          "choose": "/^Cast Scenario Salve/"
+        }
+      ],
+      "expect": [
+        {
+          "life": {
+            "player": "P1",
+            "equals": 46
+          }
+        }
+      ]
+    }
+  ]
+}

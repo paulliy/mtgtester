@@ -1,0 +1,58 @@
+{
+  "schemaVersion": 1,
+  "card": "Peerless Samurai",
+  "supportCards": [
+    {
+      "name": "Scenario Salve",
+      "typeLine": "Sorcery",
+      "manaCost": "{1}",
+      "oracleText": "You gain 3 life."
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "peerless-samurai-one-cheaper",
+      "title": "Peerless Samurai: a cheaper spell",
+      "clauses": [2],
+      "instructions": [
+        "Attack P2 alone, then cast Scenario Salve, which costs {1}, with no lands."
+      ],
+      "expectedOutcome": "P1 gains 3 life.",
+      "continue": {
+        "throughCombat": true,
+        "toPostcombatMain": true
+      },
+      "seats": {
+        "P1": {
+          "hand": ["Scenario Salve"],
+          "battlefield": ["Peerless Samurai"]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "Declare attackers",
+          "targets": ["P2"]
+        },
+        {
+          "player": "P1",
+          "choose": "/^Cast Scenario Salve/"
+        }
+      ],
+      "expect": [
+        {
+          "life": {
+            "player": "P1",
+            "equals": 43
+          }
+        },
+        {
+          "life": {
+            "player": "P2",
+            "equals": 38
+          }
+        }
+      ]
+    }
+  ]
+}

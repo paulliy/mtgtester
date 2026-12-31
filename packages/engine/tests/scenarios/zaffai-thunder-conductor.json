@@ -1,0 +1,67 @@
+{
+  "schemaVersion": 1,
+  "card": "Zaffai, Thunder Conductor",
+  "supportCards": [
+    {
+      "name": "Scenario Epic",
+      "typeLine": "Sorcery",
+      "manaCost": "{5}",
+      "oracleText": "You gain 5 life."
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "zaffai-thunder-conductor-five-mana-elemental",
+      "title": "Zaffai, Thunder Conductor: mana value 5",
+      "clauses": [1],
+      "instructions": ["Cast Zaffai, then Scenario Epic, mana value 5."],
+      "expectedOutcome": "P1 creates a 4/4 Elemental.",
+      "seats": {
+        "P1": {
+          "hand": ["Zaffai, Thunder Conductor", "Scenario Epic"],
+          "battlefield": [
+            "Mountain",
+            "Mountain",
+            "Island",
+            "Mountain",
+            "Mountain",
+            "Mountain",
+            "Mountain",
+            "Mountain",
+            "Mountain"
+          ]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/^Cast Zaffai, Thunder Conductor/"
+        },
+        {
+          "player": "P1",
+          "choose": "/^Cast Scenario Epic/"
+        },
+        {
+          "player": "P1",
+          "choose": "/^Keep/"
+        }
+      ],
+      "expect": [
+        {
+          "stats": {
+            "card": "Elemental",
+            "power": 4,
+            "toughness": 4,
+            "player": "P1"
+          }
+        },
+        {
+          "life": {
+            "player": "P1",
+            "equals": 45
+          }
+        }
+      ]
+    }
+  ]
+}

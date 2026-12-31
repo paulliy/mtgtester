@@ -529,6 +529,17 @@ describe('cards', () => {
       expect: [onField('Lab Torch'), inZone('P2', 'library', { has: ['Lab Bear'] })],
     });
     refused(insight, { seats, script: [...start, p1('/^Cast Lab Bear/')] });
+    // "Any color" isn't "any type": {C} still needs colorless mana.
+    support.push(creature('Lab Prism', '{C}', '1'));
+    const prism = (land: string): Play => ({
+      seats: {
+        ...board(['Island', 'Swamp', land], [insight]),
+        P2: { libraryTop: ['Lab Prism', 'Lab Bear'] },
+      } as Play['seats'],
+      script: [p1(`/^Cast ${insight}/`, ['P2']), p1('/Lab Prism/'), p1('/^Cast Lab Prism/')],
+    });
+    refused(insight, prism('Swamp'));
+    play(insight, { ...prism('Wastes'), expect: [onField('Lab Prism')] });
   });
 
   it('tainted-pact — Tainted Pact: a second card with the same name ends it with nothing', () => {
