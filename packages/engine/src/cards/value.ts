@@ -549,6 +549,15 @@ export type Value =
   | { kind: 'colorsOfTarget'; target: EffectRef }
   /** "The number of Curses attached to them" (Curse of Thirst): the trigger's player. */
   | { kind: 'cursesOnEventPlayer' }
+  /** "Cards put into their graveyard from anywhere this turn" (Fraying Sanity): the event player's. */
+  | { kind: 'cardsIntoGraveyardThisTurn' }
+  /** "Untapped lands they controlled at the beginning of this turn" (Power Surge): the same. */
+  | { kind: 'untappedLandsAtTurnStart' }
+  /**
+   * "Instant and sorcery spells cast before that spell this turn" (Sentinel Tower), by anyone:
+   * fixed as the spell is cast.
+   */
+  | { kind: 'spellsCastBeforeThisOne'; filter: Selector }
   /** "That card's mana value", about the card a `revealTopThen` just revealed (Baneful Omen). */
   | { kind: 'revealedManaValue' }
   | { kind: 'creaturesDiedThisTurn' }
@@ -790,6 +799,9 @@ export function isDynamicValue(value: Value): boolean {
     case 'discardedThisWay':
     case 'colorsOfTarget':
     case 'cursesOnEventPlayer':
+    case 'cardsIntoGraveyardThisTurn':
+    case 'untappedLandsAtTurnStart':
+    case 'spellsCastBeforeThisOne':
     case 'revealedManaValue':
     case 'tappedCreaturesControlledByTarget':
     case 'attackingCreatures':
@@ -1019,6 +1031,9 @@ export function needsScope(value: Value): boolean {
     case 'discardedThisWay':
     case 'colorsOfTarget':
     case 'cursesOnEventPlayer':
+    case 'cardsIntoGraveyardThisTurn':
+    case 'untappedLandsAtTurnStart':
+    case 'spellsCastBeforeThisOne':
     case 'revealedManaValue':
     case 'tappedCreaturesControlledByTarget':
     case 'attackingCreatures':
@@ -1349,6 +1364,9 @@ export function evaluateValue(ctx: GameContext, value: Value, scope?: LayerValue
     case 'discardedThisWay':
     case 'colorsOfTarget':
     case 'cursesOnEventPlayer':
+    case 'cardsIntoGraveyardThisTurn':
+    case 'untappedLandsAtTurnStart':
+    case 'spellsCastBeforeThisOne':
     case 'revealedManaValue':
     case 'tappedCreaturesControlledByTarget':
     case 'attackingCreatures':

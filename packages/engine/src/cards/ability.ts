@@ -878,7 +878,7 @@ export interface TargetSpec {
    * creature with the same controller" (Bioshift), "target Equipment attached to that creature"
    * (Fiery Annihilation).
    */
-  relatedTo?: { slot: number; how: 'sameController' | 'attached' };
+  relatedTo?: { slot: number; how: 'sameController' | 'attached' | 'manaValueAtMost' };
   /** "Target spell you control that wasn't cast" (Errant, Street Artist): a copy (CR 707.10). */
   spellWasntCast?: true;
   /**
@@ -888,6 +888,22 @@ export interface TargetSpec {
   opponentChooses?: true;
   /** "Target player other than its controller" (Lucy MacLean): not the event player. */
   notEventPlayer?: true;
+  /** "Its controller chooses target permanent …" (Confusion in the Ranks): the event player does. */
+  chosenByEventPlayer?: true;
+  /** "Target player who controls more lands than they do" (Oath of Lieges): than the event player. */
+  controlsMoreThanEventPlayer?: Selector;
+  /** "Another player controls that shares a card type with it": bound as the trigger goes on. */
+  sharesCardTypeWithTriggerObject?: true;
+  /** "Target creature that crewed it this turn" (Subterranean Schooner): bound the same way. */
+  crewedSource?: true;
+  /** "Target creature that's attacking that player" (Echoing Assault): one of this attack. */
+  inAttackGroup?: true;
+  /** "Another target … card" beside the creature that died (Puca's Covenant): bound the same way. */
+  notTriggerObject?: true;
+  /** Never these objects: what `notTriggerObject` becomes. Engine-built only. */
+  exceptIds?: ObjectId[];
+  /** Only these permanents: what `crewedSource` and `inAttackGroup` become. Engine-built only. */
+  permanentIds?: ObjectId[];
   /** "That opponent chooses target creature" (Mogg Assassin): the controller of this slot's target. */
   chosenByControllerOf?: number;
 }
@@ -1116,6 +1132,8 @@ export interface TokenCopyFields {
   addKeywords?: KeywordAbility[];
   /** "Create a tapped and attacking token that's a copy of …": never declared (CR 508.4). */
   attacking?: true;
+  /** "… and attacking that player" (Echoing Assault): the player the trigger was about. */
+  attackedPlayer?: true;
   sacrificeAt?: 'endStep';
   /** "Except it enters with an additional +1/+1 counter on it" (Littjara Mirrorlake). */
   withCounters?: Record<string, number>;
@@ -2488,6 +2506,42 @@ export type Effect =
    * games here aren't, so nothing is rolled and nothing triggers (CR 706.7).
    */
   | { op: 'rollPlanarDie' }
+  /**
+   * "That creature's controller may have it deal damage …" (Pandemonium), "that player may exile a
+   * card from their graveyard. If the player doesn't, …" (Web of Inertia): the event player, or
+   * `player`, chooses, and `then` or `otherwise` follows.
+   */
+  | {
+      op: 'eventPlayerMay';
+      player?: EffectRef;
+      description: string;
+      /** `then` exiles a card from their graveyard, so an empty one is a "no". */
+      needsGraveyardCard?: true;
+      then: Effect[];
+      otherwise?: Effect[];
+    }
+  /** "Exchange control of those permanents" (Confusion in the Ranks), if they still share a type. */
+  | { op: 'exchangeSharingCardType'; target: EffectRef }
+  /** "Exile each creature that crewed it this turn" (Golden Argosy). */
+  | { op: 'exileCrewOfSource' }
+  /** "Creatures they control can't attack you this turn" (Web of Inertia). */
+  | { op: 'cantBeAttackedThisTurn' }
+  /** "Target creature blocks it this turn if able" (Grappling Hook): the trigger's creature. */
+  | { op: 'mustBlockTriggerObject'; target: EffectRef }
+  /**
+   * "Creatures you control can't be the targets of spells or abilities your opponents control this
+   * turn" (Veilstone Amulet): a rule for the turn, so it covers creatures that come later too.
+   */
+  | { op: 'creaturesCantBeTargetedThisTurn' }
+  /** "That creature can't attack or block for as long as you control ~" (Possession Engine). */
+  | { op: 'holdBackWhileYouControlSource'; target: EffectRef }
+  /** "Any number of target players each draw …" (Curse of Surveillance). */
+  | { op: 'chosenPlayersDraw'; targetSlot: number; count: Value }
+  /** "Exiles that many cards from the top of their library. They may play those cards until the end
+   * of their next turn" (Expedited Inheritance). */
+  | { op: 'playerExilesTopToPlay'; player: EffectRef; count: Value }
+  /** "Sacrifice that permanent" (Grafted Wargear), if its controller is this ability's. */
+  | { op: 'sacrificeIfYours' }
   /** "Until your next turn, you can't be attacked except by [creatures]" (Island Sanctuary). */
   | { op: 'attackedOnlyByUntilYourTurn'; attackers: Selector }
   /** "Each commander creature you control deals damage equal to its power to that creature." */
@@ -4587,6 +4641,8 @@ export type Effect =
       orGraveyard?: true;
       /** "… attached to ~" (Danitha, New Benalia's Light). */
       attachedToSource?: true;
+      /** "… attached to it" (Holy Avenger): the trigger's creature. */
+      attachedToTriggerObject?: true;
       /** What the rest of the ability says about each card it put there (Sneak Attack). */
       stay?: TemporaryStay;
     }
@@ -6142,6 +6198,14 @@ export type ObjectTriggerWhen =
   | 'becomesBlocked'
   /** "Becomes blocked by a creature": once for each creature that blocks it (CR 509.3d). */
   | 'blockedByCreature'
+  /** "A spell or ability destroys" it (Karmic Justice); the event player controls that source. */
+  | 'destroyed'
+  /** "Becomes unattached from a permanent" (Grafted Wargear); the event object is that permanent. */
+  | 'becomesUnattached'
+  /** "Deals damage to a creature", combat or not (Sword of Kaldra): once for each hit. */
+  | 'dealsDamageToCreature'
+  /** "The final chapter ability of a Saga triggers" (Historian's Boon). */
+  | 'finalChapterTriggers'
   /** "Connives" (CR 701.50f): once the whole process is complete; conniving 0 is no event. */
   | 'connives'
   /** "Whenever a creature you control explores" (CR 701.44). */
@@ -6361,6 +6425,10 @@ export type TriggerHead =
        * "that creature" is the blocker (Barrow-Blade).
        */
       objectIsOpposing?: true;
+      /** `destroyed`: "a spell or ability an opponent controls" did it. */
+      byOpponent?: true;
+      /** `dealsDamageToCreature`: "to a blocking creature" (Kusari-Gama). */
+      damagedIsBlocking?: true;
       /** "Whenever ~ attacks a player" (Guild Artisan): not a planeswalker or battle. */
       attacksPlayer?: true;
       /**
@@ -6429,6 +6497,8 @@ export type TriggerHead =
       castFrom?: 'graveyard' | 'notHand' | 'hand' | 'exile' | 'yourGraveyard' | 'yourLibrary';
       /** Magecraft's "cast or copy": also fires once for each copy put on the stack (CR 707.10). */
       orCopies?: true;
+      /** "A spell other than the first spell they cast each turn" (Curse of Shaken Faith): 2. */
+      fromOrdinal?: number;
       /**
        * "With mana value equal to the number of charge counters on ~" (Chalice of the Void): the
        * counters as the spell is cast, never rechecked.
@@ -6459,6 +6529,8 @@ export type TriggerHead =
        * `'enchantedController'`: "the upkeep of enchanted creature's controller" (Stab Wound).
        */
       player: 'you' | 'each' | 'enchanted' | 'enchantedController' | 'opponent';
+      /** "At the beginning of each end step, enchanted player mills …": the event player is them. */
+      aboutEnchantedPlayer?: true;
     }
   /**
    * "At the beginning of each of your main phases" (Frontier Siege's Khans mode) — fires at

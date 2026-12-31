@@ -19,6 +19,7 @@ import {
   playersInApnapOrder,
   grantedSpellKeywords,
   type PermanentGains,
+  sagaFinalChapter,
 } from './queries';
 /**
  * Object identity and zone movement (CR 400.7, brief §5.2). A card changing zones becomes
@@ -3769,12 +3770,28 @@ export function attachPermanent(
   // An Equipment that lost reconfigure while it was attached stays what that made it only until it
   // moves; one that has it stops being a creature (CR 702.151b).
   const reconfigures = hasReconfigure(ctx, attachment) || attachment.reconfigured === true;
+  const formerHost = attachment.attachedTo;
   attachment.attachedTo = host.id;
+  if (formerHost !== host.id) noteUnattached(ctx, attachment, formerHost);
   attachment.timestamp = ctx.state.nextTimestamp++;
   if (reconfigures) attachment.reconfigured = true;
   else delete attachment.reconfigured;
   emit(ctx, 'attach', { equipment: attachment.name, to: host.name });
   return true;
+}
+
+/**
+ * "Whenever this Equipment becomes unattached from a permanent" (Grafted Wargear). A former host
+ * that has left the battlefield too can't be sacrificed, so nothing is queued for it.
+ */
+export function noteUnattached(
+  ctx: GameContext,
+  attachment: EnginePermanent,
+  formerHostId: string | null,
+): void {
+  const host = ctx.state.battlefield.find((perm) => perm.id === formerHostId);
+  if (host !== undefined)
+    queueTriggersForEvent(ctx, 'becomesUnattached', [{ permanent: attachment, formerHost: host }]);
 }
 
 /** The tokens one "create `count` tokens" event makes, its replacements applied. */
@@ -4604,6 +4621,8 @@ export interface TriggerEventSubject {
    * Aura's side.
    */
   attackers?: readonly EnginePermanent[];
+  /** `becomesUnattached`: what it was attached to. */
+  formerHost?: EnginePermanent;
 }
 
 /**
@@ -5378,6 +5397,7 @@ function queueObjectEventTriggers(
 ): void {
   assertTriggerEventFamily(when, 'object');
   if (subjects.length === 0) return;
+  const finalChapters: TriggerEventSubject[] = [];
   if (when === 'becomesTapped')
     for (const { permanent } of subjects)
       permanent.timesTappedThisTurn = (permanent.timesTappedThisTurn ?? 0) + 1;
@@ -5498,6 +5518,14 @@ function queueObjectEventTriggers(
             return false;
         }
         if ('forMana' in spec && spec.forMana === true && s.forMana !== true) return false;
+        if ('byOpponent' in spec && spec.byOpponent === true && s.playerId === source.controllerId)
+          return false;
+        if (
+          'damagedIsBlocking' in spec &&
+          spec.damagedIsBlocking === true &&
+          s.damaged?.blocking == null
+        )
+          return false;
         if ('noncombat' in spec && spec.noncombat === true && s.noncombat !== true) return false;
         if ('combat' in spec && spec.combat === true && s.noncombat === true) return false;
         if ('excess' in spec && spec.excess === true && (s.excess ?? 0) <= 0) return false;
@@ -5634,13 +5662,15 @@ function queueObjectEventTriggers(
           const eventObject =
             opposing !== undefined
               ? opposing
-              : 'objectIsDamaged' in spec &&
-                  spec.objectIsDamaged === true &&
-                  first.damaged !== undefined
-                ? first.damaged
-                : spec.subject.kind === 'self'
-                  ? undefined
-                  : first.permanent;
+              : first.formerHost !== undefined
+                ? first.formerHost
+                : 'objectIsDamaged' in spec &&
+                    spec.objectIsDamaged === true &&
+                    first.damaged !== undefined
+                  ? first.damaged
+                  : spec.subject.kind === 'self'
+                    ? undefined
+                    : first.permanent;
           const eventPlayerId =
             'defendingPlayerIsEventPlayer' in spec &&
             spec.defendingPlayerIsEventPlayer === true &&
@@ -5763,10 +5793,19 @@ function queueObjectEventTriggers(
             ...(Object.keys(scope).length > 0 ? { scope } : {}),
           });
           debug(ctx, 'stack', `trigger queued: ${source.name} — ${ability.description ?? ''}`);
+          if (
+            'chapter' in spec &&
+            spec.chapter !== undefined &&
+            spec.chapter === sagaFinalChapter(ctx, source)
+          )
+            finalChapters.push({ permanent: source });
         }
       }
     }
   }
+
+  // Each time it triggers, an extra time included (Historian's Boon).
+  for (const saga of finalChapters) queueObjectEventTriggers(ctx, 'finalChapterTriggers', [saga]);
 
   // Graveyard-functioning triggers (CR 112.6a/603.6d, Spit Flame) — a card whose ability says
   // it works from the graveyard is scanned here in addition to the battlefield; nothing else
@@ -6392,10 +6431,11 @@ export function queueCastTriggers(ctx: GameContext, spell: EngineStackObject): v
     spec: Extract<TriggerSpec, { when: 'castsSpell' }>,
     from: SelectorSource,
   ): boolean =>
-    spec.ordinal === undefined ||
-    castThisTurn.filter(
-      (record) => spec.filter === undefined || selectMatches(record.candidate, spec.filter, from),
-    ).length === spec.ordinal;
+    (spec.fromOrdinal === undefined || castThisTurn.length >= spec.fromOrdinal) &&
+    (spec.ordinal === undefined ||
+      castThisTurn.filter(
+        (record) => spec.filter === undefined || selectMatches(record.candidate, spec.filter, from),
+      ).length === spec.ordinal);
 
   queueSpellWatcherTriggers(ctx, spell, candidate, manaValue, ordinalMatches);
 
@@ -6686,6 +6726,35 @@ function bindTriggeringStackObject(ability: Ability, stackObjectId: string | und
 }
 
 /** Bind a cast trigger's `copyCastSpell` effects to the spell that was cast. */
+/** "The number of instant and sorcery spells cast before that spell this turn" (Sentinel Tower). */
+function withEarlierSpells(ctx: GameContext, ability: Ability): Ability {
+  const bind = (value: Value): Value =>
+    value.kind === 'plus'
+      ? { ...value, of: bind(value.of) }
+      : value.kind === 'spellsCastBeforeThisOne'
+        ? {
+            kind: 'const',
+            n:
+              ctx.state.players
+                .flatMap((player) => player.spellsCastThisTurnRecords ?? [])
+                .filter(({ candidate }) =>
+                  selectMatches(candidate, value.filter, {
+                    cardId: '',
+                    controllerId: candidate.controllerId,
+                  }),
+                ).length - 1,
+          }
+        : value;
+  const effects = ability.effects.map((effect) =>
+    effect.op === 'dealDamage' && typeof effect.amount !== 'number'
+      ? { ...effect, amount: bind(effect.amount) }
+      : effect,
+  );
+  return effects.some((effect, i) => JSON.stringify(effect) !== JSON.stringify(ability.effects[i]))
+    ? { ...ability, effects }
+    : ability;
+}
+
 function bindCastSpell(ctx: GameContext, unbound: Ability, spell: EngineStackObject): Ability {
   const triggering = bindTriggeringStackObject(unbound, spell.id);
   const { types } = spellDefinitionOf(ctx, spell);
@@ -6720,7 +6789,7 @@ function bindCastSpell(ctx: GameContext, unbound: Ability, spell: EngineStackObj
     effect.op === 'copyCastSpell' ||
     (effect.op === 'unlessPays' && effect.then.some(copies)) ||
     (effect.op === 'conditionalEffect' && [...effect.then, ...effect.else].some(copies));
-  if (!ability.effects.some(copies)) return ability;
+  if (!ability.effects.some(copies)) return withEarlierSpells(ctx, ability);
   const snapshot = castSpellSnapshot(ctx, spell);
   const copyCount = (effect: Extract<Effect, { op: 'copyCastSpell' }>): number | Value => {
     if (effect.perEarlierInstantOrSorcery === true)
@@ -7075,6 +7144,7 @@ function queueLeaveBattlefieldTriggers(ctx: GameContext, obj: EngineObject, to: 
   recordLeftBattlefield(ctx, perm);
   // "leaves the battlefield" — for any destination, read with last-known information.
   queueTriggersForEvent(ctx, 'leavesBattlefield', [{ permanent: perm, toZone: to }]);
+  if (perm.attachedTo !== null) noteUnattached(ctx, perm, perm.attachedTo);
   // "dies" means battlefield → graveyard (CR 700.4). The pre-move battlefield object
   // carries the controller.
   if (to !== 'graveyard') return;
@@ -7117,25 +7187,35 @@ function recordCreatureDeath(ctx: GameContext, perm: EnginePermanent): void {
  * definition), so a game whose definitions read none never needs them. Checked per definition
  * object once, again only as definitions are added.
  */
-const TURN_HISTORY_SCAN = new WeakMap<object, { size: number; reads: boolean }>();
-const READS_TURN_HISTORY = new WeakMap<object, boolean>();
-function gameReadsTurnHistoryRecords(ctx: GameContext): boolean {
-  const cached = TURN_HISTORY_SCAN.get(ctx.defs);
+type Scan = { size: number; reads: boolean };
+const KIND_SCANS = new Map<
+  string,
+  { games: WeakMap<object, Scan>; defs: WeakMap<object, boolean> }
+>();
+/** Whether any definition in this game mentions this kind of value or condition. */
+export function gameReads(ctx: GameContext, kind: string): boolean {
+  let scans = KIND_SCANS.get(kind);
+  if (scans === undefined)
+    KIND_SCANS.set(kind, (scans = { games: new WeakMap(), defs: new WeakMap() }));
+  const cached = scans.games.get(ctx.defs);
   if (cached !== undefined && (cached.reads || cached.size === ctx.defs.size)) return cached.reads;
   let reads = false;
   for (const def of ctx.defs.values()) {
-    let readsHere = READS_TURN_HISTORY.get(def);
+    let readsHere = scans.defs.get(def);
     if (readsHere === undefined) {
-      readsHere = JSON.stringify(def).includes('"turnHistoryCount"');
-      READS_TURN_HISTORY.set(def, readsHere);
+      readsHere = JSON.stringify(def).includes(`"${kind}"`);
+      scans.defs.set(def, readsHere);
     }
     if (readsHere) {
       reads = true;
       break;
     }
   }
-  TURN_HISTORY_SCAN.set(ctx.defs, { size: ctx.defs.size, reads });
+  scans.games.set(ctx.defs, { size: ctx.defs.size, reads });
   return reads;
+}
+function gameReadsTurnHistoryRecords(ctx: GameContext): boolean {
+  return gameReads(ctx, 'turnHistoryCount');
 }
 
 /** Revolt: "if a permanent left the battlefield under your control this turn". */
@@ -7179,6 +7259,8 @@ function recordGraveyardHistory(ctx: GameContext, card: EngineObject, from: Zone
   if (from === to) return;
   if (from === 'graveyard') recordCardLeftGraveyard(ctx, card.ownerId);
   if (to !== 'graveyard') return;
+  const buried = ((ctx.state.turnHistory ??= {}).cardsToGraveyard ??= {});
+  buried[card.ownerId] = (buried[card.ownerId] ?? 0) + 1;
   // The printed card types; a card a test registers no definition for falls back to its own
   // front-face type line.
   const types =

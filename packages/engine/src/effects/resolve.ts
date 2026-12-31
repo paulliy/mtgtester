@@ -195,6 +195,7 @@ import {
   untapPermanent,
   chooseKeywordCost,
   enchantableHosts,
+  noteUnattached,
 } from '../state/objects';
 import {
   costSource,
@@ -327,6 +328,7 @@ import { millForCreature, setHandsAside, takeHandsBack, turnRoomDoor } from './t
 import { phaseOutAnyOf, resolveInstantAct } from './instant-acts';
 import { resolveBargain } from './bargains';
 import { resolveClosingAct } from './closing-acts';
+import { noteCrew, resolveRelicAct } from './relic-acts';
 import { opponentWithMostLife, resolveNamedAct } from './named-acts';
 import { queueSourceDamage } from './source-damage';
 import { resolveInstantTrade, stunDamaged, watchDamage } from './instant-trades';
@@ -681,6 +683,7 @@ function* destroyPermanent(
     return false;
   }
   emit(ctx, 'destroy', { target: perm.name, source: source.name });
+  queueTriggersForEvent(ctx, 'destroyed', [{ permanent: perm, playerId: source.controllerId }]);
   yield* moveObject(ctx, perm, { zone: 'graveyard' });
   return true;
 }
@@ -752,6 +755,11 @@ export function* destroySimultaneously(
     creature: computeCharacteristics(ctx, perm).types.includes('Creature'),
   }));
   const buried = new Set<string>();
+  queueTriggersForEvent(
+    ctx,
+    'destroyed',
+    moving.map((permanent) => ({ permanent, playerId: source.controllerId })),
+  );
   yield* movePermanentsToGraveyard(ctx, moving, undefined, buried);
   return facts.map((fact) => ({ ...fact, buried: buried.has(fact.id) }));
 }
@@ -5107,6 +5115,41 @@ function* executeAbilityEffects(
           hostId: () => {
             const self = sourceObjectState(ctx, scope);
             return self !== undefined && 'attachedTo' in self ? self.attachedTo : null;
+          },
+        });
+        break;
+      case 'eventPlayerMay':
+      case 'exchangeSharingCardType':
+      case 'exileCrewOfSource':
+      case 'cantBeAttackedThisTurn':
+      case 'mustBlockTriggerObject':
+      case 'creaturesCantBeTargetedThisTurn':
+      case 'holdBackWhileYouControlSource':
+      case 'chosenPlayersDraw':
+      case 'playerExilesTopToPlay':
+      case 'sacrificeIfYours':
+        yield* resolveRelicAct(ctx, source, controller, effect, {
+          run: (effects) => runWith(effects),
+          ref,
+          amount: amountOf,
+          players: (slot) =>
+            chosenReferents(slot).flatMap(
+              (id) => ctx.state.players.find((player) => player.id === id && !player.hasLost) ?? [],
+            ),
+          exchange: (first, second) => {
+            if (first.controllerId === second.controllerId) return;
+            const [toFirst, toSecond] = [second.controllerId, first.controllerId];
+            changeController(ctx, first, toFirst);
+            changeController(ctx, second, toSecond);
+            for (const [perm, newController] of [
+              [first, toFirst],
+              [second, toSecond],
+            ] as const)
+              emit(ctx, 'gainControl', { source: source.name, target: perm.name, newController });
+          },
+          exiled: (permanents, cards) => {
+            noteExiled(permanents);
+            noteExiledCards(cards);
           },
         });
         break;
@@ -12966,6 +13009,7 @@ function* executeAbilityEffects(
         );
         if (attached === undefined || attached.attachedTo === null) break;
         const hostName = findPermanent(ctx, attached.attachedTo)?.name;
+        noteUnattached(ctx, attached, attached.attachedTo);
         attached.attachedTo = null;
         emit(ctx, 'unattach', { equipment: attached.name, from: hostName }, controller.id);
         break;
@@ -14084,7 +14128,11 @@ function* executeAbilityEffects(
             source.name,
             eventTokens,
             opponentsOf(ctx, controller.id)
-              .filter((player) => !player.hasLost)
+              .filter(
+                (player) =>
+                  !player.hasLost &&
+                  (copyOptions.attackedPlayer !== true || player.id === scope.attackedPlayerId),
+              )
               .map((player) => player.id),
             true,
           );
@@ -14734,7 +14782,11 @@ function* executeAbilityEffects(
           effect.attacking === true,
           effect.attachSource === true,
           effect.orGraveyard === true,
-          effect.attachedToSource === true ? (sourcePermanent()?.id ?? null) : undefined,
+          effect.attachedToTriggerObject === true
+            ? ref('triggerObject')
+            : effect.attachedToSource === true
+              ? (sourcePermanent()?.id ?? null)
+              : undefined,
         );
         break;
       }
@@ -22270,6 +22322,7 @@ function* payAbilityCostsNow(
       case 'unattachSelf': {
         const hostName =
           perm.attachedTo === null ? undefined : findPermanent(ctx, perm.attachedTo)?.name;
+        noteUnattached(ctx, perm, perm.attachedTo);
         perm.attachedTo = null;
         emit(ctx, 'unattach', { equipment: perm.name, from: hostName }, player.id);
         break;
@@ -22371,6 +22424,7 @@ function* payAbilityCostsNow(
           if (chosen === undefined) throw new Error('engine bug: crew tap choice was invalid');
           tappedPower += crewPower(ctx, chosen);
           chosen.tapped = true;
+          noteCrew(ctx, perm.id, [chosen.id]);
           queueTriggersForObject(ctx, 'becomesTapped', chosen);
           emit(ctx, tapEvent, { name: chosen.name, cardId: chosen.cardId }, player.id);
         }

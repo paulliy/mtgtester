@@ -420,6 +420,8 @@ export interface EnginePermanent extends PermanentState, EngineObject, CastRecor
   mustAttackThisTurn?: boolean;
   /** A temporary requirement for this creature to block if able. */
   mustBlockThisTurn?: boolean;
+  /** Attackers it must block this turn if able, by object id (Grappling Hook). */
+  mustBlockAttackersThisTurn?: ObjectId[];
   /** The turn it "can block any number of creatures" (Valor Made Real). */
   blocksAnyNumberTurn?: number;
   /**
@@ -1441,6 +1443,15 @@ export interface EngineState extends GameState {
    */
   nextSpellPaymentAids?: Record<PlayerId, ('convoke' | 'improvise')[]>;
   playerHexproofTurn?: Record<PlayerId, number>;
+  /**
+   * The turn in which creatures each player controls can't be the targets of their opponents'
+   * spells and abilities (Veilstone Amulet).
+   */
+  creaturesUntargetableTurn?: Record<PlayerId, number>;
+  /** "Can't attack or block for as long as you control ~" (Possession Engine). */
+  heldBack?: { objectId: ObjectId; sourceObjectId: ObjectId; playerId: PlayerId }[];
+  /** How many untapped lands each player controlled as this turn began (Power Surge). */
+  untappedLandsAtTurnStart?: Record<PlayerId, number>;
   /** "The next time you would lose the game this turn, instead …" (Stunning Reversal), oldest first. */
   gameLossReplacements?: { playerId: PlayerId; source: string; draw: number; life: number }[];
   /** "Hexproof from blue and from black until end of turn" (Veil of Summer), for these objects. */
@@ -1770,6 +1781,10 @@ export interface TurnHistory {
   enchantmentToGraveyard?: Record<PlayerId, true>;
   /** Players whose graveyard a creature card was put into from anywhere (Cloakwood Hermit). */
   creatureCardToGraveyard?: Record<PlayerId, true>;
+  /** How many cards were put into each player's graveyard from anywhere (Fraying Sanity). */
+  cardsToGraveyard?: Record<PlayerId, number>;
+  /** The creatures tapped to crew each Vehicle, by object ids (CR 702.122c). */
+  crewedBy?: Record<ObjectId, ObjectId[]>;
   /** The instruction that first put a land card into this player's graveyard this turn. */
   landCardToGraveyardAt?: Record<PlayerId, number>;
   /**

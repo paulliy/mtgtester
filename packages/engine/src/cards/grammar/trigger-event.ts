@@ -38,6 +38,7 @@ import { parseAnswerHead, parseEachAttackerHead } from './answer-forms';
 import { parseTriggerFormHead } from './trigger-forms';
 import { parseTriggerDeedHead } from './trigger-deeds';
 import { parseTriggerGambitHead } from './trigger-gambits';
+import { parseEnchantedPlayerMill, parseRelicHead } from './relic-triggers';
 import { parseTriggerFeatHead } from './trigger-feats';
 import { parseTriggerRiteHead } from './trigger-rites';
 import { parseEventFormHead } from './event-forms';
@@ -1145,7 +1146,7 @@ export function parseTriggerHead(
   ...args: Parameters<typeof parseTriggerHeadUntraced>
 ): ReturnType<typeof parseTriggerHeadUntraced> {
   const [line, card] = args;
-  const attackers = parseEachAttackerHead(line);
+  const attackers = parseEachAttackerHead(line) ?? parseEnchantedPlayerMill(line);
   if (attackers !== null)
     return { implicitCondition: undefined, eventCondition: undefined, ...attackers };
   const result = parseTriggerHeadUntraced(...args);
@@ -1158,7 +1159,8 @@ export function parseTriggerHead(
     parseTriggerRiteHead(line, (text) => parseTriggerHead(text, card)) ??
     parseTriggerFeatHead(line) ??
     parseTriggerDeedHead(line) ??
-    parseTriggerGambitHead(line);
+    parseTriggerGambitHead(line) ??
+    parseRelicHead(line);
   if (event !== null) return { implicitCondition: undefined, eventCondition: undefined, ...event };
   noteSlotFailure('trigger event', line);
   return null;

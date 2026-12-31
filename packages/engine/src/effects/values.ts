@@ -727,6 +727,16 @@ export function evaluateValueIn(ctx: GameContext, value: Value, scope: ValueScop
       if (typeof value.target !== 'number') return 0;
       return targetObjectFacts(ctx, scope, value.target)?.candidate.colors?.length ?? 0;
     }
+    case 'cardsIntoGraveyardThisTurn':
+      return scope.eventPlayerId === undefined
+        ? 0
+        : (ctx.state.turnHistory?.cardsToGraveyard?.[scope.eventPlayerId] ?? 0);
+    case 'untappedLandsAtTurnStart':
+      return scope.eventPlayerId === undefined
+        ? 0
+        : (ctx.state.untappedLandsAtTurnStart?.[scope.eventPlayerId] ?? 0);
+    case 'spellsCastBeforeThisOne':
+      throw new Error('engine bug: the spells cast before one were not counted as it was cast');
     case 'cursesOnEventPlayer':
       return scope.eventPlayerId === undefined
         ? 0

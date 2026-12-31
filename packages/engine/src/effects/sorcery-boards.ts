@@ -21,6 +21,7 @@ import {
   movePermanentsTogether,
   playerById,
   tokenSpecCopying,
+  noteUnattached,
 } from '../state/objects';
 import { getDefByOracleId, canBeSacrificed, opponentsOf } from '../state/queries';
 import type {
@@ -1029,6 +1030,7 @@ export function* resolveSorceryBoard(
       const equipment = ctx.state.battlefield.find((perm) => perm.id === effect.objectId);
       if (equipment === undefined || equipment.attachedTo === null) return;
       const from = ctx.state.battlefield.find((perm) => perm.id === equipment.attachedTo)?.name;
+      noteUnattached(ctx, equipment, equipment.attachedTo);
       equipment.attachedTo = null;
       emit(ctx, 'unattach', { equipment: equipment.name, from }, player.id);
       return;
