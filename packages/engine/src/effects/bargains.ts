@@ -103,11 +103,15 @@ function* bidLife(
   let high = { winner: bidder, bid: 1 };
   emit(ctx, 'lifeBid', { source: source.name, player: bidder, amount: 1 }, bidder);
   if (bidder === other) return high;
-  for (;;) {
+  // Far past both life totals, as the ceiling in sorcery-games.ts: it only keeps the auction finite.
+  const lives = [bidder, other].map((id) => playerById(ctx, id).life);
+  const ceiling = Math.max(0, ...lives) + 100;
+  while (high.bid < ceiling) {
     const next = high.winner === bidder ? other : bidder;
-    // A bid may be more life than its player has; those are offered one at a time.
+    // A bid may be more life than its player has. One more than either player's life is as high as a
+    // single raise needs to go, and a higher one is there again on the next turn to bid.
     const least = high.bid + 1;
-    const most = Math.max(least, playerById(ctx, next).life);
+    const most = Math.max(least, ...lives.map((life) => life + 1));
     const bids = Array.from({ length: most - least + 1 }, (_, i) => least + i);
     const outcome = yield {
       decisionType: 'general',
@@ -131,6 +135,7 @@ function* bidLife(
     high = { winner: next, bid };
     emit(ctx, 'lifeBid', { source: source.name, player: next, amount: bid }, next);
   }
+  return high;
 }
 
 /** Deal `striker`'s power back, divided as its controller chooses among any number of `among`. */

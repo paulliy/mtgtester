@@ -62,6 +62,12 @@ const creature = (name: string, manaCost: string, size: string) => ({
   toughness: size,
 });
 const support = [
+  spell(
+    'Lab Frenzy',
+    'Sorcery',
+    '{1}',
+    'Untap all creatures that attacked this turn. After this main phase, there is an additional combat phase followed by an additional main phase.',
+  ),
   creature('Lab Bear', '{1}', '2'),
   creature('Lab Cub', '{1}', '2'),
   creature('Lab Brute', '{2}', '4'),
@@ -299,6 +305,21 @@ describe('damage sent elsewhere', () => {
     });
     play(gambit, { ...spec('Desperate Gambit-1'), expect: [life('P2', 34)] });
     play(gambit, { ...spec('Desperate Gambit-2'), expect: [life('P2', 38)] });
+    // A second combat is another time: 8 and then 4.
+    play(gambit, {
+      seed: 'Desperate Gambit-1',
+      continue: { throughCombat: true, toPostcombatMain: true, toEndStep: true },
+      end: 'gameOver',
+      seats: board(['Lab Brute', ...mountains(3)], [gambit, 'Lab Frenzy']),
+      script: [
+        p1(`/^Cast ${gambit}/`),
+        p1('/^Lab Brute$/'),
+        p1('Declare attackers', ['P2']),
+        p1('/^Cast Lab Frenzy/'),
+        p1('Declare attackers', ['P2']),
+      ],
+      expect: [life('P2', 28)],
+    });
   });
 });
 
@@ -355,6 +376,19 @@ describe('votes, bids and offers', () => {
     play(contest, {
       ...spec([p2('/^Bid 2 life/'), p1('/^Let the bid/')]),
       expect: [life('P1', 40), life('P2', 41)],
+    });
+    // A bid may be more life than its player has.
+    refused(contest, spec([p2('/^Bid 42 life/')]));
+    play(contest, {
+      ...spec([p2('/^Bid 41 life/'), p1('/^Let the bid/')]),
+      expect: [{ event: { type: 'playerEliminated', payload: 'P2', count: 1 } }],
+    });
+    // Two players who never pass still finish: the last raise on offer is 100 past both life totals.
+    const raise = (bid: number) =>
+      bid % 2 === 0 ? p2(`/^Bid ${bid} life/`) : p1(`/^Bid ${bid} life/`);
+    play(contest, {
+      ...spec(Array.from({ length: 139 }, (_, at) => raise(at + 2))),
+      expect: [{ event: { type: 'playerEliminated', payload: 'P2', count: 1 } }],
     });
     // A bid of 1 may stand, and a bid must top the last one.
     play(contest, {

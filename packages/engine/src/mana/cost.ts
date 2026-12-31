@@ -1011,8 +1011,11 @@ function solveWithCostly(
     reordered ?? solveFrom(cost, entries, costlyFirst, covers, executionCost, 'generic');
   const costly = costlyFirst.filter((s) => s.manaCost !== undefined);
   if (generic !== null || costly.length === 0) return generic;
-  if (entries.length === 0 && !costly.some((s) => specificPips(s.manaCost) > 0)) return null;
-  // Two kinds of payment are left. An ability paid with colored mana ("{B}, Pay 1 life: Add one
+  // Cabal Coffers paid with {2} for the one {B} that is needed leaves more to pay than before.
+  const mayOweMore = (s: ManaSource): boolean =>
+    specificPips(s.manaCost) > 0 || totalPips(s.manaCost!) > 1;
+  if (entries.length === 0 && !costly.some(mayOweMore)) return null;
+  // Three kinds of payment are left: that one, and two more. An ability paid with colored mana ("{B}, Pay 1 life: Add one
   // mana of any color") trades one color for another and leaves no more of the need generic. And
   // floating mana can pay for an activation, which the passes above never try: they spend it on
   // `cost` alone. Here each floating mana is a free source, taken out of the plan again below.
@@ -1654,8 +1657,10 @@ function solveFrom(
         // payment behind the same remembered state.
         const owed = src.manaCost === undefined ? needNow : addCosts(needNow, src.manaCost);
         const gained = totalPips(need2) - totalPips(owed);
-        if (gained < 0) return false;
-        if (gained === 0 && !tradesPips(need2, owed)) return false;
+        // Cabal Coffers may owe {2} for the one {B} that is needed, and the rest of its mana floats.
+        // The number of activations is limited then, so that ends too.
+        if (gained < 0 && typeof fixing !== 'number') return false;
+        if (gained <= 0 && !tradesPips(need2, owed)) return false;
         return solve(srcIdx + 1, owed);
       }
       const unit = src.units[unitIdx] as ManaUnit;
@@ -1736,9 +1741,9 @@ function solveFrom(
     // A source that costs mana to activate adds its own cost to what still has to be found:
     // the payment as a whole must cover `cost` PLUS every activation cost it pays along the
     // way. `assignUnits`'s terminal test compares the two totals, so
-    // a source that does not net-reduce the need is pruned — a Cabal Coffers with one Swamp
-    // costs {2} to make {B} and is correctly declined. Under `fixing`, one that breaks
-    // even stays if it is a useful trade (`tradesPips`).
+    // a source that does not net-reduce the need is pruned. Under `fixing`, one that breaks
+    // even, or under a limit on activations even owes more, stays if it is a useful trade
+    // (`tradesPips`).
     if (assignUnits(0, need2)) return true;
     chosen.pop();
 

@@ -7101,6 +7101,7 @@ export function* movePermanentsTogether(
     true,
     new Map(permanents.map((permanent) => [permanent.cardId, departureFacts.get(permanent.id)!])),
   );
+  endEffectsBoundTo(ctx, permanents);
   // which other permanents were dying in the same event.
   for (const perm of permanents) yield* returnExiledUntilLeaves(ctx, perm.cardId);
   return moved;
@@ -7115,9 +7116,23 @@ function queueLeaveBattlefieldTriggers(ctx: GameContext, obj: EngineObject, to: 
   queueTriggersForEvent(ctx, 'leavesBattlefield', [{ permanent: perm, toZone: to }]);
   // "dies" means battlefield → graveyard (CR 700.4). The pre-move battlefield object
   // carries the controller.
-  if (to !== 'graveyard') return;
-  recordCreatureDeath(ctx, perm);
-  queueTriggersForObject(ctx, 'dies', perm);
+  if (to === 'graveyard') {
+    recordCreatureDeath(ctx, perm);
+    queueTriggersForObject(ctx, 'dies', perm);
+  }
+  endEffectsBoundTo(ctx, [perm]);
+}
+
+/**
+ * "For as long as The Wondrous Wasp remains on the battlefield" is over at once (CR 611.2b), in the
+ * middle of a resolution too. Called after the triggers that look back at the source leaving.
+ */
+function endEffectsBoundTo(ctx: GameContext, gone: readonly EnginePermanent[]): void {
+  if (!ctx.state.effects.some((effect) => effect.whileSourceObjectId !== undefined)) return;
+  const ids = new Set(gone.map((perm) => perm.id));
+  ctx.state.effects = ctx.state.effects.filter(
+    ({ whileSourceObjectId }) => whileSourceObjectId === undefined || !ids.has(whileSourceObjectId),
+  );
 }
 
 /** "If you've sacrificed a Food this turn" (Bonecache Overseer), for the player who did. */
