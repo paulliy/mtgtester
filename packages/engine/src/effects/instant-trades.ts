@@ -39,7 +39,7 @@ import { computeCharacteristics } from './continuous';
 import { pickAnyNumber } from './crowd';
 import { rollDice } from './dice';
 import { turnPermanentFaceUp } from './face-up';
-import { bottomCards, revealFromTopUntil } from './library-reveal';
+import { bottomCards, revealCard, revealFromTopUntil } from './library-reveal';
 import {
   addCounters,
   chooseOpponentForSharedEffect,
@@ -287,6 +287,7 @@ export function* resolveInstantTrade(
       for (let pile = 0; pile < 2; pile++) {
         const moved = yield* moveObjects(ctx, controller.library.slice(0, effect.count), {
           zone: 'exile',
+          faceDown: true,
         });
         const cards = moved.flatMap((card) =>
           card?.zone === 'exile' ? [card as EngineCardObject] : [],
@@ -307,7 +308,11 @@ export function* resolveInstantTrade(
           }),
         ),
       };
-      for (const card of piles[shown.index] ?? []) delete card.faceDownVisibleTo;
+      for (const card of piles[shown.index] ?? []) {
+        delete card.exiledFaceDown;
+        delete card.faceDownVisibleTo;
+        revealCard(ctx, controller.id, card);
+      }
       const opponent = yield* chooseOpponentForSharedEffect(
         ctx,
         source,
@@ -442,8 +447,8 @@ export function* resolveInstantTrade(
       if (perm === undefined) return;
       const tops = controller.library.slice(0, effect.count);
       const moved = [
-        yield* moveObject(ctx, perm, { zone: 'exile' }),
-        ...(yield* moveObjects(ctx, tops, { zone: 'exile' })),
+        yield* moveObject(ctx, perm, { zone: 'exile', faceDown: true }),
+        ...(yield* moveObjects(ctx, tops, { zone: 'exile', faceDown: true })),
       ];
       const pile = moved.flatMap((card) =>
         card?.zone === 'exile' ? [card as EngineCardObject] : [],

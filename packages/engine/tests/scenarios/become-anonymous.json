@@ -53,7 +53,7 @@
           "event": {
             "type": "zoneChange",
             "payload": "Face-down permanent",
-            "count": 3
+            "count": 6
           }
         }
       ]
