@@ -11745,7 +11745,9 @@ export function coverageFlows(h: Helpers): Record<string, Flow> {
           .first();
         await expect(druid).toBeVisible();
         await druid.click();
-        if (await visibleSoon(confirmButton(page))) await confirmButton(page).click();
+        // Each tap is its own decision, so take its Confirm before looking for the next Druid.
+        await confirmButton(page).click();
+        await expect(confirmButton(page)).toBeHidden();
       }
       await passStackUntil(page, permanent(page, 'P1', 'Island'));
       await passStackUntil(page, permanent(page, 'P1', 'Swamp'));
