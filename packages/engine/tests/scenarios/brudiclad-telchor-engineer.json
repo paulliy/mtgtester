@@ -1,0 +1,61 @@
+{
+  "schemaVersion": 1,
+  "card": "Brudiclad, Telchor Engineer",
+  "supportCards": [
+    {
+      "name": "Scenario Hoard",
+      "typeLine": "Sorcery",
+      "manaCost": "{1}",
+      "oracleText": "Create two Treasure tokens."
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "brudiclad-telchor-engineer-tokens-become-copies",
+      "title": "Brudiclad, Telchor Engineer: the others copy one token",
+      "clauses": [2],
+      "instructions": ["Create two Treasures, move to combat and choose the Phyrexian Myr."],
+      "expectedOutcome": "Both Treasures become Phyrexian Myr, so P1 has three.",
+      "continue": {
+        "throughCombat": true
+      },
+      "seats": {
+        "P1": {
+          "battlefield": ["Brudiclad, Telchor Engineer", "Mountain"],
+          "hand": ["Scenario Hoard"]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/^Cast Scenario Hoard/"
+        },
+        {
+          "player": "P1",
+          "choose": "/Phyrexian Myr/"
+        },
+        {
+          "player": "P1",
+          "choose": "Declare attackers",
+          "targets": ["__no_attack__", "__no_attack__", "__no_attack__", "__no_attack__"]
+        }
+      ],
+      "expect": [
+        {
+          "zone": {
+            "player": "P1",
+            "zone": "battlefield",
+            "has": ["Phyrexian Myr", "Phyrexian Myr", "Phyrexian Myr"]
+          }
+        },
+        {
+          "zone": {
+            "player": "P1",
+            "zone": "battlefield",
+            "has": []
+          }
+        }
+      ]
+    }
+  ]
+}

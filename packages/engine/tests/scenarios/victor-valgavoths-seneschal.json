@@ -1,0 +1,72 @@
+{
+  "schemaVersion": 1,
+  "card": "Victor, Valgavoth's Seneschal",
+  "supportCards": [
+    {
+      "name": "Scenario Oath",
+      "typeLine": "Enchantment",
+      "manaCost": "{1}",
+      "oracleText": "You have hexproof."
+    },
+    {
+      "name": "Scenario Ogre",
+      "typeLine": "Creature — Ogre",
+      "manaCost": "{3}",
+      "power": "4",
+      "toughness": "4"
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "victor-valgavoths-seneschal-second-resolution",
+      "title": "Victor, Valgavoth's Seneschal: a different effect each time",
+      "clauses": [1],
+      "instructions": ["Cast two Scenario Oaths. Surveil for the first one."],
+      "expectedOutcome": "The second time the ability resolves, each opponent discards a card.",
+      "seats": {
+        "P1": {
+          "hand": ["Scenario Oath", "Scenario Oath"],
+          "battlefield": ["Victor, Valgavoth's Seneschal", "Swamp", "Swamp"],
+          "libraryTop": ["Plains", "Island"]
+        },
+        "P2": {
+          "hand": ["Scenario Ogre"]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/^Cast Scenario Oath/"
+        },
+        {
+          "player": "P1",
+          "choose": "/graveyard/i"
+        },
+        {
+          "player": "P1",
+          "choose": "/graveyard/i"
+        },
+        {
+          "player": "P1",
+          "choose": "/^Cast Scenario Oath/"
+        }
+      ],
+      "expect": [
+        {
+          "zone": {
+            "player": "P2",
+            "zone": "graveyard",
+            "has": ["Scenario Ogre"]
+          }
+        },
+        {
+          "zone": {
+            "player": "P1",
+            "zone": "graveyard",
+            "has": ["Plains", "Island"]
+          }
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,53 @@
+{
+  "schemaVersion": 1,
+  "card": "Heroes in a Half Shell",
+  "supportCards": [],
+  "scenarios": [
+    {
+      "id": "heroes-in-a-half-shell-counters-for-the-team",
+      "title": "Heroes in a Half Shell: a counter on each that hit",
+      "clauses": [2],
+      "instructions": ["Attack P2 with Heroes in a Half Shell."],
+      "expectedOutcome": "It gets a +1/+1 counter and P1 draws Plains.",
+      "continue": {
+        "throughCombat": true
+      },
+      "seats": {
+        "P1": {
+          "battlefield": ["Heroes in a Half Shell"],
+          "libraryTop": ["Plains"]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "Declare attackers",
+          "targets": ["P2"]
+        }
+      ],
+      "expect": [
+        {
+          "counters": {
+            "card": "Heroes in a Half Shell",
+            "counter": "+1/+1",
+            "equals": 1,
+            "player": "P1"
+          }
+        },
+        {
+          "zone": {
+            "player": "P1",
+            "zone": "hand",
+            "has": ["Plains"]
+          }
+        },
+        {
+          "life": {
+            "player": "P2",
+            "equals": 35
+          }
+        }
+      ]
+    }
+  ]
+}

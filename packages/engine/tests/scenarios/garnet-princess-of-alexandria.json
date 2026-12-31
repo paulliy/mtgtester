@@ -1,0 +1,74 @@
+{
+  "schemaVersion": 1,
+  "card": "Garnet, Princess of Alexandria",
+  "supportCards": [
+    {
+      "name": "Scenario Saga",
+      "typeLine": "Enchantment — Saga",
+      "manaCost": "{1}",
+      "oracleText": "(As this Saga enters and after your draw step, add a lore counter.)\nI, II, III — You gain 1 life."
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "garnet-princess-of-alexandria-lore-for-counters",
+      "title": "Garnet, Princess of Alexandria: lore counters become +1/+1 counters",
+      "clauses": [2],
+      "instructions": ["Attack P2 with Garnet and remove a lore counter from each of two Sagas."],
+      "expectedOutcome": "Garnet gets two +1/+1 counters, so P2 loses 4 life.",
+      "continue": {
+        "throughCombat": true
+      },
+      "seats": {
+        "P1": {
+          "battlefield": [
+            "Garnet, Princess of Alexandria",
+            {
+              "card": "Scenario Saga",
+              "counters": {
+                "lore": 2
+              }
+            },
+            {
+              "card": "Scenario Saga",
+              "counters": {
+                "lore": 2
+              }
+            }
+          ]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "Declare attackers",
+          "targets": ["P2"]
+        },
+        {
+          "player": "P1",
+          "choose": "/Scenario Saga/"
+        },
+        {
+          "player": "P1",
+          "choose": "/Scenario Saga/"
+        }
+      ],
+      "expect": [
+        {
+          "counters": {
+            "card": "Garnet, Princess of Alexandria",
+            "counter": "+1/+1",
+            "equals": 2,
+            "player": "P1"
+          }
+        },
+        {
+          "life": {
+            "player": "P2",
+            "equals": 36
+          }
+        }
+      ]
+    }
+  ]
+}

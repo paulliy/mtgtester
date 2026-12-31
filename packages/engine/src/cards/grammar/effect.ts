@@ -107,6 +107,7 @@ import {
   FOOD,
   GOLD,
   JUNK,
+  TARMOGOYF,
   LANDER,
   MAP,
   MUTAGEN,
@@ -136,6 +137,7 @@ import { CHOICE_IS_DECLINE_RE, parseTotalSentence } from './total-forms';
 import { parseGroupTargets, parseMomentSentence, parseTurnabout } from './moment-forms';
 import { parseForageBlock, parseSacrificeForPowerBlock, parseShareSentence } from './share-forms';
 import { parseGroupSentence } from './group-forms';
+import { parseOptionalTargetSentence } from './optional-target-forms';
 import { markSpellX, parsePileSentence } from './pile-forms';
 import { bindX, parseForEachCount, rewriteEqualTo, scaleByCount } from './amount-forms';
 import {
@@ -550,6 +552,7 @@ export const PREDEFINED_TOKENS: Record<string, TokenSpec> = {
   map: MAP,
   junk: JUNK,
   powerstone: POWERSTONE,
+  tarmogoyf: TARMOGOYF,
   vibranium: VIBRANIUM,
 };
 
@@ -784,17 +787,20 @@ export function parseTokenCopyExceptions(text: string, card: OracleCard): TokenC
   // Only these reach a token's copiable values; any other exception stays unread.
   const carried: ReadonlySet<string> = new Set([
     'removeSupertypes',
+    'addSupertypes',
     'addTypes',
     'addSubtypes',
     'addKeywords',
     'addTriggers',
   ]);
   if (Object.keys(more).some((field) => !carried.has(field))) return null;
+  if (more.addSupertypes?.some((type) => type !== 'Legendary') === true) return null;
   const addTypes = [...(out.addTypes ?? []), ...(more.addTypes ?? [])];
   const addSubtypes = [...(out.addSubtypes ?? []), ...(more.addSubtypes ?? [])];
   return {
     ...out,
     ...(more.removeSupertypes?.includes('Legendary') === true ? { exceptNonLegendary: true } : {}),
+    ...(more.addSupertypes === undefined ? {} : { exceptLegendary: true as const }),
     ...(addTypes.length > 0 ? { addTypes } : {}),
     ...(addSubtypes.length > 0 ? { addSubtypes } : {}),
     ...(more.addKeywords === undefined ? {} : { addKeywords: more.addKeywords }),
@@ -1366,6 +1372,10 @@ export function parseManaSpendClause(clause: string, card: OracleCard): ManaRest
 
   if (clause === 'cast a spell from anywhere other than your hand')
     return { purposes: ['castSpell'], notFromHand: true, description };
+
+  // "Spend this mana only on costs that contain {X}" (Nexos).
+  if (clause === 'on costs that contain {x}')
+    return { purposes: ['castSpell', 'activateAbility'], withXInCost: true, description };
 
   // "cast a spell that's one or more colors without {X} in its mana cost" (Titans' Nest).
   if (clause === "cast a spell that's one or more colors without {x} in its mana cost")
@@ -4467,7 +4477,7 @@ function parseEffectSentenceUntraced(
   // creature it is attached to dying (which puts an Aura in the graveyard, CR 704.5m).
   {
     const m = s.match(
-      /^return this card (from your graveyard )?to the battlefield( attached to that creature)?( at the beginning of the next end step)?$/,
+      /^return this card (from your graveyard )?to the battlefield( attached to that creature| transformed under your control)?( at the beginning of the next end step)?$/,
     );
     if (
       m !== null &&
@@ -4483,10 +4493,49 @@ function parseEffectSentenceUntraced(
           op: 'returnDepartedSourceToBattlefield',
           ...(m[1] !== undefined ? { fromYourGraveyard: true as const } : {}),
           ...(m[3] !== undefined ? { delay: 'nextEndStep' as const } : {}),
-          ...(m[2] !== undefined ? { attachTo: 'triggerObject' as const } : {}),
+          ...(m[2] === ' attached to that creature' ? { attachTo: 'triggerObject' as const } : {}),
+          // "… transformed under your control" (Journey to Eternity).
+          ...(m[2]?.startsWith(' transformed') === true ? { transformed: true as const } : {}),
         },
       ];
   }
+  // Conqueror's Galleon.
+  if (
+    opts.selfSubject === true &&
+    s ===
+      'exile it at end of combat, then return it to the battlefield transformed under your control'
+  )
+    return [
+      {
+        op: 'registerDelayedTrigger',
+        when: 'endOfCombat',
+        expiry: 'onFire',
+        target: 'source',
+        sameObject: true,
+        ability: {
+          kind: 'triggered',
+          targets: [],
+          effects: [
+            {
+              op: 'blinkTarget',
+              target: 'triggerObject',
+              returnUnder: 'you',
+              transformed: true,
+            },
+          ],
+          description: 'Exile it, then return it to the battlefield transformed',
+        },
+      },
+    ];
+  // Endless Whispers: the card the dying creature became, given away at the next end step.
+  if (
+    opts.departedSelf === true &&
+    s ===
+      "target opponent puts this card from its owner's graveyard onto the battlefield under their control at the beginning of the next end step"
+  )
+    return [
+      { op: 'giveDepartedSourceAtNextEndStep', target: alloc('player', undefined, 'opponent') },
+    ];
   // "... return that card to the battlefield under its owner's control at the beginning of the
   // next end step" (Resurrection Orb). Only the owner's form: Marchesa's "under your control"
   // twin carries a +1/+1-counter subject her reviewed override models.
@@ -7215,7 +7264,7 @@ export function parseTriggerLine(line: string, card: OracleCard): Ability[] | nu
     (selector.kind === 'controller' && selector.who === 'opponents') ||
     (selector.kind === 'allOf' && selector.of.some(opponentsControl));
   if (
-    /(?:^| )that player\b/.test(body) &&
+    /(?:^| )that player\b|^they return /.test(body) &&
     heads.every(
       (head) =>
         (head.when === 'dies' || head.when === 'enters' || head.when === 'leavesBattlefield') &&
@@ -7240,6 +7289,10 @@ export function parseTriggerLine(line: string, card: OracleCard): Ability[] | nu
         sentence: (text, alloc, more) => parseEffectSentence(text, alloc, card, more),
         condition: (text) => parseConditionClause(text, card),
         reflexive: (text, xBound) => parseReflexiveAbility(text, card, xBound),
+        triggered: (text) => {
+          const [only, ...more] = parseTriggerLine(text, card) ?? [];
+          return only === undefined || more.length > 0 ? null : only;
+        },
       });
   if (form !== null) {
     if (doOnceEachTurn && form.optional !== true) return null;
@@ -7252,6 +7305,7 @@ export function parseTriggerLine(line: string, card: OracleCard): Ability[] | nu
       } as TriggerSpec,
       optional: form.optional === true,
       targets: form.targets,
+      ...(form.targetsX === undefined ? {} : { targetsX: form.targetsX }),
       effects: form.effects,
       ...(triggersOncePerTurn ? { triggersOncePerTurn: true as const } : {}),
       ...(doOnceEachTurn ? { doOnceEachTurn: true as const } : {}),
@@ -8025,6 +8079,8 @@ export function parseEffectSentence(
       parseEffectSentence(text, args[1], args[2], { ...args[3], ...more }),
     );
   if (moment !== null) return moment;
+  const optional = parseOptionalTargetSentence(plain, args[3] ?? {});
+  if (optional !== null) return optional;
   const lower = args[0].toLowerCase().replace(/’/g, "'");
   // "Its controller investigates" (Fateful Absence): that player creates a Clue (CR 701.16a).
   if (/^its controller investigates\.?$/.test(lower))

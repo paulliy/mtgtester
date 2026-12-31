@@ -1,0 +1,59 @@
+{
+  "schemaVersion": 1,
+  "card": "Halo Forager",
+  "supportCards": [
+    {
+      "name": "Scenario Salve",
+      "typeLine": "Sorcery",
+      "manaCost": "{1}",
+      "oracleText": "You gain 3 life."
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "halo-forager-casts-from-a-graveyard",
+      "title": "Halo Forager: a spell with mana value X",
+      "clauses": [2],
+      "instructions": ["Cast Halo Forager, pay X = 1 and cast Scenario Salve from P2's graveyard."],
+      "expectedOutcome": "P1 gains 3 life, and Scenario Salve is exiled.",
+      "seats": {
+        "P1": {
+          "hand": ["Halo Forager"],
+          "battlefield": ["Island", "Swamp", "Swamp", "Swamp"]
+        },
+        "P2": {
+          "graveyard": ["Scenario Salve"]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/^Cast Halo Forager/"
+        },
+        {
+          "player": "P1",
+          "choose": "/^Pay X=1/"
+        },
+        {
+          "player": "P1",
+          "choose": "/^(Yes|Use|Pay|Copy|Exile|Put|Add|Do|Return|Sacrifice|Look)/"
+        }
+      ],
+      "expect": [
+        {
+          "life": {
+            "player": "P1",
+            "equals": 43
+          }
+        },
+        {
+          "zone": {
+            "player": "P2",
+            "zone": "exile",
+            "has": ["Scenario Salve"]
+          }
+        }
+      ]
+    }
+  ]
+}

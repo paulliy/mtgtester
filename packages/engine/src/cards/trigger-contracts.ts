@@ -38,6 +38,7 @@ export function triggerEventFamily(
     case 'becomesBlocked':
     case 'blockedByCreature':
     case 'connives':
+    case 'explores':
     case 'dealtDamageBySource':
     case 'dealsCombatDamageToCreature':
     case 'dealsCombatDamageToPlayer':
@@ -79,6 +80,7 @@ export function triggerEventFamily(
       return 'step';
     case 'gainsLife':
     case 'losesLife':
+    case 'paysLife':
     case 'drawsCard':
     case 'foretells':
     case 'scries':
@@ -136,6 +138,7 @@ export function triggerProvidesEventPlayer(when: TriggerHead['when']): boolean {
     case 'castsSpell':
     case 'gainsLife':
     case 'losesLife':
+    case 'paysLife':
     case 'drawsCard':
     case 'foretells':
     case 'scries':
@@ -170,6 +173,7 @@ export function triggerProvidesEventPlayer(when: TriggerHead['when']): boolean {
     case 'becomesBlocked':
     case 'blockedByCreature':
     case 'connives':
+    case 'explores':
     case 'dealsCombatDamageToCreature':
     case 'becomesTapped':
     case 'becomesUntapped':
@@ -213,6 +217,7 @@ export function validateTriggerHead(value: unknown, path: string, issues: Author
     'condition',
     // "During your turn" (Kishla Skimmer) is part of a graveyard event, as an attack's are.
     ...(head['when'] === 'attacks' ||
+    head['when'] === 'dealsCombatDamageToPlayer' ||
     head['when'] === 'leavesGraveyard' ||
     head['when'] === 'gainsLife' ||
     head['when'] === 'becomesUntapped' ||
@@ -230,9 +235,11 @@ export function validateTriggerHead(value: unknown, path: string, issues: Author
           'entersUntapped',
           'entersTapped',
           'toYou',
+          'perCounter',
           'targetedBy',
           'entersFrom',
           'entersWithoutManaSpentToCast',
+          'entersNotFromYourHand',
           'leavesTo',
           'defendingPlayerIsEventPlayer',
           'attackingPlayerIsEventPlayer',
@@ -347,7 +354,9 @@ export function validateTriggerHead(value: unknown, path: string, issues: Author
     if (
       head['toYou'] !== undefined &&
       (head['toYou'] !== true ||
-        !['dealsCombatDamageToPlayer', 'dealsDamageToPlayer'].includes(String(head['when'])))
+        !['dealsCombatDamageToPlayer', 'dealsDamageToPlayer', 'attacksUnblocked'].includes(
+          String(head['when']),
+        ))
     )
       issues.push({
         path: `${path}.toYou`,
@@ -363,7 +372,8 @@ export function validateTriggerHead(value: unknown, path: string, issues: Author
       });
     if (
       head['attacksPlayer'] !== undefined &&
-      (head['attacksPlayer'] !== true || head['when'] !== 'attacks')
+      (head['attacksPlayer'] !== true ||
+        !['attacks', 'attacksUnblocked'].includes(String(head['when'])))
     )
       issues.push({
         path: `${path}.attacksPlayer`,
@@ -468,11 +478,17 @@ export function validateTriggerHead(value: unknown, path: string, issues: Author
     if (
       head['subjectControllerIsEventPlayer'] !== undefined &&
       (head['subjectControllerIsEventPlayer'] !== true ||
-        !['dies', 'enters', 'leavesBattlefield', 'dealtDamage', 'becomesUntapped'].includes(
-          head['when'] as string,
-        ) ||
+        ![
+          'dies',
+          'enters',
+          'leavesBattlefield',
+          'dealtDamage',
+          'becomesUntapped',
+          'attacksUnblocked',
+        ].includes(head['when'] as string) ||
         (head['subject'] as { kind?: string } | undefined)?.kind !== 'permanent' ||
-        head['aggregate'] !== undefined)
+        // One player attacks at a time, so the group's creatures share a controller.
+        (head['aggregate'] !== undefined && head['when'] !== 'attacksUnblocked'))
     )
       issues.push({
         path: `${path}.subjectControllerIsEventPlayer`,
@@ -517,6 +533,7 @@ export function validateTriggerHead(value: unknown, path: string, issues: Author
       ['noncombat', true, 'dealtDamage'],
       ['objectIsDamaged', true, 'dealsCombatDamageToCreature'],
       ['firstTimeThisTurn', true, 'countersPut'],
+      ['perCounter', true, 'countersPut'],
       ['toEnchantedPlayer', true, 'dealsCombatDamageToPlayer'],
       ['damagedBySourceThisTurn', true, 'dies'],
       ['cardFrom', 'library', 'putIntoGraveyardFromAnywhere'],
@@ -547,7 +564,7 @@ export function validateTriggerHead(value: unknown, path: string, issues: Author
     if (head['oncePerTurn'] !== undefined && head['oncePerTurn'] !== true)
       issues.push({ path: `${path}.oncePerTurn`, message: 'once each turn is a flag' });
   } else if (family === 'cast') {
-    if (!['you', 'opponent', 'each'].includes(head['caster'] as string))
+    if (!['you', 'opponent', 'each', 'enchanted'].includes(head['caster'] as string))
       issues.push({
         path: `${path}.caster`,
         message: 'spell trigger requires an explicit caster scope',
@@ -649,6 +666,7 @@ export function validateTriggerHead(value: unknown, path: string, issues: Author
       head['when'] === 'searchesLibrary'
         ? ['you', 'each', 'opponent']
         : head['when'] === 'foretells' ||
+            head['when'] === 'paysLife' ||
             head['when'] === 'scries' ||
             head['when'] === 'countersSpell' ||
             head['when'] === 'proliferates' ||

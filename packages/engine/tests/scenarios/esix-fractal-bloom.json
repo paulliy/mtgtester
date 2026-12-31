@@ -1,0 +1,58 @@
+{
+  "schemaVersion": 1,
+  "card": "Esix, Fractal Bloom",
+  "supportCards": [
+    {
+      "name": "Scenario Titan",
+      "typeLine": "Creature — Giant",
+      "manaCost": "{5}",
+      "oracleText": "",
+      "power": "5",
+      "toughness": "5"
+    },
+    {
+      "name": "Scenario Rally",
+      "typeLine": "Sorcery",
+      "manaCost": "{W}",
+      "oracleText": "Create two 1/1 white Soldier creature tokens."
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "esix-copies-a-titan",
+      "title": "Esix, Fractal Bloom: soldiers grow into titans",
+      "clauses": [2],
+      "instructions": [
+        "Cast Scenario Rally, which would create two Soldiers.",
+        "Create copies of Scenario Titan instead."
+      ],
+      "expectedOutcome": "You have three Scenario Titans.",
+      "seats": {
+        "P1": {
+          "hand": ["Scenario Rally"],
+          "battlefield": ["Esix, Fractal Bloom", "Scenario Titan", "Plains"]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/^Cast Scenario Rally/"
+        },
+        {
+          "player": "P1",
+          "choose": "/Scenario Titan/"
+        }
+      ],
+      "expect": [
+        {
+          "zone": {
+            "player": "P1",
+            "zone": "battlefield",
+            "has": ["Scenario Titan", "Scenario Titan", "Scenario Titan"],
+            "lacks": ["Soldier"]
+          }
+        }
+      ]
+    }
+  ]
+}

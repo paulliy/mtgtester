@@ -51,10 +51,10 @@ describe('batch 36', () => {
   });
 
   it('batch36-refusals', () => {
-    // "Except it's legendary" adds a supertype, which the token copy can't.
+    // "Except it's snow" adds a supertype the token copy can't.
     expect(
       probe(
-        "{3}, {T}: Create a token that's a copy of target artifact you control, except it's legendary.",
+        "{3}, {T}: Create a token that's a copy of target artifact you control, except it's snow.",
       ).modeled,
     ).toBe(false);
     // A card in exile is neither a permanent nor a graveyard card to copy.

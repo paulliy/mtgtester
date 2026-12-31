@@ -85,6 +85,8 @@ export function expireDepartedPlayerEffects(ctx: GameContext): void {
     s.attackLifeTaxes = s.attackLifeTaxes.filter((entry) => !ends(entry.expires));
   if (s.blockRestrictions !== undefined)
     s.blockRestrictions = s.blockRestrictions.filter((entry) => !ends(entry.expires));
+  if (s.noncreatureSpellBans !== undefined)
+    s.noncreatureSpellBans = s.noncreatureSpellBans.filter((entry) => !ends(entry.expires));
   s.effects = s.effects.filter((entry) => entry.expires === undefined || !ends(entry.expires));
   for (const perm of [...s.battlefield, ...(s.phasedOut ?? []).map((record) => record.permanent)]) {
     if (perm.goadedBy === undefined) continue;
@@ -196,6 +198,14 @@ function forgetLastTurn(ctx: GameContext, ap: EnginePlayerState): void {
     ctx.state.effects = ctx.state.effects.filter(
       (entry) =>
         entry.expires?.kind !== 'untilNextTurn' ||
+        entry.expires.playerId !== ap.id ||
+        entry.expires.setTurn >= ctx.state.turnNumber,
+    );
+
+  if (ctx.state.namedSpellBans !== undefined)
+    ctx.state.namedSpellBans = ctx.state.namedSpellBans.filter(
+      (entry) =>
+        entry.expires.kind !== 'untilNextTurn' ||
         entry.expires.playerId !== ap.id ||
         entry.expires.setTurn >= ctx.state.turnNumber,
     );

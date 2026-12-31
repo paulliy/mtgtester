@@ -186,7 +186,7 @@ describe('mana payment shared resources and source lifetimes', () => {
       }),
     );
     expect(player.graveyard.some((p) => p.cardId === fodder.cardId)).toBe(true);
-    expect(player.manaEntries).toEqual([{ symbol: 'C' }]);
+    expect(player.manaEntries).toEqual([{ symbol: 'C', fromArtifact: true }]);
     expect(ctx.state.stack.some((p) => p.description.includes(ring.name))).toBe(true);
   });
 });

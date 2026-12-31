@@ -1,0 +1,57 @@
+{
+  "schemaVersion": 1,
+  "card": "Gogo, Master of Mimicry",
+  "supportCards": [
+    {
+      "name": "Scenario Mender",
+      "typeLine": "Creature — Cleric",
+      "manaCost": "{1}",
+      "oracleText": "{T}: You gain 2 life.",
+      "power": "1",
+      "toughness": "1"
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "gogo-mimics-twice",
+      "title": "Gogo: anything you can do, twice",
+      "clauses": [1],
+      "instructions": [
+        "Activate Scenario Mender.",
+        "In response, activate Gogo with X = 2, targeting that ability."
+      ],
+      "expectedOutcome": "You’re at 46 life.",
+      "seats": {
+        "P1": {
+          "battlefield": [
+            "Gogo, Master of Mimicry",
+            "Scenario Mender",
+            "Island",
+            "Island",
+            "Island",
+            "Island"
+          ]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/^Scenario Mender: /"
+        },
+        {
+          "player": "P1",
+          "choose": "/^Gogo.*X=2/",
+          "targets": ["Scenario Mender — {T}: You gain 2 life."]
+        }
+      ],
+      "expect": [
+        {
+          "life": {
+            "player": "P1",
+            "equals": 46
+          }
+        }
+      ]
+    }
+  ]
+}

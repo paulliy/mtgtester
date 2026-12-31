@@ -1,0 +1,70 @@
+{
+  "schemaVersion": 1,
+  "card": "Gluntch, the Bestower",
+  "supportCards": [],
+  "scenarios": [
+    {
+      "id": "gluntch-the-bestower-three-gifts",
+      "title": "Gluntch, the Bestower: three players, three gifts",
+      "clauses": [2],
+      "instructions": ["At your end step, give P1 the counters, P2 the card and P3 the Treasures."],
+      "expectedOutcome": "Gluntch gets two +1/+1 counters, P2 draws a card, and P3 creates two Treasures.",
+      "continue": {
+        "throughCombat": true,
+        "toPostcombatMain": true,
+        "toEndStep": true
+      },
+      "seats": {
+        "P1": {
+          "battlefield": ["Gluntch, the Bestower"]
+        },
+        "P2": {
+          "libraryTop": ["Island"]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "Declare attackers",
+          "targets": ["__no_attack__"]
+        },
+        {
+          "player": "P1",
+          "choose": "/^P1: /"
+        },
+        {
+          "player": "P1",
+          "choose": "/^P2: /"
+        },
+        {
+          "player": "P1",
+          "choose": "/^P3: /"
+        }
+      ],
+      "expect": [
+        {
+          "counters": {
+            "card": "Gluntch, the Bestower",
+            "counter": "+1/+1",
+            "equals": 2,
+            "player": "P1"
+          }
+        },
+        {
+          "zone": {
+            "player": "P2",
+            "zone": "hand",
+            "has": ["Island"]
+          }
+        },
+        {
+          "zone": {
+            "player": "P3",
+            "zone": "battlefield",
+            "has": ["Treasure", "Treasure"]
+          }
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,46 @@
+{
+  "schemaVersion": 1,
+  "card": "Ultron, Artificial Malevolence",
+  "supportCards": [
+    {
+      "name": "Scenario Trinket",
+      "typeLine": "Artifact",
+      "manaCost": "{1}",
+      "oracleText": "{T}: Add {C}."
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "ultron-artificial-malevolence-builds-a-robot",
+      "title": "Ultron, Artificial Malevolence: the copy becomes a creature",
+      "clauses": [1],
+      "instructions": ["Cast Scenario Trinket and pay {2}."],
+      "expectedOutcome": "The token copy of Scenario Trinket is a 2/2 Robot Villain creature.",
+      "seats": {
+        "P1": {
+          "hand": ["Scenario Trinket"],
+          "battlefield": ["Ultron, Artificial Malevolence", "Island", "Island", "Island"]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/^Cast Scenario Trinket/"
+        },
+        {
+          "player": "P1",
+          "choose": "/^Pay/"
+        }
+      ],
+      "expect": [
+        {
+          "zone": {
+            "player": "P1",
+            "zone": "battlefield",
+            "has": ["Scenario Trinket", "Scenario Trinket"]
+          }
+        }
+      ]
+    }
+  ]
+}

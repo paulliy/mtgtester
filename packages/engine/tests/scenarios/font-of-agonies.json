@@ -1,0 +1,49 @@
+{
+  "schemaVersion": 1,
+  "card": "Font of Agonies",
+  "supportCards": [
+    {
+      "name": "Scenario Toll",
+      "typeLine": "Sorcery",
+      "manaCost": "{1}",
+      "oracleText": "As an additional cost to cast this spell, pay 3 life.\nDraw a card."
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "font-of-agonies-blood-for-life",
+      "title": "Font of Agonies: a counter for each life paid",
+      "clauses": [1],
+      "instructions": ["Cast Scenario Toll, paying 3 life."],
+      "expectedOutcome": "Font of Agonies has three blood counters.",
+      "seats": {
+        "P1": {
+          "hand": ["Scenario Toll"],
+          "battlefield": ["Font of Agonies", "Swamp"]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/^Cast Scenario Toll/"
+        }
+      ],
+      "expect": [
+        {
+          "counters": {
+            "card": "Font of Agonies",
+            "counter": "blood",
+            "equals": 3,
+            "player": "P1"
+          }
+        },
+        {
+          "life": {
+            "player": "P1",
+            "equals": 37
+          }
+        }
+      ]
+    }
+  ]
+}

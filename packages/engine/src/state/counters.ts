@@ -28,6 +28,7 @@ export const KEYWORD_COUNTERS: Readonly<Record<string, KeywordAbility>> = {
   lifelink: 'lifelink',
   menace: 'menace',
   reach: 'reach',
+  shadow: 'shadow',
   trample: 'trample',
   vigilance: 'vigilance',
 };

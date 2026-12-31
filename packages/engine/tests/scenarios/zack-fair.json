@@ -1,0 +1,79 @@
+{
+  "schemaVersion": 1,
+  "card": "Zack Fair",
+  "supportCards": [
+    {
+      "name": "Scenario Bear",
+      "typeLine": "Creature — Bear",
+      "manaCost": "{1}",
+      "oracleText": "",
+      "power": "2",
+      "toughness": "2"
+    },
+    {
+      "name": "Scenario Sword",
+      "typeLine": "Artifact — Equipment",
+      "manaCost": "{1}",
+      "oracleText": "Equipped creature gets +1/+1.\nEquip {3}"
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "zack-fair-hands-on-the-sword",
+      "title": "Zack Fair: my living legacy",
+      "clauses": [2],
+      "instructions": ["Activate Zack Fair, targeting Scenario Bear."],
+      "expectedOutcome": "Scenario Bear has two +1/+1 counters and Scenario Sword, so it’s 5/5 with indestructible.",
+      "seats": {
+        "P1": {
+          "battlefield": [
+            {
+              "card": "Zack Fair",
+              "counters": {
+                "+1/+1": 2
+              }
+            },
+            {
+              "card": "Scenario Sword",
+              "attachedTo": {
+                "player": "P1",
+                "card": "Zack Fair"
+              }
+            },
+            "Scenario Bear",
+            "Plains"
+          ]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/^Zack Fair: /",
+          "targets": ["Scenario Bear"]
+        }
+      ],
+      "expect": [
+        {
+          "stats": {
+            "card": "Scenario Bear",
+            "power": 5,
+            "toughness": 5
+          }
+        },
+        {
+          "keywords": {
+            "card": "Scenario Bear",
+            "has": ["indestructible"]
+          }
+        },
+        {
+          "zone": {
+            "player": "P1",
+            "zone": "graveyard",
+            "has": ["Zack Fair"]
+          }
+        }
+      ]
+    }
+  ]
+}

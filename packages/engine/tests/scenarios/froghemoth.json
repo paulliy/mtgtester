@@ -1,0 +1,77 @@
+{
+  "schemaVersion": 1,
+  "card": "Froghemoth",
+  "supportCards": [
+    {
+      "name": "Scenario Bear",
+      "typeLine": "Creature — Bear",
+      "manaCost": "{1}",
+      "power": "2",
+      "toughness": "2"
+    },
+    {
+      "name": "Scenario Salve",
+      "typeLine": "Sorcery",
+      "manaCost": "{1}",
+      "oracleText": "You gain 3 life."
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "froghemoth-eats-a-graveyard",
+      "title": "Froghemoth: counters and life",
+      "clauses": [2],
+      "instructions": ["Attack P2 and target both cards in P2's graveyard."],
+      "expectedOutcome": "Scenario Bear is a creature card, so Froghemoth gets a +1/+1 counter. Scenario Salve isn't, so P1 gains 1 life.",
+      "continue": {
+        "throughCombat": true
+      },
+      "seats": {
+        "P1": {
+          "battlefield": ["Froghemoth"]
+        },
+        "P2": {
+          "graveyard": ["Scenario Bear", "Scenario Salve"]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "Declare attackers",
+          "targets": ["P2"]
+        },
+        {
+          "player": "P1",
+          "choose": "Target Scenario Bear"
+        },
+        {
+          "player": "P1",
+          "choose": "Target Scenario Salve"
+        }
+      ],
+      "expect": [
+        {
+          "counters": {
+            "card": "Froghemoth",
+            "counter": "+1/+1",
+            "equals": 1,
+            "player": "P1"
+          }
+        },
+        {
+          "life": {
+            "player": "P1",
+            "equals": 41
+          }
+        },
+        {
+          "zone": {
+            "player": "P2",
+            "zone": "exile",
+            "has": ["Scenario Bear", "Scenario Salve"]
+          }
+        }
+      ]
+    }
+  ]
+}

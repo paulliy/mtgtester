@@ -1,0 +1,71 @@
+{
+  "schemaVersion": 1,
+  "card": "Sovereign Okinec Ahau",
+  "supportCards": [
+    {
+      "name": "Scenario Bear",
+      "typeLine": "Creature — Bear",
+      "manaCost": "{1}",
+      "power": "2",
+      "toughness": "2"
+    },
+    {
+      "name": "Scenario Blade",
+      "typeLine": "Artifact — Equipment",
+      "manaCost": "{1}",
+      "oracleText": "Equipped creature gets +1/+0.\nEquip {1}"
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "sovereign-okinec-ahau-keeps-the-difference",
+      "title": "Sovereign Okinec Ahau: counters for power above base",
+      "clauses": [2],
+      "instructions": [
+        "Attack P2 with Sovereign Okinec Ahau while Scenario Bear, equipped with Scenario Blade, stays home."
+      ],
+      "expectedOutcome": "Scenario Bear has 1 power above its base, so it gets a +1/+1 counter. Okinec Ahau gets none.",
+      "continue": {
+        "throughCombat": true
+      },
+      "seats": {
+        "P1": {
+          "battlefield": [
+            "Sovereign Okinec Ahau",
+            "Scenario Bear",
+            {
+              "card": "Scenario Blade",
+              "attachedTo": {
+                "player": "P1",
+                "card": "Scenario Bear"
+              }
+            }
+          ]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "Declare attackers",
+          "targets": ["P2", "__no_attack__"]
+        }
+      ],
+      "expect": [
+        {
+          "counters": {
+            "card": "Scenario Bear",
+            "counter": "+1/+1",
+            "equals": 1,
+            "player": "P1"
+          }
+        },
+        {
+          "life": {
+            "player": "P2",
+            "equals": 37
+          }
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,64 @@
+{
+  "schemaVersion": 1,
+  "card": "Osteomancer Adept",
+  "supportCards": [
+    {
+      "name": "Scenario Brute",
+      "typeLine": "Creature — Ogre",
+      "manaCost": "{3}",
+      "oracleText": "",
+      "power": "4",
+      "toughness": "4"
+    },
+    {
+      "name": "Scenario Ration",
+      "typeLine": "Artifact — Food",
+      "manaCost": "{1}",
+      "oracleText": ""
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "osteomancer-adept-feeds-a-brute",
+      "title": "Osteomancer Adept: a snack brings it back",
+      "clauses": [2],
+      "instructions": [
+        "Activate Osteomancer Adept.",
+        "Cast Scenario Brute from your graveyard, sacrificing Scenario Ration to forage."
+      ],
+      "expectedOutcome": "Scenario Brute is on the battlefield with a finality counter.",
+      "seats": {
+        "P1": {
+          "battlefield": ["Osteomancer Adept", "Scenario Ration", "Swamp", "Swamp", "Swamp"],
+          "graveyard": ["Scenario Brute"]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/^Osteomancer Adept: /"
+        },
+        {
+          "player": "P1",
+          "choose": "/^Cast Scenario Brute/"
+        }
+      ],
+      "expect": [
+        {
+          "counters": {
+            "card": "Scenario Brute",
+            "counter": "finality",
+            "equals": 1
+          }
+        },
+        {
+          "zone": {
+            "player": "P1",
+            "zone": "graveyard",
+            "has": ["Scenario Ration"]
+          }
+        }
+      ]
+    }
+  ]
+}

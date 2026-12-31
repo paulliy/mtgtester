@@ -1,0 +1,58 @@
+{
+  "schemaVersion": 1,
+  "card": "Merfolk Cave-Diver",
+  "supportCards": [
+    {
+      "name": "Scenario Scout",
+      "typeLine": "Creature — Scout",
+      "manaCost": "{1}",
+      "power": "1",
+      "toughness": "1",
+      "oracleText": "When this creature enters, target creature you control explores."
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "merfolk-cave-diver-explored",
+      "title": "Merfolk Cave-Diver: +1/+0 and unblockable",
+      "clauses": [1],
+      "instructions": ["Cast Scenario Scout, whose explore reveals Plains."],
+      "expectedOutcome": "Merfolk Cave-Diver gets +1/+0, and P1 has Plains.",
+      "seats": {
+        "P1": {
+          "hand": ["Scenario Scout"],
+          "battlefield": ["Merfolk Cave-Diver", "Island"],
+          "libraryTop": ["Plains"]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/^Cast Scenario Scout/"
+        },
+        {
+          "player": "P1",
+          "choose": "/^Targets for/",
+          "targets": ["Scenario Scout"]
+        }
+      ],
+      "expect": [
+        {
+          "stats": {
+            "card": "Merfolk Cave-Diver",
+            "power": 3,
+            "toughness": 4,
+            "player": "P1"
+          }
+        },
+        {
+          "zone": {
+            "player": "P1",
+            "zone": "hand",
+            "has": ["Plains"]
+          }
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,59 @@
+{
+  "schemaVersion": 1,
+  "card": "Zara, Renegade Recruiter",
+  "supportCards": [
+    {
+      "name": "Scenario Ogre",
+      "typeLine": "Creature — Ogre",
+      "manaCost": "{3}",
+      "power": "4",
+      "toughness": "4"
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "zara-renegade-recruiter-borrowed-from-their-hand",
+      "title": "Zara, Renegade Recruiter: their creature attacks them",
+      "clauses": [2],
+      "instructions": ["Attack P2 and put Scenario Ogre from P2's hand onto the battlefield."],
+      "expectedOutcome": "Scenario Ogre attacks P2, who loses 8 life.",
+      "continue": {
+        "throughCombat": true
+      },
+      "seats": {
+        "P1": {
+          "battlefield": ["Zara, Renegade Recruiter"]
+        },
+        "P2": {
+          "hand": ["Scenario Ogre"]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "Declare attackers",
+          "targets": ["P2"]
+        },
+        {
+          "player": "P1",
+          "choose": "/Scenario Ogre/"
+        }
+      ],
+      "expect": [
+        {
+          "zone": {
+            "player": "P1",
+            "zone": "battlefield",
+            "has": ["Scenario Ogre"]
+          }
+        },
+        {
+          "life": {
+            "player": "P2",
+            "equals": 32
+          }
+        }
+      ]
+    }
+  ]
+}

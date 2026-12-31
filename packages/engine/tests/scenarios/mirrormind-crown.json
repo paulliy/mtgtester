@@ -1,0 +1,68 @@
+{
+  "schemaVersion": 1,
+  "card": "Mirrormind Crown",
+  "supportCards": [
+    {
+      "name": "Scenario Titan",
+      "typeLine": "Creature — Giant",
+      "manaCost": "{5}",
+      "oracleText": "",
+      "power": "5",
+      "toughness": "5"
+    },
+    {
+      "name": "Scenario Rally",
+      "typeLine": "Sorcery",
+      "manaCost": "{W}",
+      "oracleText": "Create two 1/1 white Soldier creature tokens."
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "mirrormind-crown-copies-the-wearer",
+      "title": "Mirrormind Crown: copies of the wearer",
+      "clauses": [1],
+      "instructions": [
+        "Cast Scenario Rally, which would create two Soldiers.",
+        "Create copies of Scenario Titan, the equipped creature, instead."
+      ],
+      "expectedOutcome": "You have three Scenario Titans.",
+      "seats": {
+        "P1": {
+          "hand": ["Scenario Rally"],
+          "battlefield": [
+            "Scenario Titan",
+            {
+              "card": "Mirrormind Crown",
+              "attachedTo": {
+                "player": "P1",
+                "card": "Scenario Titan"
+              }
+            },
+            "Plains"
+          ]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/^Cast Scenario Rally/"
+        },
+        {
+          "player": "P1",
+          "choose": "/Scenario Titan/"
+        }
+      ],
+      "expect": [
+        {
+          "zone": {
+            "player": "P1",
+            "zone": "battlefield",
+            "has": ["Scenario Titan", "Scenario Titan", "Scenario Titan"],
+            "lacks": ["Soldier"]
+          }
+        }
+      ]
+    }
+  ]
+}

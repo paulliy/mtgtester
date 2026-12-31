@@ -26,7 +26,8 @@ import {
   type Selector,
 } from '../selector';
 import { takesOneObject } from '../source-identity';
-import { FAERIE_ROGUE_1_1, TREASURE } from '../tokens';
+import { creatureToken, FAERIE_ROGUE_1_1, TREASURE } from '../tokens';
+import { parseManaCost } from '../../mana/cost';
 import { constant, type Value } from '../value';
 
 import { parseDynamicCountValue } from './amount';
@@ -65,6 +66,12 @@ const whenCostObject = (selector: Selector, then: Effect[], otherwise: Effect[])
   else: otherwise,
 });
 
+/** A name read off the lowercased line, in the card's own capitals. */
+function printedName(name: string, card: OracleCard): string {
+  const at = card.oracleText.toLowerCase().indexOf(name);
+  return at < 0 ? name : card.oracleText.slice(at, at + name.length);
+}
+
 const thisTurn = (rule: RuleStatic): Effect[] => [
   { op: 'thisTurnAbility', abilities: [], ruleStatics: [rule] },
 ];
@@ -86,7 +93,195 @@ const CONSTRUCTS_YOU_CONTROL: Value = {
   scope: 'you',
 };
 
+const CREATURE = ofType('Creature');
+
 const BLOCKS: readonly (readonly [RegExp, Block])[] = [
+  // Golden Guardian.
+  [
+    /^~ fights another target creature you control\. when (?:this creature|~) dies this turn, return it to the battlefield transformed under your control$/,
+    (_m, slot) => [
+      {
+        op: 'fight',
+        first: 'source',
+        second: slot({ kind: 'creature', controller: 'you', filter: OTHER }),
+      },
+      {
+        op: 'registerDelayedTrigger',
+        when: 'dies',
+        target: 'source',
+        sameObject: true,
+        expiry: 'cleanup',
+        ability: {
+          kind: 'triggered',
+          targets: [],
+          effects: [
+            { op: 'returnDiedTriggerObject', returnUnder: 'sourceController', transformed: true },
+          ],
+          description: 'Return it to the battlefield transformed under your control',
+        },
+      },
+    ],
+  ],
+  // Underdark Rift.
+  [
+    /^roll a d(\d+)\. put target artifact, creature, or planeswalker into its owner's library just beneath the top x cards of that library, where x is the result$/,
+    (m, slot) => [
+      { op: 'rollDie', sides: Number(m[1]) },
+      {
+        op: 'putBeneathLibraryTop',
+        target: slot({
+          kind: 'permanent',
+          filter: anyOf(ofType('Artifact'), CREATURE, ofType('Planeswalker')),
+        }),
+        above: { kind: 'dieRolled' },
+      },
+    ],
+  ],
+  // Gogo, Master of Mimicry.
+  [
+    /^copy target activated or triggered ability you control x times(?:\. you may choose new targets for the copies|, choosing new targets for the copies)$/,
+    (_m, slot) => [
+      {
+        op: 'copyTargetAbility',
+        target: slot({ kind: 'stackObject', controller: 'you', stackKind: 'ability' }),
+        count: { kind: 'xValue' },
+        newTargets: true,
+      },
+    ],
+  ],
+  // Zack Fair.
+  [
+    /^target creature you control gains indestructible until end of turn\. put ~'s counters on that creature and attach an equipment that was attached to ~ to that creature$/,
+    (_m, slot) => {
+      const target = slot({ kind: 'creature', controller: 'you' });
+      return [
+        { op: 'grantKeywordUntilEot', target, keyword: 'indestructible' },
+        { op: 'passOnCountersAndEquipment', target },
+      ];
+    },
+  ],
+  // Gilraen, Dúnedain Protector.
+  [
+    /^exile another target creature you control\. you may return that card to the battlefield under its owner's control\. if you don't, at the beginning of the next end step, return that card to the battlefield under its owner's control with a vigilance counter and a lifelink counter on it$/,
+    (_m, slot) => [
+      {
+        op: 'exileThenReturnNowOrLater',
+        target: slot({ kind: 'creature', controller: 'you', filter: OTHER }),
+        laterCounters: ['vigilance', 'lifelink'],
+      },
+    ],
+  ],
+  // Eladamri, Korvecdal.
+  [
+    /^reveal a card from your hand or the top card of your library\. if you reveal a creature card this way, put it onto the battlefield$/,
+    () => [{ op: 'revealOneToBattlefield', cardType: 'Creature' }],
+  ],
+  // Hidetsugu, Devouring Chaos.
+  [
+    /^exile the top card of your library\. you may play that card this turn\. when you exile a nonland card this way, ~ deals damage equal to the exiled card's mana value to any target$/,
+    () => [
+      {
+        op: 'exileTopNPlayableUntilEot',
+        count: constant(1),
+        ifExiled: [
+          {
+            land: false,
+            then: [
+              {
+                op: 'reflexiveTrigger',
+                then: {
+                  kind: 'triggered',
+                  targets: [{ kind: 'anyTarget' }],
+                  effects: [{ op: 'dealDamage', target: 0, amount: { kind: 'xValue' } }],
+                  description:
+                    "It deals damage equal to the exiled card's mana value to any target",
+                },
+              },
+            ],
+          },
+        ],
+      },
+    ],
+  ],
+  // Minas Morgul, Dark Fortress.
+  [
+    /^put a shadow counter on target creature\. for as long as that creature has a shadow counter on it, it's a wraith in addition to its other types$/,
+    (_m, slot) => {
+      const target = slot({ kind: 'creature' });
+      return [
+        { op: 'putCounters', target, counter: 'shadow', count: 1 },
+        { op: 'addSubtypeWhileCounter', target, counter: 'shadow', subtype: 'Wraith' },
+      ];
+    },
+  ],
+  // Wishing Well.
+  [
+    new RegExp(
+      `^put a coin counter on ${SELF}\\. when you do, you may cast target instant or sorcery card with mana value equal to the number of coin counters on ${SELF} from your graveyard without paying its mana cost, exiling it if it would be put into your graveyard$`,
+    ),
+    () => [
+      {
+        op: 'putCountersOnSourceThenReflexive',
+        counter: 'coin',
+        count: 1,
+        then: {
+          kind: 'triggered',
+          targets: [
+            {
+              kind: 'cardInGraveyard',
+              graveyardOwnerScope: 'controller',
+              filter: allOf(anyOf(ofType('Instant'), ofType('Sorcery')), { kind: 'manaValueIsX' }),
+            },
+          ],
+          targetsX: { kind: 'countersOnSelf', counter: 'coin' },
+          effects: [
+            {
+              op: 'castTargetFromGraveyardFree',
+              target: 0,
+              exileInstead: true,
+              optional: true,
+            },
+          ],
+          description: 'You may cast target instant or sorcery card without paying its mana cost',
+        },
+      },
+    ],
+  ],
+  // Conduit of Worlds.
+  [
+    /^choose target nonland permanent card in your graveyard\. if you haven't cast a spell this turn, you may cast that card\. if you do, you can't cast additional spells this turn$/,
+    (_m, slot) => [
+      {
+        op: 'castFromGraveyardAsOnlySpell',
+        target: slot({
+          kind: 'cardInGraveyard',
+          graveyardOwnerScope: 'controller',
+          filter: allOf(
+            not(ofType('Land')),
+            anyOf(...['Artifact', 'Battle', 'Creature', 'Enchantment', 'Planeswalker'].map(ofType)),
+          ),
+        }),
+      },
+    ],
+  ],
+  // Scholar of New Horizons.
+  [
+    /^search your library for a plains card and reveal it\. if an opponent controls more lands than you, you may put that card onto the battlefield tapped\. if you don't put the card onto the battlefield, put it into your hand\. then shuffle$/,
+    () => [
+      {
+        op: 'searchLibrary',
+        filter: ofSubtype('Plains'),
+        destinations: [
+          {
+            zone: 'hand',
+            battlefieldTappedIf: { kind: 'opponentControlsMore', selector: ofType('Land') },
+          },
+        ],
+        reveal: true,
+      },
+      SHUFFLE,
+    ],
+  ],
   // Stardew Valley. Each opponent is "another player", since every player is on their own side.
   [
     /^choose target permanent you control\. draw a card, then another player of your choice may gain control of that permanent$/,
@@ -544,6 +739,119 @@ const BLOCKS: readonly (readonly [RegExp, Block])[] = [
             graveyardOwnerSlot: first,
             filter: ofType('Artifact'),
           }),
+        },
+      ];
+    },
+  ],
+  // Inferno of the Star Mounts.
+  [
+    new RegExp(
+      `^${SELF} gets \\+1/\\+0 until end of turn\\. when its power becomes (\\d+) this way, it deals (\\d+) damage to any target$`,
+    ),
+    (m) => [
+      { op: 'pumpUntilEot', target: 'source', power: 1, toughness: 0 },
+      {
+        op: 'conditionalEffect',
+        condition: {
+          kind: 'compareValues',
+          left: { kind: 'powerOfSource' },
+          cmp: '==',
+          right: constant(Number(m[1])),
+        },
+        then: [
+          {
+            op: 'reflexiveTrigger',
+            then: {
+              kind: 'triggered',
+              targets: [{ kind: 'anyTarget' }],
+              effects: [{ op: 'dealDamage', target: 0, amount: constant(Number(m[2])) }],
+              description: `It deals ${m[2] as string} damage to any target`,
+            },
+          },
+        ],
+        else: [],
+      },
+    ],
+  ],
+  // Cursecloth Wrappings.
+  [
+    /^target creature card in your graveyard gains embalm until end of turn\. the embalm cost is equal to its mana cost$/,
+    (_m, slot) => [
+      {
+        op: 'grantEmbalmUntilEot',
+        target: slot({
+          kind: 'cardInGraveyard',
+          graveyardOwnerScope: 'controller',
+          filter: ofType('Creature'),
+        }),
+      },
+    ],
+  ],
+  // The Grim Captain's Locker.
+  [
+    /^until end of turn, each creature card in your graveyard gains "escape—((?:\{[^}]+\})+), exile (\w+) other cards from your graveyard\."?"?$/,
+    (m) => {
+      const { cost, unsupportedSymbols } = parseManaCost((m[1] as string).toUpperCase());
+      const exileOthers = parseAmount(m[2] as string);
+      return cost === null || unsupportedSymbols.length > 0 || exileOthers === null
+        ? null
+        : [{ op: 'grantEscapeUntilEotEach', selector: ofType('Creature'), cost, exileOthers }];
+    },
+  ],
+  // Osteomancer Adept.
+  [
+    /^until end of turn, you may cast creature spells from your graveyard by foraging in addition to paying their other costs\. if you cast a spell this way, that creature enters with a finality counter on it$/,
+    () => [
+      {
+        op: 'castFromGraveyardByForagingUntilEot',
+        filter: ofType('Creature'),
+        entersWithCounter: 'finality',
+      },
+    ],
+  ],
+  // Helm of Kaldra.
+  [
+    /^if you control equipment named (.+), (.+), and (.+), create kaldra, a legendary 4\/4 colorless avatar creature token\. attach those equipment to it$/,
+    (m, _slot, card) => {
+      const names = m
+        .slice(1, 4)
+        .map((name) => (name === '~' ? card.name : printedName(name, card)));
+      const equipment = (name: string): Selector =>
+        allOf({ kind: 'name', value: name }, ofSubtype('Equipment'), YOURS);
+      return [
+        {
+          op: 'conditionalEffect',
+          condition: {
+            kind: 'allOf',
+            of: names.map((name) => ({
+              kind: 'countPermanents',
+              selector: equipment(name),
+              scope: 'you',
+              cmp: '>=',
+              n: 1,
+            })),
+          },
+          then: [
+            {
+              op: 'createToken',
+              spec: creatureToken({
+                name: 'Kaldra',
+                subtypes: ['Avatar'],
+                colors: [],
+                power: 4,
+                toughness: 4,
+                legendary: true,
+              }),
+              count: constant(1),
+            },
+            // The effect names every Equipment with those names, however many there are.
+            {
+              op: 'attach',
+              what: { matching: anyOf(...names.map(equipment)) },
+              to: 'createdToken',
+            },
+          ],
+          else: [],
         },
       ];
     },

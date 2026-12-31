@@ -326,6 +326,49 @@ export interface MoveDestination {
   becomes?: CharacteristicChange[];
   /** Battlefield only: the Room door its spell was cast as, unlocked as it enters (CR 709.5d). */
   unlockedDoor?: RoomDoor;
+  /**
+   * Battlefield only: "return it to the battlefield transformed" (CR 712.14a): it enters with its
+   * back face up. A card with no such face doesn't move at all (`canEnterTransformed`).
+   */
+  transformed?: true;
+}
+
+/** Whether this card can be put onto the battlefield transformed (CR 712.14a). */
+export function canEnterTransformed(ctx: GameContext, obj: EngineObject): boolean {
+  const back = getDefByOracleId(ctx, obj.oracleId, obj.name).backFace;
+  return back !== undefined && !back.types.some((type) => type === 'Instant' || type === 'Sorcery');
+}
+
+/**
+ * What a card entering transformed is as it enters: its back face, and none of the front's own
+ * as-enters replacements or choices (CR 614.12).
+ */
+function enteringBackFace(def: CardDefinition): CardDefinition {
+  if (def.backFace === undefined) return def;
+  const kept = Object.fromEntries(
+    Object.entries(def).filter(
+      ([key]) => !/^(?:enters|devour)/.test(key) || key === 'entersTapped' || key === 'backFace',
+    ),
+  ) as unknown as CardDefinition;
+  return { ...kept, ...def.backFace };
+}
+
+/** Give a permanent the name, cost and size of the face it now shows. */
+function showFace(perm: EnginePermanent, def: CardDefinition): void {
+  if (def.backFace === undefined) return;
+  const face = perm.transformed ? def.backFace : def;
+  perm.name = face.name;
+  perm.typeLine = face.typeLine;
+  perm.oracleText = perm.transformed ? def.backFace.oracleText : def.backFace.frontOracleText;
+  perm.manaCost = (
+    perm.transformed ? def.backFace.manaCostText : def.backFace.frontManaCostText
+  ) as EnginePermanent['manaCost'];
+  perm.power = face.power;
+  perm.toughness = face.toughness;
+  if (face.cantBlock === true) perm.cantBlock = true;
+  else delete perm.cantBlock;
+  if (face.cantBeBlocked === true) perm.cantBeBlocked = true;
+  else delete perm.cantBeBlocked;
 }
 
 /**
@@ -908,11 +951,13 @@ export function makePermanent(
    */
   counterChoice?: EnteringCounterChoice,
 ): EnginePermanent {
-  const def = selectedPermanentDefinition(
+  const printed = selectedPermanentDefinition(
     getDefByOracleId(ctx, obj.oracleId, obj.name),
     obj.face,
     obj.unlockedDoors,
   );
+  const transformed = obj.entersTransformed === true && printed.backFace !== undefined;
+  const def = transformed ? enteringBackFace(printed) : printed;
   const landFace = mdfcLandFaceFor(ctx, obj);
   // Planeswalkers/battles enter with their printed loyalty/defense (CR 306.5b, 310.6).
   const counters: Record<string, number> = {};
@@ -938,6 +983,7 @@ export function makePermanent(
       : {}),
     // Mana from a Treasure spent to cast it: none when it was not cast, or cast without any.
     treasureManaSpent: (obj as EngineCardObject).treasureManaSpentToCast ?? 0,
+    artifactManaSpent: (obj as EngineCardObject).artifactManaSpentToCast ?? 0,
     colorsOfManaSpent: (obj as EngineCardObject).colorsOfManaSpentToCast ?? 0,
     // How the spell that becomes it was cast (impending's time counters, CR 702.176a): the spell
     // has left the stack, and the permanent isn't on the battlefield yet.
@@ -1024,7 +1070,7 @@ export function makePermanent(
         controllerId: entry.controllerId,
       }),
   );
-  return {
+  const entered: EnginePermanent = {
     ...reincarnate(ctx, obj, 'battlefield'),
     // A face-down permanent has no name (CR 708.2a): every event, prompt and view that names it
     // reads this, so its identity reaches no other player. The definition keeps the real one.
@@ -1034,7 +1080,7 @@ export function makePermanent(
     zone: 'battlefield',
     controllerId,
     defaultControllerId: controllerId,
-    transformed: false,
+    transformed,
     tapped:
       externallyTapped ||
       (entersTappedOverride ?? (faceDown ? false : (landFace?.entersTapped ?? def.entersTapped))),
@@ -1067,6 +1113,8 @@ export function makePermanent(
       ? { wasKicked: true, kicked: true }
       : {}),
   };
+  if (transformed) showFace(entered, printed);
+  return entered;
 }
 
 /** Every attacker a creature is blocking: one, or more when it can block additional creatures. */
@@ -1326,21 +1374,7 @@ export function transformPermanent(ctx: GameContext, perm: EnginePermanent): boo
   perm.transformed = !perm.transformed;
   perm.transformations = (perm.transformations ?? 0) + 1;
   // A copy effect continues to apply when the physical DFC turns over (CR 712.20).
-  if (perm.copyOriginal === undefined) {
-    const face = perm.transformed ? def.backFace : def;
-    perm.name = face.name;
-    perm.typeLine = face.typeLine;
-    perm.oracleText = perm.transformed ? def.backFace.oracleText : def.backFace.frontOracleText;
-    perm.manaCost = (
-      perm.transformed ? def.backFace.manaCostText : def.backFace.frontManaCostText
-    ) as EnginePermanent['manaCost'];
-    perm.power = face.power;
-    perm.toughness = face.toughness;
-    if (face.cantBlock === true) perm.cantBlock = true;
-    else delete perm.cantBlock;
-    if (face.cantBeBlocked === true) perm.cantBeBlocked = true;
-    else delete perm.cantBeBlocked;
-  }
+  if (perm.copyOriginal === undefined) showFace(perm, def);
 
   emit(ctx, 'transform', {
     cardId: perm.cardId,
@@ -1626,6 +1660,8 @@ function* putEntryCountersAfterCopy(
   announcedX: number,
   /** Mana from Treasures spent to cast it, which another permanent's rule may count (Kalain). */
   treasureManaSpent: number,
+  /** The same for artifact sources (Coin of Mastery). */
+  artifactManaSpent: number,
 ): GameGen<void> {
   const totals: Record<string, number> = { ...own };
   const add = (counter: string, count: number) => {
@@ -1635,6 +1671,7 @@ function* putEntryCountersAfterCopy(
     controllerId: perm.controllerId,
     sourceCardId: perm.cardId,
     treasureManaSpent,
+    artifactManaSpent,
     notYetEntered: new Set([...(ctx.enteringTogether ?? []), perm.cardId]),
   };
   const amountOf = (value: number | Value, x: number): number =>
@@ -1931,6 +1968,8 @@ function entersExiledUncast(ctx: GameContext, obj: EngineObject, target: MoveDes
     return false;
   if (target.faceDown === true || target.addTypes?.includes('Creature') === true) return true;
   const printed = getDefByOracleId(ctx, obj.oracleId, obj.name);
+  // Entering transformed, it would be what its back face is (CR 614.12).
+  if (target.transformed === true) return enteringBackFace(printed).types.includes('Creature');
   const face = target.face ?? obj.face;
   if (face === 'back' && printed.alternativeCasts?.some((alt) => alt.landFace !== undefined))
     return false;
@@ -1949,6 +1988,7 @@ export function* moveObject(
     !canBeSacrificed(ctx, obj as EnginePermanent)
   )
     return obj;
+  if (dest.transformed === true && !canEnterTransformed(ctx, obj)) return null;
   let target: MoveDestination = dest;
   if (
     obj.zone === 'stack' &&
@@ -2014,7 +2054,7 @@ export function* moveObject(
   if (from === 'battlefield')
     rememberLeavingSourceTraits(ctx, obj as EnginePermanent, target.lastKnownFacts);
 
-  if (target.zone === 'battlefield' && !target.faceDown) {
+  if (target.zone === 'battlefield' && !target.faceDown && target.transformed !== true) {
     const def = getDefByOracleId(ctx, obj.oracleId, obj.name);
     if (def.subtypes.includes('Aura')) {
       const enchant = def.spellAbility?.targets[0];
@@ -2060,6 +2100,8 @@ export function* moveObject(
     if (ctx.state.temporaryFlashback !== undefined) delete ctx.state.temporaryFlashback[obj.cardId];
     if (ctx.state.graveyardCastThisTurn !== undefined)
       delete ctx.state.graveyardCastThisTurn[obj.cardId];
+    if (ctx.state.temporaryGraveyardCasts !== undefined)
+      delete ctx.state.temporaryGraveyardCasts[obj.cardId];
   }
 
   if (from === 'battlefield' && target.zone === 'graveyard') {
@@ -2093,11 +2135,12 @@ export function* moveObject(
     // the permanent exists, so it is never momentarily tapped-then-untapped — and because the
     // condition may be a choice ("you may pay 2 life"), it is resolved here, in the generator.
     const unlockedDoors = target.unlockedDoor === undefined ? undefined : [target.unlockedDoor];
-    const def = selectedPermanentDefinition(
+    const printed = selectedPermanentDefinition(
       getDefByOracleId(ctx, obj.oracleId, obj.name),
       target.face ?? obj.face,
       unlockedDoors,
     );
+    const def = target.transformed === true ? enteringBackFace(printed) : printed;
     const landFace =
       target.face === 'back'
         ? def.alternativeCasts?.find((alt) => alt.kind === 'mdfc')?.landFace
@@ -2123,10 +2166,11 @@ export function* moveObject(
     }
     if (target.entersTapped === true) entersTappedOverride = true;
     const incoming =
-      target.face !== 'back' && unlockedDoors === undefined
+      target.face !== 'back' && unlockedDoors === undefined && target.transformed !== true
         ? obj
         : {
             ...obj,
+            ...(target.transformed === true ? { entersTransformed: true as const } : {}),
             ...(target.face === 'back' ? { face: 'back' as const } : {}),
             ...(unlockedDoors === undefined ? {} : { unlockedDoors }),
           };
@@ -2298,6 +2342,7 @@ export function* moveObject(
         ],
         (obj as EngineCardObject).announcedX ?? 0,
         (obj as EngineCardObject).treasureManaSpentToCast ?? 0,
+        (obj as EngineCardObject).artifactManaSpentToCast ?? 0,
       );
     }
     if (copyConfigs.length > 0) {
@@ -3101,7 +3146,86 @@ export interface TokenGroup {
   withCounters?: Record<string, number>;
 }
 
-export function tokenReplacementsFor(ctx: GameContext, controllerId: PlayerId): TokenReplacement[] {
+/** A "you may instead create" static of `controllerId` that applies to a creation event now. */
+interface TokenAlternative {
+  id: string;
+  sourceCardId: string;
+  /** What it offers, by the id `chooseTokenAlternatives` returns for each. */
+  offers: { id: string; label: string; spec: () => TokenSpec }[];
+}
+
+function tokenAlternativesFor(ctx: GameContext, controllerId: PlayerId): TokenAlternative[] {
+  const out: TokenAlternative[] = [];
+  for (const [index, entry] of gatherRuleStatics(ctx).entries()) {
+    const rule = entry.static;
+    if (rule.kind !== 'mayCreateTokensInstead' || entry.controllerId !== controllerId) continue;
+    if (rule.first === 'yourTurns' && ctx.state.currentTurnPlayer !== controllerId) continue;
+    if (rule.first !== undefined && ctx.state.createdTokenThisTurn[controllerId] === true) continue;
+    const id = `may:${entry.sourceCardId}:${index}`;
+    const offers: TokenAlternative['offers'] = (rule.alternatives ?? []).map((spec, option) => ({
+      id: `${id}:${option}`,
+      label: `${spec.name} tokens`,
+      spec: () => spec,
+    }));
+    if (rule.copying !== undefined) {
+      const source = ctx.state.battlefield.find((perm) => perm.cardId === entry.sourceCardId);
+      for (const perm of ctx.state.battlefield) {
+        if (rule.copying === 'anotherCreature' ? perm === source : perm.id !== source?.attachedTo)
+          continue;
+        if (!computeCharacteristics(ctx, perm).types.includes('Creature')) continue;
+        offers.push({
+          id: `${id}:${perm.id}`,
+          label: `copies of ${perm.name}`,
+          spec: () => tokenSpecCopying(ctx, perm, false),
+        });
+      }
+    }
+    if (offers.length > 0) out.push({ id, sourceCardId: entry.sourceCardId, offers });
+  }
+  return out;
+}
+
+/** Ask for each "you may instead create" whether to, and which tokens; the chosen offers' ids. */
+function* chooseTokenAlternatives(
+  ctx: GameContext,
+  controllerId: PlayerId,
+  label: string,
+): GameGen<string[]> {
+  const chosen: string[] = [];
+  for (const alternative of withReadScope(ctx, () => tokenAlternativesFor(ctx, controllerId))) {
+    const source = ctx.state.battlefield.find((perm) => perm.cardId === alternative.sourceCardId);
+    const outcome = yield {
+      decisionType: 'general',
+      player: controllerId,
+      prompt: `${source?.name ?? 'Replacement'}: create other tokens instead of ${label}?`,
+      options: [
+        plainOption({
+          type: 'decline',
+          description: `Create ${label}`,
+          verb: `Create ${label}`,
+          role: 'decline',
+        }),
+        ...alternative.offers.map((offer) =>
+          plainOption({
+            type: 'tokenReplacement',
+            description: `Create that many ${offer.label} instead`,
+            verb: `Create ${offer.label}`,
+          }),
+        ),
+      ],
+    };
+    const offer = alternative.offers[outcome.index - 1];
+    if (offer !== undefined) chosen.push(offer.id);
+  }
+  return chosen;
+}
+
+/** `order` also names the "you may instead create" offers its controller took. */
+export function tokenReplacementsFor(
+  ctx: GameContext,
+  controllerId: PlayerId,
+  order: readonly string[] = [],
+): TokenReplacement[] {
   const replacements: TokenReplacement[] = [];
   const perCard = new Map<string, number>();
   const nextId = (cardId: string): string => {
@@ -3140,6 +3264,18 @@ export function tokenReplacementsFor(ctx: GameContext, controllerId: PlayerId): 
       );
     }
   }
+  if (order.some((id) => id.startsWith('may:')))
+    for (const { sourceCardId, offers } of tokenAlternativesFor(ctx, controllerId)) {
+      const taken = offers.find(({ id }) => order.includes(id));
+      if (taken !== undefined)
+        replacements.push({
+          id: taken.id,
+          sourceCardId,
+          kind: 'instead',
+          spec: taken.spec(),
+          requires: 'token',
+        });
+    }
   return replacements;
 }
 
@@ -3329,13 +3465,17 @@ function planTokenCreationIn(
   controllerId: PlayerId,
   order?: readonly string[],
 ): TokenGroup[] {
-  return replaceTokenEvent(initial, tokenReplacementsFor(ctx, controllerId), (applicable) => {
-    for (const id of order ?? []) {
-      const chosen = applicable.find((replacement) => replacement.id === id);
-      if (chosen !== undefined) return chosen;
-    }
-    return defaultTokenReplacement(applicable);
-  });
+  return replaceTokenEvent(
+    initial,
+    tokenReplacementsFor(ctx, controllerId, order),
+    (applicable) => {
+      for (const id of order ?? []) {
+        const chosen = applicable.find((replacement) => replacement.id === id);
+        if (chosen !== undefined) return chosen;
+      }
+      return defaultTokenReplacement(applicable);
+    },
+  );
 }
 
 /**
@@ -3366,9 +3506,10 @@ function* chooseTokenEventOrder(
   const label = initial.every(({ spec }) => spec.name === first.spec.name)
     ? `${total} ${first.spec.name} token${total === 1 ? '' : 's'}`
     : `${total} tokens`;
-  const all = withReadScope(ctx, () => tokenReplacementsFor(ctx, controllerId));
+  const taken = yield* chooseTokenAlternatives(ctx, controllerId, label);
+  const all = withReadScope(ctx, () => tokenReplacementsFor(ctx, controllerId, taken));
   // Doublers and "one of each" give the same tokens in any order.
-  if (all.length < 2 || !all.some((r) => r.kind === 'add' || r.kind === 'instead')) return chosen;
+  if (all.length < 2 || !all.some((r) => r.kind === 'add' || r.kind === 'instead')) return taken;
   const outcomeAfter = (groups: readonly TokenGroup[], first: TokenReplacement): string => {
     const rest = all.filter((r) => r !== first && !chosen.includes(r.id));
     let next = applyTokenReplacement(groups, first);
@@ -3415,7 +3556,7 @@ function* chooseTokenEventOrder(
     groups = applyTokenReplacement(groups, next);
     pending = pending.filter((r) => r !== next);
   }
-  return asked.length === 0 ? [] : chosen;
+  return asked.length === 0 ? taken : chosen;
 }
 
 /**
@@ -3589,7 +3730,7 @@ function plannedTokens(
   return withReadScope(ctx, () =>
     replaceTokenEvent(
       [{ spec, count, named: true }],
-      tokenReplacementsFor(ctx, controllerId).filter(({ kind }) => kind !== 'multiply'),
+      tokenReplacementsFor(ctx, controllerId, order).filter(({ kind }) => kind !== 'multiply'),
       defaultTokenReplacement,
     ),
   );
@@ -3644,7 +3785,7 @@ export function createTokens(
  * (CR 303.4f), though protection still forbids being enchanted by an Aura of that color
  * (CR 702.16d).
  */
-function enchantableHosts(
+export function enchantableHosts(
   ctx: GameContext,
   def: CardDefinition,
   controllerId: PlayerId,
@@ -3735,8 +3876,9 @@ function* attachedTokenGroups(
 export function* createTokensThatMayDevour(
   ...args: Parameters<typeof createTokens>
 ): GameGen<EnginePermanent[]> {
-  const [ctx, spec, count, controllerId, entersTapped = false, multiplied = false, order] = args;
+  const [ctx, spec, count, controllerId, entersTapped = false, multiplied = false] = args;
   if (count <= 0) return [];
+  const order = args[6] ?? (yield* chooseTokenReplacementOrder(ctx, spec, count, controllerId));
   const planned = plannedTokens(ctx, spec, count, controllerId, multiplied, order);
   const attached = yield* attachedTokenGroups(ctx, planned, controllerId);
   const groups = yield* devouringTokenGroups(ctx, attached, controllerId);
@@ -5175,7 +5317,10 @@ function queueObjectEventTriggers(
   const missing = subjects
     .map((s) => s.permanent)
     .filter(
-      (perm) => when !== 'connives' && !ctx.state.battlefield.some((p) => p.cardId === perm.cardId),
+      (perm) =>
+        when !== 'connives' &&
+        when !== 'explores' &&
+        !ctx.state.battlefield.some((p) => p.cardId === perm.cardId),
     );
   const sources = [...ctx.state.battlefield, ...missing];
   if (when === 'enters' || when === 'dies') {
@@ -5391,7 +5536,15 @@ function queueObjectEventTriggers(
           ? grouped.filter((group) =>
               group.every((subject) => (subject.permanent.manaSpentToCast ?? 0) === 0),
             )
-          : grouped;
+          : 'perCounter' in spec && spec.perCounter === true && spec.counter !== undefined
+            ? // "Whenever a -1/-1 counter is put on a creature": two at once trigger it twice.
+              grouped.flatMap((group) => {
+                const put = group[0]?.counterCounts?.[spec.counter as string];
+                return Array<TriggerEventSubject[]>(
+                  Math.max(0, (put?.after ?? 0) - (put?.before ?? 0)),
+                ).fill(group);
+              })
+            : grouped;
 
       // Doubling by the event's cause is decided per firing: in a simultaneous batch, Panharmonicon
       // doubles only a firing for an entering artifact or creature, not one for a land beside it.
@@ -5470,13 +5623,7 @@ function queueObjectEventTriggers(
           const amounts = group.filter((s) => s.amount !== undefined);
           const scope: TriggerScope = {
             ...(spec.aggregate !== undefined ? { triggerCount: group.length } : {}),
-            ...(spec.aggregate !== undefined &&
-            ability.effects.some(
-              (effect) =>
-                effect.op === 'createTokenCopyOfEventGroupMember' ||
-                (effect.op === 'createTokenCopiesOfEach' && effect.eventGroup === true) ||
-                effect.op === 'mayReturnEventGroupMemberToHand',
-            )
+            ...(spec.aggregate !== undefined && readsEventGroup(ability)
               ? { eventGroupIds: group.map((subject) => subject.permanent.id) }
               : {}),
             ...(eventPlayerId !== undefined ? { eventPlayerId } : {}),
@@ -5488,7 +5635,12 @@ function queueObjectEventTriggers(
             // as the ability triggers, so it holds after the attacker leaves (card ruling).
             ...(when === 'attacks' &&
             first.permanent.attacking !== null &&
-            ability.effects.some((effect) => effect.op === 'dealDamageToAttackedDefender')
+            ability.effects.some(
+              (effect) =>
+                effect.op === 'dealDamageToAttackedDefender' ||
+                (effect.op === 'tapAnyNumberThen' &&
+                  effect.then.some((then) => then.op === 'dealDamageToAttackedDefender')),
+            )
               ? {
                   attackDefender: {
                     playerId: first.permanent.attacking,
@@ -5767,6 +5919,14 @@ function matchesEntryRestrictions(
 ): boolean {
   if ('entersUntapped' in spec && spec.entersUntapped === true && permanent.tapped) return false;
   if ('entersTapped' in spec && spec.entersTapped === true && !permanent.tapped) return false;
+  // From the controller's own hand, a card they own (CR 400.3). A token comes from nowhere.
+  if (
+    'entersNotFromYourHand' in spec &&
+    spec.entersNotFromYourHand === true &&
+    permanent.enteredFromZone === 'hand' &&
+    permanent.ownerId === watcherControllerId
+  )
+    return false;
   if ('entersFrom' in spec && spec.entersFrom !== undefined) {
     if (
       permanent.enteredFromZone !== spec.entersFrom.zone &&
@@ -5858,6 +6018,25 @@ function castSpellPower(ctx: GameContext, spell: EngineStackObject): number {
   return power;
 }
 
+const eventGroupReaders = new WeakMap<Ability, boolean>();
+
+/** Whether `ability` uses the permanents of its event, which then have to be remembered. */
+function readsEventGroup(ability: Ability): boolean {
+  let reads = eventGroupReaders.get(ability);
+  if (reads === undefined) {
+    reads =
+      /"op":"(?:createTokenCopyOfEventGroupMember|mayReturnEventGroupMemberToHand|putCountersEventGroup)"|"(?:eventGroup|ofEvent)":true/.test(
+        JSON.stringify(ability.effects),
+      );
+    eventGroupReaders.set(ability, reads);
+  }
+  return reads;
+}
+
+/** Every target chosen for `spell`, one named twice counted twice (CR 115.9a). */
+const spellTargetCount = (spell: EngineStackObject): number =>
+  [...spell.targets, ...Object.values(spell.countTargets ?? {}).flat()].filter(Boolean).length;
+
 /** A spell on the stack as "whenever you cast a <filter> spell" sees it. */
 function stackSpellCandidate(
   ctx: GameContext,
@@ -5917,6 +6096,8 @@ function queueSpellWatcherTriggers(
         const isController = spell.controllerId === source.controllerId;
         if (spec.caster === 'you' && !isController) continue;
         if (spec.caster === 'opponent' && isController) continue;
+        if (spec.caster === 'enchanted' && source.attachedTo !== (spell.controllerId as string))
+          continue;
         if (!castFromMatches(spec, spell)) continue;
 
         const from: SelectorSource = {
@@ -5980,6 +6161,7 @@ function queueSpellWatcherTriggers(
           spec.condition !== undefined &&
           !evaluateCondition(ctx, spec.condition, {
             ...from,
+            spellTargetCount: spellTargetCount(spell),
             ...(manaSpent === undefined ? {} : { manaSpent }),
           })
         )
@@ -6000,6 +6182,8 @@ function queueSpellWatcherTriggers(
             scope: {
               spellManaValue: manaValue,
               spellColorCount: candidate.colors.length,
+              spellTargetCount: spellTargetCount(spell),
+              spellPower: candidate.power ?? 0,
               eventPlayerId: spell.controllerId,
               ...(spec.filter?.kind === 'hasXInCost' ? { x: spell.announcedX ?? 0 } : {}),
               ...(spell.triggerScope?.manaSpent !== undefined
@@ -6124,6 +6308,8 @@ export function queueCastTriggers(ctx: GameContext, spell: EngineStackObject): v
       scope: {
         spellManaValue: manaValue,
         spellColorCount: candidate.colors.length,
+        spellTargetCount: spellTargetCount(spell),
+        spellPower: candidate.power ?? 0,
         eventPlayerId: spell.controllerId,
         // The X announced for this spell is the X of its own ability (CR 107.3i, Genesis Hydra).
         ...(spell.announcedX === undefined ? {} : { x: spell.announcedX }),
@@ -6153,6 +6339,8 @@ export function queueCastTriggers(ctx: GameContext, spell: EngineStackObject): v
       scope: {
         spellManaValue: manaValue,
         spellColorCount: candidate.colors.length,
+        spellTargetCount: spellTargetCount(spell),
+        spellPower: candidate.power ?? 0,
         eventPlayerId: spell.controllerId,
       },
     });
@@ -6177,6 +6365,8 @@ export function queueCastTriggers(ctx: GameContext, spell: EngineStackObject): v
         const isController = spell.controllerId === card.ownerId;
         if (spec.caster === 'you' && !isController) continue;
         if (spec.caster === 'opponent' && isController) continue;
+        // A card that isn't on the battlefield enchants nobody.
+        if (spec.caster === 'enchanted') continue;
         if (!castFromMatches(spec, spell)) continue;
         const from: SelectorSource = {
           cardId: card.cardId,
@@ -6199,6 +6389,8 @@ export function queueCastTriggers(ctx: GameContext, spell: EngineStackObject): v
           scope: {
             spellManaValue: manaValue,
             spellColorCount: candidate.colors.length,
+            spellTargetCount: spellTargetCount(spell),
+            spellPower: candidate.power ?? 0,
             eventPlayerId: spell.controllerId,
             ...(spell.triggerScope?.manaSpent !== undefined
               ? { manaSpent: spell.triggerScope.manaSpent }
@@ -6220,6 +6412,8 @@ export function queueCastTriggers(ctx: GameContext, spell: EngineStackObject): v
         const isController = spell.controllerId === emblem.controllerId;
         if (spec.caster === 'you' && !isController) continue;
         if (spec.caster === 'opponent' && isController) continue;
+        // A card that isn't on the battlefield enchants nobody.
+        if (spec.caster === 'enchanted') continue;
         if (!castFromMatches(spec, spell)) continue;
         const from: SelectorSource = {
           cardId: emblemSource(emblem).sourceCardId,
@@ -6239,6 +6433,8 @@ export function queueCastTriggers(ctx: GameContext, spell: EngineStackObject): v
           scope: {
             spellManaValue: manaValue,
             spellColorCount: candidate.colors.length,
+            spellTargetCount: spellTargetCount(spell),
+            spellPower: candidate.power ?? 0,
             eventPlayerId: spell.controllerId,
             ...(spell.triggerScope?.manaSpent !== undefined
               ? { manaSpent: spell.triggerScope.manaSpent }
@@ -6382,7 +6578,7 @@ function bindCastSpell(ctx: GameContext, unbound: Ability, spell: EngineStackObj
     (effect.op === 'conditionalEffect' && [...effect.then, ...effect.else].some(copies));
   if (!ability.effects.some(copies)) return ability;
   const snapshot = castSpellSnapshot(ctx, spell);
-  const copyCount = (effect: Extract<Effect, { op: 'copyCastSpell' }>): number => {
+  const copyCount = (effect: Extract<Effect, { op: 'copyCastSpell' }>): number | Value => {
     if (effect.perEarlierInstantOrSorcery === true)
       // The spells its caster cast before it, by when each was cast, however they have left.
       return (playerById(ctx, spell.controllerId).spellsCastThisTurnRecords ?? [])
@@ -6391,9 +6587,8 @@ function bindCastSpell(ctx: GameContext, unbound: Ability, spell: EngineStackObj
           candidate.types.some((type) => type === 'Instant' || type === 'Sorcery'),
         ).length;
     if (effect.times === undefined) return 1;
-    if (effect.times.kind !== 'const')
-      throw new Error('engine bug: a delayed spell copy count was never fixed');
-    return effect.times.n;
+    // Anything not fixed already is counted as the copies are made.
+    return effect.times.kind === 'const' ? effect.times.n : effect.times;
   };
   const bind = (effect: Effect): Effect =>
     effect.op === 'copyCastSpell'
@@ -7044,6 +7239,7 @@ function queueAttackDeclarationTriggersIn(
           const groupScope = {
             eventPlayerId: attackingPlayerId,
             attackGroupIds: group.members.map((a) => a.id),
+            ...(readsEventGroup(ability) ? { eventGroupIds: group.members.map((a) => a.id) } : {}),
             ...(group.attackedPlayerId === undefined
               ? {}
               : { attackedPlayerId: group.attackedPlayerId }),
@@ -7357,6 +7553,7 @@ export function queuePlayerTriggersForEvent(
   when:
     | 'gainsLife'
     | 'losesLife'
+    | 'paysLife'
     | 'drawsCard'
     | 'foretells'
     | 'scries'

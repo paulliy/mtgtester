@@ -1,0 +1,54 @@
+{
+  "schemaVersion": 1,
+  "card": "Shriekwood Devourer",
+  "supportCards": [],
+  "scenarios": [
+    {
+      "id": "shriekwood-devourer-untaps-lands",
+      "title": "Shriekwood Devourer: lands for the greatest power",
+      "clauses": [2],
+      "instructions": ["Attack P2 with Shriekwood Devourer and untap a tapped Forest."],
+      "expectedOutcome": "Forest is untapped.",
+      "continue": {
+        "throughCombat": true
+      },
+      "seats": {
+        "P1": {
+          "battlefield": [
+            "Shriekwood Devourer",
+            {
+              "card": "Forest",
+              "tapped": true
+            }
+          ]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "Declare attackers",
+          "targets": ["P2"]
+        },
+        {
+          "player": "P1",
+          "choose": "Untap Forest"
+        }
+      ],
+      "expect": [
+        {
+          "tapped": {
+            "card": "Forest",
+            "player": "P1",
+            "equals": false
+          }
+        },
+        {
+          "life": {
+            "player": "P2",
+            "equals": 33
+          }
+        }
+      ]
+    }
+  ]
+}
