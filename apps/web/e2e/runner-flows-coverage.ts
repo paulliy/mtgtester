@@ -65,10 +65,13 @@ export function coverageFlows(h: Helpers): Record<string, Flow> {
   const inZone = (page: Page, seat: string, zone: string, name: string | RegExp): Locator =>
     seatZone(page, seat, zone).getByRole('img', { name, exact: typeof name === 'string' });
   const actionable = (page: Page): Locator => page.locator('.actionable');
-  /** P1's clickable graveyard thumbnail for `name` (graveyard activations start there). */
+  /**
+   * P1's clickable graveyard thumbnail for `name` (graveyard activations start there). A card that
+   * just left fades out beside the others, so it is left out: `.first()` must not pick it.
+   */
   const graveyardThumb = (page: Page, name: string): Locator =>
     seatZone(page, 'P1', 'Graveyard')
-      .locator('.zone-card-thumb')
+      .locator('.zone-card-thumb:not(.zone-card-leave-active)')
       .filter({ has: page.getByRole('img', { name, exact: true }) });
   const tapBadge = (page: Page, seat: string, name: string): Locator =>
     permanent(page, seat, name).locator('.tap-badge');
