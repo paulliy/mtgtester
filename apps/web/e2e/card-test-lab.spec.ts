@@ -414,7 +414,7 @@ async function verifyFirstZoneReturn(
   const over = page.getByText(/game over/i).first();
   const passAnyway = page.getByRole('button', { name: 'Pass anyway', exact: true });
   const order = page.getByRole('button', {
-    name: /^(Marchesa, the Black Rose: Whenever|Delayed Trigger: Return that creature)/,
+    name: /^(Marchesa, the Black Rose: Whenever|Marchesa, the Black Rose: Return that creature)/,
   });
   let bog = false;
   let ordered = 0;
