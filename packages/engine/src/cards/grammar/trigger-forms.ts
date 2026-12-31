@@ -39,6 +39,7 @@ import { GAMBIT_BODIES } from './trigger-gambits';
 import { NAMED_BODIES, parseNamedAbilityCondition } from './named-abilities';
 import { FEAT_BODIES } from './trigger-feats';
 import { RITE_BODIES } from './trigger-rites';
+import { LAST_BODIES } from './last-acts';
 import { RELIC_BODIES } from './relic-triggers';
 import { parseAmount } from './words';
 
@@ -341,6 +342,7 @@ export function parseTriggerFormBody(
     ...DEED_BODIES,
     ...GAMBIT_BODIES,
     ...NAMED_BODIES,
+    ...LAST_BODIES,
     ...RELIC_BODIES,
   ]) {
     const targets: TargetSpec[] = [];

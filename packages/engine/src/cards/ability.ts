@@ -459,6 +459,8 @@ export type ManaRider =
   | { op: 'damageController'; amount: number }
   | Extract<Effect, { op: 'gainLife' }>
   | Extract<Effect, { op: 'eachOpponentGainsLife' }>
+  /** Brass Infiniscope. */
+  | Extract<Effect, { op: 'nextCastThisTurn' }>
   | (Omit<Extract<Effect, { op: 'putCounters' }>, 'target'> & { target: 'source' });
 
 /** A mana ability: "{T}: Add …". Never uses the stack (CR 605). */
@@ -2330,20 +2332,36 @@ export type Effect =
    * "When you next cast a [filter] spell this turn, [ability]" (Galvanic Iteration): a delayed
    * cast trigger that fires once, for its controller's next matching cast, and lapses at cleanup.
    */
-  | { op: 'nextCastThisTurn'; filter: Selector; ability: Ability }
+  | {
+      op: 'nextCastThisTurn';
+      filter: Selector;
+      ability: Ability;
+      /** "… or activate a loyalty ability" (Repeated Reverberation): whichever comes first. */
+      orLoyaltyAbility?: true;
+    }
   /**
    * "Copy that ability" in an activation trigger (Verrak, Rowan Kenrith's emblem), with "you may
    * choose new targets for the copy" (CR 707.10c). Bound to the activated ability when the
    * trigger is put on the stack: it becomes a `copyStackAbility` of that ability's last known
    * information. `mayPayLifeAgain`: "you may pay that much life again. If you do, copy it."
    */
-  | { op: 'copyActivatedAbility'; mayPayLifeAgain?: true }
+  | {
+      op: 'copyActivatedAbility';
+      mayPayLifeAgain?: true;
+      /** "Copy that ability twice" (Repeated Reverberation); once by default. */
+      copies?: number;
+    }
   /**
    * A bound `copyActivatedAbility`: copy `stackAbility`, even if it has left the stack (CR
    * 707.10), with new targets chosen by the copy's controller. `lifeCost` is paid first, and
    * nothing is copied unless the controller chooses to and can pay it.
    */
-  | { op: 'copyStackAbility'; stackAbility: StackAbilitySnapshot; lifeCost?: number }
+  | {
+      op: 'copyStackAbility';
+      stackAbility: StackAbilitySnapshot;
+      lifeCost?: number;
+      copies?: number;
+    }
   /**
    * "Copy target triggered ability you control twice. You may choose new targets for the
    * copies." (Mister Fantastic, CR 707.10).
@@ -2458,6 +2476,32 @@ export type Effect =
    * the damage is doubled on a win and prevented on a loss (Desperate Gambit).
    */
   | { op: 'gambleNextDamage' }
+  /** "The next time that creature would deal combat damage this turn", the same (Impulsive Maneuvers). */
+  | { op: 'gambleTriggerObject'; won: boolean }
+  /** "When you next attack this turn, …" (All-Out Assault): fires once and lapses at cleanup. */
+  | { op: 'nextAttackThisTurn'; ability: Ability }
+  /**
+   * "Choose an opponent at random. Exile the top card of that player's library. Until end of turn,
+   * you may play that card … When you cast a spell this way, …" (The Ruinous Powers). `whenCast`'s
+   * event player is the card's owner.
+   */
+  | { op: 'exileRandomOpponentsTop'; whenCast: Ability }
+  /**
+   * "Tap all lands that player controls that could produce any type of mana that land could
+   * produce" (Mana Web): the trigger object is that land.
+   */
+  | { op: 'tapLandsSharingMana' }
+  /**
+   * "Until end of turn, permanents your opponents control gain "When this permanent deals damage to
+   * the player who cast ~, …"" (Hellish Rebuke): `ability`'s head watches only this player.
+   */
+  | { op: 'opposingPermanentsGainAgainstYou'; ability: Ability }
+  /**
+   * "Creatures you control gain flying until end of turn if a creature you control has flying. The
+   * same is true for …" (Concerted Effort): every keyword of the list, each kind of landwalk and
+   * protection they have included, read as this resolves.
+   */
+  | { op: 'creaturesShareKeywords'; keywords: KeywordAbility[]; landwalk: true; protection: true }
   /** "Each player returns up to two cards from their graveyard to their hand", in turn order. */
   | { op: 'eachPlayerReturnsFromGraveyard'; most: number }
   /**
@@ -2517,6 +2561,8 @@ export type Effect =
       description: string;
       /** `then` exiles a card from their graveyard, so an empty one is a "no". */
       needsGraveyardCard?: true;
+      /** Saying yes pays this much life (Nazgûl Battle-Mace, CR 119.4). */
+      paysLife?: number;
       then: Effect[];
       otherwise?: Effect[];
     }
@@ -4186,6 +4232,8 @@ export type Effect =
   | { op: 'counterStackObject'; stackObjectId: string }
   /** Equip (CR 702.6): attach the ability's source to the target permanent. */
   | { op: 'attachSelfTo'; target: EffectRef }
+  /** "Attach ~ to up to one target creature you control" (Sting, Bilbo's Sword). */
+  | { op: 'attachSelfToChosen'; targetSlot: number }
   /** "Unattach this permanent" (reconfigure, CR 702.151a). */
   | { op: 'unattachSource' }
   /**
@@ -5460,6 +5508,8 @@ export type Effect =
    */
   | {
       op: 'returnExiledWithSource';
+      /** "All other … cards exiled with ~" (Mirror of Life Trapping): not the one just exiled. */
+      exceptTriggerObject?: true;
       /** "Return each creature card exiled with this land" (Endless Sands). */
       filter?: Selector;
       /** "… onto the battlefield under your control" (Ghost Vacuum); otherwise its owner's. */
@@ -5506,7 +5556,13 @@ export type Effect =
   | { op: 'millAndReturnSpells' }
   | { op: 'hideawayExileTop4' }
   | { op: 'hideaway'; count: number }
-  | { op: 'playExiledCardFree' }
+  | {
+      op: 'playExiledCardFree';
+      /** "You may cast the exiled card" (Smuggler's Buggy): a land can't be played. */
+      castOnly?: true;
+      /** "If you do, …". */
+      then?: Effect[];
+    }
   /**
    * "Then it fights UP TO ONE target creature you don't control" (Primal Might) — the second
    * fighter is a variable-count slot (0 or 1, `TargetSpec.count`), not an ordinary target: an
@@ -6441,6 +6497,8 @@ export type TriggerHead =
        * `dealsCombatDamageToPlayer` and `dealsDamageToPlayer`, only damage to the controller.
        */
       toYou?: true;
+      /** The same for one player, named as the ability was granted (Hellish Rebuke). */
+      toPlayerId?: PlayerId;
       /** `countersPut`: once for each counter (Flourishing Defenses), not once a permanent. */
       perCounter?: true;
       /** `countersPut`: only a placement that includes this counter kind. */

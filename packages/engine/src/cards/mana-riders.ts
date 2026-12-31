@@ -15,6 +15,12 @@ const fields = {
   eachOpponentGainsLife: { op: true, amount: true } satisfies Fields<
     Extract<ManaRider, { op: 'eachOpponentGainsLife' }>
   >,
+  nextCastThisTurn: {
+    op: true,
+    filter: true,
+    ability: true,
+    orLoyaltyAbility: true,
+  } satisfies Fields<Extract<ManaRider, { op: 'nextCastThisTurn' }>>,
   putCounters: { op: true, target: true, counter: true, count: true } satisfies Fields<
     Omit<Extract<ManaRider, { op: 'putCounters' }>, 'onlyIf'>
   >,
@@ -56,6 +62,9 @@ export function validateManaRiders(riders: unknown, path: string, issues: Author
       case 'gainLife':
       case 'eachOpponentGainsLife':
         scopeFree(effect.amount, `${at}.amount`);
+        break;
+      // Its filter and ability are checked with every other effect.
+      case 'nextCastThisTurn':
         break;
       case 'putCounters':
         if (effect.target !== 'source')

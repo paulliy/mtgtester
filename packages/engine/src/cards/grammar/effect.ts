@@ -7066,6 +7066,17 @@ export function parseTriggerLine(line: string, card: OracleCard): Ability[] | nu
     body = iff[2] as string;
   } else if (
     iff !== null &&
+    iff[1] === 'it was cast' &&
+    heads.every(
+      (head) =>
+        head.when === 'enters' && head.subject.kind === 'permanent' && head.aggregate === undefined,
+    )
+  ) {
+    // "Whenever a creature enters, if it was cast" (Mirror of Life Trapping): by any player.
+    condition = { kind: 'triggerObjectWasCast', byAnyone: true };
+    body = iff[2] as string;
+  } else if (
+    iff !== null &&
     /^(?:you cast it|you cast it from your hand)$/.test(iff[1] as string) &&
     heads.every(
       (head) =>

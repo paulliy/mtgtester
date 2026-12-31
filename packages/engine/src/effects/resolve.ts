@@ -328,6 +328,7 @@ import { millForCreature, setHandsAside, takeHandsBack, turnRoomDoor } from './t
 import { phaseOutAnyOf, resolveInstantAct } from './instant-acts';
 import { resolveBargain } from './bargains';
 import { resolveClosingAct } from './closing-acts';
+import { resolveLastAct } from './last-acts';
 import { noteCrew, resolveRelicAct } from './relic-acts';
 import { opponentWithMostLife, resolveNamedAct } from './named-acts';
 import { queueSourceDamage } from './source-damage';
@@ -5151,6 +5152,20 @@ function* executeAbilityEffects(
             noteExiled(permanents);
             noteExiledCards(cards);
           },
+        });
+        break;
+      case 'gambleTriggerObject':
+      case 'nextAttackThisTurn':
+      case 'exileRandomOpponentsTop':
+      case 'tapLandsSharingMana':
+      case 'opposingPermanentsGainAgainstYou':
+      case 'creaturesShareKeywords':
+        yield* resolveLastAct(ctx, source, controller, effect, {
+          triggerObject: () => {
+            const id = ref('triggerObject');
+            return id === null ? undefined : findPermanent(ctx, id);
+          },
+          matching: (selector) => affectedBy(ctx, source, selector),
         });
         break;
       case 'exiledCardToGraveyard':
@@ -12378,7 +12393,8 @@ function* executeAbilityEffects(
           if (outcome.index !== 1 || !canPay) break;
           payLife(ctx, controller, lifeCost);
         }
-        yield* copyAbilityOnStack(ctx, effect.stackAbility, controller.id, source.name);
+        for (let i = 0; i < (effect.copies ?? 1); i++)
+          yield* copyAbilityOnStack(ctx, effect.stackAbility, controller.id, source.name);
         break;
       }
       case 'copyTargetAbility': {
@@ -12394,26 +12410,7 @@ function* executeAbilityEffects(
         break;
       }
       case 'nextCastThisTurn':
-        ctx.state.delayedTriggers.push({
-          id: `dt-${ctx.state.nextObjectNum++}`,
-          sourceCardId: source.cardId,
-          sourceOracleId: source.oracleId,
-          controllerId: controller.id,
-          when: 'castsSpell',
-          castFilter: effect.filter,
-          // "Copy that spell X times" (Storm King's Thunder): this spell's X (CR 107.3m).
-          ability: {
-            ...effect.ability,
-            effects: effect.ability.effects.map((inner) =>
-              inner.op === 'copyCastSpell' && inner.times !== undefined
-                ? { ...inner, times: { kind: 'const' as const, n: amountOf(inner.times) } }
-                : inner,
-            ),
-          },
-          expiry: 'cleanup',
-          once: true,
-        });
-        emit(ctx, 'delayedTriggerCreated', { source: source.name }, controller.id);
+        watchNextCast(ctx, source, controller.id, effect, amountOf);
         break;
       case 'copyTargetSpell': {
         const targetId = ref(effect.target);
@@ -13014,8 +13011,12 @@ function* executeAbilityEffects(
         emit(ctx, 'unattach', { equipment: attached.name, from: hostName }, controller.id);
         break;
       }
-      case 'attachSelfTo': {
-        const t = ref(effect.target);
+      case 'attachSelfTo':
+      case 'attachSelfToChosen': {
+        const t =
+          effect.op === 'attachSelfTo'
+            ? ref(effect.target)
+            : (chosenReferents(effect.targetSlot)[0] ?? null);
         const equipment = ctx.state.battlefield.find(
           (p) => p.cardId === source.cardId && (source.id === undefined || p.id === source.id),
         );
@@ -18147,6 +18148,7 @@ function* executeAbilityEffects(
         if (card === undefined) break;
         const def = getDefByOracleId(ctx, card.oracleId, card.name);
         const isLand = def.types.includes('Land');
+        if (isLand && effect.castOnly === true) break;
         if (
           isLand
             ? ctx.state.currentTurnPlayer !== controller.id ||
@@ -18182,6 +18184,9 @@ function* executeAbilityEffects(
         } else {
           yield* resolveFreeCard(ctx, card, controller.id);
         }
+        // "If you do": the card left exile, as it hasn't when the cast couldn't be finished.
+        if (effect.then !== undefined && !ctx.state.exile.includes(card))
+          yield* runWith(effect.then);
         break;
       }
       case 'flipCoin': {
@@ -18211,6 +18216,7 @@ function* executeAbilityEffects(
         const cards = ctx.state.exile.filter(
           (card) =>
             linked.includes(card.id) &&
+            (effect.exceptTriggerObject !== true || card.cardId !== triggerObjectCardId) &&
             (filter === undefined ||
               selectMatches(cardZoneCandidate(ctx, card, card.ownerId), filter, {
                 cardId: source.cardId,
@@ -21326,6 +21332,7 @@ export function endUntilEotEffects(ctx: GameContext): void {
     if (card.playableUntilEotBy !== undefined) delete card.playableUntilEotBy;
     delete card.castOnlyUntilEot;
     delete card.playableFree;
+    delete card.whenCastThisWay;
     delete card.spendAsAnyColorUntilEot;
     delete card.spendAsAnyTypeWhileExiled;
   }
@@ -22483,6 +22490,46 @@ function withTokenCharacteristicsFixed(
 }
 
 /** "Each opponent gains N life", in APNAP order (CR 101.4). */
+/** "When you next cast a [filter] spell this turn, …" for `playerId`, from a resolving effect. */
+function watchNextCast(
+  ctx: GameContext,
+  source: EffectSource,
+  playerId: PlayerId,
+  effect: Extract<Effect, { op: 'nextCastThisTurn' }>,
+  amountOf: (value: Value) => number,
+): void {
+  ctx.state.delayedTriggers.push({
+    id: `dt-${ctx.state.nextObjectNum++}`,
+    sourceCardId: source.cardId,
+    sourceOracleId: source.oracleId,
+    controllerId: playerId,
+    when: 'castsSpell',
+    castFilter: effect.filter,
+    ...(effect.orLoyaltyAbility === true
+      ? {
+          orLoyaltyAbility: {
+            ...effect.ability,
+            effects: effect.ability.effects.filter(({ op }) => op !== 'copyCastSpell'),
+          },
+        }
+      : {}),
+    // "Copy that spell X times" (Storm King's Thunder): this spell's X (CR 107.3m).
+    ability: {
+      ...effect.ability,
+      effects: effect.ability.effects
+        .filter(({ op }) => effect.orLoyaltyAbility !== true || op !== 'copyActivatedAbility')
+        .map((inner) =>
+          inner.op === 'copyCastSpell' && inner.times !== undefined
+            ? { ...inner, times: { kind: 'const' as const, n: amountOf(inner.times) } }
+            : inner,
+        ),
+    },
+    expiry: 'cleanup',
+    once: true,
+  });
+  emit(ctx, 'delayedTriggerCreated', { source: source.name }, playerId);
+}
+
 function* eachOpponentGainsLife(
   ctx: GameContext,
   controllerId: PlayerId,
@@ -22527,6 +22574,9 @@ export function* applyManaRider(
       return;
     case 'eachOpponentGainsLife':
       yield* eachOpponentGainsLife(ctx, controller.id, evaluateValue(ctx, effect.amount));
+      return;
+    case 'nextCastThisTurn':
+      watchNextCast(ctx, source, controller.id, effect, (value) => evaluateValue(ctx, value));
       return;
     case 'putCounters': {
       if (effect.target !== 'source') {

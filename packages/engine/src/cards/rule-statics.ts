@@ -572,6 +572,8 @@ export type RuleStatic =
        * you to add one or more mana" (Caged Sun). Absent, only an ability that taps it.
        */
       anyManaAbility?: true;
+      /** "A land with the same name as the exiled card" (Extraplanar Lens, CR 607.2a). */
+      namedLikeExiled?: true;
       add:
         | { kind: 'fixed'; units: ManaUnit[] }
         /** "An additional {G} for each Elf on the battlefield" (Elvish Guidance). */

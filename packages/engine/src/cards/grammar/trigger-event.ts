@@ -38,6 +38,7 @@ import { parseAnswerHead, parseEachAttackerHead } from './answer-forms';
 import { parseTriggerFormHead } from './trigger-forms';
 import { parseTriggerDeedHead } from './trigger-deeds';
 import { parseTriggerGambitHead } from './trigger-gambits';
+import { parseLastHead } from './last-acts';
 import { parseEnchantedPlayerMill, parseRelicHead } from './relic-triggers';
 import { parseTriggerFeatHead } from './trigger-feats';
 import { parseTriggerRiteHead } from './trigger-rites';
@@ -1160,7 +1161,8 @@ export function parseTriggerHead(
     parseTriggerFeatHead(line) ??
     parseTriggerDeedHead(line) ??
     parseTriggerGambitHead(line) ??
-    parseRelicHead(line);
+    parseRelicHead(line) ??
+    parseLastHead(line);
   if (event !== null) return { implicitCondition: undefined, eventCondition: undefined, ...event };
   noteSlotFailure('trigger event', line);
   return null;

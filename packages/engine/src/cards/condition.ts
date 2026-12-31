@@ -221,7 +221,11 @@ export type Condition =
    * "Whenever a creature you control enters, if you cast it" (The Sibsig Ceremony): the permanent
    * that entered, not this ability's source, was a spell this ability's controller cast.
    */
-  | { kind: 'triggerObjectWasCast'; /** "if you cast it from your hand" */ fromZone?: 'hand' }
+  | {
+      kind: 'triggerObjectWasCast';
+      /** "if you cast it from your hand" */ fromZone?: 'hand';
+      /** "if it was cast", whoever cast it (Mirror of Life Trapping). */ byAnyone?: true;
+    }
   /** "if there are four or more creature cards exiled with this artifact" (Negative Zone Portal). */
   | { kind: 'exiledWithSourceAtLeast'; cardType: string; n: number }
   /** "there are four or more card types among cards exiled with this creature" (Keen-Eyed Curator). */
@@ -1082,7 +1086,7 @@ export function evaluateCondition(
       });
       return (
         entered?.castByPlayerId !== undefined &&
-        entered.castByPlayerId === source.controllerId &&
+        (condition.byAnyone === true || entered.castByPlayerId === source.controllerId) &&
         (condition.fromZone === undefined || entered.castFromZone === condition.fromZone)
       );
     }

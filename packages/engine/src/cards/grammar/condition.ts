@@ -696,6 +696,8 @@ function parseMoreConditions(clause: string, card: OracleCard): Condition | null
       of: atLeast({ kind: 'lifeTotal', scope: 'you' }, STARTING_LIFE),
     };
   if (clause === 'it was cast') return { kind: 'sourceWasCast' };
+  // All-Out Assault.
+  if (clause === "it's your main phase") return { kind: 'duringYourMainPhase' };
   if (clause === 'you control your commander') return { kind: 'controlsYourCommander' };
   if (clause === "you're the monarch") return { kind: 'youAreMonarch' };
   if (/^(?:~|this (?:artifact|creature|enchantment|land|permanent)) is untapped$/.test(clause))

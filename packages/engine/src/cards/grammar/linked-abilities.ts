@@ -14,11 +14,22 @@ import { allOf, OTHER, YOURS, type Selector } from '../selector';
  * (CR 607.2a). False when a return has no single ability it can be linked to; the caller then
  * leaves the card unread.
  */
-export function linkExileAndReturn(triggers: Ability[]): boolean {
+export function linkExileAndReturn(
+  triggers: Ability[],
+  rules: readonly RuleStatic[] = [],
+): boolean {
   const returns = triggers.filter((ability) =>
     ability.effects.some((effect) => effect.op === 'returnExiledWithSource'),
   );
-  if (returns.length === 0) return true;
+  // "The exiled card" of a mana ability (Extraplanar Lens) is linked the same way.
+  const named = rules.some((rule) => rule.kind === 'manaActivationRider' && rule.namedLikeExiled);
+  if (returns.length === 0 && !named) return true;
+  // Mirror of Life Trapping's one ability exiles, remembering it, and returns the others.
+  if (
+    returns.every(({ effects }) => effects.some(({ op }) => op === 'exileTargetWithSource')) &&
+    !named
+  )
+    return true;
   // Champion: its own exile already remembers the card (CR 702.72c).
   if (returns.length === 1 && triggers.some((ability) => ability.effects.some(champions)))
     return true;

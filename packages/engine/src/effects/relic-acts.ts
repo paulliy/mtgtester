@@ -22,7 +22,8 @@ import type {
 } from '../state/types';
 import { computeCharacteristics } from './continuous';
 import { grantExiledPlay } from './borrowed-casts';
-import { drawCards, type EffectSource } from './resolve';
+import { playerLifeLocked } from '../state/phasing';
+import { drawCards, payLife, type EffectSource } from './resolve';
 
 type RelicAct = Extract<
   Effect,
@@ -82,7 +83,10 @@ export function* resolveRelicAct(
         return;
       }
       // An instruction that can't be followed isn't offered: it wasn't done (CR 608.2d).
-      const possible = effect.needsGraveyardCard !== true || player.graveyard.length > 0;
+      const lifeCost = effect.paysLife ?? 0;
+      const possible =
+        (effect.needsGraveyardCard !== true || player.graveyard.length > 0) &&
+        (lifeCost === 0 || (player.life >= lifeCost && !playerLifeLocked(ctx, player.id)));
       const accepted =
         possible &&
         (yield {
@@ -99,6 +103,7 @@ export function* resolveRelicAct(
             plainOption({ type: 'decline', description: 'Decline', verb: 'Decline' }),
           ],
         }).index === 0;
+      if (accepted && lifeCost > 0) payLife(ctx, player, lifeCost);
       if (accepted) yield* tools.run(effect.then);
       else if (effect.otherwise !== undefined) yield* tools.run(effect.otherwise);
       return;

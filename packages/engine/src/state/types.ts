@@ -659,6 +659,14 @@ export interface EngineCardObject extends EngineObject, CastRecord {
   playableThroughNextTurn?: { playerId: PlayerId; grantedTurn: number; onlyThen?: true };
   /** With `playableUntilEotBy`: it is cast without paying its mana cost (Mind's Desire). */
   playableFree?: true;
+  /** "When you cast a spell this way" (The Ruinous Powers), for the player who may play it. */
+  whenCastThisWay?: {
+    ability: Ability;
+    controllerId: PlayerId;
+    sourceCardId: CardId;
+    sourceOracleId: OracleId;
+    sourceName: string;
+  };
   /** "Until your next end step" (Haste Magic): the grant ends as that player's end step begins. */
   playableUntilEndStepOf?: PlayerId;
   /** A temporary cast permission never permits playing a land face. */
@@ -1187,6 +1195,8 @@ export interface DelayedTrigger {
   stepPlayerId?: PlayerId;
   /** A `castsSpell` delayed trigger: only its controller's spells matching this filter. */
   castFilter?: Selector;
+  /** A `castsSpell` delayed trigger that a loyalty ability its controller activates fires too. */
+  orLoyaltyAbility?: Ability;
   /** Removed as soon as it fires ("when you NEXT cast"), whatever its expiry. */
   once?: true;
   /** Fires only during the extra turn with this id (`GameState.currentExtraTurnId`). */
@@ -1388,6 +1398,8 @@ export interface EngineState extends GameState {
     source: string;
     sourceObjectId: ObjectId;
     won: boolean;
+    /** "Would deal combat damage" (Impulsive Maneuvers). */
+    combatOnly?: true;
     usedBy?: string;
   }[];
   /** Life owed to players whose shield prevented damage, gained right after that event. */

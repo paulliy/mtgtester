@@ -5510,6 +5510,8 @@ function queueObjectEventTriggers(
         if (when === 'dealsDamageToOpponent' && s.playerId === source.controllerId) return false;
         if ('toYou' in spec && spec.toYou === true && s.playerId !== source.controllerId)
           return false;
+        if ('toPlayerId' in spec && spec.toPlayerId !== undefined && s.playerId !== spec.toPlayerId)
+          return false;
         if ('toOpponent' in spec && spec.toOpponent === true && s.playerId === source.controllerId)
           return false;
         if ('toEnchantedPlayer' in spec && spec.toEnchantedPlayer === true) {
@@ -6500,6 +6502,8 @@ export function queueCastTriggers(ctx: GameContext, spell: EngineStackObject): v
         spellTargetCount: spellTargetCount(spell),
         spellPower: candidate.power ?? 0,
         eventPlayerId: spell.controllerId,
+        // "Half X life" (Brass Infiniscope): that spell's X.
+        ...(spell.announcedX === undefined ? {} : { x: spell.announcedX }),
       },
     });
     debug(ctx, 'stack', `delayed cast trigger queued: ${delayed.id} — ${spell.description}`);
@@ -6509,6 +6513,18 @@ export function queueCastTriggers(ctx: GameContext, spell: EngineStackObject): v
     ctx.state.delayedTriggers = ctx.state.delayedTriggers.filter(
       (delayed) => !firedCastDelayed.has(delayed.id),
     );
+
+  // "When you cast a spell this way" (The Ruinous Powers).
+  const thisWay = spell.card?.whenCastThisWay;
+  if (thisWay !== undefined && thisWay.controllerId === spell.controllerId)
+    ctx.state.pendingTriggers.push({
+      controllerId: thisWay.controllerId,
+      sourceCardId: thisWay.sourceCardId,
+      sourceOracleId: thisWay.sourceOracleId,
+      sourceName: thisWay.sourceName,
+      ability: thisWay.ability,
+      scope: { spellManaValue: manaValue, eventPlayerId: spell.card!.ownerId },
+    });
 
   // Graveyard-functioning cast triggers (CR 112.6a, Aurora Phoenix): a card whose ability says
   // it works from the graveyard watches casts from there, under its owner's control.
@@ -7383,6 +7399,19 @@ function queueAttackDeclarationTriggersIn(
   declared: readonly EnginePermanent[],
 ): void {
   const attackingPlayers = [...new Set(declared.map((a) => a.controllerId))];
+  // "When you next attack this turn" (All-Out Assault).
+  ctx.state.delayedTriggers = ctx.state.delayedTriggers.filter((delayed) => {
+    if (delayed.when !== 'attackDeclared' || !attackingPlayers.includes(delayed.controllerId))
+      return true;
+    ctx.state.pendingTriggers.push({
+      controllerId: delayed.controllerId,
+      sourceCardId: delayed.sourceCardId,
+      sourceOracleId: delayed.sourceOracleId,
+      sourceName: 'Delayed Trigger',
+      ability: delayed.ability,
+    });
+    return false;
+  });
   const watchers: (TriggerWatcher & { attachedTo: string | null })[] = [
     ...ctx.state.battlefield.map((source) => ({
       id: source.id,
@@ -7616,10 +7645,11 @@ export function queueActivationTriggers(
   ability: EngineStackObject,
   lifePaid: number,
   source?: EnginePermanent,
+  loyalty = false,
 ): void {
   assertTriggerEventFamily('activatesAbility', 'player');
   // Queueing changes only the pending triggers, which no layer reads (`withReadScope`).
-  withReadScope(ctx, () => queueActivationTriggersIn(ctx, ability, lifePaid, source));
+  withReadScope(ctx, () => queueActivationTriggersIn(ctx, ability, lifePaid, source, loyalty));
 }
 
 function queueActivationTriggersIn(
@@ -7627,6 +7657,7 @@ function queueActivationTriggersIn(
   ability: EngineStackObject,
   lifePaid: number,
   source: EnginePermanent | undefined,
+  loyalty: boolean,
 ): void {
   const playerId = ability.controllerId;
   // The permanent as it is, or last was when its own cost removed it (CR 608.2h).
@@ -7662,6 +7693,21 @@ function queueActivationTriggersIn(
       })),
     ),
   ];
+  // "Or activate a loyalty ability this turn" (Repeated Reverberation): one trigger for whichever
+  // comes first.
+  if (loyalty)
+    ctx.state.delayedTriggers = ctx.state.delayedTriggers.filter((delayed) => {
+      if (delayed.orLoyaltyAbility === undefined || delayed.controllerId !== playerId) return true;
+      ctx.state.pendingTriggers.push({
+        controllerId: delayed.controllerId,
+        sourceCardId: delayed.sourceCardId,
+        sourceOracleId: delayed.sourceOracleId,
+        sourceName: 'Delayed Trigger',
+        ability: bindActivatedAbility(delayed.orLoyaltyAbility, ability, lifePaid),
+        scope: { eventPlayerId: playerId, lifePaid },
+      });
+      return false;
+    });
   for (const watcher of watchers) {
     for (const watched of watcher.abilities) {
       const spec = watched.trigger;
@@ -7733,6 +7779,7 @@ function bindActivatedAbility(
         op: 'copyStackAbility' as const,
         stackAbility: snapshot,
         ...(effect.mayPayLifeAgain === true ? { lifeCost: lifePaid } : {}),
+        ...(effect.copies === undefined ? {} : { copies: effect.copies }),
       };
     });
   return { ...watched, effects: bind(watched.effects) };
