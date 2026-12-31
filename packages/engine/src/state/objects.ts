@@ -5709,7 +5709,7 @@ function queueObjectEventTriggers(
                 : // "That creature's controller" (Dingus Staff): the dying permanent's controller
                   // as it last existed on the battlefield (CR 603.10a).
                   // "That player", for a sacrifice, is who sacrificed it: only its controller can.
-                  spec.when === 'sacrificed' ||
+                  (spec.when === 'sacrificed' && readsEventPlayer(ability)) ||
                     ('subjectControllerIsEventPlayer' in spec &&
                       spec.subjectControllerIsEventPlayer === true)
                   ? first.permanent.controllerId
@@ -6183,6 +6183,15 @@ function castSpellPower(ctx: GameContext, spell: EngineStackObject): number {
           });
   }
   return power;
+}
+
+const eventPlayerReaders = new WeakMap<Ability, boolean>();
+/** Whether `ability` asks about "that player". Without that, simultaneous triggers stay alike. */
+function readsEventPlayer(ability: Ability): boolean {
+  let reads = eventPlayerReaders.get(ability);
+  if (reads === undefined)
+    eventPlayerReaders.set(ability, (reads = JSON.stringify(ability).includes('"eventPlayer')));
+  return reads;
 }
 
 const eventGroupReaders = new WeakMap<Ability, boolean>();

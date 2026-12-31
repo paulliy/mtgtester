@@ -5,7 +5,7 @@
  * reading covers the whole head, body or text, or none of it.
  */
 import type { Ability, Effect, KeywordAbility, TargetSpec, TriggerHead } from '../ability';
-import { allOf, anyOf, CHOSEN_SUBTYPE, not, ofType, SELF, YOURS, type Selector } from '../selector';
+import { allOf, anyOf, CHOSEN_SUBTYPE, not, ofType, SELF, YOURS } from '../selector';
 import { graveyardCardTarget } from '../target-builders';
 import { TREASURE } from '../tokens';
 import { constant, type Value } from '../value';

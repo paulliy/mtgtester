@@ -165,8 +165,6 @@ const board = (battlefield: unknown[], hand: string[] = [], rest = {}) =>
 const dead = (player: 'P1' | 'P2', ...has: string[]) => inZone(player, 'graveyard', { has });
 const throughCombat = { throughCombat: true, toPostcombatMain: true } as const;
 const attack = (count = 1) => p1('Declare attackers', many('P2', count));
-const noBlock = p2('Declare blockers', ['__no_block__']);
-const ending = 'gameOver' as const;
 const throughEndStep = { throughCombat: true, toPostcombatMain: true, toEndStep: true } as const;
 const event = (type: string, count: number, payload?: string) => ({
   event: { type, count, ...(payload === undefined ? {} : { payload }) },
@@ -181,8 +179,6 @@ const has = (player: 'P1' | 'P2', ...names: string[]) =>
   inZone(player, 'battlefield', { has: names });
 const lacks = (player: 'P1' | 'P2', ...names: string[]) =>
   inZone(player, 'battlefield', { lacks: names });
-/** P2's turn, from before its upkeep, once P1's has ended. */
-const theirNext = { turn: { player: 'P1' as const, number: 4 } };
 const nextMain = { throughPrecombatMains: 1 } as const;
 /** P4's turn, so that P1's upkeep comes next. */
 const beforeMine = { turn: { player: 'P4' as const, number: 4 }, continue: nextMain };
