@@ -1,0 +1,56 @@
+{
+  "schemaVersion": 1,
+  "card": "Dina's Guidance",
+  "supportCards": [
+    {
+      "name": "Scenario Colossus",
+      "typeLine": "Creature — Giant",
+      "manaCost": "{6}",
+      "oracleText": "",
+      "power": "6",
+      "toughness": "6"
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "dinas-guidance-buries-a-colossus",
+      "title": "Dina’s Guidance: straight to the graveyard",
+      "clauses": [1],
+      "instructions": [
+        "Cast Dina’s Guidance and find Scenario Colossus.",
+        "Put it into your graveyard."
+      ],
+      "expectedOutcome": "Scenario Colossus is in your graveyard.",
+      "seats": {
+        "P1": {
+          "hand": ["Dina's Guidance"],
+          "battlefield": ["Swamp", "Forest", "Forest"],
+          "libraryTop": ["Scenario Colossus"]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/^Cast Dina's Guidance/"
+        },
+        {
+          "player": "P1",
+          "choose": "/Scenario Colossus/"
+        },
+        {
+          "player": "P1",
+          "choose": "/into your graveyard/"
+        }
+      ],
+      "expect": [
+        {
+          "zone": {
+            "player": "P1",
+            "zone": "graveyard",
+            "has": ["Scenario Colossus"]
+          }
+        }
+      ]
+    }
+  ]
+}

@@ -1748,7 +1748,11 @@ function priorityOptions(ctx: GameContext, player: EnginePlayerState): EngineAct
                 if (
                   !jointlyPayable(
                     reduceBest(prospective, x),
-                    [...spellAdditionalCosts, ...modeCosts],
+                    [
+                      ...spellAdditionalCosts,
+                      ...modeCosts,
+                      ...Array.from({ length: count }, () => optional.costs ?? []).flat(),
+                    ],
                     x,
                     0,
                     energyCost,
@@ -1783,7 +1787,10 @@ function priorityOptions(ctx: GameContext, player: EnginePlayerState): EngineAct
               const optionalCosts: AbilityCost[] = [];
               if (optional !== undefined) {
                 for (let i = 0; i < optionalCostCount; i++) {
-                  optionalCosts.push({ kind: 'mana', cost: withX(optional.cost, x) });
+                  optionalCosts.push(
+                    { kind: 'mana', cost: withX(optional.cost, x) },
+                    ...(optional.costs ?? []),
+                  );
                 }
               }
               const additionalCosts = [
@@ -2362,14 +2369,16 @@ function priorityOptions(ctx: GameContext, player: EnginePlayerState): EngineAct
               [...spellAdditionalCosts, ...(alt.costs ?? [])],
               selectedSpellDefinition(def, alt),
               { alternativeCast: alt.kind, altIndex: index },
-              alt.dashed === true
-                ? ' (dash)'
-                : alt.evoked === true
-                  ? ' (evoke)'
-                  : alt.impended === true
-                    ? ' (impending)'
-                    : // Each way to forage is its own choice, so it's named (Osteomancer Adept).
-                      ` (${alt.mechanic ?? (alt.entersWithCounter === undefined ? 'alternate cost' : alt.description)})`,
+              alt.from === 'graveyard' && alt.entersWithCounter !== undefined
+                ? // Each way to forage is its own choice, so it's named (Osteomancer Adept).
+                  ` (${alt.description})`
+                : alt.dashed === true
+                  ? ' (dash)'
+                  : alt.evoked === true
+                    ? ' (evoke)'
+                    : alt.impended === true
+                      ? ' (impending)'
+                      : ` (${alt.mechanic ?? (alt.entersWithCounter === undefined ? 'alternate cost' : alt.description)})`,
               0,
               instantSpeed || alt.instantTiming === true,
             );

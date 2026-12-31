@@ -9,6 +9,7 @@ import {
 import type { ObjectId, PlayerId } from '@mtg/shared';
 import type { TargetKind, TargetSpec } from '../cards/ability';
 import { playerFilterAlwaysTrue } from '../cards/effect-reference-contracts';
+import type { Selector } from '../cards/selector';
 import type { SelectorCandidate } from '../cards/selector';
 import { CREATURE_TYPES } from '../cards/creature-types';
 import {
@@ -35,6 +36,7 @@ import {
   hostCantBeTargetedBy,
   hasProtectionFrom,
   playersInApnapOrder,
+  colorsStopTargeting,
   hexproofIgnored,
 } from '../state/queries';
 import { blockedCardIds } from '../cards/source-identity';
@@ -191,6 +193,17 @@ function departedSourceCandidate(ctx: GameContext, entry: EngineStackObject): Se
   };
 }
 
+/** Whether a player is what `filter` asks for; every other permitted filter holds for players. */
+function playerMatchesFilter(ctx: GameContext, playerId: PlayerId, filter: Selector): boolean {
+  if (filter.kind === 'dealtDamageThisTurn')
+    return (ctx.state.damageDealtToPlayersThisTurn[playerId] ?? 0) > 0;
+  if (filter.kind === 'allOf')
+    return filter.of.every((part) => playerMatchesFilter(ctx, playerId, part));
+  if (filter.kind === 'anyOf')
+    return filter.of.some((part) => playerMatchesFilter(ctx, playerId, part));
+  return playerFilterAlwaysTrue(filter);
+}
+
 /** Authoritative domain/characteristic predicate at preview, announcement, and resolution. */
 export function targetIsLegal(
   ctx: GameContext,
@@ -208,6 +221,13 @@ export function targetIsLegal(
         controllerId,
         ...(context.sourceCardId === undefined ? {} : { sourceCardId: context.sourceCardId }),
       })
+  )
+    return false;
+  // "If you cast this spell during your main phase, you may exile up to one other …".
+  if (
+    spec.onlyInYourMainPhase === true &&
+    (ctx.state.currentTurnPlayer !== controllerId ||
+      !['precombatMain', 'postcombatMain'].includes(ctx.state.phase))
   )
     return false;
   if (spec.differentPlayerTargetSlots?.some((slot) => context.chosenTargets?.[slot] === candidate))
@@ -403,12 +423,21 @@ export function targetIsLegal(
           playerHasHexproofStatic(ctx, player.id)) &&
         !hexproofIgnored(ctx, controllerId, { player: player.id })
       ) &&
+      (context.targeting === false ||
+        !colorsStopTargeting(
+          ctx,
+          { player: player.id },
+          controllerId,
+          context.sourceTraits,
+          context.sourceKind,
+        )) &&
       matchesController(player.id) &&
       (spec.dealtCombatDamageBySource !== true ||
         (context.sourceCardId !== undefined &&
           ctx.state.combatDamagePlayersBySource[context.sourceCardId]?.includes(player.id) ===
             true)) &&
-      (filter === undefined || playerFilterAlwaysTrue(filter))
+      (filter === undefined ||
+        (playerFilterAlwaysTrue(filter) && playerMatchesFilter(ctx, player.id, filter)))
     );
   }
   const permanent = findPermanent(ctx, candidate);
@@ -430,6 +459,16 @@ export function targetIsLegal(
     )
       return false;
     if (hostCantBeTargetedBy(ctx, permanent, controllerId)) return false;
+    if (
+      colorsStopTargeting(
+        ctx,
+        { player: permanent.controllerId, permanent },
+        controllerId,
+        context.sourceTraits,
+        context.sourceKind,
+      )
+    )
+      return false;
     // An unknown targeting object might be an ability, so it is refused (CR 115.1).
     if (
       permanent.controllerId !== controllerId &&

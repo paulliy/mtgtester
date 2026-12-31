@@ -1,0 +1,83 @@
+{
+  "schemaVersion": 1,
+  "card": "Forbid",
+  "supportCards": [
+    {
+      "name": "Scenario Study Hall",
+      "typeLine": "Sorcery",
+      "manaCost": "{1}",
+      "oracleText": "You gain 3 life."
+    },
+    {
+      "name": "Scenario Bear",
+      "typeLine": "Creature — Bear",
+      "manaCost": "{1}",
+      "oracleText": "",
+      "power": "2",
+      "toughness": "2"
+    },
+    {
+      "name": "Scenario Brute",
+      "typeLine": "Creature — Ogre",
+      "manaCost": "{2}",
+      "oracleText": "",
+      "power": "4",
+      "toughness": "4"
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "forbid-comes-back",
+      "title": "Forbid: two cards buy it back",
+      "clauses": [1, 2],
+      "instructions": [
+        "Cast Scenario Study Hall.",
+        "In response, cast Forbid with buyback, discarding Scenario Bear and Scenario Brute."
+      ],
+      "expectedOutcome": "Scenario Study Hall is countered and Forbid is back in your hand.",
+      "seats": {
+        "P1": {
+          "hand": ["Forbid", "Scenario Study Hall", "Scenario Bear", "Scenario Brute"],
+          "battlefield": ["Island", "Island", "Island", "Swamp"]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/^Cast Scenario Study Hall/"
+        },
+        {
+          "player": "P1",
+          "choose": "/^Cast Forbid.*buyback/i",
+          "targets": ["Scenario Study Hall"]
+        },
+        {
+          "player": "P1",
+          "choose": "/^Discard Scenario Bear/"
+        }
+      ],
+      "expect": [
+        {
+          "life": {
+            "player": "P1",
+            "equals": 40
+          }
+        },
+        {
+          "zone": {
+            "player": "P1",
+            "zone": "hand",
+            "has": ["Forbid"]
+          }
+        },
+        {
+          "zone": {
+            "player": "P1",
+            "zone": "graveyard",
+            "has": ["Scenario Bear", "Scenario Brute"]
+          }
+        }
+      ]
+    }
+  ]
+}

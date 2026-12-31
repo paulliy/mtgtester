@@ -625,7 +625,8 @@ function* proposeCast(
   ) {
     throw new Error('command-zone casting permission is not legal');
   }
-  const def = withGrantedCasts(ctx, obj, getDefByOracleId(ctx, obj.oracleId, obj.name), player.id);
+  const printedDef = getDefByOracleId(ctx, obj.oracleId, obj.name);
+  const def = withGrantedCasts(ctx, obj, printedDef, player.id);
   requireModeled(def, 'casting a spell');
   if (
     resolutionPermission === undefined &&
@@ -1238,7 +1239,10 @@ function* proposeCast(
   }
   if (optional !== undefined) {
     for (let i = 0; i < optionalCostCount; i++)
-      castingAdditionalCosts.push({ kind: 'mana', cost: withX(optional.cost, payload.x ?? 0) });
+      castingAdditionalCosts.push(
+        { kind: 'mana', cost: withX(optional.cost, payload.x ?? 0) },
+        ...(optional.costs ?? []),
+      );
   }
   // "<A> or <B>" as an additional cost: the choice announced with the spell (CR 601.2b).
   castingAdditionalCosts.push(
@@ -1521,6 +1525,10 @@ function* proposeCast(
         ? { alternativeCastKind: payload.alternativeCast }
         : {}),
     ...(payload.altIndex === undefined ? {} : { altIndex: payload.altIndex }),
+    ...(selectedAlternative !== undefined &&
+    printedDef.alternativeCasts?.includes(selectedAlternative) === true
+      ? { ownAlternativeCostPaid: true as const }
+      : {}),
     ...(payload.x !== undefined ? { announcedX: payload.x } : {}),
     ...(spellCard.optionalCostCounts !== undefined
       ? {

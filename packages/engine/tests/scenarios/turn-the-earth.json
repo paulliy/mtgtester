@@ -1,0 +1,69 @@
+{
+  "schemaVersion": 1,
+  "card": "Turn the Earth",
+  "supportCards": [
+    {
+      "name": "Scenario Brute",
+      "typeLine": "Creature — Ogre",
+      "manaCost": "{2}",
+      "oracleText": "",
+      "power": "4",
+      "toughness": "4"
+    },
+    {
+      "name": "Scenario Toy",
+      "typeLine": "Artifact",
+      "manaCost": "{1}",
+      "oracleText": ""
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "turn-the-earth-empties-a-graveyard",
+      "title": "Turn the Earth: dug under",
+      "clauses": [1],
+      "instructions": [
+        "Cast Turn the Earth, targeting Scenario Brute and Scenario Toy in P2’s graveyard."
+      ],
+      "expectedOutcome": "P2’s graveyard is empty, and you are at 42 life.",
+      "seats": {
+        "P1": {
+          "hand": ["Turn the Earth"],
+          "battlefield": ["Forest"]
+        },
+        "P2": {
+          "graveyard": ["Scenario Brute", "Scenario Toy"]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/^Cast Turn the Earth/"
+        },
+        {
+          "player": "P1",
+          "choose": "/^Target Scenario Brute/"
+        },
+        {
+          "player": "P1",
+          "choose": "/^Target Scenario Toy/"
+        }
+      ],
+      "expect": [
+        {
+          "life": {
+            "player": "P1",
+            "equals": 42
+          }
+        },
+        {
+          "zone": {
+            "player": "P2",
+            "zone": "graveyard",
+            "lacks": ["Scenario Brute", "Scenario Toy"]
+          }
+        }
+      ]
+    }
+  ]
+}

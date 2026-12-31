@@ -1,0 +1,65 @@
+{
+  "schemaVersion": 1,
+  "card": "Bring the Ending",
+  "supportCards": [
+    {
+      "name": "Scenario Study Hall",
+      "typeLine": "Sorcery",
+      "manaCost": "{1}",
+      "oracleText": "You gain 3 life."
+    },
+    {
+      "name": "Scenario Venom",
+      "typeLine": "Sorcery",
+      "manaCost": "{1}",
+      "oracleText": "Each player gets three poison counters."
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "bring-the-ending-to-the-poisoned",
+      "title": "Bring the Ending: too late to pay",
+      "clauses": [1, 2],
+      "instructions": [
+        "Cast Scenario Venom, so each player has three poison counters.",
+        "Cast Scenario Study Hall, then Bring the Ending on it. You have mana to pay, but aren’t asked."
+      ],
+      "expectedOutcome": "Scenario Study Hall is countered, so you are at 40 life.",
+      "seats": {
+        "P1": {
+          "hand": ["Bring the Ending", "Scenario Study Hall", "Scenario Venom"],
+          "battlefield": ["Island", "Island", "Swamp", "Swamp", "Swamp", "Swamp"]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/^Cast Scenario Venom/"
+        },
+        {
+          "player": "P1",
+          "choose": "/^Cast Scenario Study Hall/"
+        },
+        {
+          "player": "P1",
+          "choose": "/^Cast Bring the Ending/",
+          "targets": ["Scenario Study Hall"]
+        }
+      ],
+      "expect": [
+        {
+          "life": {
+            "player": "P1",
+            "equals": 40
+          }
+        },
+        {
+          "poison": {
+            "player": "P1",
+            "equals": 3
+          }
+        }
+      ]
+    }
+  ]
+}

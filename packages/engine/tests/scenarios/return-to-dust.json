@@ -1,0 +1,59 @@
+{
+  "schemaVersion": 1,
+  "card": "Return to Dust",
+  "supportCards": [
+    {
+      "name": "Scenario Toy",
+      "typeLine": "Artifact",
+      "manaCost": "{1}",
+      "oracleText": ""
+    },
+    {
+      "name": "Scenario Flag",
+      "typeLine": "Enchantment",
+      "manaCost": "{1}",
+      "oracleText": "Creatures you control have trample."
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "return-to-dust-takes-two",
+      "title": "Return to Dust: two for one on your turn",
+      "clauses": [1],
+      "instructions": [
+        "Cast Return to Dust in your main phase on Scenario Toy.",
+        "Choose Scenario Flag as the second target."
+      ],
+      "expectedOutcome": "Both are in exile.",
+      "seats": {
+        "P1": {
+          "hand": ["Return to Dust"],
+          "battlefield": ["Plains", "Plains", "Plains", "Plains"]
+        },
+        "P2": {
+          "battlefield": ["Scenario Toy", "Scenario Flag"]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/^Cast Return to Dust/",
+          "targets": ["Scenario Toy"]
+        },
+        {
+          "player": "P1",
+          "choose": "/^Target Scenario Flag/"
+        }
+      ],
+      "expect": [
+        {
+          "zone": {
+            "player": "P2",
+            "zone": "exile",
+            "has": ["Scenario Toy", "Scenario Flag"]
+          }
+        }
+      ]
+    }
+  ]
+}

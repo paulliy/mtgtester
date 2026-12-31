@@ -1,0 +1,65 @@
+{
+  "schemaVersion": 1,
+  "card": "Power Sink",
+  "supportCards": [
+    {
+      "name": "Scenario Study Hall",
+      "typeLine": "Sorcery",
+      "manaCost": "{1}",
+      "oracleText": "You gain 3 life."
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "power-sink-taps-the-lands",
+      "title": "Power Sink: down the drain",
+      "clauses": [1],
+      "instructions": [
+        "Cast Scenario Study Hall.",
+        "Cast Power Sink on it with X = 1 and don’t pay."
+      ],
+      "expectedOutcome": "Scenario Study Hall is countered, and your Forest and Mountain are tapped.",
+      "seats": {
+        "P1": {
+          "hand": ["Power Sink", "Scenario Study Hall"],
+          "battlefield": ["Island", "Island", "Swamp", "Forest", "Mountain"]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/^Cast Scenario Study Hall/"
+        },
+        {
+          "player": "P1",
+          "choose": "/^Cast Power Sink.*X ?= ?1/",
+          "targets": ["Scenario Study Hall"]
+        },
+        {
+          "player": "P1",
+          "choose": "/^Let Scenario Study Hall/"
+        }
+      ],
+      "expect": [
+        {
+          "life": {
+            "player": "P1",
+            "equals": 40
+          }
+        },
+        {
+          "tapped": {
+            "card": "Forest",
+            "equals": true
+          }
+        },
+        {
+          "tapped": {
+            "card": "Mountain",
+            "equals": true
+          }
+        }
+      ]
+    }
+  ]
+}

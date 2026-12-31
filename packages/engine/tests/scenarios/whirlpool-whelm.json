@@ -1,0 +1,85 @@
+{
+  "schemaVersion": 1,
+  "card": "Whirlpool Whelm",
+  "supportCards": [
+    {
+      "name": "Scenario Bear",
+      "typeLine": "Creature — Bear",
+      "manaCost": "{1}",
+      "oracleText": "",
+      "power": "2",
+      "toughness": "2"
+    },
+    {
+      "name": "Scenario Brute",
+      "typeLine": "Creature — Ogre",
+      "manaCost": "{2}",
+      "oracleText": "",
+      "power": "4",
+      "toughness": "4"
+    },
+    {
+      "name": "Scenario Colossus",
+      "typeLine": "Creature — Giant",
+      "manaCost": "{6}",
+      "oracleText": "",
+      "power": "6",
+      "toughness": "6"
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "whirlpool-whelm-wins-the-clash",
+      "title": "Whirlpool Whelm: back on top",
+      "clauses": [1],
+      "instructions": [
+        "Cast Whirlpool Whelm on Scenario Brute and clash with P2.",
+        "You win the clash, so put Scenario Brute on top of its owner’s library."
+      ],
+      "expectedOutcome": "Scenario Brute is in P2’s library.",
+      "seats": {
+        "P1": {
+          "hand": ["Whirlpool Whelm"],
+          "battlefield": ["Island", "Island"],
+          "libraryTop": ["Scenario Colossus"]
+        },
+        "P2": {
+          "battlefield": ["Scenario Brute"],
+          "libraryTop": ["Scenario Bear"]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/^Cast Whirlpool Whelm/",
+          "targets": ["Scenario Brute"]
+        },
+        {
+          "player": "P1",
+          "choose": "/^P2 to clash/"
+        },
+        {
+          "player": "P1",
+          "choose": "/^Keep /"
+        },
+        {
+          "player": "P2",
+          "choose": "/^Keep /"
+        },
+        {
+          "player": "P1",
+          "choose": "/on top of its owner's library/"
+        }
+      ],
+      "expect": [
+        {
+          "zone": {
+            "player": "P2",
+            "zone": "library",
+            "has": ["Scenario Brute"]
+          }
+        }
+      ]
+    }
+  ]
+}

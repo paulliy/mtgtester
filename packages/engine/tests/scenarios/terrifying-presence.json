@@ -1,0 +1,64 @@
+{
+  "schemaVersion": 1,
+  "card": "Terrifying Presence",
+  "supportCards": [
+    {
+      "name": "Scenario Bear",
+      "typeLine": "Creature — Bear",
+      "manaCost": "{1}",
+      "oracleText": "",
+      "power": "2",
+      "toughness": "2"
+    },
+    {
+      "name": "Scenario Brute",
+      "typeLine": "Creature — Ogre",
+      "manaCost": "{2}",
+      "oracleText": "",
+      "power": "4",
+      "toughness": "4"
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "terrifying-presence-spares-one",
+      "title": "Terrifying Presence: the only one hitting",
+      "clauses": [1],
+      "instructions": [
+        "Cast Terrifying Presence on Scenario Brute.",
+        "Attack P2 with Scenario Brute and Scenario Bear."
+      ],
+      "expectedOutcome": "Only Scenario Brute deals damage, so P2 is at 36 life.",
+      "seats": {
+        "P1": {
+          "hand": ["Terrifying Presence"],
+          "battlefield": ["Scenario Bear", "Scenario Brute", "Forest", "Forest"]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/^Cast Terrifying Presence/",
+          "targets": ["Scenario Brute"]
+        },
+        {
+          "player": "P1",
+          "choose": "Declare attackers",
+          "targets": ["P2", "P2"]
+        }
+      ],
+      "expect": [
+        {
+          "life": {
+            "player": "P2",
+            "equals": 36
+          }
+        }
+      ],
+      "continue": {
+        "throughCombat": true,
+        "toPostcombatMain": true
+      }
+    }
+  ]
+}

@@ -281,7 +281,7 @@ import { withoutReserved } from '../mana/activation';
 import type { ParsedManaCost, PaymentPlan } from '../mana/cost';
 import { miracleCostsOf } from '../state/zone-grants';
 import type { SpellPaymentChoice } from '../mana/spell-payment';
-import { addMana, removeMana, selectEntriesToSpend } from '../mana/pool';
+import { addMana, drainPool, removeMana, selectEntriesToSpend } from '../mana/pool';
 import type {
   GainControlIRDuration,
   ManaEntry,
@@ -2392,7 +2392,7 @@ function* paySpellAdditionalCostsNow(
   // CR 601.2h permits costs in any order. Tap a shared permanent, or take its counter, before
   // sacrificing it.
   const early = (cost: AbilityCost): number =>
-    Number(cost.kind === 'tapOther' || cost.kind === 'removeAnyCounterFromAmong');
+    Number(['tapOther', 'removeAnyCounterFromAmong', 'blight'].includes(cost.kind));
   if (preparedChoices !== undefined) orderedCosts.sort((a, b) => early(b[1]) - early(a[1]));
   for (const [costIndex, cost] of orderedCosts) {
     switch (cost.kind) {
@@ -2431,6 +2431,24 @@ function* paySpellAdditionalCostsNow(
         if (returned === undefined) throw new Error('engine bug: return cost became unpayable');
         emit(ctx, 'returnToHand', { target: returned.name });
         yield* moveObject(ctx, returned, { zone: 'hand' });
+        break;
+      }
+      case 'blight': {
+        if (cost.count === 0) break;
+        const blighted = ctx.state.battlefield.find((perm) => assigned(perm.id, costIndex));
+        if (preparedChoices === undefined || blighted === undefined)
+          throw new Error('engine bug: a blight cost was paid without assignments');
+        yield* addCounterPlacements(
+          ctx,
+          {
+            cardId: sourceCardId,
+            name: 'Blight',
+            oracleId: blighted.oracleId,
+            controllerId: player.id,
+          },
+          [{ perm: blighted, counter: '-1/-1', count: cost.count, placingPlayerId: player.id }],
+          true,
+        );
         break;
       }
       case 'payEnergy':
@@ -2688,7 +2706,11 @@ export function isTargetStillLegal(
  *   source could have left the battlefield since. Only spells qualify — an activated or
  *   triggered ability is never a "spell" the printed template could mean.
  */
-function protectedFromCounter(ctx: GameContext, entry: EngineStackObject): boolean {
+function protectedFromCounter(
+  ctx: GameContext,
+  entry: EngineStackObject,
+  by: EffectSource,
+): boolean {
   if (entry.cantBeCountered === true || entry.ability?.cantBeCountered === true) return true;
   if (entry.kind !== 'spell') return false;
   return spellProtectedFromCounter(
@@ -2697,6 +2719,9 @@ function protectedFromCounter(ctx: GameContext, entry: EngineStackObject): boole
     entry.sourceOracleId,
     spellDefinitionOf(ctx, entry),
     entry.announcedX,
+    by.resolvingStackObject?.kind === 'spell'
+      ? spellDefinitionOf(ctx, by.resolvingStackObject).colors
+      : undefined,
   );
 }
 
@@ -3622,6 +3647,7 @@ function* executeAbilityEffects(
             escaped: source.resolvingStackObject.escaped === true,
             ...(source.resolvingStackObject.evoked === true ? { evoked: true } : {}),
             castDuringOwnMainPhase: source.resolvingStackObject.castDuringOwnMainPhase === true,
+            alternativeCostPaid: source.resolvingStackObject.ownAlternativeCostPaid === true,
             castFromGraveyard: source.resolvingStackObject.card?.castFromZone === 'graveyard',
             ...(source.resolvingStackObject.kind === 'spell'
               ? { spellCastFrom: source.resolvingStackObject.card?.castFromZone ?? 'notCast' }
@@ -4933,6 +4959,26 @@ function* executeAbilityEffects(
         (ctx.state.playerHexproofTurn ??= {})[controller.id] = ctx.state.turnNumber;
         emit(ctx, 'playerHexproof', { player: controller.id, turn: ctx.state.turnNumber });
         break;
+      case 'hexproofFromColorsUntilEot':
+        (ctx.state.hexproofFromColors ??= []).push({
+          ...(effect.you ? { playerId: controller.id } : {}),
+          objectIds: selectPermanents(ctx, effect.selector, {
+            cardId: source.cardId,
+            controllerId: controller.id,
+          }).map((perm) => perm.id),
+          colors: effect.colors,
+        });
+        break;
+      case 'chosenOpponentDraws': {
+        const chosen = yield* chooseOpponentForSharedEffect(
+          ctx,
+          source,
+          controller.id,
+          `to draw ${effect.count === 1 ? 'a card' : `${effect.count} cards`}`,
+        );
+        if (chosen !== null) yield* drawCards(ctx, playerById(ctx, chosen), effect.count);
+        break;
+      }
       case 'exileSpellAndPlot': {
         const target = ref(effect.target);
         const index = ctx.state.stack.findIndex((entry) => entry.id === target);
@@ -5706,6 +5752,7 @@ function* executeAbilityEffects(
         const perm = id === null ? undefined : findPermanent(ctx, id);
         if (perm === undefined) break;
         const words = {
+          top: 'on top',
           second: 'second from the top',
           fourth: 'fourth from the top',
           bottom: 'on the bottom',
@@ -6327,7 +6374,7 @@ function* executeAbilityEffects(
         )
           ? [counteredDefinition.name.split(' // ')[0]!]
           : counteredDefinition.name.split(' // ');
-        if (protectedFromCounter(ctx, entry))
+        if (protectedFromCounter(ctx, entry, source))
           emit(ctx, 'counterPrevented', { target: entry.description, source: source.name });
         else {
           ctx.state.stack.splice(index, 1);
@@ -6393,7 +6440,7 @@ function* executeAbilityEffects(
         const countered = ctx.state.stack[idx];
         if (countered === undefined) break;
         const beneficiary = countered.controllerId;
-        if (protectedFromCounter(ctx, countered)) {
+        if (protectedFromCounter(ctx, countered, source)) {
           debug(ctx, 'stack', `${countered.description} can't be countered - no effect`);
           emit(ctx, 'counterPrevented', { target: countered.description, source: source.name });
         } else {
@@ -6449,7 +6496,7 @@ function* executeAbilityEffects(
         if (countered !== undefined) {
           // "This spell can't be countered" (CR 601): still a legal target — DEBT-style, like
           // indestructible on `destroy` above — but the countering itself has no effect.
-          if (protectedFromCounter(ctx, countered)) {
+          if (protectedFromCounter(ctx, countered, source)) {
             debug(ctx, 'stack', `${countered.description} can't be countered — no effect`);
             emit(ctx, 'counterPrevented', { target: countered.description, source: source.name });
             break;
@@ -9049,7 +9096,10 @@ function* executeAbilityEffects(
       case 'clash': {
         for (;;) {
           if (effect.process !== undefined) yield* runWith(effect.process);
-          if (!(yield* clash(ctx, source, controller.id))) break;
+          if (!(yield* clash(ctx, source, controller.id))) {
+            if (effect.lose !== undefined) yield* runWith(effect.lose);
+            break;
+          }
           yield* runWith(effect.win);
           if (effect.process === undefined) break;
         }
@@ -11329,6 +11379,7 @@ function* executeAbilityEffects(
         }
         const next = effect.next === undefined ? undefined : amountOf(effect.next);
         if (next !== undefined && next <= 0) break;
+        const exceptSource = effect.exceptSource === undefined ? null : ref(effect.exceptSource);
         let sourceObjectId: ObjectId | undefined;
         if (effect.chosenSource === true) {
           const chosen = yield* chooseDamageSource(ctx, controller.id, source, effect.sourceColors);
@@ -11362,6 +11413,7 @@ function* executeAbilityEffects(
           ...(effect.recipients !== undefined ? { recipientFilter: effect.recipients } : {}),
           ...(effect.anyRecipient === true ? { anyRecipient: true as const } : {}),
           ...(effect.sourceFilter !== undefined ? { sourceFilter: effect.sourceFilter } : {}),
+          ...(exceptSource === null ? {} : { exceptSourceObjectId: exceptSource }),
           controllerId: controller.id,
           ...(effect.combatOnly === true ? { combatOnly: true as const } : {}),
           ...(sourceObjectId !== undefined ? { sourceObjectId } : {}),
@@ -15507,14 +15559,31 @@ function* executeAbilityEffects(
           effect.genericValue === undefined
             ? printed
             : addGeneric(printed, evaluateValueIn(ctx, effect.genericValue, scope));
+        const taxedId = ctx.state.stack.find((entry) => entry.id === t)?.controllerId;
         const paid = yield* counterUnlessPays(
           ctx,
           source,
           t,
           { kind: 'mana', cost: owed },
           effect.exileIfCountered === true,
-          effect.ifPaid !== undefined && effect.ifPaid.length > 0,
+          (effect.ifPaid !== undefined && effect.ifPaid.length > 0) ||
+            effect.elseTapsLands === true,
         );
+        if (!paid && effect.elseTapsLands === true && taxedId !== undefined) {
+          for (const land of ctx.state.battlefield) {
+            const chars = computeCharacteristics(ctx, land);
+            if (
+              land.controllerId !== taxedId ||
+              land.tapped ||
+              !chars.types.includes('Land') ||
+              chars.manaAbilities.length === 0
+            )
+              continue;
+            land.tapped = true;
+            queueTriggersForObject(ctx, 'becomesTapped', land);
+          }
+          drainPool(playerById(ctx, taxedId), true);
+        }
         if (paid && effect.ifPaid !== undefined && effect.ifPaid.length > 0)
           yield* executeAbility(
             ctx,
@@ -16282,7 +16351,10 @@ function* executeAbilityEffects(
           // when no cards were chosen (CR 701.24d).
           if (cards.length > 0)
             yield* moveObjects(ctx, cards, { zone: 'library', libraryPosition: 'top' });
-          const owners = new Set([controller.id, ...cards.map((card) => card.ownerId)]);
+          const owners = new Set([
+            ...(effect.ownersOnly === true ? [] : [controller.id]),
+            ...cards.map((card) => card.ownerId),
+          ]);
           for (const owner of ctx.state.players)
             if (owners.has(owner.id) && !owner.hasLost) shuffleLibrary(ctx, owner);
           break;
@@ -18987,7 +19059,7 @@ export function* counterUnlessPays(
   if (entry === undefined) return false;
   // Uncounterable (CR 601): countering would have no effect either way, so with nothing riding on
   // the payment there is nothing to pay to prevent — the controller is never asked.
-  const uncounterable = protectedFromCounter(ctx, entry);
+  const uncounterable = protectedFromCounter(ctx, entry, source);
   if (uncounterable && !paymentMatters) return false;
 
   const controller = playerById(ctx, entry.controllerId);
@@ -19113,7 +19185,7 @@ export function* counterStackObject(
   const index = ctx.state.stack.findIndex((s) => s.id === stackObjectId);
   const entry = ctx.state.stack[index];
   if (entry === undefined) return;
-  if (protectedFromCounter(ctx, entry)) {
+  if (protectedFromCounter(ctx, entry, source)) {
     debug(ctx, 'stack', `${entry.description} can't be countered — no effect`);
     emit(ctx, 'counterPrevented', { target: entry.description, source: source.name });
     return;
@@ -19336,6 +19408,25 @@ function* searchLibrary(
           controllerId: player.id,
           entersTapped: true,
         });
+        continue;
+      }
+    }
+    if (destination.orGraveyard === true) {
+      const put = yield {
+        decisionType: 'general',
+        player: player.id,
+        prompt: `${source.name}: put ${card.name} into your hand or graveyard?`,
+        options: (['hand', 'graveyard'] as const).map((zone) =>
+          plainOption({
+            type: `put-${zone}`,
+            description: `Put ${card.name} into your ${zone}`,
+            verb: `Put into your ${zone}`,
+          }),
+        ),
+      };
+      if (put.index === 1) {
+        found(card, 'graveyard');
+        yield* moveObject(ctx, card, { zone: 'graveyard' });
         continue;
       }
     }
@@ -20150,6 +20241,7 @@ function thisCopyAbility(
 /** End all until-end-of-turn effects (cleanup, CR 514.2). */
 export function endUntilEotEffects(ctx: GameContext): void {
   delete ctx.state.playerHexproofTurn;
+  delete ctx.state.hexproofFromColors;
   delete ctx.state.flashPermissionTurn;
   delete ctx.state.spellsProhibitedTurn;
   delete ctx.state.damageCantBePreventedTurn;

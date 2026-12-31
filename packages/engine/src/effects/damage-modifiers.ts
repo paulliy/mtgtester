@@ -209,6 +209,11 @@ export function collectDamageModifiers(ctx: GameContext, event: DamageEvent): Da
     )
       continue;
     if (
+      damageShield.exceptSourceObjectId !== undefined &&
+      sourceIsObject(ctx, event.source, damageShield.exceptSourceObjectId)
+    )
+      continue;
+    if (
       damageShield.sourceObjectId !== undefined &&
       !sourceIsObject(ctx, event.source, damageShield.sourceObjectId)
     )

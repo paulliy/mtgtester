@@ -709,6 +709,8 @@ export interface EngineStackObject extends StackObject {
   giftRecipientId?: PlayerId;
   /** Addendum (Unbreakable Formation): cast during a main phase of its caster's own turn. */
   castDuringOwnMainPhase?: true;
+  /** Cast for an alternative cost printed on it: "if the {1}{B} cost was paid" (Baleful Mastery). */
+  ownAlternativeCostPaid?: true;
   /** Last known rules facts of this ability's source incarnation. */
   sourceFacts?: ObjectFacts;
   /**
@@ -1198,6 +1200,8 @@ export interface DamageShield {
   anyRecipient?: true;
   /** Only damage from a source this selector matches as the damage would be dealt. */
   sourceFilter?: import('../cards/selector').Selector;
+  /** "… other than target creature": damage from this object is not prevented. */
+  exceptSourceObjectId?: ObjectId;
   /** Whose "you" the selectors read: the controller of the spell that made the shield. */
   controllerId?: PlayerId;
 }
@@ -1356,6 +1360,8 @@ export interface EngineState extends GameState {
    */
   nextSpellPaymentAids?: Record<PlayerId, ('convoke' | 'improvise')[]>;
   playerHexproofTurn?: Record<PlayerId, number>;
+  /** "Hexproof from blue and from black until end of turn" (Veil of Summer), for these objects. */
+  hexproofFromColors?: { playerId?: PlayerId; objectIds: ObjectId[]; colors: Color[] }[];
   /**
    * The turn number during which each player may cast spells as though they had flash (Borne
    * Upon a Wind, CR 601.3b). Ends with the turn's until-end-of-turn effects (CR 514.2).

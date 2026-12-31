@@ -1004,6 +1004,43 @@ export function hasOwnRuleStatic(
   );
 }
 
+/**
+ * Do colors of `source` stop `controllerId` from targeting this player or permanent: "hexproof from
+ * blue" (CR 702.11d, only an opponent's) or "can't be the target of blue spells" (Autumn's Veil)?
+ */
+export function colorsStopTargeting(
+  ctx: GameContext,
+  target: { player: PlayerId; permanent?: EnginePermanent },
+  controllerId: PlayerId,
+  source: ProtectionSource | undefined,
+  kind: 'spell' | 'ability' | undefined,
+): boolean {
+  if (source === undefined || source.colors.length === 0) return false;
+  if (
+    target.player !== controllerId &&
+    ctx.state.hexproofFromColors?.some(
+      (shield) =>
+        shield.colors.some((color) => source.colors.includes(color)) &&
+        (target.permanent === undefined
+          ? shield.playerId === target.player
+          : shield.objectIds.includes(target.permanent.id)),
+    ) === true &&
+    !hexproofIgnored(ctx, controllerId, target)
+  )
+    return true;
+  const { permanent } = target;
+  if (permanent === undefined || kind !== 'spell') return false;
+  return gatherRuleStatics(ctx).some(
+    (entry) =>
+      entry.static.kind === 'cantBeTargetedBySpells' &&
+      entry.static.colors.some((color) => source.colors.includes(color)) &&
+      matchesSelector(ctx, permanent, entry.static.affects, {
+        cardId: entry.sourceCardId,
+        controllerId: entry.controllerId,
+      }),
+  );
+}
+
 /** "You have hexproof" (Aegis of the Gods): a rule static of a permanent this player controls. */
 export function playerHasHexproofStatic(ctx: GameContext, playerId: PlayerId): boolean {
   // Cheap printed pre-check: targeting legality runs often, and almost no card has this static.
@@ -1241,7 +1278,14 @@ export function resolveProduction(
     ...(own.linked === true ? { linked: true as const } : {}),
   };
   for (const { sourceCardId, step, alternative, of } of riders) {
-    if (!ctx.state.battlefield.some((candidate) => candidate.cardId === sourceCardId)) continue;
+    if (
+      !ctx.state.battlefield.some((candidate) => candidate.cardId === sourceCardId) &&
+      // A rule that lasts the turn has no permanent (High Tide).
+      !ctx.state.players.some((player) =>
+        player.emblems.some((emblem) => emblem.id === sourceCardId),
+      )
+    )
+      continue;
     if (made.units.length === 0) break;
     const alternatives = productionAlternatives(made, step);
     const next = alternatives.length === of ? alternatives[alternative] : undefined;
@@ -2958,6 +3002,8 @@ export function spellProtectedFromCounter(
   spellDefinition?: CardDefinition,
   /** The X announced for it, part of its mana value (CR 202.3e). */
   x?: number,
+  /** The colors of the spell that would counter it; absent when an ability would. */
+  counteringSpellColors?: readonly Color[],
 ): boolean {
   const def = spellDefinition ?? getDefByOracleId(ctx, spellOracleId, spellOracleId);
   const candidate: SelectorCandidate = {
@@ -2978,6 +3024,12 @@ export function spellProtectedFromCounter(
     if (entry.static.kind !== 'cantBeCountered') return false;
     // "Creature spells YOU CONTROL can't be countered" is only its controller's.
     if (entry.static.allPlayers !== true && entry.controllerId !== casterId) return false;
+    // "… by blue or black spells" (Autumn's Veil).
+    if (
+      entry.static.bySpellsOfColors?.some((color) => counteringSpellColors?.includes(color)) ===
+      false
+    )
+      return false;
     return (
       entry.static.filter === undefined || selectMatches(candidate, entry.static.filter, source)
     );

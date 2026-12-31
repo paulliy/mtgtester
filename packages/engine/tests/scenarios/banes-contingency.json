@@ -1,0 +1,81 @@
+{
+  "schemaVersion": 1,
+  "card": "Bane's Contingency",
+  "supportCards": [
+    {
+      "name": "Scenario Chief",
+      "typeLine": "Legendary Creature — Bear",
+      "manaCost": "{2}",
+      "oracleText": "",
+      "power": "3",
+      "toughness": "3"
+    },
+    {
+      "name": "Scenario Ruin",
+      "typeLine": "Instant",
+      "manaCost": "{B}",
+      "oracleText": "Destroy target creature."
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "banes-contingency-saves-a-commander",
+      "title": "Bane’s Contingency: hands off the commander",
+      "clauses": [1],
+      "instructions": [
+        "Cast Scenario Ruin on your own commander, Scenario Chief.",
+        "In response, cast Bane’s Contingency on it, and scry."
+      ],
+      "expectedOutcome": "Scenario Chief survives, and you drew a card.",
+      "commanders": {
+        "P1": ["Scenario Chief"]
+      },
+      "seats": {
+        "P1": {
+          "hand": ["Bane's Contingency", "Scenario Ruin"],
+          "battlefield": ["Scenario Chief", "Island", "Island", "Island", "Swamp"]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/^Cast Scenario Ruin/",
+          "targets": ["Scenario Chief"]
+        },
+        {
+          "player": "P1",
+          "choose": "/^Cast Bane's Contingency/",
+          "targets": ["Scenario Ruin"]
+        },
+        {
+          "player": "P1",
+          "choose": "/on top/"
+        },
+        {
+          "player": "P1",
+          "choose": "/on top/"
+        },
+        {
+          "player": "P1",
+          "choose": "/^Keep the current top order/"
+        }
+      ],
+      "expect": [
+        {
+          "zone": {
+            "player": "P1",
+            "zone": "battlefield",
+            "has": ["Scenario Chief"]
+          }
+        },
+        {
+          "event": {
+            "type": "draw",
+            "payload": "P1",
+            "count": 1
+          }
+        }
+      ]
+    }
+  ]
+}

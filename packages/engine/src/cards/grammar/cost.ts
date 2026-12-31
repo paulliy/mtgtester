@@ -760,7 +760,7 @@ function parseNonManaAlternativeCostUntraced(
 }
 
 /** Parse the "As an additional cost to cast this spell, ..." header. */
-function parseSpellAdditionalCostUntraced(line: string): AbilityCost[] | null {
+function parseSpellAdditionalCostUntraced(line: string, card?: OracleCard): AbilityCost[] | null {
   const m = line.match(/^as an additional cost to cast this spell, (.+)$/i);
   if (m === null) return null;
   // "pay X life" (Toxic Deluge): X is announced with the spell (CR 601.2b) and paid as a cost
@@ -770,6 +770,13 @@ function parseSpellAdditionalCostUntraced(line: string): AbilityCost[] | null {
     return [
       { kind: 'sacrificeOther', selector: allOf(YOURS, ofType('Land')), halfRoundedUp: true },
     ];
+  // "Return a creature you control to its owner's hand" (Familiar's Ruse): the joint payment of
+  // `planSpellPayment` chooses the permanent.
+  const returned = (m[1] as string).match(/^return an? ([a-z]+) you control to its owner's hand$/);
+  if (returned !== null) {
+    const noun = card === undefined ? null : permanentNoun(returned[1] as string, card);
+    return noun === null ? null : [{ kind: 'returnPermanentToHand', selector: allOf(noun, YOURS) }];
+  }
   return spellPayable(parseActivationCosts(m[1] as string));
 }
 
@@ -786,6 +793,26 @@ export function parseSpellAdditionalCostChoices(
 ): Array<{ description: string; costs: AbilityCost[] }> | null {
   const m = line.match(/^as an additional cost to cast this spell, (.+)$/i);
   if (m === null) return null;
+  // "Forage or pay {B}" (Feed the Cycle): each way to forage is its own choice (CR 701.61a).
+  const forage = (m[1] as string).match(/^forage or pay ((?:\{[^}]+\})+)$/);
+  if (forage !== null) {
+    const parsed = parseManaCost((forage[1] as string).toUpperCase() as never);
+    if (parsed.cost === null || parsed.cost.x !== undefined) return null;
+    return [
+      {
+        description: 'forage: exile three cards from your graveyard',
+        costs: [{ kind: 'exileOtherCardsFromGraveyard', count: 3 }],
+      },
+      {
+        description: 'forage: sacrifice a Food',
+        costs: [{ kind: 'sacrificeOther', selector: allOf(YOURS, ofSubtype('Food')) }],
+      },
+      {
+        description: `pay ${(forage[1] as string).toUpperCase()}`,
+        costs: [{ kind: 'mana', cost: parsed.cost }],
+      },
+    ];
+  }
   const split = (m[1] as string).match(
     /^(.+?) or ((?:pay|discard|sacrifice|exile|tap|return|reveal|remove) .+)$/,
   );
@@ -800,6 +827,12 @@ export function parseSpellAdditionalCostChoices(
         description: `pay ${(mana[1] as string).toUpperCase()}`,
         costs: [{ kind: 'mana', cost: parsed.cost }],
       });
+      continue;
+    }
+    // "Blight 2 or pay {1}" (Wild Unraveling).
+    const blight = side.match(/^blight (\d+)$/);
+    if (blight !== null) {
+      choices.push({ description: side, costs: [{ kind: 'blight', count: Number(blight[1]) }] });
       continue;
     }
     // "Reveal a Dinosaur card from your hand" (Thunderherd Migration).

@@ -17208,5 +17208,224 @@ export function coverageFlows(h: Helpers): Record<string, Flow> {
       await expect(permanent(page, 'P1', 'Wedding Announcement')).toHaveCount(1);
     },
     // END78
+    'deprive-returns-a-land': async (page) => {
+      await castOnly(page, 'Scenario Study Hall');
+      await passUntil(
+        page,
+        page.locator('.stack li').filter({ hasText: 'Scenario Study Hall' }).first(),
+      );
+      await startCast(page, 'Deprive');
+      await page.locator('.stack li').filter({ hasText: 'Scenario Study Hall' }).first().click();
+      await confirmButton(page).click();
+      await passStackUntil(page, cardChoice(page, 'Island', 'Return to hand').first());
+      await cardChoice(page, 'Island', 'Return to hand').first().click();
+      await passStackUntil(page, hand(page, 'Island'));
+      await passStackUntil(page, inZone(page, 'P1', 'Graveyard', 'Scenario Study Hall'));
+      await passStackUntil(page, life(page, 'P1').filter({ hasText: '40' }));
+    },
+    'forbid-comes-back': async (page) => {
+      await castOnly(page, 'Scenario Study Hall');
+      await startCastMode(page, 'Forbid', /buyback/i);
+      const onStack = page.locator('.stack li').filter({ hasText: 'Scenario Study Hall' }).first();
+      if (await visibleSoon(onStack.and(page.locator('.targetable')))) await onStack.click();
+      if (await visibleSoon(confirmButton(page))) await confirmButton(page).click();
+      await passStackUntil(page, cardChoice(page, 'Scenario Bear', 'Discard').first());
+      await cardChoice(page, 'Scenario Bear', 'Discard').first().click();
+      await passStackUntil(page, hand(page, 'Forbid'));
+      await passStackUntil(page, life(page, 'P1').filter({ hasText: '40' }));
+    },
+    'feed-the-cycle-eats-a-snack': async (page) => {
+      await startCastMode(page, 'Feed the Cycle', /sacrifice a Food/);
+      await permanent(page, 'P2', 'Scenario Colossus').first().click();
+      if (await visibleSoon(confirmButton(page))) await confirmButton(page).click();
+      await passStackUntil(page, inZone(page, 'P1', 'Graveyard', 'Scenario Snack'));
+      await passStackUntil(page, inZone(page, 'P2', 'Graveyard', 'Scenario Colossus'));
+    },
+    'wild-unraveling-blights-a-brute': async (page) => {
+      await castOnly(page, 'Scenario Study Hall');
+      await startCastMode(page, 'Wild Unraveling', /blight 2/);
+      const onStack = page.locator('.stack li').filter({ hasText: 'Scenario Study Hall' }).first();
+      if (await visibleSoon(onStack.and(page.locator('.targetable')))) await onStack.click();
+      if (await visibleSoon(confirmButton(page))) await confirmButton(page).click();
+      await passStackUntil(page, powerToughness(page, 'P1', 'Scenario Brute', '2/2'));
+      await passStackUntil(page, life(page, 'P1').filter({ hasText: '40' }));
+    },
+    'ertais-scorn-costs-less': async (page) => {
+      await passUntil(page, hand(page, "Ertai's Scorn").and(actionable(page)).first());
+      await counterOnStack(page, "Ertai's Scorn", 'Scenario Study Hall');
+      await passStackUntil(page, life(page, 'P2').filter({ hasText: '43' }));
+    },
+    'high-tide-doubles-an-island': async (page) => {
+      await castOnly(page, 'High Tide');
+      await castOnly(page, 'Scenario Brute');
+      await passStackUntil(page, permanent(page, 'P1', 'Scenario Brute'));
+    },
+    'veil-of-summer-stops-a-denial': async (page) => {
+      await castOnly(page, 'Scenario Study Hall');
+      await passUntil(
+        page,
+        page.locator('.stack li').filter({ hasText: 'Scenario Denial' }).first(),
+      );
+      await castOnly(page, 'Veil of Summer');
+      await passStackUntil(page, life(page, 'P1').filter({ hasText: '43' }));
+    },
+    'autumns-veil-stops-a-denial': async (page) => {
+      await castOnly(page, 'Scenario Study Hall');
+      await passUntil(
+        page,
+        page.locator('.stack li').filter({ hasText: 'Scenario Denial' }).first(),
+      );
+      await castOnly(page, "Autumn's Veil");
+      await passStackUntil(page, life(page, 'P1').filter({ hasText: '43' }));
+    },
+    'flare-of-fortitude-holds-still': async (page) => {
+      await castOnly(page, 'Flare of Fortitude');
+      await passStackUntil(page, keyword(page, 'P1', 'Scenario Bear', 'indestructible'));
+      await expect(keyword(page, 'P1', 'Scenario Bear', 'indestructible')).toHaveCount(1);
+      await castOnly(page, 'Scenario Study Hall');
+      await passStackUntil(page, inZone(page, 'P1', 'Graveyard', 'Scenario Study Hall'));
+      await passStackUntil(page, life(page, 'P1').filter({ hasText: '40' }));
+    },
+    'counterflux-counters-everything': async (page) => {
+      await passUntil(page, hand(page, 'Counterflux').and(actionable(page)).first());
+      await startCastMode(page, 'Counterflux', /overload/i);
+      if (await visibleSoon(confirmButton(page))) await confirmButton(page).click();
+      await passStackUntil(page, inZone(page, 'P2', 'Graveyard', 'Scenario Study Hall'));
+      await passStackUntil(page, life(page, 'P2').filter({ hasText: '40' }));
+    },
+    'banes-contingency-saves-a-commander': async (page) => {
+      await castTargeting(page, 'Scenario Ruin', ['P1', 'Scenario Chief']);
+      await passUntil(page, page.locator('.stack li').filter({ hasText: 'Scenario Ruin' }).first());
+      await startCast(page, "Bane's Contingency");
+      await page.locator('.stack li').filter({ hasText: 'Scenario Ruin' }).first().click();
+      await confirmButton(page).click();
+      await passStackUntil(page, page.getByRole('button', { name: /on top$/ }).first());
+      await page
+        .getByRole('button', { name: /on top$/ })
+        .first()
+        .click();
+      await passStackUntil(page, page.getByRole('button', { name: /on top$/ }).first());
+      await page
+        .getByRole('button', { name: /on top$/ })
+        .first()
+        .click();
+      await passStackUntil(page, page.getByRole('button', { name: /Keep (the )?current/ }).first());
+      await page
+        .getByRole('button', { name: /Keep (the )?current/ })
+        .first()
+        .click();
+      await passStackUntil(page, inZone(page, 'P1', 'Graveyard', 'Scenario Ruin'));
+      await passStackUntil(page, permanent(page, 'P1', 'Scenario Chief'));
+    },
+    'bring-the-ending-to-the-poisoned': async (page) => {
+      await castOnly(page, 'Scenario Venom');
+      await passStackUntil(page, inZone(page, 'P1', 'Graveyard', 'Scenario Venom'));
+      await castOnly(page, 'Scenario Study Hall');
+      await counterOnStack(page, 'Bring the Ending', 'Scenario Study Hall');
+      await passStackUntil(page, inZone(page, 'P1', 'Graveyard', 'Scenario Study Hall'));
+      await passStackUntil(page, life(page, 'P1').filter({ hasText: '40' }));
+    },
+    'power-sink-taps-the-lands': async (page) => {
+      await castOnly(page, 'Scenario Study Hall');
+      await passUntil(
+        page,
+        page.locator('.stack li').filter({ hasText: 'Scenario Study Hall' }).first(),
+      );
+      await startCast(page, 'Power Sink');
+      const row = page.locator('.source-actions .x-group');
+      if (await visibleSoon(row)) {
+        await row.getByRole('spinbutton').fill('1');
+        await row.getByRole('button').click();
+      }
+      await page.locator('.stack li').filter({ hasText: 'Scenario Study Hall' }).first().click();
+      if (await visibleSoon(confirmButton(page))) await confirmButton(page).click();
+      await passStackUntil(
+        page,
+        page
+          .getByRole('button', { name: /Let Scenario Study Hall be countered|countered/ })
+          .first(),
+      );
+      await page
+        .getByRole('button', { name: /Let Scenario Study Hall be countered|countered/ })
+        .first()
+        .click();
+      await passStackUntil(page, inZone(page, 'P1', 'Graveyard', 'Scenario Study Hall'));
+      await expect(tapBadge(page, 'P1', 'Forest')).toHaveCount(1);
+      await expect(tapBadge(page, 'P1', 'Mountain')).toHaveCount(1);
+      await passStackUntil(page, life(page, 'P1').filter({ hasText: '40' }));
+    },
+    'dinas-guidance-buries-a-colossus': async (page) => {
+      await castOnly(page, "Dina's Guidance");
+      await passStackUntil(page, panelPick(page, 'Scenario Colossus'));
+      await panelPick(page, 'Scenario Colossus').click();
+      await passStackUntil(page, page.getByRole('button', { name: /into your graveyard/ }).first());
+      await page
+        .getByRole('button', { name: /into your graveyard/ })
+        .first()
+        .click();
+      await passStackUntil(page, inZone(page, 'P1', 'Graveyard', 'Scenario Colossus'));
+    },
+    'turn-the-earth-empties-a-graveyard': async (page) => {
+      await castOnly(page, 'Turn the Earth');
+      await passStackUntil(page, page.getByRole('button', { name: /Scenario Brute/ }).first());
+      await page
+        .getByRole('button', { name: /Scenario Brute/ })
+        .first()
+        .click();
+      await passStackUntil(page, page.getByRole('button', { name: /Scenario Toy/ }).first());
+      await page
+        .getByRole('button', { name: /Scenario Toy/ })
+        .first()
+        .click();
+      await passStackUntil(page, life(page, 'P1').filter({ hasText: '42' }));
+      await expect(inZone(page, 'P2', 'Graveyard', 'Scenario Brute')).toHaveCount(0);
+    },
+    'needle-drop-follows-a-zap': async (page) => {
+      await castAtSeat(page, 'Scenario Zap', 'P2');
+      await passStackUntil(page, life(page, 'P2').filter({ hasText: '39' }));
+      await castAtSeat(page, 'Needle Drop', 'P2');
+      await passStackUntil(page, life(page, 'P2').filter({ hasText: '38' }));
+    },
+    'terrifying-presence-spares-one': async (page) => {
+      await castTargeting(page, 'Terrifying Presence', ['P1', 'Scenario Brute']);
+      await passStackUntil(page, inZone(page, 'P1', 'Graveyard', 'Terrifying Presence'));
+      await attack(page, [
+        ['Scenario Bear', 'P2'],
+        ['Scenario Brute', 'P2'],
+      ]);
+      await passUntil(page, life(page, 'P2').filter({ hasText: '36' }));
+    },
+    'baleful-mastery-on-the-cheap': async (page) => {
+      await castTargeting(page, 'Baleful Mastery', ['P2', 'Scenario Colossus']);
+      await passStackUntil(page, panelPlayer(page, 'P2'));
+      await panelPlayer(page, 'P2').click();
+      await passStackUntil(page, inZone(page, 'P2', 'Exile', 'Scenario Colossus'));
+    },
+    'return-to-dust-takes-two': async (page) => {
+      await castTargeting(page, 'Return to Dust', ['P2', 'Scenario Toy']);
+      await passStackUntil(
+        page,
+        page.getByRole('button', { name: /Target Scenario Flag/ }).first(),
+      );
+      await page
+        .getByRole('button', { name: /Target Scenario Flag/ })
+        .first()
+        .click();
+      await passStackUntil(page, inZone(page, 'P2', 'Exile', 'Scenario Toy'));
+      await passStackUntil(page, inZone(page, 'P2', 'Exile', 'Scenario Flag'));
+    },
+    'whirlpool-whelm-wins-the-clash': async (page) => {
+      await castTargeting(page, 'Whirlpool Whelm', ['P2', 'Scenario Brute']);
+      await passStackUntil(page, panelPlayer(page, 'P2'));
+      await panelPlayer(page, 'P2').click();
+      await passStackUntil(page, page.getByRole('button', { name: /Keep/ }).first());
+      await page.getByRole('button', { name: /Keep/ }).first().click();
+      await passStackUntil(page, page.getByRole('button', { name: /library/ }).first());
+      await page
+        .getByRole('button', { name: /library/ })
+        .first()
+        .click();
+      await expect(permanent(page, 'P2', 'Scenario Brute')).toHaveCount(0);
+    },
   };
 }

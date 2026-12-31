@@ -147,6 +147,8 @@ export const EFFECT_REFERENCE_CONTRACTS = {
   controllerProtectionFromEverythingUntilNextTurn: {},
   phaseOutEachChosen: { targetSlot: many(permanent) },
   controllerHexproofUntilEot: {},
+  hexproofFromColorsUntilEot: {},
+  chosenOpponentDraws: {},
   changeSingleTarget: { target: stack },
   changeTargetToSource: { target: stack },
   chooseNewTargets: { target: stack },
@@ -819,9 +821,11 @@ export function offsetEffectSlots(effect: Effect, offset: number): Effect | unde
 
 /**
  * Safe mixed-domain filter: players cannot be commanders (CR 903.3), have no subtypes ("any target
- * that isn't a Dragon") and are never the source itself ("any other target").
+ * that isn't a Dragon") and are never the source itself ("any other target"). "Dealt damage this
+ * turn" is answered for a player by `playerMatchesFilter` in targets/legality.ts.
  */
 export function playerFilterAlwaysTrue(selector: Selector): boolean {
+  if (selector.kind === 'dealtDamageThisTurn') return true;
   if (selector.kind === 'not') return ['isCommander', 'subtype', 'self'].includes(selector.of.kind);
   if (selector.kind === 'allOf') return selector.of.every(playerFilterAlwaysTrue);
   if (selector.kind === 'anyOf') return selector.of.some(playerFilterAlwaysTrue);

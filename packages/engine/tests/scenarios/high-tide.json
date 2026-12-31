@@ -1,0 +1,51 @@
+{
+  "schemaVersion": 1,
+  "card": "High Tide",
+  "supportCards": [
+    {
+      "name": "Scenario Brute",
+      "typeLine": "Creature — Ogre",
+      "manaCost": "{2}",
+      "oracleText": "",
+      "power": "4",
+      "toughness": "4"
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "high-tide-doubles-an-island",
+      "title": "High Tide: one Island, two mana",
+      "clauses": [1],
+      "instructions": [
+        "Cast High Tide with one Island.",
+        "Cast Scenario Brute, which costs {2}, with the other."
+      ],
+      "expectedOutcome": "Scenario Brute is on the battlefield.",
+      "seats": {
+        "P1": {
+          "hand": ["High Tide", "Scenario Brute"],
+          "battlefield": ["Island", "Island"]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/^Cast High Tide/"
+        },
+        {
+          "player": "P1",
+          "choose": "/^Cast Scenario Brute/"
+        }
+      ],
+      "expect": [
+        {
+          "zone": {
+            "player": "P1",
+            "zone": "battlefield",
+            "has": ["Scenario Brute"]
+          }
+        }
+      ]
+    }
+  ]
+}
