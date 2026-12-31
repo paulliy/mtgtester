@@ -8619,6 +8619,18 @@ export function coverageFlows(h: Helpers): Record<string, Flow> {
       expect(await tappedCopies(page, 'P1', 'Heritage Druid')).toBe(1);
       expect(await tappedCopies(page, 'P1', 'Scenario Elf')).toBe(5);
     },
+    'seton-pays-beside-nomadic-elf': async (page) => {
+      await startCast(page, 'Scenario Bear');
+      const question = page.getByText(/Seton, Krosan Protector: choose a permanent to tap/);
+      await confirmButton(page).click();
+      await expect(question.first()).toBeVisible({ timeout: 30_000 });
+      await permanent(page, 'P1', 'Scenario Druid').and(actionable(page)).first().click();
+      await confirmButton(page).click();
+      await passStackUntil(page, permanent(page, 'P1', 'Scenario Bear'));
+      expect(await tappedCopies(page, 'P1', 'Scenario Druid')).toBe(1);
+      expect(await tappedCopies(page, 'P1', 'Seton, Krosan Protector')).toBe(1);
+      expect(await tappedCopies(page, 'P1', 'Nomadic Elf')).toBe(0);
+    },
     'heritage-druid-five-elves-pay-once': async (page) => {
       await expect(hand(page, 'Scenario Titan')).toHaveCount(1);
       await expect(hand(page, 'Scenario Titan')).not.toHaveClass(/actionable/);
@@ -11711,6 +11723,21 @@ export function coverageFlows(h: Helpers): Record<string, Flow> {
       await activateNamed(page, 'Scenario Tapper', /gain 3/);
       await activateAtStack(page, 'Echo, Perceptive Prodigy', /Copy/, /You gain 3 life/);
       await passStackUntil(page, life(page, 'P1').filter({ hasText: '46' }));
+    },
+    'echo-perceptive-prodigy-initiative': async (page) => {
+      await castOnly(page, 'Scenario Envoy');
+      const island = cardChoice(page, 'Island', 'Put into your hand');
+      await passStackUntil(page, island);
+      await island.click();
+      await passStackUntil(page, hand(page, 'Island'));
+      await expect(permanent(page, 'P1', 'Echo, Perceptive Prodigy')).toHaveCount(1);
+    },
+    'esper-sentinel-below-zero': async (page) => {
+      await castOnly(page, 'Scenario Tonic');
+      const pay = page.getByRole('button', { name: /^Pay \{0\}/ }).first();
+      await passStackUntil(page, pay);
+      await pay.click();
+      await passStackUntil(page, life(page, 'P1').filter({ hasText: '43' }));
     },
     'wonderscape-sage-town': async (page) => {
       await activateNamed(page, 'Wonderscape Sage', /Draw/);

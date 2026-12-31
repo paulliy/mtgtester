@@ -448,7 +448,7 @@ async function verifyFirstZoneReturn(
         'Target 1 of 1: click a highlighted card or player.',
       );
       await page.locator('.opponent[data-seat="P2"] > header').click();
-      await expect(page.getByText(/All 1 target selected/)).toBeVisible();
+      await expect(page.getByText(/Target selected/)).toBeVisible();
       await confirm(page);
       bog = true;
       continue;
@@ -570,7 +570,7 @@ test('Gev, Scaled Scorch: ward — pay 2 life', async ({ page }) => {
   await doom.click();
   await expect(page.getByText(/Target 1 of 1/)).toBeVisible();
   await permanent(page, 'Gev, Scaled Scorch').click();
-  await expect(page.getByText(/All 1 target selected/)).toBeVisible();
+  await expect(page.getByText(/Target selected/)).toBeVisible();
   await confirm(page);
 
   // Ward is paid (or declined) by the controller of the targeting spell, not Gev's controller.
@@ -666,7 +666,7 @@ test('Swords to Plowshares: exile and gain life', async ({ page }) => {
   await swords.click();
   await expect(page.getByText(/Target 1 of 1/)).toBeVisible();
   await permanent(page, 'Lab Ox').click();
-  await expect(page.getByText(/All 1 target selected/)).toBeVisible();
+  await expect(page.getByText(/Target selected/)).toBeVisible();
   await confirm(page);
 
   await expect(page.getByText(/game over/i).first()).toBeVisible({ timeout: 15_000 });
@@ -693,7 +693,7 @@ test('Go for the Throat: destroy a nonartifact creature', async ({ page }) => {
   await throat.click();
   await expect(page.getByText(/Target 1 of 1/)).toBeVisible();
   await permanent(page, 'Lab Ox').click();
-  await expect(page.getByText(/All 1 target selected/)).toBeVisible();
+  await expect(page.getByText(/Target selected/)).toBeVisible();
   await confirm(page);
 
   await expect(page.getByText(/game over/i).first()).toBeVisible({ timeout: 15_000 });
@@ -709,7 +709,7 @@ test('Blossoming Defense: pump and hexproof', async ({ page }) => {
   await defense.click();
   await expect(page.getByText(/Target 1 of 1/)).toBeVisible();
   await permanent(page, 'Lab Ox').click();
-  await expect(page.getByText(/All 1 target selected/)).toBeVisible();
+  await expect(page.getByText(/Target selected/)).toBeVisible();
   await confirm(page);
 
   await expect(page.getByText(/game over/i).first()).toBeVisible({ timeout: 15_000 });
@@ -730,7 +730,7 @@ test('Bojuka Bog: exile the targeted graveyard', async ({ page }) => {
     'Target 1 of 1: click a highlighted card or player.',
   );
   await page.locator('.opponent[data-seat="P2"] > header').click();
-  await expect(page.getByText(/All 1 target selected/)).toBeVisible();
+  await expect(page.getByText(/Target selected/)).toBeVisible();
   await confirm(page);
 
   await expect(page.getByText(/game over/i).first()).toBeVisible({ timeout: 15_000 });
@@ -749,7 +749,7 @@ test("Peek: look at an opponent's hand", async ({ page }) => {
     'Target 1 of 1: click a highlighted card or player.',
   );
   await page.locator('.opponent[data-seat="P2"] > header').click();
-  await expect(page.getByText(/All 1 target selected/)).toBeVisible();
+  await expect(page.getByText(/Target selected/)).toBeVisible();
   await confirm(page);
 
   // Only the looking seat's board carries the cards; the log names none of them (CR 402.3).
@@ -789,7 +789,7 @@ test('Defile: -1/-1 per Swamp you control', async ({ page }) => {
   await defile.click();
   await expect(page.getByText(/Target 1 of 1/)).toBeVisible();
   await permanent(page, 'Lab Ox').click();
-  await expect(page.getByText(/All 1 target selected/)).toBeVisible();
+  await expect(page.getByText(/Target selected/)).toBeVisible();
   await confirm(page);
 
   await expect(page.getByText(/game over/i).first()).toBeVisible({ timeout: 15_000 });
@@ -806,7 +806,7 @@ test('Unleash Fury: double target power', async ({ page }) => {
   await fury.click();
   await expect(page.getByText(/Target 1 of 1/)).toBeVisible();
   await permanent(page, 'Lab Ox').click();
-  await expect(page.getByText(/All 1 target selected/)).toBeVisible();
+  await expect(page.getByText(/Target selected/)).toBeVisible();
   await confirm(page);
 
   await expect(page.getByText(/game over/i).first()).toBeVisible({ timeout: 15_000 });
@@ -825,7 +825,7 @@ test('Aura Mutation: destroy enchantment, make Saprolings', async ({ page }) => 
     .locator('.object')
     .filter({ has: page.getByRole('img', { name: 'Lab Hex', exact: true }) })
     .click();
-  await expect(page.getByText(/All 1 target selected/)).toBeVisible();
+  await expect(page.getByText(/Target selected/)).toBeVisible();
   await confirm(page);
 
   await expect(page.getByText(/game over/i).first()).toBeVisible({ timeout: 15_000 });
@@ -1075,7 +1075,7 @@ test("Hunter's Prowess: pump and trample", async ({ page }) => {
   await prowess.click();
   await expect(page.getByText(/Target 1 of 1/)).toBeVisible();
   await permanent(page, 'Lab Ox').click();
-  await expect(page.getByText(/All 1 target selected/)).toBeVisible();
+  await expect(page.getByText(/Target selected/)).toBeVisible();
   await confirm(page);
 
   await expect(page.getByText(/game over/i).first()).toBeVisible({ timeout: 15_000 });
@@ -1110,7 +1110,7 @@ test('Provoke the Trolls: damage then pump', async ({ page }) => {
   await provoke.click();
   await expect(page.getByText(/Target 1 of 1/)).toBeVisible();
   await permanent(page, 'Lab Ox').click();
-  await expect(page.getByText(/All 1 target selected/)).toBeVisible();
+  await expect(page.getByText(/Target selected/)).toBeVisible();
   await confirm(page);
 
   await expect(page.getByText(/game over/i).first()).toBeVisible({ timeout: 15_000 });
@@ -1127,7 +1127,7 @@ test('Hoard-Smelter Dragon: destroy artifact and pump', async ({ page }) => {
   await dragon.click();
   await expect(page.getByText(/Target 1 of 1/)).toBeVisible();
   await permanent(page, 'Wrong-MV Artifact').click();
-  await expect(page.getByText(/All 1 target selected/)).toBeVisible();
+  await expect(page.getByText(/Target selected/)).toBeVisible();
   await confirm(page);
 
   await expect(page.getByText(/game over/i).first()).toBeVisible({ timeout: 15_000 });
@@ -1146,7 +1146,7 @@ test('Loaming Shaman: shuffle a graveyard card', async ({ page }) => {
 
   await expect(page.getByText(/Target 1 of 1/)).toBeVisible();
   await page.locator('.opponent[data-seat="P2"] > header').click();
-  await expect(page.getByText(/All 1 target selected/)).toBeVisible();
+  await expect(page.getByText(/Target selected/)).toBeVisible();
   await confirm(page);
 
   // Count-slot choices render as generic action buttons; graveyard cards are named by object id.
@@ -1192,7 +1192,7 @@ test('Akoum Hellkite: Mountain landfall deals 2', async ({ page }) => {
     'Target 1 of 1: click a highlighted card or player.',
   );
   await page.locator('.opponent[data-seat="P2"] > header').click();
-  await expect(page.getByText(/All 1 target selected/)).toBeVisible();
+  await expect(page.getByText(/Target selected/)).toBeVisible();
   await confirm(page);
 
   await expect(page.getByText(/game over/i).first()).toBeVisible({ timeout: 15_000 });
@@ -1271,7 +1271,7 @@ test('Hornet Nest: damage makes Insects', async ({ page }) => {
   await shock.click();
   await expect(page.getByText(/Target 1 of 1/)).toBeVisible();
   await permanent(page, 'Hornet Nest').click();
-  await expect(page.getByText(/All 1 target selected/)).toBeVisible();
+  await expect(page.getByText(/Target selected/)).toBeVisible();
   await confirm(page);
 
   await expect(page.getByText(/game over/i).first()).toBeVisible({ timeout: 15_000 });
@@ -1318,7 +1318,7 @@ test('Canoptek Scarab Swarm: exile graveyard, make Insects', async ({ page }) =>
 
   await expect(page.getByText(/Target 1 of 1/)).toBeVisible();
   await page.locator('.opponent[data-seat="P2"] > header').click();
-  await expect(page.getByText(/All 1 target selected/)).toBeVisible();
+  await expect(page.getByText(/Target selected/)).toBeVisible();
   await confirm(page);
 
   await expect(page.getByText(/game over/i).first()).toBeVisible({ timeout: 15_000 });
@@ -1341,7 +1341,7 @@ test('Great Oak Guardian: pump and untap P2 creatures', async ({ page }) => {
 
   await expect(page.getByText(/Target 1 of 1/)).toBeVisible();
   await page.locator('.opponent[data-seat="P2"] > header').click();
-  await expect(page.getByText(/All 1 target selected/)).toBeVisible();
+  await expect(page.getByText(/Target selected/)).toBeVisible();
   await confirm(page);
 
   await expect(page.getByText(/game over/i).first()).toBeVisible({ timeout: 15_000 });
@@ -1402,7 +1402,7 @@ test('Stroke of Midnight: destroy nonland, make a Human', async ({ page }) => {
   await stroke.click();
   await expect(page.getByText(/Target 1 of 1/)).toBeVisible();
   await permanent(page, 'Lab Ox').click();
-  await expect(page.getByText(/All 1 target selected/)).toBeVisible();
+  await expect(page.getByText(/Target selected/)).toBeVisible();
   await confirm(page);
 
   await expect(page.getByText(/game over/i).first()).toBeVisible({ timeout: 15_000 });
@@ -1420,7 +1420,7 @@ test('Generous Gift: destroy Lab Ox, make an Elephant', async ({ page }) => {
   await gift.click();
   await expect(page.getByText(/Target 1 of /)).toBeVisible();
   await permanent(page, 'Lab Ox').click();
-  await expect(page.getByText(/All 1 target selected/)).toBeVisible();
+  await expect(page.getByText(/Target selected/)).toBeVisible();
   await confirm(page);
 
   await expect(page.getByText(/game over/i).first()).toBeVisible({ timeout: 15_000 });
@@ -1570,7 +1570,7 @@ test('Spit Flame: 4 damage to Lab Ox', async ({ page }) => {
   await spit.click();
   await expect(page.getByText(/Target 1 of 1/)).toBeVisible();
   await permanent(page, 'Lab Ox').click();
-  await expect(page.getByText(/All 1 target selected/)).toBeVisible();
+  await expect(page.getByText(/Target selected/)).toBeVisible();
   await confirm(page);
 
   await expect(page.getByText(/game over/i).first()).toBeVisible({ timeout: 15_000 });
@@ -1608,7 +1608,7 @@ test('Secret Rendezvous: you and P2 each draw three', async ({ page }) => {
   await rendezvous.click();
   await expect(page.getByText(/Target 1 of /)).toBeVisible();
   await page.locator('.opponent[data-seat="P2"] > header').click();
-  await expect(page.getByText(/All 1 target selected/)).toBeVisible();
+  await expect(page.getByText(/Target selected/)).toBeVisible();
   await confirm(page);
 
   await expect(page.getByText(/game over/i).first()).toBeVisible({ timeout: 15_000 });
@@ -1627,7 +1627,7 @@ test('Demanding Dragon: 5 damage when P2 has no creature', async ({ page }) => {
 
   await expect(page.getByText(/Target 1 of /)).toBeVisible();
   await page.locator('.opponent[data-seat="P2"] > header').click();
-  await expect(page.getByText(/All 1 target selected/)).toBeVisible();
+  await expect(page.getByText(/Target selected/)).toBeVisible();
   await confirm(page);
 
   await expect(page.getByText(/game over/i).first()).toBeVisible({ timeout: 15_000 });
@@ -1679,7 +1679,7 @@ test('Boros Charm: 4 damage to P2', async ({ page }) => {
   await page.getByRole('button', { name: /Deal 4 damage to target player/i }).click();
   await expect(page.getByText(/Target 1 of /)).toBeVisible();
   await page.locator('.opponent[data-seat="P2"] > header').click();
-  await expect(page.getByText(/All 1 target selected/)).toBeVisible();
+  await expect(page.getByText(/Target selected/)).toBeVisible();
   await confirm(page);
 
   await expect(page.getByText(/game over/i).first()).toBeVisible({ timeout: 15_000 });
@@ -1696,7 +1696,7 @@ test('Rakdos Charm: destroy Wrong-MV Artifact', async ({ page }) => {
   await page.getByRole('button', { name: /Destroy target artifact/i }).click();
   await expect(page.getByText(/Target 1 of /)).toBeVisible();
   await permanent(page, 'Wrong-MV Artifact').click();
-  await expect(page.getByText(/All 1 target selected/)).toBeVisible();
+  await expect(page.getByText(/Target selected/)).toBeVisible();
   await confirm(page);
 
   await expect(page.getByText(/game over/i).first()).toBeVisible({ timeout: 15_000 });
@@ -1796,7 +1796,7 @@ test('Terror of the Peaks: entering Bear deals 2 to P2', async ({ page }) => {
 
   await expect(page.getByText(/Target 1 of /)).toBeVisible();
   await page.locator('.opponent[data-seat="P2"] > header').click();
-  await expect(page.getByText(/All 1 target selected/)).toBeVisible();
+  await expect(page.getByText(/Target selected/)).toBeVisible();
   await confirm(page);
 
   await expect(page.getByText(/game over/i).first()).toBeVisible({ timeout: 15_000 });
@@ -1857,7 +1857,7 @@ async function runArcaneDenial(page: Page, drawCount: 0 | 2): Promise<void> {
   const pending = page.locator('.stack li').filter({ hasText: 'Lab Pending Spell' });
   await expect(pending).toHaveClass(/targetable/);
   await pending.click();
-  await expect(page.getByText(/All 1 target selected/)).toBeVisible();
+  await expect(page.getByText(/Target selected/)).toBeVisible();
   await confirm(page);
 
   const optionalFirst = page.getByRole('button', { name: /targeted spell controller may draw/i });
@@ -2334,7 +2334,7 @@ test('Beacon of Unrest: reanimate a creature card, shuffle Beacon away', async (
     .locator('.zone-card-thumb.targetable')
     .filter({ has: page.getByRole('img', { name: 'Lab Ox', exact: true }) })
     .click();
-  await expect(page.getByText(/All 1 target selected/)).toBeVisible();
+  await expect(page.getByText(/Target selected/)).toBeVisible();
   await confirm(page);
 
   await expect(page.getByText(/game over/i).first()).toBeVisible({ timeout: 15_000 });
@@ -2478,7 +2478,7 @@ test("Mordant Dragon: redirect combat damage to that player's creature", async (
   // The target tray opens directly for a triggered ability's target choice.
   await expect(page.getByText(/Target 1 of 1/)).toBeVisible();
   await permanent(page, 'Lab Ox').click();
-  await expect(page.getByText(/All 1 target selected/)).toBeVisible();
+  await expect(page.getByText(/Target selected/)).toBeVisible();
   await confirm(page);
 
   await expect(page.getByText(/use this ability/i).first()).toBeVisible();
@@ -2504,7 +2504,7 @@ test('Necron Deathmark: destroy up to one creature, mill three', async ({ page }
   // The ordinary player slot opens the target tray; then the up-to-one creature slot asks.
   await expect(page.getByText(/Target 1 of 1/)).toBeVisible({ timeout: 15_000 });
   await page.locator('.opponent').filter({ hasText: 'P2' }).locator('header').click();
-  await expect(page.getByText(/All 1 target selected/)).toBeVisible();
+  await expect(page.getByText(/Target selected/)).toBeVisible();
   await confirm(page);
 
   await expect(
@@ -2737,7 +2737,7 @@ test('Loran of the Third Path: you and target opponent each draw', async ({ page
   await loran.click();
   await expect(page.getByText(/Target 1 of 1/)).toBeVisible();
   await page.locator('.opponent').filter({ hasText: 'P3' }).locator('header').click();
-  await expect(page.getByText(/All 1 target selected/)).toBeVisible();
+  await expect(page.getByText(/Target selected/)).toBeVisible();
   await confirm(page);
 
   await expect(page.getByText(/game over/i).first()).toBeVisible({ timeout: 15_000 });
@@ -2864,7 +2864,7 @@ test('Kairi, the Swirling Sky: dies, bounce up to total mana value 6', async ({ 
   await doom.click();
   await expect(page.getByText(/Target 1 of 1/)).toBeVisible();
   await permanent(page, 'Kairi, the Swirling Sky').click();
-  await expect(page.getByText(/All 1 target selected/)).toBeVisible();
+  await expect(page.getByText(/Target selected/)).toBeVisible();
   await confirm(page);
 
   // The mode is chosen as the dies trigger is put on the stack.
@@ -2891,7 +2891,7 @@ test('Kairi, the Swirling Sky: dies, mill six and return a spell', async ({ page
   await doom.click();
   await expect(page.getByText(/Target 1 of 1/)).toBeVisible();
   await permanent(page, 'Kairi, the Swirling Sky').click();
-  await expect(page.getByText(/All 1 target selected/)).toBeVisible();
+  await expect(page.getByText(/Target selected/)).toBeVisible();
   await confirm(page);
 
   await page.getByRole('button', { name: /^Mill six cards/ }).click({ timeout: 15_000 });
@@ -2948,7 +2948,7 @@ test('Aether Channeler: return another target nonland permanent', async ({ page 
   await page.getByRole('button', { name: /^Return another target nonland permanent/ }).click();
   await expect(page.getByText(/Target 1 of 1/)).toBeVisible({ timeout: 15_000 });
   await permanent(page, 'Lab Ox').click();
-  await expect(page.getByText(/All 1 target selected/)).toBeVisible();
+  await expect(page.getByText(/Target selected/)).toBeVisible();
   await confirm(page);
 
   await expect(page.getByText(/game over/i).first()).toBeVisible({ timeout: 15_000 });
@@ -3006,7 +3006,7 @@ test('Return to Nature: destroy target enchantment', async ({ page }) => {
   await page.getByRole('button', { name: /Destroy target enchantment/ }).click();
   await expect(page.getByText(/Target 1 of 1/)).toBeVisible();
   await permanent(page, 'Lab Hex').click();
-  await expect(page.getByText(/All 1 target selected/)).toBeVisible();
+  await expect(page.getByText(/Target selected/)).toBeVisible();
   await confirm(page);
 
   await expect(page.getByText(/game over/i).first()).toBeVisible({ timeout: 15_000 });
@@ -3024,7 +3024,7 @@ test('Return to Nature: exile target card from a graveyard', async ({ page }) =>
     .locator('.zone-card-thumb.targetable')
     .filter({ has: page.getByRole('img', { name: 'Lab Servo', exact: true }) })
     .click();
-  await expect(page.getByText(/All 1 target selected/)).toBeVisible();
+  await expect(page.getByText(/Target selected/)).toBeVisible();
   await confirm(page);
 
   await expect(page.getByText(/game over/i).first()).toBeVisible({ timeout: 15_000 });
@@ -3182,7 +3182,7 @@ test('Kogla, the Titan Ape: bounce a Human, then attack', async ({ page }) => {
   await kogla.click();
   await expect(page.getByText(/Target 1 of 1/)).toBeVisible();
   await permanent(page, 'Lab Squire').click();
-  await expect(page.getByText(/All 1 target selected/)).toBeVisible();
+  await expect(page.getByText(/Target selected/)).toBeVisible();
   await confirm(page);
   await expect(handCard(page, 'Lab Squire')).toBeVisible({ timeout: 15_000 });
   await expect(kogla).toContainText(/indestructible/i);
@@ -3229,7 +3229,7 @@ test('Public zones: reanimate an opponent’s creature', async ({ page }) => {
   await signet.click();
   await expect(page.getByText(/Target 1 of 1/)).toBeVisible();
   await ox.click();
-  await expect(page.getByText(/All 1 target selected/)).toBeVisible();
+  await expect(page.getByText(/Target selected/)).toBeVisible();
   await expect(page.locator('.chosen-targets')).toContainText('Lab Ox');
   await expect(p2).not.toHaveClass(/chosen-target/);
   await expect
@@ -3563,7 +3563,7 @@ test("Bespoke Battlewagon: pay two energy to tap P2's creature", async ({ page }
   await page.getByRole('button', { name: /Tap target creature/ }).click();
   await expect(page.getByText(/Target 1 of 1/)).toBeVisible();
   await permanent(page, 'Lab Ox').click();
-  await expect(page.getByText(/All 1 target selected/)).toBeVisible();
+  await expect(page.getByText(/Target selected/)).toBeVisible();
   await confirm(page);
   await awaitResolution(page, 'Tap target creature.', 0);
   await expect(permanent(page, 'Lab Ox').locator('.tap-badge')).toHaveText('TAP');
@@ -3916,7 +3916,7 @@ test("Flare of Denial: sacrifice a blue creature to counter P2's spell", async (
   const pending = page.locator('.stack li').filter({ hasText: 'Lab Pending Spell' });
   await expect(pending).toHaveClass(/targetable/);
   await pending.click();
-  await expect(page.getByText(/All 1 target selected/)).toBeVisible();
+  await expect(page.getByText(/Target selected/)).toBeVisible();
   await confirm(page);
   await expect(permanent(page, 'Lab Blue Merfolk')).toHaveCount(0, { timeout: 15_000 });
   await passUntil(page, page.getByText(/Lab Pending Spell is countered by Flare of Denial/i));
@@ -3966,7 +3966,7 @@ test('Dread Return: flash it back by sacrificing three creatures', async ({ page
   await expect(page.getByText(/Target 1 of 1/)).toBeVisible();
   await expect(thumb('Lab Ox')).toHaveClass(/targetable/);
   await thumb('Lab Ox').click();
-  await expect(page.getByText(/All 1 target selected/)).toBeVisible();
+  await expect(page.getByText(/Target selected/)).toBeVisible();
   await confirm(page);
   await expect(permanent(page, 'Lab Zombie')).toHaveCount(0, { timeout: 15_000 });
   await passUntil(page, page.getByText(/game over/i).first());
@@ -3983,7 +3983,7 @@ test("Raffine's Guidance: cast it from the graveyard for {2}{W}", async ({ page 
   await guidance.click();
   await expect(page.getByText(/Target 1 of 1/)).toBeVisible();
   await permanent(page, 'Lab Ox').click();
-  await expect(page.getByText(/All 1 target selected/)).toBeVisible();
+  await expect(page.getByText(/Target selected/)).toBeVisible();
   await confirm(page);
   await passUntil(page, page.getByText(/game over/i).first());
   await expect(permanent(page, 'Lab Ox')).toContainText('5/5');
@@ -4088,7 +4088,7 @@ test('Killian, Ink Duelist: a {2}{R} bolt at a creature for {R}', async ({ page 
   await bolt.click();
   await expect(page.getByText(/Target 1 of 1/)).toBeVisible();
   await permanent(page, 'Lab Ox').click();
-  await expect(page.getByText(/All 1 target selected/)).toBeVisible();
+  await expect(page.getByText(/Target selected/)).toBeVisible();
   await confirm(page);
   await passUntil(page, page.getByText(/game over/i).first());
   await expect(permanent(page, 'Mountain').locator('.tap-badge')).toHaveText('TAP');
@@ -4184,7 +4184,7 @@ test("Changing Loyalty: replicate once onto both of P2's creatures", async ({ pa
   await page.getByRole('button', { name: 'Cast with replicate 1 {3}{B}' }).click();
   await expect(page.getByText(/Target 1 of 1/)).toBeVisible();
   await permanent(page, 'Lab Ox').click();
-  await expect(page.getByText(/All 1 target selected/)).toBeVisible();
+  await expect(page.getByText(/Target selected/)).toBeVisible();
   await confirm(page);
   // The replicate trigger asks for each copy's target: keep Lab Ox or choose another creature.
   await expect(page.getByRole('button', { name: 'Keep Lab Ox as the target' })).toBeVisible({
@@ -4361,7 +4361,7 @@ async function verifyTargetUntap(
   await spell.click();
   await expect(page.getByText(/Target 1 of 1/)).toBeVisible();
   await chosen.click();
-  await expect(page.getByText(/All 1 target selected/)).toBeVisible();
+  await expect(page.getByText(/Target selected/)).toBeVisible();
   await confirm(page);
   await expect(page.getByText(/game over/i).first()).toBeVisible({ timeout: 15_000 });
   await expect(chosen).toContainText(pt);
@@ -5074,7 +5074,7 @@ test("Glen Elendra Archmage: counter P3's spell, then persist", async ({ page })
   const pending = page.locator('.stack li').filter({ hasText: 'Lab Pending Spell' });
   await expect(pending).toHaveClass(/targetable/);
   await pending.click();
-  await expect(page.getByText(/All 1 target selected/)).toBeVisible();
+  await expect(page.getByText(/Target selected/)).toBeVisible();
   await confirm(page);
   await expect(page.getByText(/Lab Pending Spell is countered/i).first()).toBeVisible({
     timeout: 15_000,
@@ -5091,12 +5091,12 @@ test('Flayer of the Hatebound: destroy it, undying, deal 5 to P2', async ({ page
   await doom.click();
   await expect(page.getByText(/Target 1 of 1/)).toBeVisible();
   await permanent(page, 'Flayer of the Hatebound').click();
-  await expect(page.getByText(/All 1 target selected/)).toBeVisible();
+  await expect(page.getByText(/Target selected/)).toBeVisible();
   await confirm(page);
   // Undying returns it; its enters-from-your-graveyard trigger asks for any target.
   await expect(page.getByText(/Target 1 of 1/)).toBeVisible({ timeout: 15_000 });
   await page.locator('.opponent').filter({ hasText: 'P2' }).locator('header').click();
-  await expect(page.getByText(/All 1 target selected/)).toBeVisible();
+  await expect(page.getByText(/Target selected/)).toBeVisible();
   await confirm(page);
   await passUntil(page, page.getByText(/game over/i).first());
   await expect(permanent(page, 'Flayer of the Hatebound')).toBeVisible();
@@ -5125,7 +5125,7 @@ test('Gleeful Arsonist: burn P2 for casting, then undying', async ({ page }) => 
   await doom.click();
   await expect(page.getByText(/Target 1 of 1/)).toBeVisible();
   await permanent(page, 'Gleeful Arsonist').click();
-  await expect(page.getByText(/All 1 target selected/)).toBeVisible();
+  await expect(page.getByText(/Target selected/)).toBeVisible();
   await confirm(page);
   // P2's scripted seat responds with Lab Shock, which triggers the Arsonist.
   await passUntil(page, page.getByText(/game over/i).first());
@@ -5144,7 +5144,7 @@ test("Shard of the Nightbringer: cast it to drain half of P2's life", async ({ p
   // Cast, so its enters trigger asks for target opponent.
   await expect(page.getByText(/Target 1 of 1/)).toBeVisible({ timeout: 15_000 });
   await page.locator('.opponent').filter({ hasText: 'P2' }).locator('header').click();
-  await expect(page.getByText(/All 1 target selected/)).toBeVisible();
+  await expect(page.getByText(/Target selected/)).toBeVisible();
   await confirm(page);
   await passUntil(page, page.getByText(/game over/i).first());
   await expect(permanent(page, 'Shard of the Nightbringer')).toBeVisible();
@@ -5180,12 +5180,12 @@ test('Keeper of Secrets: flash back a spell to ping P2', async ({ page }) => {
   await bolt.click();
   await expect(page.getByText(/Target 1 of 1/)).toBeVisible();
   await page.locator('.opponent').filter({ hasText: 'P3' }).locator('header').click();
-  await expect(page.getByText(/All 1 target selected/)).toBeVisible();
+  await expect(page.getByText(/Target selected/)).toBeVisible();
   await confirm(page);
   // Cast from the graveyard, so Keeper of Secrets triggers and asks for target opponent.
   await expect(page.getByText(/Target 1 of 1/)).toBeVisible({ timeout: 15_000 });
   await page.locator('.opponent').filter({ hasText: 'P2' }).locator('header').click();
-  await expect(page.getByText(/All 1 target selected/)).toBeVisible();
+  await expect(page.getByText(/Target selected/)).toBeVisible();
   await confirm(page);
   await passUntil(page, page.getByText(/game over/i).first());
   await expect(page.getByText(/Keeper of Secrets.* deals 1 to P2/).first()).toBeVisible();
@@ -5202,7 +5202,7 @@ test('River Kelpie: draw from a flashback and from persist', async ({ page }) =>
   await bolt.click();
   await expect(page.getByText(/Target 1 of 1/)).toBeVisible();
   await page.locator('.opponent').filter({ hasText: 'P2' }).locator('header').click();
-  await expect(page.getByText(/All 1 target selected/)).toBeVisible();
+  await expect(page.getByText(/Target selected/)).toBeVisible();
   await confirm(page);
   // The Kelpie's cast trigger sits above the bolt; pass until both have resolved.
   await passUntil(page, page.getByText(/Lab Flash Bolt resolves/).first());
@@ -5211,7 +5211,7 @@ test('River Kelpie: draw from a flashback and from persist', async ({ page }) =>
   await doom.click();
   await expect(page.getByText(/Target 1 of 1/)).toBeVisible();
   await permanent(page, 'River Kelpie').click();
-  await expect(page.getByText(/All 1 target selected/)).toBeVisible();
+  await expect(page.getByText(/Target selected/)).toBeVisible();
   await confirm(page);
   await passUntil(page, page.getByText(/game over/i).first());
   await expect(permanent(page, 'River Kelpie')).toBeVisible();
@@ -5268,7 +5268,7 @@ test('Watcher for Tomorrow: hide a card, then get it back as it leaves', async (
   await doom.click();
   await expect(page.getByText(/Target 1 of 1/)).toBeVisible();
   await permanent(page, 'Watcher for Tomorrow').click();
-  await expect(page.getByText(/All 1 target selected/)).toBeVisible();
+  await expect(page.getByText(/Target selected/)).toBeVisible();
   await confirm(page);
   await passUntil(page, page.getByText(/game over/i).first());
   await expect(permanent(page, 'Watcher for Tomorrow')).toHaveCount(0);
@@ -5287,12 +5287,12 @@ test('Psychomancer: drain P2 when your artifact is destroyed', async ({ page }) 
   await shatter.click();
   await expect(page.getByText(/Target 1 of 1/)).toBeVisible();
   await permanent(page, 'Lab Anrakyr Relic').click();
-  await expect(page.getByText(/All 1 target selected/)).toBeVisible();
+  await expect(page.getByText(/Target selected/)).toBeVisible();
   await confirm(page);
   // The Relic is destroyed: Psychomancer's trigger asks for target opponent.
   await expect(page.getByText(/Target 1 of 1/)).toBeVisible({ timeout: 15_000 });
   await page.locator('.opponent').filter({ hasText: 'P2' }).locator('header').click();
-  await expect(page.getByText(/All 1 target selected/)).toBeVisible();
+  await expect(page.getByText(/Target selected/)).toBeVisible();
   await confirm(page);
   await passUntil(page, page.getByText(/game over/i).first());
   await expect(permanent(page, 'Lab Anrakyr Relic')).toHaveCount(0);
@@ -5332,7 +5332,7 @@ test('Scavenging Ooze: exile a creature card to grow and gain life', async ({ pa
   });
   await expect(ox).toBeVisible();
   await ox.click();
-  await expect(page.getByText(/All 1 target selected/)).toBeVisible();
+  await expect(page.getByText(/Target selected/)).toBeVisible();
   await confirm(page);
   await passUntil(page, page.getByText(/game over/i).first());
   await expect(page.getByText('+1/+1×1')).toBeVisible();
@@ -5350,14 +5350,14 @@ test('Imotekh the Stormlord: reanimate an artifact, then buff it at combat', asy
   });
   await expect(construct).toBeVisible();
   await construct.click();
-  await expect(page.getByText(/All 1 target selected/)).toBeVisible();
+  await expect(page.getByText(/Target selected/)).toBeVisible();
   await confirm(page);
   // An artifact card left the graveyard: two Necron Warriors, then the combat trigger targets.
   const target = page.getByText(/Target 1 of 1/);
   await passUntil(page, target);
   await expect(permanent(page, 'Necron Warrior')).toContainText('×2');
   await permanent(page, 'Lab Construct').click();
-  await expect(page.getByText(/All 1 target selected/)).toBeVisible();
+  await expect(page.getByText(/Target selected/)).toBeVisible();
   await confirm(page);
   await page.getByRole('button', { name: /Declare attackers/ }).click({ timeout: 15_000 });
   await page.getByRole('button', { name: 'Reset declaration' }).click();
@@ -5373,7 +5373,7 @@ test('The Ooze: Mutagens from a leaving creature and a graveyard exile', async (
   await banish.click();
   await expect(page.getByText(/Target 1 of 1/)).toBeVisible();
   await permanent(page, 'Lab Mutant').click();
-  await expect(page.getByText(/All 1 target selected/)).toBeVisible();
+  await expect(page.getByText(/Target selected/)).toBeVisible();
   await confirm(page);
   // Lab Mutant left with two +1/+1 counters: two Mutagens.
   const mutagen = permanent(page, 'Mutagen');
@@ -5388,7 +5388,7 @@ test('The Ooze: Mutagens from a leaving creature and a graveyard exile', async (
   });
   await expect(ox).toBeVisible();
   await ox.click();
-  await expect(page.getByText(/All 1 target selected/)).toBeVisible();
+  await expect(page.getByText(/Target selected/)).toBeVisible();
   await confirm(page);
   await passUntil(page, page.getByText(/game over/i).first());
   await expect(permanent(page, 'Mutagen')).toContainText('×3');
@@ -5404,7 +5404,7 @@ test('God-Eternal Rhonas: double your creatures, then go third from the top', as
   await banish.click();
   await expect(page.getByText(/Target 1 of 1/)).toBeVisible();
   await permanent(page, 'God-Eternal Rhonas').click();
-  await expect(page.getByText(/All 1 target selected/)).toBeVisible();
+  await expect(page.getByText(/Target selected/)).toBeVisible();
   await confirm(page);
   // Exiled from the battlefield: choose to put it into the library third from the top.
   const yes = page.getByRole('button', { name: 'Yes', exact: true });
@@ -5438,7 +5438,7 @@ test('Candlekeep Sage: your commander draws as it enters and leaves', async ({ p
   await banish.click();
   await expect(page.getByText(/Target 1 of 1/)).toBeVisible();
   await permanent(page, 'Lab General').click();
-  await expect(page.getByText(/All 1 target selected/)).toBeVisible();
+  await expect(page.getByText(/Target selected/)).toBeVisible();
   await confirm(page);
   // Exiled: the leave trigger draws Lab Servo.
   await awaitResolution(page, granted, 1);
@@ -5453,7 +5453,7 @@ test("Flickerwisp: exile P2's creature until the next end step", async ({ page }
   // The enters trigger targets another permanent: Lab Ox.
   await expect(page.getByText(/Target 1 of 1/)).toBeVisible({ timeout: 15_000 });
   await permanent(page, 'Lab Ox').click();
-  await expect(page.getByText(/All 1 target selected/)).toBeVisible();
+  await expect(page.getByText(/Target selected/)).toBeVisible();
   await confirm(page);
   await passUntil(page, page.getByText(/Lab Ox is exiled by Flickerwisp/).first());
   await passUntil(page, page.getByText(/game over/i).first());
@@ -5474,7 +5474,7 @@ test('Venser, the Sojourner: +2 blinks your Lab Ox at the end step', async ({ pa
   await page.getByRole('button', { name: /\+2: Exile target permanent you own/ }).click();
   await expect(page.getByText(/Target 1 of 1/)).toBeVisible();
   await permanent(page, 'Lab Ox').click();
-  await expect(page.getByText(/All 1 target selected/)).toBeVisible();
+  await expect(page.getByText(/Target selected/)).toBeVisible();
   await confirm(page);
   await passUntil(page, page.getByText(/Lab Ox is exiled by Venser/).first());
   await passUntil(page, page.getByText(/game over/i).first());
@@ -5511,7 +5511,7 @@ test("Venser, the Sojourner: −8 emblem exiles P2's Lab Ox", async ({ page }) =
   // The emblem triggers on the cast: choose its target, P2's Lab Ox.
   await expect(page.getByText(/Target 1 of 1/)).toBeVisible({ timeout: 15_000 });
   await permanent(page, 'Lab Ox').click();
-  await expect(page.getByText(/All 1 target selected/)).toBeVisible();
+  await expect(page.getByText(/Target selected/)).toBeVisible();
   await confirm(page);
   await passUntil(page, page.getByText(/Lab Ox is exiled by/).first());
   await passUntil(page, page.getByText(/game over/i).first());
@@ -5543,7 +5543,7 @@ test('Puppeteer Clique: destroy it and persist returns it', async ({ page }) => 
   await doom.click();
   await expect(page.getByText(/Target 1 of 1/)).toBeVisible();
   await permanent(page, 'Puppeteer Clique').click();
-  await expect(page.getByText(/All 1 target selected/)).toBeVisible();
+  await expect(page.getByText(/Target selected/)).toBeVisible();
   await confirm(page);
   await passUntil(page, page.getByText(/game over/i).first());
   // Persist returned it as a new object with a -1/-1 counter: a 2/1 flier.
@@ -5560,14 +5560,14 @@ test('Cryptek: your Lab Construct dies and returns tapped', async ({ page }) => 
   await cryptek.click();
   await expect(page.getByText(/Target 1 of 1/)).toBeVisible();
   await permanent(page, 'Lab Construct').click();
-  await expect(page.getByText(/All 1 target selected/)).toBeVisible();
+  await expect(page.getByText(/Target selected/)).toBeVisible();
   await confirm(page);
   const doom = handCard(page, 'Lab Doom');
   await passUntil(page, doom.and(page.locator('.actionable')));
   await doom.click();
   await expect(page.getByText(/Target 1 of 1/)).toBeVisible();
   await permanent(page, 'Lab Construct').click();
-  await expect(page.getByText(/All 1 target selected/)).toBeVisible();
+  await expect(page.getByText(/Target selected/)).toBeVisible();
   await confirm(page);
   await passUntil(page, page.getByText(/game over/i).first());
   await expect(permanent(page, 'Lab Construct')).toHaveCount(1);
@@ -5639,7 +5639,7 @@ test('Body Launderer: Lab Ox dies and it connives', async ({ page }) => {
   await doom.click();
   await expect(page.getByText(/Target 1 of 1/)).toBeVisible();
   await permanent(page, 'Lab Ox').click();
-  await expect(page.getByText(/All 1 target selected/)).toBeVisible();
+  await expect(page.getByText(/Target selected/)).toBeVisible();
   await confirm(page);
 
   // Connive: Lab Hex is drawn, then the nonland Lab Servo is discarded.
@@ -5663,7 +5663,7 @@ test('Body Launderer: it dies and returns Lab Servo, not Lab Ox', async ({ page 
   await doom.click();
   await expect(page.getByText(/Target 1 of 1/)).toBeVisible();
   await permanent(page, 'Body Launderer').click();
-  await expect(page.getByText(/All 1 target selected/)).toBeVisible();
+  await expect(page.getByText(/Target selected/)).toBeVisible();
   await confirm(page);
 
   // Lab Servo is the only legal target, so the return needs no choice.
@@ -5683,7 +5683,7 @@ test('Sautekh Immortal: two creatures died this turn, so it enters as a 4/4', as
     await doom.click();
     await expect(page.getByText(/Target 1 of 1/)).toBeVisible();
     await permanent(page, victim).click();
-    await expect(page.getByText(/All 1 target selected/)).toBeVisible();
+    await expect(page.getByText(/Target selected/)).toBeVisible();
     await confirm(page);
     await awaitResolution(page, 'Lab Doom', doomResolutions);
     doomResolutions++;
@@ -5718,7 +5718,7 @@ test('Iron Apprentice: it dies and its +1/+1 counter moves to Lab Bird', async (
   await doom.click();
   await expect(page.getByText(/Target 1 of 1/)).toBeVisible();
   await permanent(page, 'Iron Apprentice').click();
-  await expect(page.getByText(/All 1 target selected/)).toBeVisible();
+  await expect(page.getByText(/Target selected/)).toBeVisible();
   await confirm(page);
 
   // Lab Bird is the only creature P1 controls, so the dies trigger needs no choice.
@@ -5765,7 +5765,7 @@ test('Vigean Graftmage: graft a counter, then untap a creature that has one', as
   if (await ability.isVisible()) await ability.click();
   await expect(page.getByText(/Target 1 of 1/)).toBeVisible();
   await permanent(page, 'Lab Ox').click();
-  await expect(page.getByText(/All 1 target selected/)).toBeVisible();
+  await expect(page.getByText(/Target selected/)).toBeVisible();
   await confirm(page);
   await passUntil(page, untapped.first());
   await expect(permanent(page, 'Lab Ox').locator('.tap-badge')).toHaveCount(0);
@@ -5819,7 +5819,7 @@ test('Forgotten Ancient: grow when a spell is cast, then move counters at your u
   await expect(page.getByText(/Auto-pay/)).toBeVisible();
   await expect(page.getByText(/Target 1 of 1/)).toBeVisible();
   await page.locator('.opponent[data-seat="P2"] > header').click();
-  await expect(page.getByText(/All 1 target selected/)).toBeVisible();
+  await expect(page.getByText(/Target selected/)).toBeVisible();
   await confirm(page);
 
   // Your own cast triggers it too: accept the optional counter.
@@ -5881,7 +5881,7 @@ test('Mikey & Leo, Chaos & Order: the first counter you put each turn draws a ca
     await graft.click();
     await expect(page.getByText(/Target 1 of 1/)).toBeVisible();
     await permanent(page, 'Lab Servo').click();
-    await expect(page.getByText(/All 1 target selected/)).toBeVisible();
+    await expect(page.getByText(/Target selected/)).toBeVisible();
     await confirm(page);
   };
 
@@ -5923,7 +5923,7 @@ test('Animate Dead: destroy the Aura and the returned creature is sacrificed', a
     .locator('.zone-card-thumb.targetable')
     .filter({ has: page.getByRole('img', { name: 'Lab Ox', exact: true }) })
     .click();
-  await expect(page.getByText(/All 1 target selected/)).toBeVisible();
+  await expect(page.getByText(/Target selected/)).toBeVisible();
   await confirm(page);
   // Lab Uproot is cast in this same main phase, so never pass on an empty stack here.
   await passStackUntil(page, permanent(page, 'Lab Ox'));
@@ -5944,7 +5944,7 @@ test('Animate Dead: destroy the Aura and the returned creature is sacrificed', a
   await uproot.click();
   await expect(page.getByText(/Target 1 of 1/)).toBeVisible();
   await permanent(page, 'Animate Dead').click();
-  await expect(page.getByText(/All 1 target selected/)).toBeVisible();
+  await expect(page.getByText(/Target selected/)).toBeVisible();
   await confirm(page);
   await passUntil(page, page.getByText(/game over/i).first());
   await expect(permanent(page, 'Animate Dead')).toHaveCount(0);
@@ -6011,7 +6011,7 @@ test('Aetheric Amplifier: double the counters on a target permanent', async ({ p
   await permanent(page, 'Lab Servo').click();
   // The tray auto-pays the {4} as it confirms: one Confirm puts the ability on the stack.
   await expect(page.getByText(/Auto-pay/)).toBeVisible();
-  await expect(page.getByText(/All 1 target selected/)).toBeVisible();
+  await expect(page.getByText(/Target selected/)).toBeVisible();
   await confirm(page);
 
   await passUntil(page, permanent(page, 'Lab Servo').getByText('+1/+1×4'));
@@ -6450,7 +6450,7 @@ test('Cranial Plating: equip, then move it with {B}{B}', async ({ page }) => {
   await expect(permanent(page, 'Lab Green Bear')).toHaveClass(/targetable/);
   await expect(permanent(page, 'Lab Bird')).not.toHaveClass(/targetable/);
   await permanent(page, 'Lab Green Bear').click();
-  await expect(page.getByText(/All 1 target selected/)).toBeVisible();
+  await expect(page.getByText(/Target selected/)).toBeVisible();
   await confirm(page);
   // Payment is automatic: the untapped Swamps are the only way to pay.
 
@@ -6466,7 +6466,7 @@ test('Cranial Plating: equip, then move it with {B}{B}', async ({ page }) => {
   await page.getByRole('button', { name: /Attach this Equipment/ }).click();
   await expect(page.getByText(/Target 1 of 1/)).toBeVisible();
   await permanent(page, 'Lab Ox').click();
-  await expect(page.getByText(/All 1 target selected/)).toBeVisible();
+  await expect(page.getByText(/Target selected/)).toBeVisible();
   await confirm(page);
 
   await passUntil(page, permanent(page, 'Lab Ox').getByText('5/4'));
@@ -6520,7 +6520,7 @@ test('Cranial Plating: attach it with a spell on the stack, and its bonus tracks
   await expect(permanent(page, 'Lab Green Bear')).toHaveClass(/targetable/);
   await expect(permanent(page, 'Lab Servo')).not.toHaveClass(/targetable/);
   await permanent(page, 'Lab Green Bear').click();
-  await expect(page.getByText(/All 1 target selected/)).toBeVisible();
+  await expect(page.getByText(/Target selected/)).toBeVisible();
   await confirm(page);
   // Attach over Forge: both abilities are on the stack and nothing has resolved yet.
   await expect(page.locator('.stack li')).toHaveCount(2, { timeout: 15_000 });
@@ -6547,7 +6547,7 @@ test('Cranial Plating: attach it with a spell on the stack, and its bonus tracks
   await doom.click();
   await expect(page.getByText(/Target 1 of 1/)).toBeVisible();
   await permanent(page, 'Servo').click();
-  await expect(page.getByText(/All 1 target selected/)).toBeVisible();
+  await expect(page.getByText(/Target selected/)).toBeVisible();
   await confirm(page);
   await expect(page.getByText(/game over/i).first()).toBeVisible({ timeout: 15_000 });
   await expect(permanent(page, 'Servo')).toHaveCount(0);
@@ -6582,7 +6582,7 @@ test('Mask of Memory: equip it, connect, then draw two and discard a card', asyn
   await expect(permanent(page, 'Lab Green Bear')).toHaveClass(/targetable/);
   await expect(permanent(page, 'Lab Ox')).toHaveClass(/targetable/);
   await permanent(page, 'Lab Green Bear').click();
-  await expect(page.getByText(/All 1 target selected/)).toBeVisible();
+  await expect(page.getByText(/Target selected/)).toBeVisible();
   await confirm(page);
 
   // Equip resolves on its own (passing is the only legal action). Wait for the attachment
@@ -6600,7 +6600,7 @@ test('Mask of Memory: equip it, connect, then draw two and discard a card', asyn
   await plating.click();
   await expect(page.getByText(/Target 1 of 1/)).toBeVisible();
   await permanent(page, 'Lab Ox').click();
-  await expect(page.getByText(/All 1 target selected/)).toBeVisible();
+  await expect(page.getByText(/Target selected/)).toBeVisible();
   await confirm(page);
   await expect
     .poll(() => boards.at(-1)?.find((p) => p.name === 'Cranial Plating')?.attachedTo)
@@ -6684,7 +6684,7 @@ test('Resurrection Orb: equip a stolen creature, gain life, lose it, and it retu
   await expect(page.getByText(/Target 1 of 1/)).toBeVisible();
   await expect(permanent(page, 'Lab Green Bear')).toHaveClass(/targetable/);
   await permanent(page, 'Lab Green Bear').click();
-  await expect(page.getByText(/All 1 target selected/)).toBeVisible();
+  await expect(page.getByText(/Target selected/)).toBeVisible();
   await confirm(page);
 
   // Equip resolves, then the turn moves on to attackers; the Bear now has lifelink.
@@ -6714,7 +6714,7 @@ test('Resurrection Orb: equip a stolen creature, gain life, lose it, and it retu
   await doom.click();
   await expect(page.getByText(/Target 1 of 1/)).toBeVisible();
   await permanent(page, 'Lab Green Bear').click();
-  await expect(page.getByText(/All 1 target selected/)).toBeVisible();
+  await expect(page.getByText(/Target selected/)).toBeVisible();
   await confirm(page);
 
   // The Orb's trigger waits for the end step; the Bear returns then, under P2's control.
@@ -6754,7 +6754,7 @@ test('Sunforger: equip it, then unattach it to cast a red instant from your libr
   await expect(page.getByText(/Target 1 of 1/)).toBeVisible();
   await expect(permanent(page, 'Lab Green Bear')).toHaveClass(/targetable/);
   await permanent(page, 'Lab Green Bear').click();
-  await expect(page.getByText(/All 1 target selected/)).toBeVisible();
+  await expect(page.getByText(/Target selected/)).toBeVisible();
   await confirm(page);
 
   // Equip resolves on its own (passing is the only legal action) and the Bear becomes a 6/2.
@@ -6826,7 +6826,7 @@ test('Screams from Within: its creature dies and it returns onto a hexproof oppo
   await expect(permanent(page, 'Lab Green Bear')).toHaveClass(/targetable/);
   await expect(permanent(page, 'Lab Hexproof Elf')).not.toHaveClass(/targetable/);
   await permanent(page, 'Lab Green Bear').click();
-  await expect(page.getByText(/All 1 target selected/)).toBeVisible();
+  await expect(page.getByText(/Target selected/)).toBeVisible();
   await confirm(page);
 
   // Let it resolve: the enchanted Bear is a 1/1 and the Ox is untouched.
@@ -6843,7 +6843,7 @@ test('Screams from Within: its creature dies and it returns onto a hexproof oppo
   await doom.click();
   await expect(page.getByText(/Target 1 of 1/)).toBeVisible();
   await permanent(page, 'Lab Green Bear').click();
-  await expect(page.getByText(/All 1 target selected/)).toBeVisible();
+  await expect(page.getByText(/Target selected/)).toBeVisible();
   await confirm(page);
 
   // The Aura chooses what to enchant as it enters: both the Ox and the opposing hexproof Elf are
@@ -6900,7 +6900,7 @@ test('Ghoulish Impetus: its creature dies and it returns at the next end step', 
   await expect(permanent(page, 'Lab Green Bear')).toHaveClass(/targetable/);
   await expect(permanent(page, 'Lab Hexproof Elf')).not.toHaveClass(/targetable/);
   await permanent(page, 'Lab Green Bear').click();
-  await expect(page.getByText(/All 1 target selected/)).toBeVisible();
+  await expect(page.getByText(/Target selected/)).toBeVisible();
   await confirm(page);
 
   // Let it resolve: the Bear is a 3/3 with deathtouch, goaded by you.
@@ -6918,7 +6918,7 @@ test('Ghoulish Impetus: its creature dies and it returns at the next end step', 
   await doom.click();
   await expect(page.getByText(/Target 1 of 1/)).toBeVisible();
   await permanent(page, 'Lab Green Bear').click();
-  await expect(page.getByText(/All 1 target selected/)).toBeVisible();
+  await expect(page.getByText(/Target selected/)).toBeVisible();
   await confirm(page);
 
   // The return waits for the beginning of the end step, where the Aura chooses what to enchant.
@@ -6970,7 +6970,7 @@ test('Ghoulish Impetus: the goaded creature must attack, an unenchanted one may 
   await impetus.click();
   await expect(page.getByText(/Target 1 of 1/)).toBeVisible();
   await permanent(page, 'Lab Green Bear').click();
-  await expect(page.getByText(/All 1 target selected/)).toBeVisible();
+  await expect(page.getByText(/Target selected/)).toBeVisible();
   await confirm(page);
   await awaitResolution(page, 'Ghoulish Impetus', impetusBefore);
   await expect
@@ -7064,7 +7064,7 @@ test('Gift of Immortality: the creature returns to its owner, then the Aura retu
   await expect(page.getByText(/Target 1 of 1/)).toBeVisible();
   await expect(permanent(page, 'Lab Green Bear')).toHaveClass(/targetable/);
   await permanent(page, 'Lab Green Bear').click();
-  await expect(page.getByText(/All 1 target selected/)).toBeVisible();
+  await expect(page.getByText(/Target selected/)).toBeVisible();
   await confirm(page);
   await awaitResolution(page, 'Gift of Immortality', giftBefore);
   await expect
@@ -7078,7 +7078,7 @@ test('Gift of Immortality: the creature returns to its owner, then the Aura retu
   await doom.click();
   await expect(page.getByText(/Target 1 of 1/)).toBeVisible();
   await permanent(page, 'Lab Green Bear').click();
-  await expect(page.getByText(/All 1 target selected/)).toBeVisible();
+  await expect(page.getByText(/Target selected/)).toBeVisible();
   await confirm(page);
   await expect
     .poll(() => boards.at(-1)?.find((p) => p.name === 'Lab Green Bear')?.controller)
@@ -7118,7 +7118,7 @@ test("Ajani's Chosen: an Aura you cast moves onto the Cat it makes", async ({ pa
   await aegis.click();
   await expect(page.getByText(/Target 1 of 1/)).toBeVisible();
   await permanent(page, 'Lab Green Bear').click();
-  await expect(page.getByText(/All 1 target selected/)).toBeVisible();
+  await expect(page.getByText(/Target selected/)).toBeVisible();
   await confirm(page);
   await awaitResolution(page, 'Lab Aegis', aegisBefore);
   await expect(permanent(page, 'Lab Green Bear')).toContainText('4/4', { timeout: 15_000 });
@@ -7196,7 +7196,7 @@ test('Shielded by Faith: it moves onto a creature that enters and keeps it indes
   await aura.click();
   await expect(page.getByText(/Target 1 of 1/)).toBeVisible();
   await permanent(page, 'Lab Ox').click();
-  await expect(page.getByText(/All 1 target selected/)).toBeVisible();
+  await expect(page.getByText(/Target selected/)).toBeVisible();
   await confirm(page);
   await awaitResolution(page, 'Shielded by Faith', auraBefore);
   await expect
@@ -7231,7 +7231,7 @@ test('Shielded by Faith: it moves onto a creature that enters and keeps it indes
   await doom.click();
   await expect(page.getByText(/Target 1 of 1/)).toBeVisible();
   await permanent(page, 'Lab Green Bear').click();
-  await expect(page.getByText(/All 1 target selected/)).toBeVisible();
+  await expect(page.getByText(/Target selected/)).toBeVisible();
   await confirm(page);
 
   await passUntil(page, page.getByText(/game over/i).first());
@@ -7270,7 +7270,7 @@ test('Shielded by Faith: an opponent’s creature entering offers you the attach
   await aura.click();
   await expect(page.getByText(/Target 1 of 1/)).toBeVisible();
   await permanent(page, 'Lab Ox').click();
-  await expect(page.getByText(/All 1 target selected/)).toBeVisible();
+  await expect(page.getByText(/Target selected/)).toBeVisible();
   await confirm(page);
   await awaitResolution(page, 'Shielded by Faith', auraBefore);
   await expect
@@ -7417,7 +7417,7 @@ test("Karametra's Favor: draw a card, then tap the enchanted creature for mana t
   await aura.click();
   await expect(page.getByText(/Target 1 of 1/)).toBeVisible();
   await permanent(page, 'Lab Green Bear').click();
-  await expect(page.getByText(/All 1 target selected/)).toBeVisible();
+  await expect(page.getByText(/Target selected/)).toBeVisible();
   await confirm(page);
   await awaitResolution(page, "Karametra's Favor", favorBefore);
   await awaitResolution(page, 'When this Aura enters, draw a card.', drawBefore);
@@ -7437,7 +7437,7 @@ test("Karametra's Favor: draw a card, then tap the enchanted creature for mana t
   await expect(page.getByText(/Auto-pay/)).toBeVisible();
   await expect(page.getByText(/Target 1 of 1/)).toBeVisible();
   await page.locator('.opponent[data-seat="P2"] > header').click();
-  await expect(page.getByText(/All 1 target selected/)).toBeVisible();
+  await expect(page.getByText(/Target selected/)).toBeVisible();
   await confirm(page);
 
   await expect(page.getByText('Lab Shock resolves')).toBeVisible({ timeout: 15_000 });
@@ -7476,7 +7476,7 @@ test('Redemption Arc: enchant your creature, then pay {1}{W} to exile it with no
   await arc.click();
   await expect(page.getByText(/Target 1 of 1/)).toBeVisible();
   await permanent(page, 'Lab Green Bear').click();
-  await expect(page.getByText(/All 1 target selected/)).toBeVisible();
+  await expect(page.getByText(/Target selected/)).toBeVisible();
   await confirm(page);
   await awaitResolution(page, 'Redemption Arc', arcBefore);
   await expect
@@ -7525,7 +7525,7 @@ test('Redemption Arc: Lab Doom cannot destroy the creature, which must attack', 
   await arc.click();
   await expect(page.getByText(/Target 1 of 1/)).toBeVisible();
   await permanent(page, 'Lab Green Bear').click();
-  await expect(page.getByText(/All 1 target selected/)).toBeVisible();
+  await expect(page.getByText(/Target selected/)).toBeVisible();
   await confirm(page);
   await awaitResolution(page, 'Redemption Arc', arcBefore);
   await expect
@@ -7540,7 +7540,7 @@ test('Redemption Arc: Lab Doom cannot destroy the creature, which must attack', 
   await doom.click();
   await expect(page.getByText(/Target 1 of 1/)).toBeVisible();
   await permanent(page, 'Lab Green Bear').click();
-  await expect(page.getByText(/All 1 target selected/)).toBeVisible();
+  await expect(page.getByText(/Target selected/)).toBeVisible();
   await confirm(page);
   await awaitResolution(page, 'Lab Doom', doomBefore);
   await expect(page.getByText('Graveyard (1)')).toBeVisible();
@@ -7641,7 +7641,7 @@ test('Fallen Ideal: sacrifice for a pump, then sacrifice the creature to get the
   await tabTo(page, permanent(page, 'Lab Green Bear'));
   await expect(page.locator('.preview')).toBeVisible();
   await page.keyboard.press('Enter');
-  await expect(page.getByText(/All 1 target selected/)).toBeVisible();
+  await expect(page.getByText(/Target selected/)).toBeVisible();
   await confirm(page);
   await awaitResolution(page, 'Fallen Ideal', idealBefore);
   await expect
@@ -7703,7 +7703,7 @@ test('Fallen Ideal: the enchanted creature flies over Lab Ox and attacks unblock
   await ideal.click();
   await expect(page.getByText(/Target 1 of 1/)).toBeVisible();
   await permanent(page, 'Lab Green Bear').click();
-  await expect(page.getByText(/All 1 target selected/)).toBeVisible();
+  await expect(page.getByText(/Target selected/)).toBeVisible();
   await confirm(page);
   await awaitResolution(page, 'Fallen Ideal', idealBefore);
   await expect
@@ -7758,7 +7758,7 @@ test('Kor Spiritdancer: cast an Aura on it, draw a card, and it grows by +2/+2 f
   await aegis.click();
   await expect(page.getByText(/Target 1 of 1/)).toBeVisible();
   await permanent(page, 'Kor Spiritdancer').click();
-  await expect(page.getByText(/All 1 target selected/)).toBeVisible();
+  await expect(page.getByText(/Target selected/)).toBeVisible();
   await confirm(page);
 
   // The trigger is optional: accept the draw.
@@ -7806,7 +7806,7 @@ test('Kor Spiritdancer: a second attached Aura adds another +2/+2 to the pump', 
     await card.click();
     await expect(page.getByText(/Target 1 of 1/)).toBeVisible();
     await permanent(page, 'Kor Spiritdancer').click();
-    await expect(page.getByText(/All 1 target selected/)).toBeVisible();
+    await expect(page.getByText(/Target selected/)).toBeVisible();
     await confirm(page);
     await expect(page.getByText(/use this ability/i).first()).toBeVisible({ timeout: 15_000 });
     await page.getByRole('button', { name: 'No', exact: true }).click();
@@ -7854,7 +7854,7 @@ test('Hateful Eidolon: your Aura on an opponent’s creature, then it dies and y
   await aegis.click();
   await expect(page.getByText(/Target 1 of 1/)).toBeVisible();
   await permanent(page, 'Lab Bird').click();
-  await expect(page.getByText(/All 1 target selected/)).toBeVisible();
+  await expect(page.getByText(/Target selected/)).toBeVisible();
   await confirm(page);
   await awaitResolution(page, 'Lab Aegis', aegisBefore);
   await expect
@@ -7867,7 +7867,7 @@ test('Hateful Eidolon: your Aura on an opponent’s creature, then it dies and y
   await doom.click();
   await expect(page.getByText(/Target 1 of 1/)).toBeVisible();
   await permanent(page, 'Lab Bird').click();
-  await expect(page.getByText(/All 1 target selected/)).toBeVisible();
+  await expect(page.getByText(/Target selected/)).toBeVisible();
   await confirm(page);
   await passUntil(page, page.getByText(/game over/i).first());
   await expect(permanent(page, 'Lab Bird')).toHaveCount(0);
@@ -7904,7 +7904,7 @@ test('Hateful Eidolon: two of your Auras on a creature that dies draw you two ca
     await card.click();
     await expect(page.getByText(/Target 1 of 1/)).toBeVisible();
     await permanent(page, 'Lab Bird').click();
-    await expect(page.getByText(/All 1 target selected/)).toBeVisible();
+    await expect(page.getByText(/Target selected/)).toBeVisible();
     await confirm(page);
     await awaitResolution(page, aura, before);
     await expect.poll(() => boards.at(-1)?.find((p) => p.name === aura)?.attachedTo).toBe(birdId);
@@ -7916,7 +7916,7 @@ test('Hateful Eidolon: two of your Auras on a creature that dies draw you two ca
   await doom.click();
   await expect(page.getByText(/Target 1 of 1/)).toBeVisible();
   await permanent(page, 'Lab Bird').click();
-  await expect(page.getByText(/All 1 target selected/)).toBeVisible();
+  await expect(page.getByText(/Target selected/)).toBeVisible();
   await confirm(page);
   await passUntil(page, page.getByText(/game over/i).first());
   await expect(permanent(page, 'Lab Bird')).toHaveCount(0);
@@ -7984,7 +7984,7 @@ test('Martial Impetus: the enchanted creature attacks and pumps your other attac
   await impetus.click();
   await expect(page.getByText(/Target 1 of 1/)).toBeVisible();
   await permanent(page, 'Lab Green Bear').click();
-  await expect(page.getByText(/All 1 target selected/)).toBeVisible();
+  await expect(page.getByText(/Target selected/)).toBeVisible();
   await confirm(page);
   await awaitResolution(page, 'Martial Impetus', impetusBefore);
   await expect
@@ -8076,7 +8076,7 @@ test('Killian, Decisive Mentor: an enchantment taps and goads, then the enchante
   await aegis.click();
   await expect(page.getByText(/Target 1 of 1/)).toBeVisible();
   await permanent(page, 'Lab Green Bear').click();
-  await expect(page.getByText(/All 1 target selected/)).toBeVisible();
+  await expect(page.getByText(/Target selected/)).toBeVisible();
   await confirm(page);
   await awaitResolution(page, 'Lab Aegis', aegisBefore);
   await expect
@@ -8152,7 +8152,7 @@ test('Angelic Destiny: a 6/6 flying Angel, then it dies and the Aura returns to 
   await destiny.click();
   await expect(page.getByText(/Target 1 of 1/)).toBeVisible();
   await permanent(page, 'Lab Green Bear').click();
-  await expect(page.getByText(/All 1 target selected/)).toBeVisible();
+  await expect(page.getByText(/Target selected/)).toBeVisible();
   await confirm(page);
   await awaitResolution(page, 'Angelic Destiny', destinyBefore);
   await expect
@@ -8166,7 +8166,7 @@ test('Angelic Destiny: a 6/6 flying Angel, then it dies and the Aura returns to 
   await doom.click();
   await expect(page.getByText(/Target 1 of 1/)).toBeVisible();
   await permanent(page, 'Lab Green Bear').click();
-  await expect(page.getByText(/All 1 target selected/)).toBeVisible();
+  await expect(page.getByText(/Target selected/)).toBeVisible();
   await confirm(page);
   await passUntil(page, page.getByText(/game over/i).first());
   await expect(permanent(page, 'Lab Green Bear')).toHaveCount(0);
@@ -8203,7 +8203,7 @@ test('Angelic Destiny: a 7/7 flying first-striking Angel attacks past Lab Ox and
   await destiny.click();
   await expect(page.getByText(/Target 1 of 1/)).toBeVisible();
   await permanent(page, 'Lab Green Bear').click();
-  await expect(page.getByText(/All 1 target selected/)).toBeVisible();
+  await expect(page.getByText(/Target selected/)).toBeVisible();
   await confirm(page);
   await awaitResolution(page, 'Angelic Destiny', destinyBefore);
   await expect
@@ -8278,7 +8278,7 @@ test('Sheltered by Ghosts: exile an opposing permanent, then attack with lifelin
   await ghosts.click();
   await expect(page.getByText(/Target 1 of 1/)).toBeVisible();
   await permanent(page, 'Lab Green Bear').click();
-  await expect(page.getByText(/All 1 target selected/)).toBeVisible();
+  await expect(page.getByText(/Target selected/)).toBeVisible();
   await confirm(page);
   await awaitResolution(page, 'Sheltered by Ghosts', ghostsBefore);
   await expect
@@ -8288,7 +8288,7 @@ test('Sheltered by Ghosts: exile an opposing permanent, then attack with lifelin
   // The enters trigger needs a target: choose the opposing Lab Bird.
   await expect(page.getByText(/Target 1 of 1/)).toBeVisible({ timeout: 15_000 });
   await permanent(page, 'Lab Bird').click();
-  await expect(page.getByText(/All 1 target selected/)).toBeVisible();
+  await expect(page.getByText(/Target selected/)).toBeVisible();
   await confirm(page);
   await expect(permanent(page, 'Lab Bird')).toHaveCount(0, { timeout: 15_000 });
   await expect(permanent(page, 'Lab Hex')).toHaveCount(1);
@@ -8335,7 +8335,7 @@ test('Sheltered by Ghosts: ward {2} counters an opponent’s Lab Shock aimed at 
   await ghosts.click();
   await expect(page.getByText(/Target 1 of 1/)).toBeVisible();
   await permanent(page, 'Lab Green Bear').click();
-  await expect(page.getByText(/All 1 target selected/)).toBeVisible();
+  await expect(page.getByText(/Target selected/)).toBeVisible();
   await confirm(page);
   await awaitResolution(page, 'Sheltered by Ghosts', ghostsBefore);
   await expect
@@ -8384,7 +8384,7 @@ test('Eldrazi Conscription: a 12/12 trampler attacks and the defending player sa
   await conscription.click();
   await expect(page.getByText(/Target 1 of 1/)).toBeVisible();
   await permanent(page, 'Lab Green Bear').click();
-  await expect(page.getByText(/All 1 target selected/)).toBeVisible();
+  await expect(page.getByText(/Target selected/)).toBeVisible();
   await confirm(page);
   await awaitResolution(page, 'Eldrazi Conscription', conscriptionBefore);
   await expect
@@ -8476,7 +8476,7 @@ test('Curse of Bounty: enchant a player, then attacking them untaps your nonland
   await curse.click();
   await expect(page.getByText(/Target 1 of 1/)).toBeVisible();
   await page.locator('.opponent[data-seat="P2"] > header').click();
-  await expect(page.getByText(/All 1 target selected/)).toBeVisible();
+  await expect(page.getByText(/Target selected/)).toBeVisible();
   await confirm(page);
   await awaitResolution(page, 'Curse of Bounty', curseBefore);
   await expect
@@ -8570,7 +8570,7 @@ test('Eidolon of Countless Battles: bestow onto a creature, then it becomes a cr
   await actions.filter({ hasText: /bestow/i }).click();
   await expect(page.getByText(/Target 1 of 1/)).toBeVisible();
   await permanent(page, 'Lab Green Bear').click();
-  await expect(page.getByText(/All 1 target selected/)).toBeVisible();
+  await expect(page.getByText(/Target selected/)).toBeVisible();
   await confirm(page);
   await passStackUntil(page, permanent(page, 'Eidolon of Countless Battles'));
   await expect
@@ -8585,7 +8585,7 @@ test('Eidolon of Countless Battles: bestow onto a creature, then it becomes a cr
   await doom.click();
   await expect(page.getByText(/Target 1 of 1/)).toBeVisible();
   await permanent(page, 'Lab Green Bear').click();
-  await expect(page.getByText(/All 1 target selected/)).toBeVisible();
+  await expect(page.getByText(/Target selected/)).toBeVisible();
   await confirm(page);
   await passUntil(page, page.getByText(/game over/i).first());
   await expect(permanent(page, 'Lab Green Bear')).toHaveCount(0);
@@ -8628,7 +8628,7 @@ test('Eidolon of Countless Battles: the host grows by one per creature and one p
     .click();
   await expect(page.getByText(/Target 1 of 1/)).toBeVisible();
   await permanent(page, 'Lab Green Bear').click();
-  await expect(page.getByText(/All 1 target selected/)).toBeVisible();
+  await expect(page.getByText(/Target selected/)).toBeVisible();
   await confirm(page);
   await awaitResolution(page, 'Eidolon of Countless Battles', eidolonBefore);
   await expect
@@ -8654,7 +8654,7 @@ test('Eidolon of Countless Battles: the host grows by one per creature and one p
   await aegis.click();
   await expect(page.getByText(/Target 1 of 1/)).toBeVisible();
   await permanent(page, 'Lab Bird').click();
-  await expect(page.getByText(/All 1 target selected/)).toBeVisible();
+  await expect(page.getByText(/Target selected/)).toBeVisible();
   await confirm(page);
   await awaitResolution(page, 'Lab Aegis', aegisBefore);
   await expect(permanent(page, 'Lab Bird')).toContainText('3/3');
@@ -8666,7 +8666,7 @@ test('Eidolon of Countless Battles: the host grows by one per creature and one p
   await doom.click();
   await expect(page.getByText(/Target 1 of 1/)).toBeVisible();
   await permanent(page, 'Lab Bird').click();
-  await expect(page.getByText(/All 1 target selected/)).toBeVisible();
+  await expect(page.getByText(/Target selected/)).toBeVisible();
   await confirm(page);
   await passUntil(page, page.getByText(/game over/i).first());
   await expect(permanent(page, 'Lab Bird')).toHaveCount(0);
@@ -8705,7 +8705,7 @@ test('Animate Dead: return an opponent’s creature, then it dies and the Aura g
     .locator('.zone-card-thumb.targetable')
     .filter({ has: page.getByRole('img', { name: 'Lab Ox', exact: true }) })
     .click();
-  await expect(page.getByText(/All 1 target selected/)).toBeVisible();
+  await expect(page.getByText(/Target selected/)).toBeVisible();
   await confirm(page);
   await passStackUntil(page, permanent(page, 'Lab Ox'));
   // The creature returns under your control with the Aura attached, as a 3/4.
@@ -8726,7 +8726,7 @@ test('Animate Dead: return an opponent’s creature, then it dies and the Aura g
   await doom.click();
   await expect(page.getByText(/Target 1 of 1/)).toBeVisible();
   await permanent(page, 'Lab Ox').click();
-  await expect(page.getByText(/All 1 target selected/)).toBeVisible();
+  await expect(page.getByText(/Target selected/)).toBeVisible();
   await confirm(page);
   await passUntil(page, page.getByText(/game over/i).first());
   await expect(permanent(page, 'Lab Ox')).toHaveCount(0);
@@ -8750,7 +8750,7 @@ test('Dragon Tempest: the entering Dragon deals the damage', async ({ page }) =>
   await haste.click();
   await expect(page.getByText(/Target 1 of 1/)).toBeVisible({ timeout: 15_000 });
   await page.locator('.opponent[data-seat="P2"] > header').click();
-  await expect(page.getByText(/All 1 target selected/)).toBeVisible();
+  await expect(page.getByText(/Target selected/)).toBeVisible();
   await confirm(page);
 
   await passUntil(page, page.getByText(/game over/i).first());
@@ -8779,7 +8779,7 @@ test('Scourge of Valkas: it and another Dragon each deal X damage as they enter'
     // Pass until the Dragon has entered and its trigger asks for a target.
     await passUntil(page, page.getByText(/Target 1 of 1/));
     await page.locator('.opponent[data-seat="P2"] > header').click();
-    await expect(page.getByText(/All 1 target selected/)).toBeVisible();
+    await expect(page.getByText(/Target selected/)).toBeVisible();
     await confirm(page);
   };
 
@@ -8831,7 +8831,7 @@ test("Tyrant's Familiar: lieutenant attack hits a creature of the player it atta
   await expect(permanent(page, 'Lab Bird')).not.toHaveClass(/targetable/);
   await expect(permanent(page, 'Lab General')).not.toHaveClass(/targetable/);
   await permanent(page, 'Lab Ox').click();
-  await expect(page.getByText(/All 1 target selected/)).toBeVisible();
+  await expect(page.getByText(/Target selected/)).toBeVisible();
   await confirm(page);
 
   await passUntil(page, page.getByText(/game over/i).first());
@@ -8858,13 +8858,13 @@ test('Brash Taunter: fight Lab Ox, then reflect the damage at P3', async ({ page
   await expect(permanent(page, 'Lab Servo')).toHaveClass(/targetable/);
   await expect(permanent(page, 'Brash Taunter')).not.toHaveClass(/targetable/);
   await permanent(page, 'Lab Ox').click();
-  await expect(page.getByText(/All 1 target selected/)).toBeVisible();
+  await expect(page.getByText(/Target selected/)).toBeVisible();
   await confirm(page);
 
   // Lab Ox deals 4 to the Taunter, which triggers its reflection: choose P3.
   await expect(page.getByText(/Target 1 of 1/)).toBeVisible({ timeout: 15_000 });
   await page.locator('.opponent[data-seat="P3"] > header').click();
-  await expect(page.getByText(/All 1 target selected/)).toBeVisible();
+  await expect(page.getByText(/Target selected/)).toBeVisible();
   await confirm(page);
 
   await passUntil(page, page.getByText(/game over/i).first());
@@ -8951,7 +8951,7 @@ test("Duelist's Heritage: one trigger per attack, double strike for the attacker
   await expect(mine('Lab Servo')).toHaveClass(/targetable/);
   await expect(permanent(page, 'Lab Bird')).not.toHaveClass(/targetable/);
   await mine('Lab Servo').click();
-  await expect(page.getByText(/All 1 target selected/)).toBeVisible();
+  await expect(page.getByText(/Target selected/)).toBeVisible();
   await confirm(page);
 
   // "You may": say yes.
@@ -9016,7 +9016,7 @@ test('Invisible Woman: pay {R}{G}{W}{U} when you attack, then pump and evade', a
   await pay.click();
   await expect(page.getByText(/Target 1 of 1/)).toBeVisible({ timeout: 15_000 });
   await permanent(page, 'Lab Ox').click();
-  await expect(page.getByText(/All 1 target selected/)).toBeVisible();
+  await expect(page.getByText(/Target selected/)).toBeVisible();
   await confirm(page);
 
   await passUntil(page, page.getByText(/game over/i).first());
@@ -9041,7 +9041,7 @@ test('Flameblast Dragon: choose the target, then pay {X}{R} for X damage', async
   // The target comes first, while the trigger goes on the stack; no mana has been spent yet.
   await expect(page.getByText(/Target 1 of 1/)).toBeVisible({ timeout: 15_000 });
   await page.locator('.opponent').filter({ hasText: 'P3' }).locator('header').click();
-  await expect(page.getByText(/All 1 target selected/)).toBeVisible();
+  await expect(page.getByText(/Target selected/)).toBeVisible();
   await confirm(page);
 
   // The payment is asked as the trigger resolves, declining and paying X=0 being separate choices.
@@ -9111,7 +9111,7 @@ test('Arcbond: the chosen creature reflects the damage it is dealt', async ({ pa
   await arcbond.click();
   await expect(page.getByText(/Target 1 of 1/)).toBeVisible();
   await permanent(page, 'Lab Ox').click();
-  await expect(page.getByText(/All 1 target selected/)).toBeVisible();
+  await expect(page.getByText(/Target selected/)).toBeVisible();
   await confirm(page);
   await awaitResolution(page, 'Arcbond', 0);
 
@@ -9121,7 +9121,7 @@ test('Arcbond: the chosen creature reflects the damage it is dealt', async ({ pa
   await shock.click();
   await expect(page.getByText(/Target 1 of 1/)).toBeVisible();
   await permanent(page, 'Lab Ox').click();
-  await expect(page.getByText(/All 1 target selected/)).toBeVisible();
+  await expect(page.getByText(/Target selected/)).toBeVisible();
   await confirm(page);
 
   await passUntil(page, page.getByText(/game over/i).first());
@@ -9169,7 +9169,7 @@ test('Backlash: tap an untapped creature and it hits its controller', async ({ p
   // Both creatures are untapped, so both are on offer; choose P2's Lab Ox.
   await expect(permanent(page, 'Lab Servo')).toHaveClass(/targetable/);
   await permanent(page, 'Lab Ox').click();
-  await expect(page.getByText(/All 1 target selected/)).toBeVisible();
+  await expect(page.getByText(/Target selected/)).toBeVisible();
   await confirm(page);
 
   await passUntil(page, page.getByText(/game over/i).first());
@@ -9331,7 +9331,7 @@ test("Delirium: during an opponent's attack, tap its creature, hit it back and s
   // Only the creatures of the player whose turn it is are on offer, and both are.
   await expect(permanent(page, 'Lab Ox')).toHaveClass(/targetable/);
   await permanent(page, 'Lab Ox').click();
-  await expect(page.getByText(/All 1 target selected/)).toBeVisible();
+  await expect(page.getByText(/Target selected/)).toBeVisible();
   // Auto-pay is previewed in the same tray as the target, so one Confirm casts it.
   await expect(page.getByText(/Auto-pay/)).toBeVisible();
   await confirm(page);
@@ -9822,7 +9822,7 @@ test('Firkraag: attacking an opponent with a Dragon goads one of that opponent�
   // The trigger targets a creature the attacked player controls; goad Lab Ox.
   await expect(page.getByText(/Target 1 of 1/)).toBeVisible({ timeout: 15_000 });
   await permanent(page, 'Lab Ox').click();
-  await expect(page.getByText(/All 1 target selected/)).toBeVisible();
+  await expect(page.getByText(/Target selected/)).toBeVisible();
   await confirm(page);
 
   await passUntil(page, page.getByText(/game over/i).first());
@@ -10214,7 +10214,7 @@ test('Silver Surfer: the target creature must attack the player it damaged', asy
   // The combat damage trigger's one required target is chosen on the board, then confirmed.
   await expect(page.getByText(/Target 1 of 1/)).toBeVisible({ timeout: 15_000 });
   await permanent(page, 'Lab Ox').click();
-  await expect(page.getByText(/All 1 target selected/)).toBeVisible();
+  await expect(page.getByText(/Target selected/)).toBeVisible();
   await confirm(page);
   await passUntil(page, page.getByText(/game over/i).first());
   await expect(page.locator('.human-zone .life-badge')).toHaveText('40');
@@ -10377,7 +10377,7 @@ test('Teyo, Geometric Tactician: the Wall token and the +1 draw for you and a ta
   await page.getByRole('button', { name: /\+1: You and target opponent each draw a card/ }).click();
   await expect(page.getByText('Activate Teyo, Geometric Tactician')).toBeVisible();
   await page.locator('.opponent[data-seat="P2"] > header').click();
-  await expect(page.getByText(/All 1 target selected/)).toBeVisible();
+  await expect(page.getByText(/Target selected/)).toBeVisible();
   await confirm(page);
   await passUntil(page, page.getByText(/game over/i).first());
   await expect(page.locator('.human-zone .hand-card')).toHaveCount(1);

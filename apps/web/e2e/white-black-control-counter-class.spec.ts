@@ -142,7 +142,7 @@ test('Reluctant Role Model transfers all counter types from your destroyed creat
   await expect(page.getByText(/Auto-pay/)).toBeVisible();
   await expect(page.getByText(/Target 1 of 1/)).toBeVisible();
   await permanent(page, 'Lab Role Model Countered Target').click();
-  await expect(page.getByText(/All 1 target selected/)).toBeVisible();
+  await expect(page.getByText(/Target selected/)).toBeVisible();
   await page.locator('.tray-actions').getByRole('button', { name: 'Confirm' }).click();
   await passUntil(page, page.getByText('Lab Role Model Destroy Spell resolves').first());
   await expect(permanent(page, 'Lab Role Model Countered Target')).toHaveCount(0);

@@ -130,7 +130,7 @@ async function chooseTargetPlayer(page: Page, seat: string): Promise<void> {
   // The panel's header: its center may be one of that player's permanents, and clicking a
   // permanent selects it as a source instead.
   await target.locator(':scope > header').click();
-  await expect(page.getByText(/All 1 target selected/)).toBeVisible();
+  await expect(page.getByText(/Target selected/)).toBeVisible();
   await page.getByRole('button', { name: 'Confirm' }).click();
 }
 

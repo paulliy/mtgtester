@@ -28,6 +28,7 @@ import {
   definitionsInPlay,
   departuresCannotAddCapacity,
   gateCannotOpenDuringPayment,
+  gateReadsOpponentsPoison,
   readsPower,
   leavingPermanentsKeepProduction,
   paymentLeavesLifeAlone,
@@ -452,14 +453,17 @@ const STAYING_COST_KINDS: ReadonlySet<AbilityCost['kind']> = new Set<AbilityCost
 ]);
 
 /**
- * "{2}: Add one mana of any color" (Energy Refractor): no {T}, so it repeats, and its whole price is
- * generic mana, which no life can pay. Returns that price, or null
- * for any other ability.
+ * "{2}: Add one mana of any color" (Energy Refractor) or "{1}{G}: Add one mana of any color"
+ * (Nomadic Elf): no {T}, so it repeats, and its whole price is mana that no life can pay. Returns
+ * how much mana that is, or null for any other ability. {B} is left out because K'rrik lets life
+ * pay it, and so are hybrid and Phyrexian symbols.
  */
 function converterPrice(costs: readonly AbilityCost[] | undefined): number | null {
   if (costs === undefined || costs.length !== 1 || costs[0]!.kind !== 'mana') return null;
   const { cost } = costs[0]!;
-  return totalPips(cost) === cost.generic ? cost.generic : null;
+  const { W, U, B, R, G } = cost.colored;
+  const plain = cost.generic + cost.colorless + (cost.snow ?? 0) + W + U + R + G;
+  return B === 0 && totalPips(cost) === plain ? plain : null;
 }
 
 /** The states one retry for a payment with fewer sacrifices may spend (`withFewerSacrifices`). */
@@ -585,7 +589,16 @@ export function searchPayment(
   };
   /** A source a later phase leaves to the final payment instead of replaying. */
   const leftToFinal = (source: ManaSource): boolean =>
-    (withSacrifice && sacrificeSource(source)) || (withTapOther && tapOtherSource(source));
+    (withSacrifice && (sacrificeSource(source) || signetSource(source))) ||
+    (withTapOther && tapOtherSource(source));
+  /**
+   * "{1}, {T}: Add {G}{U}" beside a sacrifice source: only the final payment can feed it the
+   * Altar's mana, because sacrifice mana is never replayed. Its activation taps it and moves mana,
+   * so waiting for the final payment changes nothing else. Mox Opal, Simic Signet and Ashnod's
+   * Altar halted on a payable {1}{U}.
+   */
+  const signetSource = (source: ManaSource): boolean =>
+    manaCostTapSource(source) && source.productionSpec === undefined;
   /**
    * A replayed candidate does more than tap, pay mana, pay life or pay energy: it takes a
    * permanent off the battlefield ("Sacrifice this:", Treasure, Wild Cantor) or removes counters.
@@ -746,9 +759,10 @@ export function searchPayment(
    * the second, one Elevator at the table dropped every bound, and Relic of Legends beside it
    * halted the game (random deck 3657).
    */
+  const gateOnOwnCounters = (condition: Condition): boolean =>
+    condition.kind === 'hasCounters' && condition.selector.kind === 'self' && countersStay;
   const gateStaysShut = (condition: Condition): boolean =>
-    gateCannotOpenDuringPayment(condition) ||
-    (condition.kind === 'hasCounters' && condition.selector.kind === 'self' && countersStay);
+    gateCannotOpenDuringPayment(condition) || gateOnOwnCounters(condition);
   const fixedAmount = (amount: NonNullable<ManaAbilitySpec['amount']>): boolean =>
     premise &&
     // "Add {C} for each charge counter on this" (Everflowing Chalice): nothing that leaves takes
@@ -1160,14 +1174,17 @@ export function searchPayment(
     // ability and a sacrifice ability (Phyrexian Tower), whose activations would share an index.
     if (
       (withSacrifice || withTapOther) &&
-      candidates.some(
+      (candidates.some(
         (source) =>
           source.manaCost !== undefined ||
           (withSacrifice &&
             availableSources.some(
               (other) => sacrificeSource(other) && other.cardId === source.cardId,
             )),
-      )
+      ) ||
+        // The final payment orders a Signet itself, but sets restricted mana aside to do it, so a
+        // "no" from it is not a proof.
+        (withSacrifice && availableSources.some(signetSource)))
     )
       outsideScope = true;
     // Phase 3 covers only payments whose replayed activations tap, pay mana, life or energy (see
@@ -1563,13 +1580,30 @@ export function searchPayment(
   const extendedCapacity = capacityHolds(
     true,
     (cost) => (tapOtherBound && tapsOthers(cost)) || keepsCapacity(cost),
-    (cost) => (tapOtherBound && tapsOthers(cost)) || keepsActivation(cost),
+    (cost) =>
+      (tapOtherBound && tapsOthers(cost)) ||
+      converterPrice([cost]) !== null ||
+      keepsActivation(cost),
     gatedBound,
+  );
+  /**
+   * An ability that turns mana into other mana with no {T} (Nomadic Elf, Energy Refractor). The
+   * extended solve looks for a payment that leaves it alone: one is legal whatever else is in play,
+   * and finding none proves nothing. Before, a Nomadic Elf in play halted its own {1}{G} from two
+   * Druids tapped for Seton, Krosan Protector (mana deck 8027).
+   */
+  const convertsInPlay = ownAbilities.some(
+    (ability) =>
+      ability.costs?.some((cost) => cost.kind === 'mana') === true &&
+      !ability.costs.some((cost) => cost.kind === 'tap'),
   );
   const staticSolve = (extended = false): PaymentPlan | null | typeof handBack => {
     if (!premise || !(extended ? extendedCapacity : fixedCapacity)) return handBack;
     const payer = ctx.state.players.find((p) => p.id === player.id)!;
-    const rootSources = sourcesFor(ctx, payer);
+    const listedSources = sourcesFor(ctx, payer);
+    const rootSources = extended
+      ? listedSources.filter((source) => converterPrice(source.costs) === null)
+      : listedSources;
     // A life rider (a painland's damage, a life-gain land) matters to a payment only through a
     // life total it must keep or spend: with no life reserved and no Phyrexian pip, the ordinary
     // payment ignores it too (`needsStatefulManaPayment`), and `payManaCost` still applies it.
@@ -1605,8 +1639,19 @@ export function searchPayment(
     );
     if (sacrificing && !selfSacrificeBounded) return handBack;
     // The extended solve does not order activations around a gate a departure could close
-    // ("activate only if you control three or more artifacts" after a Treasure is sacrificed).
-    if (extended && sacrificing && ownAbilities.some((ability) => ability.condition !== undefined))
+    // ("activate only if you control three or more artifacts" after a Treasure is sacrificed). A
+    // gate on the source's own counters stays as it is whatever leaves: without that, The Eternity
+    // Elevator in play halted {1}{U} from Simic Signet and Ashnod's Altar (random deck 6188).
+    if (
+      extended &&
+      sacrificing &&
+      ownAbilities.some(
+        (ability) =>
+          ability.condition !== undefined &&
+          !gateOnOwnCounters(ability.condition) &&
+          !gateReadsOpponentsPoison(ability.condition),
+      )
+    )
       return handBack;
     const permanentOf = new Map(ctx.state.battlefield.map((p) => [p.cardId, p]));
     // "Any color among legendary creatures and planeswalkers you control" (Mox Amber) can change once
@@ -1670,6 +1715,7 @@ export function searchPayment(
     }
     if (
       movesWithBoard ||
+      convertsInPlay ||
       !rootSources.every(
         (source) =>
           tapRepeatSource(bare(source)) ||

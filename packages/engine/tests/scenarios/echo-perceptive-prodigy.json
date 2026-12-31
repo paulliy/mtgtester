@@ -9,6 +9,14 @@
       "oracleText": "{T}: You gain 3 life.",
       "power": "1",
       "toughness": "1"
+    },
+    {
+      "name": "Scenario Envoy",
+      "typeLine": "Creature — Human",
+      "manaCost": "{W}",
+      "oracleText": "When this creature enters, you take the initiative.",
+      "power": "1",
+      "toughness": "1"
     }
   ],
   "scenarios": [
@@ -41,6 +49,43 @@
           "life": {
             "player": "P1",
             "equals": 46
+          }
+        }
+      ]
+    },
+    {
+      "id": "echo-perceptive-prodigy-initiative",
+      "title": "Echo, Perceptive Prodigy: the initiative has no creature source",
+      "clauses": [2],
+      "instructions": [
+        "Cast Scenario Envoy, and let the initiative take you into the Undercity.",
+        "Echo can’t copy that trigger, so pass.",
+        "Find the Island."
+      ],
+      "expectedOutcome": "P1 has the initiative and found an Island, and Echo is still untapped.",
+      "seats": {
+        "P1": {
+          "hand": ["Scenario Envoy"],
+          "battlefield": ["Echo, Perceptive Prodigy", "Plains", "Wastes"],
+          "libraryTop": ["Island"]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/^Cast Scenario Envoy/"
+        },
+        {
+          "player": "P1",
+          "choose": "/^Put Island into your hand/"
+        }
+      ],
+      "expect": [
+        {
+          "zone": {
+            "player": "P1",
+            "zone": "hand",
+            "has": ["Island"]
           }
         }
       ]

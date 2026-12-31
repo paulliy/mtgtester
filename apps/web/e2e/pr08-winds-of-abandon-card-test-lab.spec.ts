@@ -41,7 +41,7 @@ for (const [index, id] of WINDS_OF_ABANDON_SCENARIO_IDS.entries()) {
     } else {
       await expect(page.getByText(/Target 1 of 1/)).toBeVisible();
       await opponentPermanent(page, 'Lab P2 Creature').click();
-      await expect(page.getByText(/All 1 target selected/)).toBeVisible();
+      await expect(page.getByText(/Target selected/)).toBeVisible();
       await page.getByRole('button', { name: 'Confirm' }).click();
       await expect(opponentPermanent(page, 'Lab P2 Creature')).toHaveCount(0, { timeout: 15_000 });
       await expect(tappedOpponentLand(page, 'Plains')).toHaveCount(1, { timeout: 15_000 });

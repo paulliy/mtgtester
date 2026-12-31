@@ -1,0 +1,74 @@
+{
+  "schemaVersion": 1,
+  "card": "Seton, Krosan Protector",
+  "supportCards": [
+    {
+      "name": "Scenario Druid",
+      "typeLine": "Creature — Elf Druid",
+      "manaCost": "{G}",
+      "oracleText": "",
+      "power": "1",
+      "toughness": "1"
+    },
+    {
+      "name": "Scenario Bear",
+      "typeLine": "Creature — Bear",
+      "manaCost": "{1}{G}",
+      "oracleText": "",
+      "power": "2",
+      "toughness": "2"
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "seton-pays-beside-nomadic-elf",
+      "title": "Seton, Krosan Protector: two Druids pay with a Nomadic Elf in play",
+      "clauses": [1],
+      "instructions": ["Cast Scenario Bear. Tap Seton and Scenario Druid for its mana."],
+      "expectedOutcome": "Seton and Scenario Druid are tapped for {G} each, Nomadic Elf stays untapped, and Scenario Bear enters.",
+      "seats": {
+        "P1": {
+          "battlefield": ["Seton, Krosan Protector", "Scenario Druid", "Nomadic Elf"],
+          "hand": ["Scenario Bear"]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/^Cast Scenario Bear/"
+        },
+        {
+          "player": "P1",
+          "choose": "/Scenario Druid/"
+        }
+      ],
+      "expect": [
+        {
+          "zone": {
+            "player": "P1",
+            "zone": "battlefield",
+            "has": ["Scenario Bear"]
+          }
+        },
+        {
+          "tapped": {
+            "card": "Seton, Krosan Protector",
+            "equals": true
+          }
+        },
+        {
+          "tapped": {
+            "card": "Scenario Druid",
+            "equals": true
+          }
+        },
+        {
+          "tapped": {
+            "card": "Nomadic Elf",
+            "equals": false
+          }
+        }
+      ]
+    }
+  ]
+}

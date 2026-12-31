@@ -28,7 +28,7 @@ function permanent(page: Page, name: string) {
 async function targetAndConfirm(page: Page, targetName: string): Promise<void> {
   await expect(page.getByText(/Target 1 of 1/)).toBeVisible();
   await permanent(page, targetName).click();
-  await expect(page.getByText(/All 1 target selected/)).toBeVisible();
+  await expect(page.getByText(/Target selected/)).toBeVisible();
   await page.getByRole('button', { name: 'Confirm', exact: true }).click();
 }
 
@@ -45,7 +45,7 @@ async function castOnStack(page: Page, cardName: string, stackCardName: string):
   await spell.click();
   await expect(page.getByText(/Target 1 of 1/)).toBeVisible();
   await page.locator('.stack').getByText(stackCardName, { exact: true }).click();
-  await expect(page.getByText(/All 1 target selected/)).toBeVisible();
+  await expect(page.getByText(/Target selected/)).toBeVisible();
   await page.getByRole('button', { name: 'Confirm', exact: true }).click();
 }
 

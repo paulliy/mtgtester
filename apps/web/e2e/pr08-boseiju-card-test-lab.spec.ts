@@ -52,7 +52,7 @@ for (const [index, id] of BOSEIJU_SCENARIO_IDS.entries()) {
     const artifact = opponentPermanent(page, 'Lab P2 Artifact');
     await expect(artifact).toBeVisible();
     await artifact.click();
-    await expect(page.getByText(/All 1 target selected/)).toBeVisible();
+    await expect(page.getByText(/Target selected/)).toBeVisible();
     await page.getByRole('button', { name: 'Confirm' }).click();
 
     await expect(artifact).toHaveCount(0, { timeout: 15_000 });

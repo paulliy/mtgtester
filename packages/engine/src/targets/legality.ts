@@ -192,6 +192,21 @@ function departedSourceCandidate(ctx: GameContext, entry: EngineStackObject): Se
     .concat(ctx.state.exile)
     .find((object) => object.cardId === entry.sourceCardId);
   if (card !== undefined) return cardZoneCandidate(ctx, card, entry.controllerId);
+  // The Initiative, a dungeon room, the monarch and an emblem are no card: nothing about them
+  // answers "from a creature source" (Echo, Perceptive Prodigy).
+  if (entry.sourceOracleId === '')
+    return {
+      cardId: entry.sourceCardId,
+      controllerId: entry.controllerId,
+      types: [],
+      supertypes: [],
+      subtypes: [],
+      colors: [],
+      power: 0,
+      keywords: [],
+      isToken: false,
+      enteredThisTurn: false,
+    };
   const def = getDefByOracleId(ctx, entry.sourceOracleId, '');
   return {
     cardId: entry.sourceCardId,

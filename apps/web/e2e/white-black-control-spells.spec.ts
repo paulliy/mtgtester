@@ -49,7 +49,7 @@ test("Imp's Mischief retargets an opponent's normally cast spell and loses its m
   await handCard(page, "Imp's Mischief").click();
   await expect(page.getByText(/Target 1 of 1/)).toBeVisible();
   await stack.getByText('Lab Prepared Growth Spell', { exact: true }).click();
-  await expect(page.getByText(/All 1 target selected/)).toBeVisible();
+  await expect(page.getByText(/Target selected/)).toBeVisible();
   await confirm(page);
 
   // The viewer resolves the retarget and the original spell in the same action
@@ -92,7 +92,7 @@ test('Restoration Magic casts the Cura tier and protects a chosen permanent', as
   await cura.click();
   await expect(page.getByText(/Target 1 of 1/)).toBeVisible();
   await permanent(page, 'Lab P1 Cura Target').click();
-  await expect(page.getByText(/All 1 target selected/)).toBeVisible();
+  await expect(page.getByText(/Target selected/)).toBeVisible();
   await confirm(page);
 
   const target = permanent(page, 'Lab P1 Cura Target');
