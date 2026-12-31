@@ -585,7 +585,16 @@ export function searchPayment(
   };
   /** A source a later phase leaves to the final payment instead of replaying. */
   const leftToFinal = (source: ManaSource): boolean =>
-    (withSacrifice && sacrificeSource(source)) || (withTapOther && tapOtherSource(source));
+    (withSacrifice && (sacrificeSource(source) || signetSource(source))) ||
+    (withTapOther && tapOtherSource(source));
+  /**
+   * "{1}, {T}: Add {G}{U}" beside a sacrifice source: only the final payment can feed it the
+   * Altar's mana, because sacrifice mana is never replayed. Its activation taps it and moves mana,
+   * so waiting for the final payment changes nothing else. Mox Opal, Simic Signet and Ashnod's
+   * Altar halted on a payable {1}{U}.
+   */
+  const signetSource = (source: ManaSource): boolean =>
+    manaCostTapSource(source) && source.productionSpec === undefined;
   /**
    * A replayed candidate does more than tap, pay mana, pay life or pay energy: it takes a
    * permanent off the battlefield ("Sacrifice this:", Treasure, Wild Cantor) or removes counters.
@@ -744,9 +753,10 @@ export function searchPayment(
    * the second, one Elevator at the table dropped every bound, and Relic of Legends beside it
    * halted the game (random deck 3657).
    */
+  const gateOnOwnCounters = (condition: Condition): boolean =>
+    condition.kind === 'hasCounters' && condition.selector.kind === 'self' && countersStay;
   const gateStaysShut = (condition: Condition): boolean =>
-    gateCannotOpenDuringPayment(condition) ||
-    (condition.kind === 'hasCounters' && condition.selector.kind === 'self' && countersStay);
+    gateCannotOpenDuringPayment(condition) || gateOnOwnCounters(condition);
   const fixedAmount = (amount: NonNullable<ManaAbilitySpec['amount']>): boolean =>
     premise &&
     // "Add {C} for each charge counter on this" (Everflowing Chalice): nothing that leaves takes
@@ -1157,14 +1167,17 @@ export function searchPayment(
     // ability and a sacrifice ability (Phyrexian Tower), whose activations would share an index.
     if (
       (withSacrifice || withTapOther) &&
-      candidates.some(
+      (candidates.some(
         (source) =>
           source.manaCost !== undefined ||
           (withSacrifice &&
             availableSources.some(
               (other) => sacrificeSource(other) && other.cardId === source.cardId,
             )),
-      )
+      ) ||
+        // The final payment orders a Signet itself, but sets restricted mana aside to do it, so a
+        // "no" from it is not a proof.
+        (withSacrifice && availableSources.some(signetSource)))
     )
       outsideScope = true;
     // Phase 3 covers only payments whose replayed activations tap, pay mana, life or energy (see
@@ -1602,8 +1615,16 @@ export function searchPayment(
     );
     if (sacrificing && !selfSacrificeBounded) return handBack;
     // The extended solve does not order activations around a gate a departure could close
-    // ("activate only if you control three or more artifacts" after a Treasure is sacrificed).
-    if (extended && sacrificing && ownAbilities.some((ability) => ability.condition !== undefined))
+    // ("activate only if you control three or more artifacts" after a Treasure is sacrificed). A
+    // gate on the source's own counters stays as it is whatever leaves: without that, The Eternity
+    // Elevator in play halted {1}{U} from Simic Signet and Ashnod's Altar (random deck 6188).
+    if (
+      extended &&
+      sacrificing &&
+      ownAbilities.some(
+        (ability) => ability.condition !== undefined && !gateOnOwnCounters(ability.condition),
+      )
+    )
       return handBack;
     const permanentOf = new Map(ctx.state.battlefield.map((p) => [p.cardId, p]));
     // "Any color among legendary creatures and planeswalkers you control" (Mox Amber) can change once

@@ -1787,6 +1787,87 @@ describe('sacrifice mana sources', () => {
     expect((gated as { error: string }).error).toMatch(/Unmodeled card "mana payment"/);
   });
 
+  describe('a Signet that only the Altar can feed (random deck 6188)', () => {
+    const signet = () => artifact('Simic Signet', '{1}, {T}: Add {G}{U}.');
+    const elevator = (c: GameContext) => {
+      spawn(
+        c,
+        'P1',
+        oracle({
+          name: 'The Eternity Elevator',
+          typeLine: 'Legendary Artifact — Spacecraft',
+          manaCost: '{5}',
+          oracleText:
+            '{T}: Add {C}{C}{C}.\nStation (Tap another creature you control: Put charge counters equal to its power on this Spacecraft. Station only as a sorcery.)\n20+ | {T}: Add X mana of any one color, where X is the number of charge counters on The Eternity Elevator.',
+        }),
+      ).tapped = true;
+    };
+    // Two artifacts beside it: the Signet and the Altar.
+    const opal = (c: GameContext) => {
+      spawn(
+        c,
+        'P1',
+        artifact(
+          'Mox Opal',
+          'Metalcraft — {T}: Add one mana of any color. Activate only if you control three or more artifacts.',
+        ),
+      ).tapped = true;
+    };
+    const signetBoard = (gated: (c: GameContext) => void): GameContext =>
+      board((c) => {
+        gated(c);
+        spawn(c, 'P1', signet());
+        spawn(c, 'P1', altar());
+        spawn(c, 'P1', fodder('Fodder'));
+      });
+
+    it.each([
+      ['The Eternity Elevator', elevator],
+      ['Mox Opal', opal],
+    ])('stateful-planner-altar-feeds-signet — beside %s', (_name, gated) => {
+      // {C}{C} from the creature: one feeds the Signet, which leaves {C}{G}{U}.
+      const ctx = signetBoard(gated);
+      expect(names(ctx, search(ctx, parseManaCost('{1}{U}').cost!, true))).toEqual([
+        "Ashnod's Altar",
+        'Simic Signet',
+      ]);
+      expect(search(ctx, parseManaCost('{G}{U}').cost!, true)).not.toEqual({ plan: null });
+      expect(search(ctx, parseManaCost('{3}{U}').cost!, true)).toEqual({ plan: null });
+      expect(search(ctx, parseManaCost('{B}').cost!, true)).toEqual({ plan: null });
+    });
+
+    it('stateful-planner-altar-feeds-signet-cast — the cast is offered and paid that way', () => {
+      const ctx = signetBoard(elevator);
+      const spell = conjure(
+        ctx,
+        'P1',
+        oracle({
+          name: 'Test Idea',
+          typeLine: 'Sorcery',
+          manaCost: '{1}{U}',
+          oracleText: 'Draw a card.',
+        }),
+        'hand',
+      );
+      const player = playerById(ctx, 'P1');
+      const cast = computePriorityOptions(ctx, player).find(
+        (option) => option.type === 'castSpell' && option.description.includes('Test Idea'),
+      );
+      expect(cast).toBeDefined();
+      pump(
+        applyPriorityAction(ctx, player, cast!.payload as PriorityActionPayload, {
+          index: 0,
+          targets: new Map(),
+        }),
+        () => undefined,
+        { strict: true },
+      );
+      expect(ctx.state.stack.at(-1)?.sourceCardId).toBe(spell.cardId);
+      expect(ctx.state.battlefield.some((perm) => perm.name === 'Fodder')).toBe(false);
+      expect(ctx.state.battlefield.find((perm) => perm.name === 'Simic Signet')?.tapped).toBe(true);
+    });
+  });
+
   it('stateful-planner-inert-counter-rider — a nest counter on Twitching Doll keeps the bound (league b23-35)', () => {
     const doll = () =>
       oracle({
